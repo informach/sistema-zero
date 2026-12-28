@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/15-quem-esta-nos-dois-grupos
 
 ## Clipe video-15-ideia · Quem faz as duas coisas fica no meio
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “E quem não faz nenhum dos dois fica do lado de fora e também conta na turma.” | detalhe | Bolinhas cinza aparecem fora dos aros, dentro de uma moldura com a palavra “turma”. | só a voz da Helena | aros | mostrar o lado de fora |
 | 7 | “Agora é a sua vez, com dois aros.” | medio (fusao) | Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só skate e só patins”, “Todos”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “Treze usam skate, onze usam patins, e três usam os dois.” | conjunto | Visual do jogo: os dois aros vazios, skate azul e patins laranja, e os números 13, 11 e 3 em cima, aparecendo quando são ditos. | Helena `apontar-d` (atencao) | aros | apresentar o caso |
-| 9 | “Para que região vai o cartão dos que usam os dois?” | conjunto | O cartão com o 3 ao lado dos aros; ele não entra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Encontre o lugar de quem usa tanto o skate quanto os patins. Para onde vai esse cartão?” | conjunto | O cartão com o 3 ao lado dos aros; ele não entra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** os dois aros vazios do jogo, skate e patins, com 13, 11 e 3 ao lado e o cartão do plano.
 
@@ -45,7 +45,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-15-conferir · Olho no engano: quem ficou de fora
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +57,10 @@ Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Catorze dentro dos aros, mais seis do lado de fora: vinte convidados.” | detalhe | Uma moldura envolve os aros e as bolinhas de fora; embaixo, 14 + 6 = 20. | só a voz da Helena | aros | contar junto |
 | 7 | “como achar quem não comeu?” | detalhe | O 20 na moldura e o 14 nos aros; o lado de fora fica vazio e pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 8 | “Tire do total quem está nos aros: vinte menos catorze, seis.” | detalhe | O 14 sai do 20, e as seis bolinhas voltam ao lado de fora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | aros | nomear a ideia |
-| 9 | “Explique em voz alta para a Debinha por que os seis também contam.” | medio | A cena parada na moldura com os aros e as seis bolinhas de fora. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 9 | “Pense em como explicar para a Debinha por que os seis também contam.” | medio | A cena parada na moldura com os aros e as seis bolinhas de fora. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Vieram catorze convidados para a minha festa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste explica em voz alta.
+**Último quadro:** os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `salao-de-festa`, objetos `bolo`, `brigadeiro`, `aro-azul`, `aro-laranja`, `bolinha-de-pessoa`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

@@ -22,6 +22,7 @@ import {
   SharedLearningSessionViewSchema,
   SubmitActivityInteractionsCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { DemoPrivatePermitSchema } from '@sistemazero/core/activity-demo-private'
 import {
   OwnedActivityDemoCursorSchema,
@@ -345,6 +346,67 @@ const storedProject = {
   },
 }
 
+// Só as leituras do mapa. Se o Members não conseguiu confirmar uma decisão a
+// tempo, repetir do zero dentro dos mesmos 8 s. Não repetir recusas nem gravações.
+async function readMap(
+  gateway: ActivityGateway,
+  signal: AbortSignal,
+  path: string,
+  query?: Record<string, string>,
+) {
+  const deadline = performance.now() + 8000
+  const read = (timeoutMs: number) =>
+    gateway(path, { method: 'GET', signal, timeoutMs, ...(query ? { query } : {}) })
+  signal.throwIfAborted()
+  const result = await read(5500)
+  if (result.status !== 503 || result.retryAfter || deadline - performance.now() < 1200)
+    return result
+  await delay(150, undefined, { signal })
+  signal.throwIfAborted()
+  const remaining = Math.floor(deadline - performance.now())
+  return remaining >= 1000 ? read(Math.min(5500, remaining)) : result
+}
+
+const mapSchema = (libraryId: string) =>
+  z.strictObject({
+    page: ActivityCataloguePageSchema,
+    progress: z
+      .array(ActivityAttemptCardSchema)
+      .refine((cards) => cards.every((card) => card.libraryId === libraryId.toLowerCase())),
+  })
+
+/**
+ * Só para o documento inicial da criança. As duas decisões continuam independentes.
+ * Compartilha com o BFF os limites, a recuperação e os esquemas. Nunca serializar
+ * respostas de erro, licenças de outra biblioteca ou dados crus do Gateway.
+ */
+export async function initialLibraryMap(
+  gateway: ActivityGateway,
+  libraryId: string,
+  withAccess: boolean,
+) {
+  if (!uuid(libraryId)) return null
+  const signal = AbortSignal.timeout(8000)
+  const base = `/members/activity-libraries/${libraryId}`
+  const [catalog, access] = await Promise.all([
+    readMap(gateway, signal, base + '/activities', {
+      limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT),
+      withProgress: 'true',
+    }),
+    withAccess ? readMap(gateway, signal, base + '/access') : undefined,
+  ])
+  if (catalog.status !== 200) return null
+  const parsed = mapSchema(libraryId).safeParse(catalog.body)
+  if (!parsed.success) return null
+  if (!access) return { ...parsed.data, access: null }
+  const license = access.status === 200 ? LearnerLibraryAccessSchema.safeParse(access.body) : null
+  // O acervo pode ser de leitura apenas. Só a consulta de início fornece a chave.
+  return {
+    ...parsed.data,
+    access: license?.success && license.data.libraryId === libraryId ? license.data : null,
+  }
+}
+
 /**
  * Player de atividades da criança (P1-11), com o JWT da própria sessão de estudo. Os corpos vão
  * como vieram (o Members valida pelos schemas estritos do Core) e as respostas são remontadas pelo
@@ -379,22 +441,6 @@ export function createActivityPlayerRoutes(deps: {
       ...(body === undefined ? {} : { body }),
       ...(query === undefined ? {} : { query }),
     })
-  // Só as leituras do mapa. Se o Members não conseguiu confirmar uma decisão a
-  // tempo, repetir do zero dentro dos mesmos 8 s. Não repetir recusas nem gravações.
-  async function readMap(request: Request, path: string, query?: Record<string, string>) {
-    const { signal } = request
-    const deadline = performance.now() + 8000
-    const read = (timeoutMs: number) =>
-      deps.gateway(path, { method: 'GET', signal, timeoutMs, ...(query ? { query } : {}) })
-    signal.throwIfAborted()
-    const result = await read(5500)
-    if (result.status !== 503 || result.retryAfter || deadline - performance.now() < 1200)
-      return result
-    await delay(150, undefined, { signal })
-    signal.throwIfAborted()
-    const remaining = Math.floor(deadline - performance.now())
-    return remaining >= 1000 ? read(Math.min(5500, remaining)) : result
-  }
   const sender =
     (request: Request): Send =>
     (path, method, body) =>
@@ -543,21 +589,13 @@ export function createActivityPlayerRoutes(deps: {
           request,
           async () => {
             const result = await readMap(
-              request,
+              deps.gateway,
+              request.signal,
               `/members/activity-libraries/${libraryId}/activities`,
               query,
             )
             if (result.status >= 400) return upstreamError(result)
-            const schema = query.withProgress
-              ? z.strictObject({
-                  page: ActivityCataloguePageSchema,
-                  progress: z
-                    .array(ActivityAttemptCardSchema)
-                    .refine((cards) =>
-                      cards.every((card) => card.libraryId === libraryId.toLowerCase()),
-                    ),
-                })
-              : ActivityCataloguePageSchema
+            const schema = query.withProgress ? mapSchema(libraryId) : ActivityCataloguePageSchema
             const parsed = schema.safeParse(result.body)
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },
@@ -574,7 +612,11 @@ export function createActivityPlayerRoutes(deps: {
         return guarded(
           request,
           async () => {
-            const result = await readMap(request, `/members/activity-libraries/${libraryId}/access`)
+            const result = await readMap(
+              deps.gateway,
+              request.signal,
+              `/members/activity-libraries/${libraryId}/access`,
+            )
             if (result.status >= 400) return upstreamError(result)
             const parsed = LearnerLibraryAccessSchema.safeParse(result.body)
             if (!parsed.success || parsed.data.libraryId !== libraryId) return UNAVAILABLE()

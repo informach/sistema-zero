@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/29-contar-caminhos.roteiro.m
 
 ## Clipe video-29-ideia · Some as entradas
 
-Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-29-ideia-1 · As bordas têm um
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 7 | “Quatro caminhos.” | comparacao | Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez, com um lápis.” | medio (fusao) | Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Um caminho”, “Somar as entradas”, “Chegar à estrela”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “A estrela está três para a direita e dois para cima.” | conjunto | Visual do jogo: a malha com o lápis no canto de baixo, à esquerda, e a estrela três encontros para a direita e dois para cima, sem nenhum número. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
-| 10 | “Quantos caminhos diferentes chegam até ela?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 10 | “Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Dedé:** “Será que eu esqueci algum caminho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -48,7 +48,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-29-conferir · Olho no engano: aqui não dá para multiplicar
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,8 +58,8 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Não são.” | superior | Vista de cima: a malha de dois por dois quarteirões, com a casa no canto de baixo e a padaria no canto de cima. | só a voz da Helena | mapa | explicar o engano |
 | 5 | “Somando as entradas: as bordas têm um; no meio, um mais um, dois; nas esquinas ao lado da padaria, dois mais um, três; e na padaria, três mais três, seis.” | superior | Os números aparecem nos pontos, um de cada vez: 1 nas bordas, 2 no meio, 3 na esquina à esquerda da padaria, 3 na de baixo dela e 6 na padaria. | só a voz da Helena | números já escritos | contar junto |
 | 6 | “São seis caminhos.” | medio | O balão do Dedé some; os seis caminhos coloridos passam pelo mapa, um de cada vez, e ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | mapa | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.” | medio | A cena parada no mapa, com o 6 na padaria. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 7 | “Pense em como explicar para o Dedé por que dois vezes dois não conta os caminhos até a padaria.” | medio | A cena parada no mapa, com o 6 na padaria. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Último quadro:** o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste explica em voz alta.
+**Último quadro:** o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `mapa-do-bairro`, objetos `quarteirao`, `esquina`, `padaria`, `caminho-colorido`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).

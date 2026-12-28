@@ -7,7 +7,7 @@ O retângulo cortado da aula 6 tem as mesmas cores do Faça você: cada pedaço 
 Vozes: o Zappy entra na aula 7, clipe 2 (quer comer a pipoca que sobrou), e na aula 10, clipe 1 (confia na sorte). No
 “Olho no engano”, quem erra diz o engano com a própria voz: Dedé (aulas 6, 8 e 10) e Debinha (7 e 9).
 """
-from . import B, C, D, F, H, J, N, V, X, Z, Zp
+from . import B, C, D, F, H, J, N, V, Z, Zp
 
 CENARIOS = {
     'praia': 'Areia de praia de frente, com guarda-sol, uma canga estendida, baldinhos e o mar calmo ao fundo; a vista de cima da canga',
@@ -35,7 +35,6 @@ AULAS = {
     F('p', 'Quarenta e duas. Junte os dois pedaços: setenta mais quarenta e dois, cento e doze alfaces.', 'superior', 'O 42 entra no pedaço laranja; os dois números descem e se juntam: 70 + 42 = 112.', '', 'canteiro', 'mostrar o resultado', 'separar-juntar', 'soma'),
     F('e', 'É como fazer uma mudança em duas viagens: as caixas são as mesmas, só que cada viagem fica mais leve.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: um caminhãozinho leva uma pilha de caixas até uma casa, volta e leva a segunda pilha; na casa, as duas pilhas ficam juntas.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com a mão no ar, faça o corte da horta: dez de um lado e seis do outro.', 'superior', 'Volta ao canteiro cortado, com 10 e 6 em cima; o barbante pulsa.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'corte', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Cortar os dois lados', [H, D, B], 'muro-do-patio', {D: 'dede-pintura', B: 'debinha-arte'},
      ['painel-de-azulejos', 'azulejo', 'linha-de-corte', 'numeral-grande', 'cartao-do-plano', 'retangulo-do-jogo'],
@@ -50,11 +49,10 @@ AULAS = {
     F('e', 'Com os dois lados cortados, são sempre quatro pedaços. Se faltar um, o resultado fica menor.', 'detalhe', 'Os pedaços são numerados 1, 2, 3 e 4; o pedaço de 12 some, a soma cai para 310, e ele volta.', '', 'os outros pedaços', 'avisar', 'contar', 'pedacos'),
     F('u', 'Agora é a sua vez. No jogo, cada pedaço se chama área. O plano tem três passos: cortar os lados, achar as quatro áreas e somar.', 'medio', 'Fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'O retângulo tem vinte e seis de um lado e quinze do outro. Onde você corta cada lado?', 'conjunto', 'Visual do jogo: o retângulo inteiro, com 26 e 15 nos lados, sem corte nenhum e sem nenhuma área pronta.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'retangulo-do-jogo', pausa=3, ancora='Onde você corta cada lado?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: faltaram dois pedaços', [H, D], 'auditorio-da-escola', {D: 'dede-escola'},
      ['fileiras-de-cadeiras', 'retangulo-em-pedacos', 'balao-de-pensamento', 'numeral-grande'],
-     'o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste explica em voz alta', [
+     'o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé quer saber quantas cadeiras há no auditório da escola. São vinte e quatro fileiras, com treze cadeiras em cada uma.', 'conjunto', 'Auditório com as fileiras de cadeiras e o palco ao fundo; Dedé de uniforme no corredor, com 24 e 13 nos lados das cadeiras. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'cadeiras', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele cortou os dois lados do jeito certo: vinte mais quatro, e dez mais três. Só que depois fez apenas duas contas.', 'detalhe', 'O retângulo das cadeiras visto de cima, com as linhas entre 20 e 4 e entre 10 e 3; só dois pedaços pintam, o de 20 × 10 e o de 4 × 3; os outros dois ficam brancos.', 'd:pensar', 'cadeiras', 'mostrar o engano', 'aparecer', 'pedacos'),
     V('d', 'Duzentos mais doze: são duzentas e doze cadeiras!', 'conjunto', 'Dedé fala; um balão sobre ele mostra 200 + 12; nada mais se mexe.', '', 'cadeiras', 'mostrar o engano'),
@@ -62,8 +60,7 @@ AULAS = {
     F('r', 'Vinte vezes três e quatro vezes dez. Ele juntou dezena com dezena e unidade com unidade, e deixou esses dois pedaços de fora.', 'detalhe', 'Os pedaços brancos ganham a conta, um de cada vez: 20 × 3 e 4 × 10.', '', 'os pedaços pintados', 'explicar o engano', 'contorno', 'pedacos-brancos'),
     F('n', 'Vinte vezes três, sessenta. Quatro vezes dez, quarenta. Duzentos, mais sessenta, mais quarenta, mais doze: trezentas e doze cadeiras.', 'detalhe', 'O 60 e o 40 pintam os dois pedaços; a soma cresce embaixo: 200, 260, 300, 312.', '', 'cadeiras', 'contar junto', 'contar', 'soma'),
     F('e', 'Faltavam cem cadeiras na conta dele! Por isso, antes de somar, conte os pedaços: um, dois, três, quatro.', 'medio', 'O balão do Dedé some; os pedaços são numerados de 1 a 4, no ritmo da fala.', 'h:apresentar/satisfeita d:surpresa', 'soma', 'nomear a ideia', 'contar', 'pedacos'),
-    F('u', 'Explique em voz alta para o Dedé por que duas contas não cobrem o auditório inteiro.', 'medio', 'A cena parada no retângulo com os quatro pedaços pintados.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='pedacos', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que duas contas não cobrem o auditório inteiro.', 'medio', 'A cena parada no retângulo com os quatro pedaços pintados.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='pedacos', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 7. Dividir em etapas e cuidar da sobra
@@ -87,7 +84,6 @@ AULAS = {
     F('p', 'Cem, mais vinte, mais sete: cento e vinte e sete estojos, e resto três.', 'conjunto', 'As três pilhas lado a lado, com 100, 20 e 7; embaixo, 127 e “resto 3”.', 'h:apresentar/satisfeita b:comemorar', 'lápis', 'mostrar o resultado', 'separar-juntar', 'pilhas'),
     F('e', 'É como arrumar a mala: primeiro entram os casacos, e as meias vão por último, nos cantinhos.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: uma mala aberta recebe dois casacos dobrados e, depois, meias enroladas nos espaços que sobraram.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre com os dedos qual foi o resto dos lápis.', 'conjunto', 'Volta à mesa: as pilhas de estojos e os três lápis de fora, que pulsam.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'tres-lapis', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('A pergunta decide o que fazer com a sobra', [H, D, Zp], 'barraca-da-festa', {D: 'dede-junino'},
      ['saquinho-de-pipoca', 'cesta', 'cartao-de-pergunta', 'cartao-do-plano', 'estoque-do-jogo'],
@@ -102,12 +98,11 @@ AULAS = {
     F('p', 'Cinco, porque a sobra também precisa de uma cesta. A conta foi a mesma, mas a resposta mudou.', 'superior', 'Os cinco saquinhos entram na quinta cesta, que acende também.', '', 'cestas cheias', 'responder à segunda pergunta', 'mover', 'quinta-cesta'),
     F('e', 'É a pergunta que decide o que fazer com a sobra. Leia a pergunta de novo antes de responder.', 'comparacao', 'Lado a lado: “ficam cheias”, com 4 cestas, e “guardar todos”, com 5 cestas.', '', 'as duas respostas', 'nomear a ideia', 'comparar', 'duas-perguntas'),
     F('u', 'Agora é a sua vez. O plano tem três passos: tirar os grupos grandes, depois os grupos menores e ver o que sobra.', 'medio', 'Fusão para o palco do jogo da aula 7; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'O estoque tem mil cento e vinte e cinco peças, em grupos de sete. Qual é o resto?', 'conjunto', 'Visual do jogo: o estoque com 1.125 e os botões dos grupos de 7; nenhum grupo sai.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'estoque-do-jogo', pausa=3, ancora='Qual é o resto?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Você tem mil cento e vinte e cinco peças. Vá tirando grupos de sete. Quantas peças vão sobrar?', 'conjunto', 'Visual do jogo: o estoque com 1.125 e os botões dos grupos de 7; nenhum grupo sai.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'estoque-do-jogo', pausa=3, ancora='Quantas peças vão sobrar?'),
    ]),
    C('Olho no engano: parar cedo demais', [H, B], 'salao-de-festa', {B: 'debinha-casa'},
      ['bala', 'saquinho-de-lembranca', 'quadro-do-que-sobra', 'numeral-grande'],
-     'vinte e um saquinhos cheios e três balas de fora, enquanto quem assiste explica em voz alta', [
+     'vinte e um saquinhos cheios e três balas de fora, enquanto quem assiste pensa na explicação', [
     F('w', 'A Debinha prepara as lembrancinhas da festa. São oitenta e sete balas, com quatro em cada saquinho.', 'conjunto', 'Salão de festa; Debinha à mesa de doces, com uma tigela de 87 balas e saquinhos vazios. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'mesa', 'situar', 'aparecer', 'cena'),
     F('t', 'Ela começou bem, pelos grupos grandes: vinte saquinhos usam oitenta balas. Na tigela, sobraram sete.', 'detalhe', 'Vinte saquinhos cheios em fila; o quadro “sobram” muda de 87 para 7; sete balas na tigela.', 'b:apontar-d', 'saquinhos', 'mostrar o engano', 'mover', 'saquinhos'),
     V('b', 'Vinte saquinhos e resto sete: acabei a conta!', 'conjunto', 'Debinha fala, com as mãos para o alto; nada mais se mexe.', '', 'mesa', 'mostrar o engano'),
@@ -116,8 +111,7 @@ AULAS = {
     F('c', 'Agora sobraram três balas. Dá para mais um?', 'detalhe', 'Três balas na tigela, ao lado de outro saquinho vazio, com quatro lugares.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', 'lugar-vazio', 'tigela', pausa=3, ancora='Dá para mais um?'),
     F('n', 'Não dá, porque três é menor que quatro. Agora acabou: são vinte e um saquinhos, e o resto é três.', 'conjunto', 'Vinte e um saquinhos em fila, com 21 em cima, e as três balas de fora, com “resto 3”.', 'b:comemorar', 'saquinhos', 'mostrar o resultado', 'contar', 'saquinhos'),
     F('e', 'Antes de parar, compare a sobra com o grupo. Se a sobra ainda dá um grupo, a divisão continua.', 'comparacao', 'Lado a lado: 7 balas e um saquinho de 4, com a palavra “continua”; 3 balas e um saquinho de 4, com a palavra “acabou”.', 'h:apresentar/satisfeita', 'as duas sobras', 'nomear a ideia', 'comparar', 'duas-sobras'),
-    F('u', 'Explique em voz alta para a Debinha por que o resto não podia ser sete.', 'medio', 'A cena parada nos vinte e um saquinhos e nas três balas.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='saquinhos', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha por que o resto não podia ser sete.', 'medio', 'A cena parada nos vinte e um saquinhos e nas três balas.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='saquinhos', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 8. Dividir por número de dois algarismos
@@ -140,7 +134,6 @@ AULAS = {
     F('n', 'Agora a conta. Trinta caixas usam trezentos e sessenta ovos, e sobram doze. Doze ovos enchem mais uma caixa. São trinta e uma caixas, e não sobra nenhum ovo.', 'detalhe', 'O quadro “sobram” muda de 372 para 12; mais uma caixa enche e entra ao lado das pilhas; “sobram” muda para 0; em cima, 31.', 'd:comemorar', 'pilhas', 'mostrar o resultado', 'mover', 'ultima-caixa'),
     F('e', 'O jeito é esse: pense quantos grupos de dez cabem e só depois tire de um em um.', 'medio', 'Helena ao lado das três pilhas e da caixa sozinha.', 'h:apresentar/satisfeita d:repouso', 'pilhas', 'guardar a ideia', 'nenhum', 'cena'),
     F('u', 'Mostre com os dedos quantos grupos de dez caixas couberam.', 'conjunto', 'As três pilhas de dez pulsam, uma de cada vez, e param.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'pilhas', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Quando ainda sobra alguma coisa', [H, B], 'patio-da-escola', {B: 'debinha-escola'},
      ['bandeirinha', 'cordao-de-bandeirinhas', 'quadro-do-que-sobra', 'cartao-do-plano', 'estoque-do-jogo'],
@@ -153,11 +146,10 @@ AULAS = {
     F('p', 'Não dá, porque quatro é menor que treze. O que sobra é sempre menor que o grupo. Então são vinte e dois cordões, e o resto é quatro.', 'conjunto', 'Os 22 cordões pendurados no pátio, com 22 em cima; as quatro bandeirinhas na caixa, com “resto 4”.', 'h:apresentar/satisfeita b:comemorar', 'cordões', 'nomear a ideia', 'troca-estado', 'pátio'),
     F('u', 'Agora é a sua vez. O plano tem três passos: grupos de dez, grupos de um e o que sobra.', 'medio', 'Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos de dez”, “Grupos de um”, “O que sobra”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'São quatrocentas e oitenta figurinhas em pacotes de quinze. Quantos pacotes dá para fazer?', 'conjunto', 'Visual do jogo: o estoque com 480 e os botões “10 grupos de 15” e “1 grupo de 15”; nenhum grupo sai.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'estoque-do-jogo', pausa=3, ancora='Quantos pacotes dá para fazer?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: o zero que sumiu', [H, D], 'parque-da-cidade', {D: 'dede-educacao-fisica'},
      ['garrafinha', 'caixa-de-garrafinhas', 'numeral-grande', 'casas-com-nome', 'balao-de-pensamento'],
-     'o número 102 nas casas, com o zero aceso, enquanto quem assiste explica em voz alta', [
+     'o número 102 nas casas, com o zero aceso, enquanto quem assiste pensa na explicação', [
     F('w', 'Para a corrida do parque, chegaram mil duzentas e vinte e quatro garrafinhas de água, em caixas de doze. O Dedé vai contar as caixas.', 'conjunto', 'Entrada do parque com caixas empilhadas; Dedé de roupa de educação física ao lado de uma placa com 1.224. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'caixas', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele partiu o número ao meio, doze e vinte e quatro, e dividiu cada pedaço por doze. No primeiro deu um. No segundo, dois.', 'detalhe', 'O 1.224 se parte em 12 e 24; embaixo do 12 aparece 1, e embaixo do 24, 2.', 'd:pensar', 'caixas', 'mostrar o engano', 'separar-juntar', 'numero-partido'),
     V('d', 'Um e dois, então são só doze caixas!', 'conjunto', 'Dedé fala, com o 1 e o 2 num balão sobre ele; nada mais se mexe.', '', 'caixas', 'mostrar o engano'),
@@ -165,8 +157,7 @@ AULAS = {
     F('r', 'Não dão: doze vezes doze são só cento e quarenta e quatro. O pedaço da frente não era doze. Eram mil e duzentas garrafinhas, que enchem cem caixas.', 'detalhe', 'O 12 da frente volta a ter os zeros e vira 1.200; embaixo dele, o 1 vira 100.', '', 'o 24', 'explicar o engano', 'troca-estado', 'pedaco-da-frente'),
     F('n', 'As outras vinte e quatro enchem mais duas. Cem mais duas: cento e duas caixas.', 'detalhe', '100 e 2 se juntam: 102, em três casas.', '', 'garrafinhas', 'contar junto', 'separar-juntar', 'resultado'),
     F('e', 'O zero guarda a casa das dezenas. Sem ele, cento e dois vira doze. Por isso, pense antes: a resposta tinha que passar de cem.', 'comparacao', 'Lado a lado, com as casas alinhadas: 102, com o zero aceso, e 12, sem a casa das centenas.', 'h:apresentar/satisfeita d:surpresa', 'os dois números', 'nomear a ideia', 'comparar', 'dois-numeros'),
-    F('u', 'Explique em voz alta para o Dedé o que o zero faz no cento e dois.', 'medio', 'A cena parada no 102, com o zero aceso.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='resultado', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé o que o zero faz no cento e dois.', 'medio', 'A cena parada no 102, com o zero aceso.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='resultado', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 9. Que conta resolve?
@@ -189,7 +180,6 @@ AULAS = {
     F('p', 'É divisão, porque repartir em partes iguais é dividir. Vinte dividido por cinco: quatro morangos em cada potinho.', 'detalhe', 'Os morangos descem um a um para os potinhos, até quatro em cada; embaixo, 20 ÷ 5 = 4.', 'b:surpresa', 'os outros desenhos', 'mostrar o resultado', 'mover', 'desenho-4'),
     F('e', 'Cada história tem um desenho, e o desenho mostra a conta. Então desenhe a história antes de escolher a conta.', 'comparacao', 'Os quatro desenhos lado a lado, cada um com a sua conta embaixo.', 'h:apresentar/satisfeita', 'os quatro desenhos', 'nomear a ideia', 'comparar', 'quatro-desenhos'),
     F('u', 'Faça com as mãos os quatro gestos: juntar, tirar, fazer grupos e repartir.', 'conjunto', 'Os quatro desenhos parados; cada um pulsa uma vez, na ordem.', 'h:escuta/atencao d:palma b:palma', 'tudo', 'passar a vez', 'contorno', 'quatro-desenhos', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Deixar a conta fácil', [H, D], 'sala-de-materiais', {D: 'dede-escola'},
      ['caixa-de-doacao', 'par-de-meias', 'cartao-de-numero', 'cartao-do-plano', 'cartoes-do-jogo'],
@@ -201,12 +191,11 @@ AULAS = {
     F('e', 'Quarenta e cinco vezes dois também dá noventa. Trocar a ordem dos números não muda o resultado da multiplicação.', 'comparacao', 'Lado a lado: 45 × 2 = 90 e 10 × 9 = 90, com o mesmo 90 aceso.', '', 'as duas contas', 'nomear a ideia', 'comparar', 'duas-contas'),
     F('e', 'E uma conta desfaz a outra. Para conferir, divida: noventa dividido por dez volta a ser nove.', 'detalhe', 'Uma seta vai de 9 a 90, com × 10; outra volta de 90 a 9, com ÷ 10.', '', 'contas', 'conferir', 'trajeto', 'vai-e-volta'),
     F('u', 'Agora é a sua vez, com quatro histórias. O plano tem dois passos: ligar à conta e calcular.', 'medio', 'Fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Ligar à conta”, “Calcular”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A Debinha tem trinta figurinhas, doze a mais que o Dedé. Que conta mostra quantas o Dedé tem?', 'conjunto', 'Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'cartoes-do-jogo', pausa=3, ancora='Que conta mostra quantas o Dedé tem?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'A Debinha tem trinta figurinhas, doze a mais que o Dedé. Ligue a história à conta que mostra quantas ele tem.', 'conjunto', 'Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'cartoes-do-jogo', pausa=3, ancora='Ligue a história à conta que mostra quantas ele tem.'),
    ]),
    C('Olho no engano: escolher pela palavra', [H, D, B], 'praia', {D: 'dede-passeio', B: 'debinha-passeio'},
      ['concha', 'baldinho', 'barra-de-comparar', 'balao-de-pensamento'],
-     'as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste explica em voz alta', [
+     'as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste pensa na explicação', [
     F('w', 'Na praia, o Dedé juntou quarenta conchas, quinze a mais que o primo. A Debinha quer saber quantas o primo juntou.', 'conjunto', 'Praia; Dedé com um baldinho cheio, 40 em cima; ao lado, o baldinho do primo com um ponto de interrogação; Debinha de boné rosa olha os dois. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:pensar', 'baldinhos', 'situar', 'aparecer', 'cena'),
     V('b', 'Tem a mais, então eu somo: cinquenta e cinco conchas!', 'conjunto', 'Debinha fala; um balão sobre ela mostra 40 + 15; nada mais se mexe.', 'd:repouso', 'baldinhos', 'mostrar o engano', 'aparecer'),
     F('c', 'Quem juntou mais conchas: o Dedé ou o primo?', 'conjunto', 'Os dois baldinhos lado a lado; nada se mexe.', 'h:escuta/curiosa b:repouso d:repouso', 'tudo', 'prever', 'comparar', 'baldinhos', pausa=3),
@@ -214,8 +203,7 @@ AULAS = {
     F('n', 'No desenho, tire da barra do Dedé o pedaço que passa: quarenta menos quinze, vinte e cinco. O primo juntou vinte e cinco conchas.', 'detalhe', 'O pedaço de 15 se solta da barra do Dedé; o que fica tem o tamanho da barra do primo, com 25.', '', 'a barra do primo', 'contar junto', 'separar-juntar', 'barras'),
     F('e', 'Confira: vinte e cinco mais quinze volta para quarenta.', 'detalhe', 'O pedaço de 15 encosta na barra do primo, que fica do tamanho da barra do Dedé.', '', 'a barra do Dedé', 'conferir', 'separar-juntar', 'barras'),
     F('e', 'Uma palavra sozinha não escolhe a conta. Quem escolhe é o desenho da história.', 'medio', 'O balão da Debinha some; ela olha as barras com cara de descoberta.', 'h:apresentar/satisfeita b:comemorar', 'barras', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta para a Debinha por que o primo não pode ter mais conchas que o Dedé.', 'medio', 'A cena parada nas duas barras.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha por que o primo não pode ter mais conchas que o Dedé.', 'medio', 'A cena parada nas duas barras.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 10. Garantir é pensar no pior caso
@@ -229,7 +217,7 @@ AULAS = {
   clipes=[
    C('Sorte não é certeza', [H, D, Zp], 'quermesse', {D: 'dede-junino'},
      ['saco-de-sorteio', 'bolinha-azul', 'bolinha-vermelha', 'placa-da-brincadeira'],
-     'duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste explica em voz alta', [
+     'duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste pensa na explicação', [
     F('w', 'Na quermesse, o Dedé achou uma brincadeira. O saco tem muitas bolinhas azuis e vermelhas, e ganha quem tirar três da mesma cor, sem olhar.', 'conjunto', 'Barraca da quermesse; Dedé de camisa xadrez diante de um saco de pano; uma placa mostra três bolinhas da mesma cor. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'barraca', 'situar', 'aparecer', 'cena'),
     Z('Eu tiro três bolinhas e pronto, todas da mesma cor!', 'conjunto', 'O Zappy aparece ao lado da barraca, longe do saco, e fala.', 'd:surpresa', 'saco', 'dizer o que muita gente pensa'),
     F('e', 'Pode acontecer, Zappy, mas aí é sorte. Garantir é diferente: é dar certo sempre, até no pior caso.', 'medio', 'Três bolinhas saem do saco: azul, vermelha e azul; o Zappy olha para elas.', 'h:apresentar/curiosa z:pensando', 'saco', 'separar sorte de certeza', 'aparecer', 'tres-bolinhas'),
@@ -237,8 +225,7 @@ AULAS = {
     F('n', 'Quatro: duas azuis e duas vermelhas. Esse é o pior caso. Agora tire mais uma. Se for azul, são três azuis. Se for vermelha, são três vermelhas. Cinco bolinhas garantem.', 'detalhe', 'Duas bolinhas entram em cada fileira; a quinta entra na azul, volta e entra na vermelha; em cada vez a fileira de três acende.', 'd:comemorar', 'as quatro bolinhas', 'montar o pior caso', 'mover', 'fileiras'),
     F('c', 'E se a brincadeira pedisse só duas iguais? Quantas garantiriam?', 'detalhe', 'As fileiras ficam vazias de novo; a placa muda para duas bolinhas iguais.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'lugar-vazio', 'fileiras', pausa=3, ancora='Quantas garantiriam?'),
     F('p', 'O pior caso é uma de cada cor. Depois, mais uma. Com duas cores, três bolinhas garantem duas iguais.', 'detalhe', 'Uma azul e uma vermelha entram nas fileiras; a terceira faz par com a azul.', '', 'fileiras', 'mostrar o resultado', 'mover', 'fileiras'),
-    F('u', 'Volte à brincadeira das três iguais e explique em voz alta para o Dedé por que a quinta bolinha nunca falha.', 'conjunto', 'As fileiras com duas azuis e duas vermelhas, e a quinta bolinha ao lado, sem cor, parada.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='quinta-bolinha', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Volte à brincadeira das três iguais e pense em como explicar para o Dedé por que a quinta bolinha nunca falha.', 'conjunto', 'As fileiras com duas azuis e duas vermelhas, e a quinta bolinha ao lado, sem cor, parada.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='quinta-bolinha', pausa=3),
    ]),
    C('Encher até o limite', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['peca-de-montar', 'saco-de-pecas', 'caixa-de-cor', 'cartao-do-plano', 'caixas-do-jogo'],
@@ -253,11 +240,10 @@ AULAS = {
     F('e', 'Então, para garantir, monte o pior caso e ponha mais uma.', 'medio', 'Helena ao lado das cinco caixas cheias até o limite e da peça a mais.', 'h:apresentar/satisfeita b:repouso', 'caixas', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez. O plano tem três passos: o pior caso, com três em cada caixa, mais uma peça e contar.', 'medio', 'Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 3 em cada”, “Mais uma”, “Contar”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Com duas caixas, quantas peças garantem quatro numa mesma caixa?', 'conjunto', 'Visual do jogo: duas caixas vazias, as peças fora delas e o contador em zero.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'caixas-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: encher demais', [H, D], 'quintal-com-cesta', {D: 'dede-casa'},
      ['balde', 'bolinha-de-pingue-pongue', 'quadro-de-giz', 'balao-de-pensamento'],
-     'quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste explica em voz alta', [
+     'quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste pensa na explicação', [
     F('w', 'No quintal, o Dedé joga bolinhas para quatro baldes, e toda bolinha cai em algum deles. Ele ganha quando um balde tiver cinco.', 'conjunto', 'Quintal com quatro baldes em fila; Dedé com uma cesta de bolinhas; no quadro de giz, um balde com 5. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'baldes', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele quer saber quantas bolinhas garantem a vitória e começou a encher os baldes na cabeça.', 'conjunto', 'Um balão de pensamento sobre o Dedé, com quatro baldes desenhados, ainda vazios.', 'd:pensar', 'baldes', 'mostrar o engano', 'aparecer', 'balao'),
     V('d', 'Para garantir, cada balde precisa de cinco bolinhas!', 'conjunto', 'Dedé fala; no balão, os quatro baldes ficam com cinco bolinhas cada um, e embaixo aparece 20; nada mais se mexe.', '', 'baldes', 'mostrar o engano', 'aparecer'),
@@ -265,8 +251,7 @@ AULAS = {
     F('r', 'Não precisa. Quando um balde chega a cinco, a brincadeira já acabou. No pior caso, ninguém ganhou ainda, então ele para em quatro.', 'detalhe', 'No balão, o primeiro balde com cinco acende e os outros se apagam; depois, os quatro baldes do quintal recebem quatro bolinhas cada um.', '', 'baldes', 'explicar o engano', 'troca-estado', 'baldes'),
     F('n', 'Quatro baldes com quatro bolinhas são dezesseis. Mais uma, dezessete, e algum balde chega a cinco.', 'detalhe', 'Contagem de quatro em quatro: 4, 8, 12, 16; mais uma bolinha cai, um balde fica com 5, e o número vira 17.', 'd:comemorar', 'os outros baldes', 'contar junto', 'contar', 'baldes'),
     F('e', 'O limite do pior caso é sempre um a menos que o número pedido.', 'medio', 'O balão do Dedé some; ao lado do quadro com 5 aparece o limite, 4.', 'h:apresentar/satisfeita d:surpresa', 'baldes', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta para o Dedé por que o pior caso para em quatro.', 'medio', 'A cena parada nos quatro baldes com quatro bolinhas e a bolinha a mais no alto.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='baldes', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que o pior caso para em quatro.', 'medio', 'A cena parada nos quatro baldes com quatro bolinhas e a bolinha a mais no alto.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='baldes', pausa=3),
    ]),
   ]),
 }

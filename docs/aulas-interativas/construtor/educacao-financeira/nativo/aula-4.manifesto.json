@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada parte da faixa ao seu valor.",
+                "prompt": "Ligue a metade, um quarto e a faixa inteira aos seus valores.",
                 "hints": [
                   "Metade usa dois dos quatro pedaços.",
                   "Um quarto continua sendo uma das quatro partes iguais."
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte os dois descontos, um de cada vez.",
+                "prompt": "Encaixe o novo preço após o primeiro desconto, o valor a tirar no segundo e o preço final. Sobra uma peça.",
                 "hints": [
                   "O segundo desconto usa a etiqueta que ficou depois do primeiro.",
                   "No desconto único, a parte que sai é calculada uma vez só, sobre os cem."

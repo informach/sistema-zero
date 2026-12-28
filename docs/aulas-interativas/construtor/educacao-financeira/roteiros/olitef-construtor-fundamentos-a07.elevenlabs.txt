@@ -11,3 +11,5 @@
 [engaging, energetic, conversational voice] Não, porque a farinha já está dentro do pão: o preço do pão já paga a farinha. Somar de novo seria contar a mesma coisa duas vezes. Por isso, a conta usa só o que chega pronto para quem vai usar, os produtos finais, e também os serviços, como um conserto de bicicleta. Somando o valor de tudo o que foi produzido de novo num lugar, durante um tempo, a gente chega a um número chamado PIB.
 
 [curious] Agora imagine que este ano a cidade produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da cidade passou a ganhar mais?
+
+[upbeat, encouraging voice] Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas. Depois, escolha o que entra na produção da cidade neste ano.

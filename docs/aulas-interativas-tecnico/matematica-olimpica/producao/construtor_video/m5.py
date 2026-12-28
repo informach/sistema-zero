@@ -7,7 +7,7 @@ Vozes: o Zappy entra na aula 21, clipe 2 (sugere completar), na 22, clipe 2 (a p
 clipe 2 (voltou para quinhentas?) e na 25, clipe 2 (a música com mais gente). No “Olho no engano”, quem erra diz o engano com a
 própria voz: Dedé (aulas 21, 22 e 25) e Debinha (23 e 24).
 """
-from . import B, C, D, F, H, J, N, V, X, Z, Zp
+from . import B, C, D, F, H, J, N, V, Z, Zp
 
 CENARIOS = {
     'padaria-do-bairro': 'Balcão de padaria com vitrine de pães, plaquinhas de preço e uma caixa registradora; a vista de cima do balcão',
@@ -38,7 +38,6 @@ AULAS = {
     F('p', 'Quatro inteiros, mais dois, mais o que chegou: sete. Deu sete reais e vinte e cinco centavos.', 'detalhe', 'As fichas amarelas: 4, 2 e 1 se juntam; o resultado escreve 7,25, com a vírgula embaixo das outras.', '', 'décimos', 'contar junto', 'separar-juntar', 'casa-dos-inteiros'),
     F('e', 'É como a troca que você já conhece, de dez por um. A vírgula só mostra onde os inteiros terminam.', 'medio', 'A conta pronta; a vírgula do resultado acende.', 'h:apresentar/satisfeita d:comemorar', 'conta', 'ligar ao que já sabe', 'contorno', 'virgula'),
     F('u', 'Aponte na tela, junto com o Dedé, as três vírgulas da conta. Elas estão uma embaixo da outra?', 'conjunto', 'A conta 4,50 + 2,75 = 7,25 armada e parada.', 'h:escuta/atencao d:apontar-e', 'tudo', 'passar a vez', alvo='conta', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('O troco é o que falta', [H, D, Zp], 'padaria-do-bairro', {D: 'dede-passeio'},
      ['nota-de-dez', 'moeda', 'nota-de-dois', 'reta-de-valores', 'conta-armada', 'cartao-do-plano', 'fichas-do-jogo'],
@@ -50,12 +49,11 @@ AULAS = {
     F('n', 'Vinte e cinco centavos: chegou a sete e cinquenta. Mais cinquenta centavos: oito reais. Mais dois reais: dez.', 'detalhe', 'Três pulos na reta: 7,25 para 7,50, para 8,00, para 10,00; em cada pulo cai o dinheiro: moeda de 25, moeda de 50, nota de 2.', '', 'reta', 'contar junto', 'trajeto', 'pulos'),
     F('e', 'O troco é de dois reais e setenta e cinco centavos. Com a conta de menos, dez menos sete e vinte e cinco dá o mesmo.', 'comparacao', 'O dinheiro dos três pulos se junta, com R$ 2,75; ao lado, 10,00 − 7,25 = 2,75, com vírgula embaixo de vírgula.', '', 'reta', 'conferir', 'comparar', 'troco'),
     F('u', 'Agora é a sua vez, com outra compra. O plano tem dois passos: juntar e trocar, e escrever a soma.', 'medio', 'Fusão para o palco do jogo da aula 21; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Juntar e trocar”, “Escrever a soma”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?', 'conjunto', 'Visual do jogo: as casas com as fichas de 3,80 e 2,65 e o resultado vazio; nenhuma troca aparece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'fichas-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?', 'conjunto', 'Visual do jogo: as casas com as fichas de 3,80 e 2,65 e o resultado vazio; nenhuma troca aparece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'fichas-do-jogo', pausa=3),
    ]),
    C('Olho no engano: a vírgula ficou torta', [H, D, B], 'auditorio-da-escola', {D: 'dede-escola', B: 'debinha-escola'},
      ['fita-de-enfeite', 'conta-armada', 'casas-com-nome', 'numeral-grande'],
-     'a conta certa, com as vírgulas alinhadas e o zero no lugar vazio, enquanto quem assiste explica em voz alta', [
+     'a conta certa, com as vírgulas alinhadas e o zero no lugar vazio, enquanto quem assiste pensa na explicação', [
     F('w', 'Para enfeitar o palco da escola, o Dedé e a Debinha juntaram duas fitas: uma de três vírgula cinco metros e outra de um vírgula vinte e cinco.', 'conjunto', 'Auditório; duas fitas esticadas no palco, a azul com 3,5 metros e a amarela com 1,25 metro; Dedé com uma folha e Debinha segurando a ponta. Helena à esquerda.', 'h:apresentar/curiosa d:pensar b:repouso', 'fitas', 'situar', 'aparecer', 'cena'),
     F('t', 'O Dedé escreveu os números encostados do lado direito, sem olhar a vírgula.', 'detalhe', 'A folha: 1,25 em cima e 3,5 embaixo, com o 5 de 3,5 embaixo do 5 de 1,25 e o 3 embaixo do 2; as duas vírgulas desencontradas.', '', 'fitas', 'mostrar o engano', 'mover', 'conta-torta'),
     V('d', 'Deu um vírgula sessenta metros!', 'conjunto', 'Dedé fala e mostra a folha com 1,60; nada mais se mexe.', 'b:pensar', 'fitas', 'mostrar o engano'),
@@ -63,8 +61,7 @@ AULAS = {
     F('r', 'Não faz. Ele somou décimos com centésimos, e até os três inteiros foram parar embaixo dos décimos. Cada casa precisa ficar com a sua.', 'detalhe', 'Na conta torta, o 5 dos décimos de 3,5 e o 5 dos centésimos de 1,25 piscam em cores diferentes, rosa e laranja; depois, o 3 amarelo embaixo do 2 rosa.', 'd:surpresa', 'fitas', 'explicar o engano', 'contorno', 'casas-trocadas'),
     F('n', 'Vírgula embaixo de vírgula. No lugar vazio vai um zero: três vírgula cinquenta. Mais um vírgula vinte e cinco: quatro vírgula setenta e cinco.', 'detalhe', '3,5 desliza até alinhar a vírgula e ganha um 0 nos centésimos: 3,50 + 1,25 = 4,75.', '', 'fitas', 'contar certo', 'mover', 'conta-certa'),
     F('e', 'Antes de escrever, pense mais ou menos quanto vai dar: três e pouco mais um e pouco passa de quatro.', 'medio', 'As duas fitas emendadas, com 4,75 metros; Dedé corrige a folha.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'conta', 'nomear a ideia', 'separar-juntar', 'fitas'),
-    F('u', 'Explique em voz alta para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.', 'medio', 'A cena parada na conta certa.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='conta-certa', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.', 'medio', 'A cena parada na conta certa.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='conta-certa', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 22. Multiplicar e dividir com vírgula
@@ -85,8 +82,7 @@ AULAS = {
     F('e', 'Agora, repartir. São catorze reais para quatro amigos. Três reais para cada um são doze.', 'detalhe', 'Quatro quadros vazios e R$ 14,00 em moedas de 1 real; três moedas vão para cada quadro; duas ficam na mesa.', '', 'copos', 'começar a divisão', 'mover', 'quadros'),
     F('c', 'Sobraram dois reais na mesa. Dá para repartir esses dois reais entre os quatro?', 'conjunto', 'Nada se mexe; as duas moedas na mesa ganham contorno.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'prever', 'contorno', 'resto', pausa=3),
     F('p', 'Dá! O real que sobra vira centavos e ainda dá para repartir: são quatro moedas de cinquenta, uma para cada um. Cada amigo fica com três reais e cinquenta centavos.', 'detalhe', 'As duas moedas de 1 real viram quatro de 50; uma vai para cada quadro; aparece 14,00 ÷ 4 = 3,50.', 'd:comemorar b:comemorar', 'mesa', 'fazer a troca', 'troca-estado', 'resto'),
-    F('u', 'Conte em voz alta para a Debinha o que aconteceu com os dois reais que sobraram.', 'conjunto', 'Os quatro quadros com três moedas de 1 real e uma de 50 cada; a mesa vazia.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='quadros', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Veja na tela e pense em como contar para a Debinha o que aconteceu com os dois reais que sobraram.', 'conjunto', 'Os quatro quadros com três moedas de 1 real e uma de 50 cada; a mesa vazia.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='quadros', pausa=3),
    ]),
    C('À vista ou em parcelas?', [H, B, Zp], 'loja-de-esportes', {B: 'debinha-ciclista'},
      ['capacete', 'cartaz-de-preco', 'barra-de-preco', 'barra-de-parcelas', 'cartao-do-plano', 'dinheiro-do-jogo'],
@@ -98,11 +94,10 @@ AULAS = {
     F('p', 'E tem uma pergunta que vem antes da conta: eu preciso mesmo disso? A Debinha lembrou que o capacete antigo quebrou. Então ela precisa.', 'medio', 'Debinha com o capacete antigo, rachado, ao lado do novo; em cima, a pergunta “Eu preciso mesmo disso?”.', 'h:apresentar/satisfeita b:apontar-d', 'barras', 'pensar na compra', 'aparecer', 'pergunta'),
     F('u', 'Agora é a sua vez, primeiro repartindo dinheiro. O plano tem dois passos: repartir tudo e escrever o valor.', 'medio', 'Fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Repartir tudo”, “Escrever o valor”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'São dez reais para quatro amigos, a mesma quantia para cada um. Que notas e moedas você usa?', 'conjunto', 'Visual do jogo: R$ 10,00 na mesa, quatro quadros vazios e as notas e moedas embaixo; nada entra nos quadros.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'dinheiro-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: o real que sobrou', [H, D, B], 'sala-tapete', {D: 'dede-casa', B: 'debinha-casa'},
      ['cofrinho', 'moeda', 'conta-em-partes'],
-     'as duas pilhas iguais, com cinco reais e cinquenta centavos cada uma, enquanto quem assiste explica em voz alta', [
+     'as duas pilhas iguais, com cinco reais e cinquenta centavos cada uma, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé e a Debinha venderam gibis usados e ganharam onze reais. Vão dividir em partes iguais.', 'conjunto', 'Sala; no tapete, onze moedas de 1 real; Dedé e Debinha sentados um de frente para o outro. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'moedas', 'situar', 'aparecer', 'cena'),
     F('n', 'O Dedé fez duas pilhas de cinco reais, e uma moeda ficou no meio.', 'detalhe', 'As moedas formam duas pilhas de 5; uma moeda de 1 real fica no centro do tapete.', '', 'moeda do meio', 'mostrar o que ele fez', 'separar-juntar', 'pilhas'),
     V('d', 'Pronto! Esse real que sobrou vai para o cofrinho.', 'conjunto', 'Dedé fala e empurra a moeda do meio para o cofrinho; nada mais se mexe.', 'b:repouso', 'pilhas', 'mostrar o engano'),
@@ -110,8 +105,7 @@ AULAS = {
     F('r', 'Não acabou. Se fossem onze bolinhas de gude, uma sobraria, porque ninguém corta bolinha. Mas um real pode virar moedas menores.', 'comparacao', 'À esquerda, uma bolinha de gude com um sinal de não cortar; à direita, a moeda de 1 real se abre em duas de 50 centavos.', 'd:surpresa', 'pilhas', 'explicar o engano', 'comparar', 'bolinha-e-moeda'),
     F('n', 'Duas moedas de cinquenta centavos, uma para cada pilha. Cinco reais e cinquenta centavos para cada um.', 'detalhe', 'Uma moeda de 50 vai para cada pilha; aparece 11,00 ÷ 2 = 5,50.', '', 'cofrinho', 'contar junto', 'mover', 'pilhas'),
     F('e', 'Confira juntando: cinco e cinquenta mais cinco e cinquenta são onze. Não faltou nem sobrou nada.', 'medio', 'As duas pilhas se juntam por um instante, com R$ 11,00, e se separam de novo.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'cofrinho', 'conferir', 'separar-juntar', 'pilhas'),
-    F('u', 'Explique em voz alta para o Dedé por que o real que sobrou ainda dava para repartir.', 'medio', 'A cena parada nas duas pilhas iguais.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='pilhas', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que o real que sobrou ainda dava para repartir.', 'medio', 'A cena parada nas duas pilhas iguais.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='pilhas', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 23. Por cento: uma parte de quê?
@@ -125,15 +119,14 @@ AULAS = {
   clipes=[
    C('Por cento é parte do inteiro', [H, D, B], 'sala-mesa', {D: 'dede-casa', B: 'debinha-casa'},
      ['quebra-cabeca', 'barra-de-porcentagem', 'fracao-escrita', 'numeral-grande'],
-     'a barra em quatro partes com três pintadas, enquanto quem assiste diz a fração em voz alta', [
+     'a barra em quatro partes com três pintadas, enquanto quem assiste confere a fração na tela', [
     F('w', 'O Dedé e a Debinha estão montando um quebra-cabeça de quatrocentas peças. No aplicativo aparece: cinquenta por cento montado.', 'conjunto', 'Mesa da sala; o quebra-cabeça com a metade montada e um tablet com a barra em 50%; Dedé e Debinha com peças na mão. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'peças', 'situar', 'aparecer', 'cena'),
     F('e', 'Por cento quer dizer de cada cem. Cem por cento é o quebra-cabeça inteiro, e cinquenta por cento é a metade: duzentas peças.', 'detalhe', 'Uma barra com “100% são 400”; ela se corta em 2 partes, e uma fica pintada, com 50%, 1/2 e 200.', '', 'peças', 'dar nome', 'separar-juntar', 'barra'),
     F('p', 'Guarde: cem por cento é o inteiro, e vinte e cinco por cento é um quarto dele. Um quarto de quatrocentas são cem peças.', 'detalhe', 'A barra se corta em 4 partes; uma fica pintada, com 25%, 1/4 e 100.', '', 'peças', 'nomear a ideia', 'separar-juntar', 'barra'),
     F('c', 'E setenta e cinco por cento? Quantas dessas quatro partes são?', 'detalhe', 'A barra em 4 partes, com uma só pintada; nada mais se mexe.', 'h:escuta/curiosa', 'tudo', 'prever', 'lugar-vazio', 'barra', pausa=3),
     F('n', 'Três partes: vinte e cinco, cinquenta, setenta e cinco. São três quartos, trezentas peças.', 'detalhe', 'As partes se pintam uma de cada vez, com 25, 50 e 75 em cima; embaixo, 3/4 e 300.', '', 'peças', 'contar junto', 'contar', 'partes'),
     F('e', 'Para dez por cento, corte em dez partes e pegue uma: um décimo. Quatrocentas em dez partes são quarenta peças em cada uma.', 'detalhe', 'Outra barra igual, em 10 partes, com uma pintada: 10%, 1/10 e 40.', '', 'barra de cima', 'mostrar outra parte', 'separar-juntar', 'segunda-barra'),
-    F('u', 'Diga em voz alta para o Dedé: setenta e cinco por cento são quantos quartos?', 'conjunto', 'Volta a barra com três das quatro partes pintadas.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='barra', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Ajude o Dedé a pensar. Setenta e cinco por cento são quantos quartos?', 'conjunto', 'Volta a barra com três das quatro partes pintadas.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='barra', pausa=3),
    ]),
    C('O inteiro mudou', [H, D, Zp], 'patio-da-escola', {D: 'dede-escola'},
      ['tampinha', 'pote-transparente', 'barra-de-porcentagem', 'cartao-do-plano', 'barras-do-jogo'],
@@ -146,19 +139,17 @@ AULAS = {
     Z('Subiu e desceu, e não voltou para quinhentas!', 'conjunto', 'O Zappy aparece no alto, longe do pote, e fala.', 'd:surpresa', 'pote', 'notar o que surpreende'),
     F('u', 'Bem visto, Zappy! Agora é a sua vez, com duas barras. O plano tem dois passos: pintar as barras e calcular as partes.', 'medio', 'Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pintar as barras”, “Calcular as partes”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Pinte setenta e cinco por cento de uma barra e dez por cento da outra. Em quantas partes você corta cada uma?', 'conjunto', 'Visual do jogo: as duas barras vazias, com 75% e 10% ao lado e os botões de corte em cima; nada fica pintado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'barras-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: subiu e desceu igual?', [H, D, B], 'papelaria', {D: 'dede-escola', B: 'debinha-escola'},
      ['caixa-de-lapis-de-cor', 'etiqueta-de-preco', 'barra-de-porcentagem'],
-     'as duas barras, a de oitenta e a de cem, cada uma com um quarto aceso, enquanto quem assiste explica em voz alta', [
+     'as duas barras, a de oitenta e a de cem, cada uma com um quarto aceso, enquanto quem assiste pensa na explicação', [
     F('w', 'Um estojo grande de lápis de cor custava oitenta reais. O preço aumentou vinte e cinco por cento e, no mês seguinte, teve vinte e cinco por cento de desconto.', 'conjunto', 'Papelaria; o estojo na prateleira com a etiqueta R$ 80; ao lado, uma seta para cima com 25% e outra para baixo com 25%; Dedé e Debinha olham. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'etiqueta', 'situar', 'aparecer', 'cena'),
     V('b', 'Subiu e desceu igual: voltou para oitenta!', 'conjunto', 'Debinha fala e aponta para a etiqueta; nada mais se mexe.', 'd:repouso', 'estojo', 'mostrar o engano'),
     F('c', 'Será que voltou mesmo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'prever', alvo='etiqueta', pausa=3),
     F('n', 'Vamos ver. Um quarto de oitenta são vinte: o preço subiu para cem reais.', 'detalhe', 'Uma barra de 80 em 4 partes de 20; mais uma parte de 20 entra no fim: 100.', '', 'etiqueta', 'contar junto', 'separar-juntar', 'primeira-barra'),
     F('r', 'Não voltou: o desconto é de vinte e cinco por cento de cem, o preço novo. Um quarto de cem são vinte e cinco, e o estojo ficou por setenta e cinco reais.', 'detalhe', 'Embaixo, a barra de 100 em 4 partes de 25; uma parte sai; sobra 75; a etiqueta muda para R$ 75.', 'b:surpresa', 'primeira barra', 'explicar o engano', 'separar-juntar', 'segunda-barra'),
     F('e', 'O número por cento era igual, mas o inteiro não era. Um quarto de cem é maior que um quarto de oitenta.', 'comparacao', 'As duas partes lado a lado: a de 20 e a de 25, na mesma escala.', 'h:apresentar/satisfeita', 'barras', 'nomear a ideia', 'comparar', 'dois-quartos'),
-    F('u', 'Explique em voz alta para a Debinha por que o preço não voltou para oitenta reais.', 'medio', 'A cena parada nas duas barras, com um quarto aceso em cada uma.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha por que o preço não voltou para oitenta reais.', 'medio', 'A cena parada nas duas barras, com um quarto aceso em cada uma.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 24. Dobro, triplo e partes diferentes
@@ -180,7 +171,6 @@ AULAS = {
     F('n', 'Agora conte: a Debinha tem cinco e cinco, dez conchas. A prima tem cinco, dez, quinze.', 'detalhe', 'As barras acendem uma de cada vez, com 5, 10 na linha da Debinha e 5, 10, 15 na da prima.', '', 'barra do Dedé', 'contar junto', 'contar', 'barras'),
     F('e', 'Dobro não é somar dois, e triplo não é somar três. É pegar a mesma quantidade duas ou três vezes.', 'comparacao', 'À esquerda, 5 conchas e mais 2, com um risco em cima; à direita, 5 conchas e outras 5, com “dobro”.', '', 'barras', 'separar as ideias', 'comparar', 'dois-casos'),
     F('u', 'Mostre com os dedos, para o Dedé, quantas barras iguais fazem o triplo.', 'conjunto', 'As três fileiras de barras, paradas.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Repartir quando um tem o dobro', [H, D, B], 'horta-da-escola', {D: 'dede-horta', B: 'debinha-horta'},
      ['muda-de-planta', 'canteiro', 'barra-de-valor', 'conta-em-partes', 'cartao-do-plano', 'barras-do-jogo'],
@@ -193,11 +183,10 @@ AULAS = {
     F('e', 'Confira duas coisas: catorze é o dobro de sete, e sete mais catorze são vinte e um.', 'detalhe', '14 = 2 × 7 e 7 + 14 = 21, cada linha com um visto.', '', 'canteiros', 'conferir', 'aparecer', 'conferencia'),
     F('u', 'Agora é a sua vez, com figurinhas. O plano tem dois passos: pôr as barras e contar as figurinhas.', 'medio', 'Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr as barras”, “Contar as figurinhas”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'O Dedé tem seis figurinhas. A Debinha tem o dobro do Dedé, e a prima deles tem o triplo do Dedé. Quantas barras vão em cada linha?', 'conjunto', 'Visual do jogo: três linhas com os nomes Dedé, Debinha e Prima e os botões de mais e menos; nenhuma barra aparece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'barras-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: metade e depois o dobro', [H, D, B], 'mesa-de-artes', {D: 'dede-casa', B: 'debinha-arte'},
      ['conta-de-pulseira', 'potinho', 'barra-de-valor'],
-     'as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste explica em voz alta', [
+     'as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste pensa na explicação', [
     F('w', 'São trinta contas para fazer duas pulseiras. A da Debinha dá duas voltas no braço, então leva o dobro de contas da do Dedé.', 'conjunto', 'Mesa de artes; um pote com 30 contas coloridas; um potinho com o nome do Dedé e outro com o da Debinha. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'contas', 'situar', 'aparecer', 'cena'),
     F('t', 'A Debinha separou metade para cada um, quinze e quinze. E depois quis dobrar a parte dela.', 'detalhe', 'As contas se separam em 15 e 15; a parte da Debinha ganha uma seta com “dobro”.', '', 'pote', 'mostrar o engano', 'separar-juntar', 'potinhos'),
     V('b', 'O dobro de quinze é trinta: eu fico com trinta!', 'conjunto', 'Debinha fala e olha para o pote, que está vazio; nada mais se mexe.', 'd:repouso', 'potinhos', 'mostrar o engano'),
@@ -205,8 +194,7 @@ AULAS = {
     F('r', 'Não dá: seriam quarenta e cinco contas, e só há trinta. Quem reparte ao meio já fez as partes iguais, e aqui elas são diferentes.', 'detalhe', '15 + 30 = 45, ao lado de 30; as 15 contas que não existem aparecem só no contorno.', 'b:surpresa', 'pote', 'explicar o engano', 'comparar', 'contas'),
     F('n', 'Comece pelas barras: uma do Dedé e duas da Debinha, três ao todo. Trinta em três barras dá dez em cada uma.', 'detalhe', 'As contas voltam para o pote; aparecem 3 barras, e cada uma recebe 10.', '', 'potinhos', 'contar certo', 'separar-juntar', 'barras'),
     F('e', 'Dez para o Dedé e vinte para a Debinha. Vinte é o dobro de dez, e juntos são trinta.', 'conjunto', 'As contas vão para os potinhos: 10 e 20; ao lado, 10 + 20 = 30.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'barras', 'conferir', 'mover', 'potinhos'),
-    F('u', 'Explique em voz alta para a Debinha por que não dá para começar pela metade.', 'medio', 'A cena parada nas três barras de dez.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha por que não dá para começar pela metade.', 'medio', 'A cena parada nas três barras de dez.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='barras', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 25. Receita para mais gente
@@ -227,8 +215,7 @@ AULAS = {
     F('n', 'Vinte e oito reais repartidos em quatro pastéis: sete reais cada um.', 'detalhe', 'Os 28 reais se separam em 4 grupos de 7, um embaixo de cada pastel; a coluna do 1 recebe 7.', '', 'lousa', 'achar o de um', 'separar-juntar', 'pasteis'),
     F('n', 'Agora sete vezes: sete, catorze, vinte e um, vinte e oito, trinta e cinco, quarenta e dois, quarenta e nove reais.', 'detalhe', 'Sete pastéis em fila, contados de 7 em 7, com o total crescendo em cima; a última coluna recebe 49.', '', 'lousa', 'contar junto', 'contar', 'sete-pasteis'),
     F('e', 'Primeiro dividir para achar um, depois multiplicar para chegar a quantos quiser.', 'detalhe', 'Na tabela, uma seta de 4 para 1 com “dividir por 4” e outra de 1 para 7 com “vezes 7”.', '', 'bandeja', 'juntar os dois passos', 'trajeto', 'tabela'),
-    F('u', 'Conte para a Debinha, em voz alta, os dois passos que levaram ao preço de sete pastéis.', 'conjunto', 'A tabela pronta: 4 e 28, 1 e 7, 7 e 49, com as duas setas.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='tabela', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Reveja com a Debinha os dois passos que levaram ao preço de sete pastéis.', 'conjunto', 'A tabela pronta: 4 e 28, 1 e 7, 7 e 49, com as duas setas.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='tabela', pausa=3),
    ]),
    C('Nem tudo cresce junto', [H, B, Zp], 'auditorio-da-escola', {B: 'debinha-coral'},
      ['coral', 'relogio', 'partitura', 'garrafinha', 'cartao-do-plano', 'tabela-do-jogo'],
@@ -239,12 +226,11 @@ AULAS = {
     F('p', 'Isso, Zappy! São os mesmos três minutos. Já a água cresce: uma garrafinha por pessoa, cinco viram dez.', 'comparacao', 'À esquerda, o relógio com 3 minutos para 5 e para 10 pessoas; à direita, 5 garrafinhas viram 10.', '', 'coral', 'comparar os dois casos', 'comparar', 'dois-casos'),
     F('e', 'Então nem tudo cresce junto. Pergunte sempre: se eu dobrar um, o outro dobra?', 'medio', 'A pergunta escrita em cima dos dois casos: a música com “não dobra” e a água com “dobra”.', 'h:apresentar/satisfeita b:comemorar', 'coral', 'nomear a ideia', 'contorno', 'pergunta'),
     F('u', 'Agora é a sua vez, com uma receita em que tudo cresce junto. O plano tem dois passos: completar a tabela e ir além da tabela.', 'medio', 'Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Completar a tabela”, “Ir além da tabela”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?', 'conjunto', 'Visual do jogo: a tabela com a coluna de 4 pessoas pronta, 6, 2 e 400, e as colunas de 2 e de 6 pessoas em zero.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?', 'conjunto', 'Visual do jogo: a tabela com a coluna de 4 pessoas pronta, 6, 2 e 400, e as colunas de 2 e de 6 pessoas em zero.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3),
    ]),
    C('Olho no engano: somou em vez de multiplicar', [H, D, B], 'quintal-com-limoeiro', {D: 'dede-cozinha', B: 'debinha-jardineira'},
      ['limao', 'copo-de-limonada', 'jarra', 'tabela-de-valores'],
-     'os dez copos em pares, com um limão em cada par, enquanto quem assiste explica em voz alta', [
+     'os dez copos em pares, com um limão em cada par, enquanto quem assiste pensa na explicação', [
     F('w', 'Para oito copos de limonada, a Debinha e o Dedé usam quatro limões. Hoje eles vão fazer dez copos.', 'conjunto', 'Quintal; na mesa, 8 copos e 4 limões; ao lado, mais 2 copos vazios; Dedé de avental e Debinha com a cesta de limões. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'copos', 'situar', 'aparecer', 'cena'),
     F('t', 'O Dedé olhou só para os copos novos: são dois a mais que na receita.', 'detalhe', 'De 8 para 10 copos, uma seta com “mais 2”; os limões continuam 4.', 'd:pensar', 'limões', 'mostrar o engano', 'aparecer', 'setas'),
     V('d', 'Então são dois limões a mais: seis!', 'conjunto', 'Dedé fala e pega mais dois limões da cesta; aparece a seta de 4 para 6 limões, com “mais 2”.', 'b:repouso', 'copos', 'mostrar o engano'),
@@ -252,8 +238,7 @@ AULAS = {
     F('r', 'Não fica: vai ficar mais azeda. Olhe de perto: oito copos com quatro limões é um limão para cada dois copos.', 'detalhe', 'Os 8 copos se juntam em 4 pares, e um limão fica em cima de cada par.', 'd:surpresa', 'cesta', 'explicar o engano', 'separar-juntar', 'pares'),
     F('n', 'Dois copos a mais são só mais um par: um limão a mais. Dez copos pedem cinco limões.', 'detalhe', 'Entra o quinto par de copos, com um limão; os pares são contados de 1 a 5.', '', 'cesta', 'contar certo', 'contar', 'pares'),
     F('e', 'Ache primeiro a parte menor, um limão para dois copos, e depois veja quantas vezes ela cabe.', 'medio', 'Dedé devolve um limão para a cesta e a Debinha serve a jarra.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'pares', 'nomear a ideia', 'mover', 'limao'),
-    F('u', 'Explique em voz alta para o Dedé por que dois copos a mais não pedem dois limões a mais.', 'medio', 'A cena parada nos cinco pares, com um limão em cada um.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='pares', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que dois copos a mais não pedem dois limões a mais.', 'medio', 'A cena parada nos cinco pares, com um limão em cada um.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='pares', pausa=3),
    ]),
   ]),
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -171,7 +172,140 @@ async function acaoDaAgenda(page) {
     await page.setViewportSize(antes)
   }
 }
+async function conferirPreparacao(page) {
+  await menuDaOficina(page)
+  await page.evaluate(() => document.fonts.ready)
+  const porta = page.locator('[data-live-preparar]')
+  const entrar = porta.getByRole('button', { name: 'Entrar na oficina' })
+  assert.equal(await page.locator('.kids-aula').count(), 1, 'margens da aula duplicadas')
+  const janela = page.viewportSize()
+  if (janela.width === 1024 && janela.height === 768) {
+    const caixa = await entrar.boundingBox()
+    assert.ok(caixa.y + caixa.height <= janela.height, 'a entrada ficou abaixo da primeira tela')
+  }
+  if (page.viewportSize().width === 1440) {
+    const camera = porta.locator('div:has(> video)')
+    assert.equal((await camera.boundingBox()).height, 420)
+    const faixa = await page.locator('html').getAttribute('data-band')
+    const indice = FAIXAS.indexOf(faixa)
+    assert.ok(indice >= 0)
+    // Da segunda faixa em diante há pranchas de preparação em 1440 px.
+    if (indice > 0) {
+      const { x, y, width, height } = await entrar.boundingBox()
+      const medidas = [
+        [1099, 572, 293, 70],
+        [1137, 581, 259, 62],
+        [1164, 570, 236, 58],
+        [1180, 562, 220, 52],
+        [1182, 556, 220, 52],
+        [1184, 550, 220, 52],
+      ]
+      assert.deepEqual([x, y, width, height].map(Math.round), medidas[indice - 1])
+    }
+  }
+  await entrar.click({ trial: true })
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+}
+
+// O encontro da prancha é amanhã na Faísca e está abrindo nas outras seis faixas.
+async function conferirDestaque(page) {
+  await esperar('Vamos fazer um robô')(page)
+  await page.evaluate(() => document.fonts.ready)
+  const faixa = await page.locator('html').getAttribute('data-band')
+  const indice = FAIXAS.indexOf(faixa)
+  assert.ok(indice >= 0)
+  const cartao = page.locator('[aria-labelledby="proxima-oficina"]')
+  const acao = cartao.getByRole(indice === 0 ? 'button' : 'link', {
+    name: indice === 0 ? 'Chamar um adulto' : 'Entrar na sala',
+  })
+  const imagem = cartao.locator('img')
+  await imagem.evaluate((el) => el.decode())
+  if (page.viewportSize().width === 1440) {
+    assert.equal((await imagem.boundingBox()).height, [286, 282, 282, 252, 212, 212, 212][indice])
+    const caixa = await acao.boundingBox()
+    assert.equal(caixa.height, [84, 70, 62, 58, 52, 52, 52][indice])
+    assert.ok(Math.abs(caixa.width - [380, 263, 233, 213, 198, 198, 198][indice]) < 1)
+  }
+  if (indice === 0) {
+    assert.equal(
+      await cartao.getByRole('link', { name: 'Ver o encontro' }).getAttribute('href'),
+      '/oficinas/aulas/amanha',
+    )
+    assert.equal(await cartao.getByText('Entrar na sala').count(), 0)
+  } else {
+    const abrindo = cartao.getByText('A sala está abrindo', { exact: true })
+    assert.deepEqual(
+      await abrindo.evaluate((el) => {
+        const estilo = getComputedStyle(el)
+        return [estilo.backgroundColor, estilo.color]
+      }),
+      ['rgb(215, 255, 184)', 'rgb(43, 112, 0)'],
+    )
+  }
+  const { width, height } = page.viewportSize()
+  if (width === 320 && height === 640) {
+    assert.ok(
+      await acao.evaluate((botao) => {
+        const r = botao.getBoundingClientRect()
+        return botao.contains(document.elementFromPoint(r.left + r.width / 2, r.bottom - 2))
+      }),
+      'a barra do celular cobre a ação da oficina',
+    )
+  }
+  await acao.click({ trial: true })
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+}
+
+// Posição e tamanho da ação de encerramento nas pranchas de 1440 px.
+// A proposta da Faísca não tem uma prancha própria de encerramento.
+const ACOES_FIM = {
+  explorador: [978, 212, 386, 70],
+  construtor: [1098, 206, 272, 62],
+  inventor: [1128, 179, 248, 58],
+  arquiteto: [1147, 164, 231, 52],
+  visionario: [1150, 155, 231, 52],
+  realizador: [1153, 146, 231, 52],
+}
+
+const conferirRetorno =
+  (estado, abrir = false) =>
+  async (page) => {
+    await menuDaOficina(page)
+    await page.evaluate(() => document.fonts.ready)
+    const faixa = new URL(page.url()).searchParams.get('faixa')
+    const corpo = page.locator('.kz-sala__corpo')
+    assert.equal(await corpo.getAttribute('data-revisao'), estado)
+    assert.equal(await corpo.locator('.sz-lesson-nav').count(), 0)
+    const nome =
+      estado === 'gravacao'
+        ? 'Abrir o projeto'
+        : ['faisca', 'explorador'].includes(faixa)
+          ? 'Abrir o jogo do encontro'
+          : 'Continuar criando'
+    const botao = page.getByRole('button', { name: nome, exact: true })
+    await botao.waitFor()
+    if (estado === 'gravacao') {
+      const [video, partes] = await corpo
+        .locator('.kz-gravacao > .kz-carta')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
+      if ((await corpo.boundingBox()).width >= 736) {
+        assert.ok(video.right < partes.left && Math.abs(video.top - partes.top) <= 1)
+      } else {
+        assert.ok(video.bottom < partes.top)
+      }
+    } else if (page.viewportSize().width === 1440 && ACOES_FIM[faixa]) {
+      const { x, y, width, height } = await botao.boundingBox()
+      assert.deepEqual([x, y, width, height].map(Math.round), ACOES_FIM[faixa])
+    }
+    if (!abrir) return
+    await botao.click()
+    await corpo.locator('.sz-lesson-nav').waitFor()
+    await page.getByRole('button', { name: 'Próxima parte' }).first().click()
+    await page.locator('#lesson-block-texto-chave').waitFor()
+  }
+
 const ROTEIRO = [
+  ['agenda', 'proposta', 'OficinasProposta', conferirDestaque],
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
   [
@@ -184,7 +318,12 @@ const ROTEIRO = [
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
-  ['sala', 'aberta', 'OficinaPreparar', depois(esperar('Tudo pronto para entrar?'), menuDaOficina)],
+  [
+    'sala',
+    'aberta',
+    'OficinaPreparar',
+    depois(esperar('Tudo pronto para entrar?'), conferirPreparacao),
+  ],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
@@ -253,9 +392,26 @@ const ROTEIRO = [
     'sala',
     'terminou',
     'OficinaFim',
-    depois(esperar('O encontro terminou. Que criação!'), menuDaOficina),
+    depois(esperar('O encontro terminou. Que criação!'), conferirRetorno('fim')),
   ],
-  ['sala', 'gravacao', 'OficinaGravacao', depois(esperar('As partes'), menuDaOficina)],
+  [
+    'sala',
+    'gravacao',
+    'OficinaGravacao',
+    depois(esperar('As partes'), conferirRetorno('gravacao')),
+  ],
+  [
+    'sala',
+    'terminou',
+    'OficinaVoltarProjeto',
+    depois(esperar('O encontro terminou. Que criação!'), conferirRetorno('fim', true)),
+  ],
+  [
+    'sala',
+    'gravacao',
+    'OficinaReverProjeto',
+    depois(esperar('As partes'), conferirRetorno('gravacao', true)),
+  ],
   ['sala', 'cancelada', 'OficinaCancelada', esperar('Este encontro foi cancelado')],
   ['sala', 'venceu', 'OficinaVenceu', esperar('O prazo deste encontro terminou')],
   ['projeto', 'criando', 'ProjetoCriando', esperar('Guardar')],
@@ -277,10 +433,17 @@ await runKidsComponentBrowser(
     sessionId: '33333333-3333-4333-8333-333333333333',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
-  (navegador) =>
-    percorrerTelas(
+  async (navegador) => {
+    await navegador.page.route('**/gravacao.mp4', (route) =>
+      route.fulfill({
+        path: fileURLToPath(new URL('../e2e-scenes/fixtures/video.webm', import.meta.url)),
+        contentType: 'video/webm',
+      }),
+    )
+    await percorrerTelas(
       navegador,
       FAIXAS.flatMap((faixa) => ROTEIRO.map((roteiro) => [faixa, ...roteiro])),
-    ),
+    )
+  },
 )
 console.log('As oficinas conferidas no navegador.')

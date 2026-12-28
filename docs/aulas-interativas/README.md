@@ -21,7 +21,7 @@ arquivados/             cursos do processo anterior
 | --- | --- |
 | [Faísca](faisca/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](faisca/criacao-de-jogos/README.md) |
 | [Explorador](explorador/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](explorador/criacao-de-jogos/README.md) |
-| [Construtor](construtor/README.md) | Computação, Matemática olímpica, Educação financeira e os cursos de jogos (Nave Contra Asteroides, Patrulha Espacial, O Jogo do Meu Jeito e outros) |
+| [Construtor](construtor/README.md) | Computação, Matemática olímpica e Educação financeira. [Jogos arquivados](arquivados/README.md#os-cursos-que-estavam-no-construtor) |
 | [Inventor](inventor/README.md) | Computação, Matemática olímpica, Educação financeira e Corre, Dino! |
 | [Arquiteto](arquiteto/README.md) | Computação, Matemática olímpica e Educação financeira |
 | [Visionário](visionario/README.md) | Computação, Matemática olímpica e Educação financeira |
@@ -37,11 +37,11 @@ Curso novo entra na pasta da faixa dele; nada fica solto aqui. O que serve a vá
 | Cadê Todo Mundo? | 3 | [Abrir](arquivados/cade-todo-mundo/README.md) | [PDF](arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf) |
 | A Chave do Farol | 4 | [Abrir](arquivados/desafio-primeiro-jogo/README.md) | [PDF](arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf) |
 | A Ilha do Farol | 3 | [Abrir](arquivados/a-ilha-do-farol/README.md) | [PDF](arquivados/a-ilha-do-farol/passo-a-passo-do-projeto.pdf) |
-| Nave Contra Asteroides | 9 | [Abrir](construtor/nave-contra-asteroides/README.md) | [PDF](construtor/nave-contra-asteroides/passo-a-passo-do-projeto.pdf) |
-| Patrulha Espacial | 5 | [Abrir](construtor/patrulha-espacial/README.md) | [PDF](construtor/patrulha-espacial/passo-a-passo-do-projeto.pdf) |
-| A Estação de Reciclagem (missão do Construtor) | 2 | [Abrir](construtor/estacao-de-reciclagem/README.md) | [PDF](construtor/estacao-de-reciclagem/passo-a-passo-do-projeto.pdf) |
+| Nave Contra Asteroides (arquivo) | 9 | [Abrir](arquivados/nave-contra-asteroides/README.md) | [PDF](arquivados/nave-contra-asteroides/passo-a-passo-do-projeto.pdf) |
+| Patrulha Espacial (arquivo) | 5 | [Abrir](arquivados/patrulha-espacial/README.md) | [PDF](arquivados/patrulha-espacial/passo-a-passo-do-projeto.pdf) |
+| A Estação de Reciclagem (missão do Construtor) (arquivo) | 2 | [Abrir](arquivados/estacao-de-reciclagem/README.md) | [PDF](arquivados/estacao-de-reciclagem/passo-a-passo-do-projeto.pdf) |
 | Corre, Dino! | 13 | [Abrir](inventor/corre-dino/README.md) | [PDF](inventor/corre-dino/passo-a-passo-do-projeto.pdf) |
-| O Jogo do Meu Jeito | 8 | [Abrir](construtor/o-jogo-do-meu-jeito/README.md) | [PDF](construtor/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf) |
+| O Jogo do Meu Jeito (arquivo) | 8 | [Abrir](arquivados/o-jogo-do-meu-jeito/README.md) | [PDF](arquivados/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf) |
 | Transformando o vilão em aliado (para pais) | 7 | [Abrir](pais/transformando-o-vilao-em-aliado/README.md) | [Apostila](pais/transformando-o-vilao-em-aliado/apostila.pdf) |
 | Como ajudar seu filho autista a lidar com frustrações e evitar crises (para pais, bônus) | 5 | [Abrir](pais/como-ajudar-seu-filho-autista-nas-frustracoes/README.md) | [Apostila](pais/como-ajudar-seu-filho-autista-nas-frustracoes/apostila.pdf) |
 | Tecnologia para aprender a vida toda (para pais) | 8 | [Abrir](pais/tecnologia-para-aprender-a-vida-toda/README.md) | [Apostila](pais/tecnologia-para-aprender-a-vida-toda/apostila.pdf) |

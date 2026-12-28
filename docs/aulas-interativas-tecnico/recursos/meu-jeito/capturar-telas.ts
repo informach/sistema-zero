@@ -24,7 +24,7 @@ import { naveDeExemplo, pedraDeExemplo } from './desenhos'
 const root = resolve(import.meta.dir, '../../../..')
 const kids = resolve(root, 'packages/community-kids')
 const out = resolve(import.meta.dir, 'telas')
-const pasta = resolve(root, 'docs/aulas-interativas/construtor/o-jogo-do-meu-jeito')
+const pasta = resolve(root, 'docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito')
 
 /** O bloco `desenho` do manifesto da aula, com o desenho de exemplo no lugar do inicial. */
 function blocoDaAula(aula: string): unknown {

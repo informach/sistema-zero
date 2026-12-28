@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-2.md). V
 
 ## Clipe computacao-construtor-a02-p01 · A lista de músicas
 
-Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `van-da-expedicao`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `van-da-expedicao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,14 +17,14 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 5 | “Tira essa, que eu já enjoei dela!” | próximo | O Dedé fala, apontando a capinha do sol na telinha; a lista continua parada. | Dedé `falando` | lista | a vontade dele |
 | 6 | “todas subiram uma posição, e a lista ficou com três.” | detalhe | O cartão do sol sai pela lateral; os outros três sobem um lugar, e os números ao lado ficam 1, 2 e 3. | Helena `apontar-d` | números | mostrar a mudança |
 | 7 | “Mostre com os dedos.” | detalhe | A lista de três, parada; a capinha da estrela sem nenhum destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | nova posição |
-| 8 | “Isso, agora ela é a segunda.” | detalhe | A capinha da estrela ganha um contorno, e o número 2 ao lado dela pisca uma vez. | Helena `apresentar` | resto da lista | confirmar o aquecimento |
+| 8 | “Isso, agora ela é a segunda.” | detalhe | Depois da resposta, a capinha da estrela ganha um contorno. Dedé mostra dois dedos juntos, com a palma de frente, ao lado do número 2. | Helena `apresentar` | resto da lista | confirmar o aquecimento |
 | 9 | “a Debinha quer pôr a música dela bem no começo da lista.” | próximo | A Debinha segura um cartão de música novo, com a capinha de um passarinho, acima da lista; ele ainda não entrou. | Debinha `apresentar` | lista | mudar o caso |
 | 10 | “O que acontece com a posição de todas as outras,” | comparação | Um espaço vazio pulsa no alto da lista, acima da primeira música; nada se move. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | prever |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a telinha com a lista e o espaço vazio fica ao fundo. | Helena `apresentar` | lista | passar a vez |
+| 11 | “Entra uma música” | conjunto | A nova capa entra no alto. As três capas descem juntas e a contagem passa de três para quatro. | Helena `apresentar` | lista | conferir a previsão |
 
 **Voz do Dedé:** “Tira essa, que eu já enjoei dela!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** a lista de três músicas com o espaço vazio pulsando no alto e o cartão do passarinho fora dela; Helena em escuta.
+**Termina em:** A nova capa entra no alto. As três capas descem juntas e a contagem passa de três para quatro.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `van-da-expedicao`; objetos `van-da-expedicao`, `telinha-do-encosto`, `lista-de-musicas`, `capinhas-das-musicas`, `numeros-da-posicao`, `cartao-passarinho`.
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-padroes-que-se-repetem.ro
 
 ## Clipe video-11-ideia · Pular de bloco em bloco
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Do dezesseis até o dezoito, sobram quantas miçangas?” | detalhe | O trecho do 17 ao 18 pulsa na reta. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 6 | “Sobram duas.” | detalhe | Depois do 16 entram a azul, no 17, e a verde, no 18. | Debinha `comemorar` | blocos | mostrar o resultado |
 | 7 | “Olhe as outras verdes: lugares dois, seis, dez e catorze.” | detalhe | Os lugares 2, 6, 10, 14 e 18 acendem um a um; em cima de cada verde aparece “sobra 2”. | só a voz da Helena | as outras cores | nomear a ideia |
-| 8 | “Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.” | conjunto | A pulseira inteira, com o primeiro bloco contornado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Observe as quatro cores do bloco, na ordem, começando pela azul.” | conjunto | A pulseira inteira, com o primeiro bloco contornado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Vou ter que desenhar as dezoito miçangas, uma por uma?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -39,7 +39,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “É como a semana: ela termina no sétimo dia, e o oitavo dia já é o começo da outra.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: sete quadrinhos de calendário em fila, o sétimo acende; o oitavo aparece na linha de baixo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “A fila tem estrela, círculo e quadrado, sempre nessa ordem.” | conjunto | Visual do jogo: as nove primeiras figuras da fila, reticências e uma casa vazia com o 23; nenhum bloco marcado. | Helena `apontar-d` (atencao) | fila | apresentar o caso |
-| 9 | “Que figura fica na posição vinte e três?” | conjunto | A casa 23 pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Encontre o bloco que se repete. Qual figura vai ocupar a posição vinte e três?” | conjunto | A casa 23 pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a fila de estrela, círculo e quadrado do jogo, com a posição 23 vazia e o cartão do plano ao lado.
 
@@ -47,7 +47,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-11-conferir · Olho no engano: sobra zero não é o começo
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,10 +58,10 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Fecha.” | detalhe | O terceiro bloco se preenche na ordem: vermelho no 9, azul no 10, branco no 11 e preto no 12. | Debinha `surpresa` | os outros blocos | explicar o engano |
 | 6 | “O vermelho vem logo depois, no pote treze, que começa o bloco seguinte.” | detalhe | O pote vermelho sai da mão da Debinha e entra no lugar 13, com um arco tracejado até o 16. | só a voz da Helena | terceiro bloco | mostrar onde começa |
 | 7 | “Sobra zero quer dizer bloco completo.” | medio | O balão da Debinha some; os três blocos completos acendem juntos. | Helena `apresentar` (satisfeita); Debinha `comemorar` | prateleira | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha por que o pote doze é preto.” | medio | A cena parada na prateleira, com o 12 preto e o 13 vermelho. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que o pote doze é preto.” | medio | A cena parada na prateleira, com o 12 preto e o 13 vermelho. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Deu certinho, então volta para o começo: é vermelho!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste explica em voz alta.
+**Último quadro:** a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `sala-de-materiais`, objetos `pote-de-tinta`, `prateleira`, `arco-de-grupo`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

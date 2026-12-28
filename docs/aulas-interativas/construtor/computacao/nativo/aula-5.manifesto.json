@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "rega",
-                  "historia": "Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que ficam em fila na bancada. Para cada lanterna, ela faz sempre a mesma coisa: liga, olha a luz, decide e passa para a próxima. Se a luz está fraca, troca as pilhas; se está forte, deixa como está. Repare que tem uma decisão dentro de uma repetição: a repetição percorre a fila, e a decisão escolhe o que fazer com cada lanterna. A terceira lanterna acendeu bem forte. O que a Debinha faz com ela? Diga em voz alta. Nada, só passa para a próxima: pilha boa não se troca. Agora pense: quando a Debinha pode parar de conferir? Guarde essa ideia, porque daqui a pouco é você quem vai programar o robô que rega os vasos da estação.",
+                  "historia": "Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que ficam em fila na bancada. Para cada lanterna, ela faz sempre a mesma coisa: liga, olha a luz, decide e passa para a próxima. Se a luz está fraca, troca as pilhas; se está forte, deixa como está. Repare que tem uma decisão dentro de uma repetição: a repetição percorre a fila, e a decisão escolhe o que fazer com cada lanterna. A terceira lanterna acendeu bem forte. O que a Debinha faz com ela? Pense na resposta. Nada, só passa para a próxima: pilha boa não se troca. Agora pense: quando a Debinha pode parar de conferir? Só depois de conferir todas, até a última lanterna.",
                   "titulo": "As lanternas da trilha",
                   "quadro": "Vasos 1 e 3 secos • Vaso 2 úmido",
                   "grupos": [

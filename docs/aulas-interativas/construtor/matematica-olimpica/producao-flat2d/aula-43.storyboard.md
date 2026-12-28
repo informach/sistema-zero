@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/43-ler-tabelas-e-graficos.ro
 
 ## Clipe video-43-ideia · Título, linha e coluna
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mirante-dos-passaros` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mirante-dos-passaros` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-43-ideia-1 · Gráficos de figuras e de colunas
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-com-mudas` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-com-mudas` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Os mesmos números cabem num gráfico de colunas.” | comparacao | Ao lado, um gráfico de colunas com 30, 70 e 50; uma linha tracejada vai do alto da coluna de julho até o 70. | só a voz da Helena | gráfico de figuras | mostrar as colunas |
 | 6 | “Dá para dizer que julho teve mais árvores.” | conjunto | Um visto ao lado de “Julho teve mais”; um ponto de interrogação ao lado de “Por quê?”. | Helena `apresentar` (satisfeita); Debinha `repouso` | gráficos | dizer só o que os dados mostram |
 | 7 | “Agora é a sua vez, com uma tabela.” | medio (fusao) | Fusão para o palco do jogo da aula 43; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar o número”, “Comparar os meses”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos o quarto ano leu em maio?” | conjunto | Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Quantos livros a turma leu nesse mês?” | conjunto | Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a tabela de livros lidos do jogo, com nenhum número marcado, e o cartão do plano ao lado.
 
@@ -43,7 +43,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-43-conferir · Olho no engano: a figura que vale mais de um
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`, Debinha criança `debinha-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -54,10 +54,10 @@ Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “A legenda!” | detalhe | A legenda cresce e ganha contorno: uma bolinha = 3 gols. | Debinha `surpresa` | bolinhas | explicar o engano |
 | 6 | “Então o time azul fez seis vezes três, dezoito gols.” | detalhe | Cada bolinha azul se abre em três; ao lado, 6 × 3 = 18; as cinco bolinhas verdes também se abrem em três, e aparece 5 × 3 = 15. | só a voz da Helena | legenda | contar junto |
 | 7 | “Num gráfico de figuras, a legenda vem primeiro.” | medio | O 18 fica ao lado do time azul; Debinha faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `comemorar` | painel | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha por que seis bolinhas não são seis gols.” | medio | A cena parada no gráfico, com a legenda acesa e o 18. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que seis bolinhas não são seis gols.” | medio | A cena parada no gráfico, com a legenda acesa e o 18. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Seis bolinhas: o time azul fez seis gols!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste explica em voz alta.
+**Último quadro:** o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quadra-da-escola`, objetos `grafico-de-figuras`, `bolinha`, `legenda`, `numeral-grande`. O que falta desenhar está no [README](README.md).

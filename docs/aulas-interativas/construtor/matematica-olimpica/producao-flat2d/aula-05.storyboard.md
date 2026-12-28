@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-contar-pares-sem-esquecer
 
 ## Clipe video-5-ideia · Cada linha encontra cada coluna
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `cantina-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `cantina-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-5-ideia-1 · Contar todos e tirar o proibido
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Os dois acharam onze.” | conjunto | Dedé e Debinha comparam a lista e a tabela; Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | cartões | nomear a ideia |
 | 7 | “Agora é a sua vez, com símbolos e molduras.” | medio (fusao) | Fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os pares”, “Tirar o proibido”, “Contar”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “São dois símbolos, a estrela e a lua, e cinco molduras.” | conjunto | Visual do jogo: a tabela vazia com a estrela e a lua nas linhas, o círculo, o quadrado, o triângulo, o losango e o hexágono nas colunas, e o cadeado numa casa. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
-| 9 | “Quantos pares cabem na tabela toda?” | conjunto | Nenhuma casa se preenche. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Teste cada símbolo com cada moldura. Sem contar a casa do cadeado, quantos pares valem?” | conjunto | Nenhuma casa se preenche. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a tabela vazia do jogo, com a estrela e a lua nas linhas, as cinco molduras nas colunas e o cadeado numa casa, e o cartão do plano ao lado.
 
@@ -44,7 +44,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-conferir · Olho no engano: contar os itens em vez dos pares
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pizzaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pizzaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,10 +55,10 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não são.” | detalhe | Os sete itens do cardápio ganham contorno; depois um sabor se liga a uma borda e vira uma pizza. | só a voz da Helena | cardápio | explicar o engano |
 | 6 | “Na tabela, cada sabor faz três pizzas, uma com cada borda: três, seis, nove, doze.” | detalhe | Uma tabela de 4 linhas e 3 colunas se enche linha a linha, com 3, 6, 9 e 12. | só a voz da Helena | tabela | contar junto |
 | 7 | “Então, para contar pares, pense nas casas da tabela, e não nos itens soltos.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | tabela | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, por que quatro mais três não conta as pizzas.” | medio | A cena parada na tabela cheia, com o 12. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que quatro mais três não conta as pizzas.” | medio | A cena parada na tabela cheia, com o 12. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Oba, dá para pedir sete brotinhos diferentes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a tabela de quatro sabores por três bordas cheia, com o 12, enquanto quem assiste explica em voz alta.
+**Último quadro:** a tabela de quatro sabores por três bordas cheia, com o 12, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `pizzaria`, objetos `cardapio-da-pizzaria`, `pizza-brotinho`, `borda`, `tabela-de-pares`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).

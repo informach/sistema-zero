@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/39-como-saber-que-nao-existe
 
 ## Clipe video-39-ideia · Olhar todas as escolhas
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “É assim que ela sabe quando parar: a lista acabou quando os retângulos começam a se repetir virados.” | conjunto | A tabela da Debinha fecha com um visto: 1 por 15 e 3 por 5; os dois comemoram. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | tabela | nomear a ideia |
 | 7 | “Agora é a sua vez, com quadradinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 39; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o perímetro”, “Escolher o menor”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “São doze quadradinhos, e o retângulo de uma linha de doze já está na lista.” | conjunto | Visual do jogo: doze quadradinhos numa linha só e a lista com um retângulo, 1 por 12. | Helena `apontar-d` (atencao) | quadradinhos | apresentar o caso |
-| 9 | “Quais retângulos faltam, e qual deles tem o menor perímetro?” | conjunto | Nenhum retângulo novo entra na lista. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?” | conjunto | Nenhum retângulo novo entra na lista. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** os doze quadradinhos do jogo soltos e a tabela só com a linha de uma linha de doze, com o cartão do plano ao lado.
 
@@ -48,7 +48,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-39-conferir · Olho no engano: parar cedo demais
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `ginasio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `ginasio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,10 +59,10 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Ainda não.” | superior | Com 5 linhas, uma placa fica pendurada e o formato fica tracejado; as placas se arrumam em 6 por 6. | só a voz da Helena | lista | explicar o engano |
 | 6 | “Seis, mais seis, mais seis, mais seis: vinte e quatro metros.” | superior | A fita dá a volta no quadrado de 6 por 6, com 6, 12, 18 e 24; o 24 entra na lista, embaixo do 26. | Debinha `surpresa` | lista | contar junto |
 | 7 | “Depois do seis por seis, o próximo que fecha é o nove por quatro, que é o quatro por nove virado.” | detalhe | O 9 por 4 aparece, gira e cai em cima do 4 por 9; a lista fecha com um visto e o 24 ganha contorno. | Debinha `comemorar` | lista | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha como dá para saber que a lista acabou.” | medio | A cena parada no tatame de seis por seis, com a lista completa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha como dá para saber que a lista acabou.” | medio | A cena parada no tatame de seis por seis, com a lista completa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Vinte e seis metros! Esse já é o menor!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste explica em voz alta.
+**Último quadro:** o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `ginasio`, objetos `placa-de-tatame`, `rolo-de-fita`, `tabela-de-escolhas`, `numeral-grande`. O que falta desenhar está no [README](README.md).

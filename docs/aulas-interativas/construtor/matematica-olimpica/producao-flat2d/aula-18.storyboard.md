@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/18-fracoes-com-o-mesmo-valor
 
 ## Clipe video-18-ideia · O mesmo pedaço, com outros nomes
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-piquenique` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-piquenique` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-18-ideia-1 · Cortar igual para comparar
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-ciclista`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-ciclista`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-18-conferir · Olho no engano: mais um em cima e mais um embaixo
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -53,10 +53,10 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Olhe a linha do meio.” | comparacao | Uma linha tracejada desce pelo meio dos dois painéis: o azul termina na linha; o rosa termina antes dela. | Dedé `surpresa` | painéis | conferir |
 | 6 | “Então não: o Dedé pintou mais.” | detalhe | O pedacinho azul que passa do rosa pulsa; ao lado, 2/5 e 3/6 com o sinal de diferente. | só a voz da Helena | painéis | explicar o engano |
 | 7 | “Para mudar só o nome, corte cada parte em pedaços iguais.” | detalhe | O painel da Debinha: cada quinto se corta ao meio; 10 partes, 4 pintadas; 2/5 = 4/10, e a parte rosa termina no mesmo lugar. | Helena `apresentar` (satisfeita) | painel do Dedé | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.” | medio | A cena parada nos dois painéis com a linha do meio. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que dois quintos e três sextos não são iguais.” | medio | A cena parada nos dois painéis com a linha do meio. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Mexi igual nos dois: continua a mesma quantidade!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste explica em voz alta.
+**Último quadro:** os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `muro-do-patio`, objetos `painel-do-muro`, `pincel`, `linha-do-meio`, `fracao-escrita`. O que falta desenhar está no [README](README.md).

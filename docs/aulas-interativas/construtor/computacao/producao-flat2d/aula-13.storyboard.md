@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-13.md). 
 
 ## Clipe computacao-construtor-a13-p01 · O acampamento sem tomada
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `clareira-do-acampamento`
+Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `clareira-do-acampamento`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,11 +18,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 6 | “O caderno:” | detalhe | O cartão do caderno ganha um visto; a Debinha anota com uma lanterna de cabeça. | Helena `comemorar`; Debinha `apresentar` | outros cartões | confirmar o aquecimento |
 | 7 | “não existe uma ferramenta melhor para tudo.” | médio da professora | Ao lado da Helena, três ícones de condição: sinal, bateria e uma pessoa que vai ler depois. | Helena `apresentar` | clareira | nomear a ideia |
 | 8 | “Qual jeito serve melhor? Por quê?” | comparação | Os três cartões de novo, agora com o sinal cheio e a bateria cheia, e ao longe um prédio da cidade com uma tela; nada é marcado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | escolher noutra condição |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a clareira ao fundo. | Helena `apresentar` | clareira | passar a vez |
+| 9 | “O formulário envia as notas na hora, se houver conexão.” | conjunto | A anotação enviada pela escola aparece na tela da coordenação. Helena confere as duas telas. | Helena `apresentar` | clareira | conferir a previsão |
 
 **Voz da Debinha:** “Ah, não, a bateria do tablet acabou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** os três cartões de ferramenta, sem marca, com o sinal e a bateria cheios; Helena em escuta.
+**Termina em:** A anotação enviada pela escola aparece na tela da coordenação. Helena confere as duas telas.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `clareira-do-acampamento`; objetos `barracas`, `lanternas`, `tres-ferramentas`, `caderno-de-campo`, `tablet-sem-bateria`, `icone-de-sinal`, `icones-das-condicoes`, `predio-da-cidade`.
 
@@ -38,7 +38,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 4 | “um documento compartilhado:” | superior | As três casas se ligam por linhas a um único documento no meio do mapa; três cursores de cores e formas diferentes escrevem nele ao mesmo tempo. | Helena `apresentar` | casas | nomear a ideia |
 | 5 | “Deixa todo mundo mexer, assim fica mais rápido!” | próximo | O Zappy fala, pousado no documento, com um lápis gigante debaixo da asa; os cursores param. | Zappy `falando`; Debinha `pensar` | documento | o engano comum |
 | 6 | “quem edita, quem só vê e quem nem abre.” | detalhe | Três ícones acendem um por vez: um lápis, um olho e um cadeado fechado. | Helena `contar-dedos` | documento | permissões |
-| 7 | “Que permissão você daria para ela? Diga em voz alta.” | comparação | Os três ícones ao lado de um ícone de professora com prancheta; nada se liga. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher a permissão |
+| 7 | “Que permissão você daria para ela? Pense na resposta.” | comparação | Os três ícones ao lado de um ícone de professora com prancheta; nada se liga. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher a permissão |
 | 8 | “Só para ver.” | detalhe | O olho se liga ao ícone da professora. | Helena `apresentar` | lápis e cadeado | confirmar o aquecimento |
 | 9 | “E para quem não faz parte da peça,” | superior | O mapa da cidade com outras casas em volta, apagadas; o documento no meio, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o acesso |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o vale sem sinal com o caderno e o tablet, e o mapa da reserva entre duas salas, parados. | Helena `apresentar` | vale e mapa | passar a vez |

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/45-fazer-uma-pesquisa-e-cont
 
 ## Clipe video-45-ideia · A pergunta e as respostas
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Agora, a conclusão.” | detalhe | O cartaz se escreve: “Dos 22 colegas da turma, 9 vêm de ônibus”; o 22 e o 9 acendem. | só a voz da Helena | gráfico | escrever a conclusão |
 | 7 | “Repare: a conclusão diz quem respondeu e o que os números mostram.” | detalhe | No cartaz, “22 colegas da turma” ganha um contorno, e “9 vêm de ônibus”, outro. | só a voz da Helena | gráfico | nomear as partes |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Contar as respostas”, “Achar o total”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quantos votos teve cada sabor?” | conjunto | Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Qual é o total de cada sabor?” | conjunto | Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Eu faço um gráfico de linha para tudo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -47,7 +47,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-45-conferir · Olho no engano: uma turma não é o Brasil inteiro
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 3 | “A pesquisa dela mostrou isso?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | prever |
 | 4 | “Não mostrou.” | detalhe | Um mapa do Brasil cheio de pontinhos; um pontinho só acende, com a palavra turma. | Debinha `surpresa` | cartaz | explicar o engano |
 | 5 | “A frase certa fala só de quem respondeu: na minha turma, o bicho preferido é o cachorro.” | detalhe | O cartaz muda para “Na minha turma, o bicho preferido é o cachorro.” | Debinha `comemorar` | mapa | corrigir a frase |
-| 6 | “Diga em voz alta para a Debinha por que a turma dela não responde pelo Brasil inteiro.” | conjunto | O cartaz corrigido e o mapa com o pontinho aceso. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 6 | “Pense em como explicar para a Debinha por que a turma dela não responde pelo Brasil inteiro.” | conjunto | O cartaz corrigido e o mapa com o pontinho aceso. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 | 7 | “Porque só vinte e quatro pessoas responderam.” | conjunto | O mapa e o cartaz saem; atrás dos três, um caminho com quarenta e cinco pontos se acende, do primeiro ao último. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | personagens | fechar a ideia e o curso |
 | 8 | “Você fez contas grandes, mediu, comparou, achou o engano e explicou o porquê.” | medio | Helena à frente; no caminho, acendem os desenhos de uma conta, uma régua, um gráfico e uma lupa. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | caminho | celebrar o caminho |
 | 9 | “Levante os braços e comemore com a gente!” | conjunto | Os três comemoram com os braços para cima, com o caminho aceso atrás. **pausa de 3 s** | Helena `comemorar` (satisfeita); Dedé `maos-ao-alto`; Debinha `maos-ao-alto` | caminho | comemorar |

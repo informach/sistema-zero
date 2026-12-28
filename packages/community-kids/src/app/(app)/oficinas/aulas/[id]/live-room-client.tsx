@@ -14,7 +14,10 @@ import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
-import { TELAS_DO_KIDS } from '@sistemazero/member-shell/components/live/kids/index'
+import {
+  TELAS_DO_KIDS,
+  useRevisaoDaOficina,
+} from '@sistemazero/member-shell/components/live/kids/index'
 import { LiveClassroom } from '@sistemazero/member-shell/components/live/live-classroom'
 import { LiveRoomOptionsProvider } from '@sistemazero/member-shell/components/live/live-room-options'
 import {
@@ -133,7 +136,7 @@ export function LiveRoomClient({
   )
   return (
     <LiveRoomOptionsProvider value={options}>
-      <div className="px-(--fx-margem)">
+      <div className="kz-oficina px-(--fx-margem)">
         <LiveClassroom
           sessionId={sessionId}
           renderLesson={renderLesson}
@@ -182,6 +185,7 @@ function KidsLiveLessonPlayer({
   reload(): void
   onSectionChange(posicao: { sectionId: string }): void
 }) {
+  const revisao = useRevisaoDaOficina()
   const { viewerId, viewerWatermark, voiceInput, lessonDraftsEnabled, helpRequests } = viewer
   // Junta os pedidos e espera a atividade ampliada fechar; aqui atualizar é RELER a aula.
   const refreshLesson = useLessonRefresh(reload)
@@ -309,6 +313,12 @@ function KidsLiveLessonPlayer({
       schoolOriginCreationSource,
     ],
   )
+  // O player fornece a marca d'água, mesmo quando só a gravação está visível.
+  if (revisao?.resumo) {
+    return revisao.resumo === 'gravacao' ? (
+      <LessonPlayerProvider value={playerContext}>{slot.stage}</LessonPlayerProvider>
+    ) : null
+  }
   const completionAction = lesson.completed ? (
     <Selo tipo="feito" icone={Check}>
       Aula concluída

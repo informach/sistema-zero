@@ -5,7 +5,7 @@ Vozes: o Zappy entra na aula 36, clipe 1 (compara quilos com gramas), na 38, cli
 área), na 39, clipe 1 (quer a fila comprida) e na 40, clipe 1 (o caso de que a regra não fala). No “Olho no engano”,
 quem erra diz o engano com a própria voz: Debinha (aulas 36 e 39) e Dedé (37, 38 e 40).
 """
-from . import B, C, D, F, H, J, N, V, X, Z, Zp
+from . import B, C, D, F, H, J, N, V, Z, Zp
 
 FIGURINOS = {
     'debinha-danca': ('Debinha', 'Collant rosa com saia de tule curta, legging azul-marinho, sapatilha rosa e uma tiara de estrelinhas', '**falta**'),
@@ -34,7 +34,7 @@ AULAS = {
   clipes=[
    C('Tudo na mesma unidade', [H, D, Zp], 'quarto-do-dede', {D: 'dede-passeio'},
      ['mochila', 'etiqueta-de-limite', 'balanca-digital', 'pacote-de-um-quilo', 'pacotinho-de-cem-gramas', 'cartaz-de-unidades', 'garrafa-de-um-litro', 'regua'],
-     'a mochila na balança, com a etiqueta de 5.000 g e o visor de 4.200 g, enquanto quem assiste explica em voz alta', [
+     'a mochila na balança, com a etiqueta de 5.000 g e o visor de 4.200 g, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé vai acampar, e a mochila dele pode pesar no máximo cinco quilos.', 'conjunto', 'Quarto do Dedé; ele de boné enche uma mochila sobre a cama; uma etiqueta com 5 kg pendurada na alça. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'mochila', 'situar', 'aparecer', 'cena'),
     F('e', 'Ele pôs a mochila na balança, e o visor mostrou quatro mil e duzentos gramas.', 'detalhe', 'Uma balança digital com a mochila em cima e o visor 4.200 g.', '', 'mochila', 'apresentar os dados', 'aparecer', 'visor'),
     Z('Quatro mil e duzentos é muito mais que cinco, então passou?', 'comparacao', 'O Zappy aparece no canto do quarto, longe da etiqueta e do visor, e fala.', '', 'etiqueta e visor', 'tentar o engano comum'),
@@ -42,8 +42,7 @@ AULAS = {
     F('e', 'Assim não dá para saber: um número está em quilos, e o outro, em gramas. Antes de comparar, ponha tudo na mesma unidade: um quilo são mil gramas.', 'detalhe', 'Um quadro: um pacote de 1 kg de um lado, dez pacotinhos de 100 g do outro e um sinal de igual entre eles.', '', 'etiqueta e visor', 'nomear a ideia', 'comparar', 'quadro-unidade'),
     F('n', 'Então cinco quilos são cinco mil gramas. Quatro mil e duzentos é menos que cinco mil: a mochila não passou.', 'detalhe', 'A etiqueta 5 kg vira 5.000 g, ao lado do visor 4.200 g.', 'd:comemorar', 'visor', 'comparar', 'troca-estado', 'etiqueta'),
     F('e', 'Com as outras medidas é igual. Um litro são mil mililitros. Um quilômetro são mil metros. Um metro são cem centímetros, e um centímetro são dez milímetros.', 'detalhe', 'Um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1.000 mL; uma estradinha com 1 km = 1.000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm.', '', 'cartaz', 'levar a ideia a outros casos', 'aparecer', 'cartaz'),
-    F('u', 'Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.', 'conjunto', 'Volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'etiqueta', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Pense em como explicar para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.', 'conjunto', 'Volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'etiqueta', pausa=3),
    ]),
    C('Completar até o limite', [H, D, B], 'hortifruti', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['cesta-de-vime', 'fruta', 'balanca-digital', 'conta-armada', 'barra-em-escala', 'cartao-do-plano', 'caixa-do-jogo', 'regua-da-balanca'],
@@ -55,12 +54,11 @@ AULAS = {
     F('p', 'Os dois acharam quinhentos e cinquenta gramas. Completar até o limite dá o mesmo que tirar.', 'comparacao', 'O 550 aparece ao lado da conta e ao lado da barra, ao mesmo tempo.', '', 'as duas estratégias', 'nomear a ideia', 'comparar', 'totais'),
     F('e', 'E veja se a medida faz sentido: uma maçã tem perto de cento e cinquenta gramas. Então ainda cabem umas três maçãs, e não trinta.', 'detalhe', 'Uma maçã na balança, com 150 g; ao lado da barra, três maçãs preenchem quase todo o pedaço de 550.', '', 'barra', 'conferir', 'comparar', 'macas'),
     F('u', 'Agora é a sua vez, com uma caixa. O plano tem três passos: tudo em gramas, completar até o limite e ver quanto falta.', 'medio', 'Fusão para o palco do jogo da aula 36; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em gramas”, “Completar até o limite”, “Quanto falta”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?', 'conjunto', 'Visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5.650 g; nenhum peso a mais.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'caixa-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?', 'conjunto', 'Visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5.650 g; nenhum peso a mais.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'caixa-do-jogo', pausa=3),
    ]),
    C('Olho no engano: o quilo que sumiu', [H, B], 'clinica-veterinaria', {B: 'debinha-casa'},
      ['gatinho', 'balanca-digital', 'ficha-do-gatinho', 'maca', 'pacote-de-um-quilo', 'casas-com-nome', 'numeral-grande'],
-     'a ficha do gatinho com 1.050 g, com o zero da centena pulsando, enquanto quem assiste explica em voz alta', [
+     'a ficha do gatinho com 1.050 g, com o zero da centena pulsando, enquanto quem assiste pensa na explicação', [
     F('w', 'A Debinha levou o gatinho dela ao veterinário. A balança mostrou um quilo e cinquenta gramas.', 'conjunto', 'Consultório; um gatinho sentado na balança de mesa, com o visor 1 kg 50 g; Debinha ao lado, com um tablet na mão. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'balança', 'situar', 'aparecer', 'cena'),
     F('t', 'Na ficha era preciso escrever tudo em gramas. Ela juntou o um com o cinquenta.', 'detalhe', 'A ficha do gatinho na tela do tablet; o 1 e o 50 se aproximam e viram 150 g.', 'b:pensar', 'visor', 'mostrar o engano', 'aparecer', 'ficha'),
     V('b', 'Pronto: ele pesa cento e cinquenta gramas!', 'conjunto', 'Debinha fala e mostra a ficha com 150 g; nada mais se mexe.', '', 'gatinho', 'mostrar o engano'),
@@ -68,8 +66,7 @@ AULAS = {
     F('r', 'Não faz. Cento e cinquenta gramas é o peso de uma maçã, e o gatinho é bem mais pesado que uma maçã.', 'comparacao', 'Uma balança de dois pratos: a maçã num lado, lá em cima, e o gatinho no outro, embaixo.', 'b:surpresa', 'gatinho', 'conferir se faz sentido', 'comparar', 'maca-e-gatinho'),
     F('e', 'Ela esqueceu o quilo. Um quilo já são mil gramas. Mil mais cinquenta: mil e cinquenta gramas.', 'detalhe', 'O pacote de 1 kg vira 1.000 g e se junta com 50 g; o número entra nas casas: 1.050.', '', 'visor', 'explicar o engano', 'separar-juntar', 'casas'),
     F('p', 'E o zero fica ali, guardando a casa das centenas, porque, fora os mil, não há nenhuma centena.', 'detalhe', 'O 0 da centena ganha contorno; a ficha passa a mostrar 1.050 g, e a Debinha sorri.', 'b:comemorar', 'casas', 'nomear a ideia', 'contorno', 'casa-das-centenas'),
-    F('u', 'Explique em voz alta para a Debinha onde estava o engano dela.', 'medio', 'A cena parada na ficha com 1.050 g.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='ficha', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha onde estava o engano dela.', 'medio', 'A cena parada na ficha com 1.050 g.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='ficha', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 37. Área: quantos quadradinhos cobrem
@@ -92,7 +89,6 @@ AULAS = {
     F('e', 'Dois. É que duas metades de quadradinho valem um inteiro.', 'detalhe', 'As duas metades de uma torre se juntam num quadradinho; as da outra fazem o mesmo; aparece o 2.', '', 'parede', 'juntar as metades', 'separar-juntar', 'metades'),
     F('p', 'Vinte da parede e dois das torres: o castelo tem área de vinte e dois quadradinhos.', 'conjunto', 'O castelo fica todo coberto; 20 + 2 = 22 ao lado; Dedé comemora.', 'h:apresentar/satisfeita d:comemorar', 'mural', 'mostrar o resultado', 'aparecer', 'total'),
     F('u', 'Junte as palmas das mãos com o Dedé, como duas metades que viram um inteiro.', 'conjunto', 'Dedé com as palmas juntas; ao lado dele, duas metades formando um quadradinho.', 'h:escuta/atencao d:palma', 'tudo', 'passar a vez', alvo='metades', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Primeiro o todo, depois o pedaço', [H, D, B], 'patio-da-escola', {D: 'dede-escola', B: 'debinha-arte'},
      ['muro-quadriculado', 'janela', 'lata-de-tinta', 'cartao-do-plano', 'retangulo-do-jogo', 'pedaco-do-jogo'],
@@ -106,11 +102,10 @@ AULAS = {
     F('u', 'Agora é a sua vez. O plano tem três passos: a área toda, tirar o pedaço e ver o que sobra.', 'medio', 'Fusão para o palco do jogo da aula 37; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('e', 'O retângulo tem cinco linhas de sete, e um pedaço de três por dois vai sair do canto.', 'conjunto', 'Visual do jogo: o retângulo de 5 linhas de 7 com o pedaço de 3 por 2 marcado no canto de cima, ainda no lugar.', 'h:apontar-d/atencao', 'retângulo', 'apresentar o caso', 'aparecer', 'retangulo-do-jogo'),
     F('c', 'Primeiro passo: quantos quadradinhos tem o retângulo todo?', 'conjunto', 'Nenhum número aparece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'retangulo-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: somar os lados não dá a área', [H, D], 'horta-da-escola', {D: 'dede-horta'},
      ['canteiro-quadriculado', 'muda', 'balao-de-pensamento', 'numeral-grande'],
-     'o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste explica em voz alta', [
+     'o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste pensa na explicação', [
     F('w', 'Na horta da escola, o canteiro do Dedé é dividido em quadradinhos, e em cada quadradinho vai uma muda. São três linhas de oito.', 'conjunto', 'Horta da escola; Dedé de chapéu de palha e luvas ao lado de um canteiro em grade de três linhas de 8. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'canteiro', 'situar', 'aparecer', 'cena'),
     F('t', 'Para saber quantas mudas pedir, o Dedé somou três mais oito.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 3 + 8 = 11.', 'd:pensar', 'canteiro', 'mostrar o engano', 'aparecer', 'balao'),
     V('d', 'Fácil, vou precisar de onze mudas!', 'conjunto', 'Dedé fala, com uma muda na mão; nada mais se mexe.', '', 'canteiro', 'mostrar o engano'),
@@ -118,8 +113,7 @@ AULAS = {
     F('r', 'Não dão. Três e oito são o tamanho de dois lados do canteiro. A área pergunta outra coisa: quantos quadradinhos cabem por dentro.', 'detalhe', 'Um lado de 3 e um lado de 8 ganham contorno na borda; depois o contorno some e o dentro do canteiro ganha um preenchimento leve.', '', 'canteiro', 'explicar o engano', 'contorno', 'borda'),
     F('n', 'São três linhas de oito: oito, dezesseis, vinte e quatro. Ele precisa de vinte e quatro mudas.', 'detalhe', 'As linhas se enchem de mudas uma de cada vez, com 8, 16 e 24.', '', 'linhas cheias', 'contar junto', 'contar', 'linhas'),
     F('e', 'Então, para a área, junte linhas iguais, e não some os lados.', 'medio', 'O balão do Dedé some; ele faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'canteiro', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta para o Dedé por que onze mudas não enchem o canteiro.', 'medio', 'A cena parada no canteiro cheio, com o 24.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='canteiro', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que onze mudas não enchem o canteiro.', 'medio', 'A cena parada no canteiro cheio, com o 24.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='canteiro', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 38. Perímetro: a volta da figura
@@ -142,7 +136,6 @@ AULAS = {
     F('e', 'Cuidado com o degrau do L: ali são dois lados, um que desce e um que vai para o lado.', 'detalhe', 'Os dois lados do degrau, o de 3 que desce e o de 3 que vai para a direita, ganham contorno.', '', 'os outros lados', 'chamar a atenção', 'contorno', 'degrau'),
     F('e', 'É como a moldura de um quadro: ela passa pela beirada, e não pelo meio do desenho.', 'proximo', 'Desenho de 2 a 3 s: um quadro com um barquinho; a moldura acende em toda a volta, e o desenho de dentro fica apagado.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com o dedo no ar, desenhe a volta de um L, sem esquecer o degrau.', 'conjunto', 'Volta ao palco iluminado; a volta pulsa devagar.', 'h:escuta/atencao b:apontar-d', 'tudo', 'passar a vez', 'contorno', 'volta-do-palco', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('A mesma volta, áreas diferentes', [H, D, Zp], 'canteiro-da-praca', {D: 'dede-horta'},
      ['plaquinha-de-cerca', 'muda-de-flor', 'canteiro-quadriculado', 'cartao-do-plano', 'jardim-do-jogo'],
@@ -155,12 +148,11 @@ AULAS = {
     F('n', 'No comprido são seis. No de dois por cinco, dez. No de três por quatro, doze: é nele que cabe mais.', 'superior', 'Cada canteiro se enche de flores, um de cada vez, com 6, 10 e 12.', '', 'cercas', 'contar junto', 'contar', 'areas'),
     F('p', 'Olha só: dois canteiros podem ter a mesma volta e áreas diferentes. A cerca mede a beirada, e a terra enche o lado de dentro.', 'conjunto', 'Dedé olha o canteiro de três por quatro, o mais florido, com cara de surpresa.', 'h:apresentar/satisfeita d:surpresa', 'canteiros', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez, num jardim em L. O plano tem dois passos: dar a volta e somar os lados.', 'medio', 'Fusão para o palco do jogo da aula 38; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Dar a volta”, “Somar os lados”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'O jardim tem seis lados. Quantos metros tem a volta toda?', 'conjunto', 'Visual do jogo: o jardim em L na malha, com os seis lados apagados e o lugar do perímetro vazio.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'jardim-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?', 'conjunto', 'Visual do jogo: o jardim em L na malha, com os seis lados apagados e o lugar do perímetro vazio.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'jardim-do-jogo', pausa=3),
    ]),
    C('Olho no engano: contar os quadrados da beirada', [H, D], 'quintal-do-cachorro', {D: 'dede-casa'},
      ['cachorro-caramelo', 'casinha-de-cachorro', 'rolo-de-tela', 'piso-quadriculado', 'numeral-grande'],
-     'o cercado de cinco por três com os quatro lados acesos e o 16, enquanto quem assiste explica em voz alta', [
+     'o cercado de cinco por três com os quatro lados acesos e o 16, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé vai fazer um cercado para o cachorro dele. No piso do quintal, cada quadrado tem um metro, e o cercado vai ter cinco por três.', 'conjunto', 'Quintal; Dedé com um rolo de tela; no piso, um retângulo de 5 por 3 quadrados marcado em volta da casinha; o cachorro caramelo abana o rabo. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'piso', 'situar', 'aparecer', 'cena'),
     F('t', 'Para saber quanta tela comprar, ele contou os quadrados que ficam na beirada.', 'superior', 'Vista de cima: os quadrados da beirada do retângulo se pintam um a um, de 1 a 12.', '', 'retângulo', 'mostrar o engano', 'contar', 'quadrados-da-beirada'),
     V('d', 'Doze quadrados na beirada: doze metros de tela!', 'conjunto', 'Dedé fala, com o rolo de tela no ombro; nada mais se mexe.', '', 'piso', 'mostrar o engano'),
@@ -168,8 +160,7 @@ AULAS = {
     F('r', 'Não dão. Olhe o quadrado do canto: ele tem dois lados na volta, um em cima e um do lado, e o Dedé contou uma vez só.', 'detalhe', 'Um quadrado do canto em destaque, com dois dos seus lados acesos, 1 e 2.', '', 'os outros quadrados', 'explicar o engano', 'contorno', 'quadrado-do-canto'),
     F('n', 'A tela passa pelos lados. Cinco, mais três, mais cinco, mais três: dezesseis metros.', 'superior', 'A tela se estica pelos quatro lados, um de cada vez, com 5, 8, 13 e 16.', '', 'piso', 'contar junto', 'trajeto', 'lados'),
     F('p', 'São quatro cantos. Por isso faltavam quatro metros.', 'conjunto', 'Os quatro cantos piscam; o cachorro entra no cercado pronto e o Dedé comemora.', 'h:apresentar/satisfeita d:comemorar', 'cercado', 'mostrar o resultado', 'contorno', 'cantos'),
-    F('u', 'Explique em voz alta para o Dedé por que contar os quadrados da beirada não dá o perímetro.', 'medio', 'A cena parada no cercado, com os quatro lados acesos e o 16.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='lados', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que contar os quadrados da beirada não dá o perímetro.', 'medio', 'A cena parada no cercado, com os quatro lados acesos e o 16.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='lados', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 39. Como saber que não existe escolha melhor
@@ -193,7 +184,6 @@ AULAS = {
     F('p', 'A de três linhas ganha. E só dá para dizer que é o menor depois de olhar todas as escolhas.', 'detalhe', 'O 18 da coluna do perímetro ganha contorno; as outras linhas da tabela ficam mais claras.', '', 'tabela', 'nomear a ideia', 'contorno', 'menor-perimetro'),
     F('e', 'É como procurar uma chave perdida: você só diz que ela não está em casa depois de olhar em todos os cômodos.', 'proximo', 'Desenho de 2 a 3 s: a planta de uma casa com quatro cômodos; cada cômodo ganha um visto, um de cada vez.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre com as mãos, junto com o Dedé, a forma que gastou menos fita: a mais parecida com um quadrado.', 'conjunto', 'Volta ao mural, com as fotos em três linhas de seis e a fita em volta.', 'h:escuta/atencao d:apresentar', 'tudo', 'passar a vez', alvo='mural', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Quando a lista termina', [H, D, B], 'varanda-com-vasos', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['vasinho', 'prateleira', 'regador', 'tabela-de-escolhas', 'cartao-do-plano', 'quadradinho-do-jogo'],
@@ -206,12 +196,11 @@ AULAS = {
     F('p', 'É assim que ela sabe quando parar: a lista acabou quando os retângulos começam a se repetir virados.', 'conjunto', 'A tabela da Debinha fecha com um visto: 1 por 15 e 3 por 5; os dois comemoram.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'tabela', 'nomear a ideia', 'contorno', 'tabela-da-debinha'),
     F('u', 'Agora é a sua vez, com quadradinhos. O plano tem três passos: listar todos, medir o perímetro e escolher o menor.', 'medio', 'Fusão para o palco do jogo da aula 39; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o perímetro”, “Escolher o menor”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('e', 'São doze quadradinhos, e o retângulo de uma linha de doze já está na lista.', 'conjunto', 'Visual do jogo: doze quadradinhos numa linha só e a lista com um retângulo, 1 por 12.', 'h:apontar-d/atencao', 'quadradinhos', 'apresentar o caso', 'aparecer', 'quadradinhos-do-jogo'),
-    F('c', 'Quais retângulos faltam, e qual deles tem o menor perímetro?', 'conjunto', 'Nenhum retângulo novo entra na lista.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'lista-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?', 'conjunto', 'Nenhum retângulo novo entra na lista.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'lista-do-jogo', pausa=3),
    ]),
    C('Olho no engano: parar cedo demais', [H, B], 'ginasio', {B: 'debinha-educacao-fisica'},
      ['placa-de-tatame', 'rolo-de-fita', 'tabela-de-escolhas', 'numeral-grande'],
-     'o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste explica em voz alta', [
+     'o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste pensa na explicação', [
     F('w', 'No ginásio, a Debinha vai montar um tatame com trinta e seis placas quadradas de um metro e passar uma fita em toda a volta. Ela quer gastar pouca fita.', 'conjunto', 'Ginásio; Debinha de roupa de educação física ao lado de uma pilha de placas quadradas e de um rolo de fita. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'placas', 'situar', 'aparecer', 'cena'),
     F('e', 'Ela testou uma linha, duas, três e quatro. Com quatro linhas de nove, a volta caiu para vinte e seis metros.', 'superior', 'Uma lista cresce ao lado do chão: 1 por 36, 74; 2 por 18, 40; 3 por 12, 30; 4 por 9, 26.', 'b:pensar', 'placas', 'mostrar a lista pela metade', 'copiar', 'lista'),
     V('b', 'Vinte e seis metros! Esse já é o menor!', 'conjunto', 'Debinha fala, com o rolo de fita na mão; nada mais se mexe.', '', 'lista', 'mostrar o engano'),
@@ -219,8 +208,7 @@ AULAS = {
     F('r', 'Ainda não. Nenhum retângulo se repetiu virado, então pode faltar algum. Com cinco linhas, sobra placa. E com seis linhas de seis?', 'superior', 'Com 5 linhas, uma placa fica pendurada e o formato fica tracejado; as placas se arrumam em 6 por 6.', '', 'lista', 'explicar o engano', 'mover', 'placas'),
     F('n', 'Seis, mais seis, mais seis, mais seis: vinte e quatro metros. É menos ainda!', 'superior', 'A fita dá a volta no quadrado de 6 por 6, com 6, 12, 18 e 24; o 24 entra na lista, embaixo do 26.', 'b:surpresa', 'lista', 'contar junto', 'trajeto', 'volta-do-tatame'),
     F('p', 'Depois do seis por seis, o próximo que fecha é o nove por quatro, que é o quatro por nove virado. Agora sim, a lista acabou.', 'detalhe', 'O 9 por 4 aparece, gira e cai em cima do 4 por 9; a lista fecha com um visto e o 24 ganha contorno.', 'b:comemorar', 'lista', 'nomear a ideia', 'troca-estado', 'lista'),
-    F('u', 'Explique em voz alta para a Debinha como dá para saber que a lista acabou.', 'medio', 'A cena parada no tatame de seis por seis, com a lista completa ao lado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='lista', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha como dá para saber que a lista acabou.', 'medio', 'A cena parada no tatame de seis por seis, com a lista completa ao lado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='lista', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 40. Certezas, contraexemplos e o não
@@ -242,8 +230,7 @@ AULAS = {
     F('c', 'Boa pergunta, Zappy! Tem brilhante ou não tem?', 'conjunto', 'Dedé segura o pacote verde fechado; a placa da regra continua no alto.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='pacote-verde', pausa=3),
     F('e', 'Aí não dá para saber. A regra só fala dos azuis. Sobre os verdes ela não diz nada: pode ter, pode não ter.', 'detalhe', 'A placa ganha contorno só em volta do pacote azul; ao lado do pacote verde aparece um ponto de interrogação grande.', '', 'pacotes', 'mostrar o limite da regra', 'contorno', 'placa-da-regra'),
     F('e', 'É como o uniforme: se toda camiseta dele tem o escudo, qualquer uma que você pegar vai ter o escudo.', 'proximo', 'Desenho de 2 a 3 s: uma pilha de camisetas do uniforme, todas com o escudo; uma sai da pilha e o escudo dela acende.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
-    F('u', 'Diga em voz alta o que a placa garante sobre qualquer pacote azul.', 'conjunto', 'Volta aos dois pacotes, o azul e o verde, parados.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'pacote-azul', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Pense no que a placa garante sobre qualquer pacote azul.', 'conjunto', 'Volta aos dois pacotes, o azul e o verde, parados.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'pacote-azul', pausa=3, transicao='corte'),
    ]),
    C('Um contraexemplo derruba a frase', [H, D, B], 'biblioteca-da-escola', {D: 'dede-escola', B: 'debinha-escola'},
      ['livro-de-dinossauro', 'livro-de-planetas', 'etiqueta-verde', 'placa-da-regra'],
@@ -254,8 +241,7 @@ AULAS = {
     F('e', 'O Dedé foi procurar na estante e achou um livro de planetas com etiqueta verde.', 'detalhe', 'Um livro de planetas sai da estante com a etiqueta verde na lombada.', '', 'placa', 'procurar um caso', 'aparecer', 'livro-de-planetas'),
     F('p', 'Pronto: a frase virada caiu. Basta um exemplo que não combina para derrubar a frase. Ele tem nome: contraexemplo.', 'detalhe', 'O balão com a frase virada tomba para o lado; embaixo do livro de planetas aparece a palavra contraexemplo.', 'b:surpresa d:comemorar', 'placa', 'nomear a ideia', 'troca-estado', 'balao'),
     F('e', 'E a regra da placa continua de pé: ela fala dos livros de dinossauro, e não diz que só eles podem ter etiqueta verde.', 'detalhe', 'A placa da regra ganha um visto; a seta vai do dinossauro para a etiqueta verde.', '', 'livros', 'separar as duas frases', 'contorno', 'placa-da-regra'),
-    F('u', 'Aponte o contraexemplo na tela e diga o nome dele em voz alta, com o Dedé.', 'conjunto', 'O livro de planetas e o de dinossauro lado a lado, os dois com etiqueta verde.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='livro-de-planetas', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
+    F('u', 'Encontre na tela o livro que serve de contraexemplo.', 'conjunto', 'O livro de planetas e o de dinossauro lado a lado, os dois com etiqueta verde.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='livro-de-planetas', pausa=3),
    ]),
    C('Como se diz o contrário de todo', [H, B], 'rua-dos-gatos', {B: 'debinha-passeio'},
      ['gato-preto', 'gato-malhado', 'placa-da-frase', 'cartao-do-plano', 'cartao-do-jogo'],
@@ -267,20 +253,18 @@ AULAS = {
     F('p', 'Pelo menos um quer dizer um ou mais. Um gato malhado já chega.', 'conjunto', 'O gato malhado ronrona no colo da Debinha.', 'h:apresentar/satisfeita b:comemorar', 'frases', 'explicar as palavras', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez, com cartões. O plano tem três passos: ler a regra, olhar o cartão e concluir.', 'medio', 'Fusão para o palco do jogo da aula 40; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('e', 'A regra diz: todo triângulo é listrado. E o cartão que chegou é um triângulo.', 'conjunto', 'Visual do jogo: a placa da regra, com um triângulo e listras, e um cartão triangular sem nada desenhado por dentro.', 'h:apontar-d/atencao', 'placa', 'apresentar o caso', 'aparecer', 'cartao-do-jogo'),
-    F('c', 'Como esse cartão é por dentro?', 'conjunto', 'O cartão continua vazio por dentro.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'cartao-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?', 'conjunto', 'O cartão continua vazio por dentro.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'cartao-do-jogo', pausa=3),
    ]),
    C('Olho no engano: o contrário não é nenhum', [H, D, B], 'janela-a-noite', {D: 'dede-casa', B: 'debinha-pijama'},
      ['predio-de-oito-janelas', 'janela-acesa', 'janela-apagada', 'placa-da-frase'],
-     'o prédio com sete janelas acesas e uma apagada, enquanto quem assiste diz a frase certa em voz alta', [
+     'o prédio com sete janelas acesas e uma apagada, enquanto quem assiste confere a frase certa na tela', [
     F('w', 'À noite, a Debinha olhou o prédio da frente e disse que todas as janelas estavam acesas. O Dedé foi conferir.', 'conjunto', 'Janela do quarto; do outro lado da rua, um prédio de oito janelas; Debinha de pijama e Dedé espiam. Em cima, a frase “Todas as janelas estão acesas”. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:apontar-d', 'prédio', 'situar', 'aparecer', 'cena'),
     F('e', 'Ele viu que uma janela, lá no alto, estava apagada. Então a frase da Debinha é falsa.', 'detalhe', 'O prédio em detalhe: sete janelas amarelas e uma escura no alto; a frase ganha um risco.', '', 'janelas acesas', 'mostrar o contraexemplo', 'contorno', 'janela-apagada'),
     V('d', 'Se não são todas, nenhuma está acesa!', 'conjunto', 'Dedé fala, encostado na janela; nada mais se mexe.', 'b:repouso', 'prédio', 'mostrar o engano'),
     F('c', 'Olhe o prédio. Essa conclusão está certa?', 'conjunto', 'Nada se mexe; sete janelas acesas e uma apagada.', 'h:escuta/curiosa d:repouso b:pensar', 'tudo', 'prever', alvo='predio', pausa=3),
     F('r', 'Não está: há sete janelas acesas bem ali. Entre todas e nenhuma cabem muitos casos: uma apagada, duas, três.', 'detalhe', 'As sete janelas acesas piscam; depois o prédio aparece pequeno três vezes, com uma, duas e três janelas apagadas.', 'd:surpresa', 'janela apagada', 'explicar o engano', 'comparar', 'casos-do-meio'),
     F('e', 'O contrário de todas estão acesas é: pelo menos uma não está. Uma janela apagada já basta para isso ser verdade.', 'detalhe', 'Embaixo da frase riscada aparece “Pelo menos uma não está acesa”; a janela escura ganha contorno.', '', 'janelas acesas', 'nomear a ideia', 'aparecer', 'frase-contraria'),
-    F('u', 'Diga em voz alta para o Dedé a frase que é verdade sobre as janelas.', 'medio', 'A cena parada no prédio, com a frase certa embaixo.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='frase-contraria', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Encontre na tela a frase que é verdade sobre as janelas.', 'medio', 'A cena parada no prédio, com a frase certa embaixo.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='frase-contraria', pausa=3),
    ]),
   ]),
 }

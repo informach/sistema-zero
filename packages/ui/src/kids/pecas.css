@@ -52,6 +52,9 @@
     line-height: 1.1;
     overflow-wrap: break-word;
   }
+  :where([data-band="faisca"]) .kz-titulo {
+    line-height: 1.08;
+  }
   .kz-titulo {
     font-size: var(--fx-titulo);
   }
@@ -181,6 +184,14 @@
     padding-inline: calc(var(--fx-toque-g) * 0.45);
     border-radius: calc(var(--fx-raio) + 3px);
     font-size: var(--fx-letra-g);
+  }
+  @media (width >= 64rem) {
+    :where([data-band="faisca"]) .kz-botao--grande,
+    [data-band="faisca"] .kz-recado__texto > .kz-acoes > .kz-botao {
+      --fx-icone: 2rem;
+      gap: 0.75rem;
+      padding-inline: calc(var(--fx-toque-g) * 0.5);
+    }
   }
   .kz-botao--cheio {
     width: 100%;
@@ -3883,11 +3894,6 @@
   @media (width >= 64rem) {
     [data-band="faisca"] .kz-recado__texto > .kz-acoes {
       gap: 1.125rem;
-    }
-    [data-band="faisca"] .kz-recado__texto > .kz-acoes > .kz-botao {
-      --fx-icone: 2rem;
-      gap: 0.75rem;
-      padding-inline: calc(var(--fx-toque-g) * 0.5);
     }
   }
   @media (width < 40rem) {

@@ -73,9 +73,9 @@ Nos iniciais, os testes acionaram vitória e derrota externamente para conferir 
 As fontes autorais acompanham os projetos em `fontes/`. A reprodução exige o repositório completo e suas dependências instaladas. A partir da raiz do monorepo:
 
 ```bash
-node docs/aulas-interativas/construtor/prototipos-base/fontes/2d/prepare.mjs
-python3 docs/aulas-interativas/construtor/prototipos-base/fontes/3d/generate-sources.py
-bun docs/aulas-interativas/construtor/prototipos-base/fontes/exportar-projetos.ts
+node docs/aulas-interativas/arquivados/prototipos-base/fontes/2d/prepare.mjs
+python3 docs/aulas-interativas/arquivados/prototipos-base/fontes/3d/generate-sources.py
+bun docs/aulas-interativas/arquivados/prototipos-base/fontes/exportar-projetos.ts
 ```
 
 No Windows, o comando do Python 3 pode ser `python` em vez de `python3`, conforme a instalação. As fontes são gravadas explicitamente em UTF-8, inclusive quando o modo UTF-8 do Python está desligado.
@@ -85,7 +85,7 @@ Os dois primeiros comandos preparam os programas intermediários; o último usa 
 Para reproduzir também a conversão dos modelos existentes da galeria, há um comando opcional, executado antes dos anteriores:
 
 ```bash
-node docs/aulas-interativas/construtor/prototipos-base/fontes/3d/export-gallery-models.mjs
+node docs/aulas-interativas/arquivados/prototipos-base/fontes/3d/export-gallery-models.mjs
 ```
 
 Esse script resolve Three.js pelas dependências do pacote do Estúdio, verifica o hash da fonte de origem e atualiza `fontes/3d/assets.json`, o registro de origem e `3d/modelos/`. Não cria novas artes para o curso.

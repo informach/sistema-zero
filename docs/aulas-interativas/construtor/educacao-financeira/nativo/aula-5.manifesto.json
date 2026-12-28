@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Inclua apenas os juros dos dois primeiros períodos.",
+                "prompt": "Marque só os juros dos dois primeiros períodos.",
                 "hints": ["A décima parte de oitenta é oito.", "Retire o capital do montante."],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -68,7 +68,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha o total de cada caminho após o segundo período.",
+                "prompt": "Encaixe o total de cada plano após dois períodos. Um valor sobra.",
                 "hints": [
                   "Em cada caminho, ache a base do segundo período antes de somar.",
                   "A taxa foi igual. Observe a diferença entre as bases."

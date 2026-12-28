@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada papel de dívida a quem recebe o dinheiro.",
+                "prompt": "Encaixe um papel de dívida em cada espaço. Deixe de fora o que não é empréstimo.",
                 "hints": [
                   "Qual cartão representa ser dono de uma parte?",
                   "Pense no papel da pessoa antes e depois da troca."
@@ -40,7 +40,7 @@
                   "cena": 21,
                   "depois": "Se a pessoa trocar a debênture por uma ação, como muda o papel dela?",
                   "titulo": "Mapa dos emissores",
-                  "consulta": "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+                  "consulta": "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": ["Banco", "Cooperativa", "Empresa que toma emprestado"],
@@ -48,7 +48,7 @@
                   },
                   "respostas": ["De credor para sócio", "De sócio para credor"],
                   "leituras": [
-                    "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
+                    "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
                     "De credor para sócio ou De sócio para credor."
                   ]
                 },
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Some só o que o escudo do primeiro grupo cobre.",
+                "prompt": "Marque só os valores cobertos pelo escudo do primeiro grupo.",
                 "hints": [
                   "Confira o tipo e o grupo de cada linha.",
                   "Observe o grupo de cada depósito."
@@ -80,7 +80,7 @@
                   "cena": 22,
                   "depois": "No mesmo grupo, um produto com outro nome ganha outro escudo?",
                   "titulo": "Conferência de cobertura",
-                  "consulta": "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais.",
+                  "consulta": "Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um.",
                   "painel": {
                     "tipo": "extrato",
                     "base": 0,
@@ -92,7 +92,7 @@
                     "Não, é preciso somar os valores elegíveis"
                   ],
                   "leituras": [
-                    "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
+                    "Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
                     "Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis."
                   ]
                 },

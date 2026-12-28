@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-onde-fica-no-mapa.roteiro
 
 ## Clipe video-27-ideia · A letra e o número
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `parque-aquatico` · Figurino: Helena `helena-aula`, Dedé criança `dede-parque-aquatico`, Debinha criança `debinha-parque-aquatico`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `parque-aquatico` · Figurino: Helena `helena-aula`, Dedé criança `dede-parque-aquatico`, Debinha criança `debinha-parque-aquatico`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-27-ideia-1 · As ruas e as viradas
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-ciclista`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-ciclista`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Para a esquerda do mapa!” | superior | A mão direita da Debinha acende e aponta para a esquerda do mapa; ela vira no lugar e passa a olhar para esse lado. | só a voz da Helena | ruas | nomear a ideia |
 | 6 | “Repare que ela ainda está na esquina.” | superior | A Debinha parada na esquina, virada; depois anda dois quarteirões para a esquerda do mapa, pela rua do Sol. | só a voz da Helena | ruas | separar virar de andar |
 | 7 | “Agora é a sua vez, com outro mapa.” | medio (fusao) | Fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar os lugares”, “Dizer o lugar”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O que está na casa B três?” | conjunto | Visual do jogo: o mapa em casas, com letras de A a F em cima, números de 1 a 5 à esquerda e os lugares desenhados; nenhuma casa acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Ache no mapa B três, depois E um e D quatro.” | conjunto | Visual do jogo: o mapa em casas, com letras de A a F em cima, números de 1 a 5 à esquerda e os lugares desenhados; nenhuma casa acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o mapa do jogo em casas, com letras em cima e números do lado, os lugares desenhados e nenhuma marca, e o cartão do plano ao lado.
 
@@ -46,7 +46,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-27-conferir · Olho no engano: a direita do mapa e a de quem anda
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-passeio`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +57,10 @@ Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não chega.” | superior | A mão direita da Debinha acende e aponta para a esquerda do mapa, longe da sorveteria. | só a voz da Helena | sorveteria | explicar o engano |
 | 6 | “Um jeito de conferir é girar o mapa até ela andar para cima.” | superior | O mapa inteiro gira meia volta; a Debinha agora anda para cima, e a sorveteria está à esquerda. | só a voz da Helena | nada | mostrar como conferir |
 | 7 | “A ordem certa era: vire à esquerda.” | conjunto | Debinha vira, anda e chega à sorveteria; Dedé ri em casa, com o telefone. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | mapa | mostrar o resultado |
-| 8 | “Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.” | medio | A cena parada no mapa girado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.” | medio | A cena parada no mapa girado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “A sorveteria está à direita, então vire à direita!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste explica em voz alta.
+**Último quadro:** o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `mapa-do-bairro`, objetos `mapa-de-ruas`, `telefone`, `sorveteria`, `seta-de-quem-anda`. O que falta desenhar está no [README](README.md).

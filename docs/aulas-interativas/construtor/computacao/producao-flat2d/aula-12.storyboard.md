@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-12.md). 
 
 ## Clipe computacao-construtor-a12-p01 · O caixa do mercado
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `mercado-da-cidade`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `mercado-da-cidade`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,12 +17,12 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 5 | “A máquina percebeu? Faça o joinha.” | comparação | A telinha do caixa com o preço somado, ao lado da caixa de ovos aberta; tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 6 | “Quem percebe é a pessoa.” | próximo | A operadora do caixa, figurante sem fala, olha a caixa aberta e separa os ovos para trocar. | Helena `apresentar`, `joinha-baixo` | leitor | julgamento humano |
 | 7 | “o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando.” | comparação | Um quadro com duas colunas desenhadas, a da máquina (um leitor) e a da pessoa (um olho), com espaços vazios embaixo de cada uma. | Helena `apresentar` | caixa | nomear a ideia |
-| 8 | “Diga em voz alta uma coisa que o caixa faz sozinho agora” | comparação | Os espaços vazios das duas colunas pulsam de leve. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | comparar o trabalho |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o quadro da máquina e da pessoa fica ao fundo. | Helena `apresentar` | quadro | passar a vez |
+| 8 | “Identifique uma coisa que o caixa faz sozinho agora” | comparação | Os espaços vazios das duas colunas pulsam de leve. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | comparar o trabalho |
+| 9 | “O computador soma” | conjunto | Helena aponta o total na tela e depois o ovo quebrado na caixa. | Helena `apresentar` | quadro | conferir a previsão |
 
 **Voz do Dedé:** “Ih, um ovo dessa caixa está quebrado!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o quadro da máquina e da pessoa com os espaços vazios; Helena em escuta.
+**Termina em:** Helena aponta o total na tela e depois o ovo quebrado na caixa.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `mercado-da-cidade`; objetos `caixa-antigo`, `maquina-de-somar`, `caixa-com-leitor`, `codigo-de-barras`, `caixa-de-ovos`, `ovo-rachado`, `operadora-do-caixa`, `quadro-maquina-e-pessoa`.
 

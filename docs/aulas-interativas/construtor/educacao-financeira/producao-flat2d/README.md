@@ -1,6 +1,6 @@
 # Educação financeira · Construtor · produção em flat 2D
 
-Vinte e seis clipes em treze aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 1922 s no total, de 61 a 109 s por clipe, já com 3 a 7 s de pausas de participação em cada um (uma ou duas pausas por clipe).
+Vinte e seis clipes em treze aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2053 s no total, de 64 a 109 s por clipe, já com 3 a 7 s de pausas de participação em cada um (uma ou duas pausas por clipe).
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -8,7 +8,7 @@ Vinte e seis clipes em treze aulas, animados no EdiSVG e montados no EdiAula, se
 | [aula-01.storyboard.md](aula-01.storyboard.md) a [aula-13.storyboard.md](aula-13.storyboard.md) | Storyboard de cada aula, com os dois clipes, âncoras na fala, pausas e último quadro |
 | [cenas.json](cenas.json) | Contrato de cena dos 26 clipes, para montar no EdiSVG |
 | [gerar_storyboards.py](gerar_storyboards.py) | Fonte dos storyboards, do `cenas.json` e dos lotes de voz do Zappy, do Dedé e da Debinha (`vozes/*-videos.elevenlabs.txt`): a cena, a atuação, as pausas e as falas de cada um, num só conjunto de dados |
-| [aplicar_revisao_20261222.py](aplicar_revisao_20261222.py) | Registro da revisão de 22/12/2026 aplicada a `roteiros/curso.json` e `roteiros/faca-voce.json` |
+| [aplicar_revisao_20261222.py](aplicar_revisao_20261222.py) | Histórico de 22/12/2026. Não reaplicar sobre a revisão de 28/12. As fontes atuais são `roteiros/curso.json` e `roteiros/faca-voce.json` |
 | [conferir.py](conferir.py) | Conferência dos roteiros, do `cenas.json` e dos storyboards (só biblioteca padrão) |
 | [alinhar_prerequisitos.py](alinhar_prerequisitos.py) | Alinha o pré-requisito das atividades dos jogos ao título atual de cada parte (com `--check`, só confere) |
 | [jogos_dicas_20261222.ts](jogos_dicas_20261222.ts) | Registro das 144 trocas de texto dos jogos do Construtor que davam a resposta antes da hora (com `--dry`, só confere) |
@@ -110,8 +110,8 @@ O dinheiro aparece como notas e moedas desenhadas, sem a arte real do Banco Cent
 ## Regras de cena deste curso
 
 - Números escritos só onde a fala os usa e a criança vai encontrá-los no Faça você; letras e siglas entram como cartão, com no mínimo 56 px.
-- Nas pausas de participação a imagem para, Helena fica em `escuta` com a boca em repouso, não toca som e nada brilha antes do fim da pausa. O áudio gerado não garante esse silêncio: a edição insere o tempo marcado no storyboard.
-- O último quadro de cada clipe deixa a vez com a criança: uma pergunta, um lugar vazio ou uma escolha sem resposta. O vídeo nunca mostra a resposta do momento Agora outro caso nem a da segunda etapa do Como no vídeo.
+- Preserve o ritmo da conversa. Após uma pergunta, complete apenas o tempo que faltar para a criança observar ou responder. Mantenha o quadro visível, sem pistas de acerto. Confira a troca de voz e a boca de quem está falando. Em vídeo conjunto, reserve três segundos de corte entre as partes.
+- Ao terminar a primeira parte, deixe uma pergunta sobre o exemplo. No fim da segunda, mostre os dois casos em sequência e volte ao primeiro, com os espaços vazios. Nenhuma peça entra sozinha.
 - Som só confirma uma mudança (o encaixe, o cadeado que abre) e nunca indica certo ou errado.
 - Sem marca real, aplicativo, banco, logotipo, bandeira, brasão, tela real de Pix ou de corretora. Jornal, notícia, contrato e anúncio levam selo de exemplo.
 - A faixa de legenda (y de 922 a 1022) fica livre de conteúdo.
@@ -119,7 +119,7 @@ O dinheiro aparece como notas e moedas desenhadas, sem a arte real do Banco Cent
 
 ## Ligação com o Faça você
 
-O momento Como no vídeo refaz o que o primeiro clipe modela, e a segunda etapa dele (a pergunta de depois) fica em aberto no vídeo; o momento Agora outro caso começa no que o segundo clipe monta e termina numa pergunta que o vídeo não responde.
+O momento Como no vídeo retoma a primeira situação e propõe uma pergunta nova. Agora outro caso muda a situação. Ao mostrar os cartões, acompanhe a ordem do enunciado. Quando há mais peças do que espaços, a criança é avisada de que uma peça sobra. Não aponte qual.
 
 | Aula | Clipe 1 modela | Clipe 1 deixa em aberto | Clipe 2 deixa para a criança | Cenas |
 | --- | --- | --- | --- | --- |

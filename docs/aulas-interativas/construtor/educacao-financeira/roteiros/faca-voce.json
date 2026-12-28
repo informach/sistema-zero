@@ -19,7 +19,7 @@
             "R$ 40 ou R$ 10 ou R$ 30."
           ]
         },
-        "prompt": "Escolha o papel e um item para colorir.",
+        "prompt": "Escolha papel e um item para colorir. Deixe pelo menos R$ 40 guardados.",
         "hints": [
           "Compare o que sobra usando canetas ou giz.",
           "Troco é a diferença entre o que se entrega e o que se paga."
@@ -49,7 +49,7 @@
             "R$ 65 ou R$ 40 ou R$ 25."
           ]
         },
-        "prompt": "Marque só os movimentos de hoje.",
+        "prompt": "Marque só o que já mudou o saldo de hoje.",
         "hints": [
           "Procure o que já entrou e o que já saiu.",
           "Use o saldo de hoje como ponto de partida."
@@ -83,7 +83,7 @@
             "Rever o que falta ou Comprar porque há oferta."
           ]
         },
-        "prompt": "Ligue cada pista ao seu papel na decisão.",
+        "prompt": "Ligue cada pista ao que falta, ao que já temos ou ao que cria pressa.",
         "hints": [
           "Separe a frase do anúncio dos dois materiais.",
           "Pense no que a exposição ainda precisa hoje."
@@ -113,7 +113,7 @@
             "R$ 20 ou R$ 28 ou R$ 24."
           ]
         },
-        "prompt": "Registre só as despesas desta semana.",
+        "prompt": "Marque apenas o que a equipe já pagou nesta semana.",
         "hints": [
           "A entrada já está no saldo inicial.",
           "Veja para onde vão os quatro reais do recibo."
@@ -147,7 +147,7 @@
             "B ainda custa menos ou As lojas empataram ou A ficou R$ 1 mais barata."
           ]
         },
-        "prompt": "Coloque o total de cada loja, com a entrega.",
+        "prompt": "Encaixe o total com entrega em cada loja. Vai sobrar um preço.",
         "hints": [
           "Só uma loja ainda precisa somar o frete.",
           "Troque só o frete de A e refaça o total."
@@ -176,7 +176,7 @@
             "R$ 5 ou R$ 10 ou R$ 15."
           ]
         },
-        "prompt": "Complete os três registros do cofrinho.",
+        "prompt": "Encaixe o saldo do cofrinho após 1, 3 e 5 semanas. Um valor fica de fora.",
         "hints": [
           "Dê saltos de quinze. A segunda e a quarta semanas não estão no quadro.",
           "Compare o depósito menor com o previsto."
@@ -210,7 +210,7 @@
             "R$ 10 ou R$ 40 ou R$ 20."
           ]
         },
-        "prompt": "Ligue cada parte da faixa ao seu valor.",
+        "prompt": "Ligue a metade, um quarto e a faixa inteira aos seus valores.",
         "hints": [
           "Metade usa dois dos quatro pedaços.",
           "Um quarto continua sendo uma das quatro partes iguais."
@@ -239,7 +239,7 @@
             "Mesmo preço ou Pagaria R$ 1 a menos ou Pagaria R$ 1 a mais."
           ]
         },
-        "prompt": "Monte os dois descontos, um de cada vez.",
+        "prompt": "Encaixe o novo preço após o primeiro desconto, o valor a tirar no segundo e o preço final. Sobra uma peça.",
         "hints": [
           "O segundo desconto usa a etiqueta que ficou depois do primeiro.",
           "No desconto único, a parte que sai é calculada uma vez só, sobre os cem."
@@ -274,7 +274,7 @@
             "R$ 16 ou R$ 8 ou R$ 96."
           ]
         },
-        "prompt": "Inclua apenas os juros dos dois primeiros períodos.",
+        "prompt": "Marque só os juros dos dois primeiros períodos.",
         "hints": ["A décima parte de oitenta é oito.", "Retire o capital do montante."],
         "rever": "Dedé pegou emprestado, e os juros vieram sempre sobre o valor do começo. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
@@ -300,7 +300,7 @@
             "De um depósito ou De uma taxa maior ou De juros sobre os primeiros juros."
           ]
         },
-        "prompt": "Escolha o total de cada caminho após o segundo período.",
+        "prompt": "Encaixe o total de cada plano após dois períodos. Um valor sobra.",
         "hints": [
           "Em cada caminho, ache a base do segundo período antes de somar.",
           "A taxa foi igual. Observe a diferença entre as bases."
@@ -335,7 +335,7 @@
             "Os juros são 5% ao mês ou O total parcelado custa R$ 20 a mais."
           ]
         },
-        "prompt": "Monte o total parcelado.",
+        "prompt": "Some as quatro parcelas da mochila, sem incluir o preço à vista.",
         "hints": ["Use os quatro vencimentos.", "Compare os totais sem inventar uma taxa."],
         "rever": "Debinha pôs os pagamentos numa fila, um em cada mês. Cada parcela é um compromisso. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 1, 3, 4]],
@@ -361,7 +361,7 @@
             "Não, os preços variam de modos diferentes ou Sim, todos mudam juntos."
           ]
         },
-        "prompt": "Mostre quanto faltou em cada mês.",
+        "prompt": "Encaixe quanto faltou para a cesta em cada mês. Um valor sobra.",
         "hints": [
           "Antes, o dinheiro cobria o preço exato.",
           "Pense nos outros preços que existem além dessa cesta."
@@ -383,7 +383,7 @@
         "cena": 13,
         "config": {
           "titulo": "Boletim da economia",
-          "consulta": "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
+          "consulta": "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas.",
           "painel": {
             "tipo": "ligar",
             "alvos": ["Meta anterior", "Meta nova", "Variação da meta"],
@@ -391,11 +391,11 @@
           },
           "respostas": ["Sim, na mesma proporção", "Não há esse reajuste automático"],
           "leituras": [
-            "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
+            "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
             "Sim, na mesma proporção ou Não há esse reajuste automático."
           ]
         },
-        "prompt": "Organize a notícia. Cuidado com as unidades.",
+        "prompt": "Encaixe a meta anterior, a nova e a diferença entre elas. Uma peça sobra.",
         "hints": [
           "Procure duas taxas e uma diferença entre taxas.",
           "A meta orienta juros. A etiqueta informa um preço."
@@ -430,7 +430,7 @@
             "A cor da bicicleta ou O nome da padaria ou A distribuição da renda."
           ]
         },
-        "prompt": "Some só a produção final deste ano.",
+        "prompt": "Marque os produtos finais novos e os serviços feitos neste ano.",
         "hints": [
           "Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?",
           "Volte à pergunta: o que você precisaria saber sobre cada família?"
@@ -465,7 +465,7 @@
             "R$ 17 ou R$ 2 ou R$ 15."
           ]
         },
-        "prompt": "Reconstrua o saldo de hoje.",
+        "prompt": "Marque só o que já entrou na conta da excursão.",
         "hints": [
           "Marque o que já entrou de verdade.",
           "Compare trinta e sete com o saldo de hoje."
@@ -482,7 +482,7 @@
         "cena": 16,
         "config": {
           "titulo": "Três perguntas",
-          "consulta": "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+          "consulta": "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar.",
           "painel": {
             "tipo": "ligar",
             "alvos": ["Liquidez", "Crédito", "Mercado"],
@@ -490,11 +490,11 @@
           },
           "respostas": ["Resgate hoje", "Somente no dia 30"],
           "leituras": [
-            "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
+            "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
             "Resgate hoje ou Somente no dia 30."
           ]
         },
-        "prompt": "Coloque cada pista no risco certo.",
+        "prompt": "Ligue cada pista ao tipo de risco que ela mostra.",
         "hints": [
           "Comece pelo prazo. Depois, veja quem deve.",
           "Verifique o dia em que o dinheiro já deve estar disponível."
@@ -516,7 +516,7 @@
         "cena": 17,
         "config": {
           "titulo": "Contratos fictícios",
-          "consulta": "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+          "consulta": "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia.",
           "painel": {
             "tipo": "ligar",
             "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
@@ -524,11 +524,11 @@
           },
           "respostas": ["9% ao ano", "100% do CDI", "IPCA + 4% ao ano"],
           "leituras": [
-            "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
+            "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
             "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
           ]
         },
-        "prompt": "Ligue cada contrato à sua regra.",
+        "prompt": "Ligue cada contrato à regra que define o rendimento.",
         "hints": [
           "Procure primeiro a regra que soma duas partes.",
           "Lembre qual pedaço da regra foi travado no começo."
@@ -545,7 +545,7 @@
         "cena": 18,
         "config": {
           "titulo": "Guia de indicadores",
-          "consulta": "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+          "consulta": "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -557,18 +557,18 @@
           },
           "respostas": ["Não, falta saber o CDI", "Sim, basta usar a inflação"],
           "leituras": [
-            "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
+            "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
             "Não, falta saber o CDI ou Sim, basta usar a inflação."
           ]
         },
-        "prompt": "Use as descrições para montar a legenda.",
+        "prompt": "Leia as pistas e encaixe uma sigla em cada espaço. Uma sigla fica de fora.",
         "hints": [
           "Leia cada descrição e procure a sigla que mede aquilo.",
           "Qual referência foi combinada?"
         ],
         "rever": "Umas siglas acompanham juros, como um ponteiro. Outras acompanham preços, como uma cesta. Toque numa peça e depois no espaço.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.",
+        "ajuste": "O IPCA acompanha os preços para o consumidor. Procure essa pista antes de escolher entre os dois índices de preços.",
         "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
         "fim": 0,
         "tente": "A notícia trata de preços. O contrato segue uma referência de juros.",
@@ -595,7 +595,7 @@
             "Depósito e juros do mês ou Só o valor depositado."
           ]
         },
-        "prompt": "Coloque cada data no seu lugar.",
+        "prompt": "Ligue cada data ao que aconteceu na poupança.",
         "hints": [
           "Comece pelo dia em que o dinheiro entrou.",
           "Separe poder retirar de já ter recebido rendimento."
@@ -612,7 +612,7 @@
         "cena": 20,
         "config": {
           "titulo": "Tesouro Nacional",
-          "consulta": "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+          "consulta": "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início.",
           "painel": {
             "tipo": "ligar",
             "alvos": ["Estudos por 5 anos", "Renda por 20 anos", "Taxa já definida"],
@@ -620,7 +620,7 @@
           },
           "respostas": ["A universidade", "A corretora", "O governo federal"],
           "leituras": [
-            "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
+            "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
             "A universidade ou A corretora ou O governo federal."
           ]
         },
@@ -646,7 +646,7 @@
         "cena": 21,
         "config": {
           "titulo": "Mapa dos emissores",
-          "consulta": "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+          "consulta": "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa.",
           "painel": {
             "tipo": "ligar",
             "alvos": ["Banco", "Cooperativa", "Empresa que toma emprestado"],
@@ -654,11 +654,11 @@
           },
           "respostas": ["De credor para sócio", "De sócio para credor"],
           "leituras": [
-            "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
+            "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
             "De credor para sócio ou De sócio para credor."
           ]
         },
-        "prompt": "Ligue cada papel de dívida a quem recebe o dinheiro.",
+        "prompt": "Encaixe um papel de dívida em cada espaço. Deixe de fora o que não é empréstimo.",
         "hints": [
           "Qual cartão representa ser dono de uma parte?",
           "Pense no papel da pessoa antes e depois da troca."
@@ -675,7 +675,7 @@
         "cena": 22,
         "config": {
           "titulo": "Conferência de cobertura",
-          "consulta": "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais.",
+          "consulta": "Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um.",
           "painel": {
             "tipo": "extrato",
             "base": 0,
@@ -687,11 +687,11 @@
             "Não, é preciso somar os valores elegíveis"
           ],
           "leituras": [
-            "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
+            "Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
             "Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis."
           ]
         },
-        "prompt": "Some só o que o escudo do primeiro grupo cobre.",
+        "prompt": "Marque só os valores cobertos pelo escudo do primeiro grupo.",
         "hints": ["Confira o tipo e o grupo de cada linha.", "Observe o grupo de cada depósito."],
         "rever": "O FGC é um escudo com limite, que vale por pessoa em cada grupo de bancos. Toque num lançamento para incluir ou retirar.",
         "inicio": [[0, 2]],
@@ -704,7 +704,7 @@
     ]
   },
   {
-    "objetivo": "Calcule um resultado bruto e identifique o que cada instrumento representa.",
+    "objetivo": "Calcule o resultado de uma ação e compare o placar da bolsa com o que aconteceu em duas lojas.",
     "casos": [
       {
         "cena": 23,
@@ -723,7 +723,7 @@
             "Ganho de R$ 4 ou Perda de R$ 4 ou Empate."
           ]
         },
-        "prompt": "Monte o resultado de Dedé com a ação.",
+        "prompt": "Marque o dinheiro que entrou ou saiu da conta do Dedé.",
         "hints": [
           "Pense no dinheiro que saiu e no que voltou para quem comprou.",
           "Mantenha o dividendo e troque só o preço da venda."
@@ -740,30 +740,30 @@
         "cena": 24,
         "config": {
           "titulo": "Painel da bolsa",
-          "consulta": "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior.",
+          "consulta": "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu.",
           "painel": {
             "tipo": "ligar",
-            "alvos": ["Imóveis", "Agronegócio", "Acompanha índice", "Ativo do exterior"],
-            "itens": ["ETF", "BDR", "FII", "Fiagro"]
+            "alvos": ["Onde se negocia", "Placar do grupo", "Loja que caiu", "Loja que subiu"],
+            "itens": ["Sorveteria", "Loja de sucos", "B3", "Ibovespa"]
           },
-          "respostas": ["B3 é a bolsa e Ibovespa é um índice", "B3 é índice e Ibovespa é a bolsa"],
+          "respostas": ["Não. Uma loja caiu.", "Sim. Todas subiram."],
           "leituras": [
-            "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior. Espaços. Imóveis, Agronegócio, Acompanha índice, Ativo do exterior. Peças. ETF, BDR, FII, Fiagro.",
-            "B3 é a bolsa e Ibovespa é um índice ou B3 é índice e Ibovespa é a bolsa."
+            "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu. Espaços. Onde se negocia, Placar do grupo, Loja que caiu, Loja que subiu. Peças. Sorveteria, Loja de sucos, B3, Ibovespa.",
+            "Não. Uma loja caiu. Ou Sim. Todas subiram."
           ]
         },
-        "prompt": "Ligue cada sigla à sua descrição.",
+        "prompt": "Monte o painel da feira. Encaixe o lugar, o placar e as duas lojas.",
         "hints": [
-          "Comece pelas duas referências a setores.",
-          "Pense em onde se negocia e em como se acompanha o conjunto."
+          "Na feira, onde acontece a troca? O que faz o papel de placar?",
+          "Olhe a sorveteria. A seta dela aponta para onde?"
         ],
-        "rever": "Na bolsa se negociam vários tipos de papel, e o nome de cada um traz uma pista. Toque numa peça e depois no espaço.",
+        "rever": "Na história, a bolsa é como a feira e o índice é como um placar. Toque em uma peça e depois no espaço.",
         "inicio": [[2, 3, 0, 1]],
-        "ajuste": "Releia a legenda para as siglas que não falam de um setor.",
-        "depois": "Qual frase diz certo o que é a B3 e o que é o Ibovespa?",
+        "ajuste": "B3 é a bolsa. Ibovespa é o índice. Compare agora o que aconteceu em cada loja.",
+        "depois": "O placar do grupo subiu. Isso quer dizer que todas as lojas subiram?",
         "fim": 0,
-        "tente": "Pense na feira e no placar do vídeo.",
-        "explanation": "A B3 organiza negociações. O Ibovespa resume o desempenho de uma carteira de referência. Ele não promete ganhos."
+        "tente": "Compare o resultado da sorveteria com o do grupo.",
+        "explanation": "O placar do grupo pode subir mesmo quando uma ação cai. A B3 é a bolsa e o Ibovespa é o índice."
       }
     ]
   },
@@ -787,7 +787,7 @@
             "Informar só parte da senha ou Fechar a mensagem e pedir ajuda."
           ]
         },
-        "prompt": "Monte o custo de A com o desconto confirmado.",
+        "prompt": "Calcule o custo da loja A com o frete e o desconto confirmado.",
         "hints": [
           "Comece com o preço de A e inclua o frete.",
           "Nenhum desconto exige compartilhar senha."
@@ -820,7 +820,7 @@
             "Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20."
           ]
         },
-        "prompt": "Ligue cada dado ao seu nome.",
+        "prompt": "Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.",
         "hints": [
           "Releia a história: quanto foi emprestado e quanto voltou?",
           "Volte à palavra juros."

@@ -175,7 +175,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -208,7 +208,7 @@
               "objective": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -246,10 +246,10 @@
             "estimatedMinutes": 90,
             "prerequisites": [],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1215,10 +1215,10 @@
             "estimatedMinutes": 90,
             "prerequisites": [],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",

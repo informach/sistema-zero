@@ -13,10 +13,12 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Placar } from '../../../oficinas-de-pratica/placar'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { CalculadoraDoRealizador } from '../../explorador-simulado/calculadora-realizador'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { CalculoFinancas } from './calculo-financas'
+import { CenaFinanceira } from './cena-financeira'
 import type { ExploradorGameProps } from './tipos'
 
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -357,7 +359,11 @@ export function AulaCtFinancas({
         </ol>
       )}
       <header>
-        <Icon aria-hidden />
+        {prev || config.revisao || config.apoio ? (
+          <Icon aria-hidden />
+        ) : (
+          <CenaFinanceira cena={config.cena} fallback={Icon} />
+        )}
         <strong>{config.titulo}</strong>
         <ZappyOuvirButton
           textos={[
@@ -393,6 +399,9 @@ export function AulaCtFinancas({
                 : 'Treino, com outros valores. O quadro do caso volta depois.'
               : config.consulta}
         </p>
+        {!exemplo && config.cena === 24 && t.tipo === 'ligar' && t.itens.includes('Sorveteria') && (
+          <Placar />
+        )}
         {!antes && quadro}
         {revisaoNosDados && novaCondicao}
         {revisar && recursos}

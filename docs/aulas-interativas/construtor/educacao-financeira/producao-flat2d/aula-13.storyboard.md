@@ -32,7 +32,7 @@ Duração estimada: 80 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `computador-casa`; objetos `computador`, `quadro-tres-colunas`, `anuncio-mochila`, `relogio-contagem`, `pagina-loja`, `selo-entrega`, `linha-frete`, `quadro-quatro-colunas`, `balao-mensagem`, `cadeado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a13-p02 · O que a pergunta pede?
-Duração estimada: 77 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa com as figurinhas e o cartão da questão
+Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa com as figurinhas e o cartão da questão
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,11 +46,13 @@ Duração estimada: 77 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 8 | “vale seguir quatro passos” | médio | Quatro ícones em fila, sem relógio nem nota: um olho lendo, um sublinhado, uma lupa nos dados e um visto de conferir. | Helena `contar-dedos` até quatro | mesa | estratégia |
 | 9 | “Agora uma questão de prova” | comparação | Um cartão de questão com duas barras alinhadas, uma de 80 e outra de 100, e a palavra juros ainda sem destaque. | Helena `apresentar` | ícones | nova situação |
 | 10 | “quais dados você vai usar?” | comparação | Nenhuma parte das barras destacada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar mochila e etiquetas da compra, sem soma. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 12 | “Depois, descubra qual valor é o empréstimo, qual é o juro e qual é o total.” | conjunto | Ao lado, mostrar contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Trinta mais doze, ele ganhou quarenta e duas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão da questão com as barras de 80 e 100 e nenhuma parte destacada.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, mochila e etiquetas da compra, sem soma. Depois, contrato com três espaços em branco. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `mesa-figurinhas`; objetos `balao-pergunta`, `figurinhas`, `icone-olho`, `icone-sublinhado`, `icone-lupa`, `icone-visto`, `cartao-questao`, `figurante-amigo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `mesa-figurinhas`; objetos `balao-pergunta`, `figurinhas`, `icone-olho`, `icone-sublinhado`, `icone-lupa`, `icone-visto`, `cartao-questao`, `figurante-amigo`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

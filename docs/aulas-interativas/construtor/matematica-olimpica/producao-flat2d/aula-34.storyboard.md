@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/34-prismas-piramides-cilindr
 
 ## Clipe video-34-ideia · Faces, arestas e vértices
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-34-ideia-1 · O sólido aberto e o nome da base
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `loja-de-presentes` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `loja-de-presentes` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Quando há uma parte curva, muda: a lata é um cilindro, e o chapéu de festa é um cone.” | detalhe | Uma lata rola no balcão, e um chapéu de festa gira em pé; os nomes “cilindro” e “cone” aparecem embaixo. | só a voz da Helena | caixas | citar os redondos |
 | 7 | “E o cubo?” | detalhe | Um molde de cubo em cruz dobra devagar, e cada quadrado para num lugar diferente até fechar. | só a voz da Helena | outras caixas | nomear a segunda ideia |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 34; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Marcar as faces”, “Contar o resto”, “Dar o nome”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quantas faces tem este sólido?” | conjunto | Visual do jogo: o sólido azul com as setas de girar embaixo; nenhuma face está marcada. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?” | conjunto | Visual do jogo: o sólido azul com as setas de girar embaixo; nenhuma face está marcada. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o sólido do jogo parado, com as setas de girar embaixo e nenhuma face marcada, e o cartão do plano ao lado.
 
@@ -47,7 +47,7 @@ Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-34-conferir · Olho no engano: seis quadrados podem não fechar
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,10 +58,10 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “E em cima e embaixo ficou aberto!” | detalhe | O cubo gira e mostra o buraco de cima e o de baixo, com o contorno aceso. | Dedé `surpresa` | paredes | mostrar o que falta |
 | 6 | “Agora ele deixa quatro na fila e põe um quadrado acima dela e outro abaixo.” | detalhe | Dois quadrados saem da ponta da fila e param em cima e embaixo do segundo quadrado; o molde em cruz dobra e fecha o cubo. | só a voz da Helena | fila de quatro | corrigir o molde |
 | 7 | “Antes de dizer que fecha, imagine a dobra e veja se cada face tem o seu lugar.” | medio | Dedé sorri; na tela, o dado pronto gira. | Helena `apresentar` (satisfeita); Dedé `comemorar` | molde | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que seis quadrados em fila não fecham um cubo.” | medio | A cena parada, com a fila de um lado e o molde em cruz do outro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que seis quadrados em fila não fecham um cubo.” | medio | A cena parada, com a fila de um lado e o molde em cruz do outro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Tem seis quadrados, então fecha um cubo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o molde em cruz ao lado do cubo fechado, enquanto quem assiste explica em voz alta.
+**Último quadro:** o molde em cruz ao lado do cubo fechado, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `computador-do-dede`, objetos `molde-em-fila`, `molde-em-cruz`, `cubo-aberto`. O que falta desenhar está no [README](README.md).

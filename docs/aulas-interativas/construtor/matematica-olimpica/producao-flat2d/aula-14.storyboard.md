@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/14-o-numero-que-falta.roteir
 
 ## Clipe video-14-ideia · Desfazer a conta
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,9 +18,9 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Agora com dois passos.” | detalhe | Caminho de ida: □, ÷ 4, + 3, 24. Embaixo, o caminho de volta sai do 24, faz − 3 e chega ao 21. | Debinha `pensar` | caminho de ida | voltar um passo |
 | 7 | “Que número a Debinha pensou?” | detalhe | No caminho de volta, depois do 21, um × 4 e um espaço vazio. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | prever |
 | 8 | “Vinte e um vezes quatro, oitenta e quatro.” | detalhe | O 84 entra no espaço vazio; uma seta mostra o caminho inteiro, da direita para a esquerda. | Debinha `comemorar` | caminho de ida | guardar a ideia |
-| 9 | “Diga em voz alta o que desfaz cada conta: mais, menos, vezes e dividido.” | conjunto | Os quatro sinais parados, com as setas de ida e volta entre os pares. **pausa de 5 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 9 | “Pense no que desfaz cada conta: mais, menos, vezes e dividido.” | conjunto | Os quatro sinais parados, com as setas de ida e volta entre os pares. **pausa de 5 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
-**Último quadro:** os dois pares de contas que se desfazem, enquanto quem assiste diz os pares em voz alta.
+**Último quadro:** os dois pares de contas que se desfazem, enquanto quem assiste confere os pares na tela.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `papelaria`, objetos `carteira`, `cartao-da-conta`, `quadradinho-vazio`, `caminho-de-ida`, `caminho-de-volta`. O que falta desenhar está no [README](README.md).
 
@@ -48,7 +48,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-14-conferir · Olho no engano: repetir a conta
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `varanda-com-vasos` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `varanda-com-vasos` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,10 +59,10 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não pode: no começo havia mais sementes, e não menos.” | detalhe | O cartão □ − 26 = 45 aparece; o balão com 45 − 26 se apaga. | Dedé `surpresa` | pacote | explicar o engano |
 | 6 | “As sementes saíram, então, para desfazer, elas voltam: quarenta e cinco mais vinte e seis, setenta e uma sementes.” | detalhe | As 26 sementes dos vasinhos voltam para o pacote, que muda de 45 para 71; o quadradinho recebe 71. | só a voz da Helena | vasinhos | contar junto |
 | 7 | “Confira na história: setenta e um menos vinte e seis dá quarenta e cinco.” | detalhe | O cartão fica completo: 71 − 26 = 45, com um visto. | Helena `apresentar` (satisfeita); Dedé `comemorar` | pacote | conferir |
-| 8 | “Explique em voz alta para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.” | medio | A cena parada no pacote com 71 e no cartão. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.” | medio | A cena parada no pacote com 71 e no cartão. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Então vieram só dezenove sementes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o pacote com 71 e o cartão 71 − 26 = 45, enquanto quem assiste explica em voz alta.
+**Último quadro:** o pacote com 71 e o cartão 71 − 26 = 45, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `varanda-com-vasos`, objetos `pacote-de-sementes`, `semente`, `vasinho`, `cartao-da-conta`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

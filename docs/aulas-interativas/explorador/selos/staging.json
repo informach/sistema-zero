@@ -55,7 +55,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/matematica-olimpica-explorador/48d3bc36e19d9dc2d862a7850723c73245c1080fcd10b1a6212d2b7b95f70cb6.jpg",
       "aulas": 32,
       "partes": 79,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "matematica-explorador-basico",

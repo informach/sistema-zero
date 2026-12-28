@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-multiplicar-e-dividir-com
 
 ## Clipe video-22-ideia · Vezes e dividir com centavos
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-sucos` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-sucos` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Agora, repartir.” | detalhe | Quatro quadros vazios e R$ 14,00 em moedas de 1 real; três moedas vão para cada quadro; duas ficam na mesa. | só a voz da Helena | copos | começar a divisão |
 | 5 | “Sobraram dois reais na mesa. Dá para repartir esses dois reais entre os quatro?” | conjunto | Nada se mexe; as duas moedas na mesa ganham contorno. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
 | 6 | “Dá!” | detalhe | As duas moedas de 1 real viram quatro de 50; uma vai para cada quadro; aparece 14,00 ÷ 4 = 3,50. | Dedé `comemorar`; Debinha `comemorar` | mesa | fazer a troca |
-| 7 | “Conte em voz alta para a Debinha o que aconteceu com os dois reais que sobraram.” | conjunto | Os quatro quadros com três moedas de 1 real e uma de 50 cada; a mesa vazia. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Veja na tela e pense em como contar para a Debinha o que aconteceu com os dois reais que sobraram.” | conjunto | Os quatro quadros com três moedas de 1 real e uma de 50 cada; a mesa vazia. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** os quatro grupos com três reais e cinquenta centavos cada um, enquanto quem assiste diz o que aconteceu com os dois reais.
 
@@ -24,7 +24,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-22-ideia-1 · À vista ou em parcelas?
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-ciclista`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-ciclista`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-22-conferir · Olho no engano: o real que sobrou
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,10 +55,10 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não acabou.” | comparacao | À esquerda, uma bolinha de gude com um sinal de não cortar; à direita, a moeda de 1 real se abre em duas de 50 centavos. | Dedé `surpresa` | pilhas | explicar o engano |
 | 6 | “Duas moedas de cinquenta centavos, uma para cada pilha.” | detalhe | Uma moeda de 50 vai para cada pilha; aparece 11,00 ÷ 2 = 5,50. | só a voz da Helena | cofrinho | contar junto |
 | 7 | “Confira juntando: cinco e cinquenta mais cinco e cinquenta são onze.” | medio | As duas pilhas se juntam por um instante, com R$ 11,00, e se separam de novo. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | cofrinho | conferir |
-| 8 | “Explique em voz alta para o Dedé por que o real que sobrou ainda dava para repartir.” | medio | A cena parada nas duas pilhas iguais. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que o real que sobrou ainda dava para repartir.” | medio | A cena parada nas duas pilhas iguais. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Pronto! Esse real que sobrou vai para o cofrinho.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** as duas pilhas iguais, com cinco reais e cinquenta centavos cada uma, enquanto quem assiste explica em voz alta.
+**Último quadro:** as duas pilhas iguais, com cinco reais e cinquenta centavos cada uma, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-tapete`, objetos `cofrinho`, `moeda`, `conta-em-partes`. O que falta desenhar está no [README](README.md).

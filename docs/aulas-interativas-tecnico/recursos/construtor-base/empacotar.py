@@ -11,7 +11,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[4]
-BASE = ROOT / "docs/aulas-interativas/construtor"
+BASE = ROOT / "docs/aulas-interativas/arquivados"
 TECH = ROOT / "docs/aulas-interativas-tecnico"
 DEST = BASE / "entregas"
 COURSES = {"nave-contra-asteroides": "2d", "patrulha-espacial": "3d"}
@@ -80,7 +80,7 @@ Este pacote contém a autoria completa de Nave Contra Asteroides (9 aulas) e Pat
 
 ## Por onde começar
 
-1. Abra `docs/aulas-interativas/construtor/producao-cursos-base-2026-11-24.md` para conferir a entrega, os testes e a relação com a proposta pedagógica aprovada, incluída em `proposta-cursos-base-2026-11-24.md`.
+1. Abra `docs/aulas-interativas/arquivados/producao-cursos-base-2026-11-24.md` para conferir a entrega, os testes e a relação com a proposta pedagógica aprovada, incluída em `proposta-cursos-base-2026-11-24.md`.
 2. Em cada diretório de curso, leia `modulos.md` e `mapa-de-aulas.md` para consultar a progressão consolidada.
 3. Consulte `passo-a-passo-do-projeto.pdf` e importe os `.szproject.json` quando quiser conferir uma etapa.
 4. Use os `.roteiro.md`, masters `.elevenlabs.txt`, falas de personagem e `.edicao.json` para produzir as mídias.

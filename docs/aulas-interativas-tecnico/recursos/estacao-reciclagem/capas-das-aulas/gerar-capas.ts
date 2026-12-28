@@ -7,7 +7,7 @@
  *
  *   bun docs/aulas-interativas-tecnico/recursos/estacao-reciclagem/capas-das-aulas/gerar-capas.ts
  *
- * Os PNG vão para docs/aulas-interativas/construtor/estacao-de-reciclagem/capas-das-aulas.
+ * Os PNG vão para docs/aulas-interativas/arquivados/estacao-de-reciclagem/capas-das-aulas.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -67,7 +67,7 @@ html,body{width:1672px;height:941px;overflow:hidden;background:#102a4a}
 const pasta = resolve(raiz, 'tmp/capas-estacao')
 const saida = resolve(
   raiz,
-  'docs/aulas-interativas/construtor/estacao-de-reciclagem/capas-das-aulas',
+  'docs/aulas-interativas/arquivados/estacao-de-reciclagem/capas-das-aulas',
 )
 mkdirSync(pasta, { recursive: true })
 mkdirSync(saida, { recursive: true })

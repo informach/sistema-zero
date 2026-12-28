@@ -5,6 +5,7 @@ import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narra
 import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEdicaoDoMapa } from '@/components/kids/bibliotecas/edicao-do-mapa'
 import { EstadoDoMapa } from '@/components/kids/bibliotecas/estado-do-mapa'
 import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
@@ -12,8 +13,6 @@ import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
-
-export { anteciparTela } from './tela'
 
 const arquivos: Partial<Record<Nivel, string>> = {
   'realizador-basico': 'Realizador-basico',
@@ -45,6 +44,7 @@ export function MapaComputacao({
   jogo?: number | null
 }) {
   const nivel = mapaDeComputacao(items)
+  const edicao = useEdicaoDoMapa(items)
   const active = useRef<{ id: number; port: MessagePort; partes: number[] } | null>(null)
   const onPart = useCallback((index: number) => {
     const request = active.current
@@ -67,6 +67,7 @@ export function MapaComputacao({
   const router = useRouter()
   const [failure, fail] = useState(false)
   const [pronto, setPronto] = useState(false)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: edicao contém todos os dados de items. Uma lista equivalente não reinicia o jogo nem a leitura da licença.
   useEffect(() => {
     const node = frame.current
     if (!node || failure || !nivel) return
@@ -380,7 +381,7 @@ export function MapaComputacao({
       channel.port2.close()
     }
   }, [
-    items,
+    edicao,
     library,
     subject,
     failure,

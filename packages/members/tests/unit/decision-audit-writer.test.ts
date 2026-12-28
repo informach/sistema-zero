@@ -62,3 +62,22 @@ describe('gravação das decisões', () => {
     expect(lengths).toEqual([4, 4, 4, 4, 3])
   })
 })
+
+test('a leitura e o início da biblioteca com verificações defasadas usam um commit com duas decisões', async () => {
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+  })
+  const resource = {
+    kind: 'activity_library' as const,
+    libraryId: randomUUID(),
+    catalogAudience: 'family' as const,
+  }
+  const first = { ...row(), resource }
+  const next = { ...row(), resource, action: 'start' as const }
+  const a = writer.append(first)
+  await Bun.sleep(4)
+  const b = writer.append(next)
+  await Promise.all([a, b])
+  expect(writes).toEqual([[first.id, next.id]])
+})

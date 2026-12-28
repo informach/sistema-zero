@@ -49,7 +49,7 @@ const daTrilha = {
       readFileSync(
         resolve(
           import.meta.dirname,
-          '../../aulas-interativas/construtor/prototipos-base/2d/nave-2d-completo.szproject.json',
+          '../../aulas-interativas/arquivados/prototipos-base/2d/nave-2d-completo.szproject.json',
         ),
         'utf8',
       ),
@@ -181,7 +181,7 @@ describe('conteúdo da Troca de arma', () => {
   })
 })
 
-const pasta = resolve(import.meta.dirname, '../../aulas-interativas/construtor/poder-troca-de-arma')
+const pasta = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/poder-troca-de-arma')
 describe.skipIf(!existsSync(resolve(pasta, 'arma-aula-1.manifesto.json')))(
   'manifestos da Troca de arma',
   () => {

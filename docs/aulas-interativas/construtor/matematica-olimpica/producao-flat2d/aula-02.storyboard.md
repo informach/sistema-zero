@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/02-numeros-que-passam-de-mil
 
 ## Clipe video-2-ideia · Separar os milhares do resto
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `estadio` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `estadio` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,15 +18,15 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Agora ao contrário: no desfile da cidade havia cento e doze mil e nove pessoas.” | detalhe | Seis casas vazias, com o ponto no meio; 1, 1 e 2 entram antes do ponto. | só a voz da Helena | ponto | escrever a partir da fala |
 | 7 | “E o nove? Quantos zeros ele precisa antes dele?” | conjunto | As três casas depois do ponto pulsam, vazias, com o 9 ao lado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
 | 8 | “Dois, porque depois do ponto são sempre três casas: zero, zero, nove.” | detalhe | O 0, o 0 e o 9 entram nas três casas: 112.009. | só a voz da Helena | milhares | contar junto |
-| 9 | “Leia em voz alta, com o Dedé, o número do estádio.” | conjunto | Volta o telão, agora com o ponto: 36.052. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 9 | “Leia no telão, com o Dedé, o número do estádio.” | conjunto | Volta o telão, agora com o ponto: 36.052. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Último quadro:** o telão com 36.052 em casas, com o ponto aceso, enquanto quem assiste lê em voz alta.
+**Último quadro:** o telão com 36.052 em casas, com o ponto aceso, enquanto quem assiste lê na tela.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `estadio`, objetos `telao`, `casas-com-nome`, `ponto-dos-milhares`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-2-ideia-1 · Desmontar e comparar
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-do-computador` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-do-computador` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-2-conferir · Olho no engano: olhar só o primeiro algarismo
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,10 +58,10 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não.” | detalhe | Os números deslizam até alinhar pela direita; aparece a casa que só 11.300 tem, com 10.000 embaixo do primeiro 1 e 9.000 embaixo do 9. | só a voz da Helena | algarismos | explicar o engano |
 | 6 | “Então conte as casas primeiro.” | detalhe | Embaixo de cada placar aparece a contagem: 4 casas e 5 casas. | só a voz da Helena | placares | nomear a ideia |
 | 7 | “Quem ganhou foi a Debinha.” | conjunto | Debinha comemora, e o Dedé estica a mão para cumprimentar. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | placares | mostrar o resultado |
-| 8 | “Explique em voz alta para o Dedé por que começar com nove não basta.” | medio | A cena parada nos dois placares alinhados pela direita. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que começar com nove não basta.” | medio | A cena parada nos dois placares alinhados pela direita. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “O meu começa com nove, então eu ganhei!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** os dois placares alinhados pela direita, 9.740 e 11.300, enquanto quem assiste explica em voz alta.
+**Último quadro:** os dois placares alinhados pela direita, 9.740 e 11.300, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-do-videogame`, objetos `televisao`, `placar-do-videogame`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).

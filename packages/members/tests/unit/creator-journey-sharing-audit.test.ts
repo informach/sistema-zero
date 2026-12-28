@@ -24,9 +24,9 @@ interface Manifest {
 const paths = [
   'arquivados/desafio-primeiro-jogo/desafio-dia-3',
   'arquivados/cade-todo-mundo/cade-todo-mundo-aula-2',
-  'construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5',
+  'arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-5',
   'inventor/corre-dino/corre-dino-aula-13',
-  'construtor/o-jogo-do-meu-jeito/meu-jeito-aula-08',
+  'arquivados/o-jogo-do-meu-jeito/meu-jeito-aula-08',
 ]
 const manifest = (path: string): Manifest =>
   JSON.parse(

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/19-numeros-com-virgula.rotei
 
 ## Clipe video-19-ideia · Décimos e centésimos de um real
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-19-ideia-1 · Entre o dois e o três
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `caixa-de-areia` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `caixa-de-areia` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`, Debinha criança `debinha-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-19-conferir · Olho no engano: ler os centésimos como inteiros
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `corredor-dos-carrinhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `corredor-dos-carrinhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +57,10 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não foi.” | detalhe | Os números entram nas casas, com a vírgula alinhada; o 1 e o 3 dos décimos acendem. | Dedé `surpresa` | inteiros | explicar o engano |
 | 6 | “Um truque: ponha o zero que falta.” | detalhe | Um 0 entra na casa dos centésimos do 5,3: 5,30; embaixo, 5,12. | só a voz da Helena | casas | nomear a ideia |
 | 7 | “Olhe na fita: o carrinho da Debinha parou mais longe.” | superior | O chão visto de cima, com a fita métrica: o carrinho do Dedé em 5,12 e o da Debinha em 5,30. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `repouso` | fita | mostrar o resultado |
-| 8 | “Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.” | medio | A cena parada em 5,12 e 5,30. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que doze centésimos são menos que três décimos.” | medio | A cena parada em 5,12 e 5,30. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Doze é mais que três: o meu ganhou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste explica em voz alta.
+**Último quadro:** os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `corredor-dos-carrinhos`, objetos `carrinho`, `rampa`, `fita-metrica`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).

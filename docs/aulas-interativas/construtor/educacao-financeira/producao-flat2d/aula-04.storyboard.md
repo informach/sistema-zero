@@ -30,7 +30,7 @@ Duração estimada: 78 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `mesa-faixa`; objetos `faixa-papel`, `etiqueta-porcento`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a04-p02 · Desconto sobre a etiqueta nova
-Duração estimada: 73 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: vitrine da loja de bicicletas e as barras de segmentos
+Duração estimada: 83 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: vitrine da loja de bicicletas e as barras de segmentos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,9 +44,11 @@ Duração estimada: 73 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 8 | “o segundo desconto foi menor que o primeiro” | comparação | Os dois segmentos cortados, 20 e 18, lado a lado na mesma escala. | Helena `pensar` | etiquetas | comparar |
 | 9 | “um jogo de cem reais” | comparação | Uma etiqueta 100 ao lado de duas etiquetas vazias. | Helena `apresentar` | vitrine | nova situação |
 | 10 | “Qual é o preço depois do segundo desconto?” | comparação | As etiquetas vazias. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Comece pela faixa de quarenta reais. Encontre os valores de cada parte.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar faixa com quatro pedaços iguais e valores ainda soltos. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 12 | “Depois, refaça o preço do jogo, um desconto de cada vez.” | conjunto | Ao lado, mostrar jogo e duas etiquetas de desconto viradas para baixo. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A etiqueta 100 e duas etiquetas vazias ao lado; nenhum desconto calculado.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, faixa com quatro pedaços iguais e valores ainda soltos. Depois, jogo e duas etiquetas de desconto viradas para baixo. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`; cenário `vitrine-bicicleta`; objetos `etiqueta-desconto`, `bicicleta`, `barra-segmentos`, `tesoura`, `etiqueta`, `jogo-caixa`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `vitrine-bicicleta`; objetos `etiqueta-desconto`, `bicicleta`, `barra-segmentos`, `tesoura`, `etiqueta`, `jogo-caixa`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

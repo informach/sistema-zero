@@ -29,7 +29,7 @@ Duração estimada: 81 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy
 **Acervo usado:** elenco `helena`, `zappy`; cenário `mesa-contratos`; objetos `barra-azul`, `barra-dourada`, `seta-emprestimo`, `seta-volta`, `cartao-contrato`, `selo-exemplo`, `legenda-lateral`, `cadeado`, `ponteiro`, `figurante-familia`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a09-p02 · Juros de um lado, preços do outro
-Duração estimada: 61 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: mesa com os cartões de sigla e os dois grupos
+Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: mesa com os cartões de sigla e os dois grupos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,9 +42,11 @@ Duração estimada: 61 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 7 | “vai para o lado do ponteiro” | superior | O cartão Selic desliza para o grupo do ponteiro; os outros continuam soltos. | Helena `apresentar` | outros cartões | modelar um caso |
 | 8 | “o contrato da avó de Debinha segue o CDI” | comparação | Um cartão de contrato com o nome CDI e, ao lado, um jornal com uma seta para cima sobre uma cesta. | Helena `pensar` | grupos | nova situação |
 | 9 | “dá para saber quanto o contrato rendeu?” | comparação | Contrato e jornal lado a lado, sem ligação entre eles. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 10 | “Nos contratos, procure a regra que diz como o dinheiro rende.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar três contratos e seus espaços de classificação. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, use a legenda para descobrir o que cada sigla representa.” | conjunto | Ao lado, mostrar cartões de siglas separados das descrições. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão Selic no grupo do ponteiro, os outros três soltos, e o contrato do CDI ao lado do jornal, sem ligação.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, três contratos e seus espaços de classificação. Depois, cartões de siglas separados das descrições. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`; cenário `mesa-siglas`; objetos `cartao-sigla`, `meme-sopa-letrinhas`, `grupo-ponteiro`, `grupo-cesta`, `jornal`, `cartao-contrato`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `mesa-siglas`; objetos `cartao-sigla`, `meme-sopa-letrinhas`, `grupo-ponteiro`, `grupo-cesta`, `jornal`, `cartao-contrato`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

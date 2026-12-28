@@ -103,7 +103,7 @@ const results = cases.map(({ part, actions }) => {
 
 const out = resolve(
   import.meta.dirname,
-  '../../../aulas-interativas/construtor/patrulha-espacial/qa-experiencias.json',
+  '../../../aulas-interativas/arquivados/patrulha-espacial/qa-experiencias.json',
 )
 mkdirSync(resolve(out, '..'), { recursive: true })
 writeFileSync(

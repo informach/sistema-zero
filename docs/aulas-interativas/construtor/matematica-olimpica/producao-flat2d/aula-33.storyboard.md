@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/33-girar-em-quartos-de-volta
 
 ## Clipe video-33-ideia · Quatro quartos fazem uma volta
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-33-ideia-1 · Girar não muda o tamanho
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `quintal-com-ladrilhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `quintal-com-ladrilhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-33-ideia-2 · Tirar as voltas inteiras
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-33-conferir · Olho no engano: um clique não é uma volta
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
+Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -74,10 +74,10 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não foram.” | detalhe | A chave em detalhe: quatro cliques, girando para a direita, fecham um círculo completo. | só a voz da Helena | chave | explicar o engano |
 | 6 | “Quatro, oito, doze: três voltas inteiras.” | detalhe | Três círculos completos acendem, um de cada vez; depois, três quartos de mais um círculo. | só a voz da Helena | voltas contadas | contar junto |
 | 7 | “Então, antes de contar voltas, junte os quartos de quatro em quatro.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa` | caixinha | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha a diferença entre um clique e uma volta.” | medio | A cena parada nas três voltas e nos três quartos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha a diferença entre um clique e uma volta.” | medio | A cena parada nas três voltas e nos três quartos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Oba, dei quinze voltas na chave!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste explica em voz alta.
+**Último quadro:** a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `caixinha-de-musica`, `chave-de-corda`, `marca-de-quarto`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

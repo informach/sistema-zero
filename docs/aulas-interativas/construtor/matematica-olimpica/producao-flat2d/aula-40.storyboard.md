@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/40-certezas-contraexemplos-e
 
 ## Clipe video-40-ideia · Uma regra que vale para cada um
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `banca-de-figurinhas` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `banca-de-figurinhas` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Boa pergunta, Zappy! Tem brilhante ou não tem?” | conjunto | Dedé segura o pacote verde fechado; a placa da regra continua no alto. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 6 | “Aí não dá para saber.” | detalhe | A placa ganha contorno só em volta do pacote azul; ao lado do pacote verde aparece um ponto de interrogação grande. | só a voz da Helena | pacotes | mostrar o limite da regra |
 | 7 | “É como o uniforme: se toda camiseta dele tem o escudo, qualquer uma que você pegar vai ter o escudo.” | proximo (corte) | Desenho de 2 a 3 s: uma pilha de camisetas do uniforme, todas com o escudo; uma sai da pilha e o escudo dela acende. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Diga em voz alta o que a placa garante sobre qualquer pacote azul.” | conjunto (corte) | Volta aos dois pacotes, o azul e o verde, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense no que a placa garante sobre qualquer pacote azul.” | conjunto (corte) | Volta aos dois pacotes, o azul e o verde, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “E se o Dedé pegar um pacote verde?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -27,7 +27,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-40-ideia-1 · Um contraexemplo derruba a frase
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `biblioteca-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `biblioteca-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “O Dedé foi procurar na estante e achou um livro de planetas com etiqueta verde.” | detalhe | Um livro de planetas sai da estante com a etiqueta verde na lombada. | só a voz da Helena | placa | procurar um caso |
 | 5 | “Pronto: a frase virada caiu.” | detalhe | O balão com a frase virada tomba para o lado; embaixo do livro de planetas aparece a palavra contraexemplo. | Debinha `surpresa`; Dedé `comemorar` | placa | nomear a ideia |
 | 6 | “E a regra da placa continua de pé: ela fala dos livros de dinossauro, e não diz que só eles podem ter etiqueta verde.” | detalhe | A placa da regra ganha um visto; a seta vai do dinossauro para a etiqueta verde. | só a voz da Helena | livros | separar as duas frases |
-| 7 | “Aponte o contraexemplo na tela e diga o nome dele em voz alta, com o Dedé.” | conjunto | O livro de planetas e o de dinossauro lado a lado, os dois com etiqueta verde. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Encontre na tela o livro que serve de contraexemplo.” | conjunto | O livro de planetas e o de dinossauro lado a lado, os dois com etiqueta verde. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Último quadro:** o livro de planetas com a etiqueta verde ao lado do livro de dinossauro, enquanto quem assiste diz a palavra nova.
 
@@ -45,7 +45,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-40-ideia-2 · Como se diz o contrário de todo
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-dos-gatos` · Figurino: Helena `helena-aula`, Debinha criança `debinha-passeio`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-dos-gatos` · Figurino: Helena `helena-aula`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Pelo menos um quer dizer um ou mais.” | conjunto | O gato malhado ronrona no colo da Debinha. | Helena `apresentar` (satisfeita); Debinha `comemorar` | frases | explicar as palavras |
 | 6 | “Agora é a sua vez, com cartões.” | medio (fusao) | Fusão para o palco do jogo da aula 40; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 7 | “A regra diz: todo triângulo é listrado.” | conjunto | Visual do jogo: a placa da regra, com um triângulo e listras, e um cartão triangular sem nada desenhado por dentro. | Helena `apontar-d` (atencao) | placa | apresentar o caso |
-| 8 | “Como esse cartão é por dentro?” | conjunto | O cartão continua vazio por dentro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?” | conjunto | O cartão continua vazio por dentro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a placa “todo triângulo é listrado” e o cartão triangular do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado.
 
@@ -64,7 +64,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-40-conferir · Olho no engano: o contrário não é nenhum
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `janela-a-noite` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-pijama`
+Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `janela-a-noite` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -74,10 +74,10 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Olhe o prédio. Essa conclusão está certa?” | conjunto | Nada se mexe; sete janelas acesas e uma apagada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
 | 5 | “Não está: há sete janelas acesas bem ali.” | detalhe | As sete janelas acesas piscam; depois o prédio aparece pequeno três vezes, com uma, duas e três janelas apagadas. | Dedé `surpresa` | janela apagada | explicar o engano |
 | 6 | “O contrário de todas estão acesas é: pelo menos uma não está.” | detalhe | Embaixo da frase riscada aparece “Pelo menos uma não está acesa”; a janela escura ganha contorno. | só a voz da Helena | janelas acesas | nomear a ideia |
-| 7 | “Diga em voz alta para o Dedé a frase que é verdade sobre as janelas.” | medio | A cena parada no prédio, com a frase certa embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Encontre na tela a frase que é verdade sobre as janelas.” | medio | A cena parada no prédio, com a frase certa embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Se não são todas, nenhuma está acesa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o prédio com sete janelas acesas e uma apagada, enquanto quem assiste diz a frase certa em voz alta.
+**Último quadro:** o prédio com sete janelas acesas e uma apagada, enquanto quem assiste confere a frase certa na tela.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `janela-a-noite`, objetos `predio-de-oito-janelas`, `janela-acesa`, `janela-apagada`, `placa-da-frase`. O que falta desenhar está no [README](README.md).

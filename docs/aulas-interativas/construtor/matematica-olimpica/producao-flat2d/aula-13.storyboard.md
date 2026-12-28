@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-o-mesmo-dos-dois-lados.ro
 
 ## Clipe video-13-ideia · Tirar o mesmo dos dois lados
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “E pôr o mesmo também funciona.” | detalhe | Três laranjas caem em cada prato, ao mesmo tempo; o ponteiro não sai do meio; na direita, 23. | só a voz da Helena | melões | mostrar outro caso |
 | 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar dos dois lados”, “Repartir”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 7 | “Duas caixas iguais e duas peças soltas pesam o mesmo que doze peças soltas.” | conjunto | Visual do jogo: a balança reta, com 2 caixas e 2 peças à esquerda e 12 peças à direita, aparecendo quando são ditas. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
-| 8 | “Quantas peças vale cada caixa?” | conjunto | As duas caixas fechadas pulsam; nenhuma peça sai dos pratos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Tire a mesma quantidade dos dois lados. Quantas peças vale cada caixa?” | conjunto | As duas caixas fechadas pulsam; nenhuma peça sai dos pratos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a balança do jogo reta, com duas caixas e duas peças contra doze, e o cartão do plano ao lado.
 
@@ -43,7 +43,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-13-conferir · Olho no engano: tirar de um lado só
 
-Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-cozinha`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-cozinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -54,10 +54,10 @@ Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Que os lados não estão mais iguais.” | detalhe | Três pesinhos saem da direita, e o ponteiro volta para o meio; ficam 2 potes contra 16 pesinhos. | Debinha `surpresa` | potes | explicar o engano |
 | 6 | “Agora, sim: dois potes pesam dezesseis pesinhos, e cada pote pesa oito.” | detalhe | Os 16 pesinhos se separam em dois grupos de 8, um embaixo de cada pote. | só a voz da Helena | balança | contar junto |
 | 7 | “Confira no começo: oito mais oito, mais três, dezenove.” | detalhe | A balança do começo volta, com 8, 8 e 3 à esquerda e 19 à direita. | Helena `apresentar` (satisfeita); Debinha `comemorar` | prato da direita | conferir |
-| 8 | “Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.” | medio | A cena parada na balança reta, com 2 potes contra 16 pesinhos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que os três pesinhos precisam sair dos dois pratos.” | medio | A cena parada na balança reta, com 2 potes contra 16 pesinhos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Pronto, dois potes pesam dezenove pesinhos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste explica em voz alta.
+**Último quadro:** a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-da-cozinha`, objetos `balanca-de-pratos`, `pote-de-mel`, `pesinho`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

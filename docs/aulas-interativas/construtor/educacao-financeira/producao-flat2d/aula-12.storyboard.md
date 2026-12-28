@@ -1,6 +1,6 @@
 # Aula 12 · Ser sócio e a bolsa
 
-**Objetivo observável:** Calcular um resultado bruto de uma ação sem prometer ganho e separar a bolsa, o lugar, do Ibovespa, o número que resume. · **BNCC:** EF05MA07, EF05MA22, EF05MA24 · **Faça você:** Como no vídeo: registrar compra, dividendo e venda sem o preço de depois e dizer o resultado se a venda fosse por quarenta e seis. Agora outro caso: ligar FII, Fiagro, ETF e BDR às suas pistas e escolher a frase que separa a bolsa do índice.
+**Objetivo observável:** Calcular um resultado bruto de uma ação sem prometer ganho e separar a bolsa, o lugar, do Ibovespa, o número que resume. · **BNCC:** EF05MA07, EF05MA22, EF05MA24 · **Faça você:** Como no vídeo: registrar compra, dividendo e venda sem o preço de depois e dizer o resultado se a venda fosse por quarenta e seis. Agora outro caso: separar a bolsa do índice e comparar duas lojas com o placar do grupo.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -30,7 +30,7 @@ Duração estimada: 82 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `sol`, `linha-tempo`, `barra-resultado`, `etiqueta`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a12-p02 · A bolsa e o placar
-Duração estimada: 65 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos e painel fictício
+Duração estimada: 76 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos e painel fictício
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,12 +40,14 @@ Duração estimada: 65 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 4 | “Ele não é um lugar” | comparação | O cartão Ibovespa aparece do outro lado, fora do contorno. | Helena volta, `apontar-d` | cartão B3 | outro nome |
 | 5 | “como o placar de um time” | médio | Meme vetorial de 2 s: um placar de futebol com o time na frente. | Helena `apresentar` | cartões | analogia |
 | 6 | “não conta o que cada jogador fez” | comparação | Os jogadores lado a lado, de costas, sem mostrar quem jogou bem. | Helena `pensar` | placar | limite do índice |
-| 7 | “outros tipos de papel” | conjunto | Três cartões virados passam pelo painel, sem nome. | sem gesto novo | cartões B3 e Ibovespa | outros papéis |
+| 7 | “Imagine duas lojas nessa feira” | conjunto | Duas fachadas entram com as setas ainda cobertas. | sem gesto novo | cartões B3 e Ibovespa | comparar as lojas |
 | 8 | “Hoje o jornal disse que o Ibovespa subiu” | comparação | O cartão Ibovespa ganha uma seta para cima. | sem gesto novo | jogadores | nova situação |
 | 9 | “dá para dizer que todas as ações do grupo subiram?” | comparação | As ações do grupo cobertas por cartões virados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 10 | “Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar sorveteria e movimentos da conta de Dedé. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, monte o painel da feira com o lugar, o placar e as duas lojas.” | conjunto | Ao lado, mostrar B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `contorno-tracejado`, `meme-placar`, `jogadores`, `cartoes-virados`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `contorno-tracejado`, `meme-placar`, `jogadores`, `cartoes-virados`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

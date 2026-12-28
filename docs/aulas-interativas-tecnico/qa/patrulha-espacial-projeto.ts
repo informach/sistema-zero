@@ -36,7 +36,7 @@ export type PatrulhaEtapa = (typeof PATRULHA_ETAPAS)[number]
 
 const aprovados = resolve(
   import.meta.dirname,
-  '../../aulas-interativas/construtor/prototipos-base/3d',
+  '../../aulas-interativas/arquivados/prototipos-base/3d',
 )
 const readApproved = (kind: 'inicial' | 'completo') =>
   JSON.parse(

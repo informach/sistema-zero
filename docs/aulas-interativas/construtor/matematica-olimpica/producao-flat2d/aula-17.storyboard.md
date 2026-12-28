@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/17-fracoes-na-reta.roteiro.m
 
 ## Clipe video-17-ideia · A pista cortada em partes iguais
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-corrida` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-corrida` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-ideia-1 · Dividir tortas e passar do inteiro
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `varanda-da-avo` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-cozinha`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `varanda-da-avo` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-cozinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-conferir · Olho no engano: número maior embaixo, pedaço maior?
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +57,10 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não vai.” | comparacao | A fita azul se corta em 4 partes iguais e a rosa em 7, uma embaixo da outra; uma parte de cada acende. | Debinha `surpresa` | fitas | explicar o engano |
 | 6 | “Então um quarto é maior que um sétimo.” | comparacao | Os dois pedaços acesos descem e ficam lado a lado, alinhados: o azul é mais comprido. | só a voz da Helena | fitas | nomear a ideia |
 | 7 | “A Debinha trocou, e a pulseira azul deu a volta no pulso.” | conjunto | Debinha mostra o pulso com a pulseira azul e sorri. | Helena `apresentar` (satisfeita); Debinha `comemorar` | fitas | mostrar o resultado |
-| 8 | “Explique em voz alta para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.” | medio | A cena parada nas duas fitas cortadas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.” | medio | A cena parada nas duas fitas cortadas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Sete é mais que quatro: quero um sétimo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste explica em voz alta.
+**Último quadro:** as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-de-artes`, objetos `fita-de-cetim`, `linha-de-corte`, `fracao-escrita`. O que falta desenhar está no [README](README.md).

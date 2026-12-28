@@ -9,7 +9,7 @@ import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import cade from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-certificado.manifesto.json'
-import nave from '../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5.manifesto.json'
+import nave from '../../../../docs/aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-5.manifesto.json'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 
 /**

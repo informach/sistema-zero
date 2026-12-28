@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T21:02:35.710148+00:00",
+  "checkedAt": "2026-12-28T10:43:18.973573+00:00",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "302488e0-c46c-4be5-861c-d6233734da4b",
@@ -36,241 +36,924 @@
     {
       "id": "7d7a5d7a-6a3b-4384-ab72-7f5933e33465",
       "title": "Semanas, meses e intervalos de tempo",
-      "lessons": 2
+      "lessons": 4
+    },
+    {
+      "id": "112ddf9c-81b3-4370-8c31-a6a940199cab",
+      "title": "Contas e partes",
+      "lessons": 4
+    },
+    {
+      "id": "66a2931c-bede-4334-9201-b4fb09c2d159",
+      "title": "Figuras, tempo e medidas",
+      "lessons": 4
+    },
+    {
+      "id": "bf7ac8cb-cd6e-4b49-b66b-742a5398f124",
+      "title": "Medidas, chance e pistas",
+      "lessons": 4
     }
   ],
   "lessons": [
     {
       "id": "ab566830-cf05-4600-aa21-1993d79f7fa8",
       "slug": "matematica-olimpica-explorador-01-contar-e-comparar",
-      "published": false,
-      "sections": 9,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": [
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 1,
+      "revisaoPublicada": "b82da7ed262d33cd5b01c7a600031c7617b0563a8a570b270a2788806059506d",
+      "partes": [
         {
-          "id": "7aeaae48-18fc-41ae-8bd7-afd91234296d",
-          "label": "Apostila ilustrada do curso",
-          "fileType": "application/pdf",
-          "sizeBytes": 6999898,
-          "private": true
+          "parte": 1,
+          "segundos": 109,
+          "sha256Mp4": "2e6929b926a21ef2e1f519c6bb0a9e5afd162e06e66c965c0393d7bbbc7979f9",
+          "sha256Capa": "fcefc8eb6c28d8e65be003575eacbb1e297742a46b12c8149ba6b62ab532d133"
         },
         {
-          "id": "6739bff3-b5d1-45cd-9f4c-893d05f9a37e",
-          "label": "Apostila editável do curso",
-          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "sizeBytes": 1331702,
-          "private": true
+          "parte": 2,
+          "segundos": 82,
+          "sha256Mp4": "48f0900152969709b85337461ce3939b770930773d57de1c9604add255a37512",
+          "sha256Capa": "2d27bc47187a1f6bb9e163a7502c116dac7bf2f01310d9524bc121061d1992a2"
         },
         {
-          "id": "a0b84000-7999-47c4-a2ba-f40fbaed26fa",
-          "label": "Atividades: apoio opcional para imprimir",
-          "fileType": "application/pdf",
-          "sizeBytes": 6392202,
-          "private": true
-        },
-        {
-          "id": "3750b55f-9ae2-45dd-95c2-be2174fa0b3b",
-          "label": "Atividades: apoio opcional editável",
-          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "sizeBytes": 851237,
-          "private": true
+          "parte": 3,
+          "segundos": 56,
+          "sha256Mp4": "678dfe1dba2121341818504f987c7800c222839cc52dedffa807de46011fd128",
+          "sha256Capa": "6697e9d074e8d097bda2df439d08f05d2428bea0b18d681c3bc6ef902723261d"
         }
       ]
     },
     {
       "id": "1cdaf8ec-d1b2-4cab-ae24-0db5ca1833d0",
       "slug": "matematica-olimpica-explorador-02-sequencias-iniciais",
-      "published": false,
-      "sections": 7,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 2,
+      "revisaoPublicada": "389030b4bb9197325cc75a0c11cdcca6c143441e7b94e5f08af5f37a40d19f48",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 64,
+          "sha256Mp4": "b66af51d9053dc265e733f7d1f4b2906884292215b2826d0d6dfcb6ff19cdc04",
+          "sha256Capa": "d4eac8522f359b72ade0619e2b2dff3b175128aa965074c3966c948f756cb91b"
+        },
+        {
+          "parte": 2,
+          "segundos": 86,
+          "sha256Mp4": "e9ec02c5411f7f662d9d88541cb3afdd334b8990a20b561c70928d3972dded6d",
+          "sha256Capa": "6476c8d42820782e45edc9e59d7fb78e62fec1d6d4a6bc5e392fd8692963ee85"
+        },
+        {
+          "parte": 3,
+          "segundos": 52,
+          "sha256Mp4": "745368221e354a10268e7f0697827d3ab2c014001400411e5b5dbccc91e6af97",
+          "sha256Capa": "ecb6e6859aa638d4f85052266c6e9fbd11553b49ea8d57a1807ce04f2700465f"
+        }
+      ]
     },
     {
       "id": "7ebb93b9-a90c-472b-9ccf-763741a12eeb",
       "slug": "matematica-olimpica-explorador-03-formas-e-posicoes",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 3,
+      "revisaoPublicada": "c9e22da9a950ea3d805cc8b0ce0b85398ac045d8939cd4ba5e49489f0340572d",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 62,
+          "sha256Mp4": "fb689b5ac7b26e582e679a3cfedcbe55ba24b3035f82af41e7dc28862c3e72ed",
+          "sha256Capa": "1b1a82dcc3ab8a17d20d45a689b42ed0b16cc860605557f6a0e5ad3f51562eab"
+        },
+        {
+          "parte": 2,
+          "segundos": 82,
+          "sha256Mp4": "817ae2d1dc2b61b0bb589dbf186f3db60c44c73b8fbcec12178f933e2417e907",
+          "sha256Capa": "7425be99e277e2b95f76b420850233a9c96b31cb6556e573227bb0af0d0bc29b"
+        },
+        {
+          "parte": 3,
+          "segundos": 49,
+          "sha256Mp4": "b58360249af8f6d974d479074d32538c124878eaa5be8201cdd57e5949c5e8a6",
+          "sha256Capa": "c9bd3263f63151ae77ec74efbe403ecee23422528ac85782810cd4768d180e34"
+        }
+      ]
     },
     {
       "id": "57abad64-560b-4c4a-929b-50bd886fecc4",
       "slug": "matematica-olimpica-explorador-04-problemas-com-desenho",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 4,
+      "revisaoPublicada": "11b20a2bb0c85425d8a5aea13a1d75ae5dfcdedbfc793a7b5132d3be4216c737",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 56,
+          "sha256Mp4": "7112ba3cc9451b008343788c5a7e03ef9d21587b1f251a661789fd612809d541",
+          "sha256Capa": "c9fec6d7383e38b5a44945e8729e5d2974055f928fab6df650203fae8d838618"
+        },
+        {
+          "parte": 2,
+          "segundos": 82,
+          "sha256Mp4": "8c845fe9c06db715fea5cbc62a4ffa26b08eba7214a6713d083d294ee287df0d",
+          "sha256Capa": "8503a8f3b60f7ea4e7ace0766eee35213801acd09cc648612dd9882fd87658c1"
+        },
+        {
+          "parte": 3,
+          "segundos": 48,
+          "sha256Mp4": "03c7cce458fa3c0d6228e15640a5aa59c635e7eb10fff76f22562eacc3fbf387",
+          "sha256Capa": "88502ceb35c2eac4670f07eeafa1687519374eb61366057582d8445e265d3d8d"
+        }
+      ]
     },
     {
       "id": "66ad2d22-b1c9-455d-bb25-f5c0a46130a7",
       "slug": "matematica-olimpica-explorador-05-medir-e-comparar",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 5,
+      "revisaoPublicada": "13002f56cc4965ddd76268c7c8016546b86d23d7d8a6393ad8333e818e088dbb",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "1c84a3009bba0e6c15183e6f1af79c8d96858ab08f66e60e4192bf824b2068fc",
+          "sha256Capa": "6812d503669ca44a53725ef33861d92a5d55579777d0c3f7ed0ab1a376fdf41e"
+        },
+        {
+          "parte": 2,
+          "segundos": 85,
+          "sha256Mp4": "670b9a61883286970de3c87dc402245cacad564649e94d02a5dc49d9b7233776",
+          "sha256Capa": "7fb9b09a395e1949aecdff668afe0f68e0cebd4194199b35dd08a692044f6855"
+        },
+        {
+          "parte": 3,
+          "segundos": 52,
+          "sha256Mp4": "4e4e9d3508475aaf4457380f9d969fee92cd3d36b574ee002e94783831da3b5e",
+          "sha256Capa": "c758352402ccb8dc668d808c99f6273fe6925a527fd441279a9e3d53ebaae748"
+        }
+      ]
     },
     {
       "id": "1ad4665d-c751-4156-b7b0-3d60bfc17750",
       "slug": "matematica-olimpica-explorador-06-orientacao-espacial",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 6,
+      "revisaoPublicada": "c8812d9cd5c223747af7f6c31b2c7abc08f7fb36256a38ee89e448c3f73013c4",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 70,
+          "sha256Mp4": "7e58cfdc583c5f203967d9801ed99c82dbccf6e41bcfcdcaf83b8f2b60049c33",
+          "sha256Capa": "595856a734e049858d8c183616facb8a561dddc4ac92ffefa96fc0b83c82fb50"
+        },
+        {
+          "parte": 2,
+          "segundos": 82,
+          "sha256Mp4": "8fe0cb2358764bff6a4b264dd0fe63e8a50b0b2479b3466a2823d5a065d754ba",
+          "sha256Capa": "b08f0cb30943744d6b1dbc50c35fe1dbc1197ec1b7d53306de2f534e2e7a6fbe"
+        },
+        {
+          "parte": 3,
+          "segundos": 54,
+          "sha256Mp4": "7c5291f8df04600e92c80a18603a776126f67be1dcaeb3054076cd1cbafe15c4",
+          "sha256Capa": "63737e359713dae932451ed591bed901ccd2cb68d4e5a207c94ba305616c34eb"
+        }
+      ]
     },
     {
       "id": "8af86f9c-060f-4639-906e-c45a16f350f7",
       "slug": "matematica-olimpica-explorador-07-contagem-inicial",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 7,
+      "revisaoPublicada": "4484dae5bce67448f8f43523feb085e2cb2c54289f443c619b42f34fbefcdeab",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 67,
+          "sha256Mp4": "4cc94f7bd9973030bdc6cdc75a5d111ed2967c033d4f12421c6b6874d99a1222",
+          "sha256Capa": "944e4af646a511f36710ee61af1857f9d3e2d9d79afe6e38f4ed9381e6567ec5"
+        },
+        {
+          "parte": 2,
+          "segundos": 106,
+          "sha256Mp4": "3132762140e1e9c07eecb131bbe8045d47b8ba6925089b8f8d05bd2a75fe1d3c",
+          "sha256Capa": "b01bc5d4e15cb84a0aa78858e8600f8ec4fb28a49abd6fe7cc307c28c0fc1c90"
+        },
+        {
+          "parte": 3,
+          "segundos": 51,
+          "sha256Mp4": "c44408fbbc263b644923fe9ee326e0aed7a8600a39c60f87c70cd2a6d10e0245",
+          "sha256Capa": "0c04330f7e79e1e49108d70fb613323d1c7b9f77124da278b8ea8904deb2755e"
+        }
+      ]
     },
     {
       "id": "8233c1d8-376c-403c-93f3-45b4899aa33f",
       "slug": "matematica-olimpica-explorador-08-tabelas",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 8,
+      "revisaoPublicada": "5a58d6eda4b674ef0e3827c9240b117f1416421386c55a9f5f11a24121e2fc56",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 56,
+          "sha256Mp4": "4945101ab381767407b12364dcba4646f8937ec7eb8e39bd753f2e404f403299",
+          "sha256Capa": "63e117132a31286b17312c3c00775bcedb8ff29339068ba774f11bc0b1a35d32"
+        },
+        {
+          "parte": 2,
+          "segundos": 73,
+          "sha256Mp4": "742f26a723e114031ef8be1e195e44f4ef119f932b5fde9b612459c29e65e370",
+          "sha256Capa": "93b99432d4d12377d33740b6a9dad7ae55684dac004dfbe9a5271c837e63e2ca"
+        },
+        {
+          "parte": 3,
+          "segundos": 58,
+          "sha256Mp4": "7d6659eb4c10f1a4b3a451d52955c15571497c15050058d58f850cdf92a7dbb6",
+          "sha256Capa": "76de38b44f0dfccfe1562db929ead497a85915892ef66cad1b3886c37b0b45b3"
+        }
+      ]
     },
     {
       "id": "34437591-961b-4371-8234-48fbd766ad33",
       "slug": "matematica-olimpica-explorador-09-balancas",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 9,
+      "revisaoPublicada": "08cda447d08bb96d073eed1d05b76e0559b050f9d4fcd353d7bcb0d6e0669cff",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 70,
+          "sha256Mp4": "541839e430923c3185f545da46d534df04d8df82b2b19abed85263b130d38ad7",
+          "sha256Capa": "2e0ec35e164a8de493ef767e2f5075043955d2810c9043b892ebcebbca4258b3"
+        },
+        {
+          "parte": 2,
+          "segundos": 113,
+          "sha256Mp4": "4bc9c24ab3aaa21e4735ccd934e12f0bd73f6070dc6808f79309e6a4c1b56336",
+          "sha256Capa": "355e0f021e0beb77e1fe5ce9897ebbdfe25b0cc27d6b27f29ee23cdb1fa2452e"
+        },
+        {
+          "parte": 3,
+          "segundos": 47,
+          "sha256Mp4": "23c7098186e66670aa16f40988f98fcb8a9c74d64b0561c123dbb788aa5c80bf",
+          "sha256Capa": "09ccba5715addcc885916825f50775c28bbe084457c256ad77686ef8969f372c"
+        }
+      ]
     },
     {
       "id": "b23f4345-f281-4929-ab26-a3c31d1962d4",
       "slug": "matematica-olimpica-explorador-10-caminhos",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 10,
+      "revisaoPublicada": "d487b8425d8e06131ad6c34d8c64737d171afadb5203d945bcf3007acf02e174",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 71,
+          "sha256Mp4": "7f88cf0ada1d3664799a051181f9ef5d98814f32802bc956996a972d3dbfe605",
+          "sha256Capa": "728bcdde2901cf94f060c53818c7bc6e1315eddbf2e168b1c75f0988e82f1548"
+        },
+        {
+          "parte": 2,
+          "segundos": 105,
+          "sha256Mp4": "1bc32bb3ac168a07e76b9685c458860787ffb349611d0fce48d84ebcb64fc44f",
+          "sha256Capa": "d5d3863c7573f33dc8bfcb114a596f1a615d617aff3324466505115f44e25d85"
+        },
+        {
+          "parte": 3,
+          "segundos": 47,
+          "sha256Mp4": "61f288f7cf56f89060b4fc5453b9b20d0c1746bc942170491ed1e3ecd52866bd",
+          "sha256Capa": "21f309c3c436215a037ad38fa0b01981beb2dd97e13a20a7bf266dc3b776a02d"
+        }
+      ]
     },
     {
       "id": "5c418639-051c-4c31-97b6-f9f1f74678f9",
       "slug": "matematica-olimpica-explorador-11-composicao-de-figuras",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 11,
+      "revisaoPublicada": "07cd00637f14031d58abe1d602906f6dd6c8055ddc3f578e1c0a3b70b31e9cc8",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 76,
+          "sha256Mp4": "1b944dce57220778d0b9465713dbbcccd091a775821cb9375dd6d5833f253ed6",
+          "sha256Capa": "f8f49ee495b82401f3b084b67b02ef9b449fa5b19f9704f4afec03b8f536df1f"
+        },
+        {
+          "parte": 2,
+          "segundos": 84,
+          "sha256Mp4": "320f28b8926a411d25a2b677c8cb05bfed8b2b13e1b54663308f3aa8c03fbb7b",
+          "sha256Capa": "e369c5e3c821eb1e38b52aafa3cbbafde2acf97f0a225f303f9a1783f901980f"
+        },
+        {
+          "parte": 3,
+          "segundos": 55,
+          "sha256Mp4": "91e7f04ee95f425cd44acdfcce40ca7153b1ea6e32d745fd3fbcbe4563e0462e",
+          "sha256Capa": "dce3fb70c2e1e2c1f8e777e12a2998ca7e9f500c86d4dcdd0d14025d23dd6c00"
+        }
+      ]
     },
     {
       "id": "d53c7be9-c7dd-4bed-8168-a1bf9d890321",
       "slug": "matematica-olimpica-explorador-12-padroes-iniciais",
-      "published": false,
-      "sections": 7,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 12,
+      "revisaoPublicada": "bd2e46413f857af5a55fdf569654f432c8709b5ad8cf84f9d2fe5fa21284395a",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 66,
+          "sha256Mp4": "825b09c79f20ccf75bae0782530009256da1208abbc016d99d86b4866ee3c4a9",
+          "sha256Capa": "fed536d15a288125fbc2b29cfa14c745db9703be36eb8b8875afa7b5a820977e"
+        },
+        {
+          "parte": 2,
+          "segundos": 126,
+          "sha256Mp4": "d65fd27ed3faaa528d64656d6143acbc61ef867c878b6bd61ce188ab527f4076",
+          "sha256Capa": "ab448141f431d9f59fadfd778d3ec547b1dacd3965cf3cdb8a5bf5df1293e3bb"
+        },
+        {
+          "parte": 3,
+          "segundos": 51,
+          "sha256Mp4": "29ae389f467ce7479149ee558b0ed0510895a16e1b07ca1a2f2f530886c5274c",
+          "sha256Capa": "88d245040d4a30fc06794c515c633c191cfb4560c652ceee762e4867b34326d3"
+        }
+      ]
     },
     {
       "id": "0eb123dc-190a-4a9d-b078-b1216ed2b10e",
       "slug": "matematica-olimpica-explorador-13-gavetas",
-      "published": false,
-      "sections": 8,
-      "plannedVideos": 7,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 13,
+      "revisaoPublicada": "f2cf264af497858a2379f9ab98f40b3f4d812b7a4cd49d380b4fbf42a934ac53",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 53,
+          "sha256Mp4": "deea5819d72732c4c7346381dceea859b59d2cf54f9cd5701e905238fbe7a7c0",
+          "sha256Capa": "605df9d04c064c61b79ac50701cefe936c95ca6d65ed4f1d8ed7c88db3cf1632"
+        },
+        {
+          "parte": 2,
+          "segundos": 101,
+          "sha256Mp4": "df5987a142023c93e5c98174511d15f1f11fcdcdc92ca9b10de03b7d28930f88",
+          "sha256Capa": "3410b948ab2dfcf6b96dca44dbe282ad73d37b687474a4f453224a218c409317"
+        },
+        {
+          "parte": 3,
+          "segundos": 52,
+          "sha256Mp4": "af16070c378f9ec12b884bd43379559c1bfdf7b1db9dcd9e3108dd692c42189d",
+          "sha256Capa": "b4fa6aa633cb0dd36e7daf98cac66de39bbeae30f1d1c19901e9f75df32f446d"
+        }
+      ]
     },
     {
       "id": "90ebb214-8834-492b-b78e-b8c910892d8e",
       "slug": "matematica-olimpica-explorador-14-codigos",
-      "published": false,
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 14,
+      "revisaoPublicada": "f57972e883ed9975eb895e69524a0ff74092a7d6b424a3671f9035ed282b26b3",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 62,
+          "sha256Mp4": "4b36de85078ec850a618901a191627b9067fdbec02beca38fad6ef61b579c1d8",
+          "sha256Capa": "87d2c23476701e06649332cb5ea31e1616e44ee1a87060651b71ed4581f1b5d9"
+        },
+        {
+          "parte": 2,
+          "segundos": 164,
+          "sha256Mp4": "3972941895710aeb9b8e4b3ccc54296e3be8a26e3a8e15b55b316b409a7c9045",
+          "sha256Capa": "49791e821ac690173eb5c554219a190224e5f06cdfa521b9d9a16a21648b7b6e"
+        }
+      ]
     },
     {
       "id": "b652069f-e27b-4b8d-a291-7155417c91c9",
       "slug": "matematica-olimpica-explorador-15-operacoes",
-      "published": false,
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 15,
+      "revisaoPublicada": "0737aec82ca447fe8a5091a1703da75d0e3e9f8a3788863eb182b2d6c97ab809",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 56,
+          "sha256Mp4": "2f5eb188c4ca4f328011f36f24ffdd1b7f1bd057d74d24f0045c4673bf5cf4e4",
+          "sha256Capa": "99c1028fd5f9c2a164b780939366f8de811bd55e0ab3924fbe7e53b18b27e005"
+        },
+        {
+          "parte": 2,
+          "segundos": 109,
+          "sha256Mp4": "7ee41cab85e4dcaaa2d7c6de387a85cc55fd21905a63039434386d479ccb7daa",
+          "sha256Capa": "6453fa7b6a9d8d4ee799ea9952408fb01e131ee740ffd656cc010b60230d9510"
+        }
+      ]
     },
     {
       "id": "69b17458-af3c-461d-86ce-c602f6e74295",
       "slug": "matematica-olimpica-explorador-16-medidas-unidades",
-      "published": false,
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 16,
+      "revisaoPublicada": "252c2b9b8eef451aba7a4d35cb19151979b8d43371a23cf55334e3ebcc3b50f0",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 68,
+          "sha256Mp4": "d46c0a82f679db16b701a7794225e623a9ecd67d5b4f0aa8af1d7abae502c0ac",
+          "sha256Capa": "161bd74092a850aa3594a7bf8c6cac2b8a65faab112a1228be902f947d17721e"
+        },
+        {
+          "parte": 2,
+          "segundos": 120,
+          "sha256Mp4": "0ac978e87c4b5720278e40d0fb8869181d822f60faa56d15d11526910f0adeed",
+          "sha256Capa": "ecd147d769d188dc576dd52285275e283d139e502ab30d72f8ac9321e7272bab"
+        }
+      ]
     },
     {
       "id": "8f234ea5-e711-462d-a2d5-5f70900cf186",
       "slug": "matematica-olimpica-explorador-17-calendario",
-      "published": false,
-      "sections": 3,
-      "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 17,
+      "revisaoPublicada": "6347cf10f0944070b785b74404af76f9093e4680b0da9f9f45432d6c9c9ad096",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 72,
+          "sha256Mp4": "3485d92929599b34ab5ba5ed2ac7a87e08f474a1bad304a93e6fddce19a2234e",
+          "sha256Capa": "32ef21b0c6a0caa95f5b3a00b2b278b8c69380565f25e16918ca52f5c19108d8"
+        },
+        {
+          "parte": 2,
+          "segundos": 81,
+          "sha256Mp4": "62b87f545e974b657300b8d4753ba24b794eb898153986d39e06bb3ffb19455c",
+          "sha256Capa": "645e5241d4066712f42aa201dd15c208c7acf0c7c8fc47b13675f080025f9887"
+        },
+        {
+          "parte": 3,
+          "segundos": 143,
+          "sha256Mp4": "7cab3d923521f94db00e2771f6e295a4a3d850b85efeadedeebe5e469089f2b1",
+          "sha256Capa": "a8ad2324ecdefc38e725f18afa91830d42cd6258c2196b093b6eab74ec9f1c65"
+        }
+      ]
     },
     {
       "id": "8c482f80-1002-4d58-b5b3-2681a2247da5",
       "slug": "matematica-olimpica-explorador-18-extremos",
-      "published": false,
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 18,
+      "revisaoPublicada": "b30759d6a00ec93b8f4c2d3ef89f7e479d6584ea31c1466d180d9a96f81c41d8",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 80,
+          "sha256Mp4": "5ff00b1d7e97febada7059ee1a0ece3c325efdde6d2564c78b973409bf433e93",
+          "sha256Capa": "8adc22380adae6f8d3a680a8190ea148fc5574e8b577dcc5d5b75565f10de815"
+        },
+        {
+          "parte": 2,
+          "segundos": 109,
+          "sha256Mp4": "000e4fb73566773674dad821fdc7cd210b072dbe43c8899149ad3f0da943c8d5",
+          "sha256Capa": "e9fbb5b2a9232c49968e62df32a012f046c5d66fb5ed189c0d92dee92aadc67d"
+        }
+      ]
+    },
+    {
+      "id": "fb5800ab-d253-4264-a7b6-10771c45748f",
+      "slug": "matematica-olimpica-explorador-19-numeros-ate-o-milhar",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 19,
+      "revisaoPublicada": "9135d3dc9cad1709c54984557b1967232a69c9b0db4426181c2377afb6d96cc3",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 89,
+          "sha256Mp4": "5b25f79662a5c256cf07556b24cf623f0849388ffabcc2c8a4cb32a2e849804b",
+          "sha256Capa": "3c58bad0651d5053989f29586152255577c2353a7ccb9b17c91ffbf135d0d148"
+        },
+        {
+          "parte": 2,
+          "segundos": 179,
+          "sha256Mp4": "7b4090ec924dff705b4b3686223426d089f522e06bf824e28749701ba9766d1f",
+          "sha256Capa": "d190e19467727462ad02ceba1049850ae5be044badb43b271995e1dc4c62bf55"
+        }
+      ]
+    },
+    {
+      "id": "920b150e-201b-426b-8000-52b3284f0b9a",
+      "slug": "matematica-olimpica-explorador-20-reta-dos-numeros",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 20,
+      "revisaoPublicada": "6f9e225930501710772fe1009111333d556531fd6ac25e7dc41accd0ff830789",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 93,
+          "sha256Mp4": "153b1c38a27c99af231a77895c9c9ad53ef1c3f083e7037f0935f0397f0bb787",
+          "sha256Capa": "46da5bf94fc2c92c4cfffac8036140362a0d1ad4f7b10bb51a1d79a406339e9b"
+        },
+        {
+          "parte": 2,
+          "segundos": 142,
+          "sha256Mp4": "481f0c6c4be0e9a7239ee8e415ba68c02200e3990e0c54775d66ea64e230cd56",
+          "sha256Capa": "d06a71d587c6b23f0a0a9986f9a81b5c8b523a474e49017102ab6012fb2be573"
+        }
+      ]
+    },
+    {
+      "id": "de0303d8-9010-4548-acc0-3b5c89e44d8e",
+      "slug": "matematica-olimpica-explorador-21-somar-e-tirar-com-troca",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 21,
+      "revisaoPublicada": "2d611e1a2a19ca96dc2a71539096fbf69276a50598ee3596661cf250130a9de8",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 83,
+          "sha256Mp4": "650d18dc82b392aa254f143a9aca222d08c0e241d25751b8295d9dce89741403",
+          "sha256Capa": "79f6b17b21a1c664063d28595c31fefd69e4787dd22cadbba84f525d6b928a41"
+        },
+        {
+          "parte": 2,
+          "segundos": 135,
+          "sha256Mp4": "e11e7e9c30b8c7d430d0a044cd73d8037ff8090f044af8a6c0511df49ffa7a8d",
+          "sha256Capa": "10f6d0a6a71dbf40d9e792452991e5d33bb8db33f1d9b10c040cde020fd56ae2"
+        }
+      ]
+    },
+    {
+      "id": "8fab2eb8-666c-499b-b5ca-965c6dc37ced",
+      "slug": "matematica-olimpica-explorador-22-grupos-iguais-e-tabuada",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 22,
+      "revisaoPublicada": "f427a0698f86d6235c8596ad6874ead25af7a99d9ede848c6faf366e4d46ea08",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 86,
+          "sha256Mp4": "9ae2e12154b744ba4dd66bd72442a55594707136e0a0c60578cb55a2024e6cff",
+          "sha256Capa": "35555e08614f2410ac56306a6cf76cdcebfd2face20ad3c97777fd6d26c180f0"
+        },
+        {
+          "parte": 2,
+          "segundos": 154,
+          "sha256Mp4": "d5a0f0570d10e6c44840538853ac0d8c8ac8e91da437c7528d304fdc2bb6111e",
+          "sha256Capa": "f846b361d18e2cc3ebff7aba30d2d5d968ada14bb6c53a5c2a0164e78a60d1e9"
+        }
+      ]
+    },
+    {
+      "id": "b5309510-d7d5-48a2-a706-c1fcd71a4ca6",
+      "slug": "matematica-olimpica-explorador-23-repartir-metade-e-dobro",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 23,
+      "revisaoPublicada": "6875bbe5bb345074d25edc0849b72a9eaa149089fef3bd147690728afc75f289",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 107,
+          "sha256Mp4": "8fbd94b7119446367d73be0c0f2b9cb8e113cd044eea505f70da951720f67f9f",
+          "sha256Capa": "dacbdf1e9c499f0ee56bf80972071d7a1a6907b80316246b5b69f7d912fcd137"
+        },
+        {
+          "parte": 2,
+          "segundos": 160,
+          "sha256Mp4": "39c4b26fb4e9573e9f3c960f0ba94c97355d45046ef17afcf94d9aad39491e61",
+          "sha256Capa": "b71915aa0d3e9be74e0d9b9399970bd00798161180fee78b644f2ed62c836500"
+        }
+      ]
+    },
+    {
+      "id": "6ed9979a-62d9-4172-a904-c36bff2b7f8c",
+      "slug": "matematica-olimpica-explorador-24-partes-do-inteiro",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 24,
+      "revisaoPublicada": "38a94c132ce7db5e479979c9d179dd8cc3870acfd63782a11b425a43f7e7e132",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 95,
+          "sha256Mp4": "245c54eda8ba02d04bbb9f71a10cd52dafe757622a286333ea835f894a427903",
+          "sha256Capa": "8d26de86f7f4eb0e796908bca70e90440926c3f163e2544c54c3fc79b8f1c7db"
+        },
+        {
+          "parte": 2,
+          "segundos": 107,
+          "sha256Mp4": "a515112ffe9b68490d2391230e21f747ff7bf86b66fddb7384c461540c0cbc37",
+          "sha256Capa": "70ce28879605d8a00cd4a1988c8dc6a2e6ff4831e60edac57322584c0cfaa42f"
+        }
+      ]
+    },
+    {
+      "id": "feb0b20c-ed7d-4414-b54b-1f4eab1ad973",
+      "slug": "matematica-olimpica-explorador-25-solidos-e-caixa-aberta",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 25,
+      "revisaoPublicada": "a86397db07ae79240a7c6456e837836e0190592dc21c966ce4f20980190f8eb9",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 117,
+          "sha256Mp4": "ebebe4ff9a8a62e18e889fa9b6d55c79a74085cd648a6607915c1d6c439cc608",
+          "sha256Capa": "ad1641c8d8753082c44eb1aab3a1da163f42d1cde86e10f6f41e74c02d70654a"
+        },
+        {
+          "parte": 2,
+          "segundos": 117,
+          "sha256Mp4": "36bba21dc49dce328db8297789f6988685fd0eb56635a8d307abcbc50b76d61c",
+          "sha256Capa": "beebdae2b191140e53e2ee52b9bd3da5eedbbf4308bcde7bd7be8cb8f4486761"
+        }
+      ]
+    },
+    {
+      "id": "45e3667b-e624-4af1-908e-46d0a3fa63e7",
+      "slug": "matematica-olimpica-explorador-26-figuras-planas-e-iguais",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 26,
+      "revisaoPublicada": "0358e09e96919f0fe531928bf539bf73dc0e9d4ea2fe06d99cb27b2fc765a075",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 104,
+          "sha256Mp4": "67722646982f6ff3e72658061c321ec9bdc81ebce878014ab89eb64c2dd9b2e5",
+          "sha256Capa": "bba8492a2303d61fec82e97fef1dc558116e8288a1d283358740cac75ff44df5"
+        },
+        {
+          "parte": 2,
+          "segundos": 131,
+          "sha256Mp4": "2bb9c64ad4ec700555d9c582f7fc64e70c833c7b3d9129045ca3b69c1ee1c0c1",
+          "sha256Capa": "c0b663c4383fe4af8fd8fd0d0e33ae7420082e4dc4975a75d891733ba039a9f4"
+        }
+      ]
+    },
+    {
+      "id": "46bdda8a-90dd-4a6b-a7fb-315606bb6dc7",
+      "slug": "matematica-olimpica-explorador-27-espelho-dobra-e-deslize",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 27,
+      "revisaoPublicada": "23c30490684d48e5c623cf8afdc75502e5c343983e2970700afa4ab13a72c8a7",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 91,
+          "sha256Mp4": "0ce05e4b317e02847d58f6212242e7ade346546efefe8944915f2a625ae7a3a2",
+          "sha256Capa": "2ba9c4e2db296f2862d981f2e4f115d4af95bc74d8fb78c28213f51e32ad7f16"
+        },
+        {
+          "parte": 2,
+          "segundos": 110,
+          "sha256Mp4": "39af00a6b1fe70de2d53ed3ab594c92ca8f168d7c67cbcf0e83ba6c526591248",
+          "sha256Capa": "3a83beafbbfb6c89870c5bfe59bcc75c93b663066ab6578c6eaddd74570ca7e6"
+        }
+      ]
+    },
+    {
+      "id": "964f3556-9f9e-499d-80ca-ab91a68c7236",
+      "slug": "matematica-olimpica-explorador-28-horas-e-minutos",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 28,
+      "revisaoPublicada": "e68326c873f7a03ade2ffa8efb9447c8ef5278daf67494c5cc3e944722f0f71c",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 100,
+          "sha256Mp4": "99448071eb99f8f8f41dbb5cfa52da54bd853ad9dc20a8a0d28adcc05601c723",
+          "sha256Capa": "5cbcf0c5d1a15f22d8fbd67e4b854b9d6078c5f919cc51482553987bee850743"
+        },
+        {
+          "parte": 2,
+          "segundos": 134,
+          "sha256Mp4": "037415a1ddcbc7402dc61e7da3c114dd32728a8b0e4633ef7e1ec28861ba28fb",
+          "sha256Capa": "63e32fe79d1bb0567f5da2c9e8828423c370603151d82ae64afdd2a1013e6b2c"
+        }
+      ]
+    },
+    {
+      "id": "0b54cb07-9f65-4e4a-a1e1-72ea5b9c0bfa",
+      "slug": "matematica-olimpica-explorador-29-litro-quilo-e-metro",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 29,
+      "revisaoPublicada": "5fc694e16ca7edb5d6a043689fae7e8be7aa4c40773abcd1fdfb43fb1919572c",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 101,
+          "sha256Mp4": "350dcab17140c90989437df13cb95088025cfd1a0b397bbf1e604894b67942ad",
+          "sha256Capa": "adb721d29b7309c0d276a9d845c64e17983458efd6069ef608a857ae4b403c4a"
+        },
+        {
+          "parte": 2,
+          "segundos": 135,
+          "sha256Mp4": "f1db7f5ae4eee1d3dbcddda01dee1f031764647f88dd594a2241631fb19485dd",
+          "sha256Capa": "6f8e1f2055059c74b4e196c57a02a3a55a7cc01ce3a86e52b44b92f7b72c4451"
+        }
+      ]
+    },
+    {
+      "id": "155327bc-44c4-4d86-9662-e05802544a21",
+      "slug": "matematica-olimpica-explorador-30-vai-sair-a-chance",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 30,
+      "revisaoPublicada": "7a7ad0698731f6843218dfdbbf35814d70af93d0ade9e42897cd5c10992dbdd0",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 73,
+          "sha256Mp4": "f527289606c033a2006b7a5940dae78292c9965ac0a6e8fc86e0564446670cca",
+          "sha256Capa": "051937ba578189fc6d96bbbde46ba8a3061d337a8ef8ce7d82efe26c20875a74"
+        },
+        {
+          "parte": 2,
+          "segundos": 120,
+          "sha256Mp4": "23df9e0742a403f0793fbe4966503d3dd80cd014449d3597220532f49caed45f",
+          "sha256Capa": "515bd075b3864f218d6be1f8519d15cfa2d32576abd19774edf9ae69b9474e97"
+        }
+      ]
+    },
+    {
+      "id": "8cd9b247-9463-47dd-90bc-8337a41f3d22",
+      "slug": "matematica-olimpica-explorador-31-pesquisa-da-turma",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "aula": 31,
+      "revisaoPublicada": "8330c5f73a3c0e518e428bde474177224135ce756f92ff0cd7d2e5a6c1a460c6",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 93,
+          "sha256Mp4": "5b521940beec2dfceb51437ebe4dd8414197cdc72f84579ff2d4198bb5976d3d",
+          "sha256Capa": "12b8ae55003851ff8941261b082c89269a40cd8c1c9539b1572869e6e99ac7af"
+        },
+        {
+          "parte": 2,
+          "segundos": 135,
+          "sha256Mp4": "006233963eafae39b25ee80533d7c5a269fd066631846c66acfe4ad5165c1243",
+          "sha256Capa": "6a600334b3163ead42bf4f6d6d0cb98499701bbef2e2f31fdb7c966979c90b68"
+        }
+      ]
+    },
+    {
+      "id": "fc05f50c-5427-4b90-b5c4-dec4a2f81051",
+      "slug": "matematica-olimpica-explorador-32-pistas-pares-e-verdade",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "aula": 32,
+      "revisaoPublicada": "888804ae26b7efa5f1ce18a1401901d0bc879b37919685f40924b813b05ff779",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 85,
+          "sha256Mp4": "fbda98b76f7b3061474e090e36d6c2bb1bf674c112ea6315a5518637fbbd2c89",
+          "sha256Capa": "a0cf1b98264423107401e01e06f26b63db0ea506a07eb2c8cca4096e36b7b838"
+        },
+        {
+          "parte": 2,
+          "segundos": 75,
+          "sha256Mp4": "561c9abeccffbe742054c0dc0d38c6f4952e3e403d5ea54cf9b21f9b759b93e8",
+          "sha256Capa": "4ba707b9fc1b9841e6d1ef6e0371fdba84dd6d33a0faeb68808b2707396b12e5"
+        },
+        {
+          "parte": 3,
+          "segundos": 139,
+          "sha256Mp4": "0238b6bced50e06769e4255afdba5c9e813318eb3c5eb54e9217864d68fcb92c",
+          "sha256Capa": "cdad850b2d71b334f96deaf906d339a1f2e416478e41e341c50af289dc66b8e5"
+        }
+      ]
     }
   ],
   "materials": {
-    "courseId": "302488e0-c46c-4be5-861c-d6233734da4b",
-    "lessonId": "ab566830-cf05-4600-aa21-1993d79f7fa8",
-    "attachments": [
-      {
-        "id": "7aeaae48-18fc-41ae-8bd7-afd91234296d",
-        "label": "Apostila ilustrada do curso",
-        "bytes": 6999898,
-        "private": true
-      },
-      {
-        "id": "6739bff3-b5d1-45cd-9f4c-893d05f9a37e",
-        "label": "Apostila editável do curso",
-        "bytes": 1331702,
-        "private": true
-      },
-      {
-        "id": "a0b84000-7999-47c4-a2ba-f40fbaed26fa",
-        "label": "Atividades: apoio opcional para imprimir",
-        "bytes": 6392202,
-        "private": true
-      },
-      {
-        "id": "3750b55f-9ae2-45dd-95c2-be2174fa0b3b",
-        "label": "Atividades: apoio opcional editável",
-        "bytes": 851237,
-        "private": true
-      }
-    ],
     "cover": {
-      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/explorador/9f97ab1a8f6afcbb3c8f80215fc2c3d455ab4b0d695ff995d4d9f12e43eae104/capa.png",
-      "sha256": "9f97ab1a8f6afcbb3c8f80215fc2c3d455ab4b0d695ff995d4d9f12e43eae104",
-      "bytes": 789456
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/matematica-olimpica-explorador/48d3bc36e19d9dc2d862a7850723c73245c1080fcd10b1a6212d2b7b95f70cb6.jpg",
+      "sha256": "48d3bc36e19d9dc2d862a7850723c73245c1080fcd10b1a6212d2b7b95f70cb6",
+      "bytes": 439506
     }
   },
-  "pending": [
-    "Escolher o avatar docente.",
-    "Produzir os vídeos finais e associar às partes planejadas.",
-    "Produzir e revisar a voz definitiva do Zappy.",
-    "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
-  ]
+  "pending": ["Revisão independente e ensaio com alunos antes de avaliar promoção para produção."],
+  "sequencial": true,
+  "percentualVideo": 95
 }

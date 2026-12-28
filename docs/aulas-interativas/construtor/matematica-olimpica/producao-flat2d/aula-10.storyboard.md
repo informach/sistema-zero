@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-garantir-e-pensar-no-pior
 
 ## Clipe video-10-ideia · Sorte não é certeza
 
-Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,17 +17,17 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Quatro: duas azuis e duas vermelhas.” | detalhe | Duas bolinhas entram em cada fileira; a quinta entra na azul, volta e entra na vermelha; em cada vez a fileira de três acende. | Dedé `comemorar` | as quatro bolinhas | montar o pior caso |
 | 6 | “Quantas garantiriam?” | detalhe | As fileiras ficam vazias de novo; a placa muda para duas bolinhas iguais. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 7 | “O pior caso é uma de cada cor.” | detalhe | Uma azul e uma vermelha entram nas fileiras; a terceira faz par com a azul. | só a voz da Helena | fileiras | mostrar o resultado |
-| 8 | “Volte à brincadeira das três iguais e explique em voz alta para o Dedé por que a quinta bolinha nunca falha.” | conjunto | As fileiras com duas azuis e duas vermelhas, e a quinta bolinha ao lado, sem cor, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Volte à brincadeira das três iguais e pense em como explicar para o Dedé por que a quinta bolinha nunca falha.” | conjunto | As fileiras com duas azuis e duas vermelhas, e a quinta bolinha ao lado, sem cor, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Eu tiro três bolinhas e pronto, todas da mesma cor!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste explica em voz alta.
+**Último quadro:** duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `quermesse`, objetos `saco-de-sorteio`, `bolinha-azul`, `bolinha-vermelha`, `placa-da-brincadeira`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-10-ideia-1 · Encher até o limite
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-10-conferir · Olho no engano: encher demais
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,10 +59,10 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não precisa.” | detalhe | No balão, o primeiro balde com cinco acende e os outros se apagam; depois, os quatro baldes do quintal recebem quatro bolinhas cada um. | só a voz da Helena | baldes | explicar o engano |
 | 6 | “Quatro baldes com quatro bolinhas são dezesseis.” | detalhe | Contagem de quatro em quatro: 4, 8, 12, 16; mais uma bolinha cai, um balde fica com 5, e o número vira 17. | Dedé `comemorar` | os outros baldes | contar junto |
 | 7 | “O limite do pior caso é sempre um a menos que o número pedido.” | medio | O balão do Dedé some; ao lado do quadro com 5 aparece o limite, 4. | Helena `apresentar` (satisfeita); Dedé `surpresa` | baldes | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que o pior caso para em quatro.” | medio | A cena parada nos quatro baldes com quatro bolinhas e a bolinha a mais no alto. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que o pior caso para em quatro.” | medio | A cena parada nos quatro baldes com quatro bolinhas e a bolinha a mais no alto. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Para garantir, cada balde precisa de cinco bolinhas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste explica em voz alta.
+**Último quadro:** quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `quintal-com-cesta`, objetos `balde`, `bolinha-de-pingue-pongue`, `quadro-de-giz`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

@@ -5,7 +5,7 @@ Vozes: o Zappy entra na aula 42, clipe 1 (quer contar dia por dia), na 44, clipe
 clipe 2 (quer linha para tudo). No “Olho no engano”, quem erra diz o engano com a própria voz: Dedé (aulas 41 e 44) e
 Debinha (42, 43 e 45).
 """
-from . import B, C, D, F, H, J, N, V, X, Z, Zp
+from . import B, C, D, F, H, J, N, V, Z, Zp
 
 FIGURINOS = {
     'dede-casaco': ('Dedé', 'Casaco acolchoado verde, cachecol laranja, calça comprida azul-marinho e botinha', '**falta**'),
@@ -45,7 +45,6 @@ AULAS = {
     F('n', 'Das três às quatro passa uma hora inteira, que tem sessenta minutos. E das quatro às quatro e quinze, mais quinze.', 'detalhe', 'O trecho de 3h até 4h acende com 60 min; depois, o de 4h até 4h15, com 15 min.', '', 'trecho aceso', 'contar junto', 'trajeto', 'trechos-2-e-3'),
     F('p', 'Vinte, mais sessenta, mais quinze: noventa e cinco minutos. É o mesmo que uma hora e trinta e cinco minutos.', 'detalhe', 'Um 95 min grande aparece embaixo da linha e, ao lado, 1 h 35 min.', '', 'trechos', 'mostrar o resultado', 'separar-juntar', 'total'),
     F('u', 'Com o dedo no ar, faça os três pulos com o Dedé: até a hora cheia, a hora inteira e os minutos do fim.', 'conjunto', 'Volta ao campinho, com a linha do tempo embaixo; os três trechos pulsam, um de cada vez.', 'h:escuta/atencao d:apontar-d', 'tudo', 'passar a vez', 'contorno', 'linha-do-tempo', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Segundos, e o que passa do horário', [H, B], 'auditorio-da-escola', {B: 'debinha-coral'},
      ['cronometro', 'relogio-de-ponteiros', 'linha-do-tempo', 'bandeirinha-do-horario', 'chave-de-total', 'cartao-do-plano', 'relogio-do-jogo'],
@@ -58,12 +57,11 @@ AULAS = {
     F('e', 'Aqui, primeiro ande até o horário marcado, depois conte o que passa dele. Das seis e meia até as sete, são trinta minutos.', 'detalhe', 'O trecho de 6h30 até a bandeirinha acende, com 30 min.', '', 'resto da linha', 'nomear a ideia', 'trajeto', 'trecho-ate-o-horario'),
     F('p', 'Oitenta menos trinta: cinquenta minutos do ensaio passam das sete.', 'detalhe', 'O trecho depois da bandeirinha acende, com 50 min; os dois trechos, juntos, ficam embaixo da chave de 80.', '', 'chave', 'mostrar o resultado', 'separar-juntar', 'trecho-depois'),
     F('u', 'Agora é a sua vez, com um relógio de ponteiros. O plano tem dois passos: acertar o relógio e contar o tempo.', 'medio', 'Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Acertar o relógio”, “Contar o tempo”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Ele tem que marcar sete horas e trinta e cinco minutos. Onde fica cada ponteiro?', 'conjunto', 'Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'relogio-do-jogo', pausa=3, ancora='Onde fica cada ponteiro?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Acerte o relógio para sete horas e trinta e cinco minutos. Onde fica o ponteiro dos minutos? E o das horas?', 'conjunto', 'Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'relogio-do-jogo', pausa=3, ancora='E o das horas?'),
    ]),
    C('Olho no engano: setenta minutos passam de uma hora', [H, D], 'onibus-da-excursao', {D: 'dede-escola'},
      ['janela-do-onibus', 'linha-do-tempo', 'conta-de-horas', 'relogio-de-ponteiros', 'barra-de-minutos'],
-     'a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste explica em voz alta', [
+     'a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste pensa na explicação', [
     F('w', 'O ônibus da excursão anda uma hora e quarenta minutos, para num mirante e depois anda mais trinta minutos até o museu.', 'conjunto', 'Ônibus por dentro; Dedé de uniforme na janela; no alto, o caminho com os dois trechos, 1 h 40 min e 30 min. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'ônibus', 'situar', 'aparecer', 'cena'),
     F('t', 'Para saber o tempo de ônibus, o Dedé somou os minutos: quarenta mais trinta.', 'detalhe', 'A conta aparece: 1 h 40 min mais 30 min; embaixo, 1 h 70 min.', 'd:pensar', 'caminho', 'mostrar o engano', 'aparecer', 'conta'),
     V('d', 'São uma hora e setenta minutos de ônibus!', 'conjunto', 'Dedé fala, sentado na poltrona; nada mais se mexe.', '', 'conta', 'mostrar o engano'),
@@ -71,8 +69,7 @@ AULAS = {
     F('r', 'Setenta minutos já passam de uma hora. A soma dos minutos está certa, mas falta uma troca.', 'detalhe', 'O 70 min ganha contorno; ao lado, um relógio cujo ponteiro grande dá uma volta inteira e passa um pouco.', '', 'conta', 'explicar o engano', 'contorno', 'setenta-minutos'),
     F('n', 'Sessenta minutos viram mais uma hora, e sobram dez. O tempo certo é duas horas e dez minutos.', 'detalhe', 'Uma barra de 70 min se separa em 60 e 10; o 60 vira 1 h e se junta à outra hora: 2 h 10 min.', 'd:surpresa', 'conta', 'fazer a troca', 'separar-juntar', 'barra-de-minutos'),
     F('e', 'Quando a soma der sessenta minutos ou mais, troque sessenta deles por uma hora.', 'medio', 'A conta fica com 2 h 10 min; Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:comemorar', 'conta', 'nomear a ideia', 'troca-estado', 'conta'),
-    F('u', 'Explique em voz alta para o Dedé por que uma hora e setenta minutos vira duas horas e dez.', 'medio', 'A cena parada na conta com 2 h 10 min.', 'h:escuta/atencao d:sentado', 'tudo', 'passar a vez', alvo='conta', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que uma hora e setenta minutos vira duas horas e dez.', 'medio', 'A cena parada na conta com 2 h 10 min.', 'h:escuta/atencao d:sentado', 'tudo', 'passar a vez', alvo='conta', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 42. Semanas, meses e calendário
@@ -95,7 +92,6 @@ AULAS = {
     F('n', 'De catorze para dezessete, faltam três dias. Quarta, quinta, sexta. O campeonato cai numa sexta-feira, dia vinte e quatro.', 'detalhe', 'O marcador anda um dia de cada vez: 22, 23 e 24; o 24 acende na coluna da sexta.', 'd:comemorar', 'semanas já andadas', 'andar os dias que sobram', 'trajeto', 'marcador'),
     F('e', 'É como uma roda-gigante de sete cadeiras: a cada volta inteira, a mesma cadeira passa lá embaixo.', 'proximo', 'Desenho de 2 a 3 s: uma roda-gigante de sete cadeiras coloridas dá uma volta; a cadeira vermelha volta ao lugar de embarque.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre três dedos, um de cada vez, e diga com o Dedé os três dias que vêm depois da terça.', 'conjunto', 'Volta ao calendário; quarta, quinta e sexta pulsam, uma de cada vez.', 'h:escuta/atencao d:contar-dedos', 'tudo', 'passar a vez', 'contorno', 'tres-dias', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Virar a página do mês', [H, D, B], 'jardim-da-casa', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['mala-de-rodinhas', 'calendario-de-duas-paginas', 'marcador-do-dia', 'cartao-do-plano', 'calendario-do-jogo'],
@@ -107,12 +103,11 @@ AULAS = {
     F('e', 'O Dedé foi de semana em semana: sete, catorze, e mais dois. Dezesseis também.', 'comparacao', 'Embaixo, o caminho do Dedé: de 25 de março a 1º de abril, a 8 de abril e mais dois dias; os dois caminhos terminam no dia 10.', '', 'caminho da Debinha', 'mostrar a estratégia 2', 'comparar', 'dois-caminhos'),
     F('e', 'Nem todo mês tem trinta e um dias. Abril, junho, setembro e novembro têm trinta. Fevereiro tem vinte e oito e, em alguns anos, vinte e nove.', 'detalhe', 'Doze folhinhas, uma de cada mês: as de 30 dias acendem em azul, a de fevereiro em laranja e as outras ficam com 31.', '', 'folhinhas', 'mostrar os meses', 'comparar', 'doze-meses'),
     F('u', 'Agora é a sua vez. O plano tem três passos: andar vinte e três dias, contar as semanas e dizer o dia.', 'medio', 'Fusão para o palco do jogo da aula 42; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar 23 dias”, “Contar as semanas”, “Dizer o dia”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Hoje é quinta-feira, quatro de maio. Que dia da semana vai ser daqui a vinte e três dias?', 'conjunto', 'Visual do jogo: a página de maio com o dia 4 marcado numa quinta, sem nenhum salto dado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'calendario-do-jogo', pausa=3, ancora='Que dia da semana vai ser daqui a vinte e três dias?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Hoje é quinta-feira, quatro de maio. A contagem começa amanhã. Tente usar saltos de uma semana. Daqui a vinte e três dias, que dia da semana será?', 'conjunto', 'Visual do jogo: a página de maio com o dia 4 marcado numa quinta, sem nenhum salto dado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'calendario-do-jogo', pausa=3, ancora='Daqui a vinte e três dias, que dia da semana será?'),
    ]),
    C('Olho no engano: hoje ainda não passou', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['faixa-da-semana', 'balao-de-festa', 'marcador-do-dia', 'analogia-amarelinha'],
-     'a faixa da semana com os cinco pulos numerados, de terça a sábado, enquanto quem assiste conta em voz alta', [
+     'a faixa da semana com os cinco pulos numerados, de terça a sábado, enquanto quem assiste conta na tela', [
     F('w', 'Hoje é segunda-feira, e a festa do pijama da Debinha é daqui a cinco dias.', 'conjunto', 'Quarto da Debinha; na parede, uma faixa com os sete dias da semana e a segunda marcada; balões num canto. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'faixa', 'situar', 'aparecer', 'cena'),
     F('t', 'Ela contou nos dedos e começou pelo dia de hoje.', 'conjunto', 'Debinha conta nos dedos; na faixa, segunda ganha o 1, terça o 2, até sexta, com o 5.', 'b:contar-dedos', 'faixa', 'mostrar o engano', 'contar', 'faixa'),
     V('b', 'Segunda, terça, quarta, quinta, sexta: é na sexta!', 'conjunto', 'Debinha fala, com os cinco dedos abertos; nada mais se mexe.', '', 'faixa', 'mostrar o engano'),
@@ -120,8 +115,7 @@ AULAS = {
     F('r', 'Não é. Segunda é hoje, e ainda não passou nenhum dia. O primeiro dia que passa é amanhã, terça.', 'detalhe', 'O 1 sai da segunda e vai para a terça; na segunda fica escrito hoje.', '', 'outros dias', 'explicar o engano', 'mover', 'numero-um'),
     F('e', 'É como na amarelinha: a casa onde você está não conta, e o pulo um leva à casa seguinte.', 'proximo', 'Desenho de 2 a 3 s: uma amarelinha no chão; um tênis sai de uma casa e pula para a próxima, onde aparece o 1.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('n', 'Terça, um. Quarta, dois. Quinta, três. Sexta, quatro. Sábado, cinco. A festa é no sábado!', 'detalhe', 'Na faixa, o marcador pula de dia em dia, com 1, 2, 3, 4 e 5; o sábado acende com um balãozinho.', 'b:comemorar', 'segunda', 'contar junto', 'trajeto', 'marcador', transicao='corte'),
-    F('u', 'Conte em voz alta com a Debinha os cinco dias, começando por amanhã, terça.', 'conjunto', 'A faixa com os cinco pulos numerados; cada dia pulsa na sua vez.', 'h:escuta/atencao b:contar-dedos', 'tudo', 'passar a vez', 'contorno', 'faixa', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Acompanhe na tela com a Debinha os cinco dias, começando por amanhã, terça.', 'conjunto', 'A faixa com os cinco pulos numerados; cada dia pulsa na sua vez.', 'h:escuta/atencao b:contar-dedos', 'tudo', 'passar a vez', 'contorno', 'faixa', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 43. Ler tabelas e gráficos
@@ -143,7 +137,6 @@ AULAS = {
     F('p', 'Foram nove bem-te-vis. Essa é uma tabela de dupla entrada: você entra por uma linha e também por uma coluna.', 'conjunto', 'As palavras dupla entrada aparecem, com uma seta na linha e outra na coluna.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'tabela', 'nomear a tabela', 'aparecer', 'duas-setas'),
     F('e', 'É como achar a poltrona no cinema: a letra diz a fileira, e o número diz o lugar.', 'proximo', 'Desenho de 2 a 3 s: um cinema visto de cima; a fileira C acende, o lugar 5 acende, e a poltrona do encontro brilha.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com o dedo no ar, siga a linha do bem-te-vi e desça pela coluna da tarde, junto com a Debinha, até o nove.', 'conjunto', 'Volta à tabela; a linha e a coluna pulsam.', 'h:escuta/atencao b:apontar-d d:repouso', 'tudo', 'passar a vez', 'contorno', 'linha-e-coluna', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Gráficos de figuras e de colunas', [H, B], 'rua-com-mudas', {B: 'debinha-jardineira'},
      ['muda-de-arvore', 'grafico-de-figuras', 'legenda', 'grafico-de-colunas', 'cartao-do-plano', 'tabela-do-jogo'],
@@ -155,12 +148,11 @@ AULAS = {
     F('e', 'Os mesmos números cabem num gráfico de colunas. A altura mostra a quantidade: siga do alto da coluna até o número do lado.', 'comparacao', 'Ao lado, um gráfico de colunas com 30, 70 e 50; uma linha tracejada vai do alto da coluna de julho até o 70.', '', 'gráfico de figuras', 'mostrar as colunas', 'trajeto', 'coluna-de-julho'),
     F('p', 'Dá para dizer que julho teve mais árvores. Mas o motivo o gráfico não diz. Então, só diga o que os números mostram.', 'conjunto', 'Um visto ao lado de “Julho teve mais”; um ponto de interrogação ao lado de “Por quê?”.', 'h:apresentar/satisfeita b:repouso', 'gráficos', 'dizer só o que os dados mostram', 'comparar', 'duas-frases'),
     F('u', 'Agora é a sua vez, com uma tabela. O plano tem dois passos: achar o número e comparar os meses.', 'medio', 'Fusão para o palco do jogo da aula 43; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar o número”, “Comparar os meses”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A tabela mostra os livros lidos em três meses. Quantos o quarto ano leu em maio?', 'conjunto', 'Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3, ancora='Quantos o quarto ano leu em maio?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Encontre na tabela a linha do quarto ano e a coluna de maio. Quantos livros a turma leu nesse mês?', 'conjunto', 'Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3, ancora='Quantos livros a turma leu nesse mês?'),
    ]),
    C('Olho no engano: a figura que vale mais de um', [H, D, B], 'quadra-da-escola', {D: 'dede-educacao-fisica', B: 'debinha-educacao-fisica'},
      ['grafico-de-figuras', 'bolinha', 'legenda', 'numeral-grande'],
-     'o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste explica em voz alta', [
+     'o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste pensa na explicação', [
     F('w', 'Na quadra da escola, um gráfico de figuras mostra os gols de cada time no campeonato.', 'conjunto', 'Quadra; Debinha e Dedé diante de um painel: time azul, 6 bolinhas; time verde, 5 bolinhas; embaixo, em letra pequena, a legenda. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'painel', 'situar', 'aparecer', 'cena'),
     F('t', 'A Debinha foi direto às bolinhas do time azul.', 'detalhe', 'As seis bolinhas do time azul piscam; o resto do painel fica apagado.', 'b:contar-dedos', 'legenda', 'mostrar o engano', 'contar', 'bolinhas'),
     V('b', 'Seis bolinhas: o time azul fez seis gols!', 'conjunto', 'Debinha fala; nada mais se mexe.', 'd:repouso', 'painel', 'mostrar o engano'),
@@ -168,8 +160,7 @@ AULAS = {
     F('r', 'A legenda! Ela fica embaixo do gráfico e diz: cada bolinha vale três gols.', 'detalhe', 'A legenda cresce e ganha contorno: uma bolinha = 3 gols.', 'b:surpresa', 'bolinhas', 'explicar o engano', 'contorno', 'legenda'),
     F('n', 'Então o time azul fez seis vezes três, dezoito gols. E o time verde, com cinco bolinhas, fez quinze.', 'detalhe', 'Cada bolinha azul se abre em três; ao lado, 6 × 3 = 18; as cinco bolinhas verdes também se abrem em três, e aparece 5 × 3 = 15.', '', 'legenda', 'contar junto', 'separar-juntar', 'bolinhas'),
     F('e', 'Num gráfico de figuras, a legenda vem primeiro. A contagem vem depois.', 'medio', 'O 18 fica ao lado do time azul; Debinha faz cara de descoberta.', 'h:apresentar/satisfeita b:comemorar d:comemorar', 'painel', 'nomear a ideia', 'troca-estado', 'painel'),
-    F('u', 'Explique em voz alta para a Debinha por que seis bolinhas não são seis gols.', 'medio', 'A cena parada no gráfico, com a legenda acesa e o 18.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='painel', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para a Debinha por que seis bolinhas não são seis gols.', 'medio', 'A cena parada no gráfico, com a legenda acesa e o 18.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='painel', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 44. Temperatura: a mais alta e a mais baixa
@@ -191,7 +182,6 @@ AULAS = {
     F('e', 'Na praia fazia vinte e nove graus. De oito até vinte e nove são vinte e um graus de diferença.', 'comparacao', 'Os dois termômetros lado a lado, 8 °C e 29 °C; uma seta sobe do 8 até o 29, com 21.', '', 'termômetros', 'comparar as cidades', 'comparar', 'dois-termometros'),
     F('e', 'O termômetro é como uma régua em pé: quanto mais alto o vermelho, mais quente está.', 'proximo', 'Desenho de 2 a 3 s: uma régua deitada gira, fica em pé e vira um termômetro.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Levante a mão como o vermelho do termômetro: baixinho no frio do Dedé, bem alto no calor da Debinha.', 'conjunto', 'Volta aos dois termômetros; o da serra pulsa, depois o da praia.', 'h:escuta/atencao d:repouso b:maos-ao-alto', 'tudo', 'passar a vez', 'contorno', 'dois-termometros', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('A máxima e a mínima de cada dia', [H, B, Zp], 'estacao-do-tempo', {B: 'debinha-escola'},
      ['termometro', 'grafico-de-duas-colunas', 'seta-de-diferenca', 'cartao-do-plano', 'termometro-do-jogo'],
@@ -203,12 +193,11 @@ AULAS = {
     F('n', 'Na terça mudou oito graus. Na quarta, onze. Na quinta, seis. Foi na quarta.', 'detalhe', 'Uma seta sobe da coluna azul à laranja em cada dia, com 8, 11 e 6; a quarta ganha contorno.', 'b:comemorar', 'colunas', 'contar junto', 'comparar', 'diferencas'),
     F('p', 'Veja só: o dia que mais mudou é o que tem a maior diferença entre as duas colunas.', 'conjunto', 'A seta da quarta, a mais comprida, pulsa.', 'h:apresentar/satisfeita b:apontar-d', 'gráfico', 'nomear a regra', 'contorno', 'seta-da-quarta'),
     F('u', 'Agora é a sua vez, com um termômetro. O plano tem dois passos: marcar a tarde e achar a diferença.', 'medio', 'Fusão para o palco do jogo da aula 44; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Marcar a tarde”, “Achar a diferença”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'De manhã fazia dezessete graus, e à tarde, trinta e um. Quantos graus subiu?', 'conjunto', 'Visual do jogo: o termômetro em 17 °C, com a marca “de manhã”, e o espaço do resultado vazio.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'termometro-do-jogo', pausa=3, ancora='Quantos graus subiu?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'De manhã fazia dezessete graus. Leve o termômetro até os trinta e um graus da tarde. Quantos graus a temperatura subiu?', 'conjunto', 'Visual do jogo: o termômetro em 17 °C, com a marca “de manhã”, e o espaço do resultado vazio.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'termometro-do-jogo', pausa=3, ancora='Quantos graus a temperatura subiu?'),
    ]),
    C('Olho no engano: o mais quente não é o que mais mudou', [H, D], 'piscina-do-clube', {D: 'dede-natacao'},
      ['painel-do-tempo', 'grafico-de-duas-colunas', 'seta-de-diferenca'],
-     'o gráfico do sábado e do domingo com as setas de 10 e 13, enquanto quem assiste explica em voz alta', [
+     'o gráfico do sábado e do domingo com as setas de 10 e 13, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé passou o fim de semana no clube. O painel mostra a mínima e a máxima dos dois dias.', 'conjunto', 'Piscina do clube; Dedé de roupão ao lado do painel com quatro colunas: sábado, 25 e 35; domingo, 16 e 29. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'painel', 'situar', 'aparecer', 'cena'),
     F('t', 'No sábado foi de vinte e cinco a trinta e cinco graus. No domingo, de dezesseis a vinte e nove.', 'detalhe', 'As colunas de cada dia acendem quando ditas, com os números em cima.', 'd:pensar', 'painel', 'apresentar os dados', 'contorno', 'colunas'),
     V('d', 'Sábado foi o mais quente, então mudou mais!', 'conjunto', 'Dedé fala, com a touca na mão; nada mais se mexe.', '', 'painel', 'mostrar o engano'),
@@ -216,8 +205,7 @@ AULAS = {
     F('n', 'Vamos medir. No sábado, de vinte e cinco a trinta e cinco: dez graus. No domingo, de dezesseis a vinte e nove: treze graus.', 'detalhe', 'Uma seta sobe em cada dia, da mínima à máxima, com 10 no sábado e 13 no domingo.', '', 'colunas', 'contar junto', 'comparar', 'setas'),
     F('r', 'Quem mais mudou foi o domingo. O Dedé olhou só a coluna mais alta. Ela diz qual dia foi o mais quente, e não quanto ele mudou.', 'detalhe', 'A coluna de 35 ganha contorno, com a palavra quente; a seta de 13 ganha contorno, com a palavra mudou.', 'd:surpresa', 'outras colunas', 'explicar o engano', 'contorno', 'coluna-e-seta'),
     F('e', 'São duas perguntas diferentes. Para saber quanto mudou, olhe sempre as duas colunas do dia.', 'medio', 'As duas colunas do domingo ficam acesas; Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:comemorar', 'painel', 'nomear a ideia', 'troca-estado', 'painel'),
-    F('u', 'Explique em voz alta para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.', 'medio', 'A cena parada no gráfico, com as duas setas.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='setas', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
+    F('u', 'Pense em como explicar para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.', 'medio', 'A cena parada no gráfico, com as duas setas.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='setas', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 45. Fazer uma pesquisa e contar o que descobriu
@@ -240,7 +228,6 @@ AULAS = {
     F('c', 'Essas respostas são nomes. E se a pergunta for quantos minutos dura o caminho, as respostas vão ser o quê?', 'conjunto', 'Ao lado da tabela, outra pergunta: “Quantos minutos dura o caminho?”, com o lugar das respostas vazio.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'lugar-vazio', 'segunda-pergunta', pausa=3, ancora='as respostas vão ser o quê?'),
     F('p', 'Números! Dez minutos, quinze, trinta. Umas perguntas pedem nomes, e outras pedem números.', 'detalhe', 'Lado a lado: a coluna dos nomes, com os quatro desenhos, e a coluna dos números, com 10, 15 e 30.', 'd:surpresa', 'tabela', 'separar os dois tipos', 'comparar', 'nomes-e-numeros'),
     F('u', 'Risque no ar, com o Dedé, os tracinhos da bicicleta: um, dois, três.', 'conjunto', 'A linha da bicicleta pulsa, com os três tracinhos.', 'h:escuta/atencao d:apontar-d', 'tudo', 'passar a vez', 'contorno', 'linha-da-bicicleta', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('O gráfico certo e a conclusão', [H, D, Zp], 'corredor-da-escola', {D: 'dede-escola'},
      ['grafico-de-colunas', 'grafico-de-linha', 'girassol', 'cartaz-da-conclusao', 'cartao-do-plano', 'respostas-do-jogo'],
@@ -253,8 +240,7 @@ AULAS = {
     F('e', 'Agora, a conclusão. Dos vinte e dois colegas da turma, nove vêm de ônibus: é o jeito mais usado.', 'detalhe', 'O cartaz se escreve: “Dos 22 colegas da turma, 9 vêm de ônibus”; o 22 e o 9 acendem.', '', 'gráfico', 'escrever a conclusão', 'aparecer', 'cartaz'),
     F('e', 'Repare: a conclusão diz quem respondeu e o que os números mostram.', 'detalhe', 'No cartaz, “22 colegas da turma” ganha um contorno, e “9 vêm de ônibus”, outro.', '', 'gráfico', 'nomear as partes', 'contorno', 'cartaz'),
     F('u', 'Agora é a sua vez. O plano tem dois passos: contar as respostas e achar o total.', 'medio', 'Fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Contar as respostas”, “Achar o total”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A pesquisa é sobre o sabor preferido da turma. Quantos votos teve cada sabor?', 'conjunto', 'Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'respostas-do-jogo', pausa=3, ancora='Quantos votos teve cada sabor?'),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Cada voto vale um bloco. Coloque cada um na coluna do sabor escolhido. Qual é o total de cada sabor?', 'conjunto', 'Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'respostas-do-jogo', pausa=3, ancora='Qual é o total de cada sabor?'),
    ]),
    C('Olho no engano: uma turma não é o Brasil inteiro', [H, D, B], 'patio-da-escola', {D: 'dede-escola', B: 'debinha-escola'},
      ['grafico-de-colunas', 'mapa-do-brasil', 'cartaz-da-conclusao', 'medalha-do-caminho'],
@@ -264,11 +250,10 @@ AULAS = {
     F('c', 'A pesquisa dela mostrou isso?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'prever', alvo='cartaz', pausa=3),
     F('r', 'Não mostrou. Ela ouviu uma turma só. O Brasil tem milhões de pessoas, e quase nenhuma delas respondeu.', 'detalhe', 'Um mapa do Brasil cheio de pontinhos; um pontinho só acende, com a palavra turma.', 'b:surpresa', 'cartaz', 'explicar o engano', 'contorno', 'pontinho-da-turma'),
     F('e', 'A frase certa fala só de quem respondeu: na minha turma, o bicho preferido é o cachorro.', 'detalhe', 'O cartaz muda para “Na minha turma, o bicho preferido é o cachorro.”', 'b:comemorar', 'mapa', 'corrigir a frase', 'troca-estado', 'cartaz'),
-    F('c', 'Diga em voz alta para a Debinha por que a turma dela não responde pelo Brasil inteiro.', 'conjunto', 'O cartaz corrigido e o mapa com o pontinho aceso.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='cartaz', pausa=3),
+    F('c', 'Pense em como explicar para a Debinha por que a turma dela não responde pelo Brasil inteiro.', 'conjunto', 'O cartaz corrigido e o mapa com o pontinho aceso.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='cartaz', pausa=3),
     F('p', 'Porque só vinte e quatro pessoas responderam. E essa foi a última aula do curso! Foram quarenta e cinco.', 'conjunto', 'O mapa e o cartaz saem; atrás dos três, um caminho com quarenta e cinco pontos se acende, do primeiro ao último.', 'h:apresentar/satisfeita d:surpresa b:comemorar', 'personagens', 'fechar a ideia e o curso', 'trajeto', 'caminho-do-curso'),
     F('p', 'Você fez contas grandes, mediu, comparou, achou o engano e explicou o porquê. Tenha orgulho desse caminho: foi você que fez.', 'medio', 'Helena à frente; no caminho, acendem os desenhos de uma conta, uma régua, um gráfico e uma lupa.', 'h:apresentar/satisfeita d:comemorar b:comemorar', 'caminho', 'celebrar o caminho', 'contorno', 'desenhos-do-caminho'),
     F('u', 'Levante os braços e comemore com a gente!', 'conjunto', 'Os três comemoram com os braços para cima, com o caminho aceso atrás.', 'h:comemorar/satisfeita d:maos-ao-alto b:maos-ao-alto', 'caminho', 'comemorar', alvo='personagens', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
 }

@@ -2,7 +2,7 @@ O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima
 
 R$ 40 ou R$ 10 ou R$ 30.
 
-Escolha o papel e um item para colorir.
+Escolha papel e um item para colorir. Deixe pelo menos R$ 40 guardados.
 
 Compare o que sobra usando canetas ou giz.
 
@@ -22,7 +22,7 @@ Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta age
 
 R$ 65 ou R$ 40 ou R$ 25.
 
-Marque só os movimentos de hoje.
+Marque só o que já mudou o saldo de hoje.
 
 Procure o que já entrou e o que já saiu.
 
@@ -42,7 +42,7 @@ Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja ter
 
 Rever o que falta ou Comprar porque há oferta.
 
-Ligue cada pista ao seu papel na decisão.
+Ligue cada pista ao que falta, ao que já temos ou ao que cria pressa.
 
 Separe a frase do anúncio dos dois materiais.
 
@@ -62,7 +62,7 @@ Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima s
 
 R$ 20 ou R$ 28 ou R$ 24.
 
-Registre só as despesas desta semana.
+Marque apenas o que a equipe já pagou nesta semana.
 
 A entrada já está no saldo inicial.
 
@@ -82,7 +82,7 @@ Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega 
 
 B ainda custa menos ou As lojas empataram ou A ficou R$ 1 mais barata.
 
-Coloque o total de cada loja, com a entrega.
+Encaixe o total com entrega em cada loja. Vai sobrar um preço.
 
 Só uma loja ainda precisa somar o frete.
 
@@ -102,7 +102,7 @@ Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo. Espa
 
 R$ 5 ou R$ 10 ou R$ 15.
 
-Complete os três registros do cofrinho.
+Encaixe o saldo do cofrinho após 1, 3 e 5 semanas. Um valor fica de fora.
 
 Dê saltos de quinze. A segunda e a quarta semanas não estão no quadro.
 
@@ -122,7 +122,7 @@ Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais. Espaços. 
 
 R$ 10 ou R$ 40 ou R$ 20.
 
-Ligue cada parte da faixa ao seu valor.
+Ligue a metade, um quarto e a faixa inteira aos seus valores.
 
 Metade usa dois dos quatro pedaços.
 
@@ -142,7 +142,7 @@ Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a dé
 
 Mesmo preço ou Pagaria R$ 1 a menos ou Pagaria R$ 1 a mais.
 
-Monte os dois descontos, um de cada vez.
+Encaixe o novo preço após o primeiro desconto, o valor a tirar no segundo e o preço final. Sobra uma peça.
 
 O segundo desconto usa a etiqueta que ficou depois do primeiro.
 
@@ -162,7 +162,7 @@ Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R
 
 R$ 16 ou R$ 8 ou R$ 96.
 
-Inclua apenas os juros dos dois primeiros períodos.
+Marque só os juros dos dois primeiros períodos.
 
 A décima parte de oitenta é oito.
 
@@ -182,7 +182,7 @@ Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a tax
 
 De um depósito ou De uma taxa maior ou De juros sobre os primeiros juros.
 
-Escolha o total de cada caminho após o segundo período.
+Encaixe o total de cada plano após dois períodos. Um valor sobra.
 
 Em cada caminho, ache a base do segundo período antes de somar.
 
@@ -202,7 +202,7 @@ Uma mochila custa R$ 80 à vista ou quatro parcelas de R$ 25. As opções são a
 
 Os juros são 5% ao mês ou O total parcelado custa R$ 20 a mais.
 
-Monte o total parcelado.
+Some as quatro parcelas da mochila, sem incluir o preço à vista.
 
 Use os quatro vencimentos.
 
@@ -222,7 +222,7 @@ A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses. 
 
 Não, os preços variam de modos diferentes ou Sim, todos mudam juntos.
 
-Mostre quanto faltou em cada mês.
+Encaixe quanto faltou para a cesta em cada mês. Um valor sobra.
 
 Antes, o dinheiro cobria o preço exato.
 
@@ -238,11 +238,11 @@ Até na mesma cesta pode haver um preço que caiu.
 
 A mesma quantia perdeu poder de compra para essa cesta. A inflação considera um conjunto de preços e cada item pode variar de um jeito.
 
-Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.
+No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.
 
 Sim, na mesma proporção ou Não há esse reajuste automático.
 
-Organize a notícia. Cuidado com as unidades.
+Encaixe a meta anterior, a nova e a diferença entre elas. Uma peça sobra.
 
 Procure duas taxas e uma diferença entre taxas.
 
@@ -262,7 +262,7 @@ Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicle
 
 A cor da bicicleta ou O nome da padaria ou A distribuição da renda.
 
-Some só a produção final deste ano.
+Marque os produtos finais novos e os serviços feitos neste ano.
 
 Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?
 
@@ -282,7 +282,7 @@ Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mê
 
 R$ 17 ou R$ 2 ou R$ 15.
 
-Reconstrua o saldo de hoje.
+Marque só o que já entrou na conta da excursão.
 
 Marque o que já entrou de verdade.
 
@@ -298,11 +298,11 @@ Os quinze já faziam parte do saldo antes do rendimento.
 
 Dos dezessete reais de crescimento total, quinze foram aporte e dois foram rendimento.
 
-Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.
+Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.
 
 Resgate hoje ou Somente no dia 30.
 
-Coloque cada pista no risco certo.
+Ligue cada pista ao tipo de risco que ela mostra.
 
 Comece pelo prazo. Depois, veja quem deve.
 
@@ -318,11 +318,11 @@ Compare cada prazo com o dia em que o dinheiro é preciso.
 
 Um valor maior no futuro não resolve uma necessidade de amanhã. O prazo também faz parte da escolha.
 
-Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.
+Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.
 
 9% ao ano ou 100% do CDI ou IPCA + 4% ao ano.
 
-Ligue cada contrato à sua regra.
+Ligue cada contrato à regra que define o rendimento.
 
 Procure primeiro a regra que soma duas partes.
 
@@ -338,11 +338,11 @@ O CDI é referência de juros. A pergunta procura inflação.
 
 O IPCA acompanha preços. A parte de quatro por cento foi combinada no início. Conhecer a regra não elimina os riscos.
 
-Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.
+Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.
 
 Não, falta saber o CDI ou Sim, basta usar a inflação.
 
-Use as descrições para montar a legenda.
+Leia as pistas e encaixe uma sigla em cada espaço. Uma sigla fica de fora.
 
 Leia cada descrição e procure a sigla que mede aquilo.
 
@@ -350,7 +350,7 @@ Qual referência foi combinada?
 
 Umas siglas acompanham juros, como um ponteiro. Outras acompanham preços, como uma cesta. Toque numa peça e depois no espaço.
 
-Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.
+O IPCA acompanha os preços para o consumidor. Procure essa pista antes de escolher entre os dois índices de preços.
 
 Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?
 
@@ -362,7 +362,7 @@ Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode s
 
 Depósito e juros do mês ou Só o valor depositado.
 
-Coloque cada data no seu lugar.
+Ligue cada data ao que aconteceu na poupança.
 
 Comece pelo dia em que o dinheiro entrou.
 
@@ -378,7 +378,7 @@ O dia vinte é anterior ao aniversário.
 
 O dinheiro estava acessível. A retirada total antes do aniversário impediu o rendimento daquele ciclo.
 
-Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.
+Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.
 
 A universidade ou A corretora ou O governo federal.
 
@@ -398,11 +398,11 @@ A finalidade da renda não determina quem deve o dinheiro.
 
 O governo federal emite os títulos. Os planos de pagamento e os objetivos podem ser diferentes.
 
-CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.
+O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.
 
 De credor para sócio ou De sócio para credor.
 
-Ligue cada papel de dívida a quem recebe o dinheiro.
+Encaixe um papel de dívida em cada espaço. Deixe de fora o que não é empréstimo.
 
 Qual cartão representa ser dono de uma parte?
 
@@ -418,11 +418,11 @@ A debênture começa com um empréstimo. A ação representa participação.
 
 Quem tinha a dívida a receber era credor. Ao adquirir uma ação passa a participar da empresa.
 
-Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.
+Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.
 
 Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis.
 
-Some só o que o escudo do primeiro grupo cobre.
+Marque só os valores cobertos pelo escudo do primeiro grupo.
 
 Confira o tipo e o grupo de cada linha.
 
@@ -442,7 +442,7 @@ Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 
 
 Ganho de R$ 4 ou Perda de R$ 4 ou Empate.
 
-Monte o resultado de Dedé com a ação.
+Marque o dinheiro que entrou ou saiu da conta do Dedé.
 
 Pense no dinheiro que saiu e no que voltou para quem comprou.
 
@@ -458,31 +458,31 @@ O dividendo ainda conta. Não compare só os preços.
 
 No primeiro caso sobraram dois reais. No segundo, os quatro reais recebidos compensam a queda de quatro no preço.
 
-FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior. Espaços. Imóveis, Agronegócio, Acompanha índice, Ativo do exterior. Peças. ETF, BDR, FII, Fiagro.
+Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu. Espaços. Onde se negocia, Placar do grupo, Loja que caiu, Loja que subiu. Peças. Sorveteria, Loja de sucos, B3, Ibovespa.
 
-B3 é a bolsa e Ibovespa é um índice ou B3 é índice e Ibovespa é a bolsa.
+Não. Uma loja caiu. Ou Sim. Todas subiram.
 
-Ligue cada sigla à sua descrição.
+Monte o painel da feira. Encaixe o lugar, o placar e as duas lojas.
 
-Comece pelas duas referências a setores.
+Na feira, onde acontece a troca? O que faz o papel de placar?
 
-Pense em onde se negocia e em como se acompanha o conjunto.
+Olhe a sorveteria. A seta dela aponta para onde?
 
-Na bolsa se negociam vários tipos de papel, e o nome de cada um traz uma pista. Toque numa peça e depois no espaço.
+Na história, a bolsa é como a feira e o índice é como um placar. Toque em uma peça e depois no espaço.
 
-Releia a legenda para as siglas que não falam de um setor.
+B3 é a bolsa. Ibovespa é o índice. Compare agora o que aconteceu em cada loja.
 
-Qual frase diz certo o que é a B3 e o que é o Ibovespa?
+O placar do grupo subiu. Isso quer dizer que todas as lojas subiram?
 
-Pense na feira e no placar do vídeo.
+Compare o resultado da sorveteria com o do grupo.
 
-A B3 organiza negociações. O Ibovespa resume o desempenho de uma carteira de referência. Ele não promete ganhos.
+O placar do grupo pode subir mesmo quando uma ação cai. A B3 é a bolsa e o Ibovespa é o índice.
 
 A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte. Começo com 0 reais. Produto A, mais 40 reais. Preço de B, mais 50 reais. Frete A, mais 15 reais. Desconto A, menos 5 reais.
 
 Informar só parte da senha ou Fechar a mensagem e pedir ajuda.
 
-Monte o custo de A com o desconto confirmado.
+Calcule o custo da loja A com o frete e o desconto confirmado.
 
 Comece com o preço de A e inclua o frete.
 
@@ -502,7 +502,7 @@ O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras 
 
 Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20.
 
-Ligue cada dado ao seu nome.
+Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.
 
 Releia a história: quanto foi emprestado e quanto voltou?
 

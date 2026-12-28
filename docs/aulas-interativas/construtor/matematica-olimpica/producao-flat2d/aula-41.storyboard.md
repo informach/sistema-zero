@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/41-horas-minutos-e-segundos.
 
 ## Clipe video-41-ideia · Primeiro até a hora cheia
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `campinho` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `campinho` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Aqui, primeiro ande até o horário marcado, depois conte o que passa dele.” | detalhe | O trecho de 6h30 até a bandeirinha acende, com 30 min. | só a voz da Helena | resto da linha | nomear a ideia |
 | 7 | “Oitenta menos trinta: cinquenta minutos do ensaio passam das sete.” | detalhe | O trecho depois da bandeirinha acende, com 50 min; os dois trechos, juntos, ficam embaixo da chave de 80. | só a voz da Helena | chave | mostrar o resultado |
 | 8 | “Agora é a sua vez, com um relógio de ponteiros.” | medio (fusao) | Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Acertar o relógio”, “Contar o tempo”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Onde fica cada ponteiro?” | conjunto | Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “E o das horas?” | conjunto | Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o relógio do jogo marcando sete horas em ponto, com o cartão do plano ao lado e os espaços vazios.
 
@@ -46,7 +46,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-41-conferir · Olho no engano: setenta minutos passam de uma hora
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `onibus-da-excursao` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `onibus-da-excursao` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +57,10 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Setenta minutos já passam de uma hora.” | detalhe | O 70 min ganha contorno; ao lado, um relógio cujo ponteiro grande dá uma volta inteira e passa um pouco. | só a voz da Helena | conta | explicar o engano |
 | 6 | “Sessenta minutos viram mais uma hora, e sobram dez.” | detalhe | Uma barra de 70 min se separa em 60 e 10; o 60 vira 1 h e se junta à outra hora: 2 h 10 min. | Dedé `surpresa` | conta | fazer a troca |
 | 7 | “Quando a soma der sessenta minutos ou mais, troque sessenta deles por uma hora.” | medio | A conta fica com 2 h 10 min; Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `comemorar` | conta | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que uma hora e setenta minutos vira duas horas e dez.” | medio | A cena parada na conta com 2 h 10 min. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `sentado` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que uma hora e setenta minutos vira duas horas e dez.” | medio | A cena parada na conta com 2 h 10 min. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `sentado` | tudo | passar a vez |
 
 **Voz do Dedé:** “São uma hora e setenta minutos de ônibus!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste explica em voz alta.
+**Último quadro:** a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `onibus-da-excursao`, objetos `janela-do-onibus`, `linha-do-tempo`, `conta-de-horas`, `relogio-de-ponteiros`, `barra-de-minutos`. O que falta desenhar está no [README](README.md).

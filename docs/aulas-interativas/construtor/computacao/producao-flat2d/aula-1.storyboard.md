@@ -10,7 +10,7 @@ Duração estimada: 94 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi! Eu sou a Helena,” | médio da professora | Helena diante da Estação da Mata, uma casa de madeira no meio das árvores, com a placa de uma folha e uma lupa na porta. | Helena `apresentar`, olha para a câmera | estação e mata | vínculo |
+| 1 | “Oi! Eu sou a Helena,” | médio da professora | Helena centralizada, perto da câmera, olhando para a criança desde o primeiro Oi. Abrir o plano na palavra Estação para revelar a casa na mata. | Helena `apresentar`, olha para a câmera | estação e mata | vínculo |
 | 2 | “Comigo está o Zappy, o vaga-lume.” | conjunto | O Zappy entra voando, aceso, e pousa no corrimão da varanda, ao lado da Helena. | Helena `apresentar`; Zappy `saudacao` | estação e mata | apresentar o companheiro |
 | 3 | “Sabe o mapa do celular,” | próximo | Um celular aparece ao lado da Helena; na tela, um mapa de rua com um pontinho que anda devagar. | Helena `apresentar` | Zappy e estação | ligar o curso ao que a criança conhece |
 | 4 | “Eu quero ajudar a contar as aves da reserva!” | conjunto | O Zappy dá uma voltinha no ar e fala, olhando para as árvores; o celular fica parado. | Zappy `falando`; Helena `repouso`, Helena olha para ele e sorri | celular | convite |
@@ -26,11 +26,11 @@ Duração estimada: 94 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 14 | “Aponte onde ele está.” | conjunto | Volta o armário inteiro, todas as portinhas fechadas; nenhum escaninho marcado. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | localizar |
 | 15 | “Isso, linha C, terceira coluna.” | detalhe | A portinha do C3 se abre e mostra o binóculo; a linha C e a coluna 3 acendem em cruz. | Helena `apontar-d` | resto do armário | confirmar o aquecimento |
 | 16 | “por que o armário usa letra para a linha e número para a coluna,” | comparação | O armário de letras e números ao lado de um armário igual, só com números nas duas bordas; nada se abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | os dois armários | justificar |
-| 17 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o armário com as letras e os números. | Helena `apresentar` | armário | passar a vez |
+| 17 | “A letra mostra a linha e o número, a coluna” | conjunto | Helena acompanha o caminho no armário. A linha inteira acende primeiro, depois a coluna. Só o encontro continua aceso. | Helena `apresentar` | armário | conferir a previsão |
 
 **Voz do Zappy:** “Eu quero ajudar a contar as aves da reserva!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Helena em primeiro plano e, ao fundo, o armário com as letras e os números e todas as portinhas fechadas; Helena em escuta.
+**Termina em:** Helena acompanha o caminho no armário. A linha inteira acende primeiro, depois a coluna. Só o encontro continua aceso.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-da-estacao`; objetos `placa-da-estacao`, `celular-com-mapa`, `quadrinhos-do-curso`, `armario-de-escaninhos`, `letras-das-prateleiras`, `numeros-das-colunas`, `grade-desenhada`, `dedo-desenhado`, `poltronas-do-cinema`, `binoculo`, `armario-so-numeros`.
 

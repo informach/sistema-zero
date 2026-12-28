@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-fracao-metade-de-que.rote
 
 ## Clipe video-16-ideia · Metade de quê?
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-16-ideia-1 · O resto vira o novo inteiro
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-cozinha`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-cozinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-16-conferir · Olho no engano: o terço era do resto
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`, Debinha criança `debinha-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,10 +57,10 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não separou.” | detalhe | Os 15 balões que sobraram ganham contorno; os 15 da parede ficam apagados. | só a voz da Helena | parede | explicar o engano |
 | 6 | “Quinze em três grupos iguais dá cinco em cada um.” | detalhe | Os 15 se separam em três grupos de 5; um grupo desliza para o lado da Debinha. | só a voz da Helena | grupos | contar junto |
 | 7 | “Por isso, a cada passo, pergunte de novo: qual é o inteiro agora?” | medio | O balão de pensamento some; Dedé faz cara de descoberta e a Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | grupos | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.” | medio | A cena parada nos três grupos de cinco. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que o terço não era de trinta.” | medio | A cena parada nos três grupos de cinco. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Um terço de trinta é dez: toma, Debinha!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** os quinze balões que sobraram em três grupos de cinco, enquanto quem assiste explica em voz alta.
+**Último quadro:** os quinze balões que sobraram em três grupos de cinco, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `salao-de-festa`, objetos `balao-de-festa`, `cordao`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).

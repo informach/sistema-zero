@@ -139,9 +139,9 @@
     },
     {
       "includes": [
-        "docs/aulas-interativas/construtor/nave-contra-asteroides/**/*.szproject.json",
-        "docs/aulas-interativas/construtor/patrulha-espacial/**/*.szproject.json",
-        "docs/aulas-interativas/construtor/prototipos-base/**/*.szproject.json"
+        "docs/aulas-interativas/arquivados/nave-contra-asteroides/**/*.szproject.json",
+        "docs/aulas-interativas/arquivados/patrulha-espacial/**/*.szproject.json",
+        "docs/aulas-interativas/arquivados/prototipos-base/**/*.szproject.json"
       ],
       "formatter": { "enabled": false }
     },

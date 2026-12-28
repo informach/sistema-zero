@@ -11,7 +11,7 @@ import { montarProjetoPatrulha, PATRULHA_CURSO, PATRULHA_ETAPAS } from './patrul
 
 export const config3D: ConstrutorBaseConfig = {
   curso: PATRULHA_CURSO,
-  pasta: resolve(import.meta.dirname, '../../aulas-interativas/construtor/patrulha-espacial'),
+  pasta: resolve(import.meta.dirname, '../../aulas-interativas/arquivados/patrulha-espacial'),
   prefixo: 'patrulha-espacial',
   nome: 'Patrulha Espacial',
   dimensao: '3d',

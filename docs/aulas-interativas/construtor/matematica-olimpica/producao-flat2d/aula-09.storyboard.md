@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/09-que-conta-resolve.roteiro
 
 ## Clipe video-9-ideia · Desenhe a história
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-ideia-1 · Deixar a conta fácil
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Quarenta e cinco vezes dois também dá noventa.” | comparacao | Lado a lado: 45 × 2 = 90 e 10 × 9 = 90, com o mesmo 90 aceso. | só a voz da Helena | as duas contas | nomear a ideia |
 | 6 | “E uma conta desfaz a outra.” | detalhe | Uma seta vai de 9 a 90, com × 10; outra volta de 90 a 9, com ÷ 10. | só a voz da Helena | contas | conferir |
 | 7 | “Agora é a sua vez, com quatro histórias.” | medio (fusao) | Fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Ligar à conta”, “Calcular”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Que conta mostra quantas o Dedé tem?” | conjunto | Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Ligue a história à conta que mostra quantas ele tem.” | conjunto | Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as histórias do jogo e as contas soltas, nenhuma ligada, e o cartão do plano ao lado.
 
@@ -44,7 +44,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-conferir · Olho no engano: escolher pela palavra
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,10 +55,10 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “No desenho, tire da barra do Dedé o pedaço que passa: quarenta menos quinze, vinte e cinco.” | detalhe | O pedaço de 15 se solta da barra do Dedé; o que fica tem o tamanho da barra do primo, com 25. | só a voz da Helena | a barra do primo | contar junto |
 | 6 | “Confira: vinte e cinco mais quinze volta para quarenta.” | detalhe | O pedaço de 15 encosta na barra do primo, que fica do tamanho da barra do Dedé. | só a voz da Helena | a barra do Dedé | conferir |
 | 7 | “Uma palavra sozinha não escolhe a conta.” | medio | O balão da Debinha some; ela olha as barras com cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `comemorar` | barras | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha por que o primo não pode ter mais conchas que o Dedé.” | medio | A cena parada nas duas barras. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que o primo não pode ter mais conchas que o Dedé.” | medio | A cena parada nas duas barras. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Tem a mais, então eu somo: cinquenta e cinco conchas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste explica em voz alta.
+**Último quadro:** as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `praia`, objetos `concha`, `baldinho`, `barra-de-comparar`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

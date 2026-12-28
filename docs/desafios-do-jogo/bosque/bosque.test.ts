@@ -31,8 +31,8 @@ const cursos = [
   'arquivados/cade-todo-mundo',
   'arquivados/desafio-primeiro-jogo',
   'arquivados/o-jardim-secreto',
-  'construtor/nave-contra-asteroides',
-  'construtor/o-jogo-do-meu-jeito',
+  'arquivados/nave-contra-asteroides',
+  'arquivados/o-jogo-do-meu-jeito',
 ]
 export const blocosDoPosto = new Set(
   cursos.flatMap((curso) => {

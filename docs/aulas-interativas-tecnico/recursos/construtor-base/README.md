@@ -68,4 +68,4 @@ Depois das conferências de autoria, da revisão visual e da atualização dos r
 python docs/aulas-interativas-tecnico/recursos/construtor-base/empacotar.py
 ```
 
-Os dois ZIPs ficam em `docs/aulas-interativas/construtor/entregas/`: pacote de produção dos cursos e pacote com as 45 etapas. O empacotador confere a integridade do ZIP, lê todos os JSONs, verifica os cabeçalhos dos PDFs e inclui hashes. A regeneração das fontes continua dependendo do checkout completo, como explica o LEIA-PRIMEIRO do pacote.
+Os dois ZIPs ficam em `docs/aulas-interativas/arquivados/entregas/`: pacote de produção dos cursos e pacote com as 45 etapas. O empacotador confere a integridade do ZIP, lê todos os JSONs, verifica os cabeçalhos dos PDFs e inclui hashes. A regeneração das fontes continua dependendo do checkout completo, como explica o LEIA-PRIMEIRO do pacote.

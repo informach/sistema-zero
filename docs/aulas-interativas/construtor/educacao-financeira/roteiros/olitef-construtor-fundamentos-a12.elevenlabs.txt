@@ -8,6 +8,8 @@
 
 [upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e, no Brasil, a bolsa se chama B3.
 
-[engaging, energetic, conversational voice] Nas notícias também aparece outro nome: Ibovespa. Ele não é um lugar. É um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam outros tipos de papel, e o nome de cada um costuma trazer uma pista do que ele acompanha.
+[engaging, energetic, conversational voice] Nas notícias também aparece outro nome: Ibovespa. Ele não é um lugar. É um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez. Imagine duas lojas nessa feira. Para saber como cada uma foi, olhe também a seta de cada loja.
 
 [thoughtful] Hoje o jornal disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?
+
+[upbeat, encouraging voice] Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé. Depois, monte o painel da feira com o lugar, o placar e as duas lojas.

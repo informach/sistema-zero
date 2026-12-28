@@ -8,7 +8,7 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "O zero guarda o lugar",
-      "duracaoEstimadaS": 115,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -84,7 +84,7 @@
           "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma."
+          "detalhe": "Começar no rosto da Helena, centralizada e olhando para a criança. Abrir o plano quando ela disser “peça por peça” e mostrar duas peças que se encaixam."
         },
         {
           "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
@@ -257,7 +257,7 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "O cartão maior na casa que vale mais",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 85,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -308,7 +308,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual é o maior número que dá para formar com zero, três e quatro?",
+          "ancora": "Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?",
           "plano": "conjunto",
           "alvo": "casas-e-cartoes"
         }
@@ -395,13 +395,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual é o maior número que dá para formar com zero, três e quatro?",
+          "ancora": "Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?",
           "alvo": "casas-e-cartoes",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados; nenhum cartão entra nas casas."
         },
         {
-          "ancora": "Qual é o maior número que dá para formar com zero, três e quatro?",
+          "ancora": "Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -414,7 +414,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Olho no engano: somar os algarismos",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -447,7 +447,7 @@
           "alvo": "baloes"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.",
+          "ancora": "Pense em como explicar para a Debinha por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.",
           "plano": "medio",
           "alvo": "placares"
         }
@@ -553,25 +553,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.",
+          "ancora": "Pense em como explicar para a Debinha por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.",
+          "ancora": "Pense em como explicar para a Debinha por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os dois placares, 199 e 405, com as casas alinhadas, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os dois placares, 199 e 405, com as casas alinhadas, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Separar os milhares do resto",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -611,7 +611,7 @@
           "alvo": "casas-do-resto"
         },
         {
-          "ancora": "Leia em voz alta, com o Dedé, o número do estádio.",
+          "ancora": "Leia no telão, com o Dedé, o número do estádio.",
           "plano": "conjunto",
           "alvo": "telao"
         }
@@ -706,25 +706,25 @@
           "detalhe": "O 0, o 0 e o 9 entram nas três casas: 112.009."
         },
         {
-          "ancora": "Leia em voz alta, com o Dedé, o número do estádio.",
+          "ancora": "Leia no telão, com o Dedé, o número do estádio.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Leia em voz alta, com o Dedé, o número do estádio.",
+          "ancora": "Leia no telão, com o Dedé, o número do estádio.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o telão com 36.052 em casas, com o ponto aceso, enquanto quem assiste lê em voz alta"
+      "terminaEm": "o telão com 36.052 em casas, com o ponto aceso, enquanto quem assiste lê na tela"
     },
     {
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "Desmontar e comparar",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -873,7 +873,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no engano: olhar só o primeiro algarismo",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -909,7 +909,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que começar com nove não basta.",
+          "ancora": "Pense em como explicar para o Dedé por que começar com nove não basta.",
           "plano": "medio",
           "alvo": "placares"
         }
@@ -1004,25 +1004,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que começar com nove não basta.",
+          "ancora": "Pense em como explicar para o Dedé por que começar com nove não basta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que começar com nove não basta.",
+          "ancora": "Pense em como explicar para o Dedé por que começar com nove não basta.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os dois placares alinhados pela direita, 9.740 e 11.300, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os dois placares alinhados pela direita, 9.740 e 11.300, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Pensar antes quanto vai dar",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1073,7 +1073,7 @@
           "alvo": "distancia"
         },
         {
-          "ancora": "Diga em voz alta para o Dedé o número redondo que serve de aviso.",
+          "ancora": "Encontre na tela o número redondo que serve de aviso.",
           "plano": "conjunto",
           "alvo": "soma-redonda"
         }
@@ -1184,20 +1184,20 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Diga em voz alta para o Dedé o número redondo que serve de aviso.",
+          "ancora": "Encontre na tela o número redondo que serve de aviso.",
           "alvo": "soma-redonda",
           "mecanismo": "contorno",
           "detalhe": "O 4.000 pulsa no alto do quadro."
         },
         {
-          "ancora": "Diga em voz alta para o Dedé o número redondo que serve de aviso.",
+          "ancora": "Encontre na tela o número redondo que serve de aviso.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta para o Dedé o número redondo que serve de aviso.",
+          "ancora": "Encontre na tela o número redondo que serve de aviso.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
@@ -1208,7 +1208,7 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Dez de uma casa viram uma da esquerda",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1259,7 +1259,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?",
+          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?",
           "plano": "conjunto",
           "alvo": "fichas-do-jogo"
         }
@@ -1348,13 +1348,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?",
+          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?",
           "alvo": "fichas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: quatro casas com as fichas das duas parcelas, 1.980 e 3.450, e o lugar da soma vazio; nenhuma troca acontece."
         },
         {
-          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?",
+          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1367,7 +1367,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Olho no engano: dois algarismos numa casa só",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1402,7 +1402,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que fazer quando uma casa passa de nove.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que fazer quando uma casa passa de nove.",
           "plano": "medio",
           "alvo": "conta-armada"
         }
@@ -1483,25 +1483,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que fazer quando uma casa passa de nove.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que fazer quando uma casa passa de nove.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que fazer quando uma casa passa de nove.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que fazer quando uma casa passa de nove.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a conta armada certa, com o 1 da troca em cima das dezenas e das centenas, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a conta armada certa, com o 1 da troca em cima das dezenas e das centenas, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "Trocar quando falta",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1690,7 +1690,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
+          "ancora": "De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?",
           "plano": "conjunto",
           "alvo": "quadro-do-jogo"
         }
@@ -1772,26 +1772,26 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
+          "ancora": "De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?",
           "alvo": "quadro-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. Nenhuma ficha se mexe."
+          "detalhe": "Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe."
         },
         {
-          "ancora": "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
+          "ancora": "De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado"
+      "terminaEm": "o quadro de ordens do jogo com 4.006 em fichas e a conta 4.006 menos 1.756 sem resultado, com o cartão do plano ao lado"
     },
     {
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no engano: virar a conta da casa",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1826,7 +1826,7 @@
           "alvo": "conta-armada"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que não dá para virar a conta de uma casa.",
+          "ancora": "Pense em como explicar para o Dedé por que não dá para virar a conta de uma casa.",
           "plano": "medio",
           "alvo": "conta-armada"
         }
@@ -1895,25 +1895,25 @@
           "detalhe": "As setinhas somem; uma dezena vira dez unidades e uma centena vira dez dezenas; embaixo aparecem 5, 5 e 2."
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que não dá para virar a conta de uma casa.",
+          "ancora": "Pense em como explicar para o Dedé por que não dá para virar a conta de uma casa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que não dá para virar a conta de uma casa.",
+          "ancora": "Pense em como explicar para o Dedé por que não dá para virar a conta de uma casa.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a conta certa, 523 − 268 = 255, com a soma que confere ao lado, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a conta certa, 523 − 268 = 255, com a soma que confere ao lado, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Cada linha encontra cada coluna",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2037,7 +2037,7 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Contar todos e tirar o proibido",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2199,13 +2199,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quantos pares cabem na tabela toda?",
+          "ancora": "Teste cada símbolo com cada moldura. Sem contar a casa do cadeado, quantos pares valem?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhuma casa se preenche."
         },
         {
-          "ancora": "Quantos pares cabem na tabela toda?",
+          "ancora": "Teste cada símbolo com cada moldura. Sem contar a casa do cadeado, quantos pares valem?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2218,7 +2218,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no engano: contar os itens em vez dos pares",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2326,25 +2326,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que quatro mais três não conta as pizzas.",
+          "ancora": "Pense em como explicar para o Dedé por que quatro mais três não conta as pizzas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que quatro mais três não conta as pizzas.",
+          "ancora": "Pense em como explicar para o Dedé por que quatro mais três não conta as pizzas.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a tabela de quatro sabores por três bordas cheia, com o 12, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a tabela de quatro sabores por três bordas cheia, com o 12, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Cortar um lado do retângulo",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2501,7 +2501,7 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "Cortar os dois lados",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2688,7 +2688,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no engano: faltaram dois pedaços",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2810,25 +2810,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que duas contas não cobrem o auditório inteiro.",
+          "ancora": "Pense em como explicar para o Dedé por que duas contas não cobrem o auditório inteiro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que duas contas não cobrem o auditório inteiro.",
+          "ancora": "Pense em como explicar para o Dedé por que duas contas não cobrem o auditório inteiro.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Primeiro os grupos grandes",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2992,7 +2992,7 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "A pergunta decide o que fazer com a sobra",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -3039,7 +3039,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual é o resto?",
+          "ancora": "Quantas peças vão sobrar?",
           "plano": "conjunto",
           "alvo": "estoque-do-jogo"
         }
@@ -3155,13 +3155,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual é o resto?",
+          "ancora": "Quantas peças vão sobrar?",
           "alvo": "estoque-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o estoque com 1.125 e os botões dos grupos de 7; nenhum grupo sai."
         },
         {
-          "ancora": "Qual é o resto?",
+          "ancora": "Quantas peças vão sobrar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3174,7 +3174,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: parar cedo demais",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3214,7 +3214,7 @@
           "alvo": "duas-sobras"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o resto não podia ser sete.",
+          "ancora": "Pense em como explicar para a Debinha por que o resto não podia ser sete.",
           "plano": "medio",
           "alvo": "saquinhos"
         }
@@ -3318,25 +3318,25 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o resto não podia ser sete.",
+          "ancora": "Pense em como explicar para a Debinha por que o resto não podia ser sete.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o resto não podia ser sete.",
+          "ancora": "Pense em como explicar para a Debinha por que o resto não podia ser sete.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "vinte e um saquinhos cheios e três balas de fora, enquanto quem assiste explica em voz alta"
+      "terminaEm": "vinte e um saquinhos cheios e três balas de fora, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Pensar antes de dividir",
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3482,7 +3482,7 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Quando ainda sobra alguma coisa",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3639,7 +3639,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Olho no engano: o zero que sumiu",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3680,7 +3680,7 @@
           "alvo": "dois-numeros"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé o que o zero faz no cento e dois.",
+          "ancora": "Pense em como explicar para o Dedé o que o zero faz no cento e dois.",
           "plano": "medio",
           "alvo": "resultado"
         }
@@ -3767,25 +3767,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé o que o zero faz no cento e dois.",
+          "ancora": "Pense em como explicar para o Dedé o que o zero faz no cento e dois.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé o que o zero faz no cento e dois.",
+          "ancora": "Pense em como explicar para o Dedé o que o zero faz no cento e dois.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o número 102 nas casas, com o zero aceso, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o número 102 nas casas, com o zero aceso, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Desenhe a história",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3933,7 +3933,7 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Deixar a conta fácil",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3975,7 +3975,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Que conta mostra quantas o Dedé tem?",
+          "ancora": "Ligue a história à conta que mostra quantas ele tem.",
           "plano": "conjunto",
           "alvo": "cartoes-do-jogo"
         }
@@ -4057,13 +4057,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Que conta mostra quantas o Dedé tem?",
+          "ancora": "Ligue a história à conta que mostra quantas ele tem.",
           "alvo": "cartoes-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar."
         },
         {
-          "ancora": "Que conta mostra quantas o Dedé tem?",
+          "ancora": "Ligue a história à conta que mostra quantas ele tem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4076,7 +4076,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: escolher pela palavra",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4205,25 +4205,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o primo não pode ter mais conchas que o Dedé.",
+          "ancora": "Pense em como explicar para a Debinha por que o primo não pode ter mais conchas que o Dedé.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o primo não pode ter mais conchas que o Dedé.",
+          "ancora": "Pense em como explicar para a Debinha por que o primo não pode ter mais conchas que o Dedé.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste explica em voz alta"
+      "terminaEm": "as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Sorte não é certeza",
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4253,7 +4253,7 @@
           "alvo": "fileiras"
         },
         {
-          "ancora": "Volte à brincadeira das três iguais e explique em voz alta para o Dedé por que a quinta bolinha nunca falha.",
+          "ancora": "Volte à brincadeira das três iguais e pense em como explicar para o Dedé por que a quinta bolinha nunca falha.",
           "plano": "conjunto",
           "alvo": "quinta-bolinha"
         }
@@ -4357,25 +4357,25 @@
           "detalhe": "Uma azul e uma vermelha entram nas fileiras; a terceira faz par com a azul."
         },
         {
-          "ancora": "Volte à brincadeira das três iguais e explique em voz alta para o Dedé por que a quinta bolinha nunca falha.",
+          "ancora": "Volte à brincadeira das três iguais e pense em como explicar para o Dedé por que a quinta bolinha nunca falha.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Volte à brincadeira das três iguais e explique em voz alta para o Dedé por que a quinta bolinha nunca falha.",
+          "ancora": "Volte à brincadeira das três iguais e pense em como explicar para o Dedé por que a quinta bolinha nunca falha.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste explica em voz alta"
+      "terminaEm": "duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Encher até o limite",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4547,7 +4547,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Olho no engano: encher demais",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4659,25 +4659,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o pior caso para em quatro.",
+          "ancora": "Pense em como explicar para o Dedé por que o pior caso para em quatro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o pior caso para em quatro.",
+          "ancora": "Pense em como explicar para o Dedé por que o pior caso para em quatro.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste explica em voz alta"
+      "terminaEm": "quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Pular de bloco em bloco",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4697,7 +4697,7 @@
           "alvo": "bloco"
         },
         {
-          "ancora": "Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.",
+          "ancora": "Observe as quatro cores do bloco, na ordem, começando pela azul.",
           "plano": "conjunto",
           "alvo": "bloco"
         }
@@ -4783,20 +4783,20 @@
           "detalhe": "Os lugares 2, 6, 10, 14 e 18 acendem um a um; em cima de cada verde aparece “sobra 2”."
         },
         {
-          "ancora": "Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.",
+          "ancora": "Observe as quatro cores do bloco, na ordem, começando pela azul.",
           "alvo": "bloco",
           "mecanismo": "contorno",
           "detalhe": "A pulseira inteira, com o primeiro bloco contornado."
         },
         {
-          "ancora": "Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.",
+          "ancora": "Observe as quatro cores do bloco, na ordem, começando pela azul.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.",
+          "ancora": "Observe as quatro cores do bloco, na ordem, começando pela azul.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
@@ -4952,13 +4952,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Que figura fica na posição vinte e três?",
+          "ancora": "Encontre o bloco que se repete. Qual figura vai ocupar a posição vinte e três?",
           "alvo": "casa-23",
           "mecanismo": "lugar-vazio",
           "detalhe": "A casa 23 pulsa, vazia."
         },
         {
-          "ancora": "Que figura fica na posição vinte e três?",
+          "ancora": "Encontre o bloco que se repete. Qual figura vai ocupar a posição vinte e três?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4971,7 +4971,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Olho no engano: sobra zero não é o começo",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5099,25 +5099,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o pote doze é preto.",
+          "ancora": "Pense em como explicar para a Debinha por que o pote doze é preto.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o pote doze é preto.",
+          "ancora": "Pense em como explicar para a Debinha por que o pote doze é preto.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "A fila do seis",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5218,31 +5218,31 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Diga em voz alta, com o Dedé, os cinco primeiros números da fila do seis.",
+          "ancora": "Acompanhe na tela, com o Dedé, os cinco primeiros números da fila do seis.",
           "alvo": "fila",
           "mecanismo": "contorno",
           "detalhe": "A fila com 6, 12, 18, 24 e 30; cada número pulsa uma vez, na ordem."
         },
         {
-          "ancora": "Diga em voz alta, com o Dedé, os cinco primeiros números da fila do seis.",
+          "ancora": "Acompanhe na tela, com o Dedé, os cinco primeiros números da fila do seis.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 5
         },
         {
-          "ancora": "Diga em voz alta, com o Dedé, os cinco primeiros números da fila do seis.",
+          "ancora": "Acompanhe na tela, com o Dedé, os cinco primeiros números da fila do seis.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a fila 6, 12, 18, 24 e 30 com os pacotes embaixo, enquanto quem assiste diz a fila em voz alta"
+      "terminaEm": "a fila 6, 12, 18, 24 e 30 com os pacotes embaixo, enquanto quem assiste confere a fila na tela"
     },
     {
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Figuras que crescem",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5376,7 +5376,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no engano: contar um salto a mais",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5505,7 +5505,7 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Tirar o mesmo dos dois lados",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5739,13 +5739,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quantas peças vale cada caixa?",
+          "ancora": "Tire a mesma quantidade dos dois lados. Quantas peças vale cada caixa?",
           "alvo": "caixas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "As duas caixas fechadas pulsam; nenhuma peça sai dos pratos."
         },
         {
-          "ancora": "Quantas peças vale cada caixa?",
+          "ancora": "Tire a mesma quantidade dos dois lados. Quantas peças vale cada caixa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5758,7 +5758,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: tirar de um lado só",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5788,7 +5788,7 @@
           "alvo": "ponteiro"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.",
+          "ancora": "Pense em como explicar para a Debinha por que os três pesinhos precisam sair dos dois pratos.",
           "plano": "medio",
           "alvo": "balanca"
         }
@@ -5886,25 +5886,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.",
+          "ancora": "Pense em como explicar para a Debinha por que os três pesinhos precisam sair dos dois pratos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.",
+          "ancora": "Pense em como explicar para a Debinha por que os três pesinhos precisam sair dos dois pratos.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "Desfazer a conta",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5941,7 +5941,7 @@
           "alvo": "caminho-de-volta"
         },
         {
-          "ancora": "Diga em voz alta o que desfaz cada conta: mais, menos, vezes e dividido.",
+          "ancora": "Pense no que desfaz cada conta: mais, menos, vezes e dividido.",
           "plano": "conjunto",
           "alvo": "pares-de-contas"
         }
@@ -6057,24 +6057,24 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Diga em voz alta o que desfaz cada conta: mais, menos, vezes e dividido.",
+          "ancora": "Pense no que desfaz cada conta: mais, menos, vezes e dividido.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 5
         },
         {
-          "ancora": "Diga em voz alta o que desfaz cada conta: mais, menos, vezes e dividido.",
+          "ancora": "Pense no que desfaz cada conta: mais, menos, vezes e dividido.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que desfaz cada conta: mais, menos, vezes e dividido.",
+          "ancora": "Pense no que desfaz cada conta: mais, menos, vezes e dividido.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os dois pares de contas que se desfazem, enquanto quem assiste diz os pares em voz alta"
+      "terminaEm": "os dois pares de contas que se desfazem, enquanto quem assiste confere os pares na tela"
     },
     {
       "clipe": "video-14-ideia-1",
@@ -6255,7 +6255,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Olho no engano: repetir a conta",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6296,7 +6296,7 @@
           "alvo": "cartao-da-conta"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.",
+          "ancora": "Pense em como explicar para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.",
           "plano": "medio",
           "alvo": "cartao-da-conta"
         }
@@ -6388,25 +6388,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.",
+          "ancora": "Pense em como explicar para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.",
+          "ancora": "Pense em como explicar para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o pacote com 71 e o cartão 71 − 26 = 45, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o pacote com 71 e o cartão 71 − 26 = 45, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "Quem faz as duas coisas fica no meio",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6687,13 +6687,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Para que região vai o cartão dos que usam os dois?",
+          "ancora": "Encontre o lugar de quem usa tanto o skate quanto os patins. Para onde vai esse cartão?",
           "alvo": "aros-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "O cartão com o 3 ao lado dos aros; ele não entra."
         },
         {
-          "ancora": "Para que região vai o cartão dos que usam os dois?",
+          "ancora": "Encontre o lugar de quem usa tanto o skate quanto os patins. Para onde vai esse cartão?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6706,7 +6706,7 @@
       "clipe": "video-15-conferir",
       "aula": 15,
       "titulo": "Olho no engano: quem ficou de fora",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6743,7 +6743,7 @@
           "alvo": "lado-de-fora"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que os seis também contam.",
+          "ancora": "Pense em como explicar para a Debinha por que os seis também contam.",
           "plano": "medio",
           "alvo": "moldura"
         }
@@ -6847,25 +6847,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que os seis também contam.",
+          "ancora": "Pense em como explicar para a Debinha por que os seis também contam.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que os seis também contam.",
+          "ancora": "Pense em como explicar para a Debinha por que os seis também contam.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "Metade de quê?",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7009,7 +7009,7 @@
       "clipe": "video-16-ideia-1",
       "aula": 16,
       "titulo": "O resto vira o novo inteiro",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7160,7 +7160,7 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Olho no engano: o terço era do resto",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7293,30 +7293,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.",
+          "ancora": "Pense em como explicar para o Dedé por que o terço não era de trinta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.",
+          "ancora": "Pense em como explicar para o Dedé por que o terço não era de trinta.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.",
+          "ancora": "Pense em como explicar para o Dedé por que o terço não era de trinta.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os quinze balões que sobraram em três grupos de cinco, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os quinze balões que sobraram em três grupos de cinco, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "A pista cortada em partes iguais",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7452,7 +7452,7 @@
       "clipe": "video-17-ideia-1",
       "aula": 17,
       "titulo": "Dividir tortas e passar do inteiro",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7602,7 +7602,7 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Olho no engano: número maior embaixo, pedaço maior?",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7637,7 +7637,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.",
+          "ancora": "Pense em como explicar para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.",
           "plano": "medio",
           "alvo": "fitas"
         }
@@ -7723,25 +7723,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.",
+          "ancora": "Pense em como explicar para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.",
+          "ancora": "Pense em como explicar para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste explica em voz alta"
+      "terminaEm": "as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "O mesmo pedaço, com outros nomes",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7892,7 +7892,7 @@
       "clipe": "video-18-ideia-1",
       "aula": 18,
       "titulo": "Cortar igual para comparar",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8041,7 +8041,7 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Olho no engano: mais um em cima e mais um embaixo",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8077,7 +8077,7 @@
           "alvo": "diferenca"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois quintos e três sextos não são iguais.",
           "plano": "medio",
           "alvo": "paineis"
         }
@@ -8179,30 +8179,30 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois quintos e três sextos não são iguais.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois quintos e três sextos não são iguais.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois quintos e três sextos não são iguais.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Décimos e centésimos de um real",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8340,7 +8340,7 @@
       "clipe": "video-19-ideia-1",
       "aula": 19,
       "titulo": "Entre o dois e o três",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8484,7 +8484,7 @@
       "clipe": "video-19-conferir",
       "aula": 19,
       "titulo": "Olho no engano: ler os centésimos como inteiros",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8520,7 +8520,7 @@
           "alvo": "carrinhos"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.",
+          "ancora": "Pense em como explicar para o Dedé por que doze centésimos são menos que três décimos.",
           "plano": "medio",
           "alvo": "casas"
         }
@@ -8626,30 +8626,30 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.",
+          "ancora": "Pense em como explicar para o Dedé por que doze centésimos são menos que três décimos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.",
+          "ancora": "Pense em como explicar para o Dedé por que doze centésimos são menos que três décimos.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.",
+          "ancora": "Pense em como explicar para o Dedé por que doze centésimos são menos que três décimos.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Tudo o que pode sair",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8685,7 +8685,7 @@
           "alvo": "tres-caixas"
         },
         {
-          "ancora": "Diga em voz alta, para a Debinha, outro sabor que é impossível sair dessa caixa.",
+          "ancora": "Imagine outro sabor que é impossível sair dessa caixa.",
           "plano": "conjunto",
           "alvo": "caixa"
         }
@@ -8760,19 +8760,19 @@
           "detalhe": "Três caixas pequenas: a de verdade, com uva e limão; uma só de uva, com “certeza”; e um picolé de morango riscado, com “impossível”."
         },
         {
-          "ancora": "Diga em voz alta, para a Debinha, outro sabor que é impossível sair dessa caixa.",
+          "ancora": "Imagine outro sabor que é impossível sair dessa caixa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta, para a Debinha, outro sabor que é impossível sair dessa caixa.",
+          "ancora": "Imagine outro sabor que é impossível sair dessa caixa.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta, para a Debinha, outro sabor que é impossível sair dessa caixa.",
+          "ancora": "Imagine outro sabor que é impossível sair dessa caixa.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
@@ -8783,7 +8783,7 @@
       "clipe": "video-20-ideia-1",
       "aula": 20,
       "titulo": "A chance é uma fração",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8926,7 +8926,7 @@
       "clipe": "video-20-conferir",
       "aula": 20,
       "titulo": "Olho no engano: a moeda não se lembra",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8952,7 +8952,7 @@
           "alvo": "moeda"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que ninguém podia ter certeza da coroa.",
+          "ancora": "Pense em como explicar para a Debinha por que ninguém podia ter certeza da coroa.",
           "plano": "medio",
           "alvo": "faces-da-moeda"
         }
@@ -9043,30 +9043,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que ninguém podia ter certeza da coroa.",
+          "ancora": "Pense em como explicar para a Debinha por que ninguém podia ter certeza da coroa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que ninguém podia ter certeza da coroa.",
+          "ancora": "Pense em como explicar para a Debinha por que ninguém podia ter certeza da coroa.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que ninguém podia ter certeza da coroa.",
+          "ancora": "Pense em como explicar para a Debinha por que ninguém podia ter certeza da coroa.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a moeda com as duas faces, cada uma com um meio, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a moeda com as duas faces, cada uma com um meio, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "Vírgula embaixo de vírgula",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9190,7 +9190,7 @@
       "clipe": "video-21-ideia-1",
       "aula": 21,
       "titulo": "O troco é o que falta",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9229,7 +9229,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?",
+          "ancora": "O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?",
           "plano": "conjunto",
           "alvo": "fichas-do-jogo"
         }
@@ -9305,13 +9305,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?",
+          "ancora": "O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?",
           "alvo": "fichas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as casas com as fichas de 3,80 e 2,65 e o resultado vazio; nenhuma troca aparece."
         },
         {
-          "ancora": "Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?",
+          "ancora": "O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9324,7 +9324,7 @@
       "clipe": "video-21-conferir",
       "aula": 21,
       "titulo": "Olho no engano: a vírgula ficou torta",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9467,30 +9467,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.",
+          "ancora": "Pense em como explicar para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.",
+          "ancora": "Pense em como explicar para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.",
+          "ancora": "Pense em como explicar para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a conta certa, com as vírgulas alinhadas e o zero no lugar vazio, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a conta certa, com as vírgulas alinhadas e o zero no lugar vazio, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Vezes e dividir com centavos",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9521,7 +9521,7 @@
           "alvo": "resto"
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que aconteceu com os dois reais que sobraram.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que aconteceu com os dois reais que sobraram.",
           "plano": "conjunto",
           "alvo": "quadros"
         }
@@ -9607,19 +9607,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que aconteceu com os dois reais que sobraram.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que aconteceu com os dois reais que sobraram.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que aconteceu com os dois reais que sobraram.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que aconteceu com os dois reais que sobraram.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Conte em voz alta para a Debinha o que aconteceu com os dois reais que sobraram.",
+          "ancora": "Veja na tela e pense em como contar para a Debinha o que aconteceu com os dois reais que sobraram.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
@@ -9630,7 +9630,7 @@
       "clipe": "video-22-ideia-1",
       "aula": 22,
       "titulo": "À vista ou em parcelas?",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9774,7 +9774,7 @@
       "clipe": "video-22-conferir",
       "aula": 22,
       "titulo": "Olho no engano: o real que sobrou",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9911,30 +9911,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o real que sobrou ainda dava para repartir.",
+          "ancora": "Pense em como explicar para o Dedé por que o real que sobrou ainda dava para repartir.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o real que sobrou ainda dava para repartir.",
+          "ancora": "Pense em como explicar para o Dedé por que o real que sobrou ainda dava para repartir.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o real que sobrou ainda dava para repartir.",
+          "ancora": "Pense em como explicar para o Dedé por que o real que sobrou ainda dava para repartir.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "as duas pilhas iguais, com cinco reais e cinquenta centavos cada uma, enquanto quem assiste explica em voz alta"
+      "terminaEm": "as duas pilhas iguais, com cinco reais e cinquenta centavos cada uma, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "Por cento é parte do inteiro",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9955,7 +9955,7 @@
           "alvo": "barra"
         },
         {
-          "ancora": "Diga em voz alta para o Dedé: setenta e cinco por cento são quantos quartos?",
+          "ancora": "Ajude o Dedé a pensar. Setenta e cinco por cento são quantos quartos?",
           "plano": "conjunto",
           "alvo": "barra"
         }
@@ -10021,30 +10021,30 @@
           "detalhe": "Outra barra igual, em 10 partes, com uma pintada: 10%, 1/10 e 40."
         },
         {
-          "ancora": "Diga em voz alta para o Dedé: setenta e cinco por cento são quantos quartos?",
+          "ancora": "Ajude o Dedé a pensar. Setenta e cinco por cento são quantos quartos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta para o Dedé: setenta e cinco por cento são quantos quartos?",
+          "ancora": "Ajude o Dedé a pensar. Setenta e cinco por cento são quantos quartos?",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta para o Dedé: setenta e cinco por cento são quantos quartos?",
+          "ancora": "Ajude o Dedé a pensar. Setenta e cinco por cento são quantos quartos?",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a barra em quatro partes com três pintadas, enquanto quem assiste diz a fração em voz alta"
+      "terminaEm": "a barra em quatro partes com três pintadas, enquanto quem assiste confere a fração na tela"
     },
     {
       "clipe": "video-23-ideia-1",
       "aula": 23,
       "titulo": "O inteiro mudou",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10192,7 +10192,7 @@
       "clipe": "video-23-conferir",
       "aula": 23,
       "titulo": "Olho no engano: subiu e desceu igual?",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10218,7 +10218,7 @@
           "alvo": "dois-quartos"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o preço não voltou para oitenta reais.",
+          "ancora": "Pense em como explicar para a Debinha por que o preço não voltou para oitenta reais.",
           "plano": "medio",
           "alvo": "barras"
         }
@@ -10303,30 +10303,30 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o preço não voltou para oitenta reais.",
+          "ancora": "Pense em como explicar para a Debinha por que o preço não voltou para oitenta reais.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o preço não voltou para oitenta reais.",
+          "ancora": "Pense em como explicar para a Debinha por que o preço não voltou para oitenta reais.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que o preço não voltou para oitenta reais.",
+          "ancora": "Pense em como explicar para a Debinha por que o preço não voltou para oitenta reais.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "as duas barras, a de oitenta e a de cem, cada uma com um quarto aceso, enquanto quem assiste explica em voz alta"
+      "terminaEm": "as duas barras, a de oitenta e a de cem, cada uma com um quarto aceso, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Dobro e triplo em barras",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 50,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10456,7 +10456,7 @@
       "clipe": "video-24-ideia-1",
       "aula": 24,
       "titulo": "Repartir quando um tem o dobro",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10623,7 +10623,7 @@
       "clipe": "video-24-conferir",
       "aula": 24,
       "titulo": "Olho no engano: metade e depois o dobro",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10659,7 +10659,7 @@
           "alvo": "potinhos"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que não dá para começar pela metade.",
+          "ancora": "Pense em como explicar para a Debinha por que não dá para começar pela metade.",
           "plano": "medio",
           "alvo": "barras"
         }
@@ -10760,30 +10760,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que não dá para começar pela metade.",
+          "ancora": "Pense em como explicar para a Debinha por que não dá para começar pela metade.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que não dá para começar pela metade.",
+          "ancora": "Pense em como explicar para a Debinha por que não dá para começar pela metade.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que não dá para começar pela metade.",
+          "ancora": "Pense em como explicar para a Debinha por que não dá para começar pela metade.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste explica em voz alta"
+      "terminaEm": "as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Primeiro uma parte, depois todas",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10809,7 +10809,7 @@
           "alvo": "pasteis"
         },
         {
-          "ancora": "Conte para a Debinha, em voz alta, os dois passos que levaram ao preço de sete pastéis.",
+          "ancora": "Reveja com a Debinha os dois passos que levaram ao preço de sete pastéis.",
           "plano": "conjunto",
           "alvo": "tabela"
         }
@@ -10891,19 +10891,19 @@
           "detalhe": "Na tabela, uma seta de 4 para 1 com “dividir por 4” e outra de 1 para 7 com “vezes 7”."
         },
         {
-          "ancora": "Conte para a Debinha, em voz alta, os dois passos que levaram ao preço de sete pastéis.",
+          "ancora": "Reveja com a Debinha os dois passos que levaram ao preço de sete pastéis.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Conte para a Debinha, em voz alta, os dois passos que levaram ao preço de sete pastéis.",
+          "ancora": "Reveja com a Debinha os dois passos que levaram ao preço de sete pastéis.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Conte para a Debinha, em voz alta, os dois passos que levaram ao preço de sete pastéis.",
+          "ancora": "Reveja com a Debinha os dois passos que levaram ao preço de sete pastéis.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
@@ -10914,7 +10914,7 @@
       "clipe": "video-25-ideia-1",
       "aula": 25,
       "titulo": "Nem tudo cresce junto",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10952,7 +10952,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?",
+          "ancora": "A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?",
           "plano": "conjunto",
           "alvo": "tabela-do-jogo"
         }
@@ -11039,13 +11039,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?",
+          "ancora": "A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a tabela com a coluna de 4 pessoas pronta, 6, 2 e 400, e as colunas de 2 e de 6 pessoas em zero."
         },
         {
-          "ancora": "A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?",
+          "ancora": "A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11058,7 +11058,7 @@
       "clipe": "video-25-conferir",
       "aula": 25,
       "titulo": "Olho no engano: somou em vez de multiplicar",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11195,30 +11195,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois copos a mais não pedem dois limões a mais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois copos a mais não pedem dois limões a mais.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois copos a mais não pedem dois limões a mais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois copos a mais não pedem dois limões a mais.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que dois copos a mais não pedem dois limões a mais.",
+          "ancora": "Pense em como explicar para o Dedé por que dois copos a mais não pedem dois limões a mais.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "os dez copos em pares, com um limão em cada par, enquanto quem assiste explica em voz alta"
+      "terminaEm": "os dez copos em pares, com um limão em cada par, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Cada centímetro do mapa vale muito mais",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -11323,7 +11323,7 @@
           "ancora": "Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
           "alvo": "centimetros",
           "mecanismo": "contar",
-          "detalhe": "Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande."
+          "detalhe": "Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1.500 cm aparece grande."
         },
         {
           "ancora": "Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
@@ -11367,7 +11367,7 @@
       "clipe": "video-26-ideia-1",
       "aula": 26,
       "titulo": "De centímetros para metros",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11412,7 +11412,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
+          "ancora": "Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?",
           "plano": "conjunto",
           "alvo": "segmento-do-jogo"
         }
@@ -11461,7 +11461,7 @@
           "ancora": "O Dedé fez em centímetros: oito vezes duzentos, mil e seiscentos.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "No quadro branco, a conta do Dedé: 8 × 200 = 1600 cm; embaixo, grupos de 100 cm viram 1 m cada, e aparece 16 m."
+          "detalhe": "No quadro branco, a conta do Dedé: 8 × 200 = 1.600 cm; embaixo, grupos de 100 cm viram 1 m cada, e aparece 16 m."
         },
         {
           "ancora": "A Debinha passou a escala para metros antes: duzentos centímetros são dois metros.",
@@ -11485,7 +11485,7 @@
           "ancora": "Agora é a sua vez, com um mapa.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”."
+          "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2.000”, “Passar a metros”."
         },
         {
           "ancora": "Agora é a sua vez, com um mapa.",
@@ -11494,26 +11494,26 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
+          "ancora": "Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?",
           "alvo": "segmento-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2000 em cima e a régua fora do segmento; nada é medido."
+          "detalhe": "Visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2.000 em cima e a régua fora do segmento; nada é medido."
         },
         {
-          "ancora": "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
+          "ancora": "Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2000 no canto e o cartão do plano ao lado"
+      "terminaEm": "o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2.000 no canto e o cartão do plano ao lado"
     },
     {
       "clipe": "video-26-conferir",
       "aula": 26,
       "titulo": "Olho no engano: um metro não tem dez centímetros",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11550,7 +11550,7 @@
           "ancora": "No zoológico, o mapa tem escala um para mil.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda."
+          "detalhe": "Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1.000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda."
         },
         {
           "ancora": "No zoológico, o mapa tem escala um para mil.",
@@ -11572,7 +11572,7 @@
           "ancora": "Para passar a metros, o Dedé dividiu por dez.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m."
+          "detalhe": "Um balão de pensamento sobre o Dedé com 7.000 cm, uma seta e 700 m."
         },
         {
           "ancora": "Para passar a metros, o Dedé dividiu por dez.",
@@ -11621,7 +11621,7 @@
           "ancora": "Então são sete mil centímetros em grupos de cem: setenta metros.",
           "alvo": "metros",
           "mecanismo": "separar-juntar",
-          "detalhe": "Os 7000 cm se juntam em grupos de 100 cm e aparece 70 m grande."
+          "detalhe": "Os 7.000 cm se juntam em grupos de 100 cm e aparece 70 m grande."
         },
         {
           "ancora": "Por isso, depois de passar a metros, pergunte se o tamanho faz sentido.",
@@ -11646,30 +11646,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.",
+          "ancora": "Pense em como explicar para o Dedé quantos centímetros tem um metro e por que isso muda a resposta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.",
+          "ancora": "Pense em como explicar para o Dedé quantos centímetros tem um metro e por que isso muda a resposta.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.",
+          "ancora": "Pense em como explicar para o Dedé quantos centímetros tem um metro e por que isso muda a resposta.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "A letra e o número",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -11837,7 +11837,7 @@
       "clipe": "video-27-ideia-1",
       "aula": 27,
       "titulo": "As ruas e as viradas",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11880,7 +11880,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O que está na casa B três?",
+          "ancora": "Ache no mapa B três, depois E um e D quatro.",
           "plano": "conjunto",
           "alvo": "mapa-em-casas-do-jogo"
         }
@@ -11964,13 +11964,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O que está na casa B três?",
+          "ancora": "Ache no mapa B três, depois E um e D quatro.",
           "alvo": "mapa-em-casas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o mapa em casas, com letras de A a F em cima, números de 1 a 5 à esquerda e os lugares desenhados; nenhuma casa acende."
         },
         {
-          "ancora": "O que está na casa B três?",
+          "ancora": "Ache no mapa B três, depois E um e D quatro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11983,7 +11983,7 @@
       "clipe": "video-27-conferir",
       "aula": 27,
       "titulo": "Olho no engano: a direita do mapa e a de quem anda",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12019,7 +12019,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.",
+          "ancora": "Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.",
           "plano": "medio",
           "alvo": "mapa"
         }
@@ -12109,30 +12109,30 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.",
+          "ancora": "Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.",
+          "ancora": "Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.",
+          "ancora": "Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Primeiro para a direita, depois para cima",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12271,7 +12271,7 @@
       "clipe": "video-28-ideia-1",
       "aula": 28,
       "titulo": "Mudar de um ponto para outro",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12304,7 +12304,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O primeiro ponto é o quatro, um. Onde ele fica?",
+          "ancora": "Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?",
           "plano": "conjunto",
           "alvo": "malha-do-jogo"
         }
@@ -12380,13 +12380,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O primeiro ponto é o quatro, um. Onde ele fica?",
+          "ancora": "Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha de pontos com números de 0 a 7 embaixo e de 0 a 5 do lado, e (4, 1) escrito em cima; nenhum ponto está marcado."
         },
         {
-          "ancora": "O primeiro ponto é o quatro, um. Onde ele fica?",
+          "ancora": "Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -12399,7 +12399,7 @@
       "clipe": "video-28-conferir",
       "aula": 28,
       "titulo": "Olho no engano: trocar a ordem dos números",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12435,7 +12435,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha o que cada número da pista manda fazer.",
+          "ancora": "Pense em como explicar para a Debinha o que cada número da pista manda fazer.",
           "plano": "medio",
           "alvo": "dois-pontos"
         }
@@ -12525,30 +12525,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha o que cada número da pista manda fazer.",
+          "ancora": "Pense em como explicar para a Debinha o que cada número da pista manda fazer.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha o que cada número da pista manda fazer.",
+          "ancora": "Pense em como explicar para a Debinha o que cada número da pista manda fazer.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha o que cada número da pista manda fazer.",
+          "ancora": "Pense em como explicar para a Debinha o que cada número da pista manda fazer.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a caixa de areia com os dois pontos marcados, (1, 3) e (3, 1), e o baú aberto no primeiro, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a caixa de areia com os dois pontos marcados, (1, 3) e (3, 1), e o baú aberto no primeiro, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Some as entradas",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12673,7 +12673,7 @@
       "clipe": "video-29-ideia-1",
       "aula": 29,
       "titulo": "As bordas têm um",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12829,13 +12829,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quantos caminhos diferentes chegam até ela?",
+          "ancora": "Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum número aparece nos pontos."
         },
         {
-          "ancora": "Quantos caminhos diferentes chegam até ela?",
+          "ancora": "Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -12848,7 +12848,7 @@
       "clipe": "video-29-conferir",
       "aula": 29,
       "titulo": "Olho no engano: aqui não dá para multiplicar",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12951,25 +12951,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.",
+          "ancora": "Pense em como explicar para o Dedé por que dois vezes dois não conta os caminhos até a padaria.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.",
+          "ancora": "Pense em como explicar para o Dedé por que dois vezes dois não conta os caminhos até a padaria.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "O dobro em todos os lados",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -13083,7 +13083,7 @@
       "clipe": "video-30-ideia-1",
       "aula": 30,
       "titulo": "Reduzir com a mesma regra",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -13121,7 +13121,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Esta casinha tem dois de largura. Como ela fica duas vezes maior?",
+          "ancora": "A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?",
           "plano": "conjunto",
           "alvo": "malha-do-jogo"
         }
@@ -13192,13 +13192,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Esta casinha tem dois de largura. Como ela fica duas vezes maior?",
+          "ancora": "A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha de pontos com a casinha azul à esquerda, 2 espaços de largura; o resto da malha está vazio."
         },
         {
-          "ancora": "Esta casinha tem dois de largura. Como ela fica duas vezes maior?",
+          "ancora": "A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -13211,7 +13211,7 @@
       "clipe": "video-30-conferir",
       "aula": 30,
       "titulo": "Olho no engano: somar em vez de multiplicar",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -13321,25 +13321,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que somar dois em cada lado não faz o dobro.",
+          "ancora": "Pense em como explicar para o Dedé por que somar dois em cada lado não faz o dobro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que somar dois em cada lado não faz o dobro.",
+          "ancora": "Pense em como explicar para o Dedé por que somar dois em cada lado não faz o dobro.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a foto certa do skate, 4 por 10, com quatro fotos pequenas cabendo dentro dela, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a foto certa do skate, 4 por 10, com quatro fotos pequenas cabendo dentro dela, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "O esquadro diz como é o canto",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -13478,7 +13478,7 @@
       "clipe": "video-31-ideia-1",
       "aula": 31,
       "titulo": "Do mesmo canto",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -13669,7 +13669,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos cantos retos esta figura tem?",
+          "ancora": "Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?",
           "plano": "conjunto",
           "alvo": "figura-do-jogo"
         }
@@ -13746,13 +13746,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos cantos retos esta figura tem?",
+          "ancora": "Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?",
           "alvo": "figura-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a figura de quatro lados com os cantos numerados de 1 a 4 e o esquadro no canto 1; nenhum canto está medido."
         },
         {
-          "ancora": "Quantos cantos retos esta figura tem?",
+          "ancora": "Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -13765,7 +13765,7 @@
       "clipe": "video-31-conferir",
       "aula": 31,
       "titulo": "Olho no engano: girar não muda o nome",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -13865,25 +13865,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha o que você mede para saber se uma figura é um quadrado.",
+          "ancora": "Pense em como explicar para a Debinha o que você mede para saber se uma figura é um quadrado.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha o que você mede para saber se uma figura é um quadrado.",
+          "ancora": "Pense em como explicar para a Debinha o que você mede para saber se uma figura é um quadrado.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o quadro em pé numa ponta, com os quatro cantos retos marcados, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o quadro em pé numa ponta, com os quatro cantos retos marcados, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "A outra metade no espelho",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -14028,7 +14028,7 @@
       "clipe": "video-32-ideia-1",
       "aula": 32,
       "titulo": "Deslizar sem girar",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -14071,7 +14071,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Onde ficam as casas da outra asa?",
+          "ancora": "Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?",
           "plano": "conjunto",
           "alvo": "borboleta-do-jogo"
         }
@@ -14152,13 +14152,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Onde ficam as casas da outra asa?",
+          "ancora": "Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?",
           "alvo": "borboleta-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha com a linha rosa do espelho no meio, a asa da esquerda pintada e o lado direito vazio."
         },
         {
-          "ancora": "Onde ficam as casas da outra asa?",
+          "ancora": "Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -14171,7 +14171,7 @@
       "clipe": "video-32-conferir",
       "aula": 32,
       "titulo": "Olho no engano: copiar para o lado não é espelhar",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -14270,25 +14270,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.",
+          "ancora": "Pense em como explicar para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.",
+          "ancora": "Pense em como explicar para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o par certo de tênis, um virado para o outro, com a linha do espelho no meio, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o par certo de tênis, um virado para o outro, com a linha do espelho no meio, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-33-ideia",
       "aula": 33,
       "titulo": "Quatro quartos fazem uma volta",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -14407,7 +14407,7 @@
       "clipe": "video-33-ideia-1",
       "aula": 33,
       "titulo": "Girar não muda o tamanho",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -14556,7 +14556,7 @@
       "clipe": "video-33-ideia-2",
       "aula": 33,
       "titulo": "Tirar as voltas inteiras",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -14717,7 +14717,7 @@
       "clipe": "video-33-conferir",
       "aula": 33,
       "titulo": "Olho no engano: um clique não é uma volta",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -14824,25 +14824,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha a diferença entre um clique e uma volta.",
+          "ancora": "Pense em como explicar para a Debinha a diferença entre um clique e uma volta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha a diferença entre um clique e uma volta.",
+          "ancora": "Pense em como explicar para a Debinha a diferença entre um clique e uma volta.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-34-ideia",
       "aula": 34,
       "titulo": "Faces, arestas e vértices",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -14974,7 +14974,7 @@
       "clipe": "video-34-ideia-1",
       "aula": 34,
       "titulo": "O sólido aberto e o nome da base",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -15020,7 +15020,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantas faces tem este sólido?",
+          "ancora": "Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?",
           "plano": "conjunto",
           "alvo": "solido-do-jogo"
         }
@@ -15097,13 +15097,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas faces tem este sólido?",
+          "ancora": "Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?",
           "alvo": "solido-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o sólido azul com as setas de girar embaixo; nenhuma face está marcada."
         },
         {
-          "ancora": "Quantas faces tem este sólido?",
+          "ancora": "Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -15116,7 +15116,7 @@
       "clipe": "video-34-conferir",
       "aula": 34,
       "titulo": "Olho no engano: seis quadrados podem não fechar",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -15205,25 +15205,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que seis quadrados em fila não fecham um cubo.",
+          "ancora": "Pense em como explicar para o Dedé por que seis quadrados em fila não fecham um cubo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que seis quadrados em fila não fecham um cubo.",
+          "ancora": "Pense em como explicar para o Dedé por que seis quadrados em fila não fecham um cubo.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o molde em cruz ao lado do cubo fechado, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o molde em cruz ao lado do cubo fechado, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-35-ideia",
       "aula": 35,
       "titulo": "Uma camada e quantas camadas",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -15384,7 +15384,7 @@
       "clipe": "video-35-ideia-1",
       "aula": 35,
       "titulo": "A pilha com degraus",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -15544,7 +15544,7 @@
       "clipe": "video-35-conferir",
       "aula": 35,
       "titulo": "Olho no engano: as caixas de trás também contam",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -15658,25 +15658,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que a pilha tem mais do que seis caixas.",
+          "ancora": "Pense em como explicar para a Debinha por que a pilha tem mais do que seis caixas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que a pilha tem mais do que seis caixas.",
+          "ancora": "Pense em como explicar para a Debinha por que a pilha tem mais do que seis caixas.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "Tudo na mesma unidade",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -15715,7 +15715,7 @@
           "alvo": "quadro-unidade"
         },
         {
-          "ancora": "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
+          "ancora": "Pense em como explicar para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
           "plano": "conjunto",
           "alvo": "etiqueta"
         }
@@ -15742,7 +15742,7 @@
           "ancora": "Ele pôs a mochila na balança, e o visor mostrou quatro mil e duzentos gramas.",
           "alvo": "visor",
           "mecanismo": "aparecer",
-          "detalhe": "Uma balança digital com a mochila em cima e o visor 4200 g."
+          "detalhe": "Uma balança digital com a mochila em cima e o visor 4.200 g."
         },
         {
           "ancora": "Quatro mil e duzentos é muito mais que cinco, então passou?",
@@ -15765,7 +15765,7 @@
           "ancora": "Então cinco quilos são cinco mil gramas.",
           "alvo": "etiqueta",
           "mecanismo": "troca-estado",
-          "detalhe": "A etiqueta 5 kg vira 5000 g, ao lado do visor 4200 g."
+          "detalhe": "A etiqueta 5 kg vira 5.000 g, ao lado do visor 4.200 g."
         },
         {
           "ancora": "Então cinco quilos são cinco mil gramas.",
@@ -15776,28 +15776,28 @@
           "ancora": "Com as outras medidas é igual.",
           "alvo": "cartaz",
           "mecanismo": "aparecer",
-          "detalhe": "Um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1000 mL; uma estradinha com 1 km = 1000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm."
+          "detalhe": "Um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1.000 mL; uma estradinha com 1 km = 1.000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm."
         },
         {
-          "ancora": "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
+          "ancora": "Pense em como explicar para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
           "alvo": "etiqueta",
           "mecanismo": "contorno",
-          "detalhe": "Volta à mochila na balança, com 5000 g na etiqueta e 4200 g no visor."
+          "detalhe": "Volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor."
         },
         {
-          "ancora": "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
+          "ancora": "Pense em como explicar para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
+          "ancora": "Pense em como explicar para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a mochila na balança, com a etiqueta de 5000 g e o visor de 4200 g, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a mochila na balança, com a etiqueta de 5.000 g e o visor de 4.200 g, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-36-ideia-1",
@@ -15849,7 +15849,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
+          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?",
           "plano": "conjunto",
           "alvo": "caixa-do-jogo"
         }
@@ -15859,7 +15859,7 @@
           "ancora": "No hortifrúti, a cesta da Debinha aguenta quatro quilos, e ela já pôs três mil quatrocentos e cinquenta gramas de frutas.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Hortifrúti; Debinha de jardineira com a cesta de frutas na balança de bancada, visor 3450 g e etiqueta 4 kg na alça; Dedé ao lado. Helena à esquerda."
+          "detalhe": "Hortifrúti; Debinha de jardineira com a cesta de frutas na balança de bancada, visor 3.450 g e etiqueta 4 kg na alça; Dedé ao lado. Helena à esquerda."
         },
         {
           "ancora": "No hortifrúti, a cesta da Debinha aguenta quatro quilos, e ela já pôs três mil quatrocentos e cinquenta gramas de frutas.",
@@ -15898,7 +15898,7 @@
           "ancora": "Primeiro, tudo em gramas: quatro quilos são quatro mil gramas.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "A etiqueta 4 kg vira 4000 g; ao lado do Dedé, a conta armada 4000 − 3450, com as trocas marcadas nas casas."
+          "detalhe": "A etiqueta 4 kg vira 4.000 g; ao lado do Dedé, a conta armada 4.000 − 3.450, com as trocas marcadas nas casas."
         },
         {
           "ancora": "A Debinha foi completando até o limite: mais cinquenta, chega a três mil e quinhentos; mais quinhentos, chega a quatro mil.",
@@ -15931,26 +15931,26 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
+          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?",
           "alvo": "caixa-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5650 g; nenhum peso a mais."
+          "detalhe": "Visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5.650 g; nenhum peso a mais."
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
+          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a caixa do jogo na balança, com o ponteiro em 5650 g, a etiqueta “aguenta 6 kg” e o cartão do plano ao lado"
+      "terminaEm": "a caixa do jogo na balança, com o ponteiro em 5.650 g, a etiqueta “aguenta 6 kg” e o cartão do plano ao lado"
     },
     {
       "clipe": "video-36-conferir",
       "aula": 36,
       "titulo": "Olho no engano: o quilo que sumiu",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -15993,7 +15993,7 @@
           "alvo": "casas"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha onde estava o engano dela.",
+          "ancora": "Pense em como explicar para a Debinha onde estava o engano dela.",
           "plano": "medio",
           "alvo": "ficha"
         }
@@ -16059,7 +16059,7 @@
           "ancora": "Ela esqueceu o quilo.",
           "alvo": "casas",
           "mecanismo": "separar-juntar",
-          "detalhe": "O pacote de 1 kg vira 1000 g e se junta com 50 g; o número entra nas casas: 1.050."
+          "detalhe": "O pacote de 1 kg vira 1.000 g e se junta com 50 g; o número entra nas casas: 1.050."
         },
         {
           "ancora": "E o zero fica ali, guardando a casa das centenas, porque, fora os mil, não há nenhuma centena.",
@@ -16073,25 +16073,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha onde estava o engano dela.",
+          "ancora": "Pense em como explicar para a Debinha onde estava o engano dela.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha onde estava o engano dela.",
+          "ancora": "Pense em como explicar para a Debinha onde estava o engano dela.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a ficha do gatinho com 1.050 g, com o zero da centena pulsando, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a ficha do gatinho com 1.050 g, com o zero da centena pulsando, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-37-ideia",
       "aula": 37,
       "titulo": "Linhas iguais e metades",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -16241,7 +16241,7 @@
       "clipe": "video-37-ideia-1",
       "aula": 37,
       "titulo": "Primeiro o todo, depois o pedaço",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -16419,7 +16419,7 @@
       "clipe": "video-37-conferir",
       "aula": 37,
       "titulo": "Olho no engano: somar os lados não dá a área",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -16520,25 +16520,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que onze mudas não enchem o canteiro.",
+          "ancora": "Pense em como explicar para o Dedé por que onze mudas não enchem o canteiro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que onze mudas não enchem o canteiro.",
+          "ancora": "Pense em como explicar para o Dedé por que onze mudas não enchem o canteiro.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-38-ideia",
       "aula": 38,
       "titulo": "Dar a volta sem pular nenhum lado",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -16688,7 +16688,7 @@
       "clipe": "video-38-ideia-1",
       "aula": 38,
       "titulo": "A mesma volta, áreas diferentes",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -16735,7 +16735,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O jardim tem seis lados. Quantos metros tem a volta toda?",
+          "ancora": "Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?",
           "plano": "conjunto",
           "alvo": "jardim-do-jogo"
         }
@@ -16816,13 +16816,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O jardim tem seis lados. Quantos metros tem a volta toda?",
+          "ancora": "Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?",
           "alvo": "jardim-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o jardim em L na malha, com os seis lados apagados e o lugar do perímetro vazio."
         },
         {
-          "ancora": "O jardim tem seis lados. Quantos metros tem a volta toda?",
+          "ancora": "Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -16835,7 +16835,7 @@
       "clipe": "video-38-conferir",
       "aula": 38,
       "titulo": "Olho no engano: contar os quadrados da beirada",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -16881,7 +16881,7 @@
           "alvo": "cantos"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que contar os quadrados da beirada não dá o perímetro.",
+          "ancora": "Pense em como explicar para o Dedé por que contar os quadrados da beirada não dá o perímetro.",
           "plano": "medio",
           "alvo": "lados"
         }
@@ -16957,25 +16957,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que contar os quadrados da beirada não dá o perímetro.",
+          "ancora": "Pense em como explicar para o Dedé por que contar os quadrados da beirada não dá o perímetro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que contar os quadrados da beirada não dá o perímetro.",
+          "ancora": "Pense em como explicar para o Dedé por que contar os quadrados da beirada não dá o perímetro.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o cercado de cinco por três com os quatro lados acesos e o 16, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o cercado de cinco por três com os quatro lados acesos e o 16, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-39-ideia",
       "aula": 39,
       "titulo": "Olhar todas as escolhas",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -17288,13 +17288,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quais retângulos faltam, e qual deles tem o menor perímetro?",
+          "ancora": "Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?",
           "alvo": "lista-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum retângulo novo entra na lista."
         },
         {
-          "ancora": "Quais retângulos faltam, e qual deles tem o menor perímetro?",
+          "ancora": "Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -17307,7 +17307,7 @@
       "clipe": "video-39-conferir",
       "aula": 39,
       "titulo": "Olho no engano: parar cedo demais",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -17342,7 +17342,7 @@
           "alvo": "lista"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha como dá para saber que a lista acabou.",
+          "ancora": "Pense em como explicar para a Debinha como dá para saber que a lista acabou.",
           "plano": "medio",
           "alvo": "lista"
         }
@@ -17422,25 +17422,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha como dá para saber que a lista acabou.",
+          "ancora": "Pense em como explicar para a Debinha como dá para saber que a lista acabou.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha como dá para saber que a lista acabou.",
+          "ancora": "Pense em como explicar para a Debinha como dá para saber que a lista acabou.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-40-ideia",
       "aula": 40,
       "titulo": "Uma regra que vale para cada um",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -17472,7 +17472,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Diga em voz alta o que a placa garante sobre qualquer pacote azul.",
+          "ancora": "Pense no que a placa garante sobre qualquer pacote azul.",
           "plano": "conjunto",
           "alvo": "pacote-azul",
           "transicao": "corte"
@@ -17572,20 +17572,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Diga em voz alta o que a placa garante sobre qualquer pacote azul.",
+          "ancora": "Pense no que a placa garante sobre qualquer pacote azul.",
           "alvo": "pacote-azul",
           "mecanismo": "contorno",
           "detalhe": "Volta aos dois pacotes, o azul e o verde, parados."
         },
         {
-          "ancora": "Diga em voz alta o que a placa garante sobre qualquer pacote azul.",
+          "ancora": "Pense no que a placa garante sobre qualquer pacote azul.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que a placa garante sobre qualquer pacote azul.",
+          "ancora": "Pense no que a placa garante sobre qualquer pacote azul.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
@@ -17596,7 +17596,7 @@
       "clipe": "video-40-ideia-1",
       "aula": 40,
       "titulo": "Um contraexemplo derruba a frase",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -17617,7 +17617,7 @@
           "alvo": "livro-de-planetas"
         },
         {
-          "ancora": "Aponte o contraexemplo na tela e diga o nome dele em voz alta, com o Dedé.",
+          "ancora": "Encontre na tela o livro que serve de contraexemplo.",
           "plano": "conjunto",
           "alvo": "livro-de-planetas"
         }
@@ -17707,19 +17707,19 @@
           "detalhe": "A placa da regra ganha um visto; a seta vai do dinossauro para a etiqueta verde."
         },
         {
-          "ancora": "Aponte o contraexemplo na tela e diga o nome dele em voz alta, com o Dedé.",
+          "ancora": "Encontre na tela o livro que serve de contraexemplo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Aponte o contraexemplo na tela e diga o nome dele em voz alta, com o Dedé.",
+          "ancora": "Encontre na tela o livro que serve de contraexemplo.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Aponte o contraexemplo na tela e diga o nome dele em voz alta, com o Dedé.",
+          "ancora": "Encontre na tela o livro que serve de contraexemplo.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
@@ -17730,7 +17730,7 @@
       "clipe": "video-40-ideia-2",
       "aula": 40,
       "titulo": "Como se diz o contrário de todo",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -17855,13 +17855,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Como esse cartão é por dentro?",
+          "ancora": "Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?",
           "alvo": "cartao-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "O cartão continua vazio por dentro."
         },
         {
-          "ancora": "Como esse cartão é por dentro?",
+          "ancora": "Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -17874,7 +17874,7 @@
       "clipe": "video-40-conferir",
       "aula": 40,
       "titulo": "Olho no engano: o contrário não é nenhum",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -17905,7 +17905,7 @@
           "alvo": "casos-do-meio"
         },
         {
-          "ancora": "Diga em voz alta para o Dedé a frase que é verdade sobre as janelas.",
+          "ancora": "Encontre na tela a frase que é verdade sobre as janelas.",
           "plano": "medio",
           "alvo": "frase-contraria"
         }
@@ -17984,30 +17984,30 @@
           "detalhe": "Embaixo da frase riscada aparece “Pelo menos uma não está acesa”; a janela escura ganha contorno."
         },
         {
-          "ancora": "Diga em voz alta para o Dedé a frase que é verdade sobre as janelas.",
+          "ancora": "Encontre na tela a frase que é verdade sobre as janelas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta para o Dedé a frase que é verdade sobre as janelas.",
+          "ancora": "Encontre na tela a frase que é verdade sobre as janelas.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta para o Dedé a frase que é verdade sobre as janelas.",
+          "ancora": "Encontre na tela a frase que é verdade sobre as janelas.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o prédio com sete janelas acesas e uma apagada, enquanto quem assiste diz a frase certa em voz alta"
+      "terminaEm": "o prédio com sete janelas acesas e uma apagada, enquanto quem assiste confere a frase certa na tela"
     },
     {
       "clipe": "video-41-ideia",
       "aula": 41,
       "titulo": "Primeiro até a hora cheia",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -18164,7 +18164,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Onde fica cada ponteiro?",
+          "ancora": "E o das horas?",
           "plano": "conjunto",
           "alvo": "relogio-do-jogo"
         }
@@ -18242,13 +18242,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Onde fica cada ponteiro?",
+          "ancora": "E o das horas?",
           "alvo": "relogio-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios."
         },
         {
-          "ancora": "Onde fica cada ponteiro?",
+          "ancora": "E o das horas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -18261,7 +18261,7 @@
       "clipe": "video-41-conferir",
       "aula": 41,
       "titulo": "Olho no engano: setenta minutos passam de uma hora",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -18383,25 +18383,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que uma hora e setenta minutos vira duas horas e dez.",
+          "ancora": "Pense em como explicar para o Dedé por que uma hora e setenta minutos vira duas horas e dez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que uma hora e setenta minutos vira duas horas e dez.",
+          "ancora": "Pense em como explicar para o Dedé por que uma hora e setenta minutos vira duas horas e dez.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         }
       ],
-      "terminaEm": "a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-42-ideia",
       "aula": 42,
       "titulo": "A semana volta de sete em sete",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -18544,7 +18544,7 @@
       "clipe": "video-42-ideia-1",
       "aula": 42,
       "titulo": "Virar a página do mês",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -18587,7 +18587,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Que dia da semana vai ser daqui a vinte e três dias?",
+          "ancora": "Daqui a vinte e três dias, que dia da semana será?",
           "plano": "conjunto",
           "alvo": "calendario-do-jogo"
         }
@@ -18669,13 +18669,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Que dia da semana vai ser daqui a vinte e três dias?",
+          "ancora": "Daqui a vinte e três dias, que dia da semana será?",
           "alvo": "calendario-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a página de maio com o dia 4 marcado numa quinta, sem nenhum salto dado."
         },
         {
-          "ancora": "Que dia da semana vai ser daqui a vinte e três dias?",
+          "ancora": "Daqui a vinte e três dias, que dia da semana será?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -18688,7 +18688,7 @@
       "clipe": "video-42-conferir",
       "aula": 42,
       "titulo": "Olho no engano: hoje ainda não passou",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 50,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -18720,7 +18720,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Conte em voz alta com a Debinha os cinco dias, começando por amanhã, terça.",
+          "ancora": "Acompanhe na tela com a Debinha os cinco dias, começando por amanhã, terça.",
           "plano": "conjunto",
           "alvo": "faixa"
         }
@@ -18801,31 +18801,31 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Conte em voz alta com a Debinha os cinco dias, começando por amanhã, terça.",
+          "ancora": "Acompanhe na tela com a Debinha os cinco dias, começando por amanhã, terça.",
           "alvo": "faixa",
           "mecanismo": "contorno",
           "detalhe": "A faixa com os cinco pulos numerados; cada dia pulsa na sua vez."
         },
         {
-          "ancora": "Conte em voz alta com a Debinha os cinco dias, começando por amanhã, terça.",
+          "ancora": "Acompanhe na tela com a Debinha os cinco dias, começando por amanhã, terça.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Conte em voz alta com a Debinha os cinco dias, começando por amanhã, terça.",
+          "ancora": "Acompanhe na tela com a Debinha os cinco dias, começando por amanhã, terça.",
           "alvo": "debinha-crianca",
           "pose": "contar-dedos"
         }
       ],
-      "terminaEm": "a faixa da semana com os cinco pulos numerados, de terça a sábado, enquanto quem assiste conta em voz alta"
+      "terminaEm": "a faixa da semana com os cinco pulos numerados, de terça a sábado, enquanto quem assiste conta na tela"
     },
     {
       "clipe": "video-43-ideia",
       "aula": 43,
       "titulo": "Título, linha e coluna",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -18975,7 +18975,7 @@
       "clipe": "video-43-ideia-1",
       "aula": 43,
       "titulo": "Gráficos de figuras e de colunas",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -19018,7 +19018,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos o quarto ano leu em maio?",
+          "ancora": "Quantos livros a turma leu nesse mês?",
           "plano": "conjunto",
           "alvo": "tabela-do-jogo"
         }
@@ -19096,13 +19096,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos o quarto ano leu em maio?",
+          "ancora": "Quantos livros a turma leu nesse mês?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado."
         },
         {
-          "ancora": "Quantos o quarto ano leu em maio?",
+          "ancora": "Quantos livros a turma leu nesse mês?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -19115,7 +19115,7 @@
       "clipe": "video-43-conferir",
       "aula": 43,
       "titulo": "Olho no engano: a figura que vale mais de um",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -19252,30 +19252,30 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que seis bolinhas não são seis gols.",
+          "ancora": "Pense em como explicar para a Debinha por que seis bolinhas não são seis gols.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que seis bolinhas não são seis gols.",
+          "ancora": "Pense em como explicar para a Debinha por que seis bolinhas não são seis gols.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta para a Debinha por que seis bolinhas não são seis gols.",
+          "ancora": "Pense em como explicar para a Debinha por que seis bolinhas não são seis gols.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-44-ideia",
       "aula": 44,
       "titulo": "Ler o termômetro",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -19445,7 +19445,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos graus subiu?",
+          "ancora": "Quantos graus a temperatura subiu?",
           "plano": "conjunto",
           "alvo": "termometro-do-jogo"
         }
@@ -19538,13 +19538,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos graus subiu?",
+          "ancora": "Quantos graus a temperatura subiu?",
           "alvo": "termometro-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o termômetro em 17 °C, com a marca “de manhã”, e o espaço do resultado vazio."
         },
         {
-          "ancora": "Quantos graus subiu?",
+          "ancora": "Quantos graus a temperatura subiu?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -19557,7 +19557,7 @@
       "clipe": "video-44-conferir",
       "aula": 44,
       "titulo": "Olho no engano: o mais quente não é o que mais mudou",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -19673,25 +19673,25 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.",
+          "ancora": "Pense em como explicar para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.",
+          "ancora": "Pense em como explicar para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "o gráfico do sábado e do domingo com as setas de 10 e 13, enquanto quem assiste explica em voz alta"
+      "terminaEm": "o gráfico do sábado e do domingo com as setas de 10 e 13, enquanto quem assiste pensa na explicação"
     },
     {
       "clipe": "video-45-ideia",
       "aula": 45,
       "titulo": "A pergunta e as respostas",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -19882,7 +19882,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos votos teve cada sabor?",
+          "ancora": "Qual é o total de cada sabor?",
           "plano": "conjunto",
           "alvo": "respostas-do-jogo"
         }
@@ -19980,13 +19980,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos votos teve cada sabor?",
+          "ancora": "Qual é o total de cada sabor?",
           "alvo": "respostas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas."
         },
         {
-          "ancora": "Quantos votos teve cada sabor?",
+          "ancora": "Qual é o total de cada sabor?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -19999,7 +19999,7 @@
       "clipe": "video-45-conferir",
       "aula": 45,
       "titulo": "Olho no engano: uma turma não é o Brasil inteiro",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -20025,7 +20025,7 @@
           "alvo": "pontinho-da-turma"
         },
         {
-          "ancora": "Diga em voz alta para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
+          "ancora": "Pense em como explicar para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
           "plano": "conjunto",
           "alvo": "cartaz"
         },
@@ -20113,19 +20113,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Diga em voz alta para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
+          "ancora": "Pense em como explicar para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
+          "ancora": "Pense em como explicar para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
+          "ancora": "Pense em como explicar para a Debinha por que a turma dela não responde pelo Brasil inteiro.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },

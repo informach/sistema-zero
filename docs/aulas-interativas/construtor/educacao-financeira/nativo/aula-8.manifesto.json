@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua o saldo de hoje.",
+                "prompt": "Marque só o que já entrou na conta da excursão.",
                 "hints": [
                   "Marque o que já entrou de verdade.",
                   "Compare trinta e sete com o saldo de hoje."
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque cada pista no risco certo.",
+                "prompt": "Ligue cada pista ao tipo de risco que ela mostra.",
                 "hints": [
                   "Comece pelo prazo. Depois, veja quem deve.",
                   "Verifique o dia em que o dinheiro já deve estar disponível."
@@ -81,7 +81,7 @@
                   "cena": 16,
                   "depois": "Hoje é dia 10, e o dinheiro é para amanhã. Qual prazo serve?",
                   "titulo": "Três perguntas",
-                  "consulta": "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+                  "consulta": "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": ["Liquidez", "Crédito", "Mercado"],
@@ -89,7 +89,7 @@
                   },
                   "respostas": ["Resgate hoje", "Somente no dia 30"],
                   "leituras": [
-                    "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
+                    "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
                     "Resgate hoje ou Somente no dia 30."
                   ]
                 },
