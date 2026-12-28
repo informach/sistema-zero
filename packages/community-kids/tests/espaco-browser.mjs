@@ -169,6 +169,7 @@ async function conferirMesaDoQuarto(page) {
       faisca: !!raiz.closest('[data-band="faisca"]'),
       painel: painel.width,
       pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
+      desfazer: caixa('.kz-editor__fim > .kz-botao--figura')?.width,
       cartao: cartao && [cartao.width, cartao.height],
       cenaLivre: cima?.height && baixo ? baixo.top - cima.bottom : null,
       cabe: !baixo || (baixo.top >= palco.top && baixo.bottom <= palco.bottom + 1),
@@ -179,6 +180,7 @@ async function conferirMesaDoQuarto(page) {
   if (mesa.faisca && mesa.largura >= 1216) {
     assert.equal(mesa.painel, 440)
     assert.equal(mesa.pronto, 84)
+    assert.equal(Math.round(mesa.desfazer), 188)
     assert.deepEqual(mesa.cartao, [186, 172])
   }
 }
