@@ -57,10 +57,10 @@ Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Setenta minutos já passam de uma hora.” | detalhe | O 70 min ganha contorno; ao lado, um relógio cujo ponteiro grande dá uma volta inteira e passa um pouco. | só a voz da Helena | conta | explicar o engano |
 | 6 | “Sessenta minutos viram mais uma hora, e sobram dez.” | detalhe | Uma barra de 70 min se separa em 60 e 10; o 60 vira 1 h e se junta à outra hora: 2 h 10 min. | Dedé `surpresa` | conta | fazer a troca |
 | 7 | “Quando a soma der sessenta minutos ou mais, troque sessenta deles por uma hora.” | medio | A conta fica com 2 h 10 min; Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `comemorar` | conta | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que uma hora e setenta minutos vira duas horas e dez.” | medio | A cena parada na conta com 2 h 10 min. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `sentado` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que uma hora e setenta minutos vira duas horas e dez.” | medio | A cena parada na conta com 2 h 10 min. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `sentado` | tudo | passar a vez |
 
 **Voz do Dedé:** “São uma hora e setenta minutos de ônibus!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste explica em voz alta.
+**Último quadro:** a conta trocada, com 2 h 10 min no lugar de 1 h 70 min, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `onibus-da-excursao`, objetos `janela-do-onibus`, `linha-do-tempo`, `conta-de-horas`, `relogio-de-ponteiros`, `barra-de-minutos`. O que falta desenhar está no [README](README.md).

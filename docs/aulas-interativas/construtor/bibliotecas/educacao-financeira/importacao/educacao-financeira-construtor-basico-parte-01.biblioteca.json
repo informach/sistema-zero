@@ -55,7 +55,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -88,7 +88,7 @@
               "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -126,10 +126,10 @@
               "Assista à parte de vídeo “Para que serve o dinheiro?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -328,10 +328,10 @@
               "Assista à parte de vídeo “Para que serve o dinheiro?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -553,7 +553,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -586,7 +586,7 @@
               "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -624,10 +624,10 @@
               "Assista à parte de vídeo “O que está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -826,10 +826,10 @@
               "Assista à parte de vídeo “O que está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1051,7 +1051,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -1084,7 +1084,7 @@
               "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -1122,10 +1122,10 @@
               "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1338,10 +1338,10 @@
               "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1577,7 +1577,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -1610,7 +1610,7 @@
               "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -1648,10 +1648,10 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1850,10 +1850,10 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2075,7 +2075,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -2108,7 +2108,7 @@
               "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -2144,10 +2144,10 @@
               "Assista à parte de vídeo “O preço com tudo junto” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2332,10 +2332,10 @@
               "Assista à parte de vídeo “O preço com tudo junto” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2543,7 +2543,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -2576,7 +2576,7 @@
               "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -2614,10 +2614,10 @@
               "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2816,10 +2816,10 @@
               "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3041,7 +3041,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -3074,7 +3074,7 @@
               "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -3112,10 +3112,10 @@
               "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3314,10 +3314,10 @@
               "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3539,7 +3539,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -3572,7 +3572,7 @@
               "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -3610,10 +3610,10 @@
               "Assista à parte de vídeo “Desconto sobre a etiqueta nova” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3782,10 +3782,10 @@
               "Assista à parte de vídeo “Desconto sobre a etiqueta nova” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3977,7 +3977,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -4010,7 +4010,7 @@
               "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -4048,10 +4048,10 @@
               "Assista à parte de vídeo “Juros sobre o valor do começo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -4220,10 +4220,10 @@
               "Assista à parte de vídeo “Juros sobre o valor do começo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -4415,7 +4415,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -4448,7 +4448,7 @@
               "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -4486,10 +4486,10 @@
               "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -4658,10 +4658,10 @@
               "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -4853,7 +4853,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -4886,7 +4886,7 @@
               "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -4924,10 +4924,10 @@
               "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -5140,10 +5140,10 @@
               "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -5379,7 +5379,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -5412,7 +5412,7 @@
               "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -5450,10 +5450,10 @@
               "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -5638,10 +5638,10 @@
               "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -5849,7 +5849,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -5882,7 +5882,7 @@
               "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -5920,10 +5920,10 @@
               "Assista à parte de vídeo “Quem decide a Selic?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -6092,10 +6092,10 @@
               "Assista à parte de vídeo “Quem decide a Selic?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -6287,7 +6287,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -6320,7 +6320,7 @@
               "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -6358,10 +6358,10 @@
               "Assista à parte de vídeo “O que a cidade produziu” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -6530,10 +6530,10 @@
               "Assista à parte de vídeo “O que a cidade produziu” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -6725,7 +6725,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -6758,7 +6758,7 @@
               "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -6796,10 +6796,10 @@
               "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -6998,10 +6998,10 @@
               "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -7223,7 +7223,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -7256,7 +7256,7 @@
               "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -7294,10 +7294,10 @@
               "Assista à parte de vídeo “Dá para usar a tempo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -7510,10 +7510,10 @@
               "Assista à parte de vídeo “Dá para usar a tempo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -7749,7 +7749,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -7782,7 +7782,7 @@
               "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -7820,10 +7820,10 @@
               "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -8082,10 +8082,10 @@
               "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -8367,7 +8367,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -8400,7 +8400,7 @@
               "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -8438,10 +8438,10 @@
               "Assista à parte de vídeo “Juros de um lado, preços do outro” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -8610,10 +8610,10 @@
               "Assista à parte de vídeo “Juros de um lado, preços do outro” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -8805,7 +8805,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -8838,7 +8838,7 @@
               "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -8876,10 +8876,10 @@
               "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -9048,10 +9048,10 @@
               "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -9243,7 +9243,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -9276,7 +9276,7 @@
               "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -9314,10 +9314,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -9576,10 +9576,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -9861,7 +9861,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -9894,7 +9894,7 @@
               "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -9932,10 +9932,10 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -10104,10 +10104,10 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -10299,7 +10299,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -10332,7 +10332,7 @@
               "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -10368,10 +10368,10 @@
               "Assista à parte de vídeo “Um escudo com limite” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -10540,10 +10540,10 @@
               "Assista à parte de vídeo “Um escudo com limite” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -10735,7 +10735,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -10768,7 +10768,7 @@
               "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -10806,10 +10806,10 @@
               "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -11020,10 +11020,10 @@
               "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -11257,7 +11257,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -11290,7 +11290,7 @@
               "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -11328,10 +11328,10 @@
               "Assista à parte de vídeo “A bolsa e o placar” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -11544,10 +11544,10 @@
               "Assista à parte de vídeo “A bolsa e o placar” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -11783,7 +11783,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -11816,7 +11816,7 @@
               "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -11854,10 +11854,10 @@
               "Assista à parte de vídeo “Frete, desconto e senha” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -12026,10 +12026,10 @@
               "Assista à parte de vídeo “Frete, desconto e senha” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -12221,7 +12221,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -12254,7 +12254,7 @@
               "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -12292,10 +12292,10 @@
               "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -12464,10 +12464,10 @@
               "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -12659,7 +12659,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -12692,7 +12692,7 @@
               "objective": "Distinguir funções e condições: Instituições e supervisão",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -12728,10 +12728,10 @@
               "Assista à parte de vídeo “O que está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -12930,10 +12930,10 @@
               "Assista à parte de vídeo “O que está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -13155,7 +13155,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -13188,7 +13188,7 @@
               "objective": "Distinguir funções e condições: A referência de uma regra",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -13224,10 +13224,10 @@
               "Assista à parte de vídeo “Juros de um lado, preços do outro” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -13396,10 +13396,10 @@
               "Assista à parte de vídeo “Juros de um lado, preços do outro” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -13591,7 +13591,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -13624,7 +13624,7 @@
               "objective": "Distinguir funções e condições: Acesso e crédito do rendimento",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -13660,10 +13660,10 @@
               "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -13832,10 +13832,10 @@
               "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -14027,7 +14027,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -14060,7 +14060,7 @@
               "objective": "Distinguir funções e condições: Selic, Prefixado e IPCA+",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -14096,10 +14096,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -14358,10 +14358,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -14643,7 +14643,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -14676,7 +14676,7 @@
               "objective": "Distinguir funções e condições: Educa+ e RendA+",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -14712,10 +14712,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -14974,10 +14974,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -15259,7 +15259,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -15292,7 +15292,7 @@
               "objective": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -15328,10 +15328,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -15590,10 +15590,10 @@
               "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -15875,7 +15875,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -15908,7 +15908,7 @@
               "objective": "Distinguir funções e condições: LCI e LCA",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -15944,10 +15944,10 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -16116,10 +16116,10 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -16311,7 +16311,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -16344,7 +16344,7 @@
               "objective": "Distinguir funções e condições: RDC, RDB e mecanismos de proteção",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -16380,10 +16380,10 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -16552,10 +16552,10 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -16747,7 +16747,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -16780,7 +16780,7 @@
               "objective": "Distinguir funções e condições: Cobertura por produto e instituição",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -16816,10 +16816,10 @@
               "Assista à parte de vídeo “Um escudo com limite” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -16988,10 +16988,10 @@
               "Assista à parte de vídeo “Um escudo com limite” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -17183,7 +17183,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -17216,7 +17216,7 @@
               "objective": "Distinguir funções e condições: FII e Fiagro",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -17252,10 +17252,10 @@
               "Assista à parte de vídeo “A bolsa e o placar” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -17468,10 +17468,10 @@
               "Assista à parte de vídeo “A bolsa e o placar” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -17707,7 +17707,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -17740,7 +17740,7 @@
               "objective": "Distinguir funções e condições: ETF, BDR e ativo representado",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -17776,10 +17776,10 @@
               "Assista à parte de vídeo “A bolsa e o placar” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -17992,10 +17992,10 @@
               "Assista à parte de vídeo “A bolsa e o placar” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -18231,7 +18231,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -18264,7 +18264,7 @@
               "objective": "Distinguir funções e condições: Preço, distribuição e resultado",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -18300,10 +18300,10 @@
               "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -18514,10 +18514,10 @@
               "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -18751,7 +18751,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -18784,7 +18784,7 @@
               "objective": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -18822,10 +18822,10 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -19138,10 +19138,10 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -19477,7 +19477,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Reler o caso e marcar a escolha na própria atividade.",
           "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
         ],
         "professionalGuidance": [
@@ -19510,7 +19510,7 @@
               "objective": "A base do segundo período distingue simples e composto.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
-                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Reler o caso e marcar a escolha na própria atividade.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
               ],
               "rubricVersion": 1
@@ -19546,10 +19546,10 @@
               "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -19866,10 +19866,10 @@
               "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
-              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Reler o caso e marcar a escolha na própria atividade.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
             "steps": [
               {
                 "key": "etapa-1",

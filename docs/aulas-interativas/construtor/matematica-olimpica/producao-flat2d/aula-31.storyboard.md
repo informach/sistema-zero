@@ -76,10 +76,10 @@ Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não deixou.” | detalhe | Uma fita de medir passa pelos quatro lados, um de cada vez, e marca sempre o mesmo tamanho. | só a voz da Helena | quadro | conferir os lados |
 | 6 | “E o esquadro encaixa em todos os cantos: um, dois, três, quatro.” | detalhe | O esquadro encaixa em cada canto do quadro girado, e um quadradinho marca cada um. | só a voz da Helena | lados | conferir os cantos |
 | 7 | “O quadro só mudou de posição.” | medio | Debinha inclina a cabeça para o lado e vê o quadrado; faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa` | quadro | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha o que você mede para saber se uma figura é um quadrado.” | medio | A cena parada no quadro girado, com os cantos marcados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha o que você mede para saber se uma figura é um quadrado.” | medio | A cena parada no quadro girado, com os cantos marcados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Olha só, agora ele não é mais quadrado!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** o quadro em pé numa ponta, com os quatro cantos retos marcados, enquanto quem assiste explica em voz alta.
+**Último quadro:** o quadro em pé numa ponta, com os quatro cantos retos marcados, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `quadro-na-parede`, `prego`, `esquadro`, `fita-de-medir`. O que falta desenhar está no [README](README.md).

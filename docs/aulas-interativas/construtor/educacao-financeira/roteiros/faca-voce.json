@@ -609,7 +609,7 @@
         "cena": 13,
         "config": {
           "titulo": "Boletim da economia",
-          "consulta": "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
+          "consulta": "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -629,7 +629,7 @@
             "Não há esse reajuste automático"
           ],
           "leituras": [
-            "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
+            "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
             "Sim, na mesma proporção ou Não há esse reajuste automático."
           ]
         },
@@ -756,7 +756,7 @@
         "cena": 16,
         "config": {
           "titulo": "Três perguntas",
-          "consulta": "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+          "consulta": "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -775,7 +775,7 @@
             "Somente no dia 30"
           ],
           "leituras": [
-            "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
+            "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
             "Resgate hoje ou Somente no dia 30."
           ]
         },
@@ -807,7 +807,7 @@
         "cena": 17,
         "config": {
           "titulo": "Contratos fictícios",
-          "consulta": "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+          "consulta": "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -827,7 +827,7 @@
             "IPCA + 4% ao ano"
           ],
           "leituras": [
-            "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
+            "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
             "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
           ]
         },
@@ -854,7 +854,7 @@
         "cena": 18,
         "config": {
           "titulo": "Guia de indicadores",
-          "consulta": "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+          "consulta": "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -874,7 +874,7 @@
             "Sim, basta usar a inflação"
           ],
           "leituras": [
-            "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
+            "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
             "Não, falta saber o CDI ou Sim, basta usar a inflação."
           ]
         },
@@ -891,7 +891,7 @@
             0
           ]
         ],
-        "ajuste": "Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.",
+        "ajuste": "O IPCA acompanha os preços para o consumidor. Procure essa pista antes de escolher entre os dois índices de preços.",
         "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
         "fim": 0,
         "tente": "A notícia trata de preços. O contrato segue uma referência de juros.",
@@ -952,7 +952,7 @@
         "cena": 20,
         "config": {
           "titulo": "Tesouro Nacional",
-          "consulta": "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+          "consulta": "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -972,7 +972,7 @@
             "O governo federal"
           ],
           "leituras": [
-            "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
+            "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
             "A universidade ou A corretora ou O governo federal."
           ]
         },
@@ -1004,7 +1004,7 @@
         "cena": 21,
         "config": {
           "titulo": "Mapa dos emissores",
-          "consulta": "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+          "consulta": "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -1024,7 +1024,7 @@
             "De sócio para credor"
           ],
           "leituras": [
-            "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
+            "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
             "De credor para sócio ou De sócio para credor."
           ]
         },
@@ -1051,7 +1051,7 @@
         "cena": 22,
         "config": {
           "titulo": "Conferência de cobertura",
-          "consulta": "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais.",
+          "consulta": "Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um.",
           "painel": {
             "tipo": "extrato",
             "base": 0,
@@ -1073,7 +1073,7 @@
             "Não, é preciso somar os valores elegíveis"
           ],
           "leituras": [
-            "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
+            "Na simulação, os depósitos CDB e RDB do mesmo grupo usam um escudo só. Ações ficam fora. Veja o grupo de cada um. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
             "Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis."
           ]
         },
@@ -1098,7 +1098,7 @@
     ]
   },
   {
-    "objetivo": "Calcule um resultado bruto e identifique o que cada instrumento representa.",
+    "objetivo": "Calcule o resultado de uma ação e compare o placar da bolsa com o que aconteceu em duas lojas.",
     "casos": [
       {
         "cena": 23,
@@ -1154,37 +1154,37 @@
         "cena": 24,
         "config": {
           "titulo": "Painel da bolsa",
-          "consulta": "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior.",
+          "consulta": "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
-              "Imóveis",
-              "Agronegócio",
-              "Acompanha índice",
-              "Ativo do exterior"
+              "Onde se negocia",
+              "Placar do grupo",
+              "Loja que caiu",
+              "Loja que subiu"
             ],
             "itens": [
-              "ETF",
-              "BDR",
-              "FII",
-              "Fiagro"
+              "Sorveteria",
+              "Loja de sucos",
+              "B3",
+              "Ibovespa"
             ]
           },
           "respostas": [
-            "B3 é a bolsa e Ibovespa é um índice",
-            "B3 é índice e Ibovespa é a bolsa"
+            "Não. Uma loja caiu.",
+            "Sim. Todas subiram."
           ],
           "leituras": [
-            "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior. Espaços. Imóveis, Agronegócio, Acompanha índice, Ativo do exterior. Peças. ETF, BDR, FII, Fiagro.",
-            "B3 é a bolsa e Ibovespa é um índice ou B3 é índice e Ibovespa é a bolsa."
+            "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu. Espaços. Onde se negocia, Placar do grupo, Loja que caiu, Loja que subiu. Peças. Sorveteria, Loja de sucos, B3, Ibovespa.",
+            "Não. Uma loja caiu. Ou Sim. Todas subiram."
           ]
         },
-        "prompt": "Ligue cada sigla ao que ela representa.",
+        "prompt": "Monte o painel da feira. Encaixe o lugar, o placar e as duas lojas.",
         "hints": [
-          "Comece pelas duas referências a setores.",
-          "Pense em onde se negocia e em como se acompanha o conjunto."
+          "Na feira, onde acontece a troca? O que faz o papel de placar?",
+          "Olhe a sorveteria. A seta dela aponta para onde?"
         ],
-        "rever": "Na bolsa se negociam vários tipos de papel, e o nome de cada um traz uma pista. Toque numa peça e depois no espaço.",
+        "rever": "Na história, a bolsa é como a feira e o índice é como um placar. Toque em uma peça e depois no espaço.",
         "inicio": [
           [
             2,
@@ -1193,11 +1193,11 @@
             1
           ]
         ],
-        "ajuste": "Releia a legenda para as siglas que não falam de um setor.",
-        "depois": "Qual frase diz certo o que é a B3 e o que é o Ibovespa?",
+        "ajuste": "B3 é a bolsa. Ibovespa é o índice. Compare agora o que aconteceu em cada loja.",
+        "depois": "O placar do grupo subiu. Isso quer dizer que todas as lojas subiram?",
         "fim": 0,
-        "tente": "Pense na feira e no placar do vídeo.",
-        "explanation": "A B3 organiza negociações. O Ibovespa resume o desempenho de uma carteira de referência. Ele não promete ganhos."
+        "tente": "Compare o resultado da sorveteria com o do grupo.",
+        "explanation": "O placar do grupo pode subir mesmo quando uma ação cai. A B3 é a bolsa e o Ibovespa é o índice."
       }
     ]
   },

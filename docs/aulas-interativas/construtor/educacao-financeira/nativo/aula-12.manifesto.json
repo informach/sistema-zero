@@ -67,33 +67,35 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na bolsa se negociam vários tipos de papel, e o nome de cada um traz uma pista. Toque numa peça e depois no espaço.",
+              "rever": "Na história, a bolsa é como a feira e o índice é como um placar. Toque em uma peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada sigla ao que ela representa.",
+                "prompt": "Monte o painel da feira. Encaixe o lugar, o placar e as duas lojas.",
                 "hints": [
-                  "Comece pelas duas referências a setores.",
-                  "Pense em onde se negocia e em como se acompanha o conjunto."
+                  "Na feira, onde acontece a troca? O que faz o papel de placar?",
+                  "Olhe a sorveteria. A seta dela aponta para onde?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 24,
-                  "depois": "Qual frase diz certo o que é a B3 e o que é o Ibovespa?",
+                  "depois": "O placar do grupo subiu. Isso quer dizer que todas as lojas subiram?",
                   "titulo": "Painel da bolsa",
-                  "consulta": "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior.",
+                  "consulta": "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu.",
                   "painel": {
                     "tipo": "ligar",
-                    "alvos": ["Imóveis", "Agronegócio", "Acompanha índice", "Ativo do exterior"],
-                    "itens": ["ETF", "BDR", "FII", "Fiagro"]
+                    "alvos": [
+                      "Onde se negocia",
+                      "Placar do grupo",
+                      "Loja que caiu",
+                      "Loja que subiu"
+                    ],
+                    "itens": ["Sorveteria", "Loja de sucos", "B3", "Ibovespa"]
                   },
-                  "respostas": [
-                    "B3 é a bolsa e Ibovespa é um índice",
-                    "B3 é índice e Ibovespa é a bolsa"
-                  ],
+                  "respostas": ["Não. Uma loja caiu.", "Sim. Todas subiram."],
                   "leituras": [
-                    "FII liga-se a imóveis. Fiagro ao agronegócio. ETF busca acompanhar um índice. BDR representa um ativo do exterior. Espaços. Imóveis, Agronegócio, Acompanha índice, Ativo do exterior. Peças. ETF, BDR, FII, Fiagro.",
-                    "B3 é a bolsa e Ibovespa é um índice ou B3 é índice e Ibovespa é a bolsa."
+                    "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu. Espaços. Onde se negocia, Placar do grupo, Loja que caiu, Loja que subiu. Peças. Sorveteria, Loja de sucos, B3, Ibovespa.",
+                    "Não. Uma loja caiu. Ou Sim. Todas subiram."
                   ]
                 },
                 "solution": {
@@ -101,9 +103,9 @@
                   "cena": 24,
                   "inicio": [[2, 3, 0, 1]],
                   "fim": 0,
-                  "ajuste": "Releia a legenda para as siglas que não falam de um setor.",
-                  "tente": "Pense na feira e no placar do vídeo.",
-                  "explanation": "A B3 organiza negociações. O Ibovespa resume o desempenho de uma carteira de referência. Ele não promete ganhos."
+                  "ajuste": "B3 é a bolsa. Ibovespa é o índice. Compare agora o que aconteceu em cada loja.",
+                  "tente": "Compare o resultado da sorveteria com o do grupo.",
+                  "explanation": "O placar do grupo pode subir mesmo quando uma ação cai. A B3 é a bolsa e o Ibovespa é o índice."
                 }
               }
             }
@@ -144,7 +146,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Calcule um resultado bruto e identifique o que cada instrumento representa.",
+      "objective": "Calcule o resultado de uma ação e compare o placar da bolsa com o que aconteceu em duas lojas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

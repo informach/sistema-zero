@@ -54,10 +54,10 @@ Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “A legenda!” | detalhe | A legenda cresce e ganha contorno: uma bolinha = 3 gols. | Debinha `surpresa` | bolinhas | explicar o engano |
 | 6 | “Então o time azul fez seis vezes três, dezoito gols.” | detalhe | Cada bolinha azul se abre em três; ao lado, 6 × 3 = 18; as cinco bolinhas verdes também se abrem em três, e aparece 5 × 3 = 15. | só a voz da Helena | legenda | contar junto |
 | 7 | “Num gráfico de figuras, a legenda vem primeiro.” | medio | O 18 fica ao lado do time azul; Debinha faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `comemorar` | painel | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha por que seis bolinhas não são seis gols.” | medio | A cena parada no gráfico, com a legenda acesa e o 18. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que seis bolinhas não são seis gols.” | medio | A cena parada no gráfico, com a legenda acesa e o 18. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Seis bolinhas: o time azul fez seis gols!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste explica em voz alta.
+**Último quadro:** o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quadra-da-escola`, objetos `grafico-de-figuras`, `bolinha`, `legenda`, `numeral-grande`. O que falta desenhar está no [README](README.md).

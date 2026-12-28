@@ -67,7 +67,7 @@ AULAS = {
    ]),
    C('Olho no engano: girar não muda o nome', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['quadro-na-parede', 'prego', 'esquadro', 'fita-de-medir'],
-     'o quadro em pé numa ponta, com os quatro cantos retos marcados, enquanto quem assiste explica em voz alta', [
+     'o quadro em pé numa ponta, com os quatro cantos retos marcados, enquanto quem assiste pensa na explicação', [
     F('w', 'A Debinha pendurou um quadro no quarto. Ele é um quadrado: quatro lados iguais e quatro cantos retos.', 'conjunto', 'Quarto da Debinha; na parede, um quadro quadrado com a foto do cachorro; Debinha ao lado. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'quadro', 'situar', 'aparecer', 'cena'),
     F('t', 'Só que o quadro girou no prego e parou em pé, numa ponta.', 'detalhe', 'O quadro gira devagar e para com um canto para baixo.', '', 'parede', 'mostrar a mudança', 'trajeto', 'quadro'),
     V('b', 'Olha só, agora ele não é mais quadrado!', 'conjunto', 'Debinha fala, apontando o quadro; nada mais se mexe.', '', 'quadro', 'mostrar o engano'),
@@ -75,7 +75,7 @@ AULAS = {
     F('r', 'Não deixou. Vamos medir. Os quatro lados continuam do mesmo tamanho.', 'detalhe', 'Uma fita de medir passa pelos quatro lados, um de cada vez, e marca sempre o mesmo tamanho.', '', 'quadro', 'conferir os lados', 'comparar', 'lados'),
     F('n', 'E o esquadro encaixa em todos os cantos: um, dois, três, quatro. Todos retos! Ele continua sendo um quadrado.', 'detalhe', 'O esquadro encaixa em cada canto do quadro girado, e um quadradinho marca cada um.', '', 'lados', 'conferir os cantos', 'contar', 'cantos'),
     F('e', 'O quadro só mudou de posição. O nome vem dos lados e dos cantos, e não do jeito que a figura está.', 'medio', 'Debinha inclina a cabeça para o lado e vê o quadrado; faz cara de descoberta.', 'h:apresentar/satisfeita b:surpresa', 'quadro', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Explique em voz alta para a Debinha o que você mede para saber se uma figura é um quadrado.', 'medio', 'A cena parada no quadro girado, com os cantos marcados.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='quadro', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha o que você mede para saber se uma figura é um quadrado.', 'medio', 'A cena parada no quadro girado, com os cantos marcados.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='quadro', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 32. Espelhar e deslizar
@@ -113,7 +113,7 @@ AULAS = {
    ]),
    C('Olho no engano: copiar para o lado não é espelhar', [H, D], 'computador-do-dede', {D: 'dede-casa'},
      ['tenis-visto-de-cima', 'linha-do-espelho', 'malha-de-casas'],
-     'o par certo de tênis, um virado para o outro, com a linha do espelho no meio, enquanto quem assiste explica em voz alta', [
+     'o par certo de tênis, um virado para o outro, com a linha do espelho no meio, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé desenhou um tênis no computador, visto de cima. É o pé esquerdo. Falta o pé direito, que é a imagem dele no espelho.', 'conjunto', 'Mesa do quarto; na tela, um tênis do pé esquerdo visto de cima, com a ponta puxada para a direita, onde fica o dedão. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'tênis', 'situar', 'aparecer', 'cena'),
     F('t', 'Para ir mais rápido, ele copiou o desenho e colou do lado.', 'detalhe', 'Uma cópia do tênis sai do primeiro e desliza para a direita.', '', 'primeiro tênis', 'mostrar o engano', 'copiar', 'copia'),
     V('d', 'Copiei e colei: já tenho o par!', 'conjunto', 'Dedé fala, apontando a tela; nada mais se mexe.', '', 'tênis', 'mostrar o engano'),
@@ -121,7 +121,7 @@ AULAS = {
     F('r', 'Não formam: são dois pés esquerdos! A cópia só deslizou, e o dedão continua do mesmo lado nos dois.', 'detalhe', 'O lugar do dedão acende nos dois tênis, sempre à direita.', 'd:surpresa', 'tênis', 'explicar o engano', 'contorno', 'dedao'),
     F('n', 'Agora com a linha do espelho no meio. O que está perto da linha de um lado fica perto dela do outro lado também, e o tênis vira. Pé esquerdo e pé direito!', 'detalhe', 'A cópia some; a linha rosa aparece à direita do tênis; do outro lado surge o tênis virado, com o dedão perto da linha, como no primeiro.', '', 'primeiro tênis', 'corrigir com o espelho', 'aparecer', 'tenis-espelhado'),
     F('e', 'Copiar para o lado é deslizar. Para espelhar, a figura precisa virar.', 'medio', 'Dedé olha para os próprios pés e sorri; na tela, o par certo.', 'h:apresentar/satisfeita d:comemorar', 'par de tênis', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Explique em voz alta para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.', 'medio', 'A cena parada no par certo, com a linha do espelho.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='par-de-tenis', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.', 'medio', 'A cena parada no par certo, com a linha do espelho.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='par-de-tenis', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 33. Girar em quartos de volta
@@ -169,7 +169,7 @@ AULAS = {
    ]),
    C('Olho no engano: um clique não é uma volta', [H, B], 'quarto-da-debinha', {B: 'debinha-pijama'},
      ['caixinha-de-musica', 'chave-de-corda', 'marca-de-quarto', 'balao-de-pensamento'],
-     'a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste explica em voz alta', [
+     'a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste pensa na explicação', [
     F('w', 'Antes de dormir, a Debinha dá corda na caixinha de música. Cada clique gira a chave um quarto de volta.', 'conjunto', 'Quarto da Debinha à noite, com a luz do abajur; ela sentada na cama com a caixinha de música e a chave de corda. Helena à esquerda.', 'h:apresentar/curiosa b:sentado', 'caixinha', 'situar', 'aparecer', 'cena'),
     F('t', 'Ela deu quinze cliques.', 'conjunto', 'Debinha gira a chave, clique por clique.', 'b:sentado', 'caixinha', 'mostrar a ação', 'contar', 'chave'),
     V('b', 'Oba, dei quinze voltas na chave!', 'conjunto', 'Debinha fala, comemorando; um balão de pensamento sobre ela com quinze círculos completos; nada mais se mexe.', '', 'caixinha', 'mostrar o engano', 'aparecer'),
@@ -177,7 +177,7 @@ AULAS = {
     F('r', 'Não foram. Cada clique é só um quarto de volta, e são quatro cliques para uma volta inteira. Quinze são os cliques, e não as voltas.', 'detalhe', 'A chave em detalhe: quatro cliques, girando para a direita, fecham um círculo completo.', '', 'chave', 'explicar o engano', 'contorno', 'chave'),
     F('n', 'Quatro, oito, doze: três voltas inteiras. E sobram três cliques, que são três quartos de volta.', 'detalhe', 'Três círculos completos acendem, um de cada vez; depois, três quartos de mais um círculo.', '', 'voltas contadas', 'contar junto', 'contar', 'voltas'),
     F('e', 'Então, antes de contar voltas, junte os quartos de quatro em quatro.', 'medio', 'O balão da Debinha some; ela faz cara de descoberta.', 'h:apresentar/satisfeita b:surpresa', 'caixinha', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta para a Debinha a diferença entre um clique e uma volta.', 'medio', 'A cena parada nas três voltas e nos três quartos.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='voltas', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha a diferença entre um clique e uma volta.', 'medio', 'A cena parada nas três voltas e nos três quartos.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='voltas', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 34. Prismas, pirâmides, cilindros e cones
@@ -216,7 +216,7 @@ AULAS = {
    ]),
    C('Olho no engano: seis quadrados podem não fechar', [H, D], 'computador-do-dede', {D: 'dede-casa'},
      ['molde-em-fila', 'molde-em-cruz', 'cubo-aberto'],
-     'o molde em cruz ao lado do cubo fechado, enquanto quem assiste explica em voz alta', [
+     'o molde em cruz ao lado do cubo fechado, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé está criando um dado no computador. Para o molde, ele desenhou seis quadrados numa fila só.', 'conjunto', 'Mesa do quarto; na tela, seis quadrados de cores diferentes, em fila. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'molde', 'situar', 'aparecer', 'cena'),
     V('d', 'Tem seis quadrados, então fecha um cubo!', 'conjunto', 'Dedé fala, apontando a tela; nada mais se mexe.', '', 'molde', 'mostrar o engano'),
     F('c', 'Se ele dobrar essa fila, o cubo fecha?', 'detalhe', 'A fila de seis quadrados parada.', '', 'tudo', 'prever', alvo='molde-em-fila', pausa=3),
@@ -224,7 +224,7 @@ AULAS = {
     F('e', 'E em cima e embaixo ficou aberto! São seis quadrados, mas só quatro lugares cobertos.', 'detalhe', 'O cubo gira e mostra o buraco de cima e o de baixo, com o contorno aceso.', 'd:surpresa', 'paredes', 'mostrar o que falta', 'contorno', 'cubo-aberto'),
     F('n', 'Agora ele deixa quatro na fila e põe um quadrado acima dela e outro abaixo. Ao dobrar, quatro fazem a volta, um vira a tampa, e o outro, o fundo. Fechou!', 'detalhe', 'Dois quadrados saem da ponta da fila e param em cima e embaixo do segundo quadrado; o molde em cruz dobra e fecha o cubo.', '', 'fila de quatro', 'corrigir o molde', 'mover', 'molde-em-cruz'),
     F('e', 'Antes de dizer que fecha, imagine a dobra e veja se cada face tem o seu lugar.', 'medio', 'Dedé sorri; na tela, o dado pronto gira.', 'h:apresentar/satisfeita d:comemorar', 'molde', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Explique em voz alta para o Dedé por que seis quadrados em fila não fecham um cubo.', 'medio', 'A cena parada, com a fila de um lado e o molde em cruz do outro.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='dois-moldes', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que seis quadrados em fila não fecham um cubo.', 'medio', 'A cena parada, com a fila de um lado e o molde em cruz do outro.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='dois-moldes', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 35. Blocos de cubos: o volume
@@ -263,7 +263,7 @@ AULAS = {
    ]),
    C('Olho no engano: as caixas de trás também contam', [H, B], 'despensa', {B: 'debinha-casa'},
      ['caixa-de-leite', 'pilha-de-caixas', 'vista-de-frente', 'vista-de-cima', 'balao-de-pensamento', 'numeral-grande'],
-     'a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste explica em voz alta', [
+     'a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste pensa na explicação', [
     F('w', 'A Debinha está arrumando a despensa, e as caixas de leite formam uma pilha bem certinha.', 'conjunto', 'Despensa; Debinha diante de uma pilha de caixas de leite vista de frente: duas fileiras de 3. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'pilha', 'situar', 'aparecer', 'cena'),
     F('t', 'De frente, ela vê três caixas em cada fileira e duas fileiras.', 'conjunto', 'Debinha conta com o dedo as caixas da frente, fileira por fileira.', 'b:apontar-d', 'pilha', 'mostrar o engano', 'contar', 'pilha'),
     V('b', 'Pronto, contei tudo: são seis caixas de leite!', 'conjunto', 'Debinha fala, apontando a pilha; um balão de pensamento sobre ela com o numeral 6; nada mais se mexe.', '', 'pilha', 'mostrar o engano', 'aparecer'),
@@ -271,7 +271,7 @@ AULAS = {
     F('r', 'São mais. A Debinha contou só as que aparecem. A pilha vai até o fundo da prateleira, e atrás da primeira fila há mais duas filas iguais, escondidas.', 'superior', 'Vista de cima da pilha: três filas de 3; as duas filas de trás acendem.', '', 'fila da frente', 'explicar o engano', 'troca-estado', 'filas-de-tras'),
     F('n', 'Cada camada tem três filas de três: três, seis, nove caixas. Com duas camadas, nove mais nove, dezoito caixas de leite.', 'superior', 'As filas acendem com 3, 6 e 9; depois as duas camadas, com 9 e 18.', '', 'filas contadas', 'contar junto', 'contar', 'camadas'),
     F('e', 'Por isso, antes de contar um bloco, olhe também de cima: as filas de trás não aparecem de frente, mas estão lá.', 'medio', 'O balão da Debinha some; ela faz cara de descoberta.', 'h:apresentar/satisfeita b:surpresa', 'pilha', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta para a Debinha por que a pilha tem mais do que seis caixas.', 'medio', 'A cena parada na pilha, com a vista de cima ao lado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='pilha', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha por que a pilha tem mais do que seis caixas.', 'medio', 'A cena parada na pilha, com a vista de cima ao lado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='pilha', pausa=3),
    ]),
   ]),
 }

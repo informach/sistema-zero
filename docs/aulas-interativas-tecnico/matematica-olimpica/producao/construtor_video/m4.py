@@ -54,7 +54,7 @@ AULAS = {
    ]),
    C('Olho no engano: o terço era do resto', [H, D, B], 'salao-de-festa', {D: 'dede-festa', B: 'debinha-casa'},
      ['balao-de-festa', 'cordao', 'balao-de-pensamento', 'numeral-grande'],
-     'os quinze balões que sobraram em três grupos de cinco, enquanto quem assiste explica em voz alta', [
+     'os quinze balões que sobraram em três grupos de cinco, enquanto quem assiste pensa na explicação', [
     F('w', 'Para a festa, o Dedé encheu trinta balões e prendeu metade na parede.', 'conjunto', 'Salão de festa; Dedé prende balões numa parede, que fica com 15; outros 15 flutuam presos num cordão; Debinha ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'balões', 'situar', 'aparecer', 'cena'),
     F('t', 'Depois, ele quis dar um terço do que sobrou para a Debinha enfeitar as cadeiras.', 'conjunto', 'Dedé olha o cordão com os balões que sobraram; Debinha espera ao lado de uma cadeira.', 'd:pensar b:repouso', 'parede', 'o segundo passo', 'contorno', 'cordao'),
     V('d', 'Um terço de trinta é dez: toma, Debinha!', 'conjunto', 'Dedé fala; um balão de pensamento sobre ele com 30 e uma seta para 10; dez balões se separam do cordão.', 'b:repouso', 'parede', 'mostrar o engano', 'aparecer'),
@@ -62,7 +62,7 @@ AULAS = {
     F('r', 'Não separou. Metade foi para a parede, e sobraram quinze balões. O terço é desses quinze, não dos trinta do começo.', 'detalhe', 'Os 15 balões que sobraram ganham contorno; os 15 da parede ficam apagados.', '', 'parede', 'explicar o engano', 'contorno', 'resto'),
     F('n', 'Quinze em três grupos iguais dá cinco em cada um. Então a Debinha fica com cinco balões, e sobram dez.', 'detalhe', 'Os 15 se separam em três grupos de 5; um grupo desliza para o lado da Debinha.', '', 'grupos', 'contar junto', 'separar-juntar', 'grupos'),
     F('e', 'Por isso, a cada passo, pergunte de novo: qual é o inteiro agora?', 'medio', 'O balão de pensamento some; Dedé faz cara de descoberta e a Debinha sorri.', 'h:apresentar/satisfeita d:surpresa b:comemorar', 'grupos', 'nomear a ideia', 'troca-estado', 'balao-de-pensamento'),
-    F('u', 'Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.', 'medio', 'A cena parada nos três grupos de cinco.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='grupos', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que o terço não era de trinta.', 'medio', 'A cena parada nos três grupos de cinco.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='grupos', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 17. Frações na reta
@@ -100,7 +100,7 @@ AULAS = {
    ]),
    C('Olho no engano: número maior embaixo, pedaço maior?', [H, B], 'mesa-de-artes', {B: 'debinha-arte'},
      ['fita-de-cetim', 'linha-de-corte', 'fracao-escrita'],
-     'as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste explica em voz alta', [
+     'as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste pensa na explicação', [
     F('w', 'A Debinha vai fazer uma pulseira. Há duas fitas do mesmo tamanho, e ela pode levar um quarto da azul ou um sétimo da rosa.', 'conjunto', 'Mesa de artes; duas fitas iguais esticadas, uma azul e uma rosa; ao lado, 1/4 e 1/7. Debinha de avental de pintura. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'fitas', 'situar', 'aparecer', 'cena'),
     F('t', 'Ela quer o pedaço mais comprido e olhou para os números de baixo: quatro e sete.', 'detalhe', 'O 4 de 1/4 e o 7 de 1/7 ganham contorno.', 'b:pensar', 'fitas', 'mostrar o engano', 'contorno', 'denominadores'),
     V('b', 'Sete é mais que quatro: quero um sétimo!', 'conjunto', 'Debinha fala e aponta para a fita rosa; nada mais se mexe.', '', 'fitas', 'mostrar o engano'),
@@ -108,7 +108,7 @@ AULAS = {
     F('r', 'Não vai. O número de baixo não diz o tamanho do pedaço: diz em quantas partes a fita foi cortada. Cortada em sete, cada parte fica curtinha.', 'comparacao', 'A fita azul se corta em 4 partes iguais e a rosa em 7, uma embaixo da outra; uma parte de cada acende.', 'b:surpresa', 'fitas', 'explicar o engano', 'separar-juntar', 'fitas'),
     F('e', 'Então um quarto é maior que um sétimo. Com o mesmo inteiro, menos partes dão pedaços maiores.', 'comparacao', 'Os dois pedaços acesos descem e ficam lado a lado, alinhados: o azul é mais comprido.', '', 'fitas', 'nomear a ideia', 'comparar', 'pedacos'),
     F('p', 'A Debinha trocou, e a pulseira azul deu a volta no pulso.', 'conjunto', 'Debinha mostra o pulso com a pulseira azul e sorri.', 'h:apresentar/satisfeita b:comemorar', 'fitas', 'mostrar o resultado', 'troca-estado', 'cena'),
-    F('u', 'Explique em voz alta para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.', 'medio', 'A cena parada nas duas fitas cortadas.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='fitas', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.', 'medio', 'A cena parada nas duas fitas cortadas.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='fitas', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 18. Frações com o mesmo valor
@@ -144,7 +144,7 @@ AULAS = {
    ]),
    C('Olho no engano: mais um em cima e mais um embaixo', [H, D, B], 'muro-do-patio', {D: 'dede-pintura', B: 'debinha-arte'},
      ['painel-do-muro', 'pincel', 'linha-do-meio', 'fracao-escrita'],
-     'os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste explica em voz alta', [
+     'os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste pensa na explicação', [
     F('w', 'No pátio há dois painéis iguais. A Debinha pintou dois quintos do dela, e o Dedé quer pintar a mesma quantidade no dele.', 'conjunto', 'Muro com dois painéis do mesmo tamanho, um embaixo do outro: o da Debinha em 5 partes, com 2 pintadas de rosa; o do Dedé em branco. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'painéis', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele somou um em cima e um embaixo: dois quintos viraram três sextos.', 'detalhe', 'Ao lado do painel dele, 2/5 com “mais 1” em cima e embaixo e uma seta para 3/6.', 'd:pensar', 'painéis', 'mostrar o engano', 'aparecer', 'conta-do-dede'),
     V('d', 'Mexi igual nos dois: continua a mesma quantidade!', 'conjunto', 'Dedé fala, já com três das seis partes do painel dele pintadas de azul.', 'b:repouso', 'painéis', 'mostrar o engano'),
@@ -152,7 +152,7 @@ AULAS = {
     F('n', 'Olhe a linha do meio. Três partes de seis chegam certinho na metade. Duas partes de cinco param antes dela.', 'comparacao', 'Uma linha tracejada desce pelo meio dos dois painéis: o azul termina na linha; o rosa termina antes dela.', 'd:surpresa', 'painéis', 'conferir', 'comparar', 'linha-do-meio'),
     F('r', 'Então não: o Dedé pintou mais. Somar um em cima e um embaixo muda o tamanho da fração.', 'detalhe', 'O pedacinho azul que passa do rosa pulsa; ao lado, 2/5 e 3/6 com o sinal de diferente.', '', 'painéis', 'explicar o engano', 'contorno', 'diferenca'),
     F('e', 'Para mudar só o nome, corte cada parte em pedaços iguais. Cada quinto em dois: quatro décimos, do mesmo tamanho que dois quintos.', 'detalhe', 'O painel da Debinha: cada quinto se corta ao meio; 10 partes, 4 pintadas; 2/5 = 4/10, e a parte rosa termina no mesmo lugar.', 'h:apresentar/satisfeita', 'painel do Dedé', 'nomear a ideia', 'separar-juntar', 'painel-da-debinha'),
-    F('u', 'Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.', 'medio', 'A cena parada nos dois painéis com a linha do meio.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='paineis', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que dois quintos e três sextos não são iguais.', 'medio', 'A cena parada nos dois painéis com a linha do meio.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='paineis', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 19. Números com vírgula
@@ -190,7 +190,7 @@ AULAS = {
    ]),
    C('Olho no engano: ler os centésimos como inteiros', [H, D, B], 'corredor-dos-carrinhos', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['carrinho', 'rampa', 'fita-metrica', 'casas-com-nome', 'numeral-grande'],
-     'os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste explica em voz alta', [
+     'os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste pensa na explicação', [
     F('w', 'Na corrida de carrinhos, o do Dedé andou cinco vírgula doze metros, e o da Debinha andou cinco vírgula três.', 'conjunto', 'Corredor com a rampa; os dois carrinhos já pararam, fora da vista; no alto, dois cartões: 5,12 e 5,3. Dedé e Debinha agachados. Helena à esquerda.', 'h:apresentar/curiosa d:agachado b:agachado', 'cartões', 'situar', 'aparecer', 'cena'),
     F('t', 'O Dedé olhou só para o que vem depois da vírgula.', 'detalhe', 'O 12 e o 3 ganham contorno; os inteiros ficam apagados.', 'd:pensar', 'inteiros', 'mostrar o engano', 'contorno', 'depois-da-virgula'),
     V('d', 'Doze é mais que três: o meu ganhou!', 'conjunto', 'Dedé fala e levanta o carrinho; nada mais se mexe.', 'b:repouso', 'cartões', 'mostrar o engano'),
@@ -198,7 +198,7 @@ AULAS = {
     F('r', 'Não foi. Os inteiros empatam: cinco e cinco. Nos décimos, o dele tem um, e o dela tem três. Três décimos são mais que um.', 'detalhe', 'Os números entram nas casas, com a vírgula alinhada; o 1 e o 3 dos décimos acendem.', 'd:surpresa', 'inteiros', 'explicar o engano', 'mover', 'casas'),
     F('e', 'Um truque: ponha o zero que falta. Cinco vírgula três é cinco vírgula trinta. Trinta centésimos são mais que doze centésimos.', 'detalhe', 'Um 0 entra na casa dos centésimos do 5,3: 5,30; embaixo, 5,12.', '', 'casas', 'nomear a ideia', 'aparecer', 'casa-dos-centesimos'),
     F('p', 'Olhe na fita: o carrinho da Debinha parou mais longe.', 'superior', 'O chão visto de cima, com a fita métrica: o carrinho do Dedé em 5,12 e o da Debinha em 5,30.', 'h:apresentar/satisfeita b:comemorar d:repouso', 'fita', 'mostrar o resultado', 'aparecer', 'carrinhos'),
-    F('u', 'Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.', 'medio', 'A cena parada em 5,12 e 5,30.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='casas', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que doze centésimos são menos que três décimos.', 'medio', 'A cena parada em 5,12 e 5,30.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='casas', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 20. A chance de acontecer
@@ -219,7 +219,7 @@ AULAS = {
     F('c', 'Qual sabor tem mais chance de sair?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar b:repouso', 'tudo', 'prever', alvo='caixa', pausa=3),
     F('p', 'Uva. Tem mais chance o que aparece mais vezes entre tudo o que pode sair: são cinco de uva entre sete picolés.', 'detalhe', 'Os sete picolés em fila, contados de 1 a 7; os 5 de uva ganham contorno.', '', 'caixa', 'nomear a ideia', 'contar', 'picoles'),
     F('r', 'Mas ter mais chance não é certeza: também pode vir limão. Certeza seria uma caixa só de uva. E morango é impossível, porque não tem nenhum.', 'comparacao', 'Três caixas pequenas: a de verdade, com uva e limão; uma só de uva, com “certeza”; e um picolé de morango riscado, com “impossível”.', '', 'caixa', 'separar chance de certeza', 'comparar', 'tres-caixas'),
-    F('u', 'Diga em voz alta, para a Debinha, outro sabor que é impossível sair dessa caixa.', 'conjunto', 'Volta a caixa com 5 de uva e 2 de limão.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='caixa', pausa=3),
+    F('u', 'Imagine outro sabor que é impossível sair dessa caixa.', 'conjunto', 'Volta a caixa com 5 de uva e 2 de limão.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='caixa', pausa=3),
    ]),
    C('A chance é uma fração', [H, B, Zp], 'quermesse', {B: 'debinha-junina'},
      ['roda-de-brincadeiras', 'estrela', 'seta-da-roda', 'fracao-escrita', 'cartao-do-plano', 'saco-do-jogo'],
@@ -235,14 +235,14 @@ AULAS = {
    ]),
    C('Olho no engano: a moeda não se lembra', [H, D, B], 'campinho', {D: 'dede-futebol', B: 'debinha-educacao-fisica'},
      ['moeda-de-cara-e-coroa', 'folha-de-lista', 'fracao-escrita'],
-     'a moeda com as duas faces, cada uma com um meio, enquanto quem assiste explica em voz alta', [
+     'a moeda com as duas faces, cada uma com um meio, enquanto quem assiste pensa na explicação', [
     F('w', 'Para escolher quem começa com a bola, o Dedé e a Debinha jogam uma moeda. Já jogaram quatro vezes, e deu cara em todas.', 'conjunto', 'Campinho; Dedé joga a moeda para o alto; no chão, uma lista: cara, cara, cara, cara. Debinha com a bola no pé. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'lista', 'situar', 'aparecer', 'cena'),
     V('b', 'Agora tem que dar coroa!', 'conjunto', 'Debinha fala, bem confiante; a moeda para no ar.', 'd:repouso', 'lista', 'mostrar o engano', tom='[confident, clear, unhurried voice]'),
     F('c', 'Será que a Debinha tem razão?', 'conjunto', 'Nada se mexe; a moeda continua no ar.', 'h:escuta/curiosa b:repouso d:pensar', 'tudo', 'prever', alvo='moeda', pausa=3),
     F('r', 'Não tem. A moeda não se lembra do que já saiu. A cada jogada são só duas faces, cara e coroa, e as duas têm a mesma chance: um meio.', 'detalhe', 'A moeda de perto, com as duas faces lado a lado e 1/2 embaixo de cada uma; a lista fica apagada.', '', 'lista', 'explicar o engano', 'comparar', 'faces-da-moeda'),
     F('e', 'Na quinta jogada pode dar cara de novo ou pode dar coroa. Se nada mudou na moeda, nada mudou na chance.', 'detalhe', 'A lista ganha uma quinta linha com um ponto de interrogação e duas setas iguais, uma para cara e outra para coroa.', '', 'moeda', 'nomear a ideia', 'aparecer', 'quinta-jogada'),
     F('p', 'E olha só: deu cara outra vez! A Debinha riu, e o Dedé começou com a bola.', 'conjunto', 'A moeda cai com a cara para cima; Debinha ri e passa a bola para o Dedé.', 'h:apresentar/satisfeita b:surpresa d:comemorar', 'lista', 'mostrar o resultado', 'mover', 'moeda'),
-    F('u', 'Explique em voz alta para a Debinha por que ninguém podia ter certeza da coroa.', 'medio', 'A cena parada nas duas faces da moeda, com 1/2 em cada uma.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='faces-da-moeda', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha por que ninguém podia ter certeza da coroa.', 'medio', 'A cena parada nas duas faces da moeda, com 1/2 em cada uma.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='faces-da-moeda', pausa=3),
    ]),
   ]),
 }

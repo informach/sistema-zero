@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/25-receita-para-mais-gente.r
 
 ## Clipe video-25-ideia · Primeiro uma parte, depois todas
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-pasteis` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`, Debinha criança `debinha-passeio`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-pasteis` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Vinte e oito reais repartidos em quatro pastéis: sete reais cada um.” | detalhe | Os 28 reais se separam em 4 grupos de 7, um embaixo de cada pastel; a coluna do 1 recebe 7. | só a voz da Helena | lousa | achar o de um |
 | 5 | “Agora sete vezes: sete, catorze, vinte e um, vinte e oito, trinta e cinco, quarenta e dois, quarenta e nove reais.” | detalhe | Sete pastéis em fila, contados de 7 em 7, com o total crescendo em cima; a última coluna recebe 49. | só a voz da Helena | lousa | contar junto |
 | 6 | “Primeiro dividir para achar um, depois multiplicar para chegar a quantos quiser.” | detalhe | Na tabela, uma seta de 4 para 1 com “dividir por 4” e outra de 1 para 7 com “vezes 7”. | só a voz da Helena | bandeja | juntar os dois passos |
-| 7 | “Conte para a Debinha, em voz alta, os dois passos que levaram ao preço de sete pastéis.” | conjunto | A tabela pronta: 4 e 28, 1 e 7, 7 e 49, com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Reveja com a Debinha os dois passos que levaram ao preço de sete pastéis.” | conjunto | A tabela pronta: 4 e 28, 1 e 7, 7 e 49, com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** a tabela com quatro, um e sete pastéis e os preços, enquanto quem assiste conta os dois passos.
 
@@ -55,10 +55,10 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não fica: vai ficar mais azeda.” | detalhe | Os 8 copos se juntam em 4 pares, e um limão fica em cima de cada par. | Dedé `surpresa` | cesta | explicar o engano |
 | 6 | “Dois copos a mais são só mais um par: um limão a mais.” | detalhe | Entra o quinto par de copos, com um limão; os pares são contados de 1 a 5. | só a voz da Helena | cesta | contar certo |
 | 7 | “Ache primeiro a parte menor, um limão para dois copos, e depois veja quantas vezes ela cabe.” | medio | Dedé devolve um limão para a cesta e a Debinha serve a jarra. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | pares | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que dois copos a mais não pedem dois limões a mais.” | medio | A cena parada nos cinco pares, com um limão em cada um. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que dois copos a mais não pedem dois limões a mais.” | medio | A cena parada nos cinco pares, com um limão em cada um. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Então são dois limões a mais: seis!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** os dez copos em pares, com um limão em cada par, enquanto quem assiste explica em voz alta.
+**Último quadro:** os dez copos em pares, com um limão em cada par, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quintal-com-limoeiro`, objetos `limao`, `copo-de-limonada`, `jarra`, `tabela-de-valores`. O que falta desenhar está no [README](README.md).

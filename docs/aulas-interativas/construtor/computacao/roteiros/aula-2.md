@@ -30,4 +30,4 @@ computacao-construtor-a02-p02
 
 ## Para observar
 
-Crie duas listas de tamanhos diferentes. No mapa de ligações, retire uma ponte. Ainda dá para chegar ao mirante?
+Monte a lista na tela, troque a ordem e veja o que ficou à mão. No mapa, teste uma ponte e acompanhe o caminho da equipe.

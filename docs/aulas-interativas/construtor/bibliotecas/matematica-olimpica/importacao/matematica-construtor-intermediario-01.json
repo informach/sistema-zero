@@ -120,8 +120,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -132,7 +132,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -147,12 +147,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -634,12 +634,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -1132,8 +1132,8 @@
                 "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -1284,8 +1284,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -1296,7 +1296,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -1311,12 +1311,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -1915,12 +1915,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -2530,8 +2530,8 @@
                 "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -2682,8 +2682,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -2694,7 +2694,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -2709,12 +2709,12 @@
             "estimatedMinutes": 18,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -3310,12 +3310,12 @@
             "estimatedMinutes": 18,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -3922,8 +3922,8 @@
                 "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -4017,8 +4017,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -4029,7 +4029,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -4044,12 +4044,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -4243,12 +4243,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -4453,8 +4453,8 @@
                 "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -4548,8 +4548,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -4560,7 +4560,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -4575,12 +4575,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -4771,12 +4771,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -4978,8 +4978,8 @@
                 "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -5112,8 +5112,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -5124,7 +5124,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -5139,12 +5139,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -5631,12 +5631,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -6134,8 +6134,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -6268,8 +6268,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -6280,7 +6280,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -6295,12 +6295,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -6782,12 +6782,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -7280,8 +7280,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -7432,8 +7432,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -7444,7 +7444,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -7459,12 +7459,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -8071,12 +8071,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -8694,8 +8694,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -8852,8 +8852,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -8864,7 +8864,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -8879,12 +8879,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -9484,12 +9484,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -10100,8 +10100,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -10252,8 +10252,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -10264,7 +10264,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -10279,12 +10279,12 @@
             "estimatedMinutes": 18,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -10885,12 +10885,12 @@
             "estimatedMinutes": 18,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -11502,8 +11502,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -11591,8 +11591,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -11603,7 +11603,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -11618,12 +11618,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -11816,12 +11816,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -12025,8 +12025,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -12120,8 +12120,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
+          "Compare os caminhos do desafio. Há outro trajeto com o mesmo número de passos?",
+          "Procure um caminho na malha da tela. Confira se ele respeita todos os obstáculos.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -12132,7 +12132,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -12147,12 +12147,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -12342,12 +12342,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -12548,8 +12548,8 @@
                 "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -12682,8 +12682,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Com peças de um jogo de montar ou papel recortado, montem juntos figuras diferentes com o mesmo número de peças e comparem os contornos.",
-          "Dobrem uma folha e façam um recorte antes de abrir: peçam à criança para prever o que vai aparecer.",
+          "Compare as figuras da rodada. O que muda quando uma peça gira?",
+          "Antes de escolher, imagine o recorte refletido do outro lado da dobra.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -12694,7 +12694,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -12709,12 +12709,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -13196,12 +13196,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -13691,11 +13691,11 @@
               "rationale": "Separa contorno externo de lados internos e compara figuras com a mesma área e perímetros diferentes.",
               "objective": "Contar o contorno de figuras montadas com quadradinhos e ver que juntar peças esconde lados.",
               "prerequisites": [
-                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+                "Reconhecer quadrados unitários, lados compartilhados e giros na malha da atividade."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -13852,8 +13852,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Com peças de um jogo de montar ou papel recortado, montem juntos figuras diferentes com o mesmo número de peças e comparem os contornos.",
-          "Dobrem uma folha e façam um recorte antes de abrir: peçam à criança para prever o que vai aparecer.",
+          "Compare as figuras da rodada. O que muda quando uma peça gira?",
+          "Antes de escolher, imagine o recorte refletido do outro lado da dobra.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -13864,7 +13864,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -13879,12 +13879,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -14485,12 +14485,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -15099,11 +15099,11 @@
               "rationale": "Coordena número de camadas, partes iguais e simetria de uma dobra, prevendo o que aparece depois de abrir o papel.",
               "objective": "Prever o que acontece ao dobrar um papel, cortar e abrir, e reconhecer partes iguais.",
               "prerequisites": [
-                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+                "Reconhecer quadrados unitários, lados compartilhados e giros na malha da atividade."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -15191,8 +15191,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Com peças de um jogo de montar ou papel recortado, montem juntos figuras diferentes com o mesmo número de peças e comparem os contornos.",
-          "Dobrem uma folha e façam um recorte antes de abrir: peçam à criança para prever o que vai aparecer.",
+          "Compare as figuras da rodada. O que muda quando uma peça gira?",
+          "Antes de escolher, imagine o recorte refletido do outro lado da dobra.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -15203,7 +15203,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -15218,12 +15218,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -15413,12 +15413,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -15616,11 +15616,11 @@
               "rationale": "Distingue área e contorno em figuras compostas e calcula o que é acrescentado ou retirado sem contar lados internos como borda.",
               "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
               "prerequisites": [
-                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+                "Reconhecer quadrados unitários, lados compartilhados e giros na malha da atividade."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -15708,8 +15708,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Com peças de um jogo de montar ou papel recortado, montem juntos figuras diferentes com o mesmo número de peças e comparem os contornos.",
-          "Dobrem uma folha e façam um recorte antes de abrir: peçam à criança para prever o que vai aparecer.",
+          "Compare as figuras da rodada. O que muda quando uma peça gira?",
+          "Antes de escolher, imagine o recorte refletido do outro lado da dobra.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -15720,7 +15720,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -15735,12 +15735,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -15930,12 +15930,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -16133,11 +16133,11 @@
               "rationale": "Distingue área e contorno em figuras compostas e calcula o que é acrescentado ou retirado sem contar lados internos como borda.",
               "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
               "prerequisites": [
-                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+                "Reconhecer quadrados unitários, lados compartilhados e giros na malha da atividade."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -16264,8 +16264,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -16276,7 +16276,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -16291,12 +16291,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -16778,12 +16778,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -17276,8 +17276,8 @@
                 "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -17428,8 +17428,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -17440,7 +17440,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -17455,12 +17455,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -18063,12 +18063,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -18682,8 +18682,8 @@
                 "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -18767,8 +18767,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -18779,7 +18779,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -18794,12 +18794,12 @@
             "estimatedMinutes": 25,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -18999,12 +18999,12 @@
             "estimatedMinutes": 25,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -19215,8 +19215,8 @@
                 "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -19294,8 +19294,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -19306,7 +19306,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -19321,12 +19321,12 @@
             "estimatedMinutes": 25,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -19519,12 +19519,12 @@
             "estimatedMinutes": 25,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -19723,13 +19723,13 @@
               },
               "status": "reviewed",
               "rationale": "Escolhe uma organização para dados reais e confere o resultado por outra contagem; a escolha da estratégia e a comparação sustentam o nível.",
-              "objective": "Escolha uma coleção da sua casa com mais de 30 coisas (livros, talheres, peças de um jogo). Conte de um jeito organizado, registre como contou e confira de outro jeito.",
+              "objective": "Organize a contagem dos objetos apresentados e confira o total de outro jeito.",
               "prerequisites": [
                 "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -19813,8 +19813,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, peçam para a criança calcular a que horas o forno deve ser desligado e conferir no relógio.",
-          "Ao comprar frutas ou bebidas, comparem pesos e volumes nas embalagens: qual pesa mais, qual cabe mais.",
+          "Use os horários da atividade para descobrir quanto tempo passou.",
+          "Confira as unidades da tela antes de comparar os pesos e os volumes.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -19825,7 +19825,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -19840,12 +19840,12 @@
             "estimatedMinutes": 25,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -20045,12 +20045,12 @@
             "estimatedMinutes": 25,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -20256,13 +20256,13 @@
               },
               "status": "reviewed",
               "rationale": "Seleciona registros reais, calcula durações e mede objetos com a unidade pertinente, reunindo resultados de uma jornada.",
-              "objective": "Registre um dia seu com medidas: a que horas cada coisa começou e terminou, quanto durou, e meça três objetos da casa com régua ou fita métrica, escolhendo a unidade certa.",
+              "objective": "Compare os horários e as medidas apresentados e escolha a unidade adequada para cada situação.",
               "prerequisites": [
                 "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -20395,8 +20395,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
+          "Acompanhe as mudanças de direção do mapa apresentado.",
+          "Confira cada passo no mapa da atividade. O que mudaria se o primeiro giro fosse para o outro lado?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -20407,7 +20407,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -20422,12 +20422,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -20910,12 +20910,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -21409,8 +21409,8 @@
                 "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -21543,8 +21543,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
+          "Acompanhe as mudanças de direção do mapa apresentado.",
+          "Confira cada passo no mapa da atividade. O que mudaria se o primeiro giro fosse para o outro lado?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -21555,7 +21555,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -21570,12 +21570,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -22051,12 +22051,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -22543,8 +22543,8 @@
                 "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -22695,8 +22695,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
+          "Acompanhe as mudanças de direção do mapa apresentado.",
+          "Confira cada passo no mapa da atividade. O que mudaria se o primeiro giro fosse para o outro lado?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -22707,7 +22707,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -22722,12 +22722,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -23324,12 +23324,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -23937,8 +23937,8 @@
                 "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -24026,8 +24026,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
+          "Acompanhe as mudanças de direção do mapa apresentado.",
+          "Confira cada passo no mapa da atividade. O que mudaria se o primeiro giro fosse para o outro lado?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -24038,7 +24038,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -24053,12 +24053,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -24252,12 +24252,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -24462,8 +24462,8 @@
                 "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -24551,8 +24551,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
+          "Acompanhe as mudanças de direção do mapa apresentado.",
+          "Confira cada passo no mapa da atividade. O que mudaria se o primeiro giro fosse para o outro lado?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -24563,7 +24563,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -24578,12 +24578,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -24774,12 +24774,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -24981,8 +24981,8 @@
                 "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -25145,8 +25145,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
+          "Descubra o menor trecho que se repete no padrão da tela.",
+          "Use a regra da sequência para prever o próximo termo. Confira a sua escolha na atividade.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -25157,7 +25157,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -25172,12 +25172,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -25783,12 +25783,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -26405,8 +26405,8 @@
                 "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -26500,8 +26500,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
+          "Descubra o menor trecho que se repete no padrão da tela.",
+          "Use a regra da sequência para prever o próximo termo. Confira a sua escolha na atividade.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -26512,7 +26512,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -26527,12 +26527,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -26723,12 +26723,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -26930,8 +26930,8 @@
                 "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -27025,8 +27025,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
+          "Descubra o menor trecho que se repete no padrão da tela.",
+          "Use a regra da sequência para prever o próximo termo. Confira a sua escolha na atividade.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -27037,7 +27037,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -27052,12 +27052,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -27251,12 +27251,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -27461,8 +27461,8 @@
                 "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -27589,8 +27589,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -27601,7 +27601,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -27616,12 +27616,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -28100,12 +28100,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -28595,8 +28595,8 @@
                 "Relacionar categoria e valor e usar adição, subtração e multiplicação nos dados selecionados."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -28723,8 +28723,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -28735,7 +28735,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -28750,12 +28750,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -29225,12 +29225,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -29711,8 +29711,8 @@
                 "Relacionar categoria e valor e usar adição, subtração e multiplicação nos dados selecionados."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -29863,8 +29863,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -29875,7 +29875,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -29890,12 +29890,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -30491,12 +30491,12 @@
             "estimatedMinutes": 15,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -31103,8 +31103,8 @@
                 "Relacionar categoria e valor e usar adição, subtração e multiplicação nos dados selecionados."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -31249,8 +31249,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -31261,7 +31261,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -31276,12 +31276,12 @@
             "estimatedMinutes": 18,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -31882,12 +31882,12 @@
             "estimatedMinutes": 18,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -32499,8 +32499,8 @@
                 "Relacionar categoria e valor e usar adição, subtração e multiplicação nos dados selecionados."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -32627,8 +32627,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, peçam para a criança calcular a que horas o forno deve ser desligado e conferir no relógio.",
-          "Ao comprar frutas ou bebidas, comparem pesos e volumes nas embalagens: qual pesa mais, qual cabe mais.",
+          "Use os horários da atividade para descobrir quanto tempo passou.",
+          "Confira as unidades da tela antes de comparar os pesos e os volumes.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -32639,7 +32639,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -32654,12 +32654,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -33141,12 +33141,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -33639,8 +33639,8 @@
                 "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -33773,8 +33773,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Na cozinha, peçam para a criança calcular a que horas o forno deve ser desligado e conferir no relógio.",
-          "Ao comprar frutas ou bebidas, comparem pesos e volumes nas embalagens: qual pesa mais, qual cabe mais.",
+          "Use os horários da atividade para descobrir quanto tempo passou.",
+          "Confira as unidades da tela antes de comparar os pesos e os volumes.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -33785,7 +33785,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -33800,12 +33800,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -34281,12 +34281,12 @@
             "estimatedMinutes": 12,
             "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -34773,8 +34773,8 @@
                 "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1

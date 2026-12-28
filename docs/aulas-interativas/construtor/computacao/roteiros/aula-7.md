@@ -30,4 +30,4 @@ computacao-construtor-a07-p02
 
 ## Para observar
 
-Simulem com cartões a ação de captar, transformar, guardar e ouvir. Se faltar a saída, o arquivo ainda pode estar salvo?
+Monte o caminho do som, troque a saída e veja o efeito. Todas as peças são virtuais.

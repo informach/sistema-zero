@@ -55,10 +55,10 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “No desenho, tire da barra do Dedé o pedaço que passa: quarenta menos quinze, vinte e cinco.” | detalhe | O pedaço de 15 se solta da barra do Dedé; o que fica tem o tamanho da barra do primo, com 25. | só a voz da Helena | a barra do primo | contar junto |
 | 6 | “Confira: vinte e cinco mais quinze volta para quarenta.” | detalhe | O pedaço de 15 encosta na barra do primo, que fica do tamanho da barra do Dedé. | só a voz da Helena | a barra do Dedé | conferir |
 | 7 | “Uma palavra sozinha não escolhe a conta.” | medio | O balão da Debinha some; ela olha as barras com cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `comemorar` | barras | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha por que o primo não pode ter mais conchas que o Dedé.” | medio | A cena parada nas duas barras. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que o primo não pode ter mais conchas que o Dedé.” | medio | A cena parada nas duas barras. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Tem a mais, então eu somo: cinquenta e cinco conchas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste explica em voz alta.
+**Último quadro:** as duas barras, a de 40 e a de 25, com o pedaço de 15 marcado, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `praia`, objetos `concha`, `baldinho`, `barra-de-comparar`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

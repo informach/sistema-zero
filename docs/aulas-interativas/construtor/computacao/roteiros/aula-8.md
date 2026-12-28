@@ -30,4 +30,4 @@ computacao-construtor-a08-p02
 
 ## Para observar
 
-Acompanhe a abertura de um projeto e de uma imagem exportada. Peça que altere apenas o título no projeto e compare as duas versões.
+Compare os arquivos da tela e escolha o que ainda permite editar. Verifique o que fica disponível sem rede.

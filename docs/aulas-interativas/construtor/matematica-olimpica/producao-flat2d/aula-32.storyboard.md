@@ -57,10 +57,10 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não formam: são dois pés esquerdos!” | detalhe | O lugar do dedão acende nos dois tênis, sempre à direita. | Dedé `surpresa` | tênis | explicar o engano |
 | 6 | “Agora com a linha do espelho no meio.” | detalhe | A cópia some; a linha rosa aparece à direita do tênis; do outro lado surge o tênis virado, com o dedão perto da linha, como no primeiro. | só a voz da Helena | primeiro tênis | corrigir com o espelho |
 | 7 | “Copiar para o lado é deslizar.” | medio | Dedé olha para os próprios pés e sorri; na tela, o par certo. | Helena `apresentar` (satisfeita); Dedé `comemorar` | par de tênis | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.” | medio | A cena parada no par certo, com a linha do espelho. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé como saber se um desenho foi espelhado ou só copiado para o lado.” | medio | A cena parada no par certo, com a linha do espelho. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Copiei e colei: já tenho o par!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o par certo de tênis, um virado para o outro, com a linha do espelho no meio, enquanto quem assiste explica em voz alta.
+**Último quadro:** o par certo de tênis, um virado para o outro, com a linha do espelho no meio, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `computador-do-dede`, objetos `tenis-visto-de-cima`, `linha-do-espelho`, `malha-de-casas`. O que falta desenhar está no [README](README.md).

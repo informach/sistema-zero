@@ -54,7 +54,7 @@ AULAS = {
    ]),
    C('Olho no engano: um metro não tem dez centímetros', [H, D, B], 'entrada-do-zoologico', {D: 'dede-passeio', B: 'debinha-passeio'},
      ['mapa-do-zoologico', 'regua-de-escola', 'balao-de-pensamento', 'campo-de-futebol-desenhado', 'fita-de-um-metro'],
-     'o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste explica em voz alta', [
+     'o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste pensa na explicação', [
     F('w', 'No zoológico, o mapa tem escala um para mil. O caminho da girafa até o leão mede sete centímetros no mapa, então tem sete mil centímetros de verdade.', 'conjunto', 'Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1.000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'mapa', 'situar', 'aparecer', 'cena'),
     F('t', 'Para passar a metros, o Dedé dividiu por dez.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 7.000 cm, uma seta e 700 m.', 'd:pensar b:repouso', 'mapa', 'mostrar o engano', 'aparecer', 'balao'),
     V('d', 'Nossa, são setecentos metros de caminho!', 'conjunto', 'Dedé fala, apontando o mapa; nada mais se mexe.', 'b:repouso', 'mapa', 'mostrar o engano'),
@@ -62,7 +62,7 @@ AULAS = {
     F('r', 'Parece demais. Seriam uns sete campos de futebol enfileirados. O engano é que um metro tem cem centímetros, e não dez.', 'detalhe', 'Ao lado do balão, sete campos de futebol desenhados em fila; depois uma fita de 1 m com 100 cm marcados ganha contorno.', '', 'balão', 'explicar o engano', 'contorno', 'fita-de-um-metro'),
     F('n', 'Então são sete mil centímetros em grupos de cem: setenta metros.', 'detalhe', 'Os 7.000 cm se juntam em grupos de 100 cm e aparece 70 m grande.', '', 'mapa', 'contar junto', 'separar-juntar', 'metros'),
     F('e', 'Por isso, depois de passar a metros, pergunte se o tamanho faz sentido.', 'medio', 'O balão do Dedé some; ele faz cara de descoberta e a Debinha sorri.', 'h:apresentar/satisfeita d:surpresa b:comemorar', 'mapa', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.', 'medio', 'A cena parada no mapa com 70 m e a fita de um metro.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé quantos centímetros tem um metro e por que isso muda a resposta.', 'medio', 'A cena parada no mapa com 70 m e a fita de um metro.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 27. Onde fica no mapa
@@ -100,7 +100,7 @@ AULAS = {
    ]),
    C('Olho no engano: a direita do mapa e a de quem anda', [H, D, B], 'mapa-do-bairro', {D: 'dede-casa', B: 'debinha-passeio'},
      ['mapa-de-ruas', 'telefone', 'sorveteria', 'seta-de-quem-anda'],
-     'o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste explica em voz alta', [
+     'o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste pensa na explicação', [
     F('w', 'Pelo telefone, o Dedé ajuda a Debinha a achar a sorveteria. Ele olha o mapa, e ela anda pela rua.', 'conjunto', 'Tela dividida: Dedé em casa, com o telefone e o mapa; Debinha na rua, de boné, com o telefone. Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'mapa', 'situar', 'aparecer', 'cena'),
     F('e', 'No mapa, a Debinha está descendo a rua, e a sorveteria fica do lado direito do desenho.', 'superior', 'O desenho da Debinha, visto de cima, anda para baixo no mapa e para na esquina; a sorveteria acende, à direita do mapa.', '', 'ruas', 'apresentar o caso', 'trajeto', 'debinha-no-mapa'),
     V('d', 'A sorveteria está à direita, então vire à direita!', 'conjunto', 'Dedé fala ao telefone, com o dedo no mapa; nada mais se mexe.', 'b:repouso', 'mapa', 'mostrar o engano'),
@@ -108,7 +108,7 @@ AULAS = {
     F('r', 'Não chega. O Dedé usou a direita dele, de quem olha o mapa. A Debinha está descendo, e a direita dela aponta para o outro lado.', 'superior', 'A mão direita da Debinha acende e aponta para a esquerda do mapa, longe da sorveteria.', '', 'sorveteria', 'explicar o engano', 'contorno', 'mao-direita'),
     F('e', 'Um jeito de conferir é girar o mapa até ela andar para cima. Agora dá para ver: a sorveteria fica à esquerda dela.', 'superior', 'O mapa inteiro gira meia volta; a Debinha agora anda para cima, e a sorveteria está à esquerda.', '', 'nada', 'mostrar como conferir', 'troca-estado', 'mapa'),
     F('p', 'A ordem certa era: vire à esquerda. E lá estava o sorvete!', 'conjunto', 'Debinha vira, anda e chega à sorveteria; Dedé ri em casa, com o telefone.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'mapa', 'mostrar o resultado', 'nenhum', 'cena'),
-    F('u', 'Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.', 'medio', 'A cena parada no mapa girado.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.', 'medio', 'A cena parada no mapa girado.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 28. Dois números para um lugar
@@ -145,7 +145,7 @@ AULAS = {
    ]),
    C('Olho no engano: trocar a ordem dos números', [H, D, B], 'caixa-de-areia', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['malha-de-barbante', 'pazinha', 'bau-de-brinquedo', 'numeral-grande'],
-     'a caixa de areia com os dois pontos marcados, (1, 3) e (3, 1), e o baú aberto no primeiro, enquanto quem assiste explica em voz alta', [
+     'a caixa de areia com os dois pontos marcados, (1, 3) e (3, 1), e o baú aberto no primeiro, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé escondeu um baú na caixa de areia e deixou a pista: ele está no ponto um, três.', 'conjunto', 'Praça; a caixa de areia com barbantes em malha e números de 0 a 4 na beirada; Dedé de braços cruzados, sorrindo; Debinha com uma pazinha; em cima, (1, 3). Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'caixa de areia', 'situar', 'aparecer', 'cena'),
     F('t', 'A Debinha andou três passos para a direita e um para cima.', 'superior', 'Vista de cima: pegadas saem do zero, vão 3 pontos para a direita e sobem 1.', '', 'areia', 'mostrar o engano', 'trajeto', 'pegadas'),
     V('b', 'O tesouro está bem aqui, pode deixar comigo!', 'conjunto', 'Debinha fala, com a pazinha no alto; nada mais se mexe.', 'd:repouso', 'areia', 'mostrar o engano'),
@@ -153,7 +153,7 @@ AULAS = {
     F('r', 'Não vai. Ali é o ponto três, um. Os números são os mesmos da pista, mas ela usou o três para andar para a direita, e ele era o de subir.', 'superior', 'Ao lado das pegadas aparece (3, 1); em cima, a pista (1, 3), com uma seta para a direita no 1 e uma seta para cima no 3.', '', 'areia', 'explicar o engano', 'comparar', 'dois-pontos'),
     F('n', 'No um, três, é um passo para a direita e três para cima: um, dois, três. Olha o baú!', 'superior', 'Novas pegadas: 1 ponto para a direita e 3 para cima; o baú aparece na areia em (1, 3).', '', 'pegadas antigas', 'contar junto', 'trajeto', 'pegadas-novas'),
     F('e', 'Trocar a ordem dos números muda o lugar.', 'conjunto', 'Debinha abre o baú, e Dedé bate palmas; os dois pontos ficam marcados na malha.', 'h:apresentar/satisfeita b:surpresa d:comemorar', 'pontos', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Explique em voz alta para a Debinha o que cada número da pista manda fazer.', 'medio', 'A cena parada nos dois pontos marcados.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='dois-pontos', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha o que cada número da pista manda fazer.', 'medio', 'A cena parada nos dois pontos marcados.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='dois-pontos', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 29. Contar caminhos
@@ -193,14 +193,14 @@ AULAS = {
    ]),
    C('Olho no engano: aqui não dá para multiplicar', [H, D], 'mapa-do-bairro', {D: 'dede-passeio'},
      ['quarteirao', 'esquina', 'padaria', 'caminho-colorido', 'balao-de-pensamento', 'numeral-grande'],
-     'o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste explica em voz alta', [
+     'o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste pensa na explicação', [
     F('w', 'Agora o Dedé quer ir até a padaria, que fica dois quarteirões para a direita e dois para cima.', 'conjunto', 'Rua do bairro; Dedé de boné olha a padaria ao longe. Helena à esquerda.', 'h:apresentar/curiosa d:apontar-d', 'rua', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele lembrou da tabela de pares e fez uma conta de vezes: dois vezes dois, quatro caminhos.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 2 × 2 = 4.', 'd:pensar', 'rua', 'mostrar o engano', 'aparecer', 'balao'),
     F('c', 'Será que são só quatro caminhos?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não são. Na tabela, cada linha encontrava cada coluna. Aqui, um caminho é uma ordem de passos, e a conta de vezes não conta essas ordens.', 'superior', 'Vista de cima: a malha de dois por dois quarteirões, com a casa no canto de baixo e a padaria no canto de cima.', '', 'mapa', 'explicar o engano', 'aparecer', 'malha'),
     F('n', 'Somando as entradas: as bordas têm um; no meio, um mais um, dois; nas esquinas ao lado da padaria, dois mais um, três; e na padaria, três mais três, seis.', 'superior', 'Os números aparecem nos pontos, um de cada vez: 1 nas bordas, 2 no meio, 3 na esquina à esquerda da padaria, 3 na de baixo dela e 6 na padaria.', '', 'números já escritos', 'contar junto', 'contar', 'esquinas'),
     F('e', 'São seis caminhos. Então, para caminhos, some as entradas em vez de multiplicar.', 'medio', 'O balão do Dedé some; os seis caminhos coloridos passam pelo mapa, um de cada vez, e ele faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'mapa', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.', 'medio', 'A cena parada no mapa, com o 6 na padaria.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que dois vezes dois não conta os caminhos até a padaria.', 'medio', 'A cena parada no mapa, com o 6 na padaria.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 30. Ampliar e reduzir sem deformar
@@ -236,7 +236,7 @@ AULAS = {
    ]),
    C('Olho no engano: somar em vez de multiplicar', [H, D], 'computador-da-sala', {D: 'dede-casa'},
      ['foto-do-skate', 'malha-de-quadradinhos', 'numeral-grande'],
-     'a foto certa do skate, 4 por 10, com quatro fotos pequenas cabendo dentro dela, enquanto quem assiste explica em voz alta', [
+     'a foto certa do skate, 4 por 10, com quatro fotos pequenas cabendo dentro dela, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé quer o dobro desta foto do skate dele. Ela tem dois de altura e cinco de largura.', 'conjunto', 'Dedé diante do computador; na malha, a foto de um skate, 2 de altura e 5 de largura. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'foto', 'situar', 'aparecer', 'cena'),
     F('t', 'Para a altura ir de dois para quatro, ele somou dois. Aí fez igual na largura: cinco mais dois, sete.', 'detalhe', 'Ao lado, uma foto nova com 4 de altura; na largura aparece 5 + 2 = 7.', '', 'foto pequena', 'mostrar o engano', 'aparecer', 'foto-do-dede'),
     V('d', 'Somei dois em cada lado, ficou o dobro!', 'conjunto', 'Dedé fala, apontando a tela; nada mais se mexe.', '', 'fotos', 'mostrar o engano'),
@@ -244,7 +244,7 @@ AULAS = {
     F('r', 'Não é. A altura dobrou, mas a largura quase não cresceu, e o skate ficou espremido. Somar o mesmo tanto em cada lado deforma a foto.', 'detalhe', 'Na foto de 4 por 7, o skate aparece curto e alto; uma seta grande na altura e uma seta curta na largura.', 'd:surpresa', 'foto pequena', 'explicar o engano', 'contorno', 'foto-do-dede'),
     F('n', 'O dobro de dois é quatro, e o dobro de cinco é dez. Quatro por dez. Dá para conferir: cabem duas fotos pequenas na largura e duas na altura.', 'detalhe', 'A foto do Dedé estica até 10 de largura; quatro cópias da foto pequena, duas em cima e duas embaixo, cobrem a foto grande sem sobrar nada.', '', 'altura', 'corrigir e conferir', 'separar-juntar', 'foto-certa'),
     F('e', 'Para ampliar, multiplique todos os lados pelo mesmo número.', 'medio', 'Dedé sorri; na tela, o skate grande, sem entortar.', 'h:apresentar/satisfeita d:comemorar', 'foto', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Explique em voz alta para o Dedé por que somar dois em cada lado não faz o dobro.', 'medio', 'A cena parada na foto certa, 4 por 10.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='foto-certa', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que somar dois em cada lado não faz o dobro.', 'medio', 'A cena parada na foto certa, 4 por 10.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='foto-certa', pausa=3),
    ]),
   ]),
 }
