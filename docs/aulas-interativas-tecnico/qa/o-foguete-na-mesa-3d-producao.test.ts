@@ -30,7 +30,42 @@ const duasVezes = (lista: string[]) => [
   'botao-rodar',
   'botao-verificar',
 ]
+const consertar = [
+  'botao-comeco',
+  'estrela-3d',
+  'botao-rodar',
+  'pos-quatro-7-3',
+  'escolhida-mover',
+  'pega-extra-8',
+  'campo-frente',
+  'item-frente-3',
+  'botao-rodar',
+]
+// Posição do modelo em pé, na coluna 4 da terceira fileira, na captura expandida.
+medidas[slug + '-estrela-3d'] = [1084, 439, 48, 52]
 const toques: Record<number, string[]> = {
+  5: duasVezes([
+    'personagem-foguete',
+    'escolhida-quando',
+    'pega-quatro-4',
+    'escolhida-cena',
+    'pega-quatro-5',
+    'escolhida-som',
+    'pega-quatro-6',
+    'escolhida-cena',
+    'pega-quatro-7',
+  ]),
+  6: [
+    ...consertar,
+    'pos-quatro-7-0',
+    'escolhida-som',
+    'pega-nota-9',
+    'origem-nota-9',
+    'botao-rodar',
+    ...consertar,
+    'botao-enviar',
+    'botao-confirmar',
+  ],
   2: duasVezes([
     'personagem-foguete',
     'escolhida-quando',
@@ -97,6 +132,36 @@ describe('O foguete na mesa 3D', () => {
           expect(pts[7]!.y).toBeCloseTo(estrela.y - 10 * voo.escala, 0)
           expect(pts[7]!.x).toBeLessThan(estrela.mover!.at(-1)!.x)
         }
+      }
+    }
+  })
+  test('o placar só acende no pouso. O sino toca antes de sair e não há prêmio na tentativa que erra', () => {
+    for (const n of [5, 6]) {
+      const { pecas, som } = parte(n)
+      const efeitos = som.efeitos
+        .filter((e) => e.efeito.endsWith('-do-jogo'))
+        .sort((a, b) => a.em - b.em)
+      const palmas = efeitos.filter((e) => e.efeito === 'palma-do-jogo')
+      expect(palmas).toHaveLength(n === 5 ? 2 : 3)
+      for (const palma of palmas) {
+        const chegou = pecas.some(
+          (p) =>
+            p.id.startsWith('ator-foguete') &&
+            p.mover?.some((m) => Math.abs(m.em + m.duracao - palma.em) < 0.02),
+        )
+        expect(chegou).toBe(true)
+        expect(
+          pecas.some((p) => p.id.startsWith('premio') && Math.abs(p.de - palma.em) < 0.02),
+        ).toBe(true)
+      }
+      if (n === 6) {
+        expect(efeitos.map((e) => e.efeito)).toEqual([
+          'palma-do-jogo',
+          'sino-do-jogo',
+          'palma-do-jogo',
+          'palma-do-jogo',
+        ])
+        expect(efeitos[2]!.em - efeitos[1]!.em).toBeCloseTo(0.42 + 9 * 0.36, 2)
       }
     }
   })

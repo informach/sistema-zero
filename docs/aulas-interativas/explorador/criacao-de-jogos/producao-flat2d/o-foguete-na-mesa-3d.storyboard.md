@@ -186,7 +186,7 @@ Duração estimada: 119 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a07-p06 · A missão do seu jeito
 
-Duração estimada: 181 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 186 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -202,21 +202,22 @@ Duração estimada: 181 s (pela fala) · Elenco: Helena, Dedé criança, Debinha
 | 10 | “Toco na seta e escolho a da frente.” | detalhe | A mão toca na seta do bloco novo. O menu abre, ela toca em frente, e o bloco muda. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
 | 11 | “Vou testar de novo.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete faz o voo, desce e anda uma casa para a frente. **Tempo de ver: 5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 12 | “Agora sim, ele chegou!” | próximo | O foguete encosta na estrela, e a festa toca. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 13 | “Agora é a sua vez!” | detalhe | O quarto Andar some, e a estrela volta ao primeiro lugar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Arraste a estrela em linha reta até outra casa livre.” | detalhe | Mostre as casas livres da mesma fileira e da mesma coluna. O dedo leva a estrela uma casa para a frente e solta. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.” | detalhe | A estrela na casa nova. As outras casas livres continuam acesas por um instante. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Aperte Rodar e veja onde o foguete para.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete faz o voo e desce. **Tempo de ver: 4 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Toque num Andar, lá na mesa.” | detalhe | A mão toca no último Andar, e o grupo do voo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Abra a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
-| 20 | “Toque em mais um Andar, o das duas pegadas.” | detalhe | A mão toca no bloco Andar. Ele encaixa no fim da fila. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
-| 21 | “Mude a seta dele para o lado da estrela.” | detalhe | A mão toca na seta do bloco novo e escolhe a da frente. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
-| 22 | “Se faltar mais de uma casa, mude também o número.” | detalhe | O número do bloco novo ganha um contorno. Aqui falta uma casa só, então ele fica no 1. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
-| 23 | “Rode de novo!” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete chega à estrela, e a festa toca. **Tempo de ver: 5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 24 | “Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar o curso |
-| 25 | “Se quiser, conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
-| 26 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. **Tempo de ver: 1,1 s sem fala.** | Helena `escuta` | Estúdio, atrás da janela | mandar o jogo |
-| 27 | “Este voo quem pilotou foi você!” | conjunto | A janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera. | Helena `comemorar`; Dedé criança `comemorar`; Debinha criança `comemorar` | cenário | fechar o curso |
+| 13 | “Aperte Rodar e escute!” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. A nota toca primeiro. O foguete sobe, atravessa, pousa e anda até a estrela na casa nova. A palma toca só na chegada. **Tempo de ver: 4,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Agora é a sua vez!” | detalhe | O quarto Andar some, e a estrela volta ao primeiro lugar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Toque em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Arraste a estrela em linha reta até outra casa livre.” | detalhe | Mostre as casas livres da mesma fileira e da mesma coluna. O dedo leva a estrela uma casa para a frente e solta. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.” | detalhe | A estrela na casa nova. As outras casas livres continuam acesas por um instante. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 18 | “Aperte Rodar e veja onde o foguete para.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete faz o voo e desce. **Tempo de ver: 4 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 19 | “Toque num Andar, lá na mesa.” | detalhe | A mão toca no último Andar, e o grupo do voo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 20 | “Abra a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
+| 21 | “Toque em mais um Andar, o das duas pegadas.” | detalhe | A mão toca no bloco Andar. Ele encaixa no fim da fila. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
+| 22 | “Mude a seta dele para o lado da estrela.” | detalhe | A mão toca na seta do bloco novo e escolhe a da frente. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
+| 23 | “Se faltar mais de uma casa, mude também o número.” | detalhe | O número do bloco novo ganha um contorno. Aqui falta uma casa só, então ele fica no 1. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
+| 24 | “Rode de novo!” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete chega à estrela, e a festa toca. **Tempo de ver: 5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 25 | “Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar o curso |
+| 26 | “Se quiser, conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 27 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. **Tempo de ver: 1,1 s sem fala.** | Helena `escuta` | Estúdio, atrás da janela | mandar o jogo |
+| 28 | “Este voo quem pilotou foi você!” | conjunto | A janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera. | Helena `comemorar`; Dedé criança `comemorar`; Debinha criança `comemorar` | cenário | fechar o curso |
 
 **Termina em:** a Helena, o Dedé e a Debinha comemorando, de frente para a câmera.
 

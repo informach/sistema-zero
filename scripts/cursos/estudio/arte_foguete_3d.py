@@ -155,6 +155,13 @@ def brinquedos():
 
 if __name__ == "__main__":
     personagens()
+    grava(
+        "um",
+        '<path fill="#fff" d="M0 0H19V23H0Z"/><path fill="#0f1a33" d="M3 8L9 3H12V16H16V19H4V16H8V8L5 10Z"/>',
+        19,
+        23,
+    )
+    grava("encaixe", '<path fill="#ffcb3e" d="M3 1H22L29 8H49L56 1H302V7H57L51 14H27L20 7H3Z"/>', 305, 15)
     brinquedos()
     grava("mesa", caixa(0, 0, 1180, 600, 31, AZUL) + tabuleiro(0), W, H)
     grava("sombra", '<ellipse cx="43" cy="12" rx="42" ry="11" fill="#172344"/>', 86, 24)
@@ -174,7 +181,12 @@ if __name__ == "__main__":
         ("item", 88, 86),
         ("setas", 288, 284),
         ("altura", 88, 284),
-        ("premio", 325, 81),
+        ("encostar", 464, 81),
+        ("ganho", 300, 76),
+        ("musica", 248, 84),
+        ("fim", 136, 69),
+        ("placar", 111, 36),
+        ("nota", 302, 84),
         ("caixa", 270, 221),
         ("meta", 160, 210),
     ]:

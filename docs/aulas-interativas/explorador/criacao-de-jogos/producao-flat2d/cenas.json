@@ -14661,7 +14661,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p06",
       "aula": 7,
       "titulo": "A missão do seu jeito",
-      "duracaoEstimadaS": 181,
+      "duracaoEstimadaS": 186,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -14740,6 +14740,11 @@
           "ancora": "Agora sim, ele chegou!",
           "plano": "proximo",
           "alvo": "foguete"
+        },
+        {
+          "ancora": "Aperte Rodar e escute!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -14910,6 +14915,19 @@
           "alvo": "foguete",
           "mecanismo": "mover",
           "detalhe": "O foguete encosta na estrela, e a festa toca."
+        },
+        {
+          "ancora": "Aperte Rodar e escute!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4.5,
+          "junto": true
+        },
+        {
+          "ancora": "Aperte Rodar e escute!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. A nota toca primeiro. O foguete sobe, atravessa, pousa e anda até a estrela na casa nova. A palma toca só na chegada. Tempo de ver: 4,5 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",

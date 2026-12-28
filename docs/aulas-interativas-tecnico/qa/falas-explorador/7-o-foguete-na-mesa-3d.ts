@@ -572,7 +572,12 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       roda('Agora sim, ele chegou!', 'foguete', 'O foguete encosta na estrela, e a festa toca.'),
       APOIO,
       'Quando não dá certo, a gente olha onde ele parou, muda uma coisa e testa outra vez.',
-      'Se quiser um desafio extra, faça um sino tocar antes da subida. Toque no Começar do foguete. Abra a gaveta rosa e toque no Tocar, o da nota musical. Ele entra no fim da fila. Segure esse bloco, leve para bem embaixo do Começar e solte quando aparecer o encaixe. Aperte Rodar e escute!',
+      'Se quiser um desafio extra, faça um sino tocar antes da subida. Toque no Começar do foguete. Abra a gaveta rosa e toque no Tocar, o da nota musical. Ele entra no fim da fila. Segure esse bloco, leve para bem embaixo do Começar e solte quando aparecer o encaixe.',
+      rodar(
+        'Aperte Rodar e escute!',
+        'A nota toca primeiro. O foguete sobe, atravessa, pousa e anda até a estrela na casa nova. A palma toca só na chegada.',
+        4.5,
+      ),
       ...vez(
         'O quarto Andar some, e a estrela volta ao primeiro lugar.',
         comeco(
