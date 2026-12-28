@@ -32,8 +32,8 @@ const faisca = new Set([
 ])
 const construtor = new Set([
   ...faisca,
-  ...blocos('construtor/nave-contra-asteroides'),
-  ...blocos('construtor/o-jogo-do-meu-jeito'),
+  ...blocos('arquivados/nave-contra-asteroides'),
+  ...blocos('arquivados/o-jogo-do-meu-jeito'),
 ])
 const inventor = new Set([...construtor, ...blocos('inventor/corre-dino')])
 

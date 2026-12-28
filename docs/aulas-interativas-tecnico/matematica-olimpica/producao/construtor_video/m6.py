@@ -5,7 +5,7 @@ Vozes: o Zappy entra na aula 26, clipe 1 (acha que chega ao lago num pulinho), n
 planilha) e na aula 28, clipe 2 (conta os passos a partir do zero). O Dedé fala no engano das aulas 26, 27 e 30 e no
 clipe 2 da aula 29 (a dúvida dele); a Debinha fala no engano da aula 28.
 """
-from . import B, C, D, F, H, J, N, V, X, Z, Zp
+from . import B, C, D, F, H, J, N, V, Z, Zp
 
 FIGURINOS = {
     'dede-parque-aquatico': ('Dedé', 'Camiseta de banho azul-marinho de manga comprida com a estrela amarela, bermuda de banho vermelha até o joelho, chinelo e toalha no ombro', '**falta**'),
@@ -40,7 +40,6 @@ AULAS = {
     F('n', 'Calma, Zappy: os cinco centímetros são no mapa. Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos. A trilha tem mil e quinhentos centímetros de verdade.', 'detalhe', 'Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1.500 cm aparece grande.', 'z:pensando', 'régua', 'contar junto', 'contar', 'centimetros', ancora='Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.'),
     F('e', 'É como um carrinho em miniatura: cada centímetro dele vale muitos centímetros do carro de verdade.', 'proximo', 'Desenho de 2 a 3 s: um carrinho de brinquedo na palma da mão ao lado de um carro de verdade, com a etiqueta 1 : 40 na caixinha.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com os dedos, mostre o tamanho de cinco centímetros, como na régua do mapa.', 'conjunto', 'Volta ao mapa com a régua encostada e os cinco centímetros acesos.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'regua', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('De centímetros para metros', [H, D, B], 'sala-de-aula', {D: 'dede-escola', B: 'debinha-escola'},
      ['planta-da-escola', 'regua-de-escola', 'quadro-branco', 'fita-de-um-metro', 'cartao-do-plano', 'mapa-do-jogo', 'segmento-do-jogo'],
@@ -51,8 +50,7 @@ AULAS = {
     F('e', 'A Debinha passou a escala para metros antes: duzentos centímetros são dois metros. Então cada centímetro da planta vale dois metros, e oito valem dezesseis.', 'comparacao', 'Lado a lado: a conta do Dedé e a planta da Debinha, em que cada centímetro do corredor ganha uma etiqueta de 2 m, até 16 m.', '', 'conta do Dedé', 'mostrar a estratégia 2', 'contar', 'planta-da-debinha'),
     F('p', 'Os dois acharam dezesseis metros. O segredo é o mesmo: juntar os centímetros de cem em cem.', 'medio', 'Helena volta; atrás dela, uma fita de 1 m com 100 cm marcados.', 'h:apresentar/satisfeita', 'as duas estratégias', 'nomear a ideia', 'aparecer', 'fita-de-um-metro'),
     F('u', 'Agora é a sua vez, com um mapa. O plano tem três passos: medir no mapa, cada centímetro vale dois mil e passar a metros.', 'medio', 'Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2.000”, “Passar a metros”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'A escala é um para dois mil. Quantos metros esse trecho tem de verdade?', 'conjunto', 'Visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2.000 em cima e a régua fora do segmento; nada é medido.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'segmento-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?', 'conjunto', 'Visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2.000 em cima e a régua fora do segmento; nada é medido.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'segmento-do-jogo', pausa=3),
    ]),
    C('Olho no engano: um metro não tem dez centímetros', [H, D, B], 'entrada-do-zoologico', {D: 'dede-passeio', B: 'debinha-passeio'},
      ['mapa-do-zoologico', 'regua-de-escola', 'balao-de-pensamento', 'campo-de-futebol-desenhado', 'fita-de-um-metro'],
@@ -65,7 +63,6 @@ AULAS = {
     F('n', 'Então são sete mil centímetros em grupos de cem: setenta metros.', 'detalhe', 'Os 7.000 cm se juntam em grupos de 100 cm e aparece 70 m grande.', '', 'mapa', 'contar junto', 'separar-juntar', 'metros'),
     F('e', 'Por isso, depois de passar a metros, pergunte se o tamanho faz sentido.', 'medio', 'O balão do Dedé some; ele faz cara de descoberta e a Debinha sorri.', 'h:apresentar/satisfeita d:surpresa b:comemorar', 'mapa', 'nomear a ideia', 'troca-estado', 'balao'),
     F('u', 'Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.', 'medio', 'A cena parada no mapa com 70 m e a fita de um metro.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 27. Onde fica no mapa
@@ -88,7 +85,6 @@ AULAS = {
     Z('A planilha do computador também tem letras e números!', 'conjunto', 'O Zappy aparece ao lado da placa, longe do mapa, e fala.', 'd:repouso b:repouso', 'mapa', 'lembrar outro lugar que usa a ideia'),
     F('e', 'Tem mesmo, Zappy. Lá, cada casa se chama célula, e a célula C quatro se acha do mesmo jeito.', 'proximo', 'Uma planilha com letras em cima e números à esquerda; a coluna C e a linha 4 acendem, e a célula C4 ganha contorno.', 'h:apresentar/satisfeita', 'mapa', 'levar a ideia a outro lugar', 'aparecer', 'planilha'),
     F('u', 'Com o dedo no ar, ache o tobogã de novo: desça pela coluna C e pare na linha quatro.', 'conjunto', 'Volta ao mapa com a coluna C e a linha 4 acesas.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', 'contorno', 'casa-c4', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('As ruas e as viradas', [H, B], 'mapa-do-bairro', {B: 'debinha-ciclista'},
      ['mapa-de-ruas', 'bicicleta', 'seta-de-quem-anda', 'esquadro', 'cartao-do-plano', 'mapa-em-casas-do-jogo'],
@@ -100,8 +96,7 @@ AULAS = {
     F('p', 'Para a esquerda do mapa! A direita é sempre a de quem anda, mesmo quando ele anda para baixo.', 'superior', 'A mão direita da Debinha acende e aponta para a esquerda do mapa; ela vira no lugar e passa a olhar para esse lado.', '', 'ruas', 'nomear a ideia', 'troca-estado', 'debinha-no-mapa'),
     F('e', 'Repare que ela ainda está na esquina. Virar muda para onde a pessoa olha, e andar muda o lugar.', 'superior', 'A Debinha parada na esquina, virada; depois anda dois quarteirões para a esquerda do mapa, pela rua do Sol.', '', 'ruas', 'separar virar de andar', 'trajeto', 'debinha-no-mapa'),
     F('u', 'Agora é a sua vez, com outro mapa. O plano tem dois passos: achar os lugares e dizer o lugar.', 'medio', 'Fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar os lugares”, “Dizer o lugar”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'O que está na casa B três?', 'conjunto', 'Visual do jogo: o mapa em casas, com letras de A a F em cima, números de 1 a 5 à esquerda e os lugares desenhados; nenhuma casa acende.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'mapa-em-casas-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Ache no mapa B três, depois E um e D quatro.', 'conjunto', 'Visual do jogo: o mapa em casas, com letras de A a F em cima, números de 1 a 5 à esquerda e os lugares desenhados; nenhuma casa acende.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'mapa-em-casas-do-jogo', pausa=3),
    ]),
    C('Olho no engano: a direita do mapa e a de quem anda', [H, D, B], 'mapa-do-bairro', {D: 'dede-casa', B: 'debinha-passeio'},
      ['mapa-de-ruas', 'telefone', 'sorveteria', 'seta-de-quem-anda'],
@@ -114,7 +109,6 @@ AULAS = {
     F('e', 'Um jeito de conferir é girar o mapa até ela andar para cima. Agora dá para ver: a sorveteria fica à esquerda dela.', 'superior', 'O mapa inteiro gira meia volta; a Debinha agora anda para cima, e a sorveteria está à esquerda.', '', 'nada', 'mostrar como conferir', 'troca-estado', 'mapa'),
     F('p', 'A ordem certa era: vire à esquerda. E lá estava o sorvete!', 'conjunto', 'Debinha vira, anda e chega à sorveteria; Dedé ri em casa, com o telefone.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'mapa', 'mostrar o resultado', 'nenhum', 'cena'),
     F('u', 'Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.', 'medio', 'A cena parada no mapa girado.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 28. Dois números para um lugar
@@ -136,7 +130,6 @@ AULAS = {
     F('p', 'Três, quatro. O primeiro número é sempre o da direita, e o segundo é sempre o de cima.', 'detalhe', 'O 3 e o 4 entram nos parênteses: (3, 4); o traço anda 3 para a direita e sobe 4.', '', 'estrelas', 'nomear a ideia', 'aparecer', 'parenteses'),
     F('e', 'É como visitar alguém num prédio: primeiro você anda pelo corredor até o elevador, e só depois sobe.', 'proximo', 'Desenho de 2 a 3 s: uma pessoa pequena anda por um corredor no térreo, entra no elevador, e ele sobe.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com a mão no ar, faça o caminho até a estrela dourada: três para a direita e quatro para cima.', 'conjunto', 'Volta à malha com o caminho até (3, 4) aceso.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'caminho-ate-a-estrela', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Mudar de um ponto para outro', [H, D, Zp], 'campinho', {D: 'dede-casa'},
      ['drone-de-brinquedo', 'controle-do-drone', 'malha-de-pontos', 'numeral-grande', 'cartao-do-plano', 'malha-do-jogo'],
@@ -148,8 +141,7 @@ AULAS = {
     Z('Agora são cinco para cima, porque o ponto diz cinco?', 'detalhe', 'O Zappy aparece ao lado da malha, longe do drone, e fala.', '', 'malha', 'tentar o engano comum'),
     F('n', 'Seriam cinco se ele saísse do zero, Zappy. Mas o drone já está no um. Do um até o cinco: um, dois, três, quatro passos.', 'detalhe', 'O drone sobe quatro pontos, um de cada vez, do 1 ao 5; o 4 entra na seta de cima, e ele pousa em (4, 5).', 'z:pensando', 'números de baixo', 'contar junto', 'trajeto', 'drone', ancora='Do um até o cinco: um, dois, três, quatro passos.'),
     F('u', 'Agora é a sua vez, com outra malha. O plano tem dois passos: achar os pontos e comparar os pontos.', 'medio', 'Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar os pontos”, “Comparar os pontos”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'O primeiro ponto é o quatro, um. Onde ele fica?', 'conjunto', 'Visual do jogo: a malha de pontos com números de 0 a 7 embaixo e de 0 a 5 do lado, e (4, 1) escrito em cima; nenhum ponto está marcado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'malha-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?', 'conjunto', 'Visual do jogo: a malha de pontos com números de 0 a 7 embaixo e de 0 a 5 do lado, e (4, 1) escrito em cima; nenhum ponto está marcado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'malha-do-jogo', pausa=3),
    ]),
    C('Olho no engano: trocar a ordem dos números', [H, D, B], 'caixa-de-areia', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['malha-de-barbante', 'pazinha', 'bau-de-brinquedo', 'numeral-grande'],
@@ -162,7 +154,6 @@ AULAS = {
     F('n', 'No um, três, é um passo para a direita e três para cima: um, dois, três. Olha o baú!', 'superior', 'Novas pegadas: 1 ponto para a direita e 3 para cima; o baú aparece na areia em (1, 3).', '', 'pegadas antigas', 'contar junto', 'trajeto', 'pegadas-novas'),
     F('e', 'Trocar a ordem dos números muda o lugar.', 'conjunto', 'Debinha abre o baú, e Dedé bate palmas; os dois pontos ficam marcados na malha.', 'h:apresentar/satisfeita b:surpresa d:comemorar', 'pontos', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Explique em voz alta para a Debinha o que cada número da pista manda fazer.', 'medio', 'A cena parada nos dois pontos marcados.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', alvo='dois-pontos', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 29. Contar caminhos
@@ -185,7 +176,6 @@ AULAS = {
     F('p', 'Então, em cada encontro, some as entradas: a de baixo e a da esquerda.', 'superior', 'Os números 1, 2 e 3 ficam nas esquinas, com as setas de entrada acesas.', '', 'mapa', 'nomear a ideia', 'nenhum', 'esquinas'),
     F('e', 'É como um rio que recebe dois riachos: a água que segue é a dos dois juntos.', 'proximo', 'Desenho de 2 a 3 s: dois riachos se encontram e formam um rio mais largo.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Com as duas mãos, mostre as entradas de uma esquina: uma mão vem de baixo, e a outra vem da esquerda.', 'conjunto', 'Volta ao mapa; a esquina do 3 pulsa com as duas setas.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'entradas', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('As bordas têm um', [H, D, B], 'sala-tapete', {D: 'dede-casa', B: 'debinha-casa'},
      ['tabuleiro-quadriculado', 'peao', 'castelo-de-brinquedo', 'caminho-colorido', 'numeral-grande', 'cartao-do-plano', 'malha-do-jogo', 'lapis', 'estrela-do-jogo'],
@@ -199,8 +189,7 @@ AULAS = {
     F('p', 'Quatro caminhos. O Dedé não esqueceu nenhum, e a soma dá certeza, porque conta todos.', 'comparacao', 'Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo.', '', 'as duas estratégias', 'comparar estratégias', 'comparar', 'duas-estrategias'),
     F('u', 'Agora é a sua vez, com um lápis. O plano tem três passos: um caminho, somar as entradas e chegar à estrela.', 'medio', 'Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Um caminho”, “Somar as entradas”, “Chegar à estrela”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('e', 'A estrela está três para a direita e dois para cima.', 'conjunto', 'Visual do jogo: a malha com o lápis no canto de baixo, à esquerda, e a estrela três encontros para a direita e dois para cima, sem nenhum número.', 'h:apontar-d/atencao', 'malha', 'apresentar o caso', 'aparecer', 'malha-do-jogo'),
-    F('c', 'Quantos caminhos diferentes chegam até ela?', 'conjunto', 'Nenhum número aparece nos pontos.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'malha-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?', 'conjunto', 'Nenhum número aparece nos pontos.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'malha-do-jogo', pausa=3),
    ]),
    C('Olho no engano: aqui não dá para multiplicar', [H, D], 'mapa-do-bairro', {D: 'dede-passeio'},
      ['quarteirao', 'esquina', 'padaria', 'caminho-colorido', 'balao-de-pensamento', 'numeral-grande'],
@@ -212,7 +201,6 @@ AULAS = {
     F('n', 'Somando as entradas: as bordas têm um; no meio, um mais um, dois; nas esquinas ao lado da padaria, dois mais um, três; e na padaria, três mais três, seis.', 'superior', 'Os números aparecem nos pontos, um de cada vez: 1 nas bordas, 2 no meio, 3 na esquina à esquerda da padaria, 3 na de baixo dela e 6 na padaria.', '', 'números já escritos', 'contar junto', 'contar', 'esquinas'),
     F('e', 'São seis caminhos. Então, para caminhos, some as entradas em vez de multiplicar.', 'medio', 'O balão do Dedé some; os seis caminhos coloridos passam pelo mapa, um de cada vez, e ele faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'mapa', 'nomear a ideia', 'troca-estado', 'balao'),
     F('u', 'Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.', 'medio', 'A cena parada no mapa, com o 6 na padaria.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='mapa', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 30. Ampliar e reduzir sem deformar
@@ -234,7 +222,6 @@ AULAS = {
     F('e', 'E os cantos? Olhe a ponta da orelha do cachorro. Os lados dela cresceram, mas a abertura é a mesma. E os cantos da foto continuam retos.', 'comparacao', 'A orelha da foto pequena desliza para cima da orelha da foto grande, e as duas aberturas coincidem; depois um cantinho quadrado marca os quatro cantos das duas fotos.', '', 'fotos', 'comparar os cantos', 'comparar', 'orelhas'),
     F('p', 'Por isso o cachorro ficou maior e continua sendo ele mesmo.', 'conjunto', 'As duas fotos lado a lado; Debinha comemora.', 'h:apresentar/satisfeita b:comemorar', 'fotos', 'mostrar o resultado', 'nenhum', 'cena'),
     F('u', 'Com as mãos, mostre uma foto pequena. Agora abra as mãos para a largura e para a altura, e a foto cresce sem entortar.', 'conjunto', 'As duas fotos paradas, com as setas da largura e da altura acesas.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'setas', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Reduzir com a mesma regra', [H, D], 'quarto-do-dede', {D: 'dede-casa'},
      ['foguete-de-pecas', 'foto-do-foguete', 'chaveiro', 'malha-de-quadradinhos', 'cartao-do-plano', 'malha-do-jogo'],
@@ -245,8 +232,7 @@ AULAS = {
     F('p', 'Vai para dois. É a mesma regra nas duas medidas: cada lado virou a metade.', 'detalhe', 'A moldura fecha em 5 por 2, com o foguete inteiro dentro; ela pula para o chaveiro.', '', 'foto', 'mostrar o resultado', 'troca-estado', 'moldura'),
     F('e', 'Agora veja o que acontece quando a altura diminui e a largura fica em quatro. O foguete vira um barril! Se só um lado muda, a foto deforma.', 'comparacao', 'Lado a lado: a foto certa, 5 por 2, e outra com 5 de altura e 4 de largura, em que o foguete aparece baixo e largo.', 'd:surpresa', 'foto certa', 'comparar com a que deforma', 'comparar', 'duas-fotos'),
     F('u', 'Agora é a sua vez de desenhar. O plano tem três passos: desenhar o dobro, conferir a medida e olhar os cantos.', 'medio', 'Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desenhar o dobro”, “Conferir a medida”, “Olhar os cantos”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Esta casinha tem dois de largura. Como ela fica duas vezes maior?', 'conjunto', 'Visual do jogo: a malha de pontos com a casinha azul à esquerda, 2 espaços de largura; o resto da malha está vazio.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'malha-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?', 'conjunto', 'Visual do jogo: a malha de pontos com a casinha azul à esquerda, 2 espaços de largura; o resto da malha está vazio.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'malha-do-jogo', pausa=3),
    ]),
    C('Olho no engano: somar em vez de multiplicar', [H, D], 'computador-da-sala', {D: 'dede-casa'},
      ['foto-do-skate', 'malha-de-quadradinhos', 'numeral-grande'],
@@ -259,7 +245,6 @@ AULAS = {
     F('n', 'O dobro de dois é quatro, e o dobro de cinco é dez. Quatro por dez. Dá para conferir: cabem duas fotos pequenas na largura e duas na altura.', 'detalhe', 'A foto do Dedé estica até 10 de largura; quatro cópias da foto pequena, duas em cima e duas embaixo, cobrem a foto grande sem sobrar nada.', '', 'altura', 'corrigir e conferir', 'separar-juntar', 'foto-certa'),
     F('e', 'Para ampliar, multiplique todos os lados pelo mesmo número.', 'medio', 'Dedé sorri; na tela, o skate grande, sem entortar.', 'h:apresentar/satisfeita d:comemorar', 'foto', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Explique em voz alta para o Dedé por que somar dois em cada lado não faz o dobro.', 'medio', 'A cena parada na foto certa, 4 por 10.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='foto-certa', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
 }

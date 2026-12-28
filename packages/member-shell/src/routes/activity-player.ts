@@ -184,6 +184,10 @@ function pageQuery(
   const parsed = schema.safeParse(Object.fromEntries(params))
   if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
   const data = parsed.data
+  if ('withProgress' in data && data.withProgress === 'true') {
+    if (data.after) return failure('INVALID_PAGE', 'Página inválida.', 400)
+    return { limit: String(data.limit), withProgress: 'true' }
+  }
   return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
 }
 
@@ -375,17 +379,33 @@ export function createActivityPlayerRoutes(deps: {
       ...(body === undefined ? {} : { body }),
       ...(query === undefined ? {} : { query }),
     })
+  // Só as leituras do mapa. Se o Members não conseguiu confirmar uma decisão a
+  // tempo, repetir do zero dentro dos mesmos 8 s. Não repetir recusas nem gravações.
+  async function readMap(request: Request, path: string, query?: Record<string, string>) {
+    const { signal } = request
+    const deadline = performance.now() + 8000
+    const read = (timeoutMs: number) =>
+      deps.gateway(path, { method: 'GET', signal, timeoutMs, ...(query ? { query } : {}) })
+    signal.throwIfAborted()
+    const result = await read(5500)
+    if (result.status !== 503 || result.retryAfter || deadline - performance.now() < 1200)
+      return result
+    await delay(150, undefined, { signal })
+    signal.throwIfAborted()
+    const remaining = Math.floor(deadline - performance.now())
+    return remaining >= 1000 ? read(Math.min(5500, remaining)) : result
+  }
   const sender =
     (request: Request): Send =>
     (path, method, body) =>
       call(request, path, method, body)
   const attempt = (attemptId: string) => `/members/activity-attempts/${attemptId}`
   /** Lê do Members e devolve pelo schema; fora do contrato, indisponível. */
-  async function forward<T>(
+  async function forward(
     request: Request,
     path: string,
     method: Method,
-    schema: z.ZodType<T>,
+    schema: z.ZodType,
     body?: unknown,
     query?: Record<string, string>,
   ) {
@@ -521,15 +541,26 @@ export function createActivityPlayerRoutes(deps: {
         if (query instanceof Response) return query
         return guarded(
           request,
-          () =>
-            forward(
+          async () => {
+            const result = await readMap(
               request,
               `/members/activity-libraries/${libraryId}/activities`,
-              'GET',
-              ActivityCataloguePageSchema,
-              undefined,
               query,
-            ),
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const schema = query.withProgress
+              ? z.strictObject({
+                  page: ActivityCataloguePageSchema,
+                  progress: z
+                    .array(ActivityAttemptCardSchema)
+                    .refine((cards) =>
+                      cards.every((card) => card.libraryId === libraryId.toLowerCase()),
+                    ),
+                })
+              : ActivityCataloguePageSchema
+            const parsed = schema.safeParse(result.body)
+            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+          },
           'activity.library_failed',
         )
       },
@@ -543,11 +574,7 @@ export function createActivityPlayerRoutes(deps: {
         return guarded(
           request,
           async () => {
-            const result = await call(
-              request,
-              `/members/activity-libraries/${libraryId}/access`,
-              'GET',
-            )
+            const result = await readMap(request, `/members/activity-libraries/${libraryId}/access`)
             if (result.status >= 400) return upstreamError(result)
             const parsed = LearnerLibraryAccessSchema.safeParse(result.body)
             if (!parsed.success || parsed.data.libraryId !== libraryId) return UNAVAILABLE()

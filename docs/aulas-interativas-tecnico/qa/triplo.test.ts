@@ -49,7 +49,7 @@ const daTrilha = {
       readFileSync(
         resolve(
           import.meta.dirname,
-          '../../aulas-interativas/construtor/prototipos-base/2d/nave-2d-completo.szproject.json',
+          '../../aulas-interativas/arquivados/prototipos-base/2d/nave-2d-completo.szproject.json',
         ),
         'utf8',
       ),
@@ -198,7 +198,7 @@ describe('conteúdo do Triplo', () => {
   })
 })
 
-const pasta = resolve(import.meta.dirname, '../../aulas-interativas/construtor/poder-tiro-triplo')
+const pasta = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/poder-tiro-triplo')
 describe.skipIf(!existsSync(resolve(pasta, 'triplo-aula-1.manifesto.json')))(
   'manifestos do Triplo',
   () => {

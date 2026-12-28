@@ -6,13 +6,13 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-o-lugar-de-cada-algarismo
 
 ## Clipe video-1-ideia · O zero guarda o lugar
 
-Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.” | medio | Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma. | Helena `apresentar` (curiosa) | título | abrir o curso |
-| 2 | “Posso construir junto com vocês, peça por peça?” | medio | O Zappy entra voando, aceso, e pousa em cima das peças de encaixe, ao lado do título. | Zappy `falando`; Helena `repouso` (curiosa) | título | apresentar o parceiro |
-| 3 | “Pode, Zappy!” | medio | Três desenhos aparecem um de cada vez, quando nomeados: um telão de estádio com um número de cinco algarismos; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto. | Helena `apontar-d` (atencao); Zappy `pensando` | título | contar o que vai fazer |
+| 1 | “Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.” | medio | Começar no rosto da Helena, centralizada e olhando para a criança. Abrir o plano quando ela disser “peça por peça” e mostrar duas peças que se encaixam. | Helena `apresentar` (curiosa) | fundo | abrir o curso |
+| 2 | “Posso construir junto com vocês, peça por peça?” | medio | O Zappy entra voando, aceso, e pousa sobre as peças de encaixe. | Zappy `falando`; Helena `repouso` (curiosa) | peças | apresentar o parceiro |
+| 3 | “Pode, Zappy!” | medio | Três desenhos aparecem um de cada vez, quando nomeados: um telão de estádio com um número de cinco algarismos; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto. | Helena `apontar-d` (atencao); Zappy `pensando` | peças | contar o que vai fazer |
 | 4 | “Primeiro a gente assiste, e depois é você quem brinca no Faça você.” | medio | Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você. | Helena `apresentar` (satisfeita); Zappy `saudacao` | título | contar como a aula funciona |
 | 5 | “Vamos começar?” | conjunto (iris) | A abertura sai da tela; entra a quadra da escola. | Helena `apresentar` (curiosa) | nada | passar à história |
 | 6 | “Na gincana da escola, cada tarefa vale fichas: a azul vale cem pontos, a verde vale dez e a amarela vale um.” | conjunto | Quadra da escola; Dedé de uniforme segura um pote de fichas. À direita, uma ficha azul, uma verde e uma amarela, grandes, com 100, 10 e 1 embaixo, aparecendo quando nomeadas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | fichas | situar |
@@ -33,7 +33,7 @@ Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé cr
 
 ## Clipe video-1-ideia-1 · O cartão maior na casa que vale mais
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “E com quatro cartas?” | detalhe | Uma quarta casa se desenha à esquerda das três, com o nome milhar; uma seta passa pelas casas da esquerda para a direita. | só a voz da Helena | as três casas | levar a ideia a outro caso |
 | 7 | “Então o maior cartão vai para a casa que vale mais, e o zero guarda o lugar de uma casa vazia.” | conjunto | Volta à mesa: Debinha comemora e Dedé olha a lista comprida com cara de surpresa. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | cartas | nomear a ideia |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Qual é o maior número que dá para formar com zero, três e quatro?” | conjunto | Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados; nenhum cartão entra nas casas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?” | conjunto | Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados; nenhum cartão entra nas casas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** três casas vazias e os cartões 3, 0 e 4 fora delas, com o cartão do plano ao lado: a pergunta fica com quem assiste.
 
@@ -53,7 +53,7 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-1-conferir · Olho no engano: somar os algarismos
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -30,7 +30,7 @@ Duração estimada: 82 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `sol`, `linha-tempo`, `barra-resultado`, `etiqueta`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a12-p02 · A bolsa e o placar
-Duração estimada: 65 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos e painel fictício
+Duração estimada: 75 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos e painel fictício
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,9 +43,11 @@ Duração estimada: 65 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 7 | “outros tipos de papel” | conjunto | Três cartões virados passam pelo painel, sem nome. | sem gesto novo | cartões B3 e Ibovespa | outros papéis |
 | 8 | “Hoje o jornal disse que o Ibovespa subiu” | comparação | O cartão Ibovespa ganha uma seta para cima. | sem gesto novo | jogadores | nova situação |
 | 9 | “dá para dizer que todas as ações do grupo subiram?” | comparação | As ações do grupo cobertas por cartões virados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 10 | “Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar sorveteria e movimentos da conta de Dedé. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, descubra o que cada sigla representa.” | conjunto | Ao lado, mostrar cartões de siglas e figuras das pistas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, cartões de siglas e figuras das pistas. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `contorno-tracejado`, `meme-placar`, `jogadores`, `cartoes-virados`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `contorno-tracejado`, `meme-placar`, `jogadores`, `cartoes-virados`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

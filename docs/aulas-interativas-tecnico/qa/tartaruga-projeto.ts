@@ -16,7 +16,7 @@ import { projetoPythonClassico } from '../../desafios-do-jogo/ambiente-python'
 
 export const TARTARUGA_CURSO = 'jornada-construtor-extra-2'
 export const TARTARUGA_PREFIXO = 'tartaruga'
-export const TARTARUGA_PASTA = 'construtor/a-tartaruga'
+export const TARTARUGA_PASTA = 'arquivados/a-tartaruga'
 export const EXTENSAO_TURTLE = 'python-turtle'
 
 /** Uma linha por linha do arquivo, sempre com LF e uma linha em branco no fim. */

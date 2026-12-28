@@ -84,7 +84,7 @@ import {
 
 const AULAS = ['aula-1', 'aula-2'] as const satisfies AulaDaTartaruga[]
 const dir = fileURLToPath(
-  new URL('../../aulas-interativas/construtor/a-tartaruga/', import.meta.url),
+  new URL('../../aulas-interativas/arquivados/a-tartaruga/', import.meta.url),
 )
 const ler = (nome: string) => readFileSync(`${dir}${nome}`, 'utf8')
 

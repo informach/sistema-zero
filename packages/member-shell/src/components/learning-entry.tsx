@@ -6,7 +6,11 @@ import { apiGet } from '../lib/api'
 import { pageLessonApiBase, pageSessionId, sessionFetch } from '../lib/session-fetch'
 import type { LessonDetailView } from '../lib/types'
 
-type LibraryReading = { data: Promise<Response>; history: Promise<Response> }
+type LibraryReading = {
+  data: Promise<Response>
+  history: Promise<Response>
+  access?: Promise<Response>
+}
 type Lesson = { id: string; courseSlug: string }
 type Sheet = { activityId: string; revisionId: string; libraryId: string; variantId: string | null }
 
@@ -73,7 +77,10 @@ export function createLearningEntry(viewerId: string) {
     const reading = request(controller.signal)
     // Uma navegação que não chegou ao destino pode ficar sem consumidor.
     reading.data.catch(() => undefined)
-    if (reading.kind === 'library') reading.history.catch(() => undefined)
+    if (reading.kind === 'library') {
+      reading.history.catch(() => undefined)
+      reading.access?.catch(() => undefined)
+    }
     current = {
       key,
       controller,

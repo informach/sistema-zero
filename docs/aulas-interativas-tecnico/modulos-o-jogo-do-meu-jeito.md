@@ -1,6 +1,6 @@
 # Módulos do curso O Jogo do Meu Jeito
 
-**Reescrito em 29/11/2026** no padrão dos Poderes do Construtor: tudo dentro da aula, sem abas externas nem galeria. O que a criança vê, o cadastro e os módulos estão no [modulos.md da pasta do curso](../aulas-interativas/construtor/o-jogo-do-meu-jeito/modulos.md) e no [README](../aulas-interativas/construtor/o-jogo-do-meu-jeito/README.md), gerados junto com os manifestos. As revisões anteriores (a galeria `entrega-galeria-v6`, as 14 experiências antigas e o Mapa da Aventura) ficam no histórico do git.
+**Reescrito em 29/11/2026** no padrão dos Poderes do Construtor: tudo dentro da aula, sem abas externas nem galeria. O que a criança vê, o cadastro e os módulos estão no [modulos.md da pasta do curso](../aulas-interativas/arquivados/o-jogo-do-meu-jeito/modulos.md) e no [README](../aulas-interativas/arquivados/o-jogo-do-meu-jeito/README.md), gerados junto com os manifestos. As revisões anteriores (a galeria `entrega-galeria-v6`, as 14 experiências antigas e o Mapa da Aventura) ficam no histórico do git.
 
 **Título do curso:** O Jogo do Meu Jeito
 

@@ -18,7 +18,7 @@ import { triploAulas, triploExperiencia } from '../../qa/triplo-conteudo'
 import { montarProjetoTriplo, TRIPLO_ETAPAS } from '../../qa/triplo-projeto'
 
 export interface PoderDoCaderno {
-  /** A pasta do curso em docs/aulas-interativas/construtor. */
+  /** A pasta do curso em docs/aulas-interativas/arquivados. */
   curso: string
   titulo: string
   linha1: string

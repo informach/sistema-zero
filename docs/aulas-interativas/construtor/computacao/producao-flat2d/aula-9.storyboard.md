@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-9.md). V
 
 ## Clipe computacao-construtor-a09-p01 · Um cartaz que se lê de longe
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `sala-da-estacao`
+Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `sala-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “Quando a letra e o fundo são bem diferentes,” | comparação | Duas tiras de amostra lado a lado: amarelo sobre branco e azul-marinho sobre creme. | Helena `apresentar` | mural | nomear o contraste |
 | 8 | “por que ela atrapalha, mesmo sendo bonita?” | detalhe | O sorvete do primeiro cartaz em close, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
 | 9 | “mudou uma coisa de cada vez e comparou.” | comparação | Três miniaturas do cartaz em fila: a primeira, outra só com a cor trocada e a última também com a figura trocada. | Debinha `apresentar` | mural | revisar uma escolha por vez |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o mural com os dois cartazes fica ao fundo. | Helena `apresentar` | mural | passar a vez |
+| 10 | “No seu convite, confira se a imagem combina com a mensagem.” | conjunto | Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez. | Helena `apresentar` | mural | conferir a previsão |
 
 **Voz da Debinha:** “Eu adoro sorvete, por isso desenhei um!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** o mural com os dois cartazes; Helena em escuta.
+**Termina em:** Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `mural-da-estacao`, `cartaz-claro`, `cartaz-contraste`, `sorvete`, `luva-e-garrafinha`, `tiras-de-contraste`, `versoes-do-cartaz`.
 

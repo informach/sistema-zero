@@ -30,7 +30,7 @@ Duração estimada: 79 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy
 **Acervo usado:** elenco `helena`, `zappy`; cenário `jornal-copom`; objetos `jornal`, `selo-exemplo`, `etiqueta-pao`, `noticia-selic`, `mostrador-ponteiro`, `mesa-copom`, `predio-banco-central`, `cartao-unidade`, `escala-taxa`, `figurantes-copom`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a07-p02 · O que a cidade produziu
-Duração estimada: 75 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua da cidade de manhã: padaria, oficina e calçada
+Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua da cidade de manhã: padaria, oficina e calçada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,9 +43,11 @@ Duração estimada: 75 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 7 | “um número chamado PIB” | comparação | Uma caixa com o rótulo PIB recebe a barra do pão e o conserto. | sem gesto novo | rua | nomear |
 | 8 | “este ano a cidade produziu mais” | comparação | A caixa do PIB fica maior que a do ano passado. | Helena `pensar` | caixa do ano passado | comparar anos |
 | 9 | “dá para saber se cada família da cidade passou a ganhar mais?” | comparação | Casinhas com pontos de interrogação ao lado da caixa, sem divisão desenhada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 10 | “Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar recorte do jornal com os três lugares vazios. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, escolha o que entra na produção da cidade neste ano.” | conjunto | Ao lado, mostrar padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As caixas do PIB deste ano e do ano passado e as casinhas com pontos de interrogação, sem divisão desenhada.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, recorte do jornal com os três lugares vazios. Depois, padaria, oficina e bicicleta usada. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`; cenário `rua-manha`; objetos `pao`, `barra-pao`, `saco-farinha`, `barra-farinha`, `bicicleta`, `caixa-pib`, `casas-interrogacao`, `figurante-padeiro`, `figurante-mecanico`, `figurantes-familias`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `rua-manha`; objetos `pao`, `barra-pao`, `saco-farinha`, `barra-farinha`, `bicicleta`, `caixa-pib`, `casas-interrogacao`, `figurante-padeiro`, `figurante-mecanico`, `figurantes-familias`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

@@ -66,7 +66,7 @@ function manifest(lesson: Lesson): LearningManifest {
     readFileSync(
       resolve(
         import.meta.dir,
-        `../../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-${lesson}.manifesto.json`,
+        `../../../../../docs/aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-${lesson}.manifesto.json`,
       ),
       'utf8',
     ),

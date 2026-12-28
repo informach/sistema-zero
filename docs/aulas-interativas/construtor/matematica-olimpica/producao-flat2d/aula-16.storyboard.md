@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-fracao-metade-de-que.rote
 
 ## Clipe video-16-ideia · Metade de quê?
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-16-ideia-1 · O resto vira o novo inteiro
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-cozinha`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-cozinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-16-conferir · Olho no engano: o terço era do resto
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`, Debinha criança `debinha-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -51,7 +51,7 @@ export async function lerTodos<T extends Record<string, string>>(
 
 /** As imagens que a moldura mostra: o Zappy nos quatro jeitos, a Helena e a cena do fim. */
 export async function imagensDaMoldura(faixa: AgeBand, signal: AbortSignal) {
-  const cena = cenaDaVitoria(faixa, '/zappy/celebrating.webp')
+  const cena = cenaDaVitoria(faixa, null)
   const [zappy, rostos, vitoria] = await Promise.all([
     lerTodos(
       {
@@ -64,9 +64,17 @@ export async function imagensDaMoldura(faixa: AgeBand, signal: AbortSignal) {
       signal,
     ),
     lerTodos({ helena: arteDaFamilia('rosto-helena', faixa) }, lerComoDados, signal),
-    lerTodos(cena as Record<string, string>, lerComoDados, signal),
+    lerTodos(
+      'pronta' in cena ? { pronta: cena.pronta } : { dede: cena.dede, debinha: cena.debinha },
+      lerComoDados,
+      signal,
+    ),
   ])
-  return { zappy, helena: rostos.helena, cena: vitoria }
+  return {
+    zappy,
+    helena: rostos.helena,
+    cena: 'pronta' in cena ? vitoria : { ...vitoria, zappy: zappy.celebrating },
+  }
 }
 export type ImagensDaMoldura = Awaited<ReturnType<typeof imagensDaMoldura>>
 

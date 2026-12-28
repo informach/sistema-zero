@@ -13,3 +13,5 @@
 [thoughtful] Só que, na tela, aparece outro número: limite do cartão, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é da avó. É um valor que o banco pode emprestar, e tudo o que ela usar dele vira uma conta para pagar depois. Isso é crédito.
 
 [upbeat, encouraging voice] Agora olhe o extrato da caixa da turma: hoje entrou um depósito, saiu um Pix, aparece um limite e tem uma conta marcada para amanhã. Quais desses movimentos já mudaram o saldo de hoje, e quais ainda não?
+
+[upbeat, encouraging voice] Comece na papelaria. Escolha o papel e algo para colorir sem gastar a reserva. Depois, volte ao extrato e marque só o que mudou o saldo de hoje.

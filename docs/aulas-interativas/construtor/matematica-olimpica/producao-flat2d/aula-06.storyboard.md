@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/06-multiplicar-cortando-em-p
 
 ## Clipe video-6-ideia · Cortar um lado do retângulo
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-horta`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-6-ideia-1 · Cortar os dois lados
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-6-conferir · Olho no engano: faltaram dois pedaços
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

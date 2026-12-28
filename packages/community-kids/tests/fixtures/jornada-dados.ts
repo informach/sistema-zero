@@ -341,6 +341,7 @@ export function paraFazerDe(faixa: AgeBand, cena: string): ParaFazerView {
   })
   const tentativa = (n: number, activityTitle: string) => ({ attemptId: ID(n), activityTitle })
   if (cena === 'vazio') return { school: [], family: [], continuing: [], partial: false }
+  if (cena === 'falhou') return { school: null, family: null, continuing: null, partial: true }
   return {
     school:
       cena === 'faltou'

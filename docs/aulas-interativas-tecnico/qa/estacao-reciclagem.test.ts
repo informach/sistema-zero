@@ -40,7 +40,7 @@ import {
   montarProjetoEstacao,
 } from './estacao-projeto'
 
-const dir = resolve(import.meta.dirname, '../../aulas-interativas/construtor/estacao-de-reciclagem')
+const dir = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/estacao-de-reciclagem')
 function types(v: unknown, found = new Set<string>()): Set<string> {
   if (!v || typeof v !== 'object') return found
   if ('type' in v && typeof v.type === 'string' && v.type.startsWith('sz_')) found.add(v.type)

@@ -11,7 +11,7 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import dynamic from 'next/dynamic'
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef } from 'react'
-import { adiantar, lerAcervo } from '@/components/kids/bibliotecas/adiantado'
+import { adiantar, lerAcervo, lerMapa } from '@/components/kids/bibliotecas/adiantado'
 import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
@@ -76,8 +76,8 @@ export function LibraryActivities({
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
   semMapa?: ReactNode
 }) {
-  // No acesso por endereço não houve o clique que antecipa a arte. A conferência do
-  // acervo abaixo ainda é obrigatória, mesmo se a composição mudou desde a trilha.
+  // No acesso direto, deixar o JavaScript inicial carregar antes dos arquivos do jogo.
+  // Depois da montagem, a arte e os recursos vêm em paralelo com a conferência do acervo.
   useEffect(() => {
     if (desenho) prepararMapa(desenho)
   }, [desenho])
@@ -90,18 +90,23 @@ export function LibraryActivities({
   const daBiblioteca = { libraryId, voltar: saida, final, avaliacoes }
   // Recolher as duas leituras antes de useCataloguePage. A paginação troca o sinal
   // do acervo, mas não deve interromper o histórico enquanto o mapa está aberto.
+  const combinar = !!desenho
   const primeira = useRef<Promise<Response> | undefined>(undefined)
   useEffect(() => {
     const saida = new AbortController()
-    const inicial = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
+    const inicial = trilhaId
+      ? (entry?.library(libraryId, subjectKey, saida.signal) ??
+        (combinar ? lerMapa(libraryId, saida.signal, adiantarAcesso) : undefined))
+      : undefined
+    inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
-    const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso)
+    const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso, inicial?.access)
     return () => {
       primeira.current = undefined
       liberar()
       saida.abort()
     }
-  }, [adiantarAcesso, entry, libraryId, subjectKey, trilhaId])
+  }, [adiantarAcesso, combinar, entry, libraryId, subjectKey, trilhaId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const inicial = !cursor ? primeira.current : undefined

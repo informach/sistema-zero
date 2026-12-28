@@ -88,7 +88,7 @@ try {
   if (relatorio.erros.length) throw Error(relatorio.erros.join('\n'))
   const pdf = resolve(
     root,
-    'docs/aulas-interativas/construtor/a-tartaruga/passo-a-passo-do-projeto.pdf',
+    'docs/aulas-interativas/arquivados/a-tartaruga/passo-a-passo-do-projeto.pdf',
   )
   await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true })
   console.log(

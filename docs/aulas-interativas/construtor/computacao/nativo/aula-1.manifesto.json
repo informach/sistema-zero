@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "grade",
-                  "historia": "Logo na chegada à estação, cada equipe ganha um escaninho neste armário. Repare: as prateleiras têm letras, de cima para baixo, e as colunas têm números, da esquerda para a direita. Um quadro assim, em linhas e colunas, se chama matriz. Para achar o escaninho B2, você desce até a linha B e anda até a coluna 2. É como achar a sua poltrona no cinema: primeiro a fileira, depois o número. A Debinha guardou o binóculo no C3. Aponte onde ele está. Isso, linha C, terceira coluna. Agora pense: por que o armário usa letra para a linha e número para a coluna, e não número para as duas? Guarde essa ideia, porque daqui a pouco é você quem vai marcar pontos no mapa da reserva.",
+                  "historia": "Logo na chegada à estação, cada equipe ganha um escaninho neste armário. Repare: as prateleiras têm letras, de cima para baixo, e as colunas têm números, da esquerda para a direita. Um quadro assim, em linhas e colunas, se chama matriz. Para achar o escaninho B2, você desce até a linha B e anda até a coluna 2. É como achar a sua poltrona no cinema: primeiro a fileira, depois o número. A Debinha guardou o binóculo no C3. Aponte onde ele está. Isso, linha C, terceira coluna. Agora pense: por que o armário usa letra para a linha e número para a coluna, e não número para as duas? A letra mostra a linha e o número, a coluna. Assim fica mais difícil trocar os dois.",
                   "titulo": "Linha e coluna",
                   "quadro": "A letra indica a linha. O número indica a coluna.",
                   "grupos": [

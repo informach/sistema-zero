@@ -30,7 +30,7 @@ Duração estimada: 71 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `casa-extrato`; objetos `extrato`, `barra-saldo`, `bloco-quinze`, `calendario`, `etiqueta-prevista`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a08-p02 · Dá para usar a tempo?
-Duração estimada: 65 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as duas caixas e o calendário da semana
+Duração estimada: 73 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as duas caixas e o calendário da semana
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,9 +42,11 @@ Duração estimada: 65 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 6 | “tem um nome: liquidez” | comparação | A primeira caixa ganha contorno e o rótulo liquidez. | Helena `apresentar` | segunda caixa | nomear |
 | 7 | “a data não é a única coisa que pode dar errado” | comparação | As duas caixas se afastam, e aparecem dois lugares vazios ao lado do calendário. | Helena `pensar` | calendário | abrir a pergunta |
 | 8 | “o que mais pode acontecer com ele?” | comparação | Os dois lugares vazios pulsando, sem ícone nem palavra. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 9 | “Primeiro, confira quanto a Debinha já tem para a excursão.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar Debinha com o extrato da excursão. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 10 | “Depois, ligue cada pista ao tipo de risco.” | conjunto | Ao lado, mostrar calendário, contrato e etiqueta de preço sem ligações. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As duas caixas, o calendário e dois lugares vazios pulsando ao lado, sem ícone nem palavra.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, Debinha com o extrato da excursão. Depois, calendário, contrato e etiqueta de preço sem ligações. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `mesa-caixas`; objetos `calendario-semana`, `onibus`, `caixa-aberta`, `caixa-cadeado`, `linha-data`, `lugares-vazios`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `mesa-caixas`; objetos `calendario-semana`, `onibus`, `caixa-aberta`, `caixa-cadeado`, `linha-data`, `lugares-vazios`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

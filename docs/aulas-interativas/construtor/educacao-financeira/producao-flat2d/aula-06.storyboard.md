@@ -29,7 +29,7 @@ Duração estimada: 67 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-mochila`; objetos `mochila`, `cartaz-parcelas`, `recibo`, `calendario-meses`, `cadeado`, `total-parcelado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a06-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: banca de jornal, rua com etiquetas e a cesta da família
+Duração estimada: 80 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: banca de jornal, rua com etiquetas e a cesta da família
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,11 +44,13 @@ Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 9 | “Ela separou cem reais para a cesta de compras do mês” | comparação | A cesta da família e uma barra de cem. | Helena sai do quadro | cesta | nova situação |
 | 10 | “a mesma cesta custa cento e dez” | comparação | Uma barra de cento e dez alinhada embaixo da de cem, na mesma escala. | sem personagem no quadro | barra de cem | comparar |
 | 11 | “o que acontece agora?” | comparação | O trecho que passa da barra de cem continua sem marca. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 12 | “Na mochila, descubra quanto custam as quatro parcelas juntas.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar mochila e quatro parcelas separadas. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 13 | “Depois, compare o que faltou para a cesta em cada mês.” | conjunto | Ao lado, mostrar mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Mesmos vinte reais, mesmos cinco pacotes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As barras de cem e de cento e dez alinhadas na mesma escala, sem o trecho que passa marcado.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, mochila e quatro parcelas separadas. Depois, mesma cesta em dois meses ao lado das notas. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banca-cesta`; objetos `pacote-figurinhas`, `nota-dez`, `moeda`, `foto-moldura`, `etiquetas-cidade`, `lupa`, `cesta-compras`, `barra-cem`, `barra-cento-dez`, `figurante-jornaleiro`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banca-cesta`; objetos `pacote-figurinhas`, `nota-dez`, `moeda`, `foto-moldura`, `etiquetas-cidade`, `lupa`, `cesta-compras`, `barra-cem`, `barra-cento-dez`, `figurante-jornaleiro`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

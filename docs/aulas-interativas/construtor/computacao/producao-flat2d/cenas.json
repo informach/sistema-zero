@@ -7,7 +7,11 @@
       "aula": 1,
       "titulo": "Linha e coluna",
       "duracaoEstimadaS": 94,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "placa-da-estacao",
@@ -94,8 +98,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "A letra mostra a linha e o número, a coluna",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -103,7 +107,7 @@
           "ancora": "Oi! Eu sou a Helena,",
           "alvo": "placa-da-estacao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena diante da Estação da Mata, uma casa de madeira no meio das árvores, com a placa de uma folha e uma lupa na porta"
+          "detalhe": "Helena centralizada, perto da câmera, olhando para a criança desde o primeiro Oi. Abrir o plano na palavra Estação para revelar a casa na mata"
         },
         {
           "ancora": "Oi! Eu sou a Helena,",
@@ -312,26 +316,29 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "A letra mostra a linha e o número, a coluna",
+          "alvo": "armario-de-escaninhos",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o armário com as letras e os números"
+          "detalhe": "Helena acompanha o caminho no armário. A linha inteira acende primeiro, depois a coluna. Só o encontro continua aceso"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "A letra mostra a linha e o número, a coluna",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Helena em primeiro plano e, ao fundo, o armário com as letras e os números e todas as portinhas fechadas; Helena em escuta"
+      "terminaEm": "Helena acompanha o caminho no armário. A linha inteira acende primeiro, depois a coluna. Só o encontro continua aceso"
     },
     {
       "clipe": "computacao-construtor-a01-p02",
       "aula": 1,
       "titulo": "A ficha do binóculo",
       "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -502,8 +509,12 @@
       "clipe": "computacao-construtor-a02-p01",
       "aula": 2,
       "titulo": "A lista de músicas",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "van-da-expedicao",
       "objetos": [
         "van-da-expedicao",
@@ -563,8 +574,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "Entra uma música",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -658,7 +669,7 @@
           "ancora": "Isso, agora ela é a segunda.",
           "alvo": "capinhas-das-musicas",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A capinha da estrela ganha um contorno, e o número 2 ao lado dela pisca uma vez"
+          "detalhe": "Depois da resposta, a capinha da estrela ganha um contorno. Dedé mostra dois dedos juntos, com a palma de frente, ao lado do número 2"
         },
         {
           "ancora": "Isso, agora ela é a segunda.",
@@ -692,26 +703,30 @@
           "pausaS": 4
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "Entra uma música",
+          "alvo": "lista-de-musicas",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a telinha com a lista e o espaço vazio fica ao fundo"
+          "detalhe": "A nova capa entra no alto. As três capas descem juntas e a contagem passa de três para quatro"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Entra uma música",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a lista de três músicas com o espaço vazio pulsando no alto e o cartão do passarinho fora dela; Helena em escuta"
+      "terminaEm": "A nova capa entra no alto. As três capas descem juntas e a contagem passa de três para quatro"
     },
     {
       "clipe": "computacao-construtor-a02-p02",
       "aula": 2,
       "titulo": "Pontes de corda",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "copa-das-arvores",
       "objetos": [
         "copa-das-arvores",
@@ -906,8 +921,11 @@
       "clipe": "computacao-construtor-a03-p01",
       "aula": 3,
       "titulo": "Fileiras de cadeiras",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 57,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "patio-da-estacao",
       "objetos": [
         "telao-de-pano",
@@ -951,8 +969,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "Ainda são doze! O que muda é o desenho das fileiras.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1055,26 +1073,30 @@
           "pausaS": 4
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "Ainda são doze! O que muda é o desenho das fileiras.",
+          "alvo": "plateias-lado-a-lado",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; as duas plateias ficam ao fundo"
+          "detalhe": "Deslocar as mesmas doze cadeiras, de três fileiras de quatro para quatro de três. Deixar os dois desenhos lado a lado"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Ainda são doze! O que muda é o desenho das fileiras.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a plateia de três fileiras de quatro ao lado do contorno vazio da plateia de quatro fileiras de três; Helena em escuta"
+      "terminaEm": "Deslocar as mesmas doze cadeiras, de três fileiras de quatro para quatro de três. Deixar os dois desenhos lado a lado"
     },
     {
       "clipe": "computacao-construtor-a03-p02",
       "aula": 3,
       "titulo": "Até a mesa do som",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "patio-da-estacao",
       "objetos": [
         "cadeiras",
@@ -1088,7 +1110,7 @@
       ],
       "planos": [
         {
-          "ancora": "a mesa do som ficou ali do lado,",
+          "ancora": "a mesa do som ocupa o último lugar",
           "plano": "superior"
         },
         {
@@ -1132,13 +1154,13 @@
       ],
       "eventos": [
         {
-          "ancora": "a mesa do som ficou ali do lado,",
+          "ancora": "a mesa do som ocupa o último lugar",
           "alvo": "mesa-do-som",
           "mecanismo": "aparecer",
           "detalhe": "Vista de cima: na ponta da terceira fileira aparece a mesa do som, com fios e uma caixa de som"
         },
         {
-          "ancora": "a mesa do som ficou ali do lado,",
+          "ancora": "a mesa do som ocupa o último lugar",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "curiosa"
@@ -1214,7 +1236,7 @@
           "ancora": "Três, e ela para sozinha,",
           "alvo": "cadeiras",
           "mecanismo": "contar",
-          "detalhe": "Três cadeiras entram uma a uma, com 1, 2 e 3; a placa de pare aparece encostada na mesa"
+          "detalhe": "Depois da pausa, a Debinha mostra três dedos. Três cadeiras entram uma a uma, com 1, 2 e 3; a placa de pare aparece encostada na mesa"
         },
         {
           "ancora": "Três, e ela para sozinha,",
@@ -1254,8 +1276,11 @@
       "clipe": "computacao-construtor-a04-p01",
       "aula": 4,
       "titulo": "O colete e o adulto",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "beira-do-lago",
       "objetos": [
         "deque",
@@ -1314,8 +1339,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "São quatro combinações",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1455,26 +1480,30 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "São quatro combinações",
+          "alvo": "cartao-e",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o deque e os cartões ao fundo"
+          "detalhe": "Helena aponta os quatro pares possíveis. Destacar o par em que as duas condições valem e deixar o barco parado"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "São quatro combinações",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "os dois casos conferidos e um espaço com um ponto de interrogação ao lado; Helena em escuta"
+      "terminaEm": "Helena aponta os quatro pares possíveis. Destacar o par em que as duas condições valem e deixar o barco parado"
     },
     {
       "clipe": "computacao-construtor-a04-p02",
       "aula": 4,
       "titulo": "Casaco, boné e o NÃO",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "varanda-da-estacao",
       "objetos": [
         "cabideiro",
@@ -1714,8 +1743,11 @@
       "clipe": "computacao-construtor-a05-p01",
       "aula": 5,
       "titulo": "As lanternas da trilha",
-      "duracaoEstimadaS": 60,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "patio-da-estacao",
       "objetos": [
         "bancada-das-lanternas",
@@ -1773,8 +1805,8 @@
           "plano": "superior"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "Só depois de conferir todas, até a última lanterna.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1901,26 +1933,30 @@
           "pausaS": 4
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "Só depois de conferir todas, até a última lanterna.",
+          "alvo": "fila-de-lanternas",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a bancada com as lanternas fica ao fundo"
+          "detalhe": "Helena percorre as cinco lanternas com o dedo e para ao chegar à última"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Só depois de conferir todas, até a última lanterna.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a fila de lanternas com a seta parada na quarta; Helena em escuta"
+      "terminaEm": "Helena percorre as cinco lanternas com o dedo e para ao chegar à última"
     },
     {
       "clipe": "computacao-construtor-a05-p02",
       "aula": 5,
       "titulo": "A sugestão do assistente",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "patio-da-estacao",
       "objetos": [
         "tablet-assistente",
@@ -2115,8 +2151,12 @@
       "clipe": "computacao-construtor-a06-p01",
       "aula": 6,
       "titulo": "Um T pelo rádio",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "radio-da-estacao",
       "objetos": [
         "radio-da-estacao",
@@ -2174,8 +2214,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "A legenda diz o que pintar",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -2290,26 +2330,30 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "A legenda diz o que pintar",
+          "alvo": "grade-da-debinha",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; as duas grades ficam ao fundo"
+          "detalhe": "Helena aponta o primeiro quadrinho nas duas grades. O mesmo T fica de pé em uma e de cabeça para baixo na outra"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "A legenda diz o que pintar",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o T certo e o T de ponta-cabeça lado a lado; Helena em escuta"
+      "terminaEm": "Helena aponta o primeiro quadrinho nas duas grades. O mesmo T fica de pé em uma e de cabeça para baixo na outra"
     },
     {
       "clipe": "computacao-construtor-a06-p02",
       "aula": 6,
       "titulo": "Dois números para cada cor",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "radio-da-estacao",
       "objetos": [
         "pixel",
@@ -2487,8 +2531,12 @@
       "clipe": "computacao-construtor-a07-p01",
       "aula": 7,
       "titulo": "A viagem da foto",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "jardim-da-estacao",
       "objetos": [
         "borboleta",
@@ -2549,8 +2597,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "Pode, sim",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -2659,26 +2707,29 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "Pode, sim",
+          "alvo": "armazenamento",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o tablet por dentro fica ao fundo"
+          "detalhe": "Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Pode, sim",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as quatro peças do tablet, com a tela rachada e a gaveta fechada; Helena em escuta"
+      "terminaEm": "Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar"
     },
     {
       "clipe": "computacao-construtor-a07-p02",
       "aula": 7,
       "titulo": "Quem leva o pedido",
       "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -2874,8 +2925,12 @@
       "clipe": "computacao-construtor-a08-p01",
       "aula": 8,
       "titulo": "Música sem sinal",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "van-da-expedicao",
       "objetos": [
         "van-da-expedicao",
@@ -2939,8 +2994,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "Ela pode baixar a música antes de sair e ouvir a cópia sem internet.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -3085,26 +3140,30 @@
           "pausaS": 4
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "Ela pode baixar a música antes de sair e ouvir a cópia sem internet.",
+          "alvo": "gaveta-do-celular",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a van na serra ao fundo"
+          "detalhe": "Helena mostra o arquivo guardado antes da viagem. Na serra, a cópia toca com o sinal de rede apagado"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Ela pode baixar a música antes de sair e ouvir a cópia sem internet.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a música nova ao lado do lugar vazio na gaveta do celular, a van na serra ao fundo; Helena em escuta"
+      "terminaEm": "Helena mostra o arquivo guardado antes da viagem. Na serra, a cópia toca com o sinal de rede apagado"
     },
     {
       "clipe": "computacao-construtor-a08-p02",
       "aula": 8,
       "titulo": "A receita e o bolo",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -3280,8 +3339,11 @@
       "clipe": "computacao-construtor-a09-p01",
       "aula": 9,
       "titulo": "Um cartaz que se lê de longe",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "mural-da-estacao",
@@ -3335,8 +3397,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "No seu convite, confira se a imagem combina com a mensagem.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -3439,26 +3501,30 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "No seu convite, confira se a imagem combina com a mensagem.",
+          "alvo": "cartaz-contraste",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o mural com os dois cartazes fica ao fundo"
+          "detalhe": "Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "No seu convite, confira se a imagem combina com a mensagem.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o mural com os dois cartazes; Helena em escuta"
+      "terminaEm": "Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez"
     },
     {
       "clipe": "computacao-construtor-a09-p02",
       "aula": 9,
       "titulo": "Uma tela de cada vez",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "patio-da-estacao",
       "objetos": [
         "telao-de-pano",
@@ -3633,8 +3699,11 @@
       "clipe": "computacao-construtor-a10-p01",
       "aula": 10,
       "titulo": "Quem disse, quando e como sabe",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "tablet-da-estacao",
@@ -3690,8 +3759,8 @@
           "alvo": "mensagens-encaminhadas"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "É uma só fonte",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -3788,26 +3857,29 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "É uma só fonte",
+          "alvo": "mensagens-encaminhadas",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; as três fontes ficam ao fundo"
+          "detalhe": "Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "É uma só fonte",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as três fontes ao fundo, com os balões encaminhados sem ligação entre si; Helena em escuta"
+      "terminaEm": "Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista"
     },
     {
       "clipe": "computacao-construtor-a10-p02",
       "aula": 10,
       "titulo": "Todos são vacas?",
       "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "van-da-expedicao",
       "objetos": [
         "tablet-assistente",
@@ -3988,8 +4060,11 @@
       "clipe": "computacao-construtor-a11-p01",
       "aula": 11,
       "titulo": "Só o que a pergunta pede",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "mesa-da-sala",
@@ -4038,8 +4113,8 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "No mural, basta o total de votos de cada sabor",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -4136,26 +4211,30 @@
           "pausaS": 4
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "No mural, basta o total de votos de cada sabor",
+          "alvo": "mural-vazio",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a pasta fechada e o mural vazio ao fundo"
+          "detalhe": "Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "No mural, basta o total de votos de cada sabor",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a pasta com cadeado fechada e o mural vazio; Helena em escuta"
+      "terminaEm": "Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada"
     },
     {
       "clipe": "computacao-construtor-a11-p02",
       "aula": 11,
       "titulo": "Pode usar?",
       "duracaoEstimadaS": 65,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -4334,8 +4413,11 @@
       "clipe": "computacao-construtor-a12-p01",
       "aula": 12,
       "titulo": "O caixa do mercado",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "mercado-da-cidade",
       "objetos": [
         "caixa-antigo",
@@ -4384,8 +4466,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "O computador soma",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -4488,26 +4570,30 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "O computador soma",
+          "alvo": "caixa-de-ovos",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o quadro da máquina e da pessoa fica ao fundo"
+          "detalhe": "Helena aponta o total na tela e depois o ovo quebrado na caixa"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O computador soma",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o quadro da máquina e da pessoa com os espaços vazios; Helena em escuta"
+      "terminaEm": "Helena aponta o total na tela e depois o ovo quebrado na caixa"
     },
     {
       "clipe": "computacao-construtor-a12-p02",
       "aula": 12,
       "titulo": "O drone da brigada",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "mata-com-torre",
       "objetos": [
         "torre-de-vigia",
@@ -4679,8 +4765,12 @@
       "clipe": "computacao-construtor-a13-p01",
       "aula": 13,
       "titulo": "O acampamento sem tomada",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "clareira-do-acampamento",
       "objetos": [
         "barracas",
@@ -4730,8 +4820,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "O formulário envia as notas na hora, se houver conexão.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -4840,26 +4930,30 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "O formulário envia as notas na hora, se houver conexão.",
+          "alvo": "tres-ferramentas",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a clareira ao fundo"
+          "detalhe": "A anotação enviada pela escola aparece na tela da coordenação. Helena confere as duas telas"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O formulário envia as notas na hora, se houver conexão.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "os três cartões de ferramenta, sem marca, com o sinal e a bateria cheios; Helena em escuta"
+      "terminaEm": "A anotação enviada pela escola aparece na tela da coordenação. Helena confere as duas telas"
     },
     {
       "clipe": "computacao-construtor-a13-p02",
       "aula": 13,
       "titulo": "Quem pode mexer",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "cidade-tres-casas",
       "objetos": [
         "tres-casas",
@@ -5041,8 +5135,11 @@
       "clipe": "computacao-construtor-a14-p01",
       "aula": 14,
       "titulo": "As figurinhas do álbum",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "sala-da-estacao",
       "objetos": [
         "mesa-da-sala",
@@ -5089,8 +5186,8 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "plano": "medio-da-professora"
+          "ancora": "O jogador é de outro álbum",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -5181,26 +5278,31 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
-          "alvo": "helena",
+          "ancora": "O jogador é de outro álbum",
+          "alvo": "album-da-reserva",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o álbum e as figurinhas ficam ao fundo"
+          "detalhe": "Helena compara o jogador com a capa do álbum e os dois tucanos com o tucano já colado"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O jogador é de outro álbum",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o jogador e os dois tucanos fora do álbum, em dois grupinhos; Helena em escuta"
+      "terminaEm": "Helena compara o jogador com a capa do álbum e os dois tucanos com o tucano já colado"
     },
     {
       "clipe": "computacao-construtor-a14-p02",
       "aula": 14,
       "titulo": "Antes de publicar",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "corredor-da-escola",
       "objetos": [
         "mural-da-escola",

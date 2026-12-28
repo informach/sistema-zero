@@ -44,7 +44,7 @@ const MISSOES: Missao[] = [
   },
   {
     nome: 'A Estação de Reciclagem',
-    trilha: 'construtor',
+    trilha: 'arquivados',
     pasta: 'estacao-de-reciclagem',
     arquivo: (s) => s,
     aulas: estacaoAulas,

@@ -1,8 +1,8 @@
 # Passo a passo do projeto: O Jogo do Meu Jeito
 
-O caderno visual do curso reescrito em 29/11/2026, na [receita do Passo a passo](../caderno-visual/README.md). É um só, para as oito aulas, anexado na Parte 2 da Aula 1. A versão em texto é o [`passo-a-passo.md`](../../../aulas-interativas/construtor/o-jogo-do-meu-jeito/passo-a-passo.md), gerado com as aulas por `qa/gerar-meu-jeito.ts`.
+O caderno visual do curso reescrito em 29/11/2026, na [receita do Passo a passo](../caderno-visual/README.md). É um só, para as oito aulas, anexado na Parte 2 da Aula 1. A versão em texto é o [`passo-a-passo.md`](../../../aulas-interativas/arquivados/o-jogo-do-meu-jeito/passo-a-passo.md), gerado com as aulas por `qa/gerar-meu-jeito.ts`.
 
-Saída: [passo-a-passo-do-projeto.pdf](../../../aulas-interativas/construtor/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf). Intermediários, relatório das conferências e um print de cada folha ficam em `tmp/pdfs/meu-jeito/`.
+Saída: [passo-a-passo-do-projeto.pdf](../../../aulas-interativas/arquivados/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf). Intermediários, relatório das conferências e um print de cada folha ficam em `tmp/pdfs/meu-jeito/`.
 
 ## Como é feito
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/40-certezas-contraexemplos-e
 
 ## Clipe video-40-ideia · Uma regra que vale para cada um
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `banca-de-figurinhas` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `banca-de-figurinhas` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-40-ideia-1 · Um contraexemplo derruba a frase
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `biblioteca-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `biblioteca-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-40-ideia-2 · Como se diz o contrário de todo
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-dos-gatos` · Figurino: Helena `helena-aula`, Debinha criança `debinha-passeio`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-dos-gatos` · Figurino: Helena `helena-aula`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Pelo menos um quer dizer um ou mais.” | conjunto | O gato malhado ronrona no colo da Debinha. | Helena `apresentar` (satisfeita); Debinha `comemorar` | frases | explicar as palavras |
 | 6 | “Agora é a sua vez, com cartões.” | medio (fusao) | Fusão para o palco do jogo da aula 40; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 7 | “A regra diz: todo triângulo é listrado.” | conjunto | Visual do jogo: a placa da regra, com um triângulo e listras, e um cartão triangular sem nada desenhado por dentro. | Helena `apontar-d` (atencao) | placa | apresentar o caso |
-| 8 | “Como esse cartão é por dentro?” | conjunto | O cartão continua vazio por dentro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?” | conjunto | O cartão continua vazio por dentro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a placa “todo triângulo é listrado” e o cartão triangular do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado.
 
@@ -64,7 +64,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-40-conferir · Olho no engano: o contrário não é nenhum
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `janela-a-noite` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-pijama`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `janela-a-noite` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

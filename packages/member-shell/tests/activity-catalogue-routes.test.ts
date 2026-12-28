@@ -367,3 +367,102 @@ describe('atalhos da biblioteca', () => {
     expect(calls).toBe(2)
   })
 })
+
+test('o mapa pede página e histórico juntos, sem misturar respostas parciais ou cursores', async () => {
+  const calls: unknown[] = []
+  let body: unknown = { page: empty, progress: [] }
+  const routes = createActivityPlayerRoutes({
+    session,
+    storage,
+    gateway: async (path, options) => {
+      calls.push([path, options.query])
+      return { status: 200, body }
+    },
+  })
+  const read = (query: string) =>
+    routes.library.GET(new Request(`http://fixture/api/bibliotecas/acervo/${library}?${query}`), {
+      params: Promise.resolve({ libraryId: library }),
+    })
+  const first = await read('limit=100&withProgress=true')
+  expect(first.status).toBe(200)
+  expect(first.headers.get('cache-control')).toContain('no-store')
+  expect(await first.json()).toEqual(body)
+  expect(calls).toEqual([
+    [`/members/activity-libraries/${library}/activities`, { limit: '100', withProgress: 'true' }],
+  ])
+  for (const invalid of [
+    'withProgress=true&after=x',
+    'withProgress=true&withProgress=true',
+    'withProgress=false',
+    'withProgress=true&profileId=x',
+  ])
+    expect((await read(invalid)).status).toBe(400)
+  expect(calls).toHaveLength(1)
+  body = empty
+  expect((await read('withProgress=true')).status).toBe(503)
+  expect((await read('limit=100')).status).toBe(200)
+})
+
+describe('interrupção na leitura do mapa', () => {
+  for (const kind of ['library', 'access'] as const) {
+    test(`${kind}: só um novo GET após 503, com nova decisão e o mesmo destino`, async () => {
+      for (const [initial, retryAfter, last, expected] of [
+        [503, undefined, 200, 2],
+        [503, undefined, 403, 2],
+        [503, undefined, 503, 2],
+        [503, '5', 503, 1],
+        [429, undefined, 429, 1],
+        [403, undefined, 403, 1],
+      ] as const) {
+        const calls: { path: string; method: string; query: unknown }[] = []
+        const valid = kind === 'access' ? license : { page: empty, progress: [] }
+        const routes = createActivityPlayerRoutes({
+          session,
+          storage,
+          gateway: async (path, options) => {
+            calls.push({ path, method: options.method, query: options.query })
+            const status = calls.length === 1 ? initial : last
+            return {
+              status,
+              ...(retryAfter ? { retryAfter } : {}),
+              body:
+                status === 200
+                  ? valid
+                  : { error: { code: 'UNAVAILABLE', message: 'Indisponível.' } },
+            }
+          },
+        })
+        const request = new Request('http://fixture/mapa?withProgress=true')
+        const res = await routes[kind].GET(request, {
+          params: Promise.resolve({ libraryId: library }),
+        })
+        expect(calls).toHaveLength(expected)
+        expect(calls[0]?.method).toBe('GET')
+        if (expected === 2) expect(calls[1]).toEqual(calls[0])
+        expect(res.status).toBe(last)
+        expect(res.headers.get('cache-control')).toContain('no-store')
+        if (last === 200) expect(await res.json()).toEqual(valid)
+      }
+    })
+  }
+
+  test('trocar de página interrompe a recuperação sem nova consulta', async () => {
+    const controller = new AbortController()
+    let calls = 0
+    const routes = createActivityPlayerRoutes({
+      storage,
+      session,
+      gateway: async () => {
+        calls++
+        controller.abort()
+        return { status: 503, body: null }
+      },
+    })
+    await expect(
+      routes.library.GET(new Request('http://fixture/mapa', { signal: controller.signal }), {
+        params: Promise.resolve({ libraryId: library }),
+      }),
+    ).rejects.toThrow()
+    expect(calls).toBe(1)
+  })
+})

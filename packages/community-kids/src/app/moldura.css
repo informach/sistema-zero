@@ -48,6 +48,15 @@
     height: 100%;
     padding: 24px 16px 18px;
   }
+  .kz-lateral[data-band="faisca"] .kz-lateral__miolo {
+    padding-inline: 1.125rem;
+  }
+  .kz-lateral[data-band="faisca"] .kz-lateral__logo {
+    min-height: 3.75rem;
+  }
+  .kz-lateral[data-band="faisca"] .kz-lateral__lista {
+    gap: 0.5rem;
+  }
   .kz-lateral__logo {
     display: block;
     flex: none;

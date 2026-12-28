@@ -93,7 +93,7 @@ test('textos da criança sem travessão, sem exclamação e sem começar por per
  * Os pedidos das ilhas do anel (lacunas, 01/11/2026): a primeira atividade de uma ilha reaplica o
  * que veio antes (Jornada). O Bosque usa só o Faísca; as outras, o Faísca e o Construtor.
  */
-const TRILHA_ATE_O_CONSTRUTOR = [...TRILHA_DO_FAISCA, 'construtor/nave-contra-asteroides']
+const TRILHA_ATE_O_CONSTRUTOR = [...TRILHA_DO_FAISCA, 'arquivados/nave-contra-asteroides']
 const blocosAteOConstrutor = new Set(
   TRILHA_ATE_O_CONSTRUTOR.flatMap((curso) => {
     const dados = JSON.parse(readFileSync(new URL(`${curso}/blocos.json`, raiz), 'utf8'))

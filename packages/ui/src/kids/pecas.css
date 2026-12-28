@@ -52,6 +52,9 @@
     line-height: 1.1;
     overflow-wrap: break-word;
   }
+  :where([data-band="faisca"]) .kz-titulo {
+    line-height: 1.08;
+  }
   .kz-titulo {
     font-size: var(--fx-titulo);
   }
@@ -174,11 +177,21 @@
   .kz-botao--branco {
     --kz-tinta: var(--sz-action);
   }
-  .kz-botao--grande {
+  /* No recado de erro ou vazio, a decisão principal e a saída têm o mesmo porte grande. */
+  .kz-botao--grande,
+  :where(.kz-recado__texto > .kz-acoes) > .kz-botao {
     min-height: var(--fx-toque-g);
     padding-inline: calc(var(--fx-toque-g) * 0.45);
     border-radius: calc(var(--fx-raio) + 3px);
     font-size: var(--fx-letra-g);
+  }
+  @media (width >= 64rem) {
+    :where([data-band="faisca"]) .kz-botao--grande,
+    [data-band="faisca"] .kz-recado__texto > .kz-acoes > .kz-botao {
+      --fx-icone: 2rem;
+      gap: 0.75rem;
+      padding-inline: calc(var(--fx-toque-g) * 0.5);
+    }
   }
   .kz-botao--cheio {
     width: 100%;
@@ -246,6 +259,15 @@
   }
 
   /* ── Voltar, Fechar e as ações só com desenho ── */
+  /* Na Faísca o quadrado tem 64px e o botão de texto tem 68px.
+     O limite não se aplica quando a pessoa pede botões maiores. */
+  :where([data-band="faisca"])
+    :is(.kz-quadrado:has(> svg:only-child), .kz-jogo__adulto:not([data-com-palavra])):not(
+      :where([data-sz-large-controls="true"] *)
+    ) {
+    max-width: 4rem;
+    max-height: 4rem;
+  }
   .kz-quadrado {
     display: grid;
     flex: none;
@@ -304,6 +326,28 @@
     height: var(--fx-icone);
     flex: none;
   }
+  /* Na Faísca os dois ícones da barra têm medidas próprias. */
+  :where([data-band="faisca"]) .kz-ouvir {
+    padding-inline: calc(var(--fx-ouvir) * 5 / 14);
+  }
+  :where([data-band="faisca"]) .kz-ouvir > svg {
+    width: calc(var(--fx-icone) * 27 / 28);
+    height: calc(var(--fx-icone) * 27 / 28);
+  }
+  :where([data-band="faisca"]) .kz-ouvir--apoios > svg {
+    width: calc(var(--fx-icone) * 26 / 28);
+    height: calc(var(--fx-icone) * 26 / 28);
+  }
+  /* Quando só há o desenho, a área visível também é redonda. Apoios mantém o nome. */
+  :is(
+      [data-band="construtor"],
+      [data-band="inventor"],
+      [data-band="arquiteto"],
+      [data-band="visionario"],
+      [data-band="realizador"]
+    )
+    .kz-ouvir:not(.kz-ouvir--apoios),
+  [data-band="explorador"] .kz-recado__texto > .kz-linha > .kz-ouvir,
   .kz-ouvir--redondo {
     width: var(--fx-ouvir);
     height: var(--fx-ouvir);
@@ -3523,14 +3567,12 @@
       justify-content: flex-start;
     }
   }
-  /* No tablet, a ação da página ocupa o lugar dos números. */
-  @media (width < 64rem) {
+  /* No tablet, inclusive deitado com o menu lateral, a ação ocupa o lugar dos números. */
+  @media (width < 80rem) {
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
     }
-  }
-  /* No tablet, em pé ou deitado, mais de uma ação, o nome comprido e as abas descem. */
-  @media (width < 80rem) {
+    /* Mais de uma ação, o nome comprido e as abas descem. */
     .kz-cabecalho:is([data-desce], :has(.kz-cabecalho__lado > :is(:nth-child(2), .kz-abas))) {
       & > .kz-linha {
         flex-wrap: wrap;
@@ -3812,6 +3854,9 @@
     font-size: var(--fx-texto);
     line-height: 1.35;
   }
+  [data-band="explorador"] .kz-recado__texto > .kz-linha > .kz-ouvir > .kz-ouvir__palavra {
+    display: none;
+  }
   .kz-recado__texto > p {
     margin: 0;
     color: var(--sz-ink-muted);
@@ -3841,11 +3886,29 @@
   }
   [data-band="faisca"] .kz-recado .kz-recado__texto {
     align-items: center;
+    max-width: min(100%, 48rem);
   }
   [data-band="faisca"] .kz-recado .kz-acoes {
     justify-content: center;
   }
+  @media (width >= 64rem) {
+    [data-band="faisca"] .kz-recado__texto > .kz-acoes {
+      gap: 1.125rem;
+    }
+  }
   @media (width < 40rem) {
+    .kz-recado__texto > .kz-linha > .kz-ouvir {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    .kz-recado__texto > .kz-linha > .kz-ouvir > .kz-ouvir__palavra {
+      display: none;
+    }
+    .kz-recado__texto > .kz-acoes > .kz-botao:not(.kz-botao--grande) {
+      min-height: var(--fx-toque);
+      padding-inline: min(4vw, calc(var(--fx-toque) * 0.4));
+      font-size: var(--fx-letra);
+    }
     .kz-recado {
       flex-direction: column;
       text-align: center;

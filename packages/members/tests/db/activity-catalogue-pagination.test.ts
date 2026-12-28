@@ -223,6 +223,30 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await h.call(headers, 'GET', path + 'invalido')).status).toBe(400)
     })
 
+    test('a primeira página e o histórico usam uma decisão do perfil e não liberam outro', async () => {
+      const kid = h.child()
+      await h.grantLibrary(hostLibrary, kid.profileId)
+      const path = `/members/activity-libraries/${hostLibrary}/activities?limit=1&withProgress=true`
+      const count = async () =>
+        (
+          await h.db
+            .select({ id: accessDecisionAudit.id })
+            .from(accessDecisionAudit)
+            .where(eq(accessDecisionAudit.profileId, kid.profileId))
+        ).length
+      const before = await count()
+      const result = await h.call(h.studentHeaders(kid), 'GET', path)
+      expect(result.status).toBe(200)
+      const { page, progress } = z
+        .strictObject({ page: ActivityCataloguePageSchema, progress: z.array(z.unknown()) })
+        .parse(result.body)
+      expect(page.items).toHaveLength(1)
+      expect(progress).toEqual([])
+      expect(await count()).toBe(before + 1)
+      expect((await h.call(h.studentHeaders(h.child()), 'GET', path)).status).toBe(403)
+      expect((await h.call(h.studentHeaders(kid), 'GET', path + '&after=x')).status).toBe(400)
+    })
+
     test('activity 201 is reachable by continuing real activity pages', async () => {
       const kid = h.child()
       await h.grantLibrary(hostLibrary, kid.profileId)

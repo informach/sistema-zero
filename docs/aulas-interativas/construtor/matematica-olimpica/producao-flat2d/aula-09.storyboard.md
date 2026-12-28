@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/09-que-conta-resolve.roteiro
 
 ## Clipe video-9-ideia · Desenhe a história
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-ideia-1 · Deixar a conta fácil
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Quarenta e cinco vezes dois também dá noventa.” | comparacao | Lado a lado: 45 × 2 = 90 e 10 × 9 = 90, com o mesmo 90 aceso. | só a voz da Helena | as duas contas | nomear a ideia |
 | 6 | “E uma conta desfaz a outra.” | detalhe | Uma seta vai de 9 a 90, com × 10; outra volta de 90 a 9, com ÷ 10. | só a voz da Helena | contas | conferir |
 | 7 | “Agora é a sua vez, com quatro histórias.” | medio (fusao) | Fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Ligar à conta”, “Calcular”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Que conta mostra quantas o Dedé tem?” | conjunto | Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Ligue a história à conta que mostra quantas ele tem.” | conjunto | Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as histórias do jogo e as contas soltas, nenhuma ligada, e o cartão do plano ao lado.
 
@@ -44,7 +44,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-conferir · Olho no engano: escolher pela palavra
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

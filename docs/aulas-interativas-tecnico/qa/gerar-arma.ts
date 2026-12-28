@@ -28,7 +28,7 @@ const help = `# Passo a passo do projeto: Troca de arma\n\nPoder do Construtor. 
 await gerarPoder({
   nome: 'Troca de arma',
   pasta: 'poder-troca-de-arma',
-  trilha: 'construtor',
+  trilha: 'arquivados',
   prefixo: 'arma',
   tipo: 'Poder do Construtor',
   curso: ARMA_CURSO,

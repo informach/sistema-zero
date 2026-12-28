@@ -102,7 +102,11 @@ const TELAS: Record<string, () => ReactNode> = {
     <>
       <AltoDaPagina
         titulo="Para fazer"
-        frase="As atividades da escola, as sugestões da família e o que você começou."
+        frase={
+          faixa === 'realizador'
+            ? 'As atividades da turma e o que você começou.'
+            : 'As atividades da escola, as sugestões da família e o que você começou.'
+        }
         fala={['Para fazer']}
         voltar={voltarPara('/trilhas')}
       />

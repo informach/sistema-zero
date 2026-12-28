@@ -28,7 +28,7 @@ try {
 const output = resolve(root, 'docs/aulas-interativas-tecnico/recursos/caderno-visual/arte')
 mkdirSync(output, { recursive: true })
 const blender = resolve(root, 'docs/design/construtor-espaco-blender')
-const proto = resolve(root, 'docs/aulas-interativas/construtor/prototipos-base')
+const proto = resolve(root, 'docs/aulas-interativas/arquivados/prototipos-base')
 const two = JSON.parse(readFileSync(resolve(proto, '2d/nave-2d-completo.szproject.json'), 'utf8'))
 
 // ---- 2D: miniaturas da galeria de aparências (SVG em alta densidade, fundos WebP) ----
