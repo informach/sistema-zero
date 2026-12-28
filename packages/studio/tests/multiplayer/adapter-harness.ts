@@ -47,6 +47,7 @@ import {
   type HarnessEnvironment,
   type RulesVariant,
   runAdapterVerification,
+  type VerificationRequest,
 } from './harness-core'
 import { prepareProTarget } from './proTarget'
 import { isPythonFamilyEngine, pythonEnvironment } from './pythonHarness'
@@ -234,7 +235,7 @@ export async function verifyAdapter(
   engineId: EngineId,
   mode: MultiplayerMode,
   target: AdapterTarget,
-  options: { scenarios?: readonly string[] } = {},
+  options: Pick<VerificationRequest, 'scenarios' | 'beforeScenario'> = {},
 ): Promise<AdapterEvidence> {
   // MP-50: a cópia exportada não roda cenários; a partida online dela é a do player oficial.
   if (target === 'web-export' && !options.scenarios) return verifyWebExport(engineId, mode)
@@ -251,5 +252,6 @@ export async function verifyAdapter(
           target === 'pro' && engineId in RUNTIMES ? 'pro' : 'browser',
         ),
     scenarios: options.scenarios,
+    beforeScenario: options.beforeScenario,
   })
 }
