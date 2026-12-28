@@ -54,7 +54,9 @@ SEGREDO="$(mktemp)"
 trap 'rm -f "$SEGREDO"' EXIT
 
 # 1. Valor novo, só no arquivo (nada na tela).
-openssl rand -base64 48 | tr -d '\n' > "$SEGREDO"
+openssl rand -base64 48 | tr -d '\r\n' > "$SEGREDO"
+# No Windows o openssl termina a linha com \r\n: tire os dois, senão o \r vira parte da chave
+# (no fim o Railway apaga; no meio de um anel, como em `k-nova,legado`, a chave quebra).
 sha256sum "$SEGREDO" | cut -c1-12          # a impressão digital, para comparar depois
 
 # 2. Gravar em todos os serviços do par, sem implantar ainda.
@@ -100,7 +102,7 @@ Para o `MP_WORLD_MAP_SECRET`: o outro lado é um segredo do Worker, gravado pela
    ANEL="$(mktemp)"; trap 'rm -f "$ANEL"' EXIT
    {
      printf 'k-%s:' "$(date -u +%Y%m%d)"
-     openssl rand -base64 32 | tr -d '\n'
+     openssl rand -base64 32 | tr -d '\r\n'
      printf ','
      railway variable list --service multiplayer --environment staging --json |
        bun -e 'process.stdout.write(JSON.parse(await Bun.stdin.text()).MP_JOURNAL_KEYS ?? "")'
@@ -168,7 +170,7 @@ ANEL="$(mktemp)"; trap 'rm -f "$ANEL"' EXIT
   railway variable list --service multiplayer --environment staging --json |
     bun -e 'process.stdout.write(JSON.parse(await Bun.stdin.text()).MP_SOCKET_TICKET_KEYS || "legado")'
   printf ',k-%s:' "$(date -u +%Y%m%d)"
-  openssl rand -base64 32 | tr -d '\n'
+  openssl rand -base64 32 | tr -d '\r\n'
 } > "$ANEL"
 railway variable set MP_SOCKET_TICKET_KEYS --stdin --skip-deploys \
   --service multiplayer --environment staging < "$ANEL"
