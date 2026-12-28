@@ -306,6 +306,18 @@
     height: var(--fx-icone);
     flex: none;
   }
+  /* Na Faísca os dois ícones da barra têm medidas próprias. */
+  :where([data-band="faisca"]) .kz-ouvir {
+    padding-inline: calc(var(--fx-ouvir) * 5 / 14);
+  }
+  :where([data-band="faisca"]) .kz-ouvir > svg {
+    width: 1.6875rem;
+    height: 1.6875rem;
+  }
+  :where([data-band="faisca"]) .kz-ouvir--apoios > svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
   /* Quando só há o desenho, a área visível também é redonda. Apoios mantém o nome. */
   :is(
       [data-band="construtor"],

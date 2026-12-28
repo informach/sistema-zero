@@ -23,7 +23,7 @@ const TELAS = [
   'jogo',
   'perfis',
 ].filter((tela) => !so || so.includes(tela))
-const LARGURAS = [1440, 820, 768, 390, 320]
+const LARGURAS = [1440, 1024, 834, 820, 768, 390, 320]
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/entrada-browser.tsx',
@@ -147,12 +147,31 @@ await runKidsComponentBrowser(
       await page.getByRole('button', { name: /Lia/ }).click()
       for (const tecla of ['1', '2', '3']) await page.getByRole('button', { name: tecla }).click()
       assert.equal(await page.getByRole('button', { name: 'Entrar' }).isDisabled(), true)
+      const voltar = page.getByRole('button', { name: 'Voltar', exact: true })
+      const ajuda = page.getByRole('link', { name: 'Preciso de ajuda', exact: true })
+      for (const acao of [voltar, ajuda]) {
+        assert.equal((await acao.boundingBox()).height, 48, 'porte da ação no pé da entrada')
+        assert.equal(
+          await acao.evaluate((el) => getComputedStyle(el).backgroundColor),
+          'rgba(0, 0, 0, 0)',
+        )
+      }
       await conferir(`numero-${largura}`)
       await page.keyboard.press('4')
       await page.getByRole('button', { name: 'Entrar' }).click()
       await page.getByRole('heading', { name: 'Não foi esse número.' }).waitFor()
       await conferir(`numero-errado-${largura}`)
       await page.keyboard.press('Enter')
+      assert.equal(await page.getByRole('textbox', { name: 'Seu número secreto' }).inputValue(), '')
+
+      await voltar.click()
+      const perfil = page.getByRole('button', { name: /Lia/ })
+      await perfil.waitFor()
+      assert.ok(
+        await perfil.evaluate((el) => el === document.activeElement),
+        'o foco volta ao perfil escolhido',
+      )
+      await perfil.click()
       assert.equal(await page.getByRole('textbox', { name: 'Seu número secreto' }).inputValue(), '')
 
       // O código colado com o hífen: o erro fica nas casas e o que foi digitado não se perde.
