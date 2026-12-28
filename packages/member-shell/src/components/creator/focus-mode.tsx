@@ -39,6 +39,8 @@ interface LessonChromeContextValue {
   toggleOutline: () => void
   /** Um editor aberto toma toda a largura; a galeria preserva a escolha do menu. */
   setWorkspaceActive: (active: boolean) => void
+  /** No Kids, a preparação e a revisão da oficina usam a navegação do desktop. */
+  setLiveOverview: (active: boolean) => void
   /**
    * Na galeria de uma ferramenta o menu fica (e o tablet em pé mantém a barra de baixo), como no
    * Criar; só a criação aberta recolhe.
@@ -60,6 +62,7 @@ const INERT: LessonChromeContextValue = {
   toggleNav: () => {},
   toggleOutline: () => {},
   setWorkspaceActive: () => {},
+  setLiveOverview: () => {},
   galleryNav: false,
   noHtml: SEM_MENU,
 }
@@ -129,8 +132,17 @@ export function FocusModeProvider({
     inCreationTool &&
     (studioProOpen || (workspace?.path === pathname && workspace.viewerId === viewerId))
   const galleryNav = inCreationTool && !workspaceActive
+  const [overviewPath, setOverviewPath] = useState<string | null>(null)
+  const setLiveOverview = useCallback(
+    (active: boolean) => {
+      setOverviewPath((previous) => (active ? pathname : previous === pathname ? null : previous))
+    },
+    [pathname],
+  )
+  const liveOverview = overviewPath !== null && overviewPath === pathname
   const navHidden =
     onFocus &&
+    !liveOverview &&
     !galleryNav &&
     (workspaceActive || !(focusChrome?.path === pathname && focusChrome.navOpen))
   const outlineHidden = onLesson
@@ -178,7 +190,7 @@ export function FocusModeProvider({
   )
 
   const value = useMemo<LessonChromeContextValue>(() => {
-    const navAvailable = onFocus && isTablet && !workspaceActive && !galleryNav
+    const navAvailable = onFocus && isTablet && !workspaceActive && !galleryNav && !liveOverview
     // A lista de aulas é EXCLUSIVA da aula: nos apps embarcados ela nem existe.
     const outlineAvailable = onLesson
     const galeriaNoHtml = inCreationTool && !studioProOpen
@@ -194,6 +206,7 @@ export function FocusModeProvider({
       toggleNav,
       toggleOutline,
       setWorkspaceActive,
+      setLiveOverview,
       galleryNav,
       noHtml: { galleryNav: galeriaNoHtml, navCollapsed: onFocus && !galeriaNoHtml },
     }
@@ -210,6 +223,8 @@ export function FocusModeProvider({
     toggleNav,
     toggleOutline,
     setWorkspaceActive,
+    setLiveOverview,
+    liveOverview,
   ])
 
   return <LessonChromeContext.Provider value={value}>{children}</LessonChromeContext.Provider>

@@ -467,14 +467,10 @@ test('2D Avançado: a aventura na sala online tem a cabeçada, a escada e a águ
   browser,
   browserName,
 }) => {
-  // No WebKit este caso é a 33ª sala da suíte, e o serviço de salas do ensaio a recusa com
-  // `CAPACITY_REACHED` antes do saguão (runs 52182602490 e 52188786391, nos dois só no último caso,
-  // sem relação com a aventura; o candidato é o teto de 32 origens guardadas,
-  // `SAVED_PROJECT_ARTIFACT_LIMITS`). Chromium e Firefox provam a aventura na sala online.
-  test.skip(
-    browserName === 'webkit',
-    'A 33ª sala da suíte passa da capacidade do serviço de ensaio',
-  )
+  // No WebKit este caso é a 33ª sala da suíte, cada uma com uma origem nova (o teto do serviço é de
+  // 32 origens guardadas por vez). A sala do ensaio roda no relógio de verdade
+  // (`online-stack.ts`), e a varredura solta as origens das salas já encerradas
+  // (docs/qa/multiplayer/WEBKIT-CAPACIDADE-20261228.md).
   test.setTimeout(480_000)
   const adventure: Engine = {
     name: 'Aventura',

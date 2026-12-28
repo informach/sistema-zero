@@ -119,6 +119,36 @@ describe('a agenda das oficinas', () => {
     expect(linha('Encontro cancelado').queryAllByRole('link').length).toBe(0)
   })
 
+  test('Explorador revela três cartões por vez antes de buscar outra página', async () => {
+    responder = () =>
+      Response.json({
+        ...agenda(ABERTO, MARCADO, CANCELADO, SEM_VIDEO, GRAVADO),
+        nextCursor: 'mais',
+      })
+    renderNaFaixa('explorador')(
+      <ComRota>
+        <Oficinas viewerId="ana" />
+      </ComRota>,
+    )
+    await screen.findByText('Os encontros')
+
+    const mais = () => screen.getByRole('button', { name: 'Ver mais' })
+    expect(ha('Encontro gravado')).toBe(false)
+    let buscas = 0
+    responder = () => {
+      buscas++
+      return Response.json(agenda(REMARCADO))
+    }
+    fireEvent.click(mais())
+    expect(ha('Encontro gravado')).toBe(true)
+    expect(buscas).toBe(0)
+    fireEvent.click(mais())
+    await screen.findByText('Encontro remarcado')
+    expect(buscas).toBe(1)
+    expect(ha('Ver mais')).toBe(false)
+    expect(ha('Encontro gravado')).toBe(true)
+  })
+
   test('do Construtor em diante: a turma, o que vem e o que já aconteceu, em linhas', async () => {
     for (const faixa of [
       'construtor',

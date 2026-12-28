@@ -280,6 +280,14 @@ export async function startRooms(
     wallClock?: () => number
     /** MP-19: o relógio dos prazos de sala vazia e lobby parado (o padrão é o do processo). */
     deadlineClock?: () => number
+    /**
+     * O `now` do serviço: posse, reservas, diário e a varredura das origens guardadas, que solta a
+     * origem sem sala aberta 2 min depois de guardada. O padrão é o relógio PARADO do banco de
+     * teste, que os testes adiantam à mão (`rig.clock.set`). O ensaio no navegador, que roda em
+     * tempo real por dezenas de minutos, passa o relógio do processo: parado, a varredura nunca
+     * via o tempo passar e a 33ª origem nova era recusada (docs/qa/multiplayer/WEBKIT-CAPACIDADE-20261228.md).
+     */
+    clock?: () => Date
     /** O registro do serviço (para o teste ver os eventos, como a retomada da rodada da MP-18). */
     log?: (event: string, details?: Record<string, unknown>) => void
   } = {},
@@ -334,7 +342,7 @@ export async function startRooms(
             // MP-25: a sala da publicação de teste confere a visibilidade nas publicações daqui.
             publicationVisibility: publications,
           }),
-      clock: rig.clock.now,
+      clock: options.clock ?? rig.clock.now,
       wrapRuntimeStore: options.wrapRuntimeStore,
       kernel: options.kernel,
       checkpoints: options.checkpoints,

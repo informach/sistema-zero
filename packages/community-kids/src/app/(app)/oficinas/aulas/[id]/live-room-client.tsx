@@ -31,8 +31,9 @@ import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/s
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { Check } from 'lucide-react'
-import { type ComponentProps, useCallback, useMemo, useRef, useState } from 'react'
+import { type ComponentProps, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { useFocusMode } from '@/components/kids/focus-mode'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
@@ -62,6 +63,18 @@ interface Viewer {
 
 /** Navegação COMPLETA de propósito: a câmera só é liberada pela política da rota da sala. */
 function AltoDaSala(props: Pick<ComponentProps<typeof AltoDaPagina>, 'titulo' | 'frase' | 'fala'>) {
+  // O alto da página sai ao entrar na chamada, que tem a própria barra.
+  const { setLiveOverview } = useFocusMode()
+  useLayoutEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const atualizar = () => setLiveOverview(desktop.matches)
+    atualizar()
+    desktop.addEventListener('change', atualizar)
+    return () => {
+      desktop.removeEventListener('change', atualizar)
+      setLiveOverview(false)
+    }
+  }, [setLiveOverview])
   return (
     <AltoDaPagina
       {...props}

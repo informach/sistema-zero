@@ -338,6 +338,12 @@ if (lessonMembers) {
   const started = lessonMembers
   cleanups.push(() => started.stop())
 }
+/** O que o serviço de salas registra e o ensaio imprime: a recusa por capacidade e as origens. */
+const SERVICE_EVENTS = new Set([
+  'capacity.refused',
+  'rooms.artifact_sweep_failed',
+  'origin.saved_project_unavailable',
+])
 const rooms = await startRooms({
   savedProjectStorageBaseUrl: s3 ? `${kidsOrigin}/${s3.bucket}/` : storage.base,
   ...(schoolInstitutions
@@ -346,6 +352,17 @@ const rooms = await startRooms({
   pythonExecutable,
   worldMap: { runtimeUrl: worldRuntime.url.href, secret: WORLD_MAP_SECRET },
   ...(members ? { members: { url: members.url, token: members.token } } : {}),
+  // O relógio de verdade, como a produção: o ensaio roda em tempo real por dezenas de minutos. Com o
+  // relógio parado do banco de teste, a varredura das origens guardadas (`retainOnly`, que solta a
+  // origem sem sala aberta 2 min depois de guardada) nunca via o tempo passar, e a 33ª sala de
+  // origem nova da suíte era recusada com `CAPACITY_REACHED` (teto de 32 origens,
+  // docs/qa/multiplayer/WEBKIT-CAPACIDADE-20261228.md).
+  clock: () => new Date(),
+  // Os eventos da capacidade e das origens no registro do ensaio (o serviço não imprime nada).
+  log: (event, details) => {
+    if (SERVICE_EVENTS.has(event))
+      console.log(`[ensaio online] serviço: ${event} ${JSON.stringify(details ?? {})}`)
+  },
 })
 cleanups.push(() => rooms.dispose())
 schoolInstitutions?.connect(rooms.endpoint)
