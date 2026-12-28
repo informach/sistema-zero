@@ -45,7 +45,61 @@ const grupo = (quem: string, evento: string, efeito: string) => [
 const sobe = grupo('estrela', 'um-0', 'um-1')
 const desce = grupo('passaro', 'dois-2', 'dois-3')
 const joga = ['estrela', 'estrela', 'passaro']
+// Começar com acrescenta uma linha acima do palco. As casas ficam menores.
+const [x0, y0, e] = medidas['cena-inicial']!
+for (const [nome, i, j] of [
+  ['alvo', 3, 1],
+  ['ave', 5, 1],
+  ['gato', 1, 2],
+] as const)
+  medidas[slug + '-' + nome] = [
+    x0 + (((i + 0.5) * 1180) / 6 - 55) * e,
+    y0 + ((j + 0.5) * 150 - 54) * e,
+    110 * e,
+    110 * e,
+  ]
+medidas[slug + '-sobe'] = [588, 650, 60, 60]
+medidas[slug + '-desce'] = [588, 274, 60, 60]
+medidas[slug + '-som-na-mesa'] = [149, 497, 248, 85]
+const inicio = [
+  'personagem-gato',
+  'escolhida-quando',
+  'pega-tres-4',
+  'escolhida-cena',
+  'pega-tres-5',
+  'campo-inicio',
+  'item-inicio-1',
+  'botao-rodar',
+]
+const festa = [
+  'personagem-gato',
+  'escolhida-quando',
+  'pega-quatro-6',
+  'campo-meta',
+  'item-meta-2',
+  'escolhida-som',
+  'pega-quatro-7',
+  'botao-rodar',
+  'alvo',
+  'alvo',
+]
+const fim = ['sobe', 'som-na-mesa', 'escolhida-cena', 'pega-cinco-8', 'botao-rodar', 'alvo', 'alvo']
+const muda = ['campo-perda', 'item-perda-1', 'botao-rodar', 'alvo']
+const extra = [
+  'personagem-gato',
+  'escolhida-quando',
+  'pega-extra-9',
+  'escolhida-cena',
+  'pega-extra-10',
+  'botao-rodar',
+  'alvo',
+  'gato',
+]
 const toques: Record<number, string[]> = {
+  4: ['estrela', 'passaro', ...inicio, ...inicio, 'botao-verificar'],
+  5: [...festa, ...festa, 'botao-verificar'],
+  6: ['alvo', 'alvo', 'ave', ...fim, 'ave', 'botao-rodar', ...fim, 'botao-verificar'],
+  7: ['desce', ...muda, 'ave', ...extra, ...muda, 'alvo', 'botao-enviar', 'botao-confirmar'],
   2: [...sobe, 'estrela', 'estrela', ...sobe, 'estrela', 'botao-verificar'],
   3: ['estrela', 'estrela', 'estrela', ...desce, ...joga, ...desce, ...joga, 'botao-verificar'],
 }

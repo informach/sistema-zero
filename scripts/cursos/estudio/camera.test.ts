@@ -57,4 +57,18 @@ test('Enquadramento suave mantém a leitura estável e devolve o conjunto', () =
   ])
 })
 
+test('a aproximação parte do plano anterior quando não existe intervalo para voltar ao conjunto', () => {
+  const next = { ...shot, de: 2.5, entrada: 0.5, ate: 3, zoom: 3, x: 800, compor: [] }
+  const list = [shot, next]
+  expect(cameraKeys(list, 30, 90).get('sx')).toContainEqual([2, 2])
+  expect(cameraKeys(list, 30, 90).get('x')).toContainEqual([2, 120])
+  expect(cameraKeys(list, 30, 90, 'helena').get('x')).toContainEqual([2, 675])
+  // Um intervalo real ou uma saída suave ainda recupera o conjunto.
+  for (const anterior of [
+    { ...shot, ate: 1.8 },
+    { ...shot, ate: 1.8, saida: 0.2 },
+  ])
+    expect(cameraKeys([anterior, next], 30, 90).get('sx')).toContainEqual([2, 1])
+})
+
 await integrar('câmera das aulas', () => import('./camera.integracao'))

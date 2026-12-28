@@ -6772,7 +6772,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p04",
       "aula": 4,
       "titulo": "O placar do começo",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6792,7 +6792,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O nosso placar já sobe e já desce.",
+          "ancora": "Vamos voltar ao nosso jogo na praia! Um toque na estrela enche um lugar do placar. O pássaro tira uma estrela.",
           "plano": "detalhe",
           "alvo": "placar-de-estrelas"
         },
@@ -6923,7 +6923,7 @@
           "pose": "aceno"
         },
         {
-          "ancora": "O nosso placar já sobe e já desce.",
+          "ancora": "Vamos voltar ao nosso jogo na praia! Um toque na estrela enche um lugar do placar. O pássaro tira uma estrela.",
           "alvo": "placar-de-estrelas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Estúdio com os dois grupos. O placar sobe com a estrela e desce com o pássaro."
@@ -6960,16 +6960,9 @@
         },
         {
           "ancora": "Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
-        },
-        {
-          "ancora": "Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma.",
           "alvo": "gaveta-cena",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Dentro do bloco Começar com, na gaveta, o número 0 ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Dentro do bloco Começar com, na gaveta, o número 0 ganha um contorno."
         },
         {
           "ancora": "Eu toco no bloco, e ele encaixa embaixo do Começar.",
@@ -6988,14 +6981,14 @@
           "ancora": "Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.7,
           "junto": true
         },
         {
           "ancora": "Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três.",
           "alvo": "menu-de-estrelas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número do bloco. O menu abre, e cada número ganha um contorno quando é falado. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número do bloco. O menu abre, e cada número ganha um contorno quando é falado. Tempo de ver: 0,7 s sem fala."
         },
         {
           "ancora": "Eu escolho o um: uma estrela de presente.",
@@ -7121,7 +7114,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p05",
       "aula": 4,
       "titulo": "A festa das três",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -7158,7 +7151,7 @@
           "alvo": "gaveta-quando"
         },
         {
-          "ancora": "Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa.",
+          "ancora": "Ele fica olhando o placar. Quando o placar chega ao número que você escolheu, o jogo faz o que estiver embaixo do Juntar.",
           "plano": "detalhe",
           "alvo": "gaveta-quando"
         },
@@ -7288,7 +7281,7 @@
           "detalhe": "Dentro da gaveta aberta, só o bloco Juntar ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada."
         },
         {
-          "ancora": "Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa.",
+          "ancora": "Ele fica olhando o placar. Quando o placar chega ao número que você escolheu, o jogo faz o que estiver embaixo do Juntar.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O bloco Juntar continua em destaque na gaveta. O número dele ganha um contorno."
@@ -7434,7 +7427,7 @@
           "ancora": "Toque na estrela do palco até encher o placar.",
           "alvo": "estrela",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na estrela, e o placar se enche."
+          "detalhe": "A mão toca duas vezes na estrela, e o placar se enche."
         },
         {
           "ancora": "A festa começou com três estrelas?",
@@ -7462,22 +7455,22 @@
       "clipe": "criacao-de-jogos-explorador-a04-p06",
       "aula": 4,
       "titulo": "Três e acabou",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
+        "mesa",
         "grupo-juntar",
         "gaveta-cena",
         "botao-rodar",
-        "mesa",
         "estrela",
         "botao-verificar",
         "mao-crianca"
       ],
       "planos": [
         {
-          "ancora": "Três estrelas, e a festa começa!",
+          "ancora": "Olhe o placar. Já tenho duas. Mais um toque na estrela... Pronto! Juntei três estrelas, e a festa começa!",
           "plano": "proximo",
           "alvo": "placar-de-estrelas"
         },
@@ -7489,6 +7482,11 @@
         {
           "ancora": "O que falta para a partida terminar na festa?",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Procure o grupo do Juntar. Ele fica mais embaixo, depois do Começar. O bloco rosa, logo embaixo do Juntar, é o Som.",
+          "plano": "detalhe",
+          "alvo": "mesa"
         },
         {
           "ancora": "O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo.",
@@ -7506,7 +7504,7 @@
           "alvo": "gaveta-cena"
         },
         {
-          "ancora": "Ele termina a partida. Depois dele, nada mais acontece.",
+          "ancora": "Ele termina a partida. Quando ela acaba, tocar nos personagens não muda mais o placar.",
           "plano": "detalhe",
           "alvo": "gaveta-cena"
         },
@@ -7537,6 +7535,11 @@
         },
         {
           "ancora": "Agora é a sua vez!",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Procure o Juntar. Logo embaixo dele está o bloco rosa, o Som.",
           "plano": "detalhe",
           "alvo": "mesa"
         },
@@ -7578,10 +7581,10 @@
       ],
       "eventos": [
         {
-          "ancora": "Três estrelas, e a festa começa!",
+          "ancora": "Olhe o placar. Já tenho duas. Mais um toque na estrela... Pronto! Juntei três estrelas, e a festa começa!",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
-          "detalhe": "O Estúdio com os quatro grupos. O placar se enche, e as palmas tocam."
+          "detalhe": "Um toque na estrela deixa o placar com duas. O toque seguinte completa as três e dispara as palmas."
         },
         {
           "ancora": "Só que olha: eu toco no pássaro, e o placar desce. O jogo continuou!",
@@ -7594,6 +7597,12 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Procure o grupo do Juntar. Ele fica mais embaixo, depois do Começar. O bloco rosa, logo embaixo do Juntar, é o Som.",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo arrasta a área pontilhada para cima e revela o grupo do Juntar."
         },
         {
           "ancora": "O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo.",
@@ -7614,7 +7623,7 @@
           "detalhe": "Dentro da gaveta aberta, só o bloco Fim ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada."
         },
         {
-          "ancora": "Ele termina a partida. Depois dele, nada mais acontece.",
+          "ancora": "Ele termina a partida. Quando ela acaba, tocar nos personagens não muda mais o placar.",
           "alvo": "gaveta-cena",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O bloco Fim continua em destaque na gaveta. A parte de baixo dele é reta: nada encaixa ali."
@@ -7668,6 +7677,12 @@
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Fim some, como na mesa da criança."
+        },
+        {
+          "ancora": "Procure o Juntar. Logo embaixo dele está o bloco rosa, o Som.",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo arrasta pelo espaço vazio e revela os dois blocos."
         },
         {
           "ancora": "Toque no Som do gato, lá na mesa.",
@@ -7732,7 +7747,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p07",
       "aula": 4,
       "titulo": "As suas regras",
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 128,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -7741,6 +7756,9 @@
         "menu-de-estrelas",
         "botao-rodar",
         "placar-de-estrelas",
+        "gato-na-fileira",
+        "gaveta-quando",
+        "gaveta-cena",
         "botao-enviar",
         "janela-do-envio",
         "pergunta-do-envio",
@@ -7754,7 +7772,7 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma.",
+          "ancora": "Eu quero um jogo mais difícil. Procure o grupo do pássaro. Ele fica mais acima, depois do grupo da estrela. Este é o Menos estrelas, do pássaro. Ele tira uma.",
           "plano": "detalhe",
           "alvo": "bloco-menos-estrelas"
         },
@@ -7764,7 +7782,7 @@
           "alvo": "menu-de-estrelas"
         },
         {
-          "ancora": "Aperto Rodar e junto duas estrelas.",
+          "ancora": "Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -7783,6 +7801,56 @@
           "alvo": "menu-de-estrelas"
         },
         {
+          "ancora": "Eu escolho o gato, embaixo do palco.",
+          "plano": "detalhe",
+          "alvo": "gato-na-fileira"
+        },
+        {
+          "ancora": "Abro a gaveta amarela, a da bandeira.",
+          "plano": "detalhe",
+          "alvo": "gaveta-quando"
+        },
+        {
+          "ancora": "Toco no Ao tocar, o da mãozinha.",
+          "plano": "detalhe",
+          "alvo": "gaveta-quando"
+        },
+        {
+          "ancora": "Abro a gaveta verde, a da estrela.",
+          "plano": "detalhe",
+          "alvo": "gaveta-cena"
+        },
+        {
+          "ancora": "Este bloco, com uma seta que dá a volta, é o Estrelas do começo.",
+          "plano": "detalhe",
+          "alvo": "gaveta-cena"
+        },
+        {
+          "ancora": "Ele devolve a quantidade de estrelas que eu tinha no início.",
+          "plano": "detalhe",
+          "alvo": "gaveta-cena"
+        },
+        {
+          "ancora": "Eu toco nele, e ele encaixa embaixo do Ao tocar do gato.",
+          "plano": "detalhe",
+          "alvo": "gaveta-cena"
+        },
+        {
+          "ancora": "Aperto Rodar. Comecei com uma.",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
+        },
+        {
+          "ancora": "Toco na estrela. Agora são duas.",
+          "plano": "proximo",
+          "alvo": "placar-de-estrelas"
+        },
+        {
+          "ancora": "Toco no gato. Voltei a ter uma!",
+          "plano": "proximo",
+          "alvo": "placar-de-estrelas"
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
@@ -7793,7 +7861,7 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Mude o número dela: pode ser igual ao meu ou outro.",
+          "ancora": "Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles.",
           "plano": "detalhe",
           "alvo": "menu-de-estrelas"
         },
@@ -7830,36 +7898,36 @@
           "detalhe": "O Estúdio com o jogo inteiro. Cada grupo da mesa ganha um contorno, um de cada vez."
         },
         {
-          "ancora": "Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma.",
+          "ancora": "Eu quero um jogo mais difícil. Procure o grupo do pássaro. Ele fica mais acima, depois do grupo da estrela. Este é o Menos estrelas, do pássaro. Ele tira uma.",
           "alvo": "bloco-menos-estrelas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Menos estrelas, no grupo do pássaro, ganha um contorno."
+          "detalhe": "A mão revela os blocos mais acima. O Menos estrelas, no grupo do pássaro, ganha um contorno."
         },
         {
           "ancora": "Eu toco no número do bloco e escolho o dois.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.8,
           "junto": true
         },
         {
           "ancora": "Eu toco no número do bloco e escolho o dois.",
           "alvo": "menu-de-estrelas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número. O menu abre, ela toca no 2, e o bloco mostra o 2. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número. O menu abre, ela toca no 2, e o bloco mostra o 2. Tempo de ver: 0,8 s sem fala."
         },
         {
-          "ancora": "Aperto Rodar e junto duas estrelas.",
+          "ancora": "Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2,
+          "pausaS": 0.7,
           "junto": true
         },
         {
-          "ancora": "Aperto Rodar e junto duas estrelas.",
+          "ancora": "Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga com uma estrela. A mão toca uma vez na estrela do palco: o placar fica com duas. Tempo de ver: 2 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga com uma estrela. A mão toca uma vez na estrela do palco: o placar fica com duas. Tempo de ver: 0,7 s sem fala."
         },
         {
           "ancora": "E se eu tocar no pássaro, como o placar vai ficar?",
@@ -7880,6 +7948,73 @@
           "detalhe": "O Começar com, no grupo do gato, ganha um contorno. Ninguém toca nele."
         },
         {
+          "ancora": "Eu escolho o gato, embaixo do palco.",
+          "alvo": "gato-na-fileira",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no gato. A miniatura ganha o contorno dourado."
+        },
+        {
+          "ancora": "Abro a gaveta amarela, a da bandeira.",
+          "alvo": "gaveta-quando",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta amarela, Quando, na coluna da esquerda. A figura dela (bandeira) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Toco no Ao tocar, o da mãozinha.",
+          "alvo": "gaveta-quando",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no bloco Ao tocar. Surge o novo grupo do gato. A câmera mostra a gaveta e a mesa juntas."
+        },
+        {
+          "ancora": "Abro a gaveta verde, a da estrela.",
+          "alvo": "gaveta-cena",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta verde, Cena, na coluna da esquerda. A figura dela (estrela) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Este bloco, com uma seta que dá a volta, é o Estrelas do começo.",
+          "alvo": "gaveta-cena",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Dentro da gaveta aberta, só o bloco Estrelas do começo ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada."
+        },
+        {
+          "ancora": "Ele devolve a quantidade de estrelas que eu tinha no início.",
+          "alvo": "gaveta-cena",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O bloco continua em destaque."
+        },
+        {
+          "ancora": "Eu toco nele, e ele encaixa embaixo do Ao tocar do gato.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.2,
+          "junto": true
+        },
+        {
+          "ancora": "Eu toco nele, e ele encaixa embaixo do Ao tocar do gato.",
+          "alvo": "gaveta-cena",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no bloco Estrelas do começo. O bloco encaixa no novo grupo. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 1,2 s sem fala."
+        },
+        {
+          "ancora": "Aperto Rodar. Comecei com uma.",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O placar mostra uma estrela."
+        },
+        {
+          "ancora": "Toco na estrela. Agora são duas.",
+          "alvo": "placar-de-estrelas",
+          "mecanismo": "mover",
+          "detalhe": "Um toque acende a segunda estrela."
+        },
+        {
+          "ancora": "Toco no gato. Voltei a ter uma!",
+          "alvo": "placar-de-estrelas",
+          "mecanismo": "mover",
+          "detalhe": "O gato devolve o placar do começo."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
@@ -7892,14 +8027,14 @@
           "detalhe": "O Menos estrelas e o Começar com acendem, um de cada vez."
         },
         {
-          "ancora": "Mude o número dela: pode ser igual ao meu ou outro.",
+          "ancora": "Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Mude o número dela: pode ser igual ao meu ou outro.",
+          "ancora": "Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles.",
           "alvo": "menu-de-estrelas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no número do Menos estrelas, escolhe o 2, e o bloco muda. Tempo de ver: 2,5 s sem fala."

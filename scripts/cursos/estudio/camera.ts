@@ -67,6 +67,7 @@ export function cameraKeys(shots: Shot[], fps: number, frames: number, layer?: s
   const keys = new Map<number, number[]>()
   const base = [0, 0, 1, 1, 100]
   let free = 0
+  let previous = base
   for (const shot of shots) {
     const first = Math.round(shot.de * fps)
     const last = Math.round(shot.ate * fps)
@@ -84,7 +85,10 @@ export function cameraKeys(shots: Shot[], fps: number, frames: number, layer?: s
     // Quem está `firme` some e volta num corte: não aparece aos poucos enquanto a câmera anda.
     const firme = block?.firme
     if (firme && start && !keys.has(start - 1)) keys.set(start - 1, base)
-    if (start < first) keys.set(start, firme ? values : base)
+    // Em dois planos contíguos, um movimento começa no enquadramento que acabou de ser visto.
+    // Só há volta ao conjunto se o plano anterior pediu saída ou deixou um intervalo.
+    const origin = start === free ? previous : base
+    if (start < first) keys.set(start, firme ? values : origin)
     else if (first && !keys.has(first - 1)) keys.set(first - 1, base)
     keys.set(first, values)
     keys.set(last === end ? last - 1 : last, values)
@@ -92,6 +96,7 @@ export function cameraKeys(shots: Shot[], fps: number, frames: number, layer?: s
       keys.set(end - 1, values)
       if (end < frames) keys.set(end, base)
     } else if (end < frames || end > last) keys.set(end, base)
+    previous = last === end ? values : base
     free = end
   }
   const result = new Map<string, Key[]>()
