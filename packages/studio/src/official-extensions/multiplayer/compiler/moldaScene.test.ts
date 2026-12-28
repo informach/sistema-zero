@@ -7,6 +7,7 @@ import { describe, expect, test } from 'bun:test'
 import { validateRules } from '@sistemazero/core/multiplayer'
 import { criarTransporteDeEnsaio } from '../../../testing/scene3dTransportFixture'
 import { game3dProjectScript } from '../adapters/__fixtures__/game3d/rules'
+import { game3dAdvancedProjectScript } from '../adapters/__fixtures__/game3dAdvanced/rules'
 import { MOLDA_SCENE_PLATE_CELLS, moldaScenePieces, withMoldaSceneCollision } from '../moldaScene'
 import { readMoldaSceneCollision } from '../moldaSceneReader'
 import { compileMultiplayerProject } from './index'
@@ -145,15 +146,93 @@ SZGame3D.runProject(function () {
     expect(result.diagnostics[0]?.message).toContain('ambiente aprovado')
   }, 60_000)
 
-  test('o Jogo 3D Avançado continua recusado, com o lugar e o que trocar', async () => {
+  test('o Mundo 3D continua recusado, com o lugar e o que trocar', async () => {
     const fonte = await criarTransporteDeEnsaio()
     const result = await compileMultiplayerProject(
-      input('game-3d-advanced', withScene(fonte.assetId), fonte.assets),
+      input('world-3d', withScene(fonte.assetId), fonte.assets),
       { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     if (result.ok) throw new Error('deveria recusar')
     expect(result.diagnostics[0]?.path).toBe('$.scene')
-    expect(result.diagnostics[0]?.message).toContain('só no Jogo 3D')
+    expect(result.diagnostics[0]?.message).toContain('só no Jogo 3D e no Jogo 3D Avançado')
+    expect(result.diagnostics[0]?.message).toContain('o terreno do próprio Mundo 3D')
+  }, 60_000)
+})
+
+/** O projeto do Avançado como a criança o escreve: o cenário pedido dentro da receita. */
+const advancedWithScene = (id: string, extra = '') =>
+  game3dAdvancedProjectScript(
+    'cooperative',
+    `SZGameKit3D.runProject(function () {
+  var k = window.SZGameKit3D;
+  k.setup({ width: 480, height: 270, world: 80 });
+  k.loadScene(${JSON.stringify(id)});${extra}
+  k.defineMold('heroi', { health: 3, speed: 4 }, function () {
+    k.part({ shape: 'box', color: '#f97316', w: 0.8, h: 1.4, d: 0.8, x: 0, y: 0.7, z: 0 });
+  });
+});
+SZGameKit3D.start();`,
+  )
+
+describe('o cenário do Molda no Jogo 3D Avançado (MP-37)', () => {
+  test('compila com o chão e as paredes do cenário nas regras, como no Jogo 3D', async () => {
+    const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+    const result = await compileMultiplayerProject(
+      input('game-3d-advanced', advancedWithScene(fonte.assetId), fonte.assets),
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
+    )
+    if (!result.ok) throw new Error(JSON.stringify(result.diagnostics))
+    const scene = result.rules.entities.filter((e) => e.id.startsWith('cenario-molda-'))
+    expect(scene.length).toBeGreaterThan(0)
+    for (const definition of scene) {
+      expect(definition.bodyKind).toBe('static')
+      expect(definition.owner).toBe('world')
+    }
+    expect(result.rules.assets.some((a) => a.kind === 'packed-trimesh')).toBe(true)
+    // As regras da criança na frente, o cenário depois.
+    expect(result.declarationRules?.entities.map((e) => e.id)).toEqual(
+      result.rules.entities.filter((e) => !e.id.startsWith('cenario-molda-')).map((e) => e.id),
+    )
+    expect(validateRules(result.rules).ok).toBe(true)
+    // O mesmo cenário, lido no Jogo 3D, põe as mesmas peças nas regras.
+    const game3d = await compileMultiplayerProject(
+      input('game-3d', withScene(fonte.assetId), fonte.assets),
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
+    )
+    if (!game3d.ok) throw new Error(JSON.stringify(game3d.diagnostics))
+    const pieces = (rules: typeof result.rules) =>
+      rules.assets.filter((asset) => asset.id.startsWith('cenario-molda-'))
+    expect(pieces(result.rules).length).toBeGreaterThan(0)
+    expect(pieces(result.rules)).toEqual(pieces(game3d.rules))
+    // A mesma cena compila nos mesmos bytes.
+    const again = await compileMultiplayerProject(
+      input('game-3d-advanced', advancedWithScene(fonte.assetId), fonte.assets),
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
+    )
+    if (!again.ok) throw new Error('A segunda compilação falhou.')
+    expect(again.manifest.rulesHash).toBe(result.manifest.rulesHash)
+  }, 60_000)
+
+  test('recusa com o lugar: dois cenários e o cenário que não está no projeto', async () => {
+    const fonte = await criarTransporteDeEnsaio()
+    const two = await compileMultiplayerProject(
+      input(
+        'game-3d-advanced',
+        advancedWithScene(fonte.assetId, `\n  k.loadScene("outro-cenario");`),
+        fonte.assets,
+      ),
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
+    )
+    if (two.ok) throw new Error('deveria recusar dois cenários')
+    expect(two.diagnostics[0]?.path).toBe('$.scene')
+    expect(two.diagnostics[0]?.message).toContain('um cenário do Molda só')
+    expect(two.diagnostics[0]?.location).toBeDefined()
+    const missing = await compileMultiplayerProject(
+      input('game-3d-advanced', advancedWithScene('cenario-que-nao-existe'), fonte.assets),
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
+    )
+    if (missing.ok) throw new Error('deveria recusar o cenário ausente')
+    expect(missing.diagnostics[0]?.message).toContain('não está neste projeto')
   }, 60_000)
 })
 

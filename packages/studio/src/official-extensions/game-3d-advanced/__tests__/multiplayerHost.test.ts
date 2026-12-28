@@ -11,6 +11,7 @@ import {
   GAME_KIT_3D_MULTIPLAYER_VARIANTS,
   gameKit3DMultiplayerRuntimeFor,
   gameKit3DMultiplayerRuntimeForVariant,
+  gameKit3DMultiplayerRuntimeWithoutSceneFor,
 } from '../multiplayerRuntime'
 import {
   GAME_KIT_3D_MULTIPLAYER_MARKERS,
@@ -121,11 +122,22 @@ describe('Jogo 3D Avançado · bytes do motor individual', () => {
     )
   })
 
-  test('a prévia Multiplayer reconhece só a variante sem o cenário do Molda e sem Investigar', () => {
+  test('a prévia Multiplayer reconhece as variantes com e sem o cenário do Molda, sem Investigar (MP-37)', () => {
     expect(
       gameKit3DMultiplayerRuntimeFor(gameKit3DRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT)),
     ).toBe(gameKit3DMultiplayerRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT))
-    expect(gameKit3DMultiplayerRuntimeFor(gameKit3DRuntime)).toBeNull()
+    // O runtime completo (com o cenário) é o da criança que usa `loadScene`.
+    expect(gameKit3DMultiplayerRuntimeFor(gameKit3DRuntime)).toBe(
+      gameKit3DMultiplayerRuntimeForVariant(''),
+    )
+    // O Pro ainda não leva o módulo das cenas: a troca dele só aceita a variante sem o cenário.
+    expect(
+      gameKit3DMultiplayerRuntimeWithoutSceneFor(
+        gameKit3DRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT),
+      ),
+    ).toBe(gameKit3DMultiplayerRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT))
+    expect(gameKit3DMultiplayerRuntimeWithoutSceneFor(gameKit3DRuntime)).toBeNull()
+    expect(gameKit3DMultiplayerRuntimeFor(gameKit3DRuntimeForVariant('investigar'))).toBeNull()
     expect(
       gameKit3DMultiplayerRuntimeFor(
         gameKit3DRuntimeForVariant(`${GAME_KIT_3D_WITHOUT_SCENE_VARIANT}+investigar`),
