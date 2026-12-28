@@ -145,6 +145,9 @@ export function LibraryActivities({
     const { paradas, laboratorios } = separarLaboratorios(all)
     const labs = laboratorios.map(({ nome, atividade }) => ({
       title: nome,
+      libraryId,
+      activityId: atividade.activityId,
+      revisionId: atividade.revisionId,
       href: enderecoDaAtividade(libraryId, atividade, origem),
     }))
     return { items: paradas, labs }
