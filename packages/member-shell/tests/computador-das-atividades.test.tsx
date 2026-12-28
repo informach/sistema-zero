@@ -77,7 +77,12 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
       expect(html, `${onde}, ação ${n}`).not.toMatch(/NaN|undefined|\[object/)
     }
     const conferir = (steps: Command[]) =>
-      simLogica.evaluate(config, solution, { mechanic: 'simulador', id: config.id, steps }).result
+      simLogica.evaluate(
+        config,
+        solution,
+        { mechanic: 'simulador', id: config.id, steps },
+        {} as never,
+      ).result
     expect(conferir(example as Command[]), onde).toBe('passed')
     expect(conferir([]), `${onde}, sem nenhuma ação`).toBe('not_yet')
   }
