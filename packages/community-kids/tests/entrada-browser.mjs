@@ -110,11 +110,16 @@ await runKidsComponentBrowser(
           if (largura >= 1024) {
             const acoes = await janela
               .locator('.kz-acoes .kz-botao')
-              .evaluateAll((itens) => itens.map((el) => [el.offsetWidth, el.offsetHeight]))
-            assert.deepEqual(acoes, [
-              [401, 84],
-              [211, 84],
-            ])
+              .evaluateAll((itens) =>
+                itens.map((el) => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]),
+              )
+            // A largura do texto varia até 2 px entre os sistemas. A altura, o
+            // alinhamento e o espaço entre as duas ações continuam exatos.
+            assert.equal(acoes.length, 2)
+            const [[x, y, w, h], [voltarX, voltarY, voltarW, voltarH]] = acoes
+            assert.ok(Math.abs(w - 401) <= 2, `largura da primeira ação: ${w}`)
+            assert.ok(Math.abs(voltarW - 211) <= 2, `largura de voltar: ${voltarW}`)
+            assert.deepEqual([h, voltarH, voltarY - y, voltarX - x - w], [84, 84, 0, 18])
           }
           await page.keyboard.press('Escape')
           await janela.waitFor({ state: 'hidden' })
