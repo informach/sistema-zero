@@ -1,0 +1,338 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-8",
+  "title": "Onde ficou o arquivo?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Música sem sinal\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01\n\nDemonstração dentro da plataforma. Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia. Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A receita e o bolo\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02\n\nDemonstração dentro da plataforma. Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem. Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "O mapa de hoje",
+              "rever": "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.",
+                "hints": [
+                  "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "O mapa de hoje",
+                  "goal": "Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.",
+                  "help": "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes.",
+                  "apps": [
+                    "Arquivos",
+                    "Ajustes",
+                    "Lixeira",
+                    "Navegador",
+                    "Texto",
+                    "Desenho",
+                    "Slides",
+                    "Planilha",
+                    "Calculadora",
+                    "Mensagens"
+                  ],
+                  "model": "desktop",
+                  "data": [
+                    12,
+                    4,
+                    8
+                  ],
+                  "labels": [
+                    "Aves",
+                    "Répteis",
+                    "Insetos"
+                  ],
+                  "files": [
+                    {
+                      "id": "hoje",
+                      "name": "Mapa de hoje",
+                      "body": "Trilha azul",
+                      "folder": "nuvem",
+                      "kind": "texto"
+                    },
+                    {
+                      "id": "link",
+                      "name": "Link do mapa",
+                      "body": "Endereço do servidor",
+                      "folder": "pc",
+                      "kind": "link"
+                    },
+                    {
+                      "id": "ontem",
+                      "name": "Mapa de ontem",
+                      "body": "Trilha verde",
+                      "folder": "pc",
+                      "kind": "texto"
+                    }
+                  ],
+                  "pages": [
+                    {
+                      "id": "blog",
+                      "title": "Ponte da reserva · Diário de viagem",
+                      "source": "viajante",
+                      "author": "Diário de viagem",
+                      "date": "Dia 7",
+                      "body": "Na minha visita a passagem estava aberta.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    },
+                    {
+                      "id": "aviso",
+                      "title": "Ponte da reserva · Equipe da reserva",
+                      "source": "reserva",
+                      "author": "Equipe da reserva",
+                      "date": "Dia 12",
+                      "body": "Fizemos a inspeção de hoje. Passagem fechada.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    },
+                    {
+                      "id": "copia",
+                      "title": "Ponte da reserva · Mural da vila",
+                      "source": "reserva",
+                      "author": "Mural da vila",
+                      "date": "Dia 12",
+                      "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    },
+                    {
+                      "id": "loja",
+                      "title": "Ponte da reserva · Loja de botas",
+                      "source": "loja",
+                      "author": "Loja de botas",
+                      "date": "Dia 12",
+                      "body": "Vem caminhar! Compre hoje com desconto.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": true
+                    },
+                    {
+                      "id": "guarda",
+                      "title": "Ponte da reserva · Guarda ambiental",
+                      "source": "guarda",
+                      "author": "Guarda ambiental",
+                      "date": "Dia 12",
+                      "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    }
+                  ],
+                  "fields": [],
+                  "id": "ct-0-8-1"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "copiou",
+                      "accept": [
+                        "hoje"
+                      ],
+                      "hint": "Copie o arquivo de hoje. Um link só guarda o endereço."
+                    },
+                    {
+                      "key": "local:hoje",
+                      "accept": [
+                        "nuvem"
+                      ],
+                      "hint": "Mantenha o original na nuvem."
+                    },
+                    {
+                      "key": "offline",
+                      "accept": [
+                        "Trilha azul"
+                      ],
+                      "hint": "Desligue a internet e abra o mapa de hoje em Este PC."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "copiar",
+                      "hoje"
+                    ],
+                    [
+                      "colar",
+                      "pc"
+                    ],
+                    [
+                      "net",
+                      "off"
+                    ],
+                    [
+                      "abrir",
+                      "novo-1"
+                    ]
+                  ],
+                  "explanation": "A cópia local abriu sem sinal. O arquivo da nuvem continuou guardado.",
+                  "id": "ct-0-8-1"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Duas versões",
+              "rever": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
+                "hints": [
+                  "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "Duas versões",
+                  "goal": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
+                  "help": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
+                  "apps": [
+                    "Desenho",
+                    "Arquivos",
+                    "Lixeira"
+                  ],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "p0",
+                      "label": "Para corrigir o título depois, qual arquivo você abre?",
+                      "choices": [
+                        "Imagem exportada",
+                        "Projeto editável"
+                      ]
+                    }
+                  ],
+                  "id": "ct-0-8-2"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "pintou",
+                      "accept": [
+                        "sim"
+                      ],
+                      "hint": "Pinte antes de salvar."
+                    },
+                    {
+                      "key": "exportou",
+                      "accept": [
+                        "sim"
+                      ],
+                      "hint": "Mantenha o projeto e uma imagem do mesmo desenho."
+                    },
+                    {
+                      "key": "campo:p0",
+                      "accept": [
+                        "Projeto editável"
+                      ],
+                      "hint": "Uma imagem exportada reúne as partes em uma figura só."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "salvar:pc",
+                      "projeto|Arte|0000000000000000000000000111111000000000000000000000000000000000"
+                    ],
+                    [
+                      "salvar:pc",
+                      "imagem|Arte.png|0000000000000000000000000111111000000000000000000000000000000000"
+                    ],
+                    [
+                      "campo:p0",
+                      "Projeto editável"
+                    ]
+                  ],
+                  "explanation": "Você pode abrir o projeto para mudar o desenho e enviar a imagem para alguém ver.",
+                  "id": "ct-0-8-2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Música sem sinal",
+      "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A receita e o bolo",
+      "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
+      }
+    }
+  ]
+}

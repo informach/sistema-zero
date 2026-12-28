@@ -1,0 +1,241 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-12",
+  "title": "O trabalho de quem observa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O caixa do mercado\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O drone da brigada\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p02\n\nDemonstração dentro da plataforma. Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado. Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Quando a tecnologia muda um trabalho, pense no que ela passou a fazer e no que ainda precisa de alguém olhando, como no caixa do mercado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma reportagem sobre o que mudou e o que ainda precisa de revisão.",
+                "hints": [
+                  "Pense em como se contava sem computador.",
+                  "Quem verifica se uma observação apareceu duas vezes?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "antes",
+                  "historia": "Quando a minha avó trabalhava no caixa do mercado, ela digitava e somava o preço de cada produto numa máquina. Hoje, o leitor lê o código de barras, e o computador soma sozinho, bem mais rápido. O trabalho mudou, mas a pessoa do caixa continua lá. Nas compras do lanche da expedição, a caixa de ovos passou certinho pelo leitor. “Ih, um ovo dessa caixa está quebrado!” A máquina percebeu? Faça o joinha. Não percebeu: ela só lê o código e soma. Quem percebe é a pessoa. Numa mudança assim, vale pensar em duas coisas: o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando. Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa. O computador soma. Quem confere os ovos é a pessoa.",
+                  "titulo": "O caixa do mercado",
+                  "quadro": "Ontem e hoje • Relato da equipe de campo",
+                  "grupos": [
+                    {
+                      "nome": "Antes",
+                      "opcoes": [
+                        "Marcas no papel",
+                        "Soma automática"
+                      ]
+                    },
+                    {
+                      "nome": "Agora",
+                      "opcoes": [
+                        "Caderno faz a soma",
+                        "Planilha soma os dados"
+                      ]
+                    },
+                    {
+                      "nome": "Cuidado",
+                      "opcoes": [
+                        "Ignorar cópias",
+                        "Conferir duplicações"
+                      ]
+                    }
+                  ],
+                  "exemplo": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "antes",
+                  "planos": [
+                    [
+                      0,
+                      1,
+                      1
+                    ]
+                  ],
+                  "ajuste": "Pense em antes do computador: como a equipe contava as aves?",
+                  "tente": "O antes está certo. Agora: o que a planilha faz hoje? E o que a pessoa ainda precisa conferir?",
+                  "explanation": "A planilha acelerou a soma. A equipe ainda precisa conferir os registros."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "A câmera da trilha",
+              "rever": "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
+                "hints": [
+                  "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "A câmera da trilha",
+                  "goal": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
+                  "help": "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.",
+                  "apps": [
+                    "Texto",
+                    "Arquivos"
+                  ],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "p0",
+                      "label": "Vantagem",
+                      "choices": [
+                        "Observar à noite",
+                        "Eliminar toda revisão"
+                      ]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "Cuidado",
+                      "choices": [
+                        "Publicar tudo",
+                        "Revisar e proteger as imagens"
+                      ]
+                    }
+                  ],
+                  "id": "ct-0-12-2"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "escreveu",
+                      "accept": [
+                        "sim"
+                      ],
+                      "hint": "Escreva uma frase curta e salve o texto."
+                    },
+                    {
+                      "key": "campo:p0",
+                      "accept": [
+                        "Observar à noite"
+                      ],
+                      "hint": "A câmera registra. Quem confere?"
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": [
+                        "Revisar e proteger as imagens"
+                      ],
+                      "hint": "Uma pessoa pode ter aparecido sem querer."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "salvar:pc",
+                      "texto|Trilha|Dá para observar à noite. Vou proteger as imagens."
+                    ],
+                    [
+                      "campo:p0",
+                      "Observar à noite"
+                    ],
+                    [
+                      "campo:p1",
+                      "Revisar e proteger as imagens"
+                    ]
+                  ],
+                  "explanation": "A câmera registra a noite. Ainda precisamos revisar e proteger as imagens.",
+                  "id": "ct-0-12-2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O caixa do mercado",
+      "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O drone da brigada",
+      "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
+      }
+    }
+  ]
+}

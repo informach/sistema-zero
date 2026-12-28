@@ -1,0 +1,339 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-9",
+  "title": "Ateliê da expedição",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um cartaz que se lê de longe\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma tela de cada vez\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02\n\nDemonstração dentro da plataforma. Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente. Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Letra e fundo bem diferentes se leem de longe, e a figura precisa contar a mesma história da mensagem, como no cartaz da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie seu cartaz. Escolha ilustração, mensagem e fundo.",
+                "hints": [
+                  "Comece pela figura que chama sua atenção.",
+                  "Compare a mesma mensagem em dois fundos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cartaz",
+                  "historia": "Para o mural da estação, a Debinha fez duas versões do cartaz da coleta de lixo na trilha. Na primeira, as letras amarelas ficaram em cima de um fundo branco, e a figura é um sorvete. “Eu adoro sorvete, por isso desenhei um!” Na segunda, as letras são escuras num fundo claro, e a figura é uma mão de luva pegando uma garrafinha. Afaste o rosto da tela e aponte o cartaz que você consegue ler de longe. O segundo. Quando a letra e o fundo são bem diferentes, a mensagem salta. E a figura do sorvete, por que ela atrapalha, mesmo sendo bonita? Repare como a Debinha trabalhou: mudou uma coisa de cada vez e comparou. Um cartaz junta o que se vê e o que se lê, e as duas coisas precisam contar a mesma história. No seu convite, confira se a imagem combina com a mensagem.",
+                  "titulo": "Um cartaz que se lê de longe",
+                  "quadro": "Todos os temas são da reserva. Não use nomes nem fotos pessoais.",
+                  "grupos": [
+                    {
+                      "nome": "Ilustração",
+                      "opcoes": [
+                        "Ave",
+                        "Folha",
+                        "Sol"
+                      ]
+                    },
+                    {
+                      "nome": "Mensagem",
+                      "opcoes": [
+                        "Visite a reserva",
+                        "Cuide da mata",
+                        "Observe em silêncio"
+                      ]
+                    },
+                    {
+                      "nome": "Fundo",
+                      "opcoes": [
+                        "Céu",
+                        "Areia",
+                        "Hortelã"
+                      ]
+                    }
+                  ],
+                  "exemplo": [
+                    1,
+                    2,
+                    1
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cartaz",
+                  "planos": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      2
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      2,
+                      0
+                    ],
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      2,
+                      0
+                    ],
+                    [
+                      1,
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      2,
+                      2
+                    ],
+                    [
+                      2,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      2
+                    ]
+                  ],
+                  "ajuste": "Escolha um símbolo.",
+                  "tente": "Complete o cartaz com mensagem e cor.",
+                  "explanation": "Você combinou ilustração, texto e cor. Mostre como uma troca mudaria o convite."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Dois slides",
+              "rever": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
+                "hints": [
+                  "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "Dois slides",
+                  "goal": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
+                  "help": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
+                  "apps": [
+                    "Slides",
+                    "Arquivos"
+                  ],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "id": "ct-0-9-2"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "apresentar",
+                      "accept": [
+                        "sim"
+                      ],
+                      "hint": "Preencha os dois slides, salve e use Apresentar."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "salvar:pc",
+                      "slides|Visita|a reserva~Não deixe lixo."
+                    ],
+                    [
+                      "apresentar",
+                      "a reserva~Não deixe lixo."
+                    ]
+                  ],
+                  "explanation": "Você organizou o assunto e a ideia em telas diferentes.",
+                  "id": "ct-0-9-2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um cartaz que se lê de longe",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma tela de cada vez",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
+      }
+    }
+  ]
+}

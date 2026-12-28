@@ -1,0 +1,247 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-5",
+  "title": "O tempo e os juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Juros sobre o valor do começo\n\nDistinguir capital, juros e montante e calcular juros simples de dois períodos sobre o valor inicial.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A bola de neve dos juros\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p02\n\nDemonstração dentro da plataforma. Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo. Use + uma vez por período. Olhe de onde parte cada aumento. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Dedé pegou emprestado, e os juros vieram sempre sobre o valor do começo. Toque num lançamento para incluir ou retirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque só os juros dos dois primeiros períodos.",
+                "hints": [
+                  "A décima parte de oitenta é oito.",
+                  "Retire o capital do montante."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Dos R$ 96, quanto é só de juros?",
+                  "titulo": "Juros simples",
+                  "consulta": "Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 8000,
+                    "itens": [
+                      "1º período",
+                      "Novo depósito",
+                      "2º período",
+                      "3º período"
+                    ],
+                    "valores": [
+                      800,
+                      2000,
+                      800,
+                      800
+                    ]
+                  },
+                  "respostas": [
+                    "R$ 16",
+                    "R$ 8",
+                    "R$ 96"
+                  ],
+                  "leituras": [
+                    "Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80. Começo com 80 reais. 1º período, mais 8 reais. Novo depósito, mais 20 reais. 2º período, mais 8 reais. 3º período, mais 8 reais.",
+                    "R$ 16 ou R$ 8 ou R$ 96."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "fim": 0,
+                  "ajuste": "Procure os dois períodos pedidos. Um depósito não é juro.",
+                  "tente": "O montante tem o capital dentro. Separe o que veio de juros.",
+                  "explanation": "O capital foi oitenta. Os dois acréscimos iguais somam dezesseis. O montante é noventa e seis."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "O tempo passa",
+              "rever": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
+                "hints": [
+                  "Use + uma vez por período. Olhe de onde parte cada aumento."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "O tempo passa",
+                  "goal": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
+                  "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+                  "apps": [
+                    "Investimentos",
+                    "Calculadora"
+                  ],
+                  "model": "juros",
+                  "data": [
+                    100,
+                    10
+                  ],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual é o saldo na base atual?",
+                      "choices": [
+                        "R$ 100",
+                        "R$ 121",
+                        "R$ 110"
+                      ]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "De onde veio o real de diferença?",
+                      "choices": [
+                        "De um depósito",
+                        "De uma taxa maior",
+                        "De juros sobre os primeiros juros"
+                      ]
+                    }
+                  ],
+                  "id": "ct-1-5-2"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "periodos",
+                      "accept": [
+                        "2"
+                      ],
+                      "hint": "Confira a quantidade de períodos."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": [
+                        "R$ 121"
+                      ],
+                      "hint": "Veja a barra do saldo depois de avançar."
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": [
+                        "De juros sobre os primeiros juros"
+                      ],
+                      "hint": "Olhe o que a base de cento e dez tem a mais."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "periodos",
+                      "2"
+                    ],
+                    [
+                      "campo:fim",
+                      "R$ 121"
+                    ],
+                    [
+                      "campo:p1",
+                      "De juros sobre os primeiros juros"
+                    ]
+                  ],
+                  "explanation": "Quando a base muda, muda também o rendimento.",
+                  "id": "ct-1-5-2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Juros sobre o valor do começo",
+      "objective": "Distinguir capital, juros e montante e calcular juros simples de dois períodos sobre o valor inicial.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A bola de neve dos juros",
+      "objective": "Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare o capital inicial e a base atualizada em dois períodos.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "ponte-1",
+    "ponte-2"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-12",
+  "title": "Ser sócio e a bolsa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O resultado de uma ação\n\nReconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p01\n\nDemonstração dentro da plataforma. Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda. A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A bolsa e o placar\n\nDistinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "No caixa do Dedé",
+              "rever": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                "hints": [
+                  "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "No caixa do Dedé",
+                  "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                  "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+                  "apps": [
+                    "Investimentos",
+                    "Calculadora"
+                  ],
+                  "model": "bolsa",
+                  "data": [
+                    50,
+                    4,
+                    48
+                  ],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Mudança no caixa em reais",
+                      "choices": [
+                        "-2",
+                        "2",
+                        "52"
+                      ]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "E se a venda fosse por R$ 46, com o mesmo dividendo?",
+                      "choices": [
+                        "Ganho de R$ 4",
+                        "Perda de R$ 4",
+                        "Empate"
+                      ]
+                    }
+                  ],
+                  "id": "ct-1-12-1"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "mes:1",
+                      "accept": [
+                        "sim"
+                      ],
+                      "hint": "Veja quanto saiu na compra."
+                    },
+                    {
+                      "key": "mes:2",
+                      "accept": [
+                        "sim"
+                      ],
+                      "hint": "Veja o dividendo recebido."
+                    },
+                    {
+                      "key": "mes",
+                      "accept": [
+                        "3"
+                      ],
+                      "hint": "Confira o que entrou na venda."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": [
+                        "2"
+                      ],
+                      "hint": "Inclua também o dividendo."
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": [
+                        "Empate"
+                      ],
+                      "hint": "O dividendo ainda conta. Não compare só os preços."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "mes",
+                      "1"
+                    ],
+                    [
+                      "mes",
+                      "2"
+                    ],
+                    [
+                      "mes",
+                      "3"
+                    ],
+                    [
+                      "campo:fim",
+                      "2"
+                    ],
+                    [
+                      "campo:p1",
+                      "Empate"
+                    ]
+                  ],
+                  "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
+                  "id": "ct-1-12-1"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Na história, a bolsa é como a feira e o índice é como um placar. Toque em uma peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o painel da feira. Encaixe o lugar, o placar e as duas lojas.",
+                "hints": [
+                  "Na feira, onde acontece a troca? O que faz o papel de placar?",
+                  "Olhe a sorveteria. A seta dela aponta para onde?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "O placar do grupo subiu. Isso quer dizer que todas as lojas subiram?",
+                  "titulo": "Painel da bolsa",
+                  "consulta": "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Onde se negocia",
+                      "Placar do grupo",
+                      "Loja que caiu",
+                      "Loja que subiu"
+                    ],
+                    "itens": [
+                      "Sorveteria",
+                      "Loja de sucos",
+                      "B3",
+                      "Ibovespa"
+                    ]
+                  },
+                  "respostas": [
+                    "Não. Uma loja caiu.",
+                    "Sim. Todas subiram."
+                  ],
+                  "leituras": [
+                    "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu. Espaços. Onde se negocia, Placar do grupo, Loja que caiu, Loja que subiu. Peças. Sorveteria, Loja de sucos, B3, Ibovespa.",
+                    "Não. Uma loja caiu. Ou Sim. Todas subiram."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [
+                    [
+                      2,
+                      3,
+                      0,
+                      1
+                    ]
+                  ],
+                  "fim": 0,
+                  "ajuste": "B3 é a bolsa. Ibovespa é o índice. Compare agora o que aconteceu em cada loja.",
+                  "tente": "Compare o resultado da sorveteria com o do grupo.",
+                  "explanation": "O placar do grupo pode subir mesmo quando uma ação cai. A B3 é a bolsa e o Ibovespa é o índice."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O resultado de uma ação",
+      "objective": "Reconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A bolsa e o placar",
+      "objective": "Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcule o resultado de uma ação e compare o placar da bolsa com o que aconteceu em duas lojas.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "ponte-1",
+    "ponte-2"
+  ]
+}

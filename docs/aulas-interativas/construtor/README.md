@@ -1,5 +1,7 @@
 # Construtor(a)
 
+[Manifestos para produção, laboratórios obrigatórios e missões dos mapas](simuladores/README.md)
+
 [Autonomia da criança, oficinas na tela e critérios de revisão](AUTONOMIA.md)
 
 [Revisão das 72 aulas e mapa das atividades de 28/12/2026](REVISAO-2026-12-28.md)
