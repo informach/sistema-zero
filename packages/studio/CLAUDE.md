@@ -12,7 +12,11 @@ Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode
   continua 1.
 - **No Jogo 3D o cenário do Molda entra na partida** (`multiplayer/moldaScene.ts`): o compilador
   lê a cena do projeto pelo MESMO caminho do jogo individual (`lerColisaoDaCena`, subpath
-  `@sistemazero/molda-cenarios-motor/colisao`: os arquivos de colisão e o `MundoDoTeste`), põe os
+  `@sistemazero/molda-cenarios-motor/colisao`: os arquivos de colisão e o `MundoDoTeste`), com o
+  leitor entregue como serviço (`readMoldaSceneCollision`, `moldaSceneReader.ts`): direto no serviço
+  de salas e num Web Worker no editor (`editorHost/moldaScene.worker.ts`). ⚠️ Nunca importe o leitor
+  no grafo do editor, nem por `import()`: o motor dos cenários leva o `fflate` inteiro para o pacote
+  que abre o modo Blocos (`initialBundleBudget.test.ts`). Sem o leitor, o cenário é recusado. Põe os
   triângulos em malhas e o relevo em campo em placas de heightfield (placa com buraco vai como
   malha). As definições têm o prefixo `cenario-molda-` (`moldaSceneIds.ts`, sem o índice do Core):
   a réplica delas não tem peça; quem desenha o cenário é o jogo, com o módulo das cenas no documento
