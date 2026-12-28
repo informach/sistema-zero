@@ -194,8 +194,10 @@ export class CurrentFamilyAccountAuthority {
           const budget = () => this.beforeSql(tx)
           await budget()
           const result = await work(tx, budget)
-          await budget()
-          if (write) await tx.execute(sql`set constraints all immediate`)
+          if (write) {
+            await budget()
+            await tx.execute(sql`set constraints all immediate`)
+          }
           await budget()
           return result
         },
