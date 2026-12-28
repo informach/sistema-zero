@@ -9,6 +9,7 @@ import {
   Folder,
   Globe,
   Inbox,
+  Keyboard,
   Landmark,
   Mail,
   Newspaper,
@@ -31,6 +32,7 @@ type Rosto = [nome: string, icone: Programa['icone'], cor: Programa['cor']]
 const ROSTOS: Record<AppDoComputador, Rosto> = {
   Arquivos: ['Arquivos', Folder, 'azul'],
   Navegador: ['Navegador', Globe, 'teal'],
+  Digitação: ['Digitação', Keyboard, 'azul'],
   Texto: ['Texto', FileText, 'roxo'],
   Desenho: ['Desenho', PenLine, 'rosa'],
   Slides: ['Slides', Presentation, 'laranja'],
@@ -61,6 +63,7 @@ const NA_FAISCA: Partial<Record<AppDoComputador, Rosto>> = {
 const ONDE: Record<AppDoComputador, string> = {
   Arquivos: 'Abra Arquivos.',
   Navegador: 'Abra o Navegador.',
+  Digitação: 'Abra a Digitação.',
   Texto: 'Abra o Texto.',
   Desenho: 'Abra o Desenho.',
   Slides: 'Abra os Slides.',
@@ -76,6 +79,7 @@ const ONDE: Record<AppDoComputador, string> = {
   Investimentos: 'Abra os Investimentos.',
 }
 const ONDE_NA_FAISCA: Partial<Record<AppDoComputador, string>> = {
+  Digitação: 'Toque na Digitação.',
   Arquivos: 'Toque na Caixa.',
   Lixeira: 'Toque na Lixeira.',
   Navegador: 'Toque em Procurar.',

@@ -207,9 +207,9 @@ test('no Explorador, a resposta pode ser a própria página', () => {
 test('a missão sem internet começa desligada e a criança consegue ligar', () => {
   const { config } = doExplorador('Com e sem internet')
   expect(config.offline).toBe(true)
-  expect(reproduzir(config, []).values.net).toBe('off')
+  expect(reproduzir(config, [])?.values.net).toBe('off')
   expect(mesa(config, [])).toContain('Sem internet')
-  expect(reproduzir(config, [['net', 'on']]).values.net).toBe('on')
+  expect(reproduzir(config, [['net', 'on']])?.values.net).toBe('on')
 })
 
 test('o Explorador compara sozinho: a tela não diz a variação da temperatura', () => {
@@ -224,11 +224,35 @@ test('o preço até 5 aparece em moedas, e o maior, em número', () => {
 })
 
 test('guardar o texto montado leva a frase no primeiro toque', () => {
-  const { config, solution } = doExplorador('Como plantar uma flor')
+  const { solution } = doExplorador('Como plantar uma flor')
   const guardar = solution.example.find(([chave]) => chave === 'salvar:pc')
   const montada = solution.example.find(([chave]) => chave === 'rascunho:Texto')
   expect(guardar?.[1].endsWith(montada?.[1] ?? '?')).toBe(true)
   // O que a tela manda não depende do rascunho desenhado antes do toque.
   const tela = readFileSync(join(TELAS, 'editores.tsx'), 'utf8')
   expect(tela).toContain("salvar('texto', nome, frase)")
+})
+
+test('a atividade abre a rodada de digitação pedida, sem trocar de missão', () => {
+  const c: SimConfig = {
+    mechanic: 'simulador',
+    version: 1,
+    id: 'digitar',
+    title: 'Digitação',
+    goal: 'Digite a frase.',
+    help: 'Observe as teclas.',
+    band: 'construtor',
+    model: 'desktop',
+    apps: ['Digitação'],
+    files: [],
+    pages: [],
+    fields: [],
+    labels: [],
+    data: [],
+    typing: { level: 3, round: 2 },
+  }
+  const tela = mesa(c, [])
+  expect(tela).toContain('A alface está viçosa.')
+  expect(tela).not.toContain('Missões')
+  expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })

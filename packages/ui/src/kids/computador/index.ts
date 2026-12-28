@@ -4,6 +4,7 @@
  * `docs/propostas/computador-das-atividades-2026-12-28`.
  */
 export * from './arquivo'
+export { DigitacaoDoPc } from './digitacao'
 export * from './folhas'
 export * from './graficos'
 export * from './laboratorio'

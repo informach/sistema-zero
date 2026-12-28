@@ -6,6 +6,7 @@ import {
   type SimConfig,
   type VirtualFile,
 } from './contrato'
+import { treinos } from './digitacao'
 import { painelDe, painelDoTipo } from './painel'
 
 /** O arquivo dentro do computador. `origin` acompanha as cópias: é o arquivo de onde ela veio. */
@@ -168,6 +169,13 @@ function acoesDe(c: SimConfig, s: Machine) {
 
   const acoes: Record<string, Mexida> = {
     /* ── arquivos ── */
+    digitar: (frase) => {
+      if (!tem('Digitação') || !c.typing) return FORA
+      const { level, round } = c.typing
+      if (frase !== treinos[c.band][level - 1]?.lines[round - 1]) return FORA
+      v.digitou = 'sim'
+      return ''
+    },
     abrir: (k) => {
       const a = find(k)
       if (!a) return FORA
