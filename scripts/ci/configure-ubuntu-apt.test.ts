@@ -166,6 +166,7 @@ test('every Ubuntu job prepares signed sources before its first apt or Playwrigh
     'ci-banco',
     'ci-multiplayer',
     'arquipelago',
+    'multiplayer-baixar-fonte',
     'virada-browser',
     'community-kids-e2e',
     'community-kids-telas',

@@ -19,6 +19,7 @@ from sistemazero_multiplayer import protocolo  # noqa: E402
 from sistemazero_multiplayer.cliente import Conexao, RecusaDaConexao  # noqa: E402
 from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo  # noqa: E402
 from sistemazero_multiplayer.kernel import ErroDoKernel, Kernel  # noqa: E402
+from sistemazero_multiplayer.registro import Registro, hash_publico, numero_js  # noqa: E402
 
 
 def ultimo(conexao, guardados):
@@ -266,6 +267,135 @@ class ServidorDaSala(unittest.TestCase):
         enderecos, porta = asyncio.run(abrir_e_fechar())
         esperados = [('127.0.0.1', porta)] if casa == '127.0.0.1' else sorted([(casa, porta), ('127.0.0.1', porta)])
         self.assertEqual(enderecos, esperados)
+
+
+class EnderecoDaCasa(unittest.TestCase):
+    """O endereço que a sala mostra, também numa rede de casa sem saída para a internet."""
+
+    class SemRota:
+        """Um computador sem rota padrão (rede de casa sem internet): a sonda UDP não acha placa."""
+
+        def __init__(self, *_):
+            pass
+
+        def connect(self, _alvo):
+            raise OSError(101, 'Network is unreachable')
+
+        def close(self):
+            pass
+
+    class ComSonda:
+        """A sonda acha a placa com este endereço."""
+
+        endereco = '0.0.0.0'
+
+        def __init__(self, *_):
+            pass
+
+        def connect(self, _alvo):
+            pass
+
+        def getsockname(self):
+            return (self.endereco, 5000)
+
+        def close(self):
+            pass
+
+    def endereco(self, sonda, do_nome):
+        from unittest import mock
+        modulo = servidor_da_sala.socket
+        nomes = [(2, 1, 6, '', (ip, 0)) for ip in do_nome]
+        with mock.patch.object(modulo, 'socket', sonda), \
+                mock.patch.object(modulo, 'gethostname', return_value='pc1'), \
+                mock.patch.object(modulo, 'getaddrinfo', return_value=nomes):
+            return servidor_da_sala.endereco_da_casa()
+
+    def test_sem_rota_padrao_vale_o_endereco_privado_do_nome_do_computador(self):
+        # A rede Docker interna do ensaio dos quatro computadores (sem rota para fora) era assim:
+        # a sala mostrava 127.0.0.1 e ninguém de outro computador conseguia entrar.
+        self.assertEqual(self.endereco(self.SemRota, ['172.30.57.11']), '172.30.57.11')
+        self.assertEqual(self.endereco(self.SemRota, ['127.0.1.1', '192.168.0.12']), '192.168.0.12')
+
+    def test_sem_rede_de_casa_fica_so_neste_computador(self):
+        self.assertEqual(self.endereco(self.SemRota, []), '127.0.0.1')
+        self.assertEqual(self.endereco(self.SemRota, ['127.0.1.1', '169.254.3.4', '8.8.8.8']), '127.0.0.1')
+
+    def test_a_sonda_continua_valendo_quando_acha_a_rede_de_casa(self):
+        class Casa(self.ComSonda):
+            endereco = '10.0.0.7'
+        self.assertEqual(self.endereco(Casa, ['192.168.0.12']), '10.0.0.7')
+
+        class Publico(self.ComSonda):
+            endereco = '200.160.2.3'
+        # Ligado direto na internet: a sala nunca mostra o endereço público.
+        self.assertEqual(self.endereco(Publico, ['192.168.0.12']), '192.168.0.12')
+        self.assertEqual(self.endereco(Publico, []), '127.0.0.1')
+
+
+class RegistroDaPartida(unittest.TestCase):
+    """O `--registro` dos ensaios: o hash que cada computador recalcula é o do kernel."""
+
+    def test_numeros_como_no_javascript(self):
+        casos = {0.0: '0', -0.0: '0', 1.0: '1', 3.5: '3.5', 0.1: '0.1', 1e-7: '1e-7', 1e-6: '0.000001',
+                 1e20: '100000000000000000000', 1e21: '1e+21', 1.5e21: '1.5e+21', -2.25: '-2.25',
+                 0.30000000000000004: '0.30000000000000004', 7: '7', -3: '-3'}
+        for valor, esperado in casos.items():
+            self.assertEqual(numero_js(valor), esperado, repr(valor))
+
+    def test_o_hash_de_cada_computador_e_o_publicHash_do_kernel_em_cada_tick(self):
+        pasta = Path(tempfile.mkdtemp(prefix='sz-registro-'))
+        try:
+            sala = SalaDeEnsaio(registro=Registro(pasta / 'sala.jsonl'))
+            conexoes = []
+            try:
+                for numero in range(1, 5):
+                    conexao = conectar(sala, chave(numero))
+                    conexao.registro = Registro(pasta / f'pc{numero}.jsonl')
+                    conexoes.append(conexao)
+                sala.comando('')
+                guardados = {}
+                primeira = conexoes[0]
+                esperar(lambda: ultimo(primeira, guardados), mensagem='o primeiro estado')
+                # Um ponto no placar no meio: o estado muda de verdade, não só o tick.
+                primeira.enviar('mp.command', comando(ultimo(primeira, guardados), 'marcar'))
+                esperar(lambda: (ultimo(primeira, guardados) or {}).get('publicState', {}).get('tick', 0) > 90,
+                        mensagem='noventa ticks')
+            finally:
+                for conexao in conexoes:
+                    conexao.fechar(avisar=False)
+                sala.fechar()
+
+            def linhas(nome):
+                return [json.loads(linha) for linha in
+                        (pasta / nome).read_text(encoding='utf-8').splitlines()]
+
+            do_kernel = {}
+            entradas = []
+            for linha in linhas('sala.jsonl'):
+                if 'entrou' in linha:
+                    entradas.append((linha['entrou'], linha['de']))
+                else:
+                    self.assertNotIn(linha['tick'], do_kernel)
+                    do_kernel[linha['tick']] = linha['hash']
+            self.assertEqual(sorted(v for v, _ in entradas), [1, 2, 3, 4])
+            self.assertEqual({de for _, de in entradas}, {'127.0.0.1'})
+            self.assertGreater(len(do_kernel), 90)
+            # Controle: dois ticks diferentes têm hashes diferentes (o hash não é constante).
+            self.assertGreater(len(set(do_kernel.values())), 80)
+            for numero in range(1, 5):
+                vistos = linhas(f'pc{numero}.jsonl')
+                self.assertGreater(len(vistos), 80, numero)
+                for linha in vistos:
+                    self.assertNotIn('erro', linha)
+                    self.assertEqual(linha['hash'], do_kernel[linha['tick']], (numero, linha['tick']))
+            # Controle negativo: um estado alterado (um tick a mais) não tem o hash do kernel.
+            estado = dict(ultimo(primeira, guardados)['publicState'])
+            certo = hash_publico(estado)
+            self.assertEqual(certo, do_kernel[estado['tick']])
+            estado['tick'] += 1
+            self.assertNotEqual(hash_publico(estado), certo)
+        finally:
+            shutil.rmtree(pasta, ignore_errors=True)
 
 
 class KernelEJogo(unittest.TestCase):

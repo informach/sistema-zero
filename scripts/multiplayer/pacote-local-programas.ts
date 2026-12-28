@@ -40,6 +40,7 @@ function passoComum(motor: PythonMultiplayerEngineId, modo: Modo) {
   const a = acoesDoMotor(motor, modo)
   return `
 import json
+import os
 import time
 
 MODO = ${JSON.stringify(modo)}
@@ -48,9 +49,14 @@ PARAR = ${a.parar ? JSON.stringify(a.parar) : 'None'}
 PASSAR = ${JSON.stringify(a.passar)}
 ACAO = ${JSON.stringify(a.acao)}
 CONTADOR = ${a.contador ? JSON.stringify(a.contador) : 'None'}
-LIMITE = 90
+# SZ_ENSAIO_DURACAO: o ensaio segue pelo menos estes segundos (a rede de casa derruba e devolve um
+# computador no meio). SZ_ENSAIO_QUADROS: a pasta onde a janela guarda um quadro (Raylib no Mac).
+DURACAO = float(os.environ.get('SZ_ENSAIO_DURACAO', '0'))
+QUADROS = os.environ.get('SZ_ENSAIO_QUADROS')
+LIMITE = 90 + DURACAO
 ensaio = {'quadro': 0, 'comecou': 0, 'movidos': set(), 'vezes': set(), 'pronto': None,
-          'minha_vez_desde': None, 'inicio': None, 'parou': False, 'entrou': 0, 'passou': False, 'teclado': None}
+          'minha_vez_desde': None, 'inicio': None, 'parou': False, 'entrou': 0, 'passou': False, 'teclado': None,
+          'capturado': None}
 objetos = {}
 origens = {}
 
@@ -86,6 +92,7 @@ def relatorio(ok):
         'contador': sz.shared_value(CONTADOR) if CONTADOR else None,
         'quadros': ensaio['quadro'],
         'teclado': ensaio['teclado'],
+        'capturado': ensaio['capturado'],
     }
     print('RELATORIO ' + json.dumps(dados), flush=True)
 
@@ -115,7 +122,7 @@ def passo_do_ensaio(posicao):
         sz.request_action('move', PARAR)
     # As ações de quem chega no mesmo tick disputam a mesma revisão: a do segundo é recusada
     # pelo kernel. O jogo pede de novo até o placar compartilhado chegar lá.
-    if quadro == 20 or (CONTADOR is not None and quadro % 15 == 0 and sz.shared_value(CONTADOR) < 4):
+    if quadro == 20 or (CONTADOR is not None and quadro % 15 == 0 and sz.shared_value(CONTADOR) < len(objetos)):
         sz.request_action(ACAO, [])
     # Passar a vez uma vez só: depois, o prazo da vez (o fim de vez que a sala manda ao kernel)
     # leva a vez adiante. A regra da fixture decide para quem vai a vez passada.
@@ -129,9 +136,13 @@ def passo_do_ensaio(posicao):
         elif eu in ensaio['movidos'] and agora - ensaio['minha_vez_desde'] >= 1:
             ensaio['passou'] = True
             sz.submit_turn(PASSAR, [])
-    pronto = (len(ensaio['movidos']) == 4 and
-              (MODO != 'turn-based' or ensaio['vezes'] >= {1, 2, 3, 4}) and
-              (CONTADOR is None or sz.shared_value(CONTADOR) >= 4))
+    # Todos os que entraram na rodada (quatro na rede de casa, dois na sala do Mac).
+    todos = set(objetos)
+    pronto = (ensaio['movidos'] >= todos and
+              (MODO != 'turn-based' or ensaio['vezes'] >= todos) and
+              (CONTADOR is None or sz.shared_value(CONTADOR) >= len(todos)) and
+              (QUADROS is None or ensaio['capturado'] is not None) and
+              agora - ensaio['inicio'] >= DURACAO)
     if pronto and ensaio['pronto'] is None:
         ensaio['pronto'] = agora
     if ensaio['pronto'] is not None and agora - ensaio['pronto'] > 3:
@@ -237,12 +248,36 @@ pygame.quit()
 ${comum}
 init_window(640, 480, "Ensaio")
 set_target_fps(60)
+
+def capturar():
+    """Com SZ_ENSAIO_QUADROS: guarda o quadro da janela depois que todos andaram e conta os pixels
+    do personagem (a cor que só o desenho da criança usa). Antes do end_drawing: o buffer de trás
+    ainda tem o quadro inteiro."""
+    if QUADROS is None or ensaio['capturado'] is not None or ensaio['quadro'] < 60:
+        return
+    if not ensaio['movidos'] >= set(objetos):
+        return
+    imagem = load_image_from_screen()
+    caminho = os.path.join(QUADROS, f'quadro-jogador-{sz.my_player()}.png')
+    export_image(imagem, caminho)
+    personagem = 0
+    for y in range(0, imagem.height, 2):
+        for x in range(0, imagem.width, 2):
+            cor = get_image_color(imagem, x, y)
+            if (cor.r, cor.g, cor.b) == (15, 118, 110):
+                personagem += 1
+    ensaio['capturado'] = {'arquivo': caminho, 'largura': imagem.width, 'altura': imagem.height,
+                           'pixels_do_personagem': personagem, 'janela': bool(is_window_ready()) and
+                           not is_window_hidden()}
+    unload_image(imagem)
+
 ligar_todos(lambda jogador: Vector2(0, 0), lambda v: (v.x, v.y))
 while not window_should_close():
     begin_drawing()
     clear_background(Color(20, 24, 60, 255))
     for nave in objetos.values():
         draw_circle_v(nave, 12, Color(15, 118, 110, 255))
+    capturar()
     end_drawing()
     if passo_do_ensaio(lambda v: (v.x, v.y)):
         break
@@ -254,6 +289,29 @@ ${comum}
 init_window(640, 480, "Ensaio 3D")
 camera = Camera3D(Vector3(0, 12, 14), Vector3(0, 0, 0), Vector3(0, 1, 0), 45, CAMERA_PERSPECTIVE)
 set_target_fps(60)
+
+def capturar():
+    """Com SZ_ENSAIO_QUADROS: guarda o quadro da janela depois que todos andaram e conta os pixels
+    do personagem (a cor que só o desenho da criança usa). Antes do end_drawing: o buffer de trás
+    ainda tem o quadro inteiro."""
+    if QUADROS is None or ensaio['capturado'] is not None or ensaio['quadro'] < 60:
+        return
+    if not ensaio['movidos'] >= set(objetos):
+        return
+    imagem = load_image_from_screen()
+    caminho = os.path.join(QUADROS, f'quadro-jogador-{sz.my_player()}.png')
+    export_image(imagem, caminho)
+    personagem = 0
+    for y in range(0, imagem.height, 2):
+        for x in range(0, imagem.width, 2):
+            cor = get_image_color(imagem, x, y)
+            if (cor.r, cor.g, cor.b) == (15, 118, 110):
+                personagem += 1
+    ensaio['capturado'] = {'arquivo': caminho, 'largura': imagem.width, 'altura': imagem.height,
+                           'pixels_do_personagem': personagem, 'janela': bool(is_window_ready()) and
+                           not is_window_hidden()}
+    unload_image(imagem)
+
 ligar_todos(lambda jogador: Vector3(0, 0, 0), lambda v: (v.x, v.z))
 sz.follow_player(objetos[sz.my_player()])
 while not window_should_close():
@@ -264,6 +322,7 @@ while not window_should_close():
     for heroi in objetos.values():
         draw_cube(heroi, 0.7, 1.5, 0.7, Color(15, 118, 110, 255))
     end_mode_3d()
+    capturar()
     end_drawing()
     if passo_do_ensaio(lambda v: (v.x, v.z)):
         break
