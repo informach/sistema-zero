@@ -1,6 +1,6 @@
 # Aula 12 · Ser sócio e a bolsa
 
-**Objetivo observável:** Calcular um resultado bruto de uma ação sem prometer ganho e separar a bolsa, o lugar, do Ibovespa, o número que resume. · **BNCC:** EF05MA07, EF05MA22, EF05MA24 · **Faça você:** Como no vídeo: registrar compra, dividendo e venda sem o preço de depois e dizer o resultado se a venda fosse por quarenta e seis. Agora outro caso: separar a bolsa do índice e comparar duas lojas com o placar do grupo.
+**Objetivo observável:** Calcular um resultado bruto de uma ação sem prometer ganho e separar a bolsa, o lugar, do Ibovespa, o número que resume. · **BNCC:** EF05MA07, EF05MA22, EF05MA24 · **Faça você:** Abra Investimentos. Acompanhe a compra, o dividendo e a venda. Quanto mudou o dinheiro do Dedé? Depois, monte o painel da feira com o lugar, o placar e as duas lojas.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -48,6 +48,6 @@ Duração estimada: 76 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. O primeiro fica em destaque, sem solução.
+**Último quadro:** Primeira tarefa em foco, sem resposta selecionada.
 
 **Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `contorno-tracejado`, `meme-placar`, `jogadores`, `cartoes-virados`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

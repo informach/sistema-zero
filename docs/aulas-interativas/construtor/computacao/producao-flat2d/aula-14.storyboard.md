@@ -1,6 +1,6 @@
 # Aula 14 · Missão de encerramento
 
-Objetivo observável: Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório. · BNCC: EF05CO04 · EF04CO02 · EF04CO07 · EF05CO09 · Faça você: Filtrar os registros reais e sem repetição; depois, montar o boletim com a contagem conferida, a imagem autorizada e o crédito.
+Objetivo observável: Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório. · BNCC: EF05CO04 · EF04CO02 · EF04CO07 · EF05CO09 · Faça você: Confira a contagem das aves. Depois, abra Registros e veja quais observações valem. Em Mensagens, envie a imagem autorizada com um recado. Escolha a manchete e o crédito.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-14.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -22,13 +22,13 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Tomara que venha a onça!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena compara o jogador com a capa do álbum e os dois tucanos com o tucano já colado.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `album-da-reserva`, `pacotinhos`, `filtro-duas-perguntas`, `fila-de-figurinhas`, `numero-dois`.
 
 ## Clipe computacao-construtor-a14-p02 · Antes de publicar
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `corredor-da-escola`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,10 +41,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 7 | “aponte um problema.” | conjunto | O rascunho inteiro, parado; nenhum problema marcado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | revisar |
 | 8 | “qual dos três problemas pode prejudicar uma pessoa de verdade?” | comparação | Os três cartões de conferência lado a lado, parados. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar as consequências |
 | 9 | “um boletim bom não é só bonito:” | médio da professora | Os três cartões se alinham embaixo de uma folha de boletim em branco. | Helena `apresentar` | rascunho | nomear a ideia |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Passe da contagem para o seletor de anexo em Mensagens. Mostre a área do recado e a posição da manchete e do crédito. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Enquadre o filtro vazio da contagem de aves. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 11 | “Leia os registros. Envie a imagem autorizada e dê o crédito.” | detalhe | Passe de Registros ao seletor de anexo em Mensagens. Enquadre a área do recado, a manchete e o crédito na ordem da fala. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Zappy:** “Ficou lindo, pode publicar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`; cenário `corredor-da-escola`; objetos `mural-da-escola`, `rascunho-da-noticia`, `pegadas-repetidas`, `foto-do-visitante`, `tatu-desenhado`, `faixa-de-credito`, `tres-conferencias`, `caderno-de-registros`, `boletim-da-estacao`.
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`; cenário `corredor-da-escola`; objetos `mural-da-escola`, `rascunho-da-noticia`, `pegadas-repetidas`, `foto-do-visitante`, `tatu-desenhado`, `faixa-de-credito`, `tres-conferencias`, `caderno-de-registros`, `boletim-da-estacao`, `computador-da-missao`.

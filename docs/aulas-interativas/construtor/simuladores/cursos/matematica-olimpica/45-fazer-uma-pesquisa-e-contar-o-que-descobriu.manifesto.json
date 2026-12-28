@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-45-ideia",
-      "plannedVideo": "Título: A pergunta e as respostas\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 1.\n\nDemonstração dentro da plataforma. Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam. Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: A pergunta e as respostas\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 1."
     },
     {
       "key": "video-45-ideia-1",
-      "plannedVideo": "Título: O gráfico certo e a conclusão\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O gráfico certo e a conclusão\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 2.\n\nDemonstração dentro da plataforma. Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam. Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -25,12 +25,12 @@
           "momentos": [
             {
               "key": "como-no-video",
-              "title": "Uma pesquisa com 16 respostas",
+              "title": "O sabor preferido da turma",
               "rever": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                "prompt": "Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.",
                 "hints": [
                   "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra."
                 ],
@@ -39,8 +39,8 @@
                   "version": 1,
                   "id": "ct-2-45-1",
                   "band": "construtor",
-                  "title": "Uma pesquisa com 16 respostas",
-                  "goal": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                  "title": "O sabor preferido da turma",
+                  "goal": "Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.",
                   "help": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
                   "apps": ["Laboratório", "Calculadora"],
                   "model": "desktop",

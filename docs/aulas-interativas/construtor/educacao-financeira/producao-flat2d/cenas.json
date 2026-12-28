@@ -848,7 +848,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "estante-cofrinho",
       "objetos": [
@@ -880,7 +880,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.",
+          "ancora": "Agora, no Mercado, compare o preço do mesmo jogo de montar nas duas lojas, com a entrega.",
           "plano": "conjunto"
         }
       ],
@@ -976,29 +976,29 @@
           "pausaS": 4
         },
         {
-          "ancora": "Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.",
+          "ancora": "Agora, no Mercado, compare o preço do mesmo jogo de montar nas duas lojas, com a entrega.",
           "alvo": "caso-1",
           "mecanismo": "aparecer",
-          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar duas lojas, caixas iguais e uma bicicleta de entrega. Dar tempo para reconhecer o cenário."
+          "detalhe": "Mostre o mesmo jogo de montar nos dois carrinhos do Mercado. Destaque a entrega e a linha do total."
         },
         {
-          "ancora": "Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.",
+          "ancora": "Agora, no Mercado, compare o preço do mesmo jogo de montar nas duas lojas, com a entrega.",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Depois, acompanhe o dinheiro no cofrinho, semana por semana.",
+          "ancora": "Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.",
           "alvo": "caso-2",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, mostrar cofrinho e três marcas de tempo. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+          "detalhe": "Em Banco, mostre o saldo e o botão de mais ao lado de Semanas. Espere a mudança no saldo."
         },
         {
-          "ancora": "Depois, acompanhe o dinheiro no cofrinho, semana por semana.",
+          "ancora": "Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.",
           "alvo": "helena",
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, duas lojas, caixas iguais e uma bicicleta de entrega. Depois, cofrinho e três marcas de tempo. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Primeira tarefa em foco, sem resposta selecionada."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a04-p01",
@@ -1422,7 +1422,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "zappy"],
       "cenario": "quadro-planos",
       "objetos": [
@@ -1539,7 +1539,7 @@
           "ancora": "Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.",
           "alvo": "caso-1",
           "mecanismo": "aparecer",
-          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar empréstimo de Dedé e duas páginas do calendário. Dar tempo para reconhecer o cenário."
+          "detalhe": "Mostre o empréstimo e os dois campos de juros."
         },
         {
           "ancora": "Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.",
@@ -1547,18 +1547,18 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "Depois, compare onde chegam os dois planos.",
+          "ancora": "Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?",
           "alvo": "caso-2",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, mostrar dois caminhos de moedas com a chegada em aberto. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+          "detalhe": "Destaque o botão de mais ao lado de Períodos, em Investimentos. Com outro valor inicial, avance uma vez e espere o saldo mudar."
         },
         {
-          "ancora": "Depois, compare onde chegam os dois planos.",
+          "ancora": "Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?",
           "alvo": "helena",
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, empréstimo de Dedé e duas páginas do calendário. Depois, dois caminhos de moedas com a chegada em aberto. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Primeira tarefa em foco, sem resposta selecionada."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a06-p01",
@@ -1717,7 +1717,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "banca-cesta",
       "objetos": [
@@ -1752,7 +1752,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "Na mochila, descubra quanto custam as quatro parcelas juntas.",
+          "ancora": "Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista.",
           "plano": "conjunto"
         }
       ],
@@ -1860,13 +1860,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "Na mochila, descubra quanto custam as quatro parcelas juntas.",
+          "ancora": "Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista.",
           "alvo": "caso-1",
           "mecanismo": "aparecer",
-          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar mochila e quatro parcelas separadas. Dar tempo para reconhecer o cenário."
+          "detalhe": "Mostre a ficha de parcelas ao lado da coluna B e localize o botão Somar."
         },
         {
-          "ancora": "Na mochila, descubra quanto custam as quatro parcelas juntas.",
+          "ancora": "Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista.",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -1874,7 +1874,7 @@
           "ancora": "Depois, compare o que faltou para a cesta em cada mês.",
           "alvo": "caso-2",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, mostrar mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+          "detalhe": "Mostre a mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
         },
         {
           "ancora": "Depois, compare o que faltou para a cesta em cada mês.",
@@ -1882,7 +1882,7 @@
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, mochila e quatro parcelas separadas. Depois, mesma cesta em dois meses ao lado das notas. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Primeira tarefa em foco, sem resposta selecionada."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a07-p01",
@@ -2068,7 +2068,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.",
+          "ancora": "Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu?",
           "plano": "conjunto"
         }
       ],
@@ -2160,13 +2160,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.",
+          "ancora": "Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu?",
           "alvo": "caso-1",
           "mecanismo": "aparecer",
-          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar recorte do jornal com os três lugares vazios. Dar tempo para reconhecer o cenário."
+          "detalhe": "Alterne entre as duas edições do Jornal. Mantenha a taxa e o rótulo Ontem ou Hoje no mesmo enquadramento."
         },
         {
-          "ancora": "Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.",
+          "ancora": "Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu?",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -2174,7 +2174,7 @@
           "ancora": "Depois, escolha o que entra na produção da cidade neste ano.",
           "alvo": "caso-2",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, mostrar padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+          "detalhe": "Ao lado, mostrar a padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
         },
         {
           "ancora": "Depois, escolha o que entra na produção da cidade neste ano.",
@@ -2182,7 +2182,7 @@
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, recorte do jornal com os três lugares vazios. Depois, padaria, oficina e bicicleta usada. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Primeira tarefa em foco, sem resposta selecionada."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a08-p01",
@@ -3498,7 +3498,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.",
+          "ancora": "Abra Investimentos. Acompanhe a compra, o dividendo e a venda. Quanto mudou o dinheiro do Dedé?",
           "plano": "conjunto"
         }
       ],
@@ -3584,13 +3584,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.",
+          "ancora": "Abra Investimentos. Acompanhe a compra, o dividendo e a venda. Quanto mudou o dinheiro do Dedé?",
           "alvo": "caso-1",
           "mecanismo": "aparecer",
-          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar sorveteria e movimentos da conta de Dedé. Dar tempo para reconhecer o cenário."
+          "detalhe": "Aproxime os três eventos do investimento fictício. Mostre a mudança no caixa em um exemplo e espere a barra se estabilizar."
         },
         {
-          "ancora": "Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.",
+          "ancora": "Abra Investimentos. Acompanhe a compra, o dividendo e a venda. Quanto mudou o dinheiro do Dedé?",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -3606,12 +3606,12 @@
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Primeira tarefa em foco, sem resposta selecionada."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a13-p01",
       "aula": 13,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "computador-casa",
       "objetos": [
@@ -3666,10 +3666,6 @@
         {
           "ancora": "O certo é parar",
           "plano": "conjunto"
-        },
-        {
-          "ancora": "Agora é a sua vez",
-          "plano": "comparação"
         }
       ],
       "eventos": [
@@ -3788,23 +3784,24 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "Agora é a sua vez",
-          "alvo": "pagina-loja",
-          "mecanismo": "troca de estado",
-          "detalhe": "As duas lojas de volta, sem o total."
+          "ancora": "O que você faria se recebesse essa mensagem?",
+          "alvo": "balao-mensagem",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "A mensagem fica parada. Nenhum campo para digitar. Pausa de 3 s."
         },
         {
-          "ancora": "Agora é a sua vez",
+          "ancora": "O que você faria se recebesse essa mensagem?",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "pausaS": 3
         }
       ],
-      "terminaEm": "As páginas das duas lojas lado a lado com preço e frete, sem o total montado."
+      "terminaEm": "Debinha longe do teclado, a mensagem parada e Helena em escuta."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-figurinhas",
       "objetos": [
@@ -3838,7 +3835,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.",
+          "ancora": "Agora, no Mercado, a compra é um par de tênis. Compare os carrinhos com a entrega e o desconto. Depois, veja se a mensagem é segura.",
           "plano": "conjunto"
         }
       ],
@@ -3946,29 +3943,29 @@
           "pausaS": 4
         },
         {
-          "ancora": "Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.",
+          "ancora": "Agora, no Mercado, a compra é um par de tênis. Compare os carrinhos com a entrega e o desconto. Depois, veja se a mensagem é segura.",
           "alvo": "caso-1",
           "mecanismo": "aparecer",
-          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar mochila e etiquetas da compra, sem soma. Dar tempo para reconhecer o cenário."
+          "detalhe": "Mostre o mesmo par de tênis nos dois carrinhos. Aproxime o frete, o desconto e o total no Mercado. Mostre a pergunta sobre a mensagem sem selecionar uma resposta."
         },
         {
-          "ancora": "Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.",
+          "ancora": "Agora, no Mercado, a compra é um par de tênis. Compare os carrinhos com a entrega e o desconto. Depois, veja se a mensagem é segura.",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Depois, descubra qual valor é o empréstimo, qual é o juro e qual é o total.",
+          "ancora": "Por fim, descubra qual valor é o empréstimo, qual é o juro e qual é o total.",
           "alvo": "caso-2",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, mostrar contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+          "detalhe": "Ao lado, mostrar o contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
         },
         {
-          "ancora": "Depois, descubra qual valor é o empréstimo, qual é o juro e qual é o total.",
+          "ancora": "Por fim, descubra qual valor é o empréstimo, qual é o juro e qual é o total.",
           "alvo": "helena",
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, mochila e etiquetas da compra, sem soma. Depois, contrato com três espaços em branco. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Primeira tarefa em foco, sem resposta selecionada."
     }
   ]
 }

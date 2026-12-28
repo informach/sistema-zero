@@ -1,5 +1,14 @@
 # Construtor(a)
 
+## Preparar uma aula em vídeo
+
+1. Escolha a aula no [mapa de produção](REVISAO-2026-12-28.md). Abra os três links da linha e jogue o Faça você. Para as 16 aulas com computador, o mapa aponta para o manifesto completo em `simuladores/cursos`. O arquivo em `nativo` ou `aulas` é apenas a base nessas aulas.
+2. Confira o [passo a passo das missões](simuladores/producao.md). Mostre os controles no lugar real. Use um exemplo diferente do desafio, acompanhe a ação até o resultado e deixe a primeira tentativa para quem assiste. A demonstração entra no último vídeo antes do Faça você. Em Matemática, preserve o vídeo de revisão depois da prática.
+3. Na raiz do repositório, rode `python -B -X utf8 docs/aulas-interativas/construtor/conferir-producao.py`. A conferência usa Python e Bun com as dependências do projeto. Compara roteiro, arquivos de fala, cenas, atividades e links do mapa. Não grava áudio nem publica no Admin.
+4. Siga a [receita do Estúdio](../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md). Antes de usar créditos, ensaie a tela com os personagens e confira os gestos, as expressões e os tempos de observação. Grave por personagem e confira os cortes ouvindo cada troca de voz. Entregue o [pacote editável](../../../scripts/cursos/estudio/README.md) com os projetos EdiSVG vinculados ao EdiAula.
+
+## Acervo
+
 [Manifestos para produção, computador das atividades e missões dos mapas](simuladores/README.md)
 
 [Autonomia da criança, oficinas na tela e critérios de revisão](AUTONOMIA.md)

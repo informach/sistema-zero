@@ -1,6 +1,6 @@
 # Aula 3 · Comparar e planejar
 
-**Objetivo observável:** Comparar ofertas pelo total com a entrega e prever quando uma meta fica pronta com aportes iguais. · **BNCC:** EF04MA25, EF04MA03, EF04MA06 · **Faça você:** Como no vídeo: montar os totais com entrega das lojas A e B e dizer o que muda quando o frete de A cai. Agora outro caso: completar o cofrinho da meta de noventa e cinco reais e dizer quanto falta se um aporte for menor.
+**Objetivo observável:** Comparar ofertas pelo total com a entrega e prever quando uma meta fica pronta com aportes iguais. · **BNCC:** EF04MA25, EF04MA03, EF04MA06 · **Faça você:** Agora, no Mercado, compare o preço do mesmo jogo de montar nas duas lojas, com a entrega. Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -28,7 +28,7 @@ Duração estimada: 72 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `computador-lojas`; objetos `computador`, `caixa-tintas`, `paginas-loja`, `etiqueta`, `linha-frete`, `selo-entrega`, `quadro-tres-colunas`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a03-p02 · Quanto falta e em quanto tempo?
-Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: estante com o jogo e a mesa com o cofrinho e a barra da meta
+Duração estimada: 75 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: estante com o jogo e a mesa com o cofrinho e a barra da meta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,13 +41,13 @@ Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 | 7 | “o cofrinho não rende nada” | detalhe | O cofrinho de perfil, sem nada saindo dele. | Helena `pensar` | barra | aporte não é rendimento |
 | 8 | “Agora a turma tem uma meta maior” | comparação | Uma barra nova de noventa e cinco com o trecho de vinte preenchido e o resto vazio. | Helena sai do quadro | cofrinho | nova situação |
 | 9 | “Em que semana a turma chega lá?” | comparação | A faixa das semanas vazia e pulsando; nenhum bloco novo. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
-| 10 | “No Mercado, compare o preço da mesma caixa nas duas lojas, com a entrega.” | conjunto | Mostre os dois carrinhos no Mercado, com uma caixa em cada um. Destaque a entrega e a linha do total. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 11 | “Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.” | conjunto | Mostre a meta e o botão de mais ao lado de Semanas, em Banco. Espere a mudança no saldo. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 10 | “Agora, no Mercado, compare o preço do mesmo jogo de montar nas duas lojas, com a entrega.” | conjunto | Mostre o mesmo jogo de montar nos dois carrinhos do Mercado. Destaque a entrega e a linha do total. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.” | conjunto | Em Banco, mostre o saldo e o botão de mais ao lado de Semanas. Espere a mudança no saldo. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Ih, ainda faltam os quarenta inteiros!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os dois casos na ordem da atividade. Primeiro, duas lojas, caixas iguais e uma bicicleta de entrega. Depois, cofrinho e três marcas de tempo. O primeiro fica em destaque, sem solução.
+**Último quadro:** Primeira tarefa em foco, sem resposta selecionada.
 
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `estante-cofrinho`; objetos `jogo-tabuleiro`, `etiqueta`, `cofrinho`, `barra-meta`, `bloco-dez`, `faixa-semanas`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).
