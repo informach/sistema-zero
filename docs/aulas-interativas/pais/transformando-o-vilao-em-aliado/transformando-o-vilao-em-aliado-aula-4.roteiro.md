@@ -1,93 +1,124 @@
 # Roteiro de produção · transformando-o-vilao-em-aliado-aula-4
 
-A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção, e a apresentadora é o avatar da Helena (HeyGen) durante toda a aula. A fala copiável da aula inteira está no arquivo `.elevenlabs.txt` ao lado. Os depoimentos são cortes já existentes e entram em edição no ponto indicado; o texto deles não vai para a voz.
+<!-- vozes: elenco-flat2d -->
 
-## Parte 1. Programar não é um bicho de sete cabeças
+Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-4.storyboard.md).
 
-**Clipe:** `video-a4-blocos`
+## Parte 1. Olha o motor, pai
 
-**Na tela:** No "aquela tela preta", contrastar [na edição: tela preta cheia de código e, em seguida, blocos coloridos de arrastar]. No "Quando o despertador tocar", mostrar a regra da rotina [na edição: quando o despertador tocar, se for dia de escola, então trocar de roupa, tomar café e escovar os dentes]. No "Quando o personagem tocar na porta", mostrar a regra do jogo [na edição: quando o personagem tocar na porta, se ele estiver com a chave, então ele pode entrar]. No "a gente está falando de sequenciação", voltar para a apresentadora [na edição: avatar da Helena].
+**Clipe:** `video-a4-avioes`
+
+**Na tela:** No "Você tá fazendo o jantar e ouve lá da sala...", [na edição: Transição “Parecem iguais” (1.8 s). Helena abre. Som de casa baixo, sem cobrir a criança.] No "Pai, vem ver esse avião pousando!", [na edição: Ver o rosto de Dedé e o verso do aparelho. Adiar a comparação entre as asas até Júlio sentar.] No "Tô com a mão molhada. Guarda aí que eu já vou.", [na edição: Pai termina de lavar a louça, enxuga as mãos e volta.] No "O Júlio seca as mãos.", [na edição: Distinguir os dois aparelhos. O celular do pai permanece na cozinha. Na sala, só a tela que o Dedé segura. Sem revelar os motores ainda.] No "Cadê o avião que você ia me mostrar?", [na edição: Pai senta ao lado da criança e espera.] No "Ó! Agora vem o grandão.", [na edição: Passa um avião com um motor por asa. Entra outro com dois por asa.] No "Ué, esse aí não é o mesmo que acabou de passar?", [na edição: Os dois aviões têm o mesmo ângulo e cor.] No "Não, pai! Esse é outro.", [na edição: Manter as asas visíveis, sem apontar os motores ainda.] No "O Júlio olhou e ainda não viu a diferença.", [na edição: Os dois continuam olhando a tela.] No "Se você também não tivesse percebido, o que diria?", [na edição: Manter o enquadramento. Sem círculos nos motores. Pausa de 4 s após a fala.] No "Pra mim é igualzinho. Onde é que você tá olhando?", [na edição: Faixa “Onde você tá olhando?” (2.2 s). Pai aproxima o rosto, sem tomar o celular.] No "Aqui, ó. Esse tem dois motores desse lado. O outro só tinha um.", [na edição: Só agora repetir ambos e destacar um lado de cada avião.] No "Ah, agora eu vi! Eu tava olhando pro bico.", [na edição: Os dois voltam a assistir. Encerrar aqui.] No "O Júlio voltou, como prometeu.", [na edição: Recapitular a comparação de motores no mesmo lado de cada avião.] No "E se eu perguntei o nome do avião e ouvi um sei lá?", [na edição: Hipótese em uma faixa curta no mesmo quadro. Não trocar de assunto nem inventar marcas de aviões.] No "Eu também não sei o nome, filho. Mostra de novo onde você viu a diferença?", [na edição: Júlio aguarda, sem exigir fala. Dedé aponta para a asa.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[upbeat, welcoming voice] Oi! Que bom que você voltou. [curious] A gente terminou a última aula com uma dúvida no ar, lembra? Para criar um jogo, tem que programar. [thoughtful] E, quando a gente fala em programação, muita gente já pensa: "Ai, aquela tela preta, aqueles números, aquele trem difícil." E já fica meio assustado.
+[interested, animated voice] Você tá fazendo o jantar e ouve lá da sala...
 
-[reassuring, encouraging voice] Mas pode ficar tranquilo, que isso é coisa do passado. [engaging, energetic, conversational voice] Hoje a gente tem jeitos de programar muito mais simples, muito mais acessíveis para a criança. O pensamento por trás é o mesmo, o raciocínio, o passo a passo. [upbeat, encouraging voice] Só que hoje a criança arrasta bloquinhos coloridos para programar e fazer o joguinho dela.
+[thoughtful] Pai, vem ver esse avião pousando!
 
-[engaging, energetic, conversational voice] E, para falar a verdade, a programação em si nunca foi tão difícil assim. Ela está no dia a dia de todo mundo. O jeito de escrever é que sempre foi complicado, e isso mudou.
+[warmly] Tô com a mão molhada. Guarda aí que eu já vou.
 
-[curious] Quer ver como você mesmo já programou? [engaging, energetic, conversational voice] Todo mundo já programou, no sentido de usar esse pensamento no dia a dia. Muita gente já fez rotina visual para as crianças, não fez? Pois isso não deixa de ser uma programação. Tem uma lógica ali.
+[interested, animated voice] O Júlio seca as mãos. O celular dele vibra. Ele deixa o aparelho na bancada e vai até o Dedé.
 
-[confident, clear, unhurried voice] Olha um exemplo bem simples: "Quando o despertador tocar, se for dia de escola, então trocar de roupa, tomar café e escovar os dentes."
+[curious] Cadê o avião que você ia me mostrar?
 
-[curious] E no jogo, como é que fica? [confident, clear, unhurried voice] Fica assim: "Quando o personagem tocar na porta, se ele estiver com a chave, então ele pode entrar."
+[thoughtful] Ó! Agora vem o grandão.
 
-[pleased, lively voice] Viu? O pensamento que a gente usa no dia a dia é o mesmo que a gente usa no jogo. [engaging, energetic, conversational voice] Dá para ligar uma coisa na outra, só que de um jeito muito mais divertido, mais criativo e mais eficiente para trabalhar com as crianças.
+[curious] Ué, esse aí não é o mesmo que acabou de passar?
 
-[curious] E o que é que eu estou trabalhando aí? [confident, clear, unhurried voice] De novo, função executiva. Aqui, a gente está falando de sequenciação. [engaging, energetic, conversational voice] Eu tenho que me planejar e me organizar para seguir os passos numa certa ordem, até conseguir fazer a tarefa.
+[thoughtful] Não, pai! Esse é outro.
 
-[engaging, energetic, conversational voice] Volta naquele exemplo do jogo. A criança tem que entender que primeiro o personagem toca na porta, que ele só vai conseguir entrar se estiver com a chave, e que só depois de destravar é que ele entra na casa.
+[thoughtful] O Júlio olhou e ainda não viu a diferença.
 
-[curious] Agora leva isso para o dia a dia. [engaging, energetic, conversational voice] A gente até pode tomar banho de roupa, mas não é o normal, né? [confident, clear, unhurried voice] Eu só consigo entrar no banheiro se eu abrir a porta. Eu só tomo banho se eu tirar a roupa antes. E, quando eu saio do chuveiro, eu só visto a roupa depois de me enxugar. [pleased, lively voice] Olha aí a função executiva sendo trabalhada.
+[curious] Se você também não tivesse percebido, o que diria? [short pause]
 
-[engaging, energetic, conversational voice] E, com o personagem que eles vão criando no jogo, eles vão montando um repertório, uma memória de trabalho, que depois dá para usar no dia a dia. [warmly] Muita criança fala: "Eu fiz isso porque o personagem fez." Você já deve ter escutado isso em casa. [upbeat, encouraging voice] E a gente pode aproveitar isso para as habilidades do dia a dia.
+[curious] Pra mim é igualzinho. Onde é que você tá olhando?
 
-[curious] Por exemplo, a criança pensando assim: "Eu fui abrir a porta e ela estava trancada. Ah, é que eu esqueci a chave dentro da mochila." [pleased, lively voice] Olha o raciocínio! Olha ela criando uma estratégia para resolver um problema. [engaging, energetic, conversational voice] Ela pega o que o personagem fez lá no jogo e tenta adaptar para a situação que está vivendo agora. E assim eles vão ganhando essas habilidades também. [upbeat, encouraging voice] Clique em Próxima parte.
+[thoughtful] Aqui, ó. Esse tem dois motores desse lado. O outro só tinha um.
+
+[warmly] Ah, agora eu vi! Eu tava olhando pro bico.
+
+[warmly] O Júlio voltou, como prometeu. E o Dedé lembrou do outro avião, comparou e mostrou onde tava a diferença. Mesmo que ele só apontasse, o pai já ia ter uma pista do que chamou a atenção dele.
+
+[interested, animated voice] E se eu perguntei o nome do avião e ouvi um sei lá? Ainda dá pra voltar pro que ele queria mostrar.
+
+[curious] Eu também não sei o nome, filho. Mostra de novo onde você viu a diferença?
 ```
 
-## Parte 2. Um passo a passo para chegar a um objetivo
+## Parte 2. Uma pausa que cabe na história
 
-**Clipe:** `video-a4-passo`
+**Clipe:** `video-a4-historia`
 
-**Na tela:** No "um passo a passo para chegar a um objetivo", mostrar a definição [na edição: programar é passar um passo a passo para alcançar um objetivo]. No "eu tenho um caminho", mostrar o exemplo [na edição: tabuleiro com a bolinha, os obstáculos e a estrela]. No "eu vou para cima", animar o percurso [na edição: a bolinha sobe duas casas e anda três para a direita, até a estrela]. No "a criança tem que observar", mostrar o ciclo [na edição: observar, mudar a instrução, testar de novo].
+**Na tela:** No "Agora a Debinha tá vendo um desenho no tablet.", [na edição: Transição “Pra onde foi a meia?” (2.2 s). Tablet na mesa. A TV da sala fica ao fundo, sem espectadores. Ilustração original. Canto de tecido amarelo na boca do cão, meia amarela no pé da menina.] No "Pai, olha o cachorro!", [na edição: Debinha aponta. Júlio acompanha.] No "Ih, lá vai ele pro quintal...", [na edição: Os dois seguem a cena.] No "Aqui o pai podia dizer onde acha que a meia tá.", [na edição: Deixar a porta entreaberta. Nada revelado.] No "O que você acha que a Debinha tá querendo mostrar pro pai?", [na edição: Não mostrar a solução. Pausa de 4 s após a fala.] No "Aposto que ele levou pra caminha dele!", [na edição: Faixa “Ela viu uma pista” (2.0 s). O cão dobra a esquina do corredor.] No "Será? Eu só vi um negócio amarelo.", [na edição: Retomar a pontinha amarela. O pai espera.] No "É a cor da outra meia, pai!", [na edição: A menina do desenho encontra a meia junto à almofada do cachorro.] No "Ela viu o cachorro com um pano amarelo e lembrou da outra meia.", [na edição: Voltar ao desenho, mantendo a fala principal em primeiro plano.] No "Tá ali, pai! Na caminha dele, ó!", [na edição: Mostrar a meia amarela na caminha só junto com a descoberta da Debinha.] No "E agora, será que ela vai...", [na edição: Faixa “Quero ouvir essa parte” (2.3 s). Começa outra fala no desenho, sem som inteligível.] No "Peraí, pai, eu quero ouvir!", [na edição: Júlio para e acompanha em silêncio.] No "Agora o Júlio já sabe do que ela precisa.", [na edição: Helena em primeiro plano. Ao fundo, desligar só a TV sem espectadores. A história continua no tablet da Debinha.] No "Uma revisão que reuniu dezessete estudos com crianças de até seis anos encontrou uma pequena vantagem na aprendizagem, em média, quando um adulto usava a tela junto.", [na edição: Crédito breve na pausa natural. Taylor e colaboradores, 2024. Crianças de até seis anos. Sem comparar com a idade da Debinha.] No "Agora, pode ser que você esteja pensando Aqui em casa ninguém me chama pra ver nada.", [na edição: Transição “E se ele nunca me chama?” (2.5 s). Outra tarde, com o horário de terminar ainda distante. Júlio aparece à porta da sala. Deixar o tablet da cena anterior fora do quadro.] No "Ah, pai, ainda falta um tempão!", [na edição: Dedé olha para Júlio e protege a tela por um instante, sem desligar.] No "Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?", [na edição: Júlio espera fora do sofá e não toca no aparelho.] No "Peraí, vou voltar um pouquinho. Olha onde ele entrou!", [na edição: Retomar um vídeo de gato, sem reproduzir novamente a história dos aviões. Dedé abre espaço no sofá.] No "Ele podia ter dito que não.", [na edição: Os dois assistem. Evitar interrogatório ou moral da história na tela.] No "Na página seis tem um exemplo pra quem quase nunca recebe esse convite.", [na edição: Apoio 6. Mostrar o cartão Sem convite e a página 6. Um por vez.] No "No fim de cada prática tem um guia de bolso.", [na edição: Abrir a seleção de idade no guia da prática.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[engaging, energetic, conversational voice] Então, essa tal de programação nada mais é do que aquilo que a gente já vive todo dia. [confident, clear, unhurried voice] Porque, se eu for definir, programar é simplesmente passar um passo a passo para chegar a um objetivo.
+[engaging, energetic, conversational voice] Agora a Debinha tá vendo um desenho no tablet. A menina da história tá procurando uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. O cachorro acabou de passar com alguma coisa na boca.
 
-[curious] Quer ver na prática? [interested, animated voice] Olha aqui: eu tenho um caminho, tenho alguns obstáculos, e tenho o alvo, que é a estrela. Eu sou a bolinha. [engaging, energetic, conversational voice] E eu preciso programar essa bolinha para ela chegar até a estrela. Então eu vou passar o passo a passo para ela. Isso é programar.
+[excited] Pai, olha o cachorro!
 
-[confident, clear, unhurried voice] Eu vou dizer o que ela tem que fazer: se é para subir, se é para descer, se é para ir para a direita, se é para ir para a esquerda. [engaging, energetic, conversational voice] O programa segue esse passo a passo e chega aonde eu quero. E, no caso do jogo, esse objetivo é cada funcionalidade, cada pedacinho do nosso jogo.
+[warmly] Ih, lá vai ele pro quintal...
 
-[curious] E como é que eu faço essa bolinha chegar lá? [confident, clear, unhurried voice] Assim: eu vou para cima. [short pause] Para cima de novo. [short pause] Depois para a direita, para a direita de novo, e para a direita mais uma vez. [pleased, lively voice] Pronto, cheguei na estrela. Isso é programação.
+[interested, animated voice] Aqui o pai podia dizer onde acha que a meia tá. Podia também esperar um pouquinho.
 
-[reassuring, encouraging voice] E é só esse tipo de ideia que as crianças precisam ter para conseguir programar o jogo delas. Não é nada complicado, nada de outro mundo.
+[curious] O que você acha que a Debinha tá querendo mostrar pro pai? [short pause]
 
-[engaging, energetic, conversational voice] E, no meio desse processo, eles vão treinando e aprendendo várias coisas. Nesse exemplo simples, a criança tem que observar: para cada passo que eu pedi para a bolinha andar, para onde ela foi? O que aconteceu? Ela foi para o obstáculo ou foi para o lugar certo? [thoughtful] "Ah, não. Eu dei essa instrução, mas ela foi parar no obstáculo. [upbeat, encouraging voice] Então eu preciso mudar a minha instrução, para ela ir pelo caminho certo." E aí eu tento de novo.
+[excited] Aposto que ele levou pra caminha dele!
 
-[engaging, energetic, conversational voice] É mais ou menos esse vai e volta que a criança vai fazendo, até conseguir programar o que ela quer no jogo. [upbeat, encouraging voice] Clique em Próxima parte.
+[warmly] Será? Eu só vi um negócio amarelo.
+
+[excited] É a cor da outra meia, pai!
+
+[warmly] Ela viu o cachorro com um pano amarelo e lembrou da outra meia. Juntou as duas pistas e deu um palpite. Vamos ver se ela acertou?
+
+[excited] Tá ali, pai! Na caminha dele, ó!
+
+[warmly] E agora, será que ela vai...
+
+[excited] Peraí, pai, eu quero ouvir!
+
+[pleased, lively voice] Agora o Júlio já sabe do que ela precisa. Silêncio pra ouvir a história. E se a televisão da sala também tá ligada e ninguém tá vendo? Dá pra desligar a TV e se acomodar ali do lado dela.
+
+[interested, animated voice] Uma revisão que reuniu dezessete estudos com crianças de até seis anos encontrou uma pequena vantagem na aprendizagem, em média, quando um adulto usava a tela junto. Eu gosto de lembrar dessa cena. Às vezes minha parte é guardar meu celular e prestar atenção no que meu filho quis me mostrar.
+
+[warmly] Agora, pode ser que você esteja pensando Aqui em casa ninguém me chama pra ver nada. Lembra daquela frase da primeira aula? Eu só chego perto pra mandar desligar. Agora imagina o Júlio chegando um pouco antes, só pra fazer companhia.
+
+[thoughtful] Ah, pai, ainda falta um tempão!
+
+[curious] Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?
+
+[thoughtful] Peraí, vou voltar um pouquinho. Olha onde ele entrou!
+
+[pleased, lively voice] Ele podia ter dito que não. E aí tudo bem. O que faz diferença é seu filho poder contar com você também quando ainda tem tempo de sobra.
+
+[warmly] Na página seis tem um exemplo pra quem quase nunca recebe esse convite. Na prática, escolha Sem convite e experimente o que você diria.
+
+[interested, animated voice] No fim de cada prática tem um guia de bolso. Escolha a idade do seu filho pra ver como essa conversa pode mudar.
 ```
 
-## Parte 3. O que esse vai e volta treina
+## Parte 3. Quem ganha com essa indicação?
 
-**Clipe:** `video-a4-olhar`
+**Clipe:** `video-a4-conferir`
 
-**Na tela:** No "percepção global do ambiente", destacar o termo [na edição: percepção global do ambiente]. No "pensa numa sala de aula", ilustrar [na edição: sala de aula vista de cima, com o caminho até a carteira]. No "o horrível tornou legal", destacar a frase [na edição: O horrível tornou legal]. No "tudo o que se desenvolve quando a criança cria", listar [na edição: raciocínio lógico, resolução de problemas, foco, planejamento, lidar com o erro].
+**Na tela:** No "Pai, olha esse fone! O cara falou que é o melhor que tem.", [na edição: Transição “Esse fone é o melhor?” (2.2 s). Vídeo fictício sem marca. Texto legível “Parceria paga” e um cupom. O fone aparece apoiado na mesa.] No "Peraí, volta um pouquinho. O que tá escrito ali em cima?", [na edição: Dedé volta a tela. Pai continua ao lado.] No "Parceria paga. E daí?", [na edição: Manter o selo.] No "Pode ser um ótimo fone.", [na edição: Helena com o selo em tamanho legível.] No "O que vocês ainda precisam descobrir antes de acreditar que é o melhor?", [na edição: Não exibir comparação durante a pausa. Pausa de 5 s após a fala.] No "Eu começaria por uma coisa que interessa a vocês.", [na edição: Faixa “O que dá pra conferir?” (2.3 s). Separar opinião, relação comercial e teste. Nenhuma compra.] No "Com os menores, quem escolhe o conteúdo é você.", [na edição: Adulto escolhe um episódio, fecha ao final e guarda o aparelho.] No "Quer testar? Abra a cena do anúncio em Assiste comigo?", [na edição: Apoio 7. Mostrar fonte, teste e dúvida restante.] No "Se amanhã passar um avião e você olhar pra asa, já tem assunto com seu filho.", [na edição: Faixa “Vou lembrar disso” (2.0 s). Helena fecha. Retomar discretamente a asa.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[curious] E sabe o que esse observar, ajustar e tentar de novo treina? [confident, clear, unhurried voice] Uma habilidade muito importante, que se chama percepção global do ambiente. [engaging, energetic, conversational voice] Eu tenho que perceber o todo, o cenário inteiro, para entender de onde eu estou saindo e qual é o caminho que eu devo seguir. E, ao mesmo tempo, eu tenho que perceber o ponto que importa dentro desse todo.
+[thoughtful] Pai, olha esse fone! O cara falou que é o melhor que tem.
 
-[engaging, energetic, conversational voice] Leva isso para o dia a dia. A criança entra num lugar. [thoughtful] Ela não pode olhar só para o carrinho, porque senão ela esbarra em alguma coisa, derruba alguma coisa, deixa sem resposta alguém que deu oi. [confident, clear, unhurried voice] Ela precisa primeiro parar e olhar aquela sala toda.
+[curious] Peraí, volta um pouquinho. O que tá escrito ali em cima?
 
-[curious] Para ficar mais fácil, pensa numa sala de aula. [engaging, energetic, conversational voice] Eu chego e tenho que olhar para tudo aquilo: onde estão as carteiras, onde está o colega, se a professora está falando, se eu posso entrar, se eu não posso, se eu tenho que esperar. Qual foi a pista que me deram, naquele cenário, para eu montar o meu caminho até a minha carteira?
+[curious] Parceria paga. E daí?
 
-[confident, clear, unhurried voice] E aí, quando eu chego na minha carteira, o meu foco muda. Agora é um ponto só: pegar o caderno e colocar na mesa. Não é mais o cenário inteiro. [engaging, energetic, conversational voice] E, quando a aula começa, eu preciso equilibrar os dois.
+[interested, animated voice] Pode ser um ótimo fone. E o vídeo pode fazer parte de uma propaganda.
 
-[thoughtful] Então esse observar, mudar a instrução e testar de novo quer dizer flexibilizar, mudar a rota. E isso é super difícil, principalmente para a maioria das crianças autistas. Elas se esforçam demais para fazer uma coisa. E, se a gente não trabalha com elas o passo a passo, essa elaboração, essa observação, essa interpretação, elas se esforçam, chega lá no final, dá errado, elas desanimam e não querem repetir.
+[curious] O que vocês ainda precisam descobrir antes de acreditar que é o melhor? [short pause]
 
-[upbeat, encouraging voice] Agora, se é um joguinho com o meu personagem, com o assunto que eu adoro, fica muito mais fácil eu voltar e tentar de novo. [engaging, energetic, conversational voice] Porque eu estou ali ajudando o meu personagem, estou construindo aquilo com ele. Aí a criança topa muito mais fazer a tarefa.
+[confident, clear, unhurried voice] Eu começaria por uma coisa que interessa a vocês. Se a dúvida é se o microfone funciona bem com barulho, procurem alguém que mostre o teste numa sala barulhenta. Vejam se a pessoa também recebe pra divulgar. Uma indicação sozinha não resolve a dúvida.
 
-[engaging, energetic, conversational voice] E eu volto a bater nessa tecla, porque ela é importante: a tela é uma grande vilã que a gente não tem como combater. [upbeat, encouraging voice] Então, já que botou a mão no celular, já que botou a mão no tablet, vamos fazer aquilo valer a pena. Em vez de ficar só jogando e repetindo, vamos aprender, vamos elaborar, vamos criar, vamos treinar a frustração, vamos flexibilizar. [reassuring, encouraging voice] Vamos entender que existem caminhos novos, jeitos novos, e que está tudo bem. Ou que eu queria de um jeito, não deu, e eu vou ter que fazer de outro.
+[warmly] Com os menores, quem escolhe o conteúdo é você. Dá pra ver um trecho antes, conferir pra que idade ele serve e escolher um episódio que termine. Se o vídeo seguinte começa sozinho, procure a opção de desligar isso. Se não der, decidam onde encerrar e acompanhe a saída.
 
-[warmly] E deixa eu te contar uma história que a psicóloga que acompanha o André me contou, de um pacientezinho dela. Na hora em que ela pegou a atividade, ele falou: [thoughtful] "Que horrível." [warmly] E ela respondeu: "Ah, mas a gente está treinando. É horrível mesmo, vamos embora." E ele foi. Quando chegou no final, ele disse: [pleased, lively voice] "A gente pode continuar? Porque foi muito legal." [curious] Ela falou: "Uai, não entendi." [pleased, lively voice] E ele: "Não, é que o horrível tornou legal."
+[interested, animated voice] Quer testar? Abra a cena do anúncio em Assiste comigo? Na página sete da apostila, você encontra um jeito de conferir uma promessa do vídeo. Serve também pra pesquisa da escola.
 
-[warmly] Olha que bonito. Ele aprendeu ali que caminhos diferentes levam a lugares diferentes, e que esse lugar diferente pode ser encantador. [engaging, energetic, conversational voice] Ele não precisa ficar preso só naquele caminho de sempre. E o joguinho proporciona muito isso.
-
-[engaging, energetic, conversational voice] Então, só para a gente fechar, olha tudo o que se desenvolve quando a criança cria: [confident, clear, unhurried voice] o raciocínio lógico, a resolução de problemas, o foco, o planejamento, o lidar com o erro. [engaging, energetic, conversational voice] É tudo aquilo de que a gente vem falando. É treino mesmo, de habilidades cognitivas para a vida.
-
-[upbeat, encouraging voice] E na próxima aula eu respondo as duas dúvidas que eu mais escuto dos pais: [curious] "será que ele vai ter foco?" e "será que não vai ser difícil?". [upbeat, encouraging voice] Clique em Concluir aula para continuar.
+[pleased, lively voice] Se amanhã passar um avião e você olhar pra asa, já tem assunto com seu filho. Olhei pro motor dessa vez, hein? Ele vai saber que você prestou atenção. Na próxima aula, o que fazer quando ele tá com o controle na mão e qualquer conversa atrapalha a jogada?
 ```

@@ -5,8 +5,12 @@
  * compilador lê a colisão do cenário da árvore Pro com o descritor das cópias.
  */
 import { describe, expect, test } from 'bun:test'
+import {
+  studioProBuildFileLimitError,
+  verifyStudioProPlatformFiles,
+} from '@sistemazero/core/studio'
 import type { Project } from '#core'
-import { game3dProjectScript } from '../../official-extensions/multiplayer/adapters/__fixtures__/game3d/rules'
+import { game3dRulesScript } from '../../official-extensions/multiplayer/adapters/__fixtures__/game3d/rules'
 import { compileMultiplayerProject } from '../../official-extensions/multiplayer/compiler'
 import { readMoldaSceneCollision } from '../../official-extensions/multiplayer/moldaSceneReader'
 import { convertClassicToProTree } from '../../state/convertToPro'
@@ -45,7 +49,7 @@ async function moldaPro(): Promise<Project> {
     files: {
       'index.html': '<canvas id="palco" width="480" height="270"></canvas>',
       'style.css': '',
-      'script.js': `${game3dProjectScript('cooperative')}
+      'script.js': `${game3dRulesScript('cooperative')}
 SZGame3D.runProject(function () {
   var cena = SZGame3D.createScene('palco');
   SZGame3D.loadScene(cena, ${JSON.stringify(fonte.assetId)});
@@ -65,6 +69,21 @@ SZGame3D.runProject(function () {
 }
 
 describe('o cenário do Molda no Jogo 3D do Pro (MP-50 e MP-36)', () => {
+  test('o orçamento do compilador aceita só o carregador intacto, no caminho da conversão', async () => {
+    const original = await moldaPro()
+    for (const project of [original, (await projectProMultiplayerTree(original)).project]) {
+      const files: Record<string, string> = {}
+      for (const [path, node] of Object.entries(project.tree ?? {}))
+        if (node.kind === 'file') files[path] = node.content
+      const loader = files[SCENE_MODULE]
+      if (!loader) throw new Error('Faltou o carregador do cenário')
+      const limit = async (code: Record<string, string>) =>
+        studioProBuildFileLimitError(code, undefined, await verifyStudioProPlatformFiles(code))
+      expect(await limit(files)).toBeNull()
+      expect(await limit({ ...files, [SCENE_MODULE]: `${loader} ` })).toBe('FILE_TOO_LARGE')
+      expect(await limit({ ...files, 'src/copia.js': loader })).toBe('FILE_TOO_LARGE')
+    }
+  })
   test('a projeção aceita o carregador do cenário e as regras levam o chão do cenário', async () => {
     const project = await moldaPro()
     expect(project.tree?.[SCENE_MODULE]?.kind).toBe('file')

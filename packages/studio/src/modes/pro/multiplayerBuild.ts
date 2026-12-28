@@ -40,6 +40,7 @@ import {
 } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import type { Game2dMultiplayerPreludeData } from '../../official-extensions/multiplayer/preview/game2dBootstrap'
 import type { StudioProRuntimeAdapter } from '../../studio/pro-runtime'
+import { ProMultiplayerBuildCache } from './multiplayerBuildCache'
 import {
   inspectProMultiplayerCopies,
   type ProMultiplayerEngineId,
@@ -287,8 +288,7 @@ export interface ProMultiplayerBuild {
 }
 
 /** Os builds recentes, por revisão projetada e compilador (a sala e o laboratório reabrem). */
-const BUILDS = new Map<string, { at: number; build: Promise<ProMultiplayerBuild> }>()
-const RECENT_BUILDS = 4
+const BUILDS = new ProMultiplayerBuildCache()
 const builders = new WeakMap<object, number>()
 let nextBuilder = 1
 function builderKey(runtime: StudioProRuntimeAdapter | null | undefined): number {
@@ -310,29 +310,17 @@ export async function buildProMultiplayerGame(
   runtime: StudioProRuntimeAdapter | null | undefined,
   signal?: AbortSignal,
 ): Promise<ProMultiplayerBuild> {
+  signal?.throwIfAborted()
+  runtime?.signal?.throwIfAborted()
   const projection = await projectProMultiplayerTree(project)
   signal?.throwIfAborted()
+  runtime?.signal?.throwIfAborted()
   const key = `${builderKey(runtime)}:${projection.revision}`
-  const cached = BUILDS.get(key)
-  if (cached) {
-    const build = await cached.build.catch(() => null)
-    if (build && (build.game.kind === 'document' || build.game.expiresAt > Date.now() + 60_000)) {
-      cached.at = Date.now()
-      return build
-    }
-    BUILDS.delete(key)
-  }
-  const pending = buildProjection(projection, runtime, signal)
-  BUILDS.set(key, { at: Date.now(), build: pending })
-  pending.catch(() => {
-    if (BUILDS.get(key)?.build === pending) BUILDS.delete(key)
-  })
-  while (BUILDS.size > RECENT_BUILDS) {
-    const oldest = [...BUILDS.entries()].sort((a, b) => a[1].at - b[1].at)[0]
-    if (!oldest) break
-    BUILDS.delete(oldest[0])
-  }
-  return pending
+  const build = await BUILDS.get(key, () => buildProjection(projection, runtime, signal))
+  // A autorização é individual, mesmo quando outra tela iniciou o build.
+  signal?.throwIfAborted()
+  runtime?.signal?.throwIfAborted()
+  return build
 }
 
 async function buildProjection(

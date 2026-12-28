@@ -81,6 +81,7 @@ export function liveUpstreamPath(
     ],
     PUT: [`${session}/replay-progress`],
   }
+  if (scope === 'teacher') patterns.GET?.push(`${session}/published-lesson`)
   if (scope === 'teacher' || scope === 'school') {
     patterns.POST?.push(`${session}/control`)
     patterns.GET?.push(`${session}/demonstration`)

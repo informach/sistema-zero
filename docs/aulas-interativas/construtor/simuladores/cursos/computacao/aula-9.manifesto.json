@@ -10,14 +10,14 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma tela de cada vez\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02\n\nDemonstração dentro da plataforma. Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente. Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Uma tela de cada vez\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02\n\nDemonstração dentro da plataforma. Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva. Uma frase curta em cada slide. Salve antes de apresentar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
         "hints": [],
         "required": true,
         "activity": {
@@ -98,21 +98,20 @@
             {
               "key": "outro-caso",
               "title": "Dois slides",
-              "rever": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
+              "rever": "Uma frase curta em cada slide. Salve antes de apresentar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
-                "hints": [
-                  "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar."
-                ],
+                "prompt": "Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva.",
+                "hints": ["Uma frase curta em cada slide. Salve antes de apresentar."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-9-2",
                   "band": "construtor",
                   "title": "Dois slides",
-                  "goal": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
-                  "help": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
+                  "goal": "Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva.",
+                  "help": "Uma frase curta em cada slide. Salve antes de apresentar.",
                   "apps": ["Slides", "Arquivos"],
                   "model": "desktop",
                   "data": [],
@@ -120,23 +119,82 @@
                   "files": [],
                   "pages": [],
                   "fields": [],
-                  "id": "ct-0-9-2"
+                  "steps": [
+                    {
+                      "title": "Escrever o assunto",
+                      "app": "Slides",
+                      "say": "No slide 1, escreva o assunto: A reserva.",
+                      "tip": "O slide 1 é a capa. Duas ou três palavras bastam.",
+                      "done": [
+                        {
+                          "key": "slide:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Escrever a ideia",
+                      "app": "Slides",
+                      "say": "No slide 2, escreva uma ideia para cuidar desse lugar.",
+                      "tip": "Pense no que uma visita pode fazer, ou deixar de fazer.",
+                      "done": [
+                        {
+                          "key": "slide:0"
+                        },
+                        {
+                          "key": "slide:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Slides",
+                      "say": "Dê um nome à apresentação e salve.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "criou:slides"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Apresentar",
+                      "app": "Slides",
+                      "say": "Toque em Apresentar e veja como quem assiste.",
+                      "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                      "done": [
+                        {
+                          "key": "apresentar"
+                        }
+                      ]
+                    }
+                  ],
+                  "slides": {
+                    "asks": ["O assunto", "Sua ideia"],
+                    "art": ["arvore"],
+                    "name": "Visita à reserva"
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-9-2",
                   "rules": [
+                    {
+                      "key": "criou:slides",
+                      "accept": ["sim"],
+                      "hint": "Escreva nos dois slides e salve a apresentação."
+                    },
                     {
                       "key": "apresentar",
                       "accept": ["sim"],
-                      "hint": "Preencha os dois slides, salve e use Apresentar."
+                      "hint": "Falta tocar em Apresentar para ver os slides passando."
                     }
                   ],
                   "example": [
-                    ["salvar:pc", "slides|Visita|a reserva~Não deixe lixo."],
-                    ["apresentar", "a reserva~Não deixe lixo."]
+                    ["rascunho:Slides", "A reserva~Leve o seu lixo de volta."],
+                    ["salvar:pc", "slides|Visita à reserva|A reserva~Leve o seu lixo de volta."],
+                    ["apresentar", "A reserva~Leve o seu lixo de volta."]
                   ],
-                  "explanation": "Você organizou o assunto e a ideia em telas diferentes.",
-                  "id": "ct-0-9-2"
+                  "explanation": "Você separou o assunto e a ideia. Quem assiste entende uma coisa de cada vez."
                 }
               }
             }

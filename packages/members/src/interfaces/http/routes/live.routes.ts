@@ -6,6 +6,7 @@ import type { LiveService } from '../../../application/live/live.service'
 import type { LiveHomeCopyService } from '../../../application/live/live-home-copy.service'
 import type { MyClassService } from '../../../application/live/my-class.service'
 import { LiveUnavailableError } from '../../../domain/live/live.errors'
+import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
 import type { LiveActor } from '../../../domain/ports/live-repository.port'
 import {
   assertInternalCaller,
@@ -23,6 +24,7 @@ import { ownPersonaActor } from '../own-persona-actor'
 const ADMIN_ROLES = new Set(['superadmin', 'admin'])
 export interface LiveRoutesDeps {
   live: LiveService
+  publishedLessons?: Pick<LessonDraftRepository, 'readPublished'>
   /** Item 10: o projeto de casa que a família traz para a oficina. */
   homeCopies?: LiveHomeCopyService
   /** "Nossa turma" (Arquiteto): a turma ao vivo e os colegas de quem aprende. */
@@ -238,6 +240,22 @@ export function liveRoutes(deps: LiveRoutesDeps) {
         // `planRevision` was the old script cache key: still accepted from older rooms, ignored.
         query: t.Object({ planRevision: t.Optional(t.String({ pattern: '^[a-f0-9]{64}$' })) }),
       },
+    )
+    .get(
+      '/sessions/:id/published-lesson',
+      async ({ headers, params }) => {
+        // O cliente informa só o encontro. A sala resolve a atribuição vigente e a aula.
+        const actor = resolveLiveActor(headers)
+        if (actor.support || (!actor.educator && !actor.staff) || !deps.publishedLessons)
+          throw new ForbiddenError('Prévia disponível para quem conduz o encontro.')
+        const room = await deps.live.room(actor, params.id)
+        if (room.role !== 'teacher' || !room.access.canOpen || !room.lesson)
+          throw new ForbiddenError('A aula ainda não está disponível neste encontro.')
+        const { lessonId } = room.lesson
+        const { document } = await deps.publishedLessons.readPublished(lessonId)
+        return { lessonId, document }
+      },
+      { params: idParams },
     )
     .post(
       '/sessions/:id/join',

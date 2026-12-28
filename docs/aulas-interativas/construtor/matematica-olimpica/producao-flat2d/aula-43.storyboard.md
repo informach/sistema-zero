@@ -62,4 +62,4 @@ Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quadra-da-escola`, objetos `grafico-de-figuras`, `bolinha`, `legenda`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
-**Na passagem para o Faça você.** Na Planilha, mostre a ficha ao lado da coluna B. Em um exemplo com outros dados, digite uma linha e destaque o comando de gráfico. Deixe as barras aparecerem antes do corte.
+**Na passagem para o Faça você.** Na Planilha, mostre a ficha ao lado da coluna B. Em um exemplo com outros dados, digite uma linha e destaque o botão Gráfico de barras. Deixe as barras aparecerem antes do corte.

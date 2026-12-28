@@ -68,6 +68,7 @@ export const CURSOS_DA_CENA_VIVA: readonly string[] = [
 ]
 // Uma margem por ponta deixa três segundos livres na junção de duas partes.
 export function margemDeEdicao(e: Entry) {
+  if (e.curso === 'transformando-o-vilao-em-aliado') return 1.5
   return isSpark(e) || e.faixa === 'explorador' || CURSOS_DA_CENA_VIVA.includes(e.curso) ? 1.5 : 0
 }
 export function interventions(e: Entry) {

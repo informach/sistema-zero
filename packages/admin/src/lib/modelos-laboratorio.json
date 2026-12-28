@@ -3,182 +3,229 @@
     "version": 1,
     "kind": "faisca_game",
     "prompt": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
-    "hints": ["Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente."],
+    "hints": ["Fones ficam nos ouvidos de uma pessoa só."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-7-2",
       "band": "construtor",
       "title": "O som para a turma",
       "goal": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
-      "help": "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.",
+      "help": "Fones ficam nos ouvidos de uma pessoa só.",
       "apps": ["Ajustes", "Arquivos"],
       "model": "desktop",
       "data": [],
       "labels": [],
-      "files": [],
+      "files": [
+        {
+          "id": "canto",
+          "name": "Canto da ave",
+          "body": "",
+          "folder": "pc",
+          "kind": "som",
+          "art": "passaro"
+        }
+      ],
       "pages": [],
       "fields": [],
-      "id": "ct-0-7-2"
+      "steps": [
+        {
+          "title": "Escolher a saída",
+          "app": "Ajustes",
+          "say": "Em Ajustes, escolha de onde sai o som. A turma toda precisa ouvir.",
+          "tip": "São duas saídas. Uma fica nos ouvidos e a outra espalha o som pela sala.",
+          "done": [
+            {
+              "key": "saida"
+            }
+          ]
+        },
+        {
+          "title": "Tocar o canto",
+          "app": "Arquivos",
+          "say": "Agora toque Canto da ave em Arquivos para testar.",
+          "tip": "Em Este PC, toque no arquivo e depois em Abrir.",
+          "done": [
+            {
+              "key": "saida"
+            },
+            {
+              "key": "abriu:canto"
+            }
+          ]
+        }
+      ]
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-7-2",
       "rules": [
         {
           "key": "saida",
           "accept": ["Caixas"],
-          "hint": "Escolha a saída para o grupo."
+          "hint": "Falta escolher a saída do som em Ajustes.",
+          "when": [
+            {
+              "is": "Fones",
+              "say": "Com os fones, só uma pessoa ouve. Escolha a saída que enche a sala."
+            }
+          ]
+        },
+        {
+          "key": "abriu:canto",
+          "accept": ["sim"],
+          "hint": "Falta tocar Canto da ave para testar o som."
         }
       ],
-      "example": [["saida", "Caixas"]],
-      "explanation": "As caixas espalham o som pelo ambiente.",
-      "id": "ct-0-7-2"
+      "example": [["saida", "Caixas"], ["abrir", "canto"]],
+      "explanation": "As caixas espalham o som pela sala, e a turma inteira ouve o canto."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.",
-    "hints": [
-      "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes."
-    ],
+    "prompt": "Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia.",
+    "hints": ["O que está em Este PC abre mesmo sem sinal."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-8-1",
       "band": "construtor",
       "title": "O mapa de hoje",
-      "goal": "Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.",
-      "help": "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes.",
-      "apps": [
-        "Arquivos",
-        "Ajustes",
-        "Lixeira",
-        "Navegador",
-        "Texto",
-        "Desenho",
-        "Slides",
-        "Planilha",
-        "Calculadora",
-        "Mensagens"
-      ],
+      "goal": "Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia.",
+      "help": "O que está em Este PC abre mesmo sem sinal.",
+      "apps": ["Arquivos", "Ajustes", "Texto", "Lixeira"],
       "model": "desktop",
-      "data": [12, 4, 8],
-      "labels": ["Aves", "Répteis", "Insetos"],
+      "data": [],
+      "labels": [],
       "files": [
         {
           "id": "hoje",
           "name": "Mapa de hoje",
-          "body": "Trilha azul",
+          "body": "Siga a trilha azul. A ponte está fechada.",
           "folder": "nuvem",
-          "kind": "texto"
+          "kind": "texto",
+          "note": "mudou hoje"
         },
         {
           "id": "link",
           "name": "Link do mapa",
-          "body": "Endereço do servidor",
+          "body": "Endereço do mapa na Nuvem",
           "folder": "pc",
           "kind": "link"
         },
         {
+          "id": "fotos",
+          "name": "Fotos",
+          "body": "",
+          "folder": "pc",
+          "kind": "pasta",
+          "note": "1 arquivo"
+        },
+        {
+          "id": "ponte",
+          "name": "Ponte",
+          "body": "",
+          "folder": "fotos",
+          "kind": "imagem",
+          "art": "ponte"
+        },
+        {
           "id": "ontem",
           "name": "Mapa de ontem",
-          "body": "Trilha verde",
+          "body": "Siga a trilha verde.",
           "folder": "pc",
-          "kind": "texto"
+          "kind": "texto",
+          "note": "mudou ontem"
         }
       ],
-      "pages": [
-        {
-          "id": "blog",
-          "title": "Ponte da reserva · Diário de viagem",
-          "source": "viajante",
-          "author": "Diário de viagem",
-          "date": "Dia 7",
-          "body": "Na minha visita a passagem estava aberta.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
-          "id": "aviso",
-          "title": "Ponte da reserva · Equipe da reserva",
-          "source": "reserva",
-          "author": "Equipe da reserva",
-          "date": "Dia 12",
-          "body": "Fizemos a inspeção de hoje. Passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
-          "id": "copia",
-          "title": "Ponte da reserva · Mural da vila",
-          "source": "reserva",
-          "author": "Mural da vila",
-          "date": "Dia 12",
-          "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
-          "id": "loja",
-          "title": "Ponte da reserva · Loja de botas",
-          "source": "loja",
-          "author": "Loja de botas",
-          "date": "Dia 12",
-          "body": "Vem caminhar! Compre hoje com desconto.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": true
-        },
-        {
-          "id": "guarda",
-          "title": "Ponte da reserva · Guarda ambiental",
-          "source": "guarda",
-          "author": "Guarda ambiental",
-          "date": "Dia 12",
-          "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        }
-      ],
+      "pages": [],
       "fields": [],
-      "id": "ct-0-8-1"
+      "steps": [
+        {
+          "title": "Copiar da Nuvem",
+          "app": "Arquivos",
+          "say": "Abra a Nuvem e copie Mapa de hoje.",
+          "tip": "Toque no mapa e depois em Copiar. O link não serve: ele só guarda o endereço.",
+          "done": [
+            {
+              "key": "pegou:hoje"
+            }
+          ]
+        },
+        {
+          "title": "Colar em Este PC",
+          "app": "Arquivos",
+          "say": "A cópia está na sua mão. Cole em Este PC.",
+          "tip": "Toque em Este PC e depois em Colar aqui.",
+          "done": [
+            {
+              "key": "em:hoje:pc"
+            }
+          ]
+        },
+        {
+          "title": "Desligar a internet",
+          "app": "Ajustes",
+          "say": "O mapa já está em Este PC. Agora desligue a internet e veja se ele ainda abre.",
+          "tip": "Procure Ajustes na barra do computador e toque na chave da internet.",
+          "done": [
+            {
+              "key": "net",
+              "is": "off"
+            }
+          ]
+        },
+        {
+          "title": "Abrir a cópia",
+          "app": "Arquivos",
+          "say": "Sem internet, abra Mapa de hoje em Este PC.",
+          "tip": "A da Nuvem fica esperando a internet. Abra a que está em Este PC.",
+          "done": [
+            {
+              "key": "semRede:hoje"
+            }
+          ]
+        }
+      ]
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-8-1",
       "rules": [
         {
-          "key": "copiou",
-          "accept": ["hoje"],
-          "hint": "Copie o arquivo de hoje. Um link só guarda o endereço."
+          "key": "em:hoje:pc",
+          "accept": ["sim"],
+          "hint": "Falta uma cópia de Mapa de hoje em Este PC. O link só guarda o endereço."
         },
         {
-          "key": "local:hoje",
-          "accept": ["nuvem"],
-          "hint": "Mantenha o original na nuvem."
+          "key": "em:hoje:nuvem",
+          "accept": ["sim"],
+          "hint": "O mapa saiu da Nuvem. Volte uma ação e use Copiar."
         },
         {
-          "key": "offline",
-          "accept": ["Trilha azul"],
-          "hint": "Desligue a internet e abra o mapa de hoje em Este PC."
+          "key": "semRede:hoje",
+          "accept": ["sim"],
+          "hint": "Desligue a internet e abra a cópia que está em Este PC."
         }
       ],
       "example": [["copiar", "hoje"], ["colar", "pc"], ["net", "off"], ["abrir", "novo-1"]],
-      "explanation": "A cópia local abriu sem sinal. O arquivo da nuvem continuou guardado.",
-      "id": "ct-0-8-1"
+      "explanation": "A cópia de Este PC abriu sem sinal, e o arquivo da Nuvem continuou guardado."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
-    "hints": [
-      "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura."
-    ],
+    "prompt": "Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.",
+    "hints": ["O projeto continua dando para mudar. A imagem é para mostrar."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-8-2",
       "band": "construtor",
-      "title": "Duas versões",
-      "goal": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
-      "help": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
+      "title": "A seta do cartaz",
+      "goal": "Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.",
+      "help": "O projeto continua dando para mudar. A imagem é para mostrar.",
       "apps": ["Desenho", "Arquivos", "Lixeira"],
       "model": "desktop",
       "data": [],
@@ -187,59 +234,115 @@
       "pages": [],
       "fields": [
         {
-          "id": "p0",
+          "id": "fim",
           "label": "Para corrigir o título depois, qual arquivo você abre?",
           "choices": ["Imagem exportada", "Projeto editável"]
         }
       ],
-      "id": "ct-0-8-2"
+      "steps": [
+        {
+          "title": "Desenhar",
+          "app": "Desenho",
+          "say": "Escolha uma cor e toque nos quadradinhos. Desenhe uma seta para a placa da trilha do seu jeito.",
+          "tip": "Errou um quadradinho? Use a borracha ou pinte por cima.",
+          "done": [
+            {
+              "key": "rabiscou"
+            }
+          ]
+        },
+        {
+          "title": "Salvar o projeto",
+          "app": "Desenho",
+          "say": "Dê um nome ao desenho e toque em Salvar o projeto.",
+          "tip": "O nome fica no pé da janela. Seta é um bom nome.",
+          "done": [
+            {
+              "key": "pintou"
+            }
+          ]
+        },
+        {
+          "title": "Exportar a imagem",
+          "app": "Desenho",
+          "say": "Agora toque em Exportar imagem. Ela sai igual ao projeto.",
+          "tip": "Se você mudou o desenho depois de salvar, salve o projeto de novo antes de exportar.",
+          "done": [
+            {
+              "key": "exportou"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Você guardou dois arquivos do mesmo desenho. Compare os dois e responda embaixo.",
+          "tip": "Um guarda os quadradinhos. O outro é só a figura pronta.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "draw": {
+        "colors": ["verde", "laranja", "escuro"],
+        "size": 8
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-8-2",
       "rules": [
         {
           "key": "pintou",
           "accept": ["sim"],
-          "hint": "Pinte antes de salvar."
+          "hint": "Pinte o desenho e salve o projeto em Este PC."
         },
         {
           "key": "exportou",
           "accept": ["sim"],
-          "hint": "Mantenha o projeto e uma imagem do mesmo desenho."
+          "hint": "Falta a imagem do mesmo desenho. Use Exportar imagem."
         },
         {
-          "key": "campo:p0",
+          "key": "campo:fim",
           "accept": ["Projeto editável"],
-          "hint": "Uma imagem exportada reúne as partes em uma figura só."
+          "hint": "Um dos dois junta tudo numa figura só, que não dá mais para mudar.",
+          "when": [
+            {
+              "is": "Imagem exportada",
+              "say": "A imagem é a figura pronta. Para mudar uma parte, volte ao projeto."
+            }
+          ]
         }
       ],
       "example": [
+        ["rascunho:Desenho", "0001000000110000011111111111111101111111001100000001000000000000"],
         [
           "salvar:pc",
-          "projeto|Arte|0000000000000000000000000111111000000000000000000000000000000000"
+          "projeto|Seta|0001000000110000011111111111111101111111001100000001000000000000"
         ],
         [
           "salvar:pc",
-          "imagem|Arte.png|0000000000000000000000000111111000000000000000000000000000000000"
+          "imagem|Seta.png|0001000000110000011111111111111101111111001100000001000000000000"
         ],
-        ["campo:p0", "Projeto editável"]
+        ["campo:fim", "Projeto editável"]
       ],
-      "explanation": "Você pode abrir o projeto para mudar o desenho e enviar a imagem para alguém ver.",
-      "id": "ct-0-8-2"
+      "explanation": "O projeto guarda o desenho para você mudar depois. A imagem serve para mostrar e enviar."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
-    "hints": ["Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar."],
+    "prompt": "Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva.",
+    "hints": ["Uma frase curta em cada slide. Salve antes de apresentar."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-9-2",
       "band": "construtor",
       "title": "Dois slides",
-      "goal": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
-      "help": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
+      "goal": "Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva.",
+      "help": "Uma frase curta em cada slide. Salve antes de apresentar.",
       "apps": ["Slides", "Arquivos"],
       "model": "desktop",
       "data": [],
@@ -247,39 +350,97 @@
       "files": [],
       "pages": [],
       "fields": [],
-      "id": "ct-0-9-2"
+      "steps": [
+        {
+          "title": "Escrever o assunto",
+          "app": "Slides",
+          "say": "No slide 1, escreva o assunto: A reserva.",
+          "tip": "O slide 1 é a capa. Duas ou três palavras bastam.",
+          "done": [
+            {
+              "key": "slide:0"
+            }
+          ]
+        },
+        {
+          "title": "Escrever a ideia",
+          "app": "Slides",
+          "say": "No slide 2, escreva uma ideia para cuidar desse lugar.",
+          "tip": "Pense no que uma visita pode fazer, ou deixar de fazer.",
+          "done": [
+            {
+              "key": "slide:0"
+            },
+            {
+              "key": "slide:1"
+            }
+          ]
+        },
+        {
+          "title": "Salvar",
+          "app": "Slides",
+          "say": "Dê um nome à apresentação e salve.",
+          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+          "done": [
+            {
+              "key": "criou:slides"
+            }
+          ]
+        },
+        {
+          "title": "Apresentar",
+          "app": "Slides",
+          "say": "Toque em Apresentar e veja como quem assiste.",
+          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+          "done": [
+            {
+              "key": "apresentar"
+            }
+          ]
+        }
+      ],
+      "slides": {
+        "asks": ["O assunto", "Sua ideia"],
+        "art": ["arvore"],
+        "name": "Visita à reserva"
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-9-2",
       "rules": [
+        {
+          "key": "criou:slides",
+          "accept": ["sim"],
+          "hint": "Escreva nos dois slides e salve a apresentação."
+        },
         {
           "key": "apresentar",
           "accept": ["sim"],
-          "hint": "Preencha os dois slides, salve e use Apresentar."
+          "hint": "Falta tocar em Apresentar para ver os slides passando."
         }
       ],
       "example": [
-        ["salvar:pc", "slides|Visita|a reserva~Não deixe lixo."],
-        ["apresentar", "a reserva~Não deixe lixo."]
+        ["rascunho:Slides", "A reserva~Leve o seu lixo de volta."],
+        ["salvar:pc", "slides|Visita à reserva|A reserva~Leve o seu lixo de volta."],
+        ["apresentar", "A reserva~Leve o seu lixo de volta."]
       ],
-      "explanation": "Você organizou o assunto e a ideia em telas diferentes.",
-      "id": "ct-0-9-2"
+      "explanation": "Você separou o assunto e a ideia. Quem assiste entende uma coisa de cada vez."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
-    "hints": [
-      "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita."
-    ],
+    "prompt": "Hoje é dia 12. Pesquise a ponte da reserva e cite duas fontes de hoje que viram o lugar.",
+    "hints": ["Veja quem escreveu e quando. Uma cópia repete a mesma visita."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-10-1",
       "band": "construtor",
       "title": "Uma notícia sobre a ponte",
-      "goal": "Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
-      "help": "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
+      "goal": "Hoje é dia 12. Pesquise a ponte da reserva e cite duas fontes de hoje que viram o lugar.",
+      "help": "Veja quem escreveu e quando. Uma cópia repete a mesma visita.",
       "apps": ["Navegador", "Arquivos"],
       "model": "pesquisa",
       "data": [],
@@ -287,124 +448,256 @@
       "files": [],
       "pages": [
         {
-          "id": "blog",
-          "title": "Ponte da reserva · Diário de viagem",
-          "source": "viajante",
-          "author": "Diário de viagem",
-          "date": "Dia 7",
-          "body": "Na minha visita a passagem estava aberta.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
           "id": "aviso",
-          "title": "Ponte da reserva · Equipe da reserva",
-          "source": "reserva",
+          "title": "Inspeção: ponte da reserva",
           "author": "Equipe da reserva",
           "date": "Dia 12",
           "body": "Fizemos a inspeção de hoje. Passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
+          "source": "reserva",
+          "tags": "Ponte reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje inspecao",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 12"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Sim"
+            }
+          ]
         },
         {
           "id": "copia",
-          "title": "Ponte da reserva · Mural da vila",
-          "source": "reserva",
+          "title": "Aviso sobre a ponte",
           "author": "Mural da vila",
           "date": "Dia 12",
           "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
+          "source": "reserva",
+          "tags": "Ponte reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje aviso",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 12"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Não, copiou a nota"
+            }
+          ]
+        },
+        {
+          "id": "blog",
+          "title": "Meu passeio: ponte da reserva",
+          "author": "Diário de viagem",
+          "date": "Dia 7",
+          "body": "Na minha visita a passagem estava aberta.",
+          "source": "viajante",
+          "tags": "Ponte reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje passeio",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 7"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Sim"
+            }
+          ]
         },
         {
           "id": "loja",
-          "title": "Ponte da reserva · Loja de botas",
-          "source": "loja",
+          "title": "Botas para a sua caminhada",
           "author": "Loja de botas",
           "date": "Dia 12",
           "body": "Vem caminhar! Compre hoje com desconto.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": true
+          "source": "loja",
+          "tags": "Ponte reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje botas",
+          "ad": true,
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 12"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Não, quer vender"
+            }
+          ]
         },
         {
           "id": "guarda",
-          "title": "Ponte da reserva · Guarda ambiental",
-          "source": "guarda",
+          "title": "Ronda: ponte da reserva",
           "author": "Guarda ambiental",
           "date": "Dia 12",
-          "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
+          "body": "Estive na ponte hoje cedo. Ninguém passa por enquanto.",
+          "source": "guarda",
+          "tags": "Ponte reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje ronda",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 12"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Sim"
+            }
+          ]
         }
       ],
       "fields": [
         {
           "id": "fim",
-          "label": "A passagem está…",
-          "choices": ["aberta", "fechada"]
+          "label": "Hoje, a ponte está aberta ou fechada?",
+          "choices": ["Aberta", "Fechada"]
         }
       ],
-      "id": "ct-0-10-1"
+      "steps": [
+        {
+          "title": "Pesquisar",
+          "app": "Navegador",
+          "say": "Hoje é dia 12. No Navegador, pesquise a ponte da reserva.",
+          "tip": "Escreva uma ou duas palavras do pedido e toque em Pesquisar.",
+          "done": [
+            {
+              "key": "busca"
+            }
+          ]
+        },
+        {
+          "title": "Citar duas fontes",
+          "app": "Navegador",
+          "say": "Abra as páginas. Cite duas de hoje, de quem foi ver o lugar.",
+          "tip": "Embaixo do título está quem escreveu e o dia. Depois de ler, toque em Citar esta fonte.",
+          "done": [
+            {
+              "key": "fontes",
+              "is": "2"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Releia as duas fontes e responda embaixo.",
+          "tip": "Releia as duas fontes que você citou.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ]
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-10-1",
       "rules": [
-        {
-          "key": "independentes",
-          "accept": ["sim"],
-          "hint": "Cite duas fontes diferentes. Quem viu o lugar com os próprios olhos?"
-        },
         {
           "key": "citar",
           "accept": ["aviso,guarda"],
-          "hint": "Veja a data. Um anúncio ou uma visita antiga não confirma a situação de hoje."
+          "hint": "Cite duas fontes de hoje que foram ao lugar por conta própria.",
+          "when": [
+            {
+              "is": "copia",
+              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+            },
+            {
+              "is": "aviso,copia",
+              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+            },
+            {
+              "is": "copia,guarda",
+              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+            },
+            {
+              "is": "blog,copia",
+              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+            },
+            {
+              "is": "copia,loja",
+              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+            },
+            {
+              "is": "blog",
+              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+            },
+            {
+              "is": "aviso,blog",
+              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+            },
+            {
+              "is": "blog,guarda",
+              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+            },
+            {
+              "is": "blog,loja",
+              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+            },
+            {
+              "is": "loja",
+              "say": "Isso é um anúncio. Ele quer vender botas e não conta como está o lugar."
+            },
+            {
+              "is": "aviso,loja",
+              "say": "Isso é um anúncio. Ele quer vender botas e não conta como está o lugar."
+            },
+            {
+              "is": "guarda,loja",
+              "say": "Isso é um anúncio. Ele quer vender botas e não conta como está o lugar."
+            }
+          ]
         },
         {
           "key": "campo:fim",
-          "accept": ["fechada"],
-          "hint": "Releia o que as equipes observaram hoje."
+          "accept": ["Fechada"],
+          "hint": "Releia o que as duas equipes viram hoje.",
+          "when": [
+            {
+              "is": "Aberta",
+              "say": "Aberta era na visita do dia 7. O que as equipes viram no dia 12?"
+            }
+          ]
         }
       ],
       "example": [
-        ["busca", "Ponte"],
+        ["busca", "ponte da reserva"],
         ["pagina", "aviso"],
         ["citar", "aviso"],
         ["pagina", "guarda"],
         ["citar", "guarda"],
-        ["campo:fim", "fechada"]
+        ["campo:fim", "Fechada"]
       ],
-      "explanation": "As duas equipes foram ao local hoje. A postagem copiada não é outra visita.",
-      "id": "ct-0-10-1"
+      "explanation": "As duas equipes foram à ponte hoje e viram a mesma coisa. A cópia do mural não conta como outra visita."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.",
-    "hints": ["Veja os nomes dos arquivos. Não envie a lista particular."],
+    "prompt": "Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.",
+    "hints": ["Olhe o nome do arquivo antes de anexar."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-11-1",
       "band": "construtor",
       "title": "Um relatório seguro",
-      "goal": "Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.",
-      "help": "Veja os nomes dos arquivos. Não envie a lista particular.",
-      "apps": ["Mensagens", "Arquivos"],
+      "goal": "Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.",
+      "help": "Olhe o nome do arquivo antes de anexar.",
+      "apps": ["Mensagens", "Arquivos", "Planilha", "Texto"],
       "model": "desktop",
       "data": [],
       "labels": [],
       "files": [
         {
-          "id": "privado",
-          "name": "Lista particular",
-          "body": "dados privados",
+          "id": "publico",
+          "name": "Total de aves",
+          "body": "Hoje: 12 garças e 5 tucanos.",
           "folder": "pc",
           "kind": "texto"
         },
         {
-          "id": "publico",
-          "name": "Total de aves",
-          "body": "contagem",
+          "id": "privado",
+          "name": "Lista particular",
+          "body": "Nomes, endereços e telefones das famílias.",
           "folder": "pc",
           "kind": "texto"
         }
@@ -412,110 +705,202 @@
       "pages": [],
       "fields": [
         {
-          "id": "p0",
+          "id": "fim",
           "label": "Onde guardar os dados da equipe?",
           "choices": ["Pasta pública", "Pasta restrita"]
         }
       ],
-      "id": "ct-0-11-1"
+      "steps": [
+        {
+          "title": "Escolher o anexo",
+          "app": "Mensagens",
+          "say": "Em Mensagens, escolha Total de aves como anexo.",
+          "tip": "Os arquivos para anexar aparecem ao lado do recado.",
+          "done": [
+            {
+              "key": "anexoDe",
+              "is": "publico"
+            }
+          ]
+        },
+        {
+          "title": "Escrever e enviar",
+          "app": "Mensagens",
+          "say": "Escreva um recado curto que diga o que vai no anexo. Depois, envie.",
+          "tip": "Uma frase basta. Exemplo: “Segue o total de aves de hoje.”",
+          "done": [
+            {
+              "key": "enviadoDe",
+              "is": "publico"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "O total já foi. Falta decidir onde fica a lista com os nomes. Responda embaixo.",
+          "tip": "Pense em quem precisa ver os nomes das pessoas.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "mail": {
+        "to": "Equipe da reserva"
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-11-1",
       "rules": [
         {
-          "key": "remessa",
-          "accept": ["contagem"],
-          "hint": "Anexe somente o registro público e envie de novo."
+          "key": "enviadoDe",
+          "accept": ["publico"],
+          "hint": "Falta enviar o recado com Total de aves no anexo.",
+          "when": [
+            {
+              "is": "privado",
+              "say": "Essa lista tem dados das famílias. Troque o anexo e envie de novo."
+            }
+          ]
         },
         {
-          "key": "campo:p0",
+          "key": "campo:fim",
           "accept": ["Pasta restrita"],
-          "hint": "Quem realmente precisa ver as fichas?"
+          "hint": "Quem realmente precisa ver as fichas?",
+          "when": [
+            {
+              "is": "Pasta pública",
+              "say": "Numa pasta pública, qualquer pessoa abre os nomes e endereços."
+            }
+          ]
         }
       ],
       "example": [
         ["anexo", "publico"],
-        ["enviar", "Segue o registro."],
-        ["campo:p0", "Pasta restrita"]
+        ["enviar", "Segue o total de aves de hoje."],
+        ["campo:fim", "Pasta restrita"]
       ],
-      "explanation": "A contagem não identifica as pessoas.",
-      "id": "ct-0-11-1"
+      "explanation": "O total fala das aves. Os nomes das pessoas ficam numa pasta que só a equipe abre."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
-    "hints": [
-      "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais."
-    ],
+    "prompt": "Escreva uma vantagem e um cuidado de usar a câmera na trilha.",
+    "hints": ["Vantagem é o que ajuda. Cuidado é o que pede atenção."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-12-2",
       "band": "construtor",
       "title": "A câmera da trilha",
-      "goal": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
-      "help": "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.",
+      "goal": "Escreva uma vantagem e um cuidado de usar a câmera na trilha.",
+      "help": "Vantagem é o que ajuda. Cuidado é o que pede atenção.",
       "apps": ["Texto", "Arquivos"],
       "model": "desktop",
       "data": [],
       "labels": [],
       "files": [],
       "pages": [],
-      "fields": [
+      "fields": [],
+      "steps": [
         {
-          "id": "p0",
-          "label": "Vantagem",
-          "choices": ["Observar à noite", "Eliminar toda revisão"]
+          "title": "Escrever a vantagem",
+          "app": "Texto",
+          "say": "Na primeira linha, escreva em que a câmera ajuda a equipe.",
+          "tip": "Pense na mata à noite, quando ninguém da equipe está lá.",
+          "done": [
+            {
+              "key": "escreveu:0"
+            }
+          ]
         },
         {
-          "id": "p1",
-          "label": "Cuidado",
-          "choices": ["Publicar tudo", "Revisar e proteger as imagens"]
+          "title": "Escrever o cuidado",
+          "app": "Texto",
+          "say": "Na segunda linha, escreva um cuidado com as imagens.",
+          "tip": "Uma pessoa pode ter aparecido sem querer. O que fazer antes de mostrar?",
+          "done": [
+            {
+              "key": "escreveu:0"
+            },
+            {
+              "key": "escreveu:1"
+            }
+          ]
+        },
+        {
+          "title": "Salvar",
+          "app": "Texto",
+          "say": "Agora salve a nota com um nome.",
+          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+          "done": [
+            {
+              "key": "escreveu:0"
+            },
+            {
+              "key": "escreveu:1"
+            },
+            {
+              "key": "escreveu"
+            }
+          ]
         }
       ],
-      "id": "ct-0-12-2"
+      "write": {
+        "title": "Câmera da trilha",
+        "lines": ["Vantagem: ", "Cuidado: "],
+        "name": "Câmera da trilha"
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-12-2",
       "rules": [
+        {
+          "key": "escreveu:0",
+          "accept": ["sim"],
+          "hint": "Falta escrever a vantagem, com duas palavras ou mais."
+        },
+        {
+          "key": "escreveu:1",
+          "accept": ["sim"],
+          "hint": "Falta escrever o cuidado, com duas palavras ou mais."
+        },
         {
           "key": "escreveu",
           "accept": ["sim"],
-          "hint": "Escreva uma frase curta e salve o texto."
-        },
-        {
-          "key": "campo:p0",
-          "accept": ["Observar à noite"],
-          "hint": "A câmera registra. Quem confere?"
-        },
-        {
-          "key": "campo:p1",
-          "accept": ["Revisar e proteger as imagens"],
-          "hint": "Uma pessoa pode ter aparecido sem querer."
+          "hint": "Falta salvar a nota com um nome."
         }
       ],
       "example": [
-        ["salvar:pc", "texto|Trilha|Dá para observar à noite. Vou proteger as imagens."],
-        ["campo:p0", "Observar à noite"],
-        ["campo:p1", "Revisar e proteger as imagens"]
+        [
+          "rascunho:Texto",
+          "Vantagem: vê os bichos à noite.\nCuidado: revisar as imagens antes de mostrar."
+        ],
+        [
+          "salvar:pc",
+          "texto|Câmera da trilha|Vantagem: vê os bichos à noite.\nCuidado: revisar as imagens antes de mostrar."
+        ]
       ],
-      "explanation": "A câmera registra a noite. Ainda precisamos revisar e proteger as imagens.",
-      "id": "ct-0-12-2"
+      "explanation": "A câmera vê a mata à noite. As imagens ainda precisam que uma pessoa revise e proteja."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.",
-    "hints": ["Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo."],
+    "prompt": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas.",
+    "hints": ["Sem internet, só dá para salvar em Este PC."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-13-1",
       "band": "construtor",
-      "title": "Notas sem rede",
-      "goal": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.",
-      "help": "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
+      "title": "Três aves",
+      "goal": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas.",
+      "help": "Sem internet, só dá para salvar em Este PC.",
       "apps": ["Ajustes", "Texto", "Arquivos"],
       "model": "desktop",
       "data": [],
@@ -524,54 +909,100 @@
       "pages": [],
       "fields": [
         {
-          "id": "p0",
-          "label": "Por que funcionou?",
-          "choices": ["Enviei para a nuvem", "Gravei no aparelho"]
+          "id": "fim",
+          "label": "Por que funcionou sem internet?",
+          "choices": ["Enviei para a Nuvem", "Gravei no aparelho"]
         }
       ],
-      "id": "ct-0-13-1"
+      "steps": [
+        {
+          "title": "Desligar a internet",
+          "app": "Ajustes",
+          "say": "Na mata não há sinal. Em Ajustes, desligue a internet.",
+          "tip": "Procure Ajustes na barra do computador e toque na chave.",
+          "done": [
+            {
+              "key": "net",
+              "is": "off"
+            }
+          ]
+        },
+        {
+          "title": "Escrever e salvar",
+          "app": "Texto",
+          "say": "Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.",
+          "tip": "O texto vai na folha grande. O nome do arquivo fica no pé da janela.",
+          "done": [
+            {
+              "key": "texto:notas",
+              "is": "Três aves"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "A nota foi salva! Lembre do lugar que você escolheu e responda embaixo.",
+          "tip": "Pense no lugar que você escolheu ao salvar.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "write": {
+        "title": "Notas da equipe",
+        "name": "Notas"
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-13-1",
       "rules": [
-        {
-          "key": "escreveuOffline",
-          "accept": ["Três aves"],
-          "hint": "Desligue a internet antes de salvar a observação."
-        },
         {
           "key": "texto:notas",
           "accept": ["Três aves"],
-          "hint": "Confira o texto e o nome Notas."
+          "hint": "A folha precisa dizer “Três aves”, e o arquivo se chama Notas."
         },
         {
-          "key": "campo:p0",
+          "key": "escreveuOffline",
+          "accept": ["Três aves"],
+          "hint": "Desligue a internet antes de salvar. É assim que vai ser na mata."
+        },
+        {
+          "key": "campo:fim",
           "accept": ["Gravei no aparelho"],
-          "hint": "A nuvem precisa de conexão."
+          "hint": "A Nuvem precisa de conexão. Ela estava ligada?",
+          "when": [
+            {
+              "is": "Enviei para a Nuvem",
+              "say": "Com a internet desligada, a Nuvem não recebe nada."
+            }
+          ]
         }
       ],
       "example": [
         ["net", "off"],
         ["salvar:pc", "texto|Notas|Três aves"],
-        ["campo:p0", "Gravei no aparelho"]
+        ["campo:fim", "Gravei no aparelho"]
       ],
-      "explanation": "O editor gravou os dados no aparelho. Para gravar na nuvem seria preciso ter conexão.",
-      "id": "ct-0-13-1"
+      "explanation": "A nota ficou gravada no aparelho. Para chegar à Nuvem, ela vai precisar de internet."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Arquivos, abra a Nuvem. Selecione Mapa e permita que as duas equipes editem o mesmo arquivo.",
-    "hints": ["Use Compartilhar. Leitura deixa ver. Edição também permite alterar."],
+    "prompt": "As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo.",
+    "hints": ["Ler deixa ver. Mudar é outra permissão."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-13-2",
       "band": "construtor",
       "title": "Um único mapa",
-      "goal": "Em Arquivos, abra a Nuvem. Selecione Mapa e permita que as duas equipes editem o mesmo arquivo.",
-      "help": "Use Compartilhar. Leitura deixa ver. Edição também permite alterar.",
-      "apps": ["Arquivos"],
+      "goal": "As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo.",
+      "help": "Ler deixa ver. Mudar é outra permissão.",
+      "apps": ["Arquivos", "Texto"],
       "model": "desktop",
       "data": [],
       "labels": [],
@@ -579,64 +1010,124 @@
         {
           "id": "mapa",
           "name": "Mapa",
-          "body": "Equipes da reserva",
+          "body": "Norte: ponte. Sul: lago.",
+          "folder": "nuvem",
+          "kind": "texto"
+        },
+        {
+          "id": "aviso",
+          "name": "Aviso",
+          "body": "Portão aberto às 8 horas.",
           "folder": "nuvem",
           "kind": "texto"
         }
       ],
       "pages": [],
-      "fields": [],
-      "id": "ct-0-13-2"
+      "fields": [
+        {
+          "id": "fim",
+          "label": "O que a outra equipe vai ver?",
+          "choices": ["O mapa com a mudança", "O mapa antigo", "Dois mapas diferentes"]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Compartilhar",
+          "app": "Arquivos",
+          "say": "Abra a Nuvem, escolha Mapa e toque em Compartilhar. As duas equipes precisam mudar o mapa.",
+          "tip": "Compartilhar só aparece para o que está na Nuvem.",
+          "done": [
+            {
+              "key": "acesso:mapa"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "As duas equipes podem mudar o mapa. Pense no que cada uma vê e responda embaixo.",
+          "tip": "Há um mapa só, na Nuvem, e as duas abrem o mesmo.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ]
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-13-2",
       "rules": [
         {
           "key": "acesso:mapa",
           "accept": ["Edição"],
-          "hint": "Quem vai mudar o mapa precisa de permissão para editar."
+          "hint": "Falta compartilhar Mapa com a equipe.",
+          "when": [
+            {
+              "is": "Leitura",
+              "say": "Assim a equipe só lê. Escolha a opção em que ela pode mudar o mapa."
+            },
+            {
+              "is": "Só eu",
+              "say": "Assim ninguém mais abre o mapa. As duas equipes precisam dele."
+            }
+          ]
         },
         {
-          "key": "local:mapa",
-          "accept": ["nuvem"],
-          "hint": "Deixe o mapa na nuvem."
+          "key": "em:mapa:nuvem",
+          "accept": ["sim"],
+          "hint": "Deixe o mapa na Nuvem. É lá que as duas equipes se encontram."
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["O mapa com a mudança"],
+          "hint": "As duas equipes abrem o mesmo arquivo."
         }
       ],
-      "example": [["acesso:mapa", "Edição"]],
-      "explanation": "O arquivo compartilhado continua na nuvem e as equipes podem editar a mesma versão.",
-      "id": "ct-0-13-2"
+      "example": [["acesso:mapa", "Edição"], ["campo:fim", "O mapa com a mudança"]],
+      "explanation": "Um arquivo só na Nuvem, com permissão para mudar: as duas equipes trabalham no mesmo mapa."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.",
-    "hints": [
-      "A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4."
-    ],
+    "prompt": "Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.",
+    "hints": ["Só vai ao boletim o que tem autorização. Repetição e ensaio não contam."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-0-14-2",
       "band": "construtor",
       "title": "A edição de hoje",
-      "goal": "Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.",
-      "help": "A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4.",
-      "apps": ["Arquivos", "Mensagens"],
+      "goal": "Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.",
+      "help": "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam.",
+      "apps": ["Arquivos", "Texto", "Mensagens"],
       "model": "desktop",
       "data": [],
       "labels": [],
       "files": [
         {
-          "id": "foto",
-          "name": "Foto sem permissão",
-          "body": "foto privada",
+          "id": "arte",
+          "name": "Desenho da turma",
+          "body": "",
           "folder": "pc",
-          "kind": "texto"
+          "kind": "imagem",
+          "art": "passaro",
+          "note": "pode usar"
         },
         {
-          "id": "arte",
-          "name": "Desenho autorizado",
-          "body": "arte da turma",
+          "id": "foto",
+          "name": "Foto da família",
+          "body": "",
+          "folder": "pc",
+          "kind": "imagem",
+          "art": "casa",
+          "note": "sem autorização"
+        },
+        {
+          "id": "registros",
+          "name": "Registros",
+          "body": "1. Garça no lago.\n2. Garça no lago (repetida).\n3. Ensaio com o boneco.\n4. Quati na trilha.",
           "folder": "pc",
           "kind": "texto"
         }
@@ -644,64 +1135,129 @@
       "pages": [],
       "fields": [
         {
-          "id": "p0",
-          "label": "Manchete",
-          "choices": ["4 observações", "2 observações"]
+          "id": "fim",
+          "label": "Que manchete vai no boletim?",
+          "choices": [
+            "4 observações na reserva",
+            "3 observações na reserva",
+            "2 observações na reserva"
+          ]
         },
         {
           "id": "p1",
-          "label": "Crédito",
-          "choices": ["Arte da turma", "Sem crédito"]
+          "label": "Que crédito vai embaixo da imagem?",
+          "choices": ["Arte da turma", "Sem crédito", "Arte do Zappy"]
         }
       ],
-      "id": "ct-0-14-2"
+      "steps": [
+        {
+          "title": "Ler os registros",
+          "app": "Arquivos",
+          "say": "Abra Registros e descubra quais observações valem.",
+          "tip": "Procure a que está repetida e a que foi só um ensaio.",
+          "done": [
+            {
+              "key": "abriu:registros"
+            }
+          ]
+        },
+        {
+          "title": "Enviar a imagem",
+          "app": "Mensagens",
+          "say": "Em Mensagens, anexe a imagem autorizada e mande um recado à equipe.",
+          "tip": "Em Arquivos, embaixo do nome, está escrito se pode usar.",
+          "done": [
+            {
+              "key": "enviadoDe"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Falta fechar o boletim: escolha a manchete e o crédito, um de cada vez.",
+          "tip": "A manchete leva o número de observações que valem.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "mail": {
+        "to": "Equipe do boletim"
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-0-14-2",
       "rules": [
         {
-          "key": "remessa",
-          "accept": ["arte da turma"],
-          "hint": "Veja qual imagem tem autorização antes de enviar."
+          "key": "abriu:registros",
+          "accept": ["sim"],
+          "hint": "Falta abrir Registros para contar as observações."
         },
         {
-          "key": "campo:p0",
-          "accept": ["2 observações"],
-          "hint": "Exclua o ensaio e a repetição."
+          "key": "enviadoDe",
+          "accept": ["arte"],
+          "hint": "Falta enviar a imagem que a turma autorizou.",
+          "when": [
+            {
+              "is": "foto",
+              "say": "A foto da família não tem autorização. Troque o anexo e envie de novo."
+            },
+            {
+              "is": "registros",
+              "say": "Os registros são da equipe. O boletim precisa de uma imagem."
+            }
+          ]
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["2 observações na reserva"],
+          "hint": "Tire o ensaio e a repetição.",
+          "when": [
+            {
+              "is": "4 observações na reserva",
+              "say": "Um registro é repetido e outro foi um ensaio. Eles não contam."
+            },
+            {
+              "is": "3 observações na reserva",
+              "say": "Ainda ficou um que não vale. Abra Registros e confira."
+            }
+          ]
         },
         {
           "key": "campo:p1",
           "accept": ["Arte da turma"],
-          "hint": "Indique quem fez o desenho."
+          "hint": "Crédito é o nome de quem fez."
         }
       ],
       "example": [
+        ["abrir", "registros"],
         ["anexo", "arte"],
-        ["enviar", "Segue a arte da turma."],
-        ["campo:p0", "2 observações"],
+        ["enviar", "Segue o desenho da turma."],
+        ["campo:fim", "2 observações na reserva"],
         ["campo:p1", "Arte da turma"]
       ],
-      "explanation": "O boletim traz duas observações verdadeiras e o crédito da turma.",
-      "id": "ct-0-14-2"
+      "explanation": "O boletim saiu com duas observações verdadeiras, uma imagem autorizada e o nome de quem fez."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
-    "hints": [
-      "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez."
-    ],
+    "prompt": "Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.",
+    "hints": ["O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-1-3-1",
       "band": "construtor",
       "title": "A entrega também custa",
-      "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
-      "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+      "goal": "Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.",
+      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
       "apps": ["Mercado", "Calculadora"],
-      "model": "loja",
-      "data": [40, 6, 44, 0, 0],
+      "model": "desktop",
+      "data": [],
       "labels": [],
       "files": [],
       "pages": [],
@@ -709,7 +1265,7 @@
         {
           "id": "fim",
           "label": "Onde sai mais barato?",
-          "choices": ["A", "B", "Empate"]
+          "choices": ["Carrinho A", "Carrinho B", "Os dois custam igual"]
         },
         {
           "id": "p1",
@@ -717,35 +1273,98 @@
           "choices": ["B ainda custa menos", "As lojas empataram", "A ficou R$ 1 mais barata"]
         }
       ],
-      "id": "ct-1-3-1"
+      "steps": [
+        {
+          "title": "Ver o total de A",
+          "app": "Mercado",
+          "say": "Toque no carrinho A para ver o total.",
+          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "done": [
+            {
+              "key": "somou:0"
+            }
+          ]
+        },
+        {
+          "title": "Ver o total de B",
+          "app": "Mercado",
+          "say": "Agora toque no carrinho B e compare os dois totais.",
+          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "done": [
+            {
+              "key": "somou:0"
+            },
+            {
+              "key": "somou:1"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Some o frete ao preço em cada carrinho.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "carrinhos",
+        "nome": "Carrinho",
+        "lojas": [
+          {
+            "linhas": [
+              {
+                "nome": "Jogo de montar",
+                "valor": 40
+              },
+              {
+                "nome": "Frete",
+                "valor": 6
+              }
+            ]
+          },
+          {
+            "linhas": [
+              {
+                "nome": "Jogo de montar",
+                "valor": 44
+              },
+              {
+                "nome": "Frete",
+                "valor": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-1-3-1",
       "rules": [
         {
-          "key": "comparou:1",
+          "key": "somou:0",
           "accept": ["sim"],
-          "hint": "Confira também a entrega no carrinho B com uma caixa."
+          "hint": "Falta ver o total do carrinho A."
         },
         {
-          "key": "comparou:0",
+          "key": "somou:1",
           "accept": ["sim"],
-          "hint": "Confira a entrega no carrinho A com uma caixa."
-        },
-        {
-          "key": "caixas",
-          "accept": ["1"],
-          "hint": "Volte a uma caixa."
-        },
-        {
-          "key": "produto",
-          "accept": ["0"],
-          "hint": "Abra o carrinho A para conferir o valor pago."
+          "hint": "Falta ver o total do carrinho B."
         },
         {
           "key": "campo:fim",
-          "accept": ["B"],
-          "hint": "Compare os totais com a mesma quantidade."
+          "accept": ["Carrinho B"],
+          "hint": "Some o frete ao preço em cada carrinho.",
+          "when": [
+            {
+              "is": "Carrinho A",
+              "say": "O preço de A é menor, mas tem frete. Compare os totais."
+            }
+          ]
         },
         {
           "key": "campo:p1",
@@ -754,94 +1373,246 @@
         }
       ],
       "example": [
-        ["produto", "1"],
         ["produto", "0"],
-        ["campo:fim", "B"],
+        ["produto", "1"],
+        ["campo:fim", "Carrinho B"],
         ["campo:p1", "A ficou R$ 1 mais barata"]
       ],
-      "explanation": "A custa R$ 46 com a entrega. B custa R$ 44.",
-      "id": "ct-1-3-1"
+      "explanation": "Com o frete, A custa R$ 46 e B custa R$ 44. Quando o frete muda, a melhor compra pode mudar."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Abra Banco. Avance 5 semanas e veja o que acontece com o saldo.",
-    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
+    "prompt": "A equipe já tem R$ 20 e guarda R$ 15 por semana. Avance 5 semanas e veja o saldo.",
+    "hints": ["Avance uma semana de cada vez e leia o saldo."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-1-3-2",
       "band": "construtor",
-      "title": "O tempo passa",
-      "goal": "Abra Banco. Avance 5 semanas e veja o que acontece com o saldo.",
-      "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+      "title": "A meta da equipe",
+      "goal": "A equipe já tem R$ 20 e guarda R$ 15 por semana. Avance 5 semanas e veja o saldo.",
+      "help": "Avance uma semana de cada vez e leia o saldo.",
       "apps": ["Banco", "Calculadora"],
-      "model": "orcamento",
-      "data": [20, 15],
+      "model": "desktop",
+      "data": [],
       "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Quanto ficou guardado?",
-          "choices": ["R$ 20", "R$ 95", "R$ 35"]
+          "label": "Quanto a equipe tem na semana 5?",
+          "choices": ["R$ 35", "R$ 75", "R$ 95"]
         },
         {
           "id": "p1",
-          "label": "A meta é R$ 95. Um aporte foi de R$ 10, e não de R$ 15. Quanto falta para a meta?",
+          "label": "A meta é R$ 95. Um depósito foi de R$ 10, e não de R$ 15. Quanto falta para a meta?",
           "choices": ["R$ 5", "R$ 10", "R$ 15"]
         }
       ],
-      "id": "ct-1-3-2"
+      "steps": [
+        {
+          "title": "Avançar as semanas",
+          "app": "Banco",
+          "say": "Em Banco, avance uma semana de cada vez até a semana 5.",
+          "tip": "A cada semana entram mais 15 reais.",
+          "done": [
+            {
+              "key": "periodos",
+              "is": "5"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Junte o que a equipe já tinha com as cinco semanas.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "periodos",
+        "nome": "Semanas",
+        "max": 8,
+        "inicio": 20,
+        "conta": {
+          "tipo": "soma",
+          "valor": 15
+        },
+        "rotulo": "Saldo"
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-1-3-2",
       "rules": [
         {
           "key": "periodos",
           "accept": ["5"],
-          "hint": "Confira a quantidade de semanas."
+          "hint": "Avance até a semana 5 e leia o saldo."
         },
         {
           "key": "campo:fim",
           "accept": ["R$ 95"],
-          "hint": "Veja a barra do saldo depois de avançar."
+          "hint": "Junte o que a equipe já tinha com as cinco semanas.",
+          "when": [
+            {
+              "is": "R$ 35",
+              "say": "Trinta e cinco é o saldo da semana 1. Avance até a 5."
+            },
+            {
+              "is": "R$ 75",
+              "say": "Setenta e cinco é o que entrou. A equipe já tinha 20."
+            }
+          ]
         },
         {
           "key": "campo:p1",
           "accept": ["R$ 5"],
-          "hint": "Os outros aportes não mudaram. Veja quanto esse ficou abaixo do previsto."
+          "hint": "Os outros depósitos não mudaram. Veja quanto esse ficou abaixo do previsto."
         }
       ],
       "example": [["periodos", "5"], ["campo:fim", "R$ 95"], ["campo:p1", "R$ 5"]],
-      "explanation": "O saldo inclui o que já havia e cada novo depósito.",
-      "id": "ct-1-3-2"
+      "explanation": "Vinte que já tinha mais 5 vezes 15 dá R$ 95. Quando um depósito é menor, a meta fica mais longe."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.",
-    "hints": ["Só as parcelas entram na soma. A compra à vista é uma alternativa."],
+    "prompt": "R$ 100 rendem 10% por período. Avance 2 períodos e compare os juros simples com os compostos.",
+    "hints": ["Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-1-5-2",
       "band": "construtor",
-      "title": "A mochila",
-      "goal": "Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.",
-      "help": "Só as parcelas entram na soma. A compra à vista é uma alternativa.",
-      "apps": ["Planilha", "Calculadora"],
-      "model": "tabela",
-      "data": [25, 25, 25, 25],
-      "labels": ["1ª parcela", "2ª parcela", "3ª parcela", "4ª parcela"],
+      "title": "Juros sobre juros",
+      "goal": "R$ 100 rendem 10% por período. Avance 2 períodos e compare os juros simples com os compostos.",
+      "help": "Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta.",
+      "apps": ["Investimentos", "Calculadora"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Qual o custo a mais ao parcelar?",
-          "choices": ["R$ 100", "R$ 20", "R$ 80"]
+          "label": "Quanto há no composto depois de 2 períodos?",
+          "choices": ["R$ 110", "R$ 120", "R$ 121"]
+        },
+        {
+          "id": "p1",
+          "label": "De onde veio o real de diferença?",
+          "choices": ["De um depósito", "De uma taxa maior", "De juros sobre os primeiros juros"]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Avançar 2 períodos",
+          "app": "Investimentos",
+          "say": "Comece com R$ 100 e avance 2 períodos, um de cada vez. Veja o valor mudar.",
+          "tip": "A cada período entram 10% de juros. Dez por cento é uma parte de dez.",
+          "done": [
+            {
+              "key": "periodos",
+              "is": "2"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Leia o valor do composto no período 2.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "periodos",
+        "nome": "Períodos",
+        "max": 6,
+        "inicio": 100,
+        "conta": {
+          "tipo": "juro",
+          "porcento": 10,
+          "composto": true,
+          "comparar": true
+        },
+        "rotulo": "Valor"
+      }
+    },
+    "solution": {
+      "mechanic": "simulador",
+      "id": "ct-1-5-2",
+      "rules": [
+        {
+          "key": "periodos",
+          "accept": ["2"],
+          "hint": "Avance até o período 2."
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["R$ 121"],
+          "hint": "Leia o valor do composto no período 2.",
+          "when": [
+            {
+              "is": "R$ 110",
+              "say": "Cento e dez é o valor do período 1. Avance mais um."
+            },
+            {
+              "is": "R$ 120",
+              "say": "Cento e vinte é o simples. O composto conta os juros sobre 110."
+            }
+          ]
+        },
+        {
+          "key": "campo:p1",
+          "accept": ["De juros sobre os primeiros juros"],
+          "hint": "Olhe o que a conta sobre 110 tem a mais que a conta sobre 100."
+        }
+      ],
+      "example": [
+        ["periodos", "2"],
+        ["campo:fim", "R$ 121"],
+        ["campo:p1", "De juros sobre os primeiros juros"]
+      ],
+      "explanation": "No composto, os 10% do segundo período contam sobre R$ 110. Por isso ele rende R$ 1 a mais."
+    }
+  },
+  {
+    "version": 1,
+    "kind": "faisca_game",
+    "prompt": "A mochila custa R$ 80 à vista ou 4 parcelas de R$ 25. Passe as parcelas para a tabela, some e compare.",
+    "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
+    "config": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "ct-1-6-1",
+      "band": "construtor",
+      "title": "A mochila",
+      "goal": "A mochila custa R$ 80 à vista ou 4 parcelas de R$ 25. Passe as parcelas para a tabela, some e compare.",
+      "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+      "apps": ["Planilha", "Calculadora"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "files": [],
+      "pages": [],
+      "fields": [
+        {
+          "id": "fim",
+          "label": "Quanto custa a mais ao parcelar?",
+          "choices": ["R$ 20", "R$ 80", "R$ 100"]
         },
         {
           "id": "p1",
@@ -849,40 +1620,113 @@
           "choices": ["Os juros são 5% ao mês", "O total parcelado custa R$ 20 a mais"]
         }
       ],
-      "id": "ct-1-6-1"
+      "steps": [
+        {
+          "title": "Preencher a tabela",
+          "app": "Planilha",
+          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+          "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+          "done": [
+            {
+              "key": "tabela"
+            }
+          ]
+        },
+        {
+          "title": "Somar as parcelas",
+          "app": "Planilha",
+          "say": "Agora toque em Somar para ver o total das quatro.",
+          "tip": "O preço à vista não entra na soma. Ele é outro jeito de pagar.",
+          "done": [
+            {
+              "key": "tabela"
+            },
+            {
+              "key": "soma:usou"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Compare o total das quatro parcelas com R$ 80.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "Parcelas da mochila",
+        "colunas": ["Parcela", "Reais"],
+        "linhas": [
+          {
+            "nome": "1ª parcela",
+            "valores": [25]
+          },
+          {
+            "nome": "2ª parcela",
+            "valores": [25]
+          },
+          {
+            "nome": "3ª parcela",
+            "valores": [25]
+          },
+          {
+            "nome": "4ª parcela",
+            "valores": [25]
+          }
+        ],
+        "preencher": "escrever",
+        "coluna": 1,
+        "comandos": ["soma", "grafico"]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-1-6-1",
       "rules": [
         {
           "key": "cel:0",
           "accept": ["25"],
-          "hint": "Confira a parcela 1."
+          "hint": "Confira a linha 1ª parcela: o número não é o da ficha."
         },
         {
           "key": "cel:1",
           "accept": ["25"],
-          "hint": "Confira a parcela 2."
+          "hint": "Confira a linha 2ª parcela: o número não é o da ficha."
         },
         {
           "key": "cel:2",
           "accept": ["25"],
-          "hint": "Confira a parcela 3."
+          "hint": "Confira a linha 3ª parcela: o número não é o da ficha."
         },
         {
           "key": "cel:3",
           "accept": ["25"],
-          "hint": "Confira a parcela 4."
+          "hint": "Confira a linha 4ª parcela: o número não é o da ficha."
         },
         {
-          "key": "grafico",
-          "accept": ["1"],
-          "hint": "Escolha Somar coluna."
+          "key": "soma:usou",
+          "accept": ["sim"],
+          "hint": "Falta tocar em Somar para ver o total das parcelas."
         },
         {
           "key": "campo:fim",
           "accept": ["R$ 20"],
-          "hint": "Compare o total das quatro parcelas com o preço à vista."
+          "hint": "Compare o total das quatro parcelas com R$ 80.",
+          "when": [
+            {
+              "is": "R$ 80",
+              "say": "Oitenta é o preço à vista. Quanto o total das parcelas passa dele?"
+            },
+            {
+              "is": "R$ 100",
+              "say": "Cem é o total das parcelas. A pergunta quer o que é a mais."
+            }
+          ]
         },
         {
           "key": "campo:p1",
@@ -895,37 +1739,37 @@
         ["cel:1", "25"],
         ["cel:2", "25"],
         ["cel:3", "25"],
-        ["grafico", "1"],
+        ["soma", "sim"],
         ["campo:fim", "R$ 20"],
         ["campo:p1", "O total parcelado custa R$ 20 a mais"]
       ],
-      "explanation": "Quatro vezes 25 dá 100 reais. A diferença para 80 é de 20 reais.",
-      "id": "ct-1-6-1"
+      "explanation": "Quatro vezes R$ 25 dá R$ 100. São R$ 20 a mais do que à vista."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
-    "hints": ["Leia os dois percentuais. Subtraia o antigo do atual."],
+    "prompt": "Compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa?",
+    "hints": ["Compare a mesma informação nas edições. Taxa se compara com taxa."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-1-7-1",
       "band": "construtor",
       "title": "O jornal da reserva",
-      "goal": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
-      "help": "Leia os dois percentuais. Subtraia o antigo do atual.",
+      "goal": "Compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa?",
+      "help": "Compare a mesma informação nas edições. Taxa se compara com taxa.",
       "apps": ["Jornal", "Calculadora"],
-      "model": "jornal",
+      "model": "desktop",
       "data": [],
-      "labels": ["Ontem · meta anual de 10%. Pão a R$ 2.", "Hoje · meta anual de 12%. Pão a R$ 2."],
+      "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Aumento em pontos percentuais",
-          "choices": ["12", "2", "10"]
+          "label": "Quanto subiu a taxa?",
+          "choices": ["2 pontos percentuais", "10 pontos percentuais", "12 pontos percentuais"]
         },
         {
           "id": "p1",
@@ -933,25 +1777,92 @@
           "choices": ["Sim, na mesma proporção", "Não há esse reajuste automático"]
         }
       ],
-      "id": "ct-1-7-1"
+      "steps": [
+        {
+          "title": "Ler ontem",
+          "app": "Jornal",
+          "say": "Abra a edição de ontem e leia a taxa.",
+          "tip": "Leia a manchete e o texto. Os números estão nos dois.",
+          "done": [
+            {
+              "key": "linha:0"
+            }
+          ]
+        },
+        {
+          "title": "Ler hoje",
+          "app": "Jornal",
+          "say": "Agora leia a edição de hoje.",
+          "tip": "Leia a manchete e o texto. Os números estão nos dois.",
+          "done": [
+            {
+              "key": "linha:0"
+            },
+            {
+              "key": "linha:1"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Vá de 10% até 12%.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "jornal",
+        "edicoes": [
+          {
+            "nome": "Ontem",
+            "manchete": "Meta anual de 10%",
+            "texto": "O pão custa R$ 2 na padaria da vila."
+          },
+          {
+            "nome": "Hoje",
+            "manchete": "Meta anual de 12%",
+            "texto": "O pão continua a R$ 2 na padaria da vila."
+          }
+        ]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-1-7-1",
       "rules": [
         {
           "key": "linha:0",
           "accept": ["sim"],
-          "hint": "Leia a edição anterior primeiro."
+          "hint": "Falta ler a edição de ontem."
+        },
+        {
+          "key": "linha:1",
+          "accept": ["sim"],
+          "hint": "Falta ler a edição de hoje."
         },
         {
           "key": "linha",
           "accept": ["1"],
-          "hint": "Abra a segunda edição."
+          "hint": "Deixe aberta a edição mais recente."
         },
         {
           "key": "campo:fim",
-          "accept": ["2"],
-          "hint": "Compare só as metas anuais."
+          "accept": ["2 pontos percentuais"],
+          "hint": "Vá de 10% até 12%.",
+          "when": [
+            {
+              "is": "10 pontos percentuais",
+              "say": "Dez por cento é a taxa de ontem. Quanto ela subiu?"
+            },
+            {
+              "is": "12 pontos percentuais",
+              "say": "Doze por cento é a taxa de hoje. Quanto ela subiu?"
+            }
+          ]
         },
         {
           "key": "campo:p1",
@@ -962,36 +1873,36 @@
       "example": [
         ["linha", "0"],
         ["linha", "1"],
-        ["campo:fim", "2"],
+        ["campo:fim", "2 pontos percentuais"],
         ["campo:p1", "Não há esse reajuste automático"]
       ],
-      "explanation": "A diferença entre as duas taxas é medida em pontos percentuais.",
-      "id": "ct-1-7-1"
+      "explanation": "A taxa subiu 2 pontos percentuais, e o pão continuou a R$ 2. Um não muda o outro no mesmo dia."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
-    "hints": ["A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."],
+    "prompt": "Acompanhe a compra, o dividendo e a venda de uma ação. Termine na venda.",
+    "hints": ["Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-1-12-1",
       "band": "construtor",
       "title": "No caixa do Dedé",
-      "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
-      "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+      "goal": "Acompanhe a compra, o dividendo e a venda de uma ação. Termine na venda.",
+      "help": "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima.",
       "apps": ["Investimentos", "Calculadora"],
-      "model": "bolsa",
-      "data": [50, 4, 48],
+      "model": "desktop",
+      "data": [],
       "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Mudança no caixa em reais",
-          "choices": ["-2", "2", "52"]
+          "label": "O que aconteceu com o caixa do Dedé?",
+          "choices": ["Perdeu R$ 2", "Ganhou R$ 2", "Ganhou R$ 52"]
         },
         {
           "id": "p1",
@@ -999,30 +1910,116 @@
           "choices": ["Ganho de R$ 4", "Perda de R$ 4", "Empate"]
         }
       ],
-      "id": "ct-1-12-1"
+      "steps": [
+        {
+          "title": "Compra",
+          "app": "Investimentos",
+          "say": "Toque em Compra. Saem R$ 50 do caixa.",
+          "tip": "Os momentos seguem a ordem em que aconteceram.",
+          "done": [
+            {
+              "key": "mes:1"
+            }
+          ]
+        },
+        {
+          "title": "Dividendo",
+          "app": "Investimentos",
+          "say": "Toque em Dividendo. Entram R$ 4 no caixa.",
+          "tip": "Os momentos seguem a ordem em que aconteceram.",
+          "done": [
+            {
+              "key": "mes:1"
+            },
+            {
+              "key": "mes:2"
+            }
+          ]
+        },
+        {
+          "title": "Venda",
+          "app": "Investimentos",
+          "say": "Toque em Venda. Entram R$ 48 no caixa.",
+          "tip": "Os momentos seguem a ordem em que aconteceram.",
+          "done": [
+            {
+              "key": "mes:1"
+            },
+            {
+              "key": "mes:2"
+            },
+            {
+              "key": "mes:3"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Junte o dividendo e a venda. Depois, compare com a compra.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "momentos",
+        "itens": [
+          {
+            "nome": "Compra",
+            "valor": -50
+          },
+          {
+            "nome": "Dividendo",
+            "valor": 4
+          },
+          {
+            "nome": "Venda",
+            "valor": 48
+          }
+        ]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-1-12-1",
       "rules": [
         {
           "key": "mes:1",
           "accept": ["sim"],
-          "hint": "Veja quanto saiu na compra."
+          "hint": "Falta abrir o momento Compra."
         },
         {
           "key": "mes:2",
           "accept": ["sim"],
-          "hint": "Veja o dividendo recebido."
+          "hint": "Falta abrir o momento Dividendo."
+        },
+        {
+          "key": "mes:3",
+          "accept": ["sim"],
+          "hint": "Falta abrir o momento Venda."
         },
         {
           "key": "mes",
           "accept": ["3"],
-          "hint": "Confira o que entrou na venda."
+          "hint": "Termine no último momento, venda, para ver o resultado."
         },
         {
           "key": "campo:fim",
-          "accept": ["2"],
-          "hint": "Inclua também o dividendo."
+          "accept": ["Ganhou R$ 2"],
+          "hint": "Junte o dividendo e a venda. Depois, compare com a compra.",
+          "when": [
+            {
+              "is": "Perdeu R$ 2",
+              "say": "Isso é só a venda menos a compra. O dividendo também entrou."
+            },
+            {
+              "is": "Ganhou R$ 52",
+              "say": "Cinquenta e dois é tudo o que entrou. Falta tirar a compra."
+            }
+          ]
         },
         {
           "key": "campo:p1",
@@ -1034,72 +2031,283 @@
         ["mes", "1"],
         ["mes", "2"],
         ["mes", "3"],
-        ["campo:fim", "2"],
+        ["campo:fim", "Ganhou R$ 2"],
         ["campo:p1", "Empate"]
       ],
-      "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
-      "id": "ct-1-12-1"
+      "explanation": "Entraram 4 e 48, que são R$ 52. A compra custou R$ 50. O caixa ganhou R$ 2."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-    "hints": ["As barras mostram os valores que você digitou. Compare o comprimento delas."],
+    "prompt": "Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.",
+    "hints": ["O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-1-13-1",
       "band": "construtor",
-      "title": "Oficina de dados",
-      "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-      "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
-      "apps": ["Planilha", "Calculadora", "Arquivos"],
-      "model": "tabela",
-      "data": [30, 20, 60, 40],
-      "labels": ["Teatro", "Xadrez", "Robótica", "Coral"],
+      "title": "Frete e cupom",
+      "goal": "Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.",
+      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+      "apps": ["Mercado", "Calculadora"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Qual tem o maior valor?",
-          "choices": ["Teatro", "Xadrez", "Robótica", "Coral"]
+          "label": "Onde sai mais barato?",
+          "choices": ["Carrinho A", "Carrinho B", "Os dois custam igual"]
+        },
+        {
+          "id": "p1",
+          "label": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
+          "choices": ["Informar só parte da senha", "Fechar a mensagem e pedir ajuda"]
         }
       ],
-      "id": "ct-2-43-3"
+      "steps": [
+        {
+          "title": "Ver o total de A",
+          "app": "Mercado",
+          "say": "Toque no carrinho A para ver o total.",
+          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "done": [
+            {
+              "key": "somou:0"
+            }
+          ]
+        },
+        {
+          "title": "Ver o total de B",
+          "app": "Mercado",
+          "say": "Agora toque no carrinho B e compare os dois totais.",
+          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "done": [
+            {
+              "key": "somou:0"
+            },
+            {
+              "key": "somou:1"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Responda às duas perguntas, uma de cada vez.",
+          "tip": "Em A, some o frete e tire o cupom uma vez.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "carrinhos",
+        "nome": "Carrinho",
+        "lojas": [
+          {
+            "linhas": [
+              {
+                "nome": "Tênis",
+                "valor": 40
+              },
+              {
+                "nome": "Frete",
+                "valor": 15
+              },
+              {
+                "nome": "Cupom",
+                "valor": -5
+              }
+            ]
+          },
+          {
+            "linhas": [
+              {
+                "nome": "Tênis",
+                "valor": 50
+              },
+              {
+                "nome": "Frete",
+                "valor": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-1-13-1",
+      "rules": [
+        {
+          "key": "somou:0",
+          "accept": ["sim"],
+          "hint": "Falta ver o total do carrinho A."
+        },
+        {
+          "key": "somou:1",
+          "accept": ["sim"],
+          "hint": "Falta ver o total do carrinho B."
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["Os dois custam igual"],
+          "hint": "Em A, some o frete e tire o cupom uma vez.",
+          "when": [
+            {
+              "is": "Carrinho A",
+              "say": "O preço de A é menor, mas o frete é alto. Leia o total."
+            },
+            {
+              "is": "Carrinho B",
+              "say": "O cupom tira 5 do total de A. Compare de novo."
+            }
+          ]
+        },
+        {
+          "key": "campo:p1",
+          "accept": ["Fechar a mensagem e pedir ajuda"],
+          "hint": "Senha é só sua. Pense em quem pode ajudar."
+        }
+      ],
+      "example": [
+        ["produto", "0"],
+        ["produto", "1"],
+        ["campo:fim", "Os dois custam igual"],
+        ["campo:p1", "Fechar a mensagem e pedir ajuda"]
+      ],
+      "explanation": "Quarenta mais 15 menos 5 dá R$ 50, igual ao carrinho B. E senha nunca se troca por desconto."
+    }
+  },
+  {
+    "version": 1,
+    "kind": "faisca_game",
+    "prompt": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+    "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
+    "config": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "ct-2-43-3",
+      "band": "construtor",
+      "title": "Os clubes da escola",
+      "goal": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+      "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+      "apps": ["Planilha", "Calculadora"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "files": [],
+      "pages": [],
+      "fields": [
+        {
+          "id": "fim",
+          "label": "Qual clube tem mais crianças?",
+          "choices": ["Teatro", "Xadrez", "Robótica", "Coral"]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Preencher a tabela",
+          "app": "Planilha",
+          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+          "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+          "done": [
+            {
+              "key": "tabela"
+            }
+          ]
+        },
+        {
+          "title": "Fazer o gráfico",
+          "app": "Planilha",
+          "say": "Agora toque em Gráfico de barras e compare o tamanho delas.",
+          "tip": "O botão do gráfico fica no alto da planilha.",
+          "done": [
+            {
+              "key": "tabela"
+            },
+            {
+              "key": "grafico",
+              "is": "2"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Olhe a tabela e responda embaixo.",
+          "tip": "Procure a barra mais alta.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "Quem escolheu cada clube",
+        "colunas": ["Clube", "Crianças"],
+        "linhas": [
+          {
+            "nome": "Teatro",
+            "valores": [30]
+          },
+          {
+            "nome": "Xadrez",
+            "valores": [20]
+          },
+          {
+            "nome": "Robótica",
+            "valores": [60]
+          },
+          {
+            "nome": "Coral",
+            "valores": [40]
+          }
+        ],
+        "preencher": "escrever",
+        "coluna": 1,
+        "comandos": ["grafico", "ordem", "soma"]
+      }
+    },
+    "solution": {
+      "mechanic": "simulador",
+      "id": "ct-2-43-3",
       "rules": [
         {
           "key": "cel:0",
           "accept": ["30"],
-          "hint": "Confira a linha de Teatro."
+          "hint": "Confira a linha Teatro: o número não é o da ficha."
         },
         {
           "key": "cel:1",
           "accept": ["20"],
-          "hint": "Confira a linha de Xadrez."
+          "hint": "Confira a linha Xadrez: o número não é o da ficha."
         },
         {
           "key": "cel:2",
           "accept": ["60"],
-          "hint": "Confira a linha de Robótica."
+          "hint": "Confira a linha Robótica: o número não é o da ficha."
         },
         {
           "key": "cel:3",
           "accept": ["40"],
-          "hint": "Confira a linha de Coral."
+          "hint": "Confira a linha Coral: o número não é o da ficha."
         },
         {
           "key": "grafico",
           "accept": ["2"],
-          "hint": "Agora escolha o gráfico de barras."
+          "hint": "Falta tocar em Gráfico de barras."
         },
         {
           "key": "campo:fim",
           "accept": ["Robótica"],
-          "hint": "Compare as barras a partir da mesma linha de início."
+          "hint": "Procure a barra mais alta."
         }
       ],
       "example": [
@@ -1110,49 +2318,151 @@
         ["grafico", "2"],
         ["campo:fim", "Robótica"]
       ],
-      "explanation": "A barra mais comprida corresponde ao maior número.",
-      "id": "ct-2-43-3"
+      "explanation": "A Robótica tem 60 crianças, a barra mais alta. O gráfico mostra o maior sem ler todos os números."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
-    "hints": ["Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra."],
+    "prompt": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+    "hints": ["Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "ct-2-45-1",
       "band": "construtor",
-      "title": "Uma resposta de cada vez",
-      "goal": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
-      "help": "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
+      "title": "Uma pesquisa com 16 respostas",
+      "goal": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+      "help": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
       "apps": ["Laboratório", "Calculadora"],
-      "model": "votos",
-      "data": [0, 1, 0, 3, 2, 0, 1, 0, 3, 0, 2, 1, 0, 3, 1, 0],
-      "labels": ["Morango", "Uva", "Coco", "Manga"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Quantas respostas?",
-          "choices": ["14", "16", "17"]
+          "label": "Quantas crianças responderam?",
+          "choices": ["4", "14", "16"]
         }
       ],
-      "id": "ct-2-45-1"
+      "steps": [
+        {
+          "title": "Registrar as respostas",
+          "app": "Laboratório",
+          "say": "Leia cada resposta e registre na opção com o mesmo nome.",
+          "tip": "A resposta de agora fica em destaque. Vá uma de cada vez até o fim.",
+          "done": [
+            {
+              "key": "contou"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Todas as respostas já estão nas barras. Responda embaixo.",
+          "tip": "Some os números das quatro barras.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "votos",
+        "modo": "barras",
+        "opcoes": [
+          {
+            "nome": "Morango"
+          },
+          {
+            "nome": "Uva"
+          },
+          {
+            "nome": "Coco"
+          },
+          {
+            "nome": "Manga"
+          }
+        ],
+        "ja": [],
+        "fila": [
+          {
+            "opcao": 0
+          },
+          {
+            "opcao": 1
+          },
+          {
+            "opcao": 0
+          },
+          {
+            "opcao": 3
+          },
+          {
+            "opcao": 2
+          },
+          {
+            "opcao": 0
+          },
+          {
+            "opcao": 1
+          },
+          {
+            "opcao": 0
+          },
+          {
+            "opcao": 3
+          },
+          {
+            "opcao": 0
+          },
+          {
+            "opcao": 2
+          },
+          {
+            "opcao": 1
+          },
+          {
+            "opcao": 0
+          },
+          {
+            "opcao": 3
+          },
+          {
+            "opcao": 1
+          },
+          {
+            "opcao": 0
+          }
+        ]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "ct-2-45-1",
       "rules": [
         {
-          "key": "total",
-          "accept": ["16"],
-          "hint": "Ainda há votos para registrar."
+          "key": "contou",
+          "accept": ["sim"],
+          "hint": "Ainda há respostas para registrar."
         },
         {
           "key": "campo:fim",
           "accept": ["16"],
-          "hint": "Some os números das barras."
+          "hint": "Some os números das quatro barras.",
+          "when": [
+            {
+              "is": "4",
+              "say": "Quatro é a quantidade de sabores. Some as crianças de todas as barras."
+            },
+            {
+              "is": "14",
+              "say": "Conte de novo: 7, 4, 2 e 3."
+            }
+          ]
         }
       ],
       "example": [
@@ -1174,256 +2484,382 @@
         ["voto", "0"],
         ["campo:fim", "16"]
       ],
-      "explanation": "Cada criança entrou na contagem uma vez.",
-      "id": "ct-2-45-1"
+      "explanation": "Foram 7, 4, 2 e 3: 16 crianças. Cada resposta entrou uma vez só."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Arquivos, mude o nome de Dados para Pegadas. Abra para conferir.",
-    "hints": ["Selecione o arquivo, use Renomear e confirme o nome antes de abrir."],
+    "prompt": "Em Arquivos, mude o nome de Dados para Pegadas. Depois, abra o arquivo para conferir.",
+    "hints": ["Toque no arquivo antes de escolher o que fazer com ele."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "lab-0-0-0-0",
       "band": "construtor",
       "title": "Nomes que ajudam",
-      "goal": "Em Arquivos, mude o nome de Dados para Pegadas. Abra para conferir.",
-      "help": "Selecione o arquivo, use Renomear e confirme o nome antes de abrir.",
+      "goal": "Em Arquivos, mude o nome de Dados para Pegadas. Depois, abra o arquivo para conferir.",
+      "help": "Toque no arquivo antes de escolher o que fazer com ele.",
       "apps": ["Arquivos", "Texto", "Lixeira"],
       "model": "desktop",
       "data": [],
       "labels": [],
       "files": [
         {
-          "id": "alvo",
+          "id": "dados",
           "name": "Dados",
-          "body": "Registro da equipe",
+          "body": "Pegadas perto do lago: capivara, quati e jaguatirica.",
           "folder": "pc",
           "kind": "texto"
         },
         {
-          "id": "extra",
-          "name": "Fotos",
-          "body": "Imagens",
+          "id": "foto",
+          "name": "Foto do lago",
+          "body": "",
+          "folder": "pc",
+          "kind": "imagem",
+          "art": "arvore"
+        },
+        {
+          "id": "horario",
+          "name": "Horário",
+          "body": "Saída às 8 horas. Volta às 11 horas.",
           "folder": "pc",
           "kind": "texto"
         }
       ],
       "pages": [],
-      "fields": [],
-      "id": "lab-0-0-0-0"
+      "fields": [
+        {
+          "id": "fim",
+          "label": "O que mudou no arquivo?",
+          "choices": ["Só o nome", "O nome e a lista", "O arquivo sumiu"]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Mudar o nome",
+          "app": "Arquivos",
+          "say": "O nome Dados não conta o que há dentro. Mude o nome dele para Pegadas.",
+          "tip": "Toque em Dados e depois em Renomear, no alto da janela.",
+          "done": [
+            {
+              "key": "nome:dados",
+              "is": "Pegadas"
+            }
+          ]
+        },
+        {
+          "title": "Abrir para conferir",
+          "app": "Arquivos",
+          "say": "Agora abra Pegadas e leia a lista da equipe.",
+          "tip": "Toque em Pegadas e depois em Abrir.",
+          "done": [
+            {
+              "key": "nome:dados",
+              "is": "Pegadas"
+            },
+            {
+              "key": "aberto",
+              "is": "dados"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "O nome mudou. E o que está dentro? Responda embaixo.",
+          "tip": "Compare com o que você leu no arquivo: a lista continua lá?",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ]
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "lab-0-0-0-0",
       "rules": [
         {
-          "key": "nome:alvo",
+          "key": "nome:dados",
           "accept": ["Pegadas"],
-          "hint": "Confira o novo nome."
+          "hint": "O arquivo da equipe precisa se chamar Pegadas. Confira cada letra."
         },
         {
           "key": "aberto",
-          "accept": ["alvo"],
-          "hint": "Selecione o arquivo e toque em Abrir."
+          "accept": ["dados"],
+          "hint": "Falta abrir o arquivo Pegadas para conferir."
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["Só o nome"],
+          "hint": "Abra Pegadas de novo. A lista dos animais está lá?",
+          "when": [
+            {
+              "is": "O nome e a lista",
+              "say": "Abra Pegadas de novo e leia a lista. Ela mudou em alguma coisa?"
+            },
+            {
+              "is": "O arquivo sumiu",
+              "say": "Ele continua em Este PC, agora com o nome Pegadas."
+            }
+          ]
         }
       ],
-      "example": [["renomear:alvo", "Pegadas"], ["abrir", "alvo"]],
-      "explanation": "Renomear muda o nome e conserva o conteúdo.",
-      "id": "lab-0-0-0-0"
+      "example": [["renomear:dados", "Pegadas"], ["abrir", "dados"], ["campo:fim", "Só o nome"]],
+      "explanation": "Renomear muda só o nome. Com um nome claro, a equipe acha o arquivo sem precisar abrir."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Em Arquivos, crie a pasta Dia em Este PC. Copie Fotos para ela. Deixe o original no lugar.",
-    "hints": ["Use + Pasta. Selecione o arquivo e use copiar. Abra a pasta nova e cole."],
+    "prompt": "Em Este PC, crie a pasta Dia. Copie Foto do lago para dentro dela e deixe a foto original no lugar.",
+    "hints": ["Primeiro a pasta, depois a cópia. A cópia precisa de um lugar para morar."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "lab-0-0-0-1",
       "band": "construtor",
       "title": "A pasta Dia",
-      "goal": "Em Arquivos, crie a pasta Dia em Este PC. Copie Fotos para ela. Deixe o original no lugar.",
-      "help": "Use + Pasta. Selecione o arquivo e use copiar. Abra a pasta nova e cole.",
-      "apps": [
-        "Arquivos",
-        "Ajustes",
-        "Lixeira",
-        "Navegador",
-        "Texto",
-        "Desenho",
-        "Slides",
-        "Planilha",
-        "Calculadora",
-        "Mensagens"
-      ],
-      "model": "desktop",
-      "data": [12, 4, 8],
-      "labels": ["Aves", "Répteis", "Insetos"],
-      "files": [
-        {
-          "id": "item",
-          "name": "Fotos",
-          "body": "registro",
-          "folder": "pc",
-          "kind": "texto"
-        },
-        {
-          "id": "outro",
-          "name": "Lista",
-          "body": "materiais",
-          "folder": "pc",
-          "kind": "texto"
-        }
-      ],
-      "pages": [
-        {
-          "id": "blog",
-          "title": "Ponte da reserva · Diário de viagem",
-          "source": "viajante",
-          "author": "Diário de viagem",
-          "date": "Dia 7",
-          "body": "Na minha visita a passagem estava aberta.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
-          "id": "aviso",
-          "title": "Ponte da reserva · Equipe da reserva",
-          "source": "reserva",
-          "author": "Equipe da reserva",
-          "date": "Dia 12",
-          "body": "Fizemos a inspeção de hoje. Passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
-          "id": "copia",
-          "title": "Ponte da reserva · Mural da vila",
-          "source": "reserva",
-          "author": "Mural da vila",
-          "date": "Dia 12",
-          "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        },
-        {
-          "id": "loja",
-          "title": "Ponte da reserva · Loja de botas",
-          "source": "loja",
-          "author": "Loja de botas",
-          "date": "Dia 12",
-          "body": "Vem caminhar! Compre hoje com desconto.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": true
-        },
-        {
-          "id": "guarda",
-          "title": "Ponte da reserva · Guarda ambiental",
-          "source": "guarda",
-          "author": "Guarda ambiental",
-          "date": "Dia 12",
-          "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
-          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-          "ad": false
-        }
-      ],
-      "fields": [],
-      "id": "lab-0-0-0-1"
-    },
-    "solution": {
-      "mechanic": "simulador",
-      "rules": [
-        {
-          "key": "copiou",
-          "accept": ["item"],
-          "hint": "Use Copiar antes de colar."
-        },
-        {
-          "key": "local:item",
-          "accept": ["pc"],
-          "hint": "Confira onde ficou o original."
-        },
-        {
-          "key": "destino:registro",
-          "accept": ["Dia"],
-          "hint": "Abra a pasta com o nome pedido e cole dentro dela."
-        }
-      ],
-      "example": [["nova:pc", "Dia"], ["copiar", "item"], ["colar", "novo-1"]],
-      "explanation": "A cópia fica na pasta e o original continua disponível.",
-      "id": "lab-0-0-0-1"
-    }
-  },
-  {
-    "version": 1,
-    "kind": "faisca_game",
-    "prompt": "Em Arquivos, exclua Diário. Abra a Lixeira e restaure o arquivo. Volte para conferir.",
-    "hints": ["Selecione pelo nome. Depois de excluir, minimize a janela e procure a Lixeira."],
-    "config": {
-      "mechanic": "simulador",
-      "version": 1,
-      "band": "construtor",
-      "title": "De volta à pasta",
-      "goal": "Em Arquivos, exclua Diário. Abra a Lixeira e restaure o arquivo. Volte para conferir.",
-      "help": "Selecione pelo nome. Depois de excluir, minimize a janela e procure a Lixeira.",
+      "goal": "Em Este PC, crie a pasta Dia. Copie Foto do lago para dentro dela e deixe a foto original no lugar.",
+      "help": "Primeiro a pasta, depois a cópia. A cópia precisa de um lugar para morar.",
       "apps": ["Arquivos", "Lixeira"],
       "model": "desktop",
       "data": [],
       "labels": [],
       "files": [
         {
-          "id": "alvo",
-          "name": "Diário",
-          "body": "Ponto de encontro",
+          "id": "foto",
+          "name": "Foto do lago",
+          "body": "",
           "folder": "pc",
-          "kind": "texto"
+          "kind": "imagem",
+          "art": "arvore"
         },
         {
-          "id": "extra",
-          "name": "Horário",
-          "body": "10 horas",
+          "id": "lista",
+          "name": "Lista",
+          "body": "Água, boné e caderno.",
           "folder": "pc",
           "kind": "texto"
         }
       ],
       "pages": [],
       "fields": [],
-      "id": "lab-0-0-0-2"
+      "steps": [
+        {
+          "title": "Criar a pasta",
+          "app": "Arquivos",
+          "say": "Em Este PC, crie uma pasta com o nome Dia.",
+          "tip": "Com nada escolhido, o botão Nova pasta aparece no alto da janela.",
+          "done": [
+            {
+              "key": "tem:dia:pc"
+            }
+          ]
+        },
+        {
+          "title": "Copiar a foto",
+          "app": "Arquivos",
+          "say": "A pasta está pronta. Agora copie Foto do lago.",
+          "tip": "Toque na foto e depois em Copiar.",
+          "done": [
+            {
+              "key": "pegou:foto"
+            }
+          ]
+        },
+        {
+          "title": "Colar em Dia",
+          "app": "Arquivos",
+          "say": "A cópia está na sua mão. Escolha a pasta Dia e cole.",
+          "tip": "Toque na pasta Dia. Depois, toque em Colar aqui.",
+          "done": [
+            {
+              "key": "em:foto:dia"
+            }
+          ]
+        }
+      ]
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "lab-0-0-0-1",
       "rules": [
         {
-          "key": "restaurou",
-          "accept": ["alvo"],
-          "hint": "Você já procurou o arquivo na Lixeira?"
+          "key": "tem:dia:pc",
+          "accept": ["sim"],
+          "hint": "Crie em Este PC uma pasta com o nome Dia."
         },
         {
-          "key": "local:alvo",
-          "accept": ["pc"],
-          "hint": "Restaure o arquivo em Este PC."
+          "key": "em:foto:dia",
+          "accept": ["sim"],
+          "hint": "A pasta Dia ainda não tem a foto. Cole a cópia dentro dela."
+        },
+        {
+          "key": "em:foto:pc",
+          "accept": ["sim"],
+          "hint": "A foto original saiu do lugar. Use Copiar, e não Recortar, para ficar com as duas."
         }
       ],
-      "example": [["excluir", "alvo"], ["restaurar", "alvo"]],
-      "explanation": "Restaurar devolve o arquivo ao lugar de onde saiu.",
-      "id": "lab-0-0-0-2"
+      "example": [["nova:pc", "Dia"], ["copiar", "foto"], ["colar", "novo-1"]],
+      "explanation": "Copiar faz outra foto igual. Agora há uma na pasta Dia e a original continua no lugar."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "No Laboratório, construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
-    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+    "prompt": "Diário sumiu de Fotos sem querer. Traga o arquivo de volta para o lugar dele.",
+    "hints": ["O que foi excluído fica guardado na Lixeira até alguém esvaziar."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "lab-0-0-0-2",
+      "band": "construtor",
+      "title": "De volta à pasta",
+      "goal": "Diário sumiu de Fotos sem querer. Traga o arquivo de volta para o lugar dele.",
+      "help": "O que foi excluído fica guardado na Lixeira até alguém esvaziar.",
+      "apps": ["Arquivos", "Lixeira", "Texto"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "files": [
+        {
+          "id": "fotos",
+          "name": "Fotos",
+          "body": "",
+          "folder": "pc",
+          "kind": "pasta",
+          "note": "2 arquivos"
+        },
+        {
+          "id": "garca",
+          "name": "Garça",
+          "body": "",
+          "folder": "fotos",
+          "kind": "imagem",
+          "art": "passaro"
+        },
+        {
+          "id": "peixe",
+          "name": "Peixe do rio",
+          "body": "",
+          "folder": "fotos",
+          "kind": "imagem",
+          "art": "peixe"
+        },
+        {
+          "id": "diario",
+          "name": "Diário",
+          "body": "Vimos a garça perto da ponte.",
+          "folder": "lixo",
+          "kind": "texto",
+          "from": "fotos"
+        },
+        {
+          "id": "horario",
+          "name": "Horário",
+          "body": "Horário da semana passada.",
+          "folder": "lixo",
+          "kind": "texto",
+          "from": "pc"
+        }
+      ],
+      "pages": [],
+      "fields": [
+        {
+          "id": "fim",
+          "label": "Para onde Diário voltou?",
+          "choices": ["Para Fotos, de onde saiu", "Para a Nuvem", "Para uma pasta nova"]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Restaurar Diário",
+          "app": "Lixeira",
+          "say": "Abra a Lixeira e procure Diário. Escolha o arquivo e restaure.",
+          "tip": "Embaixo do nome está escrito de onde cada arquivo saiu.",
+          "done": [
+            {
+              "key": "voltou:diario"
+            }
+          ]
+        },
+        {
+          "title": "Conferir em Fotos",
+          "app": "Arquivos",
+          "say": "Pronto! Agora entre na pasta Fotos e abra Diário.",
+          "tip": "Em Arquivos, abra Este PC e depois a pasta Fotos.",
+          "done": [
+            {
+              "key": "em:diario:fotos"
+            },
+            {
+              "key": "abriu:diario"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "O arquivo voltou inteiro. Lembre de onde você abriu e responda embaixo.",
+          "tip": "Pense no caminho que você fez para abrir Diário.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ]
+    },
+    "solution": {
+      "mechanic": "simulador",
+      "id": "lab-0-0-0-2",
+      "rules": [
+        {
+          "key": "em:diario:fotos",
+          "accept": ["sim"],
+          "hint": "Diário ainda não voltou para Fotos. Procure por ele na Lixeira."
+        },
+        {
+          "key": "abriu:diario",
+          "accept": ["sim"],
+          "hint": "Falta abrir Diário na pasta Fotos para conferir."
+        },
+        {
+          "key": "em:horario:lixo",
+          "accept": ["sim"],
+          "hint": "Horário era para ficar na Lixeira. Volte uma ação e restaure só Diário."
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["Para Fotos, de onde saiu"],
+          "hint": "Olhe onde você abriu o arquivo agora há pouco."
+        }
+      ],
+      "example": [
+        ["restaurar", "diario"],
+        ["abrir", "diario"],
+        ["campo:fim", "Para Fotos, de onde saiu"]
+      ],
+      "explanation": "Restaurar devolve o arquivo ao lugar de onde ele saiu, com tudo o que havia dentro."
+    }
+  },
+  {
+    "version": 1,
+    "kind": "faisca_game",
+    "prompt": "Construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
+    "hints": ["Mude uma medida de cada vez e olhe a malha crescer."],
+    "config": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "lab-1-0-0-0",
       "band": "construtor",
       "title": "Uma horta na malha",
-      "goal": "No Laboratório, construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
-      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+      "goal": "Construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
+      "help": "Mude uma medida de cada vez e olhe a malha crescer.",
       "apps": ["Laboratório", "Calculadora"],
-      "model": "geometria",
+      "model": "desktop",
       "data": [],
       "labels": [],
       "files": [],
@@ -1435,111 +2871,312 @@
           "choices": ["5", "6", "10"]
         }
       ],
-      "id": "lab-1-0-0-0"
+      "steps": [
+        {
+          "title": "Acertar a largura",
+          "app": "Laboratório",
+          "say": "Comece pela largura: 3 quadradinhos.",
+          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+          "done": [
+            {
+              "key": "lado",
+              "is": "3"
+            }
+          ]
+        },
+        {
+          "title": "Acertar a altura",
+          "app": "Laboratório",
+          "say": "Agora a altura: 2 quadradinhos.",
+          "tip": "A altura é o lado em pé. Cada toque no mais põe outra linha igual.",
+          "done": [
+            {
+              "key": "lado",
+              "is": "3"
+            },
+            {
+              "key": "altura",
+              "is": "2"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Olhe o canteiro pronto e responda embaixo.",
+          "tip": "Área é a parte de dentro. Conte os quadradinhos pintados, linha por linha.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "canteiro",
+        "modo": "medir",
+        "colunas": 10,
+        "linhas": 8
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "lab-1-0-0-0",
       "rules": [
         {
           "key": "lado",
           "accept": ["3"],
-          "hint": "Conte os quadrados na horizontal."
+          "hint": "A largura precisa ter 3 quadradinhos."
         },
         {
           "key": "altura",
           "accept": ["2"],
-          "hint": "Conte as linhas completas."
+          "hint": "A altura precisa ter 2 quadradinhos."
         },
         {
           "key": "campo:fim",
           "accept": ["6"],
-          "hint": "Multiplique o número de linhas pela largura."
+          "hint": "Área é a parte de dentro. Conte os quadradinhos pintados, linha por linha.",
+          "when": [
+            {
+              "is": "5",
+              "say": "Cinco é 3 mais 2, só a largura e a altura. Conte os quadradinhos de dentro."
+            },
+            {
+              "is": "10",
+              "say": "Dez é a volta, o lado de fora. A área é a parte de dentro."
+            }
+          ]
         }
       ],
       "example": [["lado", "3"], ["altura", "2"], ["campo:fim", "6"]],
-      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
-      "id": "lab-1-0-0-0"
+      "explanation": "São 2 linhas de 3 quadradinhos: 6 no total. A área conta a parte de dentro."
     }
   },
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
-    "hints": ["A variação é a diferença entre a temperatura mais alta e a mais baixa."],
+    "prompt": "Compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+    "hints": ["Variação é quanto a temperatura andou: da mais baixa até a mais alta."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
+      "id": "lab-1-0-1-0",
       "band": "construtor",
       "title": "A maior variação",
-      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
-      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+      "goal": "Compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+      "help": "Variação é quanto a temperatura andou: da mais baixa até a mais alta.",
       "apps": ["Laboratório", "Calculadora"],
-      "model": "temperatura",
-      "data": [16, 20, 14, 21, 22, 25],
-      "labels": ["Segunda", "Terça", "Quarta"],
-      "files": [],
-      "pages": [],
-      "fields": [],
-      "id": "lab-1-0-1-0"
-    },
-    "solution": {
-      "mechanic": "simulador",
-      "rules": [
-        {
-          "key": "linha",
-          "accept": ["1"],
-          "hint": "Compare as diferenças, e não só as máximas."
-        }
-      ],
-      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "1"]],
-      "explanation": "O maior intervalo indica a maior variação.",
-      "id": "lab-1-0-1-0"
-    }
-  },
-  {
-    "version": 1,
-    "kind": "faisca_game",
-    "prompt": "No Banco, simule um Pix de R$ 19 para a feira. Confira o saldo após o pagamento.",
-    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
-    "config": {
-      "mechanic": "simulador",
-      "version": 1,
-      "band": "construtor",
-      "title": "No caixa da feira",
-      "goal": "No Banco, simule um Pix de R$ 19 para a feira. Confira o saldo após o pagamento.",
-      "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
-      "apps": ["Banco", "Calculadora"],
-      "model": "banco",
-      "data": [60],
+      "model": "desktop",
+      "data": [],
       "labels": [],
       "files": [],
       "pages": [],
       "fields": [
         {
           "id": "fim",
-          "label": "Quanto sobrou?",
-          "choices": ["19", "60", "41"]
+          "label": "Quantos graus a terça variou?",
+          "choices": ["4", "7", "21"]
         }
       ],
-      "id": "lab-2-0-0-2"
+      "steps": [
+        {
+          "title": "Abrir cada dia",
+          "app": "Laboratório",
+          "say": "Toque em cada nome e veja a temperatura mais baixa, a mais alta e a variação.",
+          "tip": "Os nomes ficam no alto do laboratório. Abra todos.",
+          "done": [
+            {
+              "key": "linha:0"
+            },
+            {
+              "key": "linha:1"
+            },
+            {
+              "key": "linha:2"
+            }
+          ]
+        },
+        {
+          "title": "Comparar e responder",
+          "say": "Deixe aberto o dia em que a temperatura mais variou. Depois, responda.",
+          "tip": "A barra mais comprida é a da maior variação. Não é a que está mais no alto.",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "clima",
+        "modo": "faixas",
+        "dias": [
+          {
+            "nome": "Segunda",
+            "min": 16,
+            "max": 20
+          },
+          {
+            "nome": "Terça",
+            "min": 14,
+            "max": 21
+          },
+          {
+            "nome": "Quarta",
+            "min": 22,
+            "max": 25
+          }
+        ]
+      }
     },
     "solution": {
       "mechanic": "simulador",
+      "id": "lab-1-0-1-0",
+      "rules": [
+        {
+          "key": "linha:0",
+          "accept": ["sim"],
+          "hint": "Falta abrir Segunda para comparar."
+        },
+        {
+          "key": "linha:1",
+          "accept": ["sim"],
+          "hint": "Falta abrir Terça para comparar."
+        },
+        {
+          "key": "linha:2",
+          "accept": ["sim"],
+          "hint": "Falta abrir Quarta para comparar."
+        },
+        {
+          "key": "linha",
+          "accept": ["1"],
+          "hint": "O nome aberto não é o da maior variação. Compare o tamanho das barras, e não a altura delas."
+        },
+        {
+          "key": "campo:fim",
+          "accept": ["7"],
+          "hint": "Vá da mais baixa até a mais alta: de 14 até 21.",
+          "when": [
+            {
+              "is": "4",
+              "say": "Quatro foi a variação da segunda. Abra a terça."
+            },
+            {
+              "is": "21",
+              "say": "Vinte e um é a mais alta da terça. Quanto ela subiu desde 14?"
+            }
+          ]
+        }
+      ],
+      "example": [
+        ["linha", "0"],
+        ["linha", "1"],
+        ["linha", "2"],
+        ["linha", "1"],
+        ["campo:fim", "7"]
+      ],
+      "explanation": "A terça foi de 14 a 21 graus: variou 7. A quarta foi mais quente, mas mudou menos."
+    }
+  },
+  {
+    "version": 1,
+    "kind": "faisca_game",
+    "prompt": "Simule um Pix de R$ 19 para a feira. Confira o saldo depois do pagamento.",
+    "hints": ["Confira o nome e o valor antes de pagar. É dinheiro de treino."],
+    "config": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "lab-2-0-0-2",
+      "band": "construtor",
+      "title": "O Pix da feira",
+      "goal": "Simule um Pix de R$ 19 para a feira. Confira o saldo depois do pagamento.",
+      "help": "Confira o nome e o valor antes de pagar. É dinheiro de treino.",
+      "apps": ["Banco", "Calculadora"],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "files": [],
+      "pages": [],
+      "fields": [
+        {
+          "id": "fim",
+          "label": "Quanto sobrou na conta?",
+          "choices": ["R$ 41", "R$ 51", "R$ 79"]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Escrever o valor",
+          "app": "Banco",
+          "say": "Em Banco, escreva o valor do Pix: R$ 19.",
+          "tip": "Toque no campo do valor e escreva só o número.",
+          "done": [
+            {
+              "key": "pago"
+            }
+          ]
+        },
+        {
+          "title": "Conferir e pagar",
+          "app": "Banco",
+          "say": "Confira para quem vai e quanto é. Se estiver certo, pague.",
+          "tip": "Depois de pagar, o comprovante mostra o saldo antes e o saldo agora.",
+          "done": [
+            {
+              "key": "pix"
+            }
+          ]
+        },
+        {
+          "title": "Responder",
+          "say": "Leia o comprovante e responda embaixo.",
+          "tip": "O Pix sai da conta. Quanto fica de 60 depois de tirar 19?",
+          "done": [
+            {
+              "key": "respondeu"
+            }
+          ]
+        }
+      ],
+      "panel": {
+        "tipo": "pix",
+        "saldo": 60,
+        "contatos": [
+          {
+            "nome": "Feira da vila"
+          }
+        ]
+      }
+    },
+    "solution": {
+      "mechanic": "simulador",
+      "id": "lab-2-0-0-2",
       "rules": [
         {
           "key": "pix",
           "accept": ["19"],
-          "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
+          "hint": "O Pix precisa ser de R$ 19. Faça outro com o valor certo.",
+          "when": []
         },
         {
           "key": "campo:fim",
-          "accept": ["41"],
-          "hint": "Subtraia do saldo inicial só o que saiu."
+          "accept": ["R$ 41"],
+          "hint": "O Pix sai da conta. Quanto fica de 60 depois de tirar 19?",
+          "when": [
+            {
+              "is": "R$ 51",
+              "say": "De 60, tire 20 e devolva 1. Confira com a Calculadora."
+            },
+            {
+              "is": "R$ 79",
+              "say": "Você juntou os dois. O Pix tira dinheiro da conta."
+            }
+          ]
         }
       ],
-      "example": [["pago", "19"], ["pix", "19"], ["campo:fim", "41"]],
-      "explanation": "O pagamento saiu do saldo uma vez.",
-      "id": "lab-2-0-0-2"
+      "example": [["pago", "19"], ["pix", "19"], ["campo:fim", "R$ 41"]],
+      "explanation": "De R$ 60 saíram R$ 19 e ficaram R$ 41. O comprovante mostra as duas pontas: antes e agora."
     }
   }
 ]

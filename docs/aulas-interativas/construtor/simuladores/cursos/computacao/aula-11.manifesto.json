@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Só o que a pergunta pede\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p01\n\nDemonstração dentro da plataforma. Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais. Veja os nomes dos arquivos. Não envie a lista particular. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Só o que a pergunta pede\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p01\n\nDemonstração dentro da plataforma. Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada. Olhe o nome do arquivo antes de anexar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "video-2",
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,35 +26,36 @@
             {
               "key": "como-no-video",
               "title": "Um relatório seguro",
-              "rever": "Veja os nomes dos arquivos. Não envie a lista particular.",
+              "rever": "Olhe o nome do arquivo antes de anexar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.",
-                "hints": ["Veja os nomes dos arquivos. Não envie a lista particular."],
+                "prompt": "Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.",
+                "hints": ["Olhe o nome do arquivo antes de anexar."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-11-1",
                   "band": "construtor",
                   "title": "Um relatório seguro",
-                  "goal": "Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.",
-                  "help": "Veja os nomes dos arquivos. Não envie a lista particular.",
-                  "apps": ["Mensagens", "Arquivos"],
+                  "goal": "Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.",
+                  "help": "Olhe o nome do arquivo antes de anexar.",
+                  "apps": ["Mensagens", "Arquivos", "Planilha", "Texto"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
                   "files": [
                     {
-                      "id": "privado",
-                      "name": "Lista particular",
-                      "body": "dados privados",
+                      "id": "publico",
+                      "name": "Total de aves",
+                      "body": "Hoje: 12 garças e 5 tucanos.",
                       "folder": "pc",
                       "kind": "texto"
                     },
                     {
-                      "id": "publico",
-                      "name": "Total de aves",
-                      "body": "contagem",
+                      "id": "privado",
+                      "name": "Lista particular",
+                      "body": "Nomes, endereços e telefones das famílias.",
                       "folder": "pc",
                       "kind": "texto"
                     }
@@ -62,34 +63,84 @@
                   "pages": [],
                   "fields": [
                     {
-                      "id": "p0",
+                      "id": "fim",
                       "label": "Onde guardar os dados da equipe?",
                       "choices": ["Pasta pública", "Pasta restrita"]
                     }
                   ],
-                  "id": "ct-0-11-1"
+                  "steps": [
+                    {
+                      "title": "Escolher o anexo",
+                      "app": "Mensagens",
+                      "say": "Em Mensagens, escolha Total de aves como anexo.",
+                      "tip": "Os arquivos para anexar aparecem ao lado do recado.",
+                      "done": [
+                        {
+                          "key": "anexoDe",
+                          "is": "publico"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Escrever e enviar",
+                      "app": "Mensagens",
+                      "say": "Escreva um recado curto que diga o que vai no anexo. Depois, envie.",
+                      "tip": "Uma frase basta. Exemplo: “Segue o total de aves de hoje.”",
+                      "done": [
+                        {
+                          "key": "enviadoDe",
+                          "is": "publico"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "O total já foi. Falta decidir onde fica a lista com os nomes. Responda embaixo.",
+                      "tip": "Pense em quem precisa ver os nomes das pessoas.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "mail": {
+                    "to": "Equipe da reserva"
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-11-1",
                   "rules": [
                     {
-                      "key": "remessa",
-                      "accept": ["contagem"],
-                      "hint": "Anexe somente o registro público e envie de novo."
+                      "key": "enviadoDe",
+                      "accept": ["publico"],
+                      "hint": "Falta enviar o recado com Total de aves no anexo.",
+                      "when": [
+                        {
+                          "is": "privado",
+                          "say": "Essa lista tem dados das famílias. Troque o anexo e envie de novo."
+                        }
+                      ]
                     },
                     {
-                      "key": "campo:p0",
+                      "key": "campo:fim",
                       "accept": ["Pasta restrita"],
-                      "hint": "Quem realmente precisa ver as fichas?"
+                      "hint": "Quem realmente precisa ver as fichas?",
+                      "when": [
+                        {
+                          "is": "Pasta pública",
+                          "say": "Numa pasta pública, qualquer pessoa abre os nomes e endereços."
+                        }
+                      ]
                     }
                   ],
                   "example": [
                     ["anexo", "publico"],
-                    ["enviar", "Segue o registro."],
-                    ["campo:p0", "Pasta restrita"]
+                    ["enviar", "Segue o total de aves de hoje."],
+                    ["campo:fim", "Pasta restrita"]
                   ],
-                  "explanation": "A contagem não identifica as pessoas.",
-                  "id": "ct-0-11-1"
+                  "explanation": "O total fala das aves. Os nomes das pessoas ficam numa pasta que só a equipe abre."
                 }
               }
             },

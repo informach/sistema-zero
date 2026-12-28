@@ -51,6 +51,7 @@ export type NativeLearningCourseView =
       viewMode: 'study'
       ratingState: 'known' | 'classification_pending'
       accessPeriod: AuthorizedLearningCourse['period']
+      familyCatalogEndsAt?: string
     })
   | CourseContentPreviewView
 
@@ -147,6 +148,9 @@ export class LearnerCourseService {
       ...view,
       viewMode: 'study',
       accessPeriod: scope.period,
+      ...('familyCatalogEndsAt' in scope && scope.familyCatalogEndsAt
+        ? { familyCatalogEndsAt: scope.familyCatalogEndsAt }
+        : {}),
       ratingState: state.rating.classificationReasons.length ? 'classification_pending' : 'known',
       ...('accessReason' in scope && scope.accessReason
         ? { accessReason: scope.accessReason }

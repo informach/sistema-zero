@@ -1683,12 +1683,65 @@
     .kids-menu.kz-menu--barra[data-band="faisca"] {
       gap: 6px;
       padding-inline: 12px;
+      padding-block-end: calc(15px + env(safe-area-inset-bottom));
     }
     .kids-menu.kz-menu--barra[data-band="faisca"] .kz-menu__item {
       font-size: 1.125rem;
     }
     .kids-menu.kz-menu--barra[data-band="faisca"] .kz-ladrilho {
       --kz-lado: 3.25rem;
+    }
+  }
+}
+
+@layer components {
+  /* Na Faísca o tablet usa a mesma ação ilustrada do celular, com o nome
+     disponível para o leitor de tela. O título pode ocupar duas linhas. */
+  @media (40rem <= width < 64rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho .kz-ouvir--apoios {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    [data-band="faisca"] .kids-pagina .kz-cabecalho .kz-ouvir--apoios > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Entre Voltar e Apoios, preservar palavras como “certificados” inteiras.
+     Abaixo de 24rem o título já tem a linha toda. */
+  @media (24rem <= width < 40rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho__centro:not(:first-child) .kz-titulo {
+      font-size: min(var(--fx-titulo), max(1.75rem, 8vw));
+    }
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"]
+      .kids-pagina
+      .kz-cabecalho
+      :is(.kz-cabecalho__apoios, .kz-cabecalho__titulo > .kz-ouvir) {
+      align-self: flex-start;
+    }
+  }
+}
+
+@layer components {
+  /* No Início da Faísca os dois botões ficam juntos à direita, independentemente
+     do comprimento do apelido. O nome ocupa o espaço que sobrar. */
+  @media (width < 40rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho--saudacao {
+      & > .kz-linha,
+      & .kz-cabecalho__titulo {
+        column-gap: 0.75rem;
+      }
+      & .kz-cabecalho__titulo > .kz-titulo {
+        flex: 1 1 0;
+        max-width: none;
+        overflow-wrap: anywhere;
+      }
     }
   }
 }

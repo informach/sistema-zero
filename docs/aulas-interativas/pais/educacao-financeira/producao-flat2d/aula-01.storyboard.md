@@ -1,5 +1,7 @@
 # Aula 1 · Dinheiro, reserva e conta
 
+Na primeira fala da Helena no trecho exclusivo dos pais, depois dos dois vídeos compartilhados, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.
+
 **Clipes 1 e 2:** os do Realizador, sem mudança (`olitef-realizador-fundamentos-a01-p01`, `olitef-realizador-fundamentos-a01-p02`); storyboard em [realizador/aula-01](../../../realizador/educacao-financeira/producao-flat2d/aula-01.storyboard.md). O Faça você desta aula resolve os dois casos que esses clipes deixam em aberto.
 
 **Clipe 3, próprio deste curso:** Em casa. **BNCC de referência (o que o filho faz):** EF01MA19 e EF02MA20 (moedas e cédulas, 6 a 8 anos); EM13MAT203, em parte (extrato e fatura, adolescentes).

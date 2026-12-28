@@ -16,6 +16,7 @@ export interface BonusItem {
   id: string
   status: 'pending' | 'eligible' | 'paid'
   bonusCents: number
+  maturesAt?: string
   subscribedAt: string
   paidMarkedAt: string | null
 }
@@ -27,6 +28,7 @@ export interface EmbaixadorBonusProps {
     items: BonusItem[]
     amountCents?: number
     annualAmountCents?: number
+    windowDays?: number
   }
 }
 
@@ -38,7 +40,7 @@ const dataCurta = (iso: string) =>
 export function bonusLabel(item: BonusItem, hasPixKey: boolean): string {
   if (item.reconciliation?.reviewState !== 'ready') return 'Em conferência financeira'
   if ((item.reconciliation.contractualOutstandingCents ?? 0) > 0)
-    return 'Acerto contratual em aberto; sem débito automático'
+    return 'Acerto contratual em aberto, sem débito automático'
   if (item.reconciliation.effectiveBonusCents === 0)
     return item.bonusCents > 0
       ? 'Bônus ajustado por devolução'
@@ -50,6 +52,24 @@ export function bonusLabel(item: BonusItem, hasPixKey: boolean): string {
   if (item.status === 'eligible')
     return hasPixKey ? T.estados.liberadoComChave : T.estados.liberadoSemChave
   return T.estados.garantia
+}
+
+export function previsao(item: BonusItem) {
+  if (
+    item.status !== 'pending' ||
+    !item.maturesAt ||
+    !Number.isFinite(Date.parse(item.maturesAt)) ||
+    item.reconciliation?.effectiveBonusCents === 0
+  )
+    return null
+  const when = new Intl.DateTimeFormat('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(item.maturesAt))
+  return (
+    'Conferência prevista para ' + when + ' (horário de Brasília). O Pix é feito após a liberação.'
+  )
 }
 
 export default function EmbaixadorBonus({ token, bonus }: EmbaixadorBonusProps) {
@@ -97,17 +117,24 @@ export default function EmbaixadorBonus({ token, bonus }: EmbaixadorBonusProps) 
       <div className="emb-bonus__texto">
         <h2 className="emb-h2">{T.titulo}</h2>
         <p className="emb-p">
-          {T.antes}
+          A compra de um curso pelo seu link registra a indicação. {T.antes}
+          {bonus.windowDays
+            ? ' em até ' + bonus.windowDays + ' dias após a compra'
+            : ' dentro do prazo da indicação'}
+          , você pode receber {typeof bonus.amountCents === 'number' ? 'até ' : ''}
           {typeof bonus.amountCents === 'number'
             ? typeof bonus.annualAmountCents === 'number'
-              ? `${formatBRLFromCents2(bonus.amountCents)} no plano mensal ou ${formatBRLFromCents2(bonus.annualAmountCents)} no anual`
+              ? `${formatBRLFromCents2(bonus.amountCents)} no plano mensal ou até ${formatBRLFromCents2(bonus.annualAmountCents)} no anual`
               : formatBRLFromCents2(bonus.amountCents)
             : T.semValor}
           {T.depois}
         </p>
         <p className="emb-ajuda">{T.regras}</p>
+        {bonus.items.length === 50 && (
+          <p className="emb-ajuda">Mostramos os 50 lançamentos mais recentes.</p>
+        )}
         {bonus.items.length > 0 ? (
-          <ul className="emb-bonus__lista">
+          <ul className="emb-bonus__lista" aria-label="Últimos 50 bônus">
             {bonus.items.map((item) => (
               <li key={item.id}>
                 <span>{T.item.replace('{{data}}', dataCurta(item.subscribedAt))}</span>
@@ -119,6 +146,7 @@ export default function EmbaixadorBonus({ token, bonus }: EmbaixadorBonusProps) 
                     : formatBRLFromCents2(item.reconciliation.effectiveBonusCents)}{' '}
                   · {bonusLabel(item, hasPixKey)}
                 </strong>
+                {previsao(item) && <span className="emb-previsao">{previsao(item)}</span>}
                 {item.reconciliation?.paidBonusCents !== null &&
                   item.reconciliation?.paidBonusCents !== undefined && (
                     <span>

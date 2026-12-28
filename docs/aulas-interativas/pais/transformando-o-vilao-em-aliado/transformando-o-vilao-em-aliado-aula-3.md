@@ -1,15 +1,23 @@
-# Aula 3. De onde veio essa ideia e por onde começar
+# Aula 3. Assistir, jogar ou criar?
 
-**Objetivo:** Conhecer a história que deu origem ao projeto e reconhecer no próprio filho as portas de entrada para a criação.
+Descobrir o que a criança decide, que ajuda recebe e como escolher uma atividade para o que ela quer fazer.
 
-**Ideia central:** O interesse que a criança já tem é a porta de entrada. Quando o adulto entra no mundo dela, ela abre portas para o dele.
+[Percorrer as cenas](producao-flat2d/ensaio.html#3)
 
-| Parte | O que a explicação desenvolve |
-| --- | --- |
-| 1. De onde veio tudo isso | Contar a história da família, do André que jogava muito ao André que ensina a criar jogos. |
-| 2. Você reconhece o seu filho aqui? | Reconhecer o filho em seis situações e ver como cada uma se liga à criação. |
-| 3. Entrar no mundo dele | Mostrar como conversar sobre o jogo aproxima e o que os pais percebem depois que os filhos começam a criar. |
+| Parte | O que você vai experimentar |
+|---|---|
+| 1. A mesma curva | Comparar observar uma decisão e escolher a própria jogada. |
+| 2. O desenho da pista | Distinguir seguir um modelo de fazer uma escolha própria e aplicar a comparação a um tema de interesse. |
+| 3. Que pensamento apareceu? | Aprender a descrever uma ação observável e identificar quando deixar o lazer em paz. |
 
-**Formato:** vídeos com a Helena, com imagens de apoio e depoimentos de famílias inseridos na edição. Sem quiz nem tarefa.
+Apostila para baixar na aula 1. Pág. 5 • A mesma tela, perguntas diferentes
 
-**Conclusão:** assistir aos vídeos desta aula e usar a navegação do curso.
+### Quem decidiu?
+
+Experimente as duas pistas. Depois escolha uma cena e compare o que você viu com o que ainda está tentando descobrir.
+
+Complete “Eu vi meu filho...” com um detalhe que você viu ou ouviu, sem adivinhar a intenção.
+
+[Experimentar a prática](index.html#3) · [Roteiro](transformando-o-vilao-em-aliado-aula-3.roteiro.md) · [Apostila](apostila.pdf)
+
+Para concluir, assista aos vídeos. A prática é opcional.

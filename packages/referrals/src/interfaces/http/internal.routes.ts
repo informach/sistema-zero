@@ -35,6 +35,7 @@ export interface InternalRoutesDeps {
   ambassadors?: AmbassadorAdminService
   bonusAmountCents?: number
   bonusAnnualAmountCents?: number
+  bonusWindowDays?: number
   internalToken?: string
   /** Links `/i/...` (25/11/2026): o que cada link abre. */
   links?: ReferralLinkService
@@ -310,6 +311,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           bonus: {
             amountCents: deps.bonusAmountCents,
             annualAmountCents: deps.bonusAnnualAmountCents,
+            windowDays: deps.bonusWindowDays,
             pixKey: ambassador.pixKey,
             items: visible.map((c) => ({
               id: c.id,
@@ -317,6 +319,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
               bonusCents: c.bonusCents,
               reconciliation: reconciliation?.get(c.id) ?? null,
               subscribedAt: c.paidAt.toISOString(),
+              maturesAt: c.maturesAt.toISOString(),
               paidMarkedAt: c.paidMarkedAt?.toISOString() ?? null,
             })),
           },

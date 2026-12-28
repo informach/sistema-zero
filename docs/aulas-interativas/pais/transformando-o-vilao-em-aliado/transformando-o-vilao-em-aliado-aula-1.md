@@ -1,14 +1,23 @@
-# Aula 1. O vilão que não dá para tirar
+# Aula 1. O que está ficando pra depois?
 
-**Objetivo:** Entender por que tirar a tela é uma batalha perdida e trocar a pergunta: o que oferecer dentro dela.
+Proteger uma parte da rotina e reconhecer uma decisão que a criança pôde tomar com a tela.
 
-**Ideia central:** Não é tirar a tela nem acrescentar tempo. É tornar produtivo o tempo que a criança já usa.
+[Percorrer as cenas](producao-flat2d/ensaio.html#1)
 
-| Parte | O que a explicação desenvolve |
-| --- | --- |
-| 1. O maior vilão dos pais | Abrir o curso, pensar no que desejamos para os filhos e reconhecer que as crianças já nasceram no mundo digital. |
-| 2. A pergunta que muda tudo | Trocar a pergunta: em vez de como tirar a tela, o que oferecer dentro dela. A tela que só entretém e a tela que faz pensar. |
+| Parte | O que você vai experimentar |
+|---|---|
+| 1. Só mais esse, pai | Identificar o que ficou para depois e o que dificultou parar. |
+| 2. Como escolher um limite? | Separar os riscos de conteúdo e de uso prolongado. Proteger sono, atividade física e convivência. |
+| 3. A tela como ferramenta | Comparar dois usos de duração igual e guardar uma oportunidade na rotina da própria família. |
 
-**Formato:** vídeos com a Helena, com imagens de apoio e depoimentos de famílias inseridos na edição. Sem quiz nem tarefa.
+Apostila para baixar na aula 1. Pág. 2 • O tempo e o que cabe nele • Pág. 3 • Uma tarde da nossa casa
 
-**Conclusão:** assistir aos vídeos desta aula e usar a navegação do curso.
+### Minha tarde em casa
+
+Escolha uma cena e o que você quer preservar. Se ficar em dúvida, abra as cinco perguntas.
+
+Escolha uma coisa pra proteger hoje. Antes de começar, combinem o que termina, quando e onde guardar o aparelho.
+
+[Experimentar a prática](index.html#1) · [Roteiro](transformando-o-vilao-em-aliado-aula-1.roteiro.md) · [Apostila](apostila.pdf)
+
+Para concluir, assista aos vídeos. A prática é opcional.

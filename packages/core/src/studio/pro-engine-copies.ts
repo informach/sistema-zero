@@ -67,6 +67,7 @@ export const STUDIO_PRO_3D_PLATFORM_FILES = {
   'src/converted/sz-ext/game-3d.js': copies3D['game-3d'],
   'src/converted/sz-ext/game-3d-advanced.js': copies3D['game-3d-advanced'],
   'src/converted/sz-ext/world-3d.js': copies3D['world-3d'],
+  'src/converted/sz-ext/molda-cenarios.js': copies3D['molda-cenarios'],
 } satisfies StudioProPlatformFiles
 
 /**

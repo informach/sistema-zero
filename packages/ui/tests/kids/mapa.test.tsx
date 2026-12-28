@@ -92,6 +92,27 @@ describe('montarMapa', () => {
       }
   })
 
+  test('a prova final cabe nas duas bordas da biblioteca com uma ilha por parada', () => {
+    for (const largura of [...LARGURAS, 412]) {
+      for (const quantidade of [7, 9, 11, 13]) {
+        const lugares = lugaresDe(Array(quantidade).fill(1)).map((l) => ({ ...l, nome: '' }))
+        const { fim } = montarMapa({
+          banda: 'arquiteto',
+          materia: 'computacao',
+          largura,
+          lugares,
+          agora: 'fim',
+          fim: FINAL,
+        })
+        expect(fim).not.toBeNull()
+        if (!fim) continue
+        expect(fim.largura).toBeGreaterThanOrEqual(100)
+        expect(fim.x - fim.largura / 2).toBeGreaterThanOrEqual(4)
+        expect(fim.x + fim.largura / 2).toBeLessThanOrEqual(largura - 4)
+      }
+    }
+  })
+
   test('o personagem ao lado da prova final respeita a borda do celular', () => {
     for (const largura of LARGURAS) {
       const { zappy } = montarMapa({

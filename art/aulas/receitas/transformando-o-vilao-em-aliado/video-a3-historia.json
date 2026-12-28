@@ -1,0 +1,414 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "retornos": []
+    }
+  ],
+  "pecas": [
+    {
+      "id": "conversa-cap1",
+      "arte": "aliado-conversa-cap1",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Eu fiquei de te contar como essa ideia nasceu lá em casa. Meu filho mais velho, o André, é o nosso Dedé. Ele sempre gostou muito de jogar. E eu queria que ele ficasse menos tempo na tela. Só que, em muitos momentos, jogar era o jeito que ele tinha de se acalmar. Tirar aquela tela nem sempre era simples.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "gosto-jogo",
+      "arte": "aliado-gosto-jogo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Ele sempre gostou",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E eu queria",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "menos-relogio",
+      "arte": "aliado-menos-relogio",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E eu queria",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Só que em muitos",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-tech",
+      "arte": "aliado-conversa-tech",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Eu e o Júlio trabalhamos com tecnologia. Então a gente pensou em juntar o que a gente sabia fazer com uma coisa de que ele já gostava. E se a gente ensinasse ele a fazer os próprios jogos?",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "com uma coisa",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-criar",
+      "arte": "aliado-conversa-criar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E se a gente",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tem uma coisa que o André falou que eu adoro. Eu já jogava um monte. Agora eu faço os meus jogos, e esse foi o primeiro. Imagina a alegria de poder mostrar uma coisa que foi ele que fez.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-primeiro",
+      "arte": "aliado-conversa-primeiro",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Eu já jogava",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Imagina a alegria",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-faculdade",
+      "arte": "aliado-conversa-faculdade",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Um dia, eu fui ver o André dar uma palestra numa faculdade. Ele tava lá, ensinando uma turma de tecnologia a fazer jogos. Eu fiquei tão orgulhosa! E sabe o que me chama a atenção quando eu lembro desse dia? O assunto que antes rendia tanta discussão em casa virou uma coisa que ele queria ensinar pra outras pessoas.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Eu fiquei tão",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-mudou",
+      "arte": "aliado-conversa-mudou",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "virou uma coisa",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E aí na sua casa, sobre o que seu filho ficaria um tempão falando, se você deixasse? Ou o que ele adora te mostrar?",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "interesse-casa",
+      "arte": "aliado-interesse-casa",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "sobre o que seu",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "gosto-jogo-r",
+      "arte": "aliado-gosto-jogo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "com uma coisa",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se a gente",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Eu fiquei de te contar como essa ideia nasceu lá em casa. Meu filho mais velho, o André, é o nosso Dedé. Ele sempre gostou muito de jogar. E eu queria que ele ficasse menos tempo na tela. Só que, em muitos momentos, jogar era o jeito que ele tinha de se acalmar. Tirar aquela tela nem sempre era simples.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele sempre gostou",
+        "offset": -0.09,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Só que em muitos",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Eu e o Júlio trabalhamos com tecnologia. Então a gente pensou em juntar o que a gente sabia fazer com uma coisa de que ele já gostava. E se a gente ensinasse ele a fazer os próprios jogos?",
+        "offset": -0.06,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Tem uma coisa que o André falou que eu adoro. Eu já jogava um monte. Agora eu faço os meus jogos, e esse foi o primeiro. Imagina a alegria de poder mostrar uma coisa que foi ele que fez.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Eu já jogava",
+        "offset": -0.06,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Imagina a alegria",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Um dia, eu fui ver o André dar uma palestra numa faculdade. Ele tava lá, ensinando uma turma de tecnologia a fazer jogos. Eu fiquei tão orgulhosa! E sabe o que me chama a atenção quando eu lembro desse dia? O assunto que antes rendia tanta discussão em casa virou uma coisa que ele queria ensinar pra outras pessoas.",
+        "offset": -0.06,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Eu fiquei tão",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "virou uma coisa",
+        "offset": -0.06,
+        "fim": false
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Eu fiquei de te contar como essa ideia nasceu lá em casa. Meu filho mais velho, o André, é o nosso Dedé. Ele sempre gostou muito de jogar. E eu queria que ele ficasse menos tempo na tela. Só que, em muitos momentos, jogar era o jeito que ele tinha de se acalmar. Tirar aquela tela nem sempre era simples.",
+        "offset": 0.43,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.77
+    },
+    {
+      "ator": "helena",
+      "em": "o nosso Dedé",
+      "pose": "cara-feliz",
+      "segundos": 1.31
+    },
+    {
+      "ator": "helena",
+      "em": "eu queria que",
+      "pose": "cara-curiosa",
+      "segundos": 1.93
+    },
+    {
+      "ator": "helena",
+      "em": "Tirar aquela tela",
+      "pose": "pensar",
+      "segundos": 1.64
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Eu e o Júlio trabalhamos com tecnologia. Então a gente pensou em juntar o que a gente sabia fazer com uma coisa de que ele já gostava. E se a gente ensinasse ele a fazer os próprios jogos?",
+        "offset": 0.5,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.72
+    },
+    {
+      "ator": "helena",
+      "em": "E se a gente",
+      "pose": "cara-curiosa",
+      "segundos": 2.01
+    },
+    {
+      "ator": "helena",
+      "em": "que eu adoro",
+      "pose": "cara-feliz",
+      "segundos": 2.09
+    },
+    {
+      "ator": "helena",
+      "em": "esse foi o primeiro",
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": "Imagina a alegria",
+      "pose": "cara-feliz",
+      "segundos": 2.2
+    },
+    {
+      "ator": "helena",
+      "em": "ensinando uma turma",
+      "pose": "apresentar",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "Eu fiquei tão",
+      "pose": "cara-feliz",
+      "segundos": 1.96
+    },
+    {
+      "ator": "helena",
+      "em": "E sabe o que",
+      "pose": "cara-curiosa",
+      "segundos": 2.4
+    },
+    {
+      "ator": "helena",
+      "em": "virou uma coisa",
+      "pose": "cara-feliz",
+      "segundos": 2.46
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E aí na sua casa, sobre o que seu filho ficaria um tempão falando, se você deixasse? Ou o que ele adora te mostrar?",
+        "offset": 0.22,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.72
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Lá em casa",
+      "ilustracao": "conversa-cap1"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": []
+  }
+}

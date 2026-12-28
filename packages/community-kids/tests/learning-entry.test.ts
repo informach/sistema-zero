@@ -156,44 +156,42 @@ test('o histórico começa no clique e chega ao mapa sem um segundo pedido', asy
   expect(calls.every(({ signal }) => signal?.aborted)).toBe(true)
 })
 
-test('o mapa sem chave só pede o histórico e pode obter o acesso se o acervo mudar', async () => {
+test('o mapa pede apenas o histórico e a troca de perfil cancela a consulta em andamento', async () => {
   setup()
-  const liberar = adiantar(libraryId, undefined, false)
+  const liberar = adiantar(libraryId)
   try {
     await pedir(oQueJaFez.tentativas(libraryId))
     expect(calls.map(({ url }) => url)).toEqual([oQueJaFez.tentativas(libraryId)])
-    await pedir(oQueJaFez.acesso(libraryId))
-    expect(calls[1]?.url).toBe(oQueJaFez.acesso(libraryId))
   } finally {
     liberar()
-  }
-})
-
-test('a chave do quadro segue a mesma sessão e a mesma leitura única do histórico', async () => {
-  const entry = setup()
-  const controller = new AbortController()
-  entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal, true))
-  const url = oQueJaFez.acesso(libraryId)
-  expect(calls.filter((c) => c.url === url)).toHaveLength(1)
-  const inicial = entry.library(libraryId, 'perfil', controller.signal)
-  if (!inicial?.access) throw new Error('Faltou a chave do quadro.')
-  const liberar = adiantar(libraryId, inicial.history, true, inicial.access)
-  try {
-    expect(await pedir(url)).toBe(await inicial.access)
-    expect(calls).toHaveLength(2)
-    expect(entry.library(libraryId, 'perfil', controller.signal)).toBeUndefined()
-  } finally {
-    liberar()
-    controller.abort()
   }
   expect(calls.every((c) => c.signal?.aborted)).toBe(true)
 })
 
-test('mudar de perfil cancela também a chave antecipada do quadro', () => {
-  const entry = setup()
-  entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal, true))
-  expect(entry.library(libraryId, 'outro', new AbortController().signal)).toBeUndefined()
+test('os jogos do mapa e a ilha do computador leem as mesmas partidas, num pedido só', async () => {
+  setup()
+  const liberar = adiantar(libraryId)
+  try {
+    const [jogos, ilha] = await Promise.all([
+      pedir(oQueJaFez.tentativas(libraryId)).then((r) => r.json()),
+      pedir(oQueJaFez.daIlha(libraryId)).then((r) => r.json()),
+    ])
+    expect(ilha).toEqual(jogos)
+    expect(calls).toHaveLength(1)
+  } finally {
+    liberar()
+  }
+  // Ao sair, nada fica guardado: a volta pede de novo, no mesmo endereço.
+  await pedir(oQueJaFez.daIlha(libraryId))
   expect(calls).toHaveLength(2)
+  expect(calls[1]?.url.split('#')[0]).toBe(oQueJaFez.tentativas(libraryId))
+})
+
+test('mudar de perfil cancela a leitura combinada e não busca uma chave', () => {
+  const entry = setup()
+  entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
+  expect(entry.library(libraryId, 'outro', new AbortController().signal)).toBeUndefined()
+  expect(calls).toHaveLength(1)
   expect(calls.every((c) => c.signal?.aborted)).toBe(true)
 })
 
@@ -245,13 +243,12 @@ test('o documento não serve a outra sessão, perfil, biblioteca ou retorno pelo
 test('a montagem do documento não repete o pedido nem transforma leitura em chave de início', async () => {
   setup()
   const page = { items: [], hasMore: false, nextCursor: null }
-  const inicial = Promise.resolve({ page, progress: [], access: null })
+  const inicial = Promise.resolve({ page, progress: [] })
   const ctrl = new AbortController()
-  const mapa = lerMapa(libraryId, ctrl.signal, true, inicial)
+  const mapa = lerMapa(libraryId, ctrl.signal, inicial)
   expect(await (await mapa.data).json()).toEqual(page)
   expect(await (await mapa.history).json()).toEqual([])
-  expect((await mapa.access)?.ok).toBe(false)
-  const depois = lerMapa(libraryId, ctrl.signal, false, inicial)
+  const depois = lerMapa(libraryId, ctrl.signal, inicial)
   ctrl.abort()
   const resultados = await Promise.allSettled([depois.data, depois.history])
   expect(resultados.every((r) => r.status === 'rejected')).toBe(true)
@@ -261,7 +258,7 @@ test('a montagem do documento não repete o pedido nem transforma leitura em cha
 test('o documento do React entrega os dados mesmo quando then não retorna outra promessa', async () => {
   setup()
   const page = { items: [], hasMore: false, nextCursor: null }
-  const resultado = { page, progress: [], access: null }
+  const resultado = { page, progress: [] }
   // O Flight herda de Promise, mas só chama o callback e devolve undefined.
   const dados = Object.create(Promise.prototype, {
     // biome-ignore lint/suspicious/noThenProperty: reproduz o contrato do React Flight.
@@ -271,10 +268,9 @@ test('o documento do React entrega os dados mesmo quando then não retorna outra
       },
     },
   })
-  const mapa = lerMapa(libraryId, new AbortController().signal, true, dados)
+  const mapa = lerMapa(libraryId, new AbortController().signal, dados)
   expect(await (await mapa.data).json()).toEqual(page)
   expect(await (await mapa.history).json()).toEqual([])
-  expect((await mapa.access)?.status).toBe(503)
   expect(calls).toHaveLength(0)
 })
 
@@ -282,36 +278,29 @@ test('se o documento esgotar o catálogo, a aba recupera acervo e progresso em u
   setup()
   const documento = Promise.resolve({
     retryCatalog: true as const,
-    retryAccess: true,
-    access: null,
   })
-  const mapa = lerMapa(libraryId, new AbortController().signal, true, documento)
+  const mapa = lerMapa(libraryId, new AbortController().signal, documento)
   expect((await mapa.data).ok).toBe(true)
   expect(await (await mapa.history).json()).toEqual([])
-  expect((await mapa.access)?.ok).toBe(true)
-  expect(calls).toHaveLength(2)
+  expect(calls).toHaveLength(1)
   expect(calls[0]?.url).toContain('withProgress=true')
-  expect(calls[1]?.url).toBe(oQueJaFez.acesso(libraryId))
 })
 
 test('a recuperação não insiste na recusa, não entra em ciclo e respeita a saída da aba', async () => {
   setup(503)
   const documento = Promise.resolve({
     retryCatalog: true as const,
-    retryAccess: false,
-    access: null,
   })
-  const mapa = lerMapa(libraryId, new AbortController().signal, true, documento)
+  const mapa = lerMapa(libraryId, new AbortController().signal, documento)
   expect((await mapa.data).status).toBe(503)
   expect((await mapa.history).status).toBe(503)
-  expect((await mapa.access)?.ok).toBe(false)
   expect(calls).toHaveLength(1)
   const ctrl = new AbortController()
-  const cancelado = lerMapa(libraryId, ctrl.signal, false, documento)
+  const cancelado = lerMapa(libraryId, ctrl.signal, documento)
   ctrl.abort()
   const resultados = await Promise.allSettled([cancelado.data, cancelado.history])
   expect(resultados.every((r) => r.status === 'rejected')).toBe(true)
-  const recusa = lerMapa(libraryId, new AbortController().signal, false, Promise.resolve(null))
+  const recusa = lerMapa(libraryId, new AbortController().signal, Promise.resolve(null))
   expect((await recusa.data).ok).toBe(false)
   expect(calls).toHaveLength(1)
 })

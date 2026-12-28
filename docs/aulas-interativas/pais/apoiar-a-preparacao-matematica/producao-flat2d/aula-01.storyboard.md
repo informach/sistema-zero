@@ -1,5 +1,7 @@
 # Aula 1 · Preparar sem transformar a casa em uma prova
 
+Quando a Helena começar a falar, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.
+
 Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota. · Faça você: 1. O Pedro, de doze anos, acerta os problemas de porcentagem quando alguém lê em voz alta, mas erra quando lê sozinho as questões longas. O que investigar primeiro? 2. Depois de um problema de troca de figurinhas, você anotou só: “Ela é fraca em matemática”. Que registro ajuda mais na próxima vez? (as respostas ficam no manifesto e no `praticas-adultos/pais.txt`; o vídeo não as diz) · Ordem: vídeos 1, 2 e 3 e o Faça você, que fecha a aula.
 
 Fala completa e Na tela: [roteiro da aula](../apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe` e `comparacao`, só a voz conduz.

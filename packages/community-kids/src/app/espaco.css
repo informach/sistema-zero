@@ -1153,3 +1153,140 @@
     padding-top: max(24px, env(safe-area-inset-top));
   }
 }
+@layer components {
+  /* Quarto em pé: a Grade fica por extenso embaixo das paredes. Os controles
+     de câmera continuam só com os ícones. Durante o guia, reservar a linha da dica. */
+  @media (height >= 46rem) {
+    @container kz-montar (24rem <= width < 40rem) {
+      .kz-montar[data-montando="quarto"] .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
+        line-height: normal;
+        border-radius: calc(var(--fx-raio) + 2px);
+      }
+      .kz-montar[data-montando="quarto"]
+        .kz-montar__palco:has(.kz-montar__em-cima > .kz-montar__ferramentas):not(
+          :has(.kz-montar__em-cima > .kz-lembrete)
+        ) {
+        height: calc(21.625rem + 2 * var(--fx-toque));
+        margin-block-start: 0.4375rem;
+        /* O início das abas fica na metade do pixel que sobra na fileira. */
+        padding-block: calc(1.125rem + 0.5px) 1.125rem;
+        & .kz-montar__cena {
+          inset-block-start: 3.75rem;
+        }
+        & .kz-montar__em-cima {
+          gap: 0.5rem 1rem;
+          :is([data-band="inventor"], [data-band="visionario"], [data-band="realizador"]) & {
+            row-gap: calc(0.5rem + 1px);
+          }
+        }
+        & .kz-montar__em-cima .kz-abas button {
+          min-height: 2.75rem;
+          padding-inline: 1em;
+        }
+        & .kz-montar__em-cima .kz-montar__ferramentas > .kz-botao {
+          width: auto;
+          gap: calc(var(--fx-icone) * 0.42);
+          padding: 0.35em calc(var(--fx-toque) * 0.4);
+          font-size: var(--fx-letra);
+        }
+      }
+    }
+  }
+  /* Na mesa estreita do Explorador os dois comandos de câmera têm nome.
+     Um por linha deixa a cena livre sem quebrar "Girar o quarto". */
+  @media (height >= 46rem) {
+    @container kz-montar (24rem <= width < 40rem) {
+      [data-band="explorador"]
+        .kz-montar[data-montando="quarto"]
+        .kz-montar__palco:not(:has(.kz-lembrete)) {
+        height: 24.625rem;
+        margin-block-start: 0.4375rem;
+        padding-block: 1.125rem;
+        & .kz-montar__cena {
+          inset-block-end: 8rem;
+        }
+        & .kz-montar__em-baixo {
+          flex-direction: column;
+        }
+        & .kz-montar__em-baixo > .kz-botao {
+          flex: none;
+          padding-inline: calc(var(--fx-toque) * 0.4);
+        }
+      }
+    }
+  }
+  @container kz-montar (24rem <= width < 40rem) {
+    [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="quarto"] {
+      & .kz-barra {
+        padding-inline: calc(var(--fx-vao) * 0.7);
+      }
+      & .kz-editor__fim {
+        gap: calc(var(--fx-vao) * 0.4);
+      }
+      & .kz-editor__fim > .kz-botao:last-child {
+        padding-inline: calc(var(--fx-toque) * 0.4);
+      }
+    }
+    [data-band="explorador"]
+      .kz-montar[data-montando="quarto"]
+      .kz-editor__fim
+      > .kz-botao--figura {
+      width: var(--fx-toque);
+      font-size: 0;
+      gap: 0;
+      padding: 0;
+    }
+  }
+}
+/* Tablet em pé. A referência reserva 35rem na proporção 1200 × 860
+   para o quarto entre as barras, com um vão de 14px por barra.
+   Em telas mais baixas, mantemos o palco flexível para alcançar o inventário. */
+@layer components {
+  @media (height >= 64rem) {
+    @container kz-montar (40rem <= width < 56rem) {
+      [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="quarto"] {
+        & .kz-montar__mesa {
+          padding: 1.5rem 1.75rem;
+        }
+        & .kz-montar__palco:not(:has(.kz-lembrete)) {
+          height: auto;
+          padding: 1.125rem;
+          & .kz-montar__em-cima {
+            gap: 0.5rem 1rem;
+          }
+          &::after {
+            content: "";
+            flex: none;
+            height: calc(35rem * 860 / 1200 + 1.75rem);
+          }
+          & .kz-montar__em-baixo {
+            order: 1;
+            margin-block-start: 0;
+          }
+        }
+        & .kz-montar__painel {
+          padding: calc(var(--fx-vao) * 0.8);
+        }
+        & .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
+          line-height: normal;
+          border-radius: calc(var(--fx-raio) + 2px);
+        }
+      }
+      :root[data-band="explorador"] .kz-montar[data-montando="quarto"] {
+        & .kz-montar__palco:not(:has(.kz-lembrete)) {
+          min-height: 32.5rem;
+          justify-content: center;
+          &::after {
+            height: calc(35rem * 860 / 1200 + 0.875rem);
+          }
+        }
+        & .kz-editor__fim > .kz-botao--figura {
+          width: var(--fx-toque);
+          font-size: 0;
+          gap: 0;
+          padding: 0;
+        }
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ Esta orientação vale para Matemática, Computação e Educação Financeira, i
 
 ## Prática obrigatória e oficinas do Faça você
 
-Consulte os [manifestos de produção](simuladores/README.md) antes de preparar uma gravação. Em 16 aulas, o laboratório já faz parte do Faça você. Nesse momento, a criança precisa resolver a missão no próprio aplicativo. A tabela abaixo descreve os treinos complementares das atividades originais.
+Consulte os [manifestos de produção](simuladores/README.md) antes de preparar uma gravação. Em 16 aulas, o computador das atividades já faz parte do Faça você. Nesse momento, a criança resolve a missão no próprio programa. A tabela abaixo descreve os treinos complementares das atividades originais.
 
 A criança abre **Oficina** e volta pelo botão de fechar ou pela tecla Esc. O treino é opcional. As tentativas ficam na memória enquanto o componente estiver montado. O progresso oficial, o desbloqueio e a correção continuam nas etapas do Faça você. Não usar a oficina como condição para entender a próxima aula.
 

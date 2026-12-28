@@ -1,5 +1,9 @@
 # Fontes e decisões de autoria
 
+Para a preparação de 28/12/2026, use a [pesquisa e decisões](pesquisa.md), o [alinhamento pedagógico](producao-flat2d/ALINHAMENTO.md) e o [registro de revisão](producao-flat2d/REVIEW.md). Abaixo está a memória da edição anterior. A regra de cobertura integral, o elenco e as instruções de montagem daquela edição não se aplicam à nova gravação.
+
+## Arquivo histórico de novembro
+
 Uso interno. Refação de 18/11/2026, a pedido da dona, substituindo a revisão de 17/11/2026.
 
 ## Por que foi refeito

@@ -135,7 +135,12 @@ export function MapaDasMissoes({
         }
       />
       {adulto ? (
-        <AdultoDoMapa biblioteca={biblioteca} texto={texto} onFechar={() => setAdulto(false)} />
+        <AdultoDoMapa
+          materia={materia}
+          biblioteca={biblioteca}
+          texto={texto}
+          onFechar={() => setAdulto(false)}
+        />
       ) : null}
       {bau && primeiraQueFalta ? (
         <Janela

@@ -66,11 +66,11 @@ import {
   type ParadaNoMapa,
   paradaDeAgora,
   paradasDe,
+  parteDoLugar,
   partesDoMapa,
   terminada,
 } from './dados'
 import { ComoUsarOMapa, FimDoMapa } from './janelas-do-mapa'
-import { EstacaoDoMapa } from './laboratorios'
 import type { MapaDesenhado, NivelDoMapa } from './mapas'
 import { rotuloDaBusca, TodasAsParadas } from './todas-as-paradas'
 import type { NivelAberto } from './vizinhas'
@@ -152,11 +152,9 @@ export function MapaDasBibliotecas({
   const agora = semEstrelas ? null : paradaDeAgora(paradas, ultimo)
   const partes = partesDoMapa(faixa, materia)
   const parteDeAgora =
-    agora && partes
-      ? Math.floor(lugares.findIndex((l) => l.paradas.includes(agora)) / LUGARES_POR_PARTE)
-      : 0
+    agora && partes ? parteDoLugar(lugares.findIndex((l) => l.paradas.includes(agora))) : 0
   const [parteAberta, setParte] = useState<number | null>(null)
-  const parte = Math.min(parteAberta ?? parteDeAgora, 1)
+  const parte = parteAberta ?? parteDeAgora
   const [abertos, setAbertos] = useState<readonly number[]>([])
   const [emLista, setEmLista] = useState(false)
   const [pendentes, setPendentes] = useState(false)
@@ -197,7 +195,7 @@ export function MapaDasBibliotecas({
         placa={placa('Todas as paradas')}
         conta={conta}
         lugares={lugares}
-        corDoLugar={(i) => (partes ? i % LUGARES_POR_PARTE : i)}
+        corDoLugar={(i) => (partes ? i - parteDoLugar(i) * LUGARES_POR_PARTE : i)}
         agora={agora?.numero ?? null}
         temas={materia === 'financas' && desde(faixa, 'visionario')}
         buscaInicial={busca}
@@ -208,7 +206,7 @@ export function MapaDasBibliotecas({
 
   const celular = largura < MAPA_DE_CELULAR
   const naTela: readonly LugarNoMapa[] = partes
-    ? lugares.slice(parte * LUGARES_POR_PARTE, (parte + 1) * LUGARES_POR_PARTE)
+    ? lugares.filter((_, i) => parteDoLugar(i) === parte)
     : lugares
   const alvo = semAcento(busca.trim())
   const apagada = (p: ParadaNoMapa, lugar: LugarNoMapa) =>
@@ -432,7 +430,6 @@ export function MapaDasBibliotecas({
               )
             }
           >
-            <EstacaoDoMapa />
             {celular ? null : daBarra}
             {adulto ? <ParaOAdulto registro={realizador} onClick={adulto} /> : null}
             <ZappyOuvirButton textos={[titulo, `${acao}: ${nomeDoConvite}`]} compacto />

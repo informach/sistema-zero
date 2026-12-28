@@ -54,6 +54,7 @@ export interface HttpDeps {
   /** Snapshot da env BONUS_AMOUNT_CENTS — exposto na view "me" (copy nunca hardcoda). */
   bonusAmountCents: number
   bonusAnnualAmountCents?: number
+  bonusWindowDays?: number
   /** Consumer do payments (ausente em teste/dev sem banco = rota fora). */
   webhooks?: Omit<WebhooksRoutesDeps, 'logger'>
   requireAdminEnabled?: boolean
@@ -209,6 +210,7 @@ export function createServer(deps: HttpDeps) {
           ambassadors: deps.ambassadors,
           bonusAmountCents: deps.bonusAmountCents,
           bonusAnnualAmountCents: deps.bonusAnnualAmountCents,
+          bonusWindowDays: deps.bonusWindowDays,
           internalToken: deps.internalToken,
           links: deps.links,
           ambassadorOffers: deps.ambassadorOffers,
@@ -221,6 +223,7 @@ export function createServer(deps: HttpDeps) {
           repo: deps.repo,
           bonusAmountCents: deps.bonusAmountCents,
           bonusAnnualAmountCents: deps.bonusAnnualAmountCents,
+          bonusWindowDays: deps.bonusWindowDays,
           internalToken: deps.internalToken,
         }),
       )

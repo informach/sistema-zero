@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSomar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p01\n\nDemonstração dentro da plataforma. Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar. Só as parcelas entram na soma. A compra à vista é uma alternativa. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSomar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p01\n\nDemonstração dentro da plataforma. A mochila custa R$ 80 à vista ou 4 parcelas de R$ 25. Passe as parcelas para a tabela, some e compare. As fichas mostram os números. A tabela põe cada um na sua linha. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "video-2",
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,30 +26,31 @@
             {
               "key": "como-no-video",
               "title": "A mochila",
-              "rever": "Só as parcelas entram na soma. A compra à vista é uma alternativa.",
+              "rever": "As fichas mostram os números. A tabela põe cada um na sua linha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.",
-                "hints": ["Só as parcelas entram na soma. A compra à vista é uma alternativa."],
+                "prompt": "A mochila custa R$ 80 à vista ou 4 parcelas de R$ 25. Passe as parcelas para a tabela, some e compare.",
+                "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-1-6-1",
                   "band": "construtor",
                   "title": "A mochila",
-                  "goal": "Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.",
-                  "help": "Só as parcelas entram na soma. A compra à vista é uma alternativa.",
+                  "goal": "A mochila custa R$ 80 à vista ou 4 parcelas de R$ 25. Passe as parcelas para a tabela, some e compare.",
+                  "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
                   "apps": ["Planilha", "Calculadora"],
-                  "model": "tabela",
-                  "data": [25, 25, 25, 25],
-                  "labels": ["1ª parcela", "2ª parcela", "3ª parcela", "4ª parcela"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Qual o custo a mais ao parcelar?",
-                      "choices": ["R$ 100", "R$ 20", "R$ 80"]
+                      "label": "Quanto custa a mais ao parcelar?",
+                      "choices": ["R$ 20", "R$ 80", "R$ 100"]
                     },
                     {
                       "id": "p1",
@@ -57,40 +58,113 @@
                       "choices": ["Os juros são 5% ao mês", "O total parcelado custa R$ 20 a mais"]
                     }
                   ],
-                  "id": "ct-1-6-1"
+                  "steps": [
+                    {
+                      "title": "Preencher a tabela",
+                      "app": "Planilha",
+                      "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                      "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Somar as parcelas",
+                      "app": "Planilha",
+                      "say": "Agora toque em Somar para ver o total das quatro.",
+                      "tip": "O preço à vista não entra na soma. Ele é outro jeito de pagar.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        },
+                        {
+                          "key": "soma:usou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Responda às duas perguntas, uma de cada vez.",
+                      "tip": "Compare o total das quatro parcelas com R$ 80.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "tabela",
+                    "titulo": "Parcelas da mochila",
+                    "colunas": ["Parcela", "Reais"],
+                    "linhas": [
+                      {
+                        "nome": "1ª parcela",
+                        "valores": [25]
+                      },
+                      {
+                        "nome": "2ª parcela",
+                        "valores": [25]
+                      },
+                      {
+                        "nome": "3ª parcela",
+                        "valores": [25]
+                      },
+                      {
+                        "nome": "4ª parcela",
+                        "valores": [25]
+                      }
+                    ],
+                    "preencher": "escrever",
+                    "coluna": 1,
+                    "comandos": ["soma", "grafico"]
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-1-6-1",
                   "rules": [
                     {
                       "key": "cel:0",
                       "accept": ["25"],
-                      "hint": "Confira a parcela 1."
+                      "hint": "Confira a linha 1ª parcela: o número não é o da ficha."
                     },
                     {
                       "key": "cel:1",
                       "accept": ["25"],
-                      "hint": "Confira a parcela 2."
+                      "hint": "Confira a linha 2ª parcela: o número não é o da ficha."
                     },
                     {
                       "key": "cel:2",
                       "accept": ["25"],
-                      "hint": "Confira a parcela 3."
+                      "hint": "Confira a linha 3ª parcela: o número não é o da ficha."
                     },
                     {
                       "key": "cel:3",
                       "accept": ["25"],
-                      "hint": "Confira a parcela 4."
+                      "hint": "Confira a linha 4ª parcela: o número não é o da ficha."
                     },
                     {
-                      "key": "grafico",
-                      "accept": ["1"],
-                      "hint": "Escolha Somar coluna."
+                      "key": "soma:usou",
+                      "accept": ["sim"],
+                      "hint": "Falta tocar em Somar para ver o total das parcelas."
                     },
                     {
                       "key": "campo:fim",
                       "accept": ["R$ 20"],
-                      "hint": "Compare o total das quatro parcelas com o preço à vista."
+                      "hint": "Compare o total das quatro parcelas com R$ 80.",
+                      "when": [
+                        {
+                          "is": "R$ 80",
+                          "say": "Oitenta é o preço à vista. Quanto o total das parcelas passa dele?"
+                        },
+                        {
+                          "is": "R$ 100",
+                          "say": "Cem é o total das parcelas. A pergunta quer o que é a mais."
+                        }
+                      ]
                     },
                     {
                       "key": "campo:p1",
@@ -103,12 +177,11 @@
                     ["cel:1", "25"],
                     ["cel:2", "25"],
                     ["cel:3", "25"],
-                    ["grafico", "1"],
+                    ["soma", "sim"],
                     ["campo:fim", "R$ 20"],
                     ["campo:p1", "O total parcelado custa R$ 20 a mais"]
                   ],
-                  "explanation": "Quatro vezes 25 dá 100 reais. A diferença para 80 é de 20 reais.",
-                  "id": "ct-1-6-1"
+                  "explanation": "Quatro vezes R$ 25 dá R$ 100. São R$ 20 a mais do que à vista."
                 }
               }
             },

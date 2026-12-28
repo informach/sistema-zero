@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ct.lab.0.2.0",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · A mochila digital",
-        "description": "Em Arquivos, mude o nome de Dados para Observações. Abra para conferir.",
+        "description": "Cuidar dos próprios arquivos: dar bons nomes, copiar, mover, recuperar e abrir sem internet.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de A mochila digital.",
+            "observableResult": "Organizar arquivos em pastas e explicar a diferença entre copiar, mover e guardar na nuvem.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Dois nomes iguais\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"A pasta Expedição\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,31 +49,33 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"Qual Guia era?\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["raciocinar", "testar"],
+        "skillsPracticed": ["organizar", "pesquisar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
-            "code": "EF05CO07",
+            "code": "EF05CO06",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Peça que a criança mostre onde guardou um trabalho dela e como faria para achar de novo."
+        ],
         "professionalGuidance": [
-          "Selecione o arquivo, use Renomear e confirme o nome antes de abrir.",
-          "Use + Pasta. Selecione o arquivo e use recortar. Abra a pasta nova e cole.",
-          "Selecione pelo nome. Depois de excluir, minimize a janela e procure a Lixeira."
+          "Rodada 1: Dois nomes iguais. A lista nova chegou como Dados e precisa se chamar Observações. Já existe uma com esse nome: antes, chame a antiga de Observações de ontem. → Dois arquivos do mesmo lugar não dividem o nome. A data no nome mostra qual é o de agora.",
+          "Rodada 2: A pasta Expedição. Monte a pasta Expedição em Este PC só com o que a equipe vai levar: Mapa e Horário. O rascunho fica onde está. → A pasta leva só o que a equipe vai usar. Este PC fica mais fácil de olhar.",
+          "Rodada 3: Qual Guia era?. Há dois arquivos Guia na Lixeira. A equipe precisa do que estava na pasta Trilha. Traga só esse e abra para conferir. → Quando o nome é igual, a origem mostra qual é qual. Só voltou o que a equipe precisava."
         ],
         "variants": [
           {
@@ -86,76 +88,148 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Nomes que ajudam",
+                "title": "Dois nomes iguais",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Arquivos, mude o nome de Dados para Observações. Abra para conferir.",
+                    "prompt": "A lista nova chegou como Dados e precisa se chamar Observações. Já existe uma com esse nome: antes, chame a antiga de Observações de ontem.",
                     "hints": [
-                      "Selecione o arquivo, use Renomear e confirme o nome antes de abrir."
+                      "Dois arquivos do mesmo lugar não podem ter o mesmo nome. Qual deles muda primeiro?"
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-0-0",
                       "band": "construtor",
-                      "title": "Nomes que ajudam",
-                      "goal": "Em Arquivos, mude o nome de Dados para Observações. Abra para conferir.",
-                      "help": "Selecione o arquivo, use Renomear e confirme o nome antes de abrir.",
+                      "title": "Dois nomes iguais",
+                      "goal": "A lista nova chegou como Dados e precisa se chamar Observações. Já existe uma com esse nome: antes, chame a antiga de Observações de ontem.",
+                      "help": "Dois arquivos do mesmo lugar não podem ter o mesmo nome. Qual deles muda primeiro?",
                       "apps": ["Arquivos", "Texto", "Lixeira"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
                       "files": [
                         {
-                          "id": "alvo",
+                          "id": "nova",
                           "name": "Dados",
-                          "body": "Registro da equipe",
+                          "body": "Hoje: 5 garças, 2 quatis e 1 tamanduá.",
                           "folder": "pc",
-                          "kind": "texto"
+                          "kind": "texto",
+                          "note": "mudou hoje"
                         },
                         {
-                          "id": "extra",
-                          "name": "Fotos",
-                          "body": "Imagens",
+                          "id": "antiga",
+                          "name": "Observações",
+                          "body": "Ontem: 3 garças e 4 quatis.",
                           "folder": "pc",
-                          "kind": "texto"
+                          "kind": "texto",
+                          "note": "mudou ontem"
+                        },
+                        {
+                          "id": "foto",
+                          "name": "Foto do sapo",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "sapo"
                         }
                       ],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-0-2-0-0"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos quatis a equipe viu hoje?",
+                          "choices": ["2", "4", "5"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Mudar a antiga",
+                          "app": "Arquivos",
+                          "say": "Primeiro, libere o nome. Mude Observações para Observações de ontem.",
+                          "tip": "Leia embaixo do nome quando cada arquivo mudou.",
+                          "done": [
+                            {
+                              "key": "nome:antiga",
+                              "is": "Observações de ontem"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Mudar a nova",
+                          "app": "Arquivos",
+                          "say": "O nome ficou livre. Agora mude Dados para Observações.",
+                          "tip": "Toque em Dados e depois em Renomear.",
+                          "done": [
+                            {
+                              "key": "nome:nova",
+                              "is": "Observações"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Abra Observações, leia a lista de hoje e responda embaixo.",
+                          "tip": "Hoje e ontem têm números diferentes. Confira o começo da frase.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-0-0",
                       "rules": [
                         {
-                          "key": "nome:alvo",
-                          "accept": ["Observações"],
-                          "hint": "Confira o novo nome."
+                          "key": "nome:antiga",
+                          "accept": ["Observações de ontem"],
+                          "hint": "A lista de ontem precisa se chamar Observações de ontem."
                         },
                         {
-                          "key": "aberto",
-                          "accept": ["alvo"],
-                          "hint": "Selecione o arquivo e toque em Abrir."
+                          "key": "nome:nova",
+                          "accept": ["Observações"],
+                          "hint": "A lista de hoje ainda precisa do nome Observações."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2"],
+                          "hint": "Abra a lista que começa com Hoje.",
+                          "when": [
+                            {
+                              "is": "4",
+                              "say": "Quatro é o número da lista de ontem. Abra a de hoje."
+                            },
+                            {
+                              "is": "5",
+                              "say": "Cinco é o número de garças. Procure os quatis na mesma lista."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["renomear:alvo", "Observações"], ["abrir", "alvo"]],
-                      "explanation": "Renomear muda o nome e conserva o conteúdo.",
-                      "id": "lab-0-2-0-0"
+                      "example": [
+                        ["renomear:antiga", "Observações de ontem"],
+                        ["renomear:nova", "Observações"],
+                        ["abrir", "nova"],
+                        ["campo:fim", "2"]
+                      ],
+                      "explanation": "Dois arquivos do mesmo lugar não dividem o nome. A data no nome mostra qual é o de agora."
                     }
                   }
                 },
@@ -178,129 +252,154 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Arquivos, crie a pasta Expedição em Este PC. Mova Fotos para ela, sem deixar o original fora.",
-                    "hints": [
-                      "Use + Pasta. Selecione o arquivo e use recortar. Abra a pasta nova e cole."
-                    ],
+                    "prompt": "Monte a pasta Expedição em Este PC só com o que a equipe vai levar: Mapa e Horário. O rascunho fica onde está.",
+                    "hints": ["Dá para levar dois arquivos de uma vez com Escolher vários."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-0-1",
                       "band": "construtor",
                       "title": "A pasta Expedição",
-                      "goal": "Em Arquivos, crie a pasta Expedição em Este PC. Mova Fotos para ela, sem deixar o original fora.",
-                      "help": "Use + Pasta. Selecione o arquivo e use recortar. Abra a pasta nova e cole.",
-                      "apps": [
-                        "Arquivos",
-                        "Ajustes",
-                        "Lixeira",
-                        "Navegador",
-                        "Texto",
-                        "Desenho",
-                        "Slides",
-                        "Planilha",
-                        "Calculadora",
-                        "Mensagens"
-                      ],
+                      "goal": "Monte a pasta Expedição em Este PC só com o que a equipe vai levar: Mapa e Horário. O rascunho fica onde está.",
+                      "help": "Dá para levar dois arquivos de uma vez com Escolher vários.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
                       "model": "desktop",
-                      "data": [12, 4, 8],
-                      "labels": ["Aves", "Répteis", "Insetos"],
+                      "data": [],
+                      "labels": [],
                       "files": [
                         {
-                          "id": "item",
-                          "name": "Fotos",
-                          "body": "registro",
+                          "id": "mapa",
+                          "name": "Mapa",
+                          "body": "Portão, ponte, mirante.",
                           "folder": "pc",
                           "kind": "texto"
                         },
                         {
-                          "id": "outro",
-                          "name": "Lista",
-                          "body": "materiais",
+                          "id": "horario",
+                          "name": "Horário",
+                          "body": "Saída às 7 horas.",
                           "folder": "pc",
                           "kind": "texto"
+                        },
+                        {
+                          "id": "rascunho",
+                          "name": "Rascunho do mapa",
+                          "body": "Portão, ponte... falta terminar.",
+                          "folder": "pc",
+                          "kind": "texto"
+                        },
+                        {
+                          "id": "foto",
+                          "name": "Foto da ponte",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "ponte"
                         }
                       ],
-                      "pages": [
+                      "pages": [],
+                      "fields": [
                         {
-                          "id": "blog",
-                          "title": "Ponte da reserva · Diário de viagem",
-                          "source": "viajante",
-                          "author": "Diário de viagem",
-                          "date": "Dia 7",
-                          "body": "Na minha visita a passagem estava aberta.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "aviso",
-                          "title": "Ponte da reserva · Equipe da reserva",
-                          "source": "reserva",
-                          "author": "Equipe da reserva",
-                          "date": "Dia 12",
-                          "body": "Fizemos a inspeção de hoje. Passagem fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "copia",
-                          "title": "Ponte da reserva · Mural da vila",
-                          "source": "reserva",
-                          "author": "Mural da vila",
-                          "date": "Dia 12",
-                          "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "loja",
-                          "title": "Ponte da reserva · Loja de botas",
-                          "source": "loja",
-                          "author": "Loja de botas",
-                          "date": "Dia 12",
-                          "body": "Vem caminhar! Compre hoje com desconto.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": true
-                        },
-                        {
-                          "id": "guarda",
-                          "title": "Ponte da reserva · Guarda ambiental",
-                          "source": "guarda",
-                          "author": "Guarda ambiental",
-                          "date": "Dia 12",
-                          "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
+                          "id": "fim",
+                          "label": "Quantas coisas estão em Este PC?",
+                          "choices": ["2", "3", "5"]
                         }
                       ],
-                      "fields": [],
-                      "id": "lab-0-2-0-1"
+                      "steps": [
+                        {
+                          "title": "Criar a pasta",
+                          "app": "Arquivos",
+                          "say": "Em Este PC, crie uma pasta com o nome Expedição.",
+                          "tip": "Com nada escolhido, o botão Nova pasta aparece no alto da janela.",
+                          "done": [
+                            {
+                              "key": "tem:expedicao:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Levar os dois",
+                          "app": "Arquivos",
+                          "say": "Leve Mapa e Horário para a pasta. Eles saem de Este PC e ficam só nela.",
+                          "tip": "Toque em Escolher vários, marque os dois e use Recortar.",
+                          "done": [
+                            {
+                              "key": "em:mapa:expedicao"
+                            },
+                            {
+                              "key": "em:horario:expedicao"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Confira o que sobrou em Este PC, contando a pasta. Depois, responda embaixo.",
+                          "tip": "Volte para Este PC e conte a pasta e os arquivos.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-0-1",
                       "rules": [
                         {
-                          "key": "moveu",
-                          "accept": ["item"],
-                          "hint": "Use Recortar para mover."
+                          "key": "tem:expedicao:pc",
+                          "accept": ["sim"],
+                          "hint": "Crie em Este PC uma pasta com o nome Expedição."
                         },
                         {
-                          "key": "local:item",
-                          "accept": ["Expedição"],
-                          "hint": "Confira onde ficou o original."
+                          "key": "em:mapa:expedicao",
+                          "accept": ["sim"],
+                          "hint": "Mapa ainda não está na pasta Expedição."
                         },
                         {
-                          "key": "destino:registro",
-                          "accept": ["Expedição"],
-                          "hint": "Abra a pasta com o nome pedido e cole dentro dela."
+                          "key": "em:horario:expedicao",
+                          "accept": ["sim"],
+                          "hint": "Horário ainda não está na pasta Expedição."
+                        },
+                        {
+                          "key": "moveu:mapa",
+                          "accept": ["sim"],
+                          "hint": "Ficou um Mapa do lado de fora. Para não ter dois, use Recortar no lugar de Copiar."
+                        },
+                        {
+                          "key": "moveu:horario",
+                          "accept": ["sim"],
+                          "hint": "Ficou um Horário do lado de fora. Para não ter dois, use Recortar no lugar de Copiar."
+                        },
+                        {
+                          "key": "em:rascunho:pc",
+                          "accept": ["sim"],
+                          "hint": "O rascunho não vai na viagem. Deixe o arquivo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3"],
+                          "hint": "Conte a pasta Expedição, o rascunho e a foto.",
+                          "when": [
+                            {
+                              "is": "2",
+                              "say": "Faltou contar a pasta. Ela também mora em Este PC."
+                            },
+                            {
+                              "is": "5",
+                              "say": "Os dois que você levou moram dentro da pasta agora. Conte só o que está do lado de fora."
+                            }
+                          ]
                         }
                       ],
                       "example": [
                         ["nova:pc", "Expedição"],
-                        ["recortar", "item"],
-                        ["colar", "novo-1"]
+                        ["recortar", "mapa,horario"],
+                        ["colar", "novo-1"],
+                        ["campo:fim", "3"]
                       ],
-                      "explanation": "Recortar e colar muda o arquivo de lugar.",
-                      "id": "lab-0-2-0-1"
+                      "explanation": "A pasta leva só o que a equipe vai usar. Este PC fica mais fácil de olhar."
                     }
                   }
                 },
@@ -316,65 +415,157 @@
               },
               {
                 "key": "rodada-3",
-                "title": "De volta à pasta",
+                "title": "Qual Guia era?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Arquivos, exclua Guia. Abra a Lixeira e restaure o arquivo. Volte para conferir.",
-                    "hints": [
-                      "Selecione pelo nome. Depois de excluir, minimize a janela e procure a Lixeira."
-                    ],
+                    "prompt": "Há dois arquivos Guia na Lixeira. A equipe precisa do que estava na pasta Trilha. Traga só esse e abra para conferir.",
+                    "hints": ["O nome é igual. O lugar de onde cada um saiu é diferente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-0-2",
                       "band": "construtor",
-                      "title": "De volta à pasta",
-                      "goal": "Em Arquivos, exclua Guia. Abra a Lixeira e restaure o arquivo. Volte para conferir.",
-                      "help": "Selecione pelo nome. Depois de excluir, minimize a janela e procure a Lixeira.",
-                      "apps": ["Arquivos", "Lixeira"],
+                      "title": "Qual Guia era?",
+                      "goal": "Há dois arquivos Guia na Lixeira. A equipe precisa do que estava na pasta Trilha. Traga só esse e abra para conferir.",
+                      "help": "O nome é igual. O lugar de onde cada um saiu é diferente.",
+                      "apps": ["Arquivos", "Lixeira", "Texto"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
                       "files": [
                         {
-                          "id": "alvo",
-                          "name": "Guia",
-                          "body": "Ponto de encontro",
+                          "id": "trilha",
+                          "name": "Trilha",
+                          "body": "",
                           "folder": "pc",
-                          "kind": "texto"
+                          "kind": "pasta"
                         },
                         {
-                          "id": "extra",
-                          "name": "Horário",
-                          "body": "10 horas",
+                          "id": "cozinha",
+                          "name": "Cozinha",
+                          "body": "",
                           "folder": "pc",
+                          "kind": "pasta"
+                        },
+                        {
+                          "id": "receita",
+                          "name": "Guia",
+                          "body": "Guia da merenda: suco às 10 horas.",
+                          "folder": "lixo",
+                          "kind": "texto",
+                          "from": "cozinha"
+                        },
+                        {
+                          "id": "passeio",
+                          "name": "Guia",
+                          "body": "Guia da trilha: ande em silêncio e fique na fila.",
+                          "folder": "lixo",
+                          "kind": "texto",
+                          "from": "trilha"
+                        },
+                        {
+                          "id": "aviso",
+                          "name": "Aviso",
+                          "body": "Leve água.",
+                          "folder": "trilha",
                           "kind": "texto"
                         }
                       ],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-0-2-0-2"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que o Guia da trilha pede?",
+                          "choices": [
+                            "Suco às 10 horas",
+                            "Andar em silêncio e na fila",
+                            "Levar água"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o Guia certo",
+                          "app": "Lixeira",
+                          "say": "Leia de onde cada Guia saiu. Restaure o que estava em Trilha.",
+                          "tip": "A origem está escrita embaixo do nome, em Estava em.",
+                          "done": [
+                            {
+                              "key": "voltou:passeio"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir em Trilha",
+                          "app": "Arquivos",
+                          "say": "Abra a pasta Trilha e leia o Guia que voltou.",
+                          "tip": "Em Arquivos, entre em Este PC e depois em Trilha.",
+                          "done": [
+                            {
+                              "key": "em:passeio:trilha"
+                            },
+                            {
+                              "key": "abriu:passeio"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o Guia da trilha que você abriu e responda embaixo.",
+                          "tip": "A resposta está no arquivo que você abriu.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-0-2",
                       "rules": [
                         {
-                          "key": "restaurou",
-                          "accept": ["alvo"],
-                          "hint": "Você já procurou o arquivo na Lixeira?"
+                          "key": "em:passeio:trilha",
+                          "accept": ["sim"],
+                          "hint": "O Guia da pasta Trilha ainda não voltou."
                         },
                         {
-                          "key": "local:alvo",
-                          "accept": ["pc"],
-                          "hint": "Restaure o arquivo em Este PC."
+                          "key": "em:receita:lixo",
+                          "accept": ["sim"],
+                          "hint": "O Guia da Cozinha voltou também. Volte uma ação e deixe esse na Lixeira."
+                        },
+                        {
+                          "key": "abriu:passeio",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o Guia da pasta Trilha para conferir."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Andar em silêncio e na fila"],
+                          "hint": "Abra o Guia que está na pasta Trilha e leia de novo.",
+                          "when": [
+                            {
+                              "is": "Suco às 10 horas",
+                              "say": "Esse é o Guia da Cozinha. Abra o que voltou para Trilha."
+                            },
+                            {
+                              "is": "Levar água",
+                              "say": "Isso está no Aviso. Abra o Guia, na mesma pasta."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["excluir", "alvo"], ["restaurar", "alvo"]],
-                      "explanation": "Restaurar devolve o arquivo ao lugar de onde saiu.",
-                      "id": "lab-0-2-0-2"
+                      "example": [
+                        ["restaurar", "passeio"],
+                        ["abrir", "passeio"],
+                        ["campo:fim", "Andar em silêncio e na fila"]
+                      ],
+                      "explanation": "Quando o nome é igual, a origem mostra qual é qual. Só voltou o que a equipe precisava."
                     }
                   }
                 },
@@ -393,7 +584,7 @@
         ],
         "record": {
           "levels": {
-            "from": 4,
+            "from": 3,
             "to": 5
           },
           "suggestedAges": {
@@ -412,10 +603,12 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de A mochila digital.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Organizar arquivos em pastas e explicar a diferença entre copiar, mover e guardar na nuvem.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -429,7 +622,7 @@
           "trackKeys": [],
           "stage": "practice",
           "gradeRange": {
-            "from": 4,
+            "from": 3,
             "to": 5
           }
         }
@@ -438,21 +631,21 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ct.lab.0.2.1",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · Notícias da mata",
-        "description": "Hoje é dia 17. No Navegador, pesquise a estrada da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
+        "description": "Pesquisar, comparar fontes, escrever sem internet e enviar só o que pode ser enviado.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de Notícias da mata.",
+            "observableResult": "Escolher fontes confiáveis pela data e por quem viu, e proteger os dados das pessoas.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Cedo e à tarde\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -460,7 +653,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"Sem apagar ontem\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -468,14 +661,14 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"O total de hoje\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["raciocinar", "testar"],
+        "skillsPracticed": ["organizar", "pesquisar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -484,15 +677,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Diante de uma notícia, pergunte: quem escreveu, quando, e essa pessoa viu o que conta?"
+        ],
         "professionalGuidance": [
-          "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
-          "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
-          "Veja os nomes dos arquivos. Não envie a lista particular."
+          "Rodada 1: Cedo e à tarde. Hoje é dia 17. Uma fonte diz que a estrada da reserva está fechada. A outra diz que está aberta. Cite as duas equipes que foram lá hoje e descubra como está agora, à tarde. → As duas equipes contaram a verdade, em horas diferentes. A informação mais nova mostra como está agora.",
+          "Rodada 2: Sem apagar ontem. Já existe um arquivo Notas, de ontem. Sem internet, escreva “Estrada norte” e salve em Este PC com o nome Notas de hoje. A nota de ontem precisa continuar inteira. → Um nome novo guarda a nota de hoje sem mexer na de ontem. As duas continuam inteiras.",
+          "Rodada 3: O total de hoje. A equipe pediu os totais de hoje, dia 17. Há três arquivos. Confira a data, anexe o certo e diga no recado o que está enviando. → Você conferiu a data e o conteúdo. A equipe recebeu o arquivo de hoje, sem dados de ninguém."
         ],
         "variants": [
           {
@@ -505,35 +700,36 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Uma notícia sobre a estrada",
+                "title": "Cedo e à tarde",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Hoje é dia 17. No Navegador, pesquise a estrada da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
+                    "prompt": "Hoje é dia 17. Uma fonte diz que a estrada da reserva está fechada. A outra diz que está aberta. Cite as duas equipes que foram lá hoje e descubra como está agora, à tarde.",
                     "hints": [
-                      "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita."
+                      "As duas podem estar certas. Veja a que horas cada uma foi ao lugar."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-1-0",
                       "band": "construtor",
-                      "title": "Uma notícia sobre a estrada",
-                      "goal": "Hoje é dia 17. No Navegador, pesquise a estrada da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
-                      "help": "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
+                      "title": "Cedo e à tarde",
+                      "goal": "Hoje é dia 17. Uma fonte diz que a estrada da reserva está fechada. A outra diz que está aberta. Cite as duas equipes que foram lá hoje e descubra como está agora, à tarde.",
+                      "help": "As duas podem estar certas. Veja a que horas cada uma foi ao lugar.",
                       "apps": ["Navegador", "Arquivos"],
                       "model": "pesquisa",
                       "data": [],
@@ -541,94 +737,233 @@
                       "files": [],
                       "pages": [
                         {
-                          "id": "guarda",
-                          "title": "Estrada da reserva · Guarda ambiental",
-                          "source": "guarda",
-                          "author": "Guarda ambiental",
+                          "id": "aviso",
+                          "title": "Inspeção: estrada da reserva",
+                          "author": "Equipe da reserva",
                           "date": "Dia 17",
-                          "body": "Fomos até a entrada conferir. Encontramos a passagem aberta.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "loja",
-                          "title": "Estrada da reserva · Loja de botas",
-                          "source": "loja",
-                          "author": "Loja de botas",
-                          "date": "Dia 17",
-                          "body": "Vem caminhar! Compre hoje com desconto.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": true
+                          "body": "Às 7 horas, uma árvore caída fechava a estrada. Chamamos ajuda para tirar.",
+                          "source": "reserva",
+                          "tags": "Estrada reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje inspecao",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 17, às 7 horas"
+                            },
+                            {
+                              "label": "Viu o lugar?",
+                              "value": "Sim"
+                            }
+                          ]
                         },
                         {
                           "id": "copia",
-                          "title": "Estrada da reserva · Mural da vila",
-                          "source": "reserva",
+                          "title": "Aviso sobre a estrada",
                           "author": "Mural da vila",
                           "date": "Dia 17",
-                          "body": "Copiamos a nota da equipe da reserva. Passagem aberta.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "aviso",
-                          "title": "Estrada da reserva · Equipe da reserva",
+                          "body": "A equipe da reserva disse às 7 horas: estrada fechada.",
                           "source": "reserva",
-                          "author": "Equipe da reserva",
-                          "date": "Dia 17",
-                          "body": "Fizemos a inspeção de hoje. Passagem aberta.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
+                          "tags": "Estrada reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje aviso",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 17"
+                            },
+                            {
+                              "label": "Viu o lugar?",
+                              "value": "Não, copiou a nota"
+                            }
+                          ]
                         },
                         {
                           "id": "blog",
-                          "title": "Estrada da reserva · Diário de viagem",
-                          "source": "viajante",
+                          "title": "Meu passeio: estrada da reserva",
                           "author": "Diário de viagem",
                           "date": "Dia 12",
-                          "body": "Na minha visita a passagem estava fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
+                          "body": "No dia 12 passei de bicicleta. A estrada estava aberta e com muita poeira.",
+                          "source": "viajante",
+                          "tags": "Estrada reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje passeio",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 12"
+                            },
+                            {
+                              "label": "Viu o lugar?",
+                              "value": "Sim"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "loja",
+                          "title": "Botas para a sua caminhada",
+                          "author": "Loja de botas",
+                          "date": "Dia 17",
+                          "body": "Vem caminhar! Compre hoje com desconto.",
+                          "source": "loja",
+                          "tags": "Estrada reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje botas",
+                          "ad": true,
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 17"
+                            },
+                            {
+                              "label": "Viu o lugar?",
+                              "value": "Não, quer vender"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "guarda",
+                          "title": "Ronda: estrada da reserva",
+                          "author": "Guarda ambiental",
+                          "date": "Dia 17",
+                          "body": "Às 14 horas a árvore já tinha saído. Os carros voltaram a passar.",
+                          "source": "guarda",
+                          "tags": "Estrada reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje ronda",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 17, às 14 horas"
+                            },
+                            {
+                              "label": "Viu o lugar?",
+                              "value": "Sim"
+                            }
+                          ]
                         }
                       ],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "A passagem está…",
-                          "choices": ["aberta", "fechada"]
+                          "label": "Agora, à tarde, a estrada está…",
+                          "choices": [
+                            "Aberta, a árvore já saiu",
+                            "Fechada, a árvore caiu",
+                            "Não dá para saber"
+                          ]
                         }
                       ],
-                      "id": "lab-0-2-1-0"
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "Hoje é dia 17. No Navegador, pesquise a estrada da reserva.",
+                          "tip": "Escreva uma ou duas palavras do pedido e toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as páginas. Cite duas de hoje, de quem foi ver o lugar.",
+                          "tip": "Embaixo do título está quem escreveu e o dia. Depois de ler, toque em Citar esta fonte.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as horas das duas fontes e responda embaixo.",
+                          "tip": "Releia as duas fontes que você citou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-1-0",
                       "rules": [
-                        {
-                          "key": "independentes",
-                          "accept": ["sim"],
-                          "hint": "Cite duas fontes diferentes. Quem viu o lugar com os próprios olhos?"
-                        },
                         {
                           "key": "citar",
                           "accept": ["aviso,guarda"],
-                          "hint": "Veja a data. Um anúncio ou uma visita antiga não confirma a situação de hoje."
+                          "hint": "Cite duas fontes de hoje que foram ao lugar por conta própria.",
+                          "when": [
+                            {
+                              "is": "copia",
+                              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+                            },
+                            {
+                              "is": "aviso,copia",
+                              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+                            },
+                            {
+                              "is": "copia,guarda",
+                              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+                            },
+                            {
+                              "is": "blog,copia",
+                              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+                            },
+                            {
+                              "is": "copia,loja",
+                              "say": "O mural copiou a nota da equipe. É a mesma visita, contada duas vezes."
+                            },
+                            {
+                              "is": "blog",
+                              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+                            },
+                            {
+                              "is": "aviso,blog",
+                              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+                            },
+                            {
+                              "is": "blog,guarda",
+                              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+                            },
+                            {
+                              "is": "blog,loja",
+                              "say": "O passeio foi em outro dia. Ele não mostra como o lugar está hoje."
+                            },
+                            {
+                              "is": "loja",
+                              "say": "Isso é um anúncio. Ele quer vender botas e não conta como está o lugar."
+                            },
+                            {
+                              "is": "aviso,loja",
+                              "say": "Isso é um anúncio. Ele quer vender botas e não conta como está o lugar."
+                            },
+                            {
+                              "is": "guarda,loja",
+                              "say": "Isso é um anúncio. Ele quer vender botas e não conta como está o lugar."
+                            }
+                          ]
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["aberta"],
-                          "hint": "Releia o que as equipes observaram hoje."
+                          "accept": ["Aberta, a árvore já saiu"],
+                          "hint": "Qual das duas equipes esteve lá mais tarde?",
+                          "when": [
+                            {
+                              "is": "Fechada, a árvore caiu",
+                              "say": "Assim estava às 7 horas. O que a guarda viu às 14 horas?"
+                            },
+                            {
+                              "is": "Não dá para saber",
+                              "say": "Dá, sim. Leia a hora em cada fonte e fique com a mais nova."
+                            }
+                          ]
                         }
                       ],
                       "example": [
-                        ["busca", "Estrada"],
+                        ["busca", "estrada da reserva"],
                         ["pagina", "aviso"],
                         ["citar", "aviso"],
                         ["pagina", "guarda"],
                         ["citar", "guarda"],
-                        ["campo:fim", "aberta"]
+                        ["campo:fim", "Aberta, a árvore já saiu"]
                       ],
-                      "explanation": "As duas equipes foram ao local hoje. A postagem copiada não é outra visita.",
-                      "id": "lab-0-2-1-0"
+                      "explanation": "As duas equipes contaram a verdade, em horas diferentes. A informação mais nova mostra como está agora."
                     }
                   }
                 },
@@ -644,50 +979,143 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Notas sem rede",
+                "title": "Sem apagar ontem",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Ajustes, desligue a internet. Em Texto, escreva “Estrada norte”. Salve em Este PC com o nome Notas.",
-                    "hints": [
-                      "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo."
-                    ],
+                    "prompt": "Já existe um arquivo Notas, de ontem. Sem internet, escreva “Estrada norte” e salve em Este PC com o nome Notas de hoje. A nota de ontem precisa continuar inteira.",
+                    "hints": ["Salvar com um nome que já existe troca o que estava no arquivo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-1-1",
                       "band": "construtor",
-                      "title": "Notas sem rede",
-                      "goal": "Em Ajustes, desligue a internet. Em Texto, escreva “Estrada norte”. Salve em Este PC com o nome Notas.",
-                      "help": "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
+                      "title": "Sem apagar ontem",
+                      "goal": "Já existe um arquivo Notas, de ontem. Sem internet, escreva “Estrada norte” e salve em Este PC com o nome Notas de hoje. A nota de ontem precisa continuar inteira.",
+                      "help": "Salvar com um nome que já existe troca o que estava no arquivo.",
                       "apps": ["Ajustes", "Texto", "Arquivos"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
-                      "files": [],
+                      "files": [
+                        {
+                          "id": "ontem",
+                          "name": "Notas",
+                          "body": "Estrada sul",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "note": "mudou ontem"
+                        }
+                      ],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-0-2-1-1"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E se a de hoje se chamasse Notas?",
+                          "choices": [
+                            "Trocaria o texto de ontem",
+                            "Ficariam as duas com o mesmo nome",
+                            "O computador desligaria"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Desligar a internet",
+                          "app": "Ajustes",
+                          "say": "Na estrada não há sinal. Desligue a internet em Ajustes.",
+                          "tip": "Procure Ajustes na barra do computador e toque na chave.",
+                          "done": [
+                            {
+                              "key": "net",
+                              "is": "off"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar a de hoje",
+                          "app": "Texto",
+                          "say": "Escreva “Estrada norte” e salve em Este PC com o nome Notas de hoje.",
+                          "tip": "Confira o nome do arquivo no pé da janela antes de salvar.",
+                          "done": [
+                            {
+                              "key": "texto:notas de hoje",
+                              "is": "Estrada norte"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir a de ontem",
+                          "app": "Arquivos",
+                          "say": "Abra Notas e veja se a de ontem continua igual.",
+                          "tip": "Em Arquivos, entre em Este PC e abra Notas.",
+                          "done": [
+                            {
+                              "key": "abriu:ontem"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "As duas notas estão salvas. Compare os nomes e responda embaixo.",
+                          "tip": "Os dois teriam o mesmo nome no mesmo lugar.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "Notas da equipe"
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-1-1",
                       "rules": [
+                        {
+                          "key": "texto:notas de hoje",
+                          "accept": ["Estrada norte"],
+                          "hint": "Salve “Estrada norte” com o nome Notas de hoje, em Este PC."
+                        },
                         {
                           "key": "escreveuOffline",
                           "accept": ["Estrada norte"],
-                          "hint": "Desligue a internet antes de salvar a observação."
+                          "hint": "Desligue a internet antes de salvar a nota."
                         },
                         {
                           "key": "texto:notas",
-                          "accept": ["Estrada norte"],
-                          "hint": "Confira o texto e o nome Notas."
+                          "accept": ["Estrada sul"],
+                          "hint": "A nota de ontem mudou. Volte uma ação e salve a de hoje com outro nome."
+                        },
+                        {
+                          "key": "abriu:ontem",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Notas para ver se a de ontem continua inteira."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Trocaria o texto de ontem"],
+                          "hint": "Salvar no mesmo lugar e com o mesmo nome escreve por cima.",
+                          "when": [
+                            {
+                              "is": "Ficariam as duas com o mesmo nome",
+                              "say": "No mesmo lugar só cabe um arquivo com cada nome. O texto novo entra no lugar do antigo."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["net", "off"], ["salvar:pc", "texto|Notas|Estrada norte"]],
-                      "explanation": "O editor gravou os dados no aparelho. Para gravar na nuvem seria preciso ter conexão.",
-                      "id": "lab-0-2-1-1"
+                      "example": [
+                        ["net", "off"],
+                        ["salvar:pc", "texto|Notas de hoje|Estrada norte"],
+                        ["abrir", "ontem"],
+                        ["campo:fim", "Trocaria o texto de ontem"]
+                      ],
+                      "explanation": "Um nome novo guarda a nota de hoje sem mexer na de ontem. As duas continuam inteiras."
                     }
                   }
                 },
@@ -703,58 +1131,146 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Envio seguro",
+                "title": "O total de hoje",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Mensagens, anexe Totais e mande um recado de treino à equipe. Preserve os dados pessoais.",
-                    "hints": ["Veja os nomes dos arquivos. Não envie a lista particular."],
+                    "prompt": "A equipe pediu os totais de hoje, dia 17. Há três arquivos. Confira a data, anexe o certo e diga no recado o que está enviando.",
+                    "hints": ["Um arquivo é de ontem. Outro tem dados de pessoas."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-1-2",
                       "band": "construtor",
-                      "title": "Envio seguro",
-                      "goal": "Em Mensagens, anexe Totais e mande um recado de treino à equipe. Preserve os dados pessoais.",
-                      "help": "Veja os nomes dos arquivos. Não envie a lista particular.",
-                      "apps": ["Mensagens", "Arquivos"],
+                      "title": "O total de hoje",
+                      "goal": "A equipe pediu os totais de hoje, dia 17. Há três arquivos. Confira a data, anexe o certo e diga no recado o que está enviando.",
+                      "help": "Um arquivo é de ontem. Outro tem dados de pessoas.",
+                      "apps": ["Arquivos", "Mensagens", "Texto"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
                       "files": [
                         {
-                          "id": "privado",
-                          "name": "Lista particular",
-                          "body": "dados privados",
+                          "id": "ontem",
+                          "name": "Totais A",
+                          "body": "Dia 16. Garças: 8. Quatis: 4.",
                           "folder": "pc",
                           "kind": "texto"
                         },
                         {
-                          "id": "publico",
-                          "name": "Totais",
-                          "body": "contagem",
+                          "id": "fichas",
+                          "name": "Totais B",
+                          "body": "Dia 17. Ficha de cada visitante, com nome e telefone.",
+                          "folder": "pc",
+                          "kind": "texto"
+                        },
+                        {
+                          "id": "hoje",
+                          "name": "Totais C",
+                          "body": "Dia 17. Garças: 11. Quatis: 5.",
                           "folder": "pc",
                           "kind": "texto"
                         }
                       ],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-0-2-1-2"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas garças a mais do que ontem?",
+                          "choices": ["3", "8", "11"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Conferir os três",
+                          "app": "Arquivos",
+                          "say": "Abra os três arquivos. Veja a data e o que há em cada um.",
+                          "tip": "Dois são do dia 17. Só um deles fala dos animais.",
+                          "done": [
+                            {
+                              "key": "abriu:ontem"
+                            },
+                            {
+                              "key": "abriu:fichas"
+                            },
+                            {
+                              "key": "abriu:hoje"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Enviar o certo",
+                          "app": "Mensagens",
+                          "say": "Anexe os totais dos animais de hoje, escreva o recado e envie.",
+                          "tip": "Se esquecer qual era, volte a Arquivos e leia outra vez.",
+                          "done": [
+                            {
+                              "key": "enviadoDe"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as garças de ontem e de hoje e responda embaixo.",
+                          "tip": "Compare o número de garças em Totais A e no arquivo que você enviou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "mail": {
+                        "to": "Equipe da reserva"
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-1-2",
                       "rules": [
                         {
-                          "key": "remessa",
-                          "accept": ["contagem"],
-                          "hint": "Anexe somente o registro público e envie de novo."
+                          "key": "enviadoDe",
+                          "accept": ["hoje"],
+                          "hint": "Falta enviar os totais dos animais do dia 17.",
+                          "when": [
+                            {
+                              "is": "ontem",
+                              "say": "Totais A é do dia 16. A equipe pediu os de hoje, dia 17."
+                            },
+                            {
+                              "is": "fichas",
+                              "say": "Totais B tem nome e telefone das pessoas. Troque o anexo e envie de novo."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3"],
+                          "hint": "Ontem foram 8. Hoje foram 11. Quanto falta de um número para o outro?",
+                          "when": [
+                            {
+                              "is": "8",
+                              "say": "Oito é o total de ontem. A pergunta quer a diferença."
+                            },
+                            {
+                              "is": "11",
+                              "say": "Onze é o total de hoje. A pergunta quer a diferença."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["anexo", "publico"], ["enviar", "Segue o registro."]],
-                      "explanation": "A contagem não identifica as pessoas.",
-                      "id": "lab-0-2-1-2"
+                      "example": [
+                        ["abrir", "ontem"],
+                        ["abrir", "fichas"],
+                        ["abrir", "hoje"],
+                        ["anexo", "hoje"],
+                        ["enviar", "Seguem os totais de hoje, dia 17."],
+                        ["campo:fim", "3"]
+                      ],
+                      "explanation": "Você conferiu a data e o conteúdo. A equipe recebeu o arquivo de hoje, sem dados de ninguém."
                     }
                   }
                 },
@@ -773,7 +1289,7 @@
         ],
         "record": {
           "levels": {
-            "from": 4,
+            "from": 3,
             "to": 5
           },
           "suggestedAges": {
@@ -792,10 +1308,12 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de Notícias da mata.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher fontes confiáveis pela data e por quem viu, e proteger os dados das pessoas.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -809,7 +1327,7 @@
           "trackKeys": [],
           "stage": "practice",
           "gradeRange": {
-            "from": 4,
+            "from": 3,
             "to": 5
           }
         }
@@ -818,21 +1336,21 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ct.lab.0.2.2",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · Uma visita à reserva",
-        "description": "Em Desenho, pinte uma placa. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
+        "description": "Criar com o computador: desenhar, apresentar em slides e preparar a entrega do trabalho.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de Uma visita à reserva.",
+            "observableResult": "Escolher a ferramenta certa para cada parte de um trabalho e entregar a versão pronta.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"A placa mudou\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -840,7 +1358,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"O problema do rio\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -848,14 +1366,14 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"A entrega do rio\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["raciocinar", "testar"],
+        "skillsPracticed": ["organizar", "pesquisar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -864,15 +1382,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Peça que a criança conte a diferença entre o projeto, que dá para mudar, e a imagem pronta."
+        ],
         "professionalGuidance": [
-          "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
-          "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
-          "Use + Pasta. Selecione o arquivo e use recortar. Abra a pasta nova e cole."
+          "Rodada 1: A placa mudou. A placa da trilha já está desenhada. A equipe pediu uma borda de outra cor. Abra o projeto Placa, mude, salve e exporte a imagem nova. → O projeto muda quantas vezes você quiser. Depois de mudar, exporte uma imagem nova.",
+          "Rodada 2: O problema do rio. Apresente o rio em três slides: o problema, por que ele acontece e o que dá para fazer. → Problema, causa e ação, nessa ordem. Quem assiste entende por que a sua ideia funciona.",
+          "Rodada 3: A entrega do rio. Monte a entrega: na pasta Rio vão só os trabalhos prontos, a apresentação e a imagem. O rascunho e o projeto do desenho ficam em Este PC. → A entrega ficou só com o que está pronto. O projeto continua com você, para a próxima mudança."
         ],
         "variants": [
           {
@@ -885,70 +1405,164 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Duas versões",
+                "title": "A placa mudou",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Desenho, pinte uma placa. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
-                    "hints": [
-                      "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura."
-                    ],
+                    "prompt": "A placa da trilha já está desenhada. A equipe pediu uma borda de outra cor. Abra o projeto Placa, mude, salve e exporte a imagem nova.",
+                    "hints": ["Quem muda o desenho é o projeto. A imagem antiga não muda sozinha."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-2-0",
                       "band": "construtor",
-                      "title": "Duas versões",
-                      "goal": "Em Desenho, pinte uma placa. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
-                      "help": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
-                      "apps": ["Desenho", "Arquivos", "Lixeira"],
+                      "title": "A placa mudou",
+                      "goal": "A placa da trilha já está desenhada. A equipe pediu uma borda de outra cor. Abra o projeto Placa, mude, salve e exporte a imagem nova.",
+                      "help": "Quem muda o desenho é o projeto. A imagem antiga não muda sozinha.",
+                      "apps": ["Arquivos", "Desenho", "Lixeira"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
-                      "files": [],
+                      "files": [
+                        {
+                          "id": "placa",
+                          "name": "Placa",
+                          "body": "0000000001111110011111100111111000022000000220000002200000022000",
+                          "folder": "pc",
+                          "kind": "projeto"
+                        },
+                        {
+                          "id": "antiga",
+                          "name": "Placa.png",
+                          "body": "0000000001111110011111100111111000022000000220000002200000022000",
+                          "folder": "pc",
+                          "kind": "imagem"
+                        }
+                      ],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-0-2-2-0"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que exportar outra vez?",
+                          "choices": [
+                            "A imagem antiga não muda sozinha",
+                            "O projeto apaga a imagem",
+                            "Exportar deixa o desenho maior"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir o projeto",
+                          "app": "Arquivos",
+                          "say": "Em Arquivos, abra o projeto Placa. Ele abre no Desenho.",
+                          "tip": "Há dois arquivos da placa. O projeto é o que dá para mudar.",
+                          "done": [
+                            {
+                              "key": "abriu:placa"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Pintar a borda",
+                          "app": "Desenho",
+                          "say": "Pinte uma borda em volta da placa com outra cor.",
+                          "tip": "Escolha uma cor diferente e toque nos quadradinhos em volta.",
+                          "done": [
+                            {
+                              "key": "abriu:placa"
+                            },
+                            {
+                              "key": "coloriu"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e exportar",
+                          "app": "Desenho",
+                          "say": "Salve o projeto e depois exporte a imagem nova.",
+                          "tip": "Primeiro Salvar o projeto. Depois, Exportar imagem.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "exportou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A imagem agora tem a borda. Pense na imagem antiga e responda embaixo.",
+                          "tip": "A imagem antiga ainda mostrava a placa sem borda.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["verde", "laranja", "amarelo", "azul"],
+                        "size": 8
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-2-0",
                       "rules": [
                         {
-                          "key": "pintou",
+                          "key": "abriu:placa",
                           "accept": ["sim"],
-                          "hint": "Pinte antes de salvar."
+                          "hint": "Abra o projeto Placa. É ele que dá para mudar."
+                        },
+                        {
+                          "key": "cores",
+                          "accept": ["2", "3", "4"],
+                          "hint": "A placa ainda tem uma cor só. Pinte a borda com outra."
                         },
                         {
                           "key": "exportou",
                           "accept": ["sim"],
-                          "hint": "Mantenha o projeto e uma imagem do mesmo desenho."
+                          "hint": "Salve o projeto com a borda e exporte a imagem de novo."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A imagem antiga não muda sozinha"],
+                          "hint": "A imagem é uma cópia do desenho no momento em que você exportou."
                         }
                       ],
                       "example": [
+                        ["abrir", "placa"],
                         [
-                          "salvar:pc",
-                          "projeto|Arte|0000000000000000000000000111111000000000000000000000000000000000"
+                          "rascunho:Desenho",
+                          "2222222221111112211111122111111222222222000220000002200000022000"
                         ],
                         [
                           "salvar:pc",
-                          "imagem|Arte.png|0000000000000000000000000111111000000000000000000000000000000000"
-                        ]
+                          "projeto|Placa|2222222221111112211111122111111222222222000220000002200000022000"
+                        ],
+                        [
+                          "salvar:pc",
+                          "imagem|Placa.png|2222222221111112211111122111111222222222000220000002200000022000"
+                        ],
+                        ["campo:fim", "A imagem antiga não muda sozinha"]
                       ],
-                      "explanation": "Você pode abrir o projeto para mudar o desenho e enviar a imagem para alguém ver.",
-                      "id": "lab-0-2-2-0"
+                      "explanation": "O projeto muda quantas vezes você quiser. Depois de mudar, exporte uma imagem nova."
                     }
                   }
                 },
@@ -964,24 +1578,23 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Dois slides",
+                "title": "O problema do rio",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Slides, faça duas telas sobre o rio. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
-                    "hints": [
-                      "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar."
-                    ],
+                    "prompt": "Apresente o rio em três slides: o problema, por que ele acontece e o que dá para fazer.",
+                    "hints": ["Uma ideia por slide. Salve antes de apresentar."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-2-1",
                       "band": "construtor",
-                      "title": "Dois slides",
-                      "goal": "Em Slides, faça duas telas sobre o rio. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
-                      "help": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
+                      "title": "O problema do rio",
+                      "goal": "Apresente o rio em três slides: o problema, por que ele acontece e o que dá para fazer.",
+                      "help": "Uma ideia por slide. Salve antes de apresentar.",
                       "apps": ["Slides", "Arquivos"],
                       "model": "desktop",
                       "data": [],
@@ -989,23 +1602,100 @@
                       "files": [],
                       "pages": [],
                       "fields": [],
-                      "id": "lab-0-2-2-1"
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No slide 1, escreva o problema: há lixo no rio.",
+                          "tip": "Uma frase curta. O slide 1 é o que todos leem primeiro.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No slide 2, explique como o lixo chega até a água.",
+                          "tip": "Toque no slide 2, ao lado, para escrever nele.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 3",
+                          "app": "Slides",
+                          "say": "No slide 3, escreva uma ação que resolve essa causa.",
+                          "tip": "Leia os dois primeiros. O terceiro continua a história deles.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            },
+                            {
+                              "key": "slide:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, apresente os três slides.",
+                          "tip": "Primeiro Salvar. Depois, Apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O problema", "Por que acontece", "O que fazer"],
+                        "art": ["reciclar"],
+                        "name": "Visita à reserva"
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-2-1",
                       "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva nos três slides e salve a apresentação."
+                        },
                         {
                           "key": "apresentar",
                           "accept": ["sim"],
-                          "hint": "Preencha os dois slides, salve e use Apresentar."
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
                         }
                       ],
                       "example": [
-                        ["salvar:pc", "slides|Visita|o rio~Não deixe lixo."],
-                        ["apresentar", "o rio~Não deixe lixo."]
+                        [
+                          "rascunho:Slides",
+                          "Há lixo no rio~A chuva leva o lixo da rua até a água.~Pôr o lixo na lixeira com tampa."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|Visita à reserva|Há lixo no rio~A chuva leva o lixo da rua até a água.~Pôr o lixo na lixeira com tampa."
+                        ],
+                        [
+                          "apresentar",
+                          "Há lixo no rio~A chuva leva o lixo da rua até a água.~Pôr o lixo na lixeira com tampa."
+                        ]
                       ],
-                      "explanation": "Você organizou o assunto e a ideia em telas diferentes.",
-                      "id": "lab-0-2-2-1"
+                      "explanation": "Problema, causa e ação, nessa ordem. Quem assiste entende por que a sua ideia funciona."
                     }
                   }
                 },
@@ -1021,132 +1711,163 @@
               },
               {
                 "key": "rodada-3",
-                "title": "A pasta Rio",
+                "title": "A entrega do rio",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Arquivos, crie a pasta Rio em Este PC. Mova Rascunho para ela, sem deixar o original fora.",
-                    "hints": [
-                      "Use + Pasta. Selecione o arquivo e use recortar. Abra a pasta nova e cole."
-                    ],
+                    "prompt": "Monte a entrega: na pasta Rio vão só os trabalhos prontos, a apresentação e a imagem. O rascunho e o projeto do desenho ficam em Este PC.",
+                    "hints": ["Olhe o tipo de cada arquivo, e não só o nome."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-0-2-2-2",
                       "band": "construtor",
-                      "title": "A pasta Rio",
-                      "goal": "Em Arquivos, crie a pasta Rio em Este PC. Mova Rascunho para ela, sem deixar o original fora.",
-                      "help": "Use + Pasta. Selecione o arquivo e use recortar. Abra a pasta nova e cole.",
-                      "apps": [
-                        "Arquivos",
-                        "Ajustes",
-                        "Lixeira",
-                        "Navegador",
-                        "Texto",
-                        "Desenho",
-                        "Slides",
-                        "Planilha",
-                        "Calculadora",
-                        "Mensagens"
-                      ],
+                      "title": "A entrega do rio",
+                      "goal": "Monte a entrega: na pasta Rio vão só os trabalhos prontos, a apresentação e a imagem. O rascunho e o projeto do desenho ficam em Este PC.",
+                      "help": "Olhe o tipo de cada arquivo, e não só o nome.",
+                      "apps": ["Arquivos", "Desenho", "Slides", "Texto"],
                       "model": "desktop",
-                      "data": [12, 4, 8],
-                      "labels": ["Aves", "Répteis", "Insetos"],
+                      "data": [],
+                      "labels": [],
                       "files": [
                         {
-                          "id": "item",
-                          "name": "Rascunho",
-                          "body": "registro",
+                          "id": "rio",
+                          "name": "Rio",
+                          "body": "",
                           "folder": "pc",
-                          "kind": "texto"
+                          "kind": "pasta"
                         },
                         {
-                          "id": "outro",
-                          "name": "Lista",
-                          "body": "materiais",
+                          "id": "slides",
+                          "name": "Rio limpo",
+                          "body": "Há lixo no rio~Use a lixeira com tampa.",
+                          "folder": "pc",
+                          "kind": "slides"
+                        },
+                        {
+                          "id": "imagem",
+                          "name": "Rio.png",
+                          "body": "2221123322211233221112222211222221112222211222221112222211222222",
+                          "folder": "pc",
+                          "kind": "imagem"
+                        },
+                        {
+                          "id": "projeto",
+                          "name": "Rio, desenho",
+                          "body": "2221123322211233221112222211222221112222211222221112222211222222",
+                          "folder": "pc",
+                          "kind": "projeto"
+                        },
+                        {
+                          "id": "rascunho",
+                          "name": "Rascunho do rio",
+                          "body": "Falar do lixo... terminar depois.",
                           "folder": "pc",
                           "kind": "texto"
                         }
                       ],
-                      "pages": [
+                      "pages": [],
+                      "fields": [
                         {
-                          "id": "blog",
-                          "title": "Ponte da reserva · Diário de viagem",
-                          "source": "viajante",
-                          "author": "Diário de viagem",
-                          "date": "Dia 7",
-                          "body": "Na minha visita a passagem estava aberta.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "aviso",
-                          "title": "Ponte da reserva · Equipe da reserva",
-                          "source": "reserva",
-                          "author": "Equipe da reserva",
-                          "date": "Dia 12",
-                          "body": "Fizemos a inspeção de hoje. Passagem fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "copia",
-                          "title": "Ponte da reserva · Mural da vila",
-                          "source": "reserva",
-                          "author": "Mural da vila",
-                          "date": "Dia 12",
-                          "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
-                        },
-                        {
-                          "id": "loja",
-                          "title": "Ponte da reserva · Loja de botas",
-                          "source": "loja",
-                          "author": "Loja de botas",
-                          "date": "Dia 12",
-                          "body": "Vem caminhar! Compre hoje com desconto.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": true
-                        },
-                        {
-                          "id": "guarda",
-                          "title": "Ponte da reserva · Guarda ambiental",
-                          "source": "guarda",
-                          "author": "Guarda ambiental",
-                          "date": "Dia 12",
-                          "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
-                          "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                          "ad": false
+                          "id": "fim",
+                          "label": "Por que o projeto ficou de fora?",
+                          "choices": [
+                            "Quem recebe só precisa ver a imagem",
+                            "O projeto tem um desenho diferente",
+                            "Projeto não cabe em pasta"
+                          ]
                         }
                       ],
-                      "fields": [],
-                      "id": "lab-0-2-2-2"
+                      "steps": [
+                        {
+                          "title": "Levar o que está pronto",
+                          "app": "Arquivos",
+                          "say": "Leve para a pasta Rio a apresentação e a imagem.",
+                          "tip": "A apresentação tem o desenho dos slides. A imagem mostra a figura pronta.",
+                          "done": [
+                            {
+                              "key": "em:slides:rio"
+                            },
+                            {
+                              "key": "em:imagem:rio"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir a pasta",
+                          "app": "Arquivos",
+                          "say": "Abra a imagem que está na pasta Rio e veja se é o desenho certo.",
+                          "tip": "Entre na pasta, toque na imagem e em Abrir.",
+                          "done": [
+                            {
+                              "key": "em:imagem:rio"
+                            },
+                            {
+                              "key": "abriu:imagem"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A entrega está pronta. Pense no projeto, que ficou com você, e responda embaixo.",
+                          "tip": "Pense em quem vai só olhar o desenho.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["azul", "verde", "amarelo"],
+                        "size": 8
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-0-2-2-2",
                       "rules": [
                         {
-                          "key": "moveu",
-                          "accept": ["item"],
-                          "hint": "Use Recortar para mover."
+                          "key": "em:slides:rio",
+                          "accept": ["sim"],
+                          "hint": "Falta a apresentação na pasta Rio."
                         },
                         {
-                          "key": "local:item",
-                          "accept": ["Rio"],
-                          "hint": "Confira onde ficou o original."
+                          "key": "em:imagem:rio",
+                          "accept": ["sim"],
+                          "hint": "Falta a imagem na pasta Rio."
                         },
                         {
-                          "key": "destino:registro",
-                          "accept": ["Rio"],
-                          "hint": "Abra a pasta com o nome pedido e cole dentro dela."
+                          "key": "em:rascunho:pc",
+                          "accept": ["sim"],
+                          "hint": "O rascunho não está pronto. Deixe em Este PC."
+                        },
+                        {
+                          "key": "em:projeto:pc",
+                          "accept": ["sim"],
+                          "hint": "O projeto é para a sua equipe mudar. Deixe em Este PC."
+                        },
+                        {
+                          "key": "abriu:imagem",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir a imagem para conferir a entrega."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quem recebe só precisa ver a imagem"],
+                          "hint": "O projeto serve para mudar o desenho. Quem recebe vai mudar?"
                         }
                       ],
-                      "example": [["nova:pc", "Rio"], ["recortar", "item"], ["colar", "novo-1"]],
-                      "explanation": "Recortar e colar muda o arquivo de lugar.",
-                      "id": "lab-0-2-2-2"
+                      "example": [
+                        ["copiar", "slides,imagem"],
+                        ["colar", "rio"],
+                        ["abrir", "novo-2"],
+                        ["campo:fim", "Quem recebe só precisa ver a imagem"]
+                      ],
+                      "explanation": "A entrega ficou só com o que está pronto. O projeto continua com você, para a próxima mudança."
                     }
                   }
                 },
@@ -1165,7 +1886,7 @@
         ],
         "record": {
           "levels": {
-            "from": 4,
+            "from": 3,
             "to": 5
           },
           "suggestedAges": {
@@ -1184,10 +1905,12 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de Uma visita à reserva.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a ferramenta certa para cada parte de um trabalho e entregar a versão pronta.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1201,7 +1924,7 @@
           "trackKeys": [],
           "stage": "practice",
           "gradeRange": {
-            "from": 4,
+            "from": 3,
             "to": 5
           }
         }

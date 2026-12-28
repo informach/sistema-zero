@@ -21,7 +21,7 @@ import {
 } from '@/components/kids/bibliotecas/documento-inicial'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { separarLaboratorios } from '@/components/kids/bibliotecas/etapa-com-mapa'
-import { Laboratorios } from '@/components/kids/bibliotecas/laboratorios'
+import { Laboratorios } from '@/components/kids/bibliotecas/ilha-do-laboratorio'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
@@ -64,7 +64,6 @@ export function LibraryActivities({
   libraryId,
   subjectKey,
   comAvaliacoes = false,
-  adiantarAcesso = true,
   primeiraLeitura,
   desenho,
   jogo = null,
@@ -76,7 +75,6 @@ export function LibraryActivities({
   subjectKey: string
   /** Procurar os simulados: o botão fica embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
-  adiantarAcesso?: boolean
   primeiraLeitura?: MapaInicial
   desenho?: DesenhoDaEtapa
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
@@ -117,17 +115,17 @@ export function LibraryActivities({
     const inicial =
       clique ??
       (documento || (trilhaId && combinar)
-        ? lerMapa(libraryId, saida.signal, adiantarAcesso, documento)
+        ? lerMapa(libraryId, saida.signal, documento)
         : undefined)
     inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
-    const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso, inicial?.access)
+    const liberar = adiantar(libraryId, inicial?.history)
     return () => {
       primeira.current = undefined
       liberar()
       saida.abort()
     }
-  }, [adiantarAcesso, combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
+  }, [combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const inicial = !cursor ? primeira.current : undefined
@@ -149,7 +147,6 @@ export function LibraryActivities({
     const { paradas, laboratorios } = separarLaboratorios(all)
     const labs = laboratorios.map(({ nome, atividade }) => ({
       title: nome,
-      libraryId,
       activityId: atividade.activityId,
       revisionId: atividade.revisionId,
       href: enderecoDaAtividade(libraryId, atividade, origem),

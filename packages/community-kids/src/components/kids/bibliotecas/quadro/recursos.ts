@@ -42,7 +42,7 @@ export async function lerTodos<T extends Record<string, string>>(
 }
 
 /** As imagens que a moldura mostra: o Zappy nos quatro jeitos, a Helena e a cena do fim. */
-export async function imagensDaMoldura(faixa: AgeBand, signal: AbortSignal) {
+export async function imagensDaMoldura(faixa: AgeBand, signal: AbortSignal, ler = lerComoDados) {
   const cena = cenaDaVitoria(faixa, null)
   const [zappy, rostos, vitoria] = await Promise.all([
     lerTodos(
@@ -52,13 +52,13 @@ export async function imagensDaMoldura(faixa: AgeBand, signal: AbortSignal) {
         thinking: '/zappy/thinking.webp',
         celebrating: '/zappy/celebrating.webp',
       },
-      lerComoDados,
+      ler,
       signal,
     ),
-    lerTodos({ helena: arteDaFamilia('rosto-helena', faixa) }, lerComoDados, signal),
+    lerTodos({ helena: arteDaFamilia('rosto-helena', faixa) }, ler, signal),
     lerTodos(
       'pronta' in cena ? { pronta: cena.pronta } : { dede: cena.dede, debinha: cena.debinha },
-      lerComoDados,
+      ler,
       signal,
     ),
   ])

@@ -153,6 +153,22 @@ await runKidsComponentBrowser(
               return [parseFloat(css.paddingTop), parseFloat(css.paddingLeft)]
             })
           assert.equal(topo.height, faisca ? (tablet ? 76 : 68) : 64, faixa)
+          if (faisca) {
+            const apoios = await page
+              .getByRole('button', { name: 'Apoios', exact: true })
+              .boundingBox()
+            assert.equal(apoios.width, 56)
+            assert.equal(apoios.x, tablet ? 732 : 318)
+            assert.equal(apoios.y, tablet ? 108 : 90)
+            if (!tablet) {
+              await page.goto(`${origin}/?faixa=${faixa}&jogo&alto=inicio`)
+              await page.getByRole('heading', { name: 'Oi, Debinha!' }).waitFor()
+              await page.evaluate(() => document.fonts.ready)
+              const ouvir = await page.locator('.kz-cabecalho__titulo > .kz-ouvir').boundingBox()
+              assert.equal(ouvir.x, 250)
+              assert.equal(ouvir.y, apoios.y)
+            }
+          }
           const margem = faisca ? 32 : 28
           assert.deepEqual(miolo, tablet ? [margem, margem] : [faisca ? 22 : 20, 16], faixa)
         }
