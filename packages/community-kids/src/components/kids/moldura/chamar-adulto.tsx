@@ -44,6 +44,8 @@ function Chamando({
   if (!faixa || faixa === 'faisca')
     return (
       <Janela
+        className="kz-chame-adulto"
+        ouvirComPalavra
         titulo="Chame um adulto"
         frase={COM_VOCE}
         figura={<Familia arte="adulto" faixa={faixa} />}
