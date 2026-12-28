@@ -16,6 +16,7 @@ const baseURL = `http://127.0.0.1:${editorPort}`
 const outputDir = process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/multiplayer-online-kids-results'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   testMatch: 'multiplayer-editor-online-kids.spec.ts',
   outputDir,

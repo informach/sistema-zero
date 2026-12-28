@@ -59,6 +59,7 @@ function kidsCertificate(): { cert: string; key: string } {
 const tls = kidsCertificate()
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   testMatch: 'multiplayer-editor-online-school.spec.ts',
   outputDir,

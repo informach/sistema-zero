@@ -1,7 +1,5 @@
 ---
 import '../../../styles/compra.css'
-import { courseEntry } from '../../../lib/course-entry'
-import { commercialEnabled } from '../../../server/commercial'
 import Footer from '../../../components/Footer.astro'
 import { leadBelongsToFunnel } from '../../../funnels/lead-scope'
 import { getFunnel, isDesafioFunnel } from '../../../funnels/registry'
@@ -14,11 +12,13 @@ import {
   formatSaoPauloDateTime,
 } from '../../../lib/access-period'
 import { ContactSchema } from '../../../lib/contact-schema'
+import { courseEntry } from '../../../lib/course-entry'
 import { sanitizeLeadAttribution } from '../../../lib/lead-attribution'
 import { getLeadId, leadCookie } from '../../../lib/lead-session'
 import { formatBRLFromCents2 } from '../../../lib/money'
 import { funnelOgImage } from '../../../lib/seo'
 import { getActiveOffer } from '../../../server/catalog'
+import { commercialEnabled } from '../../../server/commercial'
 import { resolveCouponPresentation } from '../../../server/coupon-presentation'
 import { getDeps } from '../../../server/deps'
 import { checkOfferContract } from '../../../server/offer-contract'
@@ -36,7 +36,9 @@ const successPath = f.steps.upsell ? `${f.basePath}/upsell` : `${f.basePath}/obr
 Astro.response.headers.set('cache-control', 'no-store')
 
 const { repo, env, gateway, log } = getDeps()
-const course = commercialEnabled() ? courseEntry(f.parentsCourseSlug, f.productName, env.COMMUNITY_URL) : undefined
+const course = commercialEnabled()
+  ? courseEntry(f.parentsCourseSlug, f.productName, env.COMMUNITY_URL)
+  : undefined
 
 // Lead da sessão (cookie). Lead já PAGO não é reaproveitado: nova compra = novo
 // lead (sem CPF/dados antigos) — defesa extra à expiração do cookie na /obrigado.

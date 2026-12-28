@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 const port = Number(process.env.ART_SLOTS_PORT ?? 5207)
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-art-slots',
   testMatch: 'art-slots.spec.ts',
   outputDir: './.cache/art-slots-results',

@@ -5,6 +5,7 @@ const server = runtime.webServer
 if (!server || Array.isArray(server)) throw Error('O servidor de provas deve ser único.')
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   ...runtime,
   webServer: { ...server, env: { ...server.env, PYTHON_PROBE_EDITOR: '1' } },
   testMatch: ['pinta-public-bridge.spec.ts', 'pinta-project-regional-js.spec.ts'],

@@ -4,6 +4,7 @@ const port = process.env.PYTHON_PROBE_PORT ?? '5297'
 const bench = process.env.PYTHON_AUTHORING_BENCH_PORT ?? '5303'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-multiplayer-authoring.spec.ts',
   fullyParallel: false,
