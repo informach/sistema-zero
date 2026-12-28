@@ -90,3 +90,24 @@ describe('a volta do login', () => {
     }
   })
 })
+
+test('cursos avulsos preservam só o destino escolhido, sem segredos na URL', () => {
+  for (const slug of [
+    'transformando-o-vilao-em-aliado',
+    'como-ajudar-seu-filho-autista-nas-frustracoes',
+  ]) {
+    const start = '/cursos/' + slug + '/comecar'
+    expect(safeLoginNext(start + '?email=privado#123456')).toBe(start)
+    expect(safeLoginNext(start + '/outro')).toBeNull()
+  }
+  expect(safeLoginNext('/cursos/outro/comecar')).toBeNull()
+})
+test('quem solicitou o código na compra pode usar a senha ou trocar o e-mail', () => {
+  const view = render(<LoginForm curso emailInicial="teste@example.org" />)
+  expect(screen.getByText('Confira seu e-mail')).toBeTruthy()
+  fireEvent.click(screen.getByText('Usar outro e-mail'))
+  expect(screen.getByText('Enviar código')).toBeTruthy()
+  fireEvent.click(screen.getByText('Já tenho senha'))
+  expect(screen.getByText('Entre com sua senha')).toBeTruthy()
+  view.unmount()
+})
