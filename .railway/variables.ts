@@ -669,6 +669,13 @@ const common: Record<string, string[]> = {
   ],
 }
 
+const platformVariables: Record<string, string[]> = {
+  institutions: ['ESCOLA_URL'],
+  escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
+  ai: [],
+  multiplayer: [],
+}
+
 const extra: Record<string, Record<string, string[]>> = {
   staging: {
     'arquipelago-api': [
@@ -869,10 +876,27 @@ const extra: Record<string, Record<string, string[]>> = {
  * definição (o `railway.ts` passa `process.env`): no staging, as variáveis dos portões abertos
  * entram junto (`ESCOLA_SERVICE_ID` válida põe a `ESCOLA_URL` no institutions).
  */
-export function preservedVariables(environment: string, service: string, gateEnv?: StagingGateEnv) {
+export function preservedVariables(
+  environment: string,
+  service: string,
+  gateEnv?: StagingGateEnv,
+  platform = false,
+) {
   if (!common[service] || !extra[environment]) throw new Error('Ambiente ou serviço desconhecido')
   const gated = environment === 'staging' ? gatedStagingVariables(service, gateEnv) : []
+  const specific =
+    platform && Object.hasOwn(platformVariables, service)
+      ? platformVariables[service]
+      : extra[environment][service]
+  const optional =
+    service === 'ai'
+      ? ['OPENAI_API_KEY', 'ANTHROPIC_API_KEY']
+      : service === 'escola'
+        ? ['STUDIO_PRO_RUNTIME_TOKEN', 'STUDIO_PYTHON_RUNTIME_TOKEN']
+        : []
   return Object.fromEntries(
-    [...common[service], ...extra[environment][service], ...gated].map((key) => [key, preserve()]),
+    [...common[service], ...specific, ...gated]
+      .filter((key) => !platform || !optional.includes(key))
+      .map((key) => [key, preserve()]),
   )
 }

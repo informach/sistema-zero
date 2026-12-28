@@ -53,6 +53,9 @@ export default defineRailway((ctx) => {
     throw new Error('Selecione staging ou production do projeto sistema-zero antes de aplicar')
   }
   const production = environment === 'production'
+  const platform = production && Boolean(process.env.PRODUCTION_PLATFORM_ID)
+  if (platform && process.env.PRODUCTION_PLATFORM_ID !== 'b17a9c56-af5d-47d6-b931-b68270c9fd16')
+    throw new Error('Plataforma de produção desconhecida')
   // No staging, preserve a instância anterior durante a atualização das rotas
   // privadas e dê tempo às requisições em andamento antes de encerrar o processo.
   const familyRollout = new Set([
@@ -69,13 +72,11 @@ export default defineRailway((ctx) => {
     allowOnlineResize: true,
     alerts: { usage: { '80': {}, '95': {}, '100': {} } },
   })
-  // Serviços só do staging (o palco de gravação e, por enquanto, o institutions e o app Escola)
-  // ficam numa pasta própria: a lista de produção continua sendo exatamente `services/`, com as
-  // origens qualificadas dela.
+  // A pasta de ativação contém também o palco, que permanece exclusivo de staging.
   const stagingDirectory = new URL('./staging-services/', import.meta.url)
   const directories = [
     new URL('./services/', import.meta.url),
-    ...(production ? [] : [stagingDirectory]),
+    ...(production && !platform ? [] : [stagingDirectory]),
   ]
   const apps = directories
     .flatMap((directory) => {
@@ -86,7 +87,11 @@ export default defineRailway((ctx) => {
       // Serviço do staging com portão (o app Escola) só é declarado com o id na variável
       // (`staging-gates.mjs`): antes de o serviço existir no Railway, declarar pediria a criação.
       const declared =
-        directory === stagingDirectory ? declaredStagingServices(names, process.env) : names
+        directory === stagingDirectory
+          ? platform
+            ? names.filter((name) => ['institutions', 'ai', 'escola', 'multiplayer'].includes(name))
+            : declaredStagingServices(names, process.env)
+          : names
       return declared.map((name) => ({ name, directory }))
     })
     .map(({ name, directory }) => {
@@ -114,7 +119,7 @@ export default defineRailway((ctx) => {
         domains: production ? productionDomains[name] : undefined,
         // As variáveis dos portões abertos entram junto (`staging-gates.mjs`): a `ESCOLA_URL` do
         // institutions só existe no painel depois da ativação do `escola`.
-        env: preservedVariables(environment, name, process.env),
+        env: preservedVariables(environment, name, process.env, platform),
         ...(name === 'live-recorder'
           ? { volumeMounts: { '/data/live-recorder': recorderVolume } }
           : {}),
@@ -143,7 +148,7 @@ export default defineRailway((ctx) => {
   // do serviço aberto (criado no painel na ativação, antes da variável de repositório). É auxiliar:
   // perdido, os nós se anunciam de novo; nada de posse, slot ou resultado mora nele.
   const multiplayerRedis =
-    !production && stagingGateState('multiplayer', process.env) === 'ativo'
+    platform || (!production && stagingGateState('multiplayer', process.env) === 'ativo')
       ? [redis('redis-multiplayer', { region: 'us-west2' })]
       : []
 
