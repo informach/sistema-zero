@@ -399,7 +399,9 @@ export function AulaCtFinancas({
                 : 'Treino, com outros valores. O quadro do caso volta depois.'
               : config.consulta}
         </p>
-        {!exemplo && config.cena === 24 && t.tipo === 'ligar' && t.itens.includes('Sorveteria') && <Placar />}
+        {!exemplo && config.cena === 24 && t.tipo === 'ligar' && t.itens.includes('Sorveteria') && (
+          <Placar />
+        )}
         {!antes && quadro}
         {revisaoNosDados && novaCondicao}
         {revisar && recursos}
