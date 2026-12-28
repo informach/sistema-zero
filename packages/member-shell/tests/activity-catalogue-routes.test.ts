@@ -466,3 +466,53 @@ describe('interrupção na leitura do mapa', () => {
     expect(calls).toBe(1)
   })
 })
+
+test('a leitura do documento mantém os limites, isola o progresso e não reaproveita a decisão de início', async () => {
+  const { initialLibraryMap } = await import('../src/routes/activity-player')
+  const calls: unknown[] = []
+  const catalog = { page: empty, progress: [] }
+  let data: unknown = catalog,
+    access: unknown = license,
+    status = 200
+  const ler = (inicio: boolean) =>
+    initialLibraryMap(
+      async (path, opts) => {
+        calls.push([path, opts.method, opts.query])
+        return path.endsWith('/access') ? { status, body: access } : { status: 200, body: data }
+      },
+      library,
+      inicio,
+    )
+  expect(await ler(false)).toEqual({ ...catalog, access: null })
+  expect(calls).toEqual([
+    [
+      `/members/activity-libraries/${library}/activities`,
+      'GET',
+      { limit: '100', withProgress: 'true' },
+    ],
+  ])
+  expect(await ler(true)).toEqual({ ...catalog, access: license })
+  expect(calls).toHaveLength(3)
+  status = 403
+  expect((await ler(true))?.access).toBeNull()
+  status = 200
+  access = { ...license, libraryId: randomUUID() }
+  expect((await ler(true))?.access).toBeNull()
+  data = {
+    ...catalog,
+    progress: [
+      {
+        attemptId: randomUUID(),
+        activityId: activity,
+        libraryId: randomUUID(),
+        activityTitle: 'Teste',
+        state: 'completed',
+        sharedSessionId: null,
+        updatedAt: '2026-12-28T10:00:00.000Z',
+      },
+    ],
+  }
+  expect(await ler(false)).toBeNull()
+  data = { ...catalog, extra: true }
+  expect(await ler(false)).toBeNull()
+})

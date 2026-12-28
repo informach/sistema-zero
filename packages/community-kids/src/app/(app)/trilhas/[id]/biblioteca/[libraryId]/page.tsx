@@ -4,6 +4,7 @@ import { LibraryStep } from '@/components/kids/band-tracks/library-step'
 import { mapaDaEtapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
+import { mapaInicial } from '@/server/mapa-inicial'
 import { bandTrackReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
@@ -48,6 +49,7 @@ export default async function EtapaBibliotecaPage({
   const mapa = mapaDaEtapa(activities)
   return mapa ? (
     <LibraryActivities
+      primeiraLeitura={await mapaInicial(session, libraryId, mapa.adiantarAcesso)}
       subjectKey={session.id}
       adiantarAcesso={mapa.adiantarAcesso}
       desenho={mapa.desenho}
