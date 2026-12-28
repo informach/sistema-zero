@@ -76,6 +76,15 @@ export const MULTIPLAYER_LIMITS_V1 = Object.freeze({
   maxHullVertices: 64,
   maxHeightfieldSide: 65,
   maxHeightfieldSamples: 4_225,
+  // Malha de triângulos (MP-36/38, 28/12/2026): só para o chão e as paredes PARADOS de um cenário
+  // do Molda e do tabuleiro da ponte do Mundo 3D. Tetos de cada asset `packed-trimesh`; o total da
+  // partida continua no orçamento de geometria acima (`maxCollisionGeometryBytes`), com o custo por
+  // triângulo medido no checkpoint do kernel (`multiplayer-sim/tests/trimesh.test.ts`).
+  maxTrimeshVertices: 8_192,
+  maxTrimeshTriangles: 8_192,
+  trimeshGeometryBaseBytes: 256,
+  trimeshGeometryVertexBytes: 32,
+  trimeshGeometryTriangleBytes: 96,
   maxRulesJsonNodes: 40_000,
   maxStateJsonNodes: 200_000,
   maxKernelStepBytes: 64 * 1024,

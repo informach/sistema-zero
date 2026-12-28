@@ -10,6 +10,7 @@ import {
   type LocalMultiplayerExecution,
 } from '../../official-extensions/multiplayer/bridge/localExecution'
 import { compileMultiplayerProject } from '../../official-extensions/multiplayer/compiler'
+import { readMoldaSceneCollision } from '../../official-extensions/multiplayer/moldaSceneReader'
 import { pageRunsCodeWhileParsing } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import { qualifiedKernel } from '../../official-extensions/multiplayer/simulator/__tests__/kernel'
 import { roomConfig } from '../../official-extensions/multiplayer/simulator/__tests__/scenarios'
@@ -149,9 +150,11 @@ test('saved document compilation preserves image metadata and owns the real work
 async function buildFor(
   engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced' | 'world-3d',
   page?: string,
+  change?: (source: ReturnType<typeof familyProject>) => void,
 ) {
   const source = familyProject('cooperative', engine)
   if (page !== undefined) source.files['index.html'] = page
+  change?.(source)
   const project = await prepareEditableStudioProject(source)
   if (!project || project.programmingLanguage === 'python')
     throw new Error('The saved project fixture is invalid')
@@ -194,6 +197,7 @@ async function buildFor(
                 ...(engine === 'world-3d'
                   ? { captureWorld3dCollisionMap: () => photographHeadless(WORLD_FAMILY_SOURCE) }
                   : {}),
+                readMoldaSceneCollision,
               },
             )
             if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics))
@@ -276,6 +280,36 @@ test('the 3D Game document installs the bootstrap first and loads the native-por
   expect(modules).toHaveLength(1)
   expect(modules[0]?.includes('_multiplayerObjectCreated')).toBe(true)
 }, 20000)
+
+test('MP-36: o documento do Jogo 3D com o cenário do Molda leva o módulo das cenas antes do motor completo', async () => {
+  const { criarTransporteDeEnsaio } = await import('../../testing/scene3dTransportFixture')
+  const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+  const { result, prepared } = await buildFor('game-3d', undefined, (source) => {
+    source.assets = fonte.assets as never
+    source.files['script.js'] += `
+const cena = SZGame3D.createScene('palco');
+SZGame3D.loadScene(cena, ${JSON.stringify(fonte.assetId)});`
+  })
+  expect(prepared).toBe(1)
+  if (!('document' in result)) throw new Error('The saved document was not built')
+  // O transporte das cenas, o mesmo da prévia individual.
+  expect(result.document.includes('__SZGAME_CENAS_3D')).toBe(true)
+  const modules = [
+    ...result.document.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g),
+  ].map((match) => match[1] ?? '')
+  // O módulo das cenas define `window.SZScene3D`; o motor só o lê.
+  const scene = modules.findIndex((source) =>
+    /defineProperty\(window,\s*["']SZScene3D["']/.test(source),
+  )
+  const engine = modules.findIndex((source) => source.includes('window.SZGame3D'))
+  expect(scene).toBeGreaterThanOrEqual(0)
+  expect(engine).toBeGreaterThan(scene)
+  // O motor da partida é a variante com o cenário (o `loadScene` de verdade) e a porta nativa.
+  expect(modules[engine]?.includes('_multiplayerObjectCreated')).toBe(true)
+  expect(
+    modules[engine]?.includes('Traga um cenário do Molda para este projeto antes de carregar.'),
+  ).toBe(true)
+}, 60000)
 
 test('the Advanced 3D Game document installs the bootstrap first and loads the native-port engine module', async () => {
   const { result, captured, prepared } = await buildFor('game-3d-advanced')

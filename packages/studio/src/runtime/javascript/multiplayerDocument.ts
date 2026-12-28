@@ -8,6 +8,7 @@ import {
   assetMetaManifest,
   soundManifest,
 } from '../../core/projectAssets'
+import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { extensionBootstrapContext, uniqueExtensionIds } from '../../extensions/runtime'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
 import type { LocalMultiplayerExecution } from '../../official-extensions/multiplayer/bridge/localExecution'
@@ -91,10 +92,14 @@ export async function buildSavedMultiplayerDocument(
       js: snapshot.files['script.js'],
       extraFiles: snapshot.extraFiles,
     })
+    // O cenário do Molda (MP-36): o mesmo transporte das cenas da prévia individual. O chão e as
+    // paredes dele já estão nas regras (o kernel colide); o jogo da criança desenha o cenário.
+    const cenas3d = criarTransporteDeCenas3D(snapshot.assets)
     const resources = await loadJavaScriptClassicResources(
       ids,
       resolveGameUiFontId({ files: snapshot.files }),
       bootstrapContext,
+      !!cenas3d,
     )
     if (!live() || execution.signal.aborted) {
       await execution.close('replaced')
@@ -127,6 +132,7 @@ export async function buildSavedMultiplayerDocument(
         assetsMeta: assetMetaManifest(snapshot.assets ?? [], bootstrapContext),
         sounds: soundManifest(snapshot.assets ?? []),
         models3d: asset3DManifest(snapshot.assets ?? []),
+        ...(cenas3d ? { cenas3d } : {}),
         runtimeInspection: request.runtimeInspection === true,
       }),
     }

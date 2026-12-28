@@ -224,6 +224,7 @@
     "./multiplayer": "./src/multiplayer/index.ts",
     "./multiplayer/limits": "./src/multiplayer/limits.ts",
     "./multiplayer/packed-heightfield": "./src/multiplayer/packed-heightfield.ts",
+    "./multiplayer/packed-trimesh": "./src/multiplayer/packed-trimesh.ts",
     "./multiplayer/composition": "./src/multiplayer/composition.ts",
     "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
     "./multiplayer/room-origin": "./src/multiplayer/room-origin.ts",

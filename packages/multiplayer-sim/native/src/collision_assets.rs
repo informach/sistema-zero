@@ -22,6 +22,13 @@ pub fn estimated_asset_bytes(program: &Program, id: &str) -> Result<usize> {
                 + (v.rows as usize) * (v.columns as usize)
                     * b::limits::HEIGHTFIELD_GEOMETRY_SAMPLE_BYTES
         }
+        // A malha (MP-36/38): o custo de cada vértice e de cada triângulo no checkpoint (a árvore
+        // do Rapier incluída), medido em `tests/trimesh.test.ts`.
+        b::CollisionAsset::PackedTrimeshCollisionAsset(v) => {
+            b::limits::TRIMESH_GEOMETRY_BASE_BYTES
+                + (v.vertex_count as usize) * b::limits::TRIMESH_GEOMETRY_VERTEX_BYTES
+                + (v.triangle_count as usize) * b::limits::TRIMESH_GEOMETRY_TRIANGLE_BYTES
+        }
     })
 }
 /// As alturas do heightfield empacotado (lote D): milímetros inteiros separados por vírgula, na
@@ -38,6 +45,75 @@ pub fn packed_heights(text: &str, count: usize) -> Result<Vec<f64>> {
     }
     ensure(heights.len() == count)?;
     Ok(heights)
+}
+/// Os índices da malha empacotada (MP-36/38): inteiros não negativos na forma canônica (sem `+`,
+/// sem zero à esquerda), separados por vírgula, exatamente `3 × triangles` valores, cada um menor
+/// que `vertices`. Um triângulo com dois índices iguais é recusado: a régua do Core
+/// (`core/src/multiplayer/packed-trimesh.ts`) não o gera.
+pub fn packed_indices(text: &str, triangles: usize, vertices: usize) -> Result<Vec<[u32; 3]>> {
+    let mut values = Vec::with_capacity(triangles * 3);
+    for token in text.split(',') {
+        ensure(values.len() < triangles * 3)?;
+        let value: u32 = token.parse().map_err(|_| Error::Invalid)?;
+        ensure((value as usize) < vertices && value.to_string() == token)?;
+        values.push(value);
+    }
+    ensure(values.len() == triangles * 3)?;
+    let mut out = Vec::with_capacity(triangles);
+    for chunk in values.chunks_exact(3) {
+        ensure(chunk[0] != chunk[1] && chunk[1] != chunk[2] && chunk[0] != chunk[2])?;
+        out.push([chunk[0], chunk[1], chunk[2]]);
+    }
+    Ok(out)
+}
+/// A malha de triângulos do cenário do Molda e do tabuleiro da ponte (MP-36/38): os vértices em
+/// milímetros inteiros (a mesma régua do heightfield empacotado, três por vértice) e os índices.
+/// Todo vértice é usado por algum triângulo, e nenhum triângulo tem área zero.
+fn trimesh3d(
+    vertex_count: u32,
+    triangle_count: u32,
+    millimetres: &str,
+    indices: &str,
+) -> Result<rapier3d::prelude::ColliderBuilder> {
+    use rapier3d::prelude::*;
+    let vertices = vertex_count as usize;
+    let triangles = triangle_count as usize;
+    ensure(
+        vertices >= 3
+            && vertices <= b::limits::MAX_TRIMESH_VERTICES
+            && triangles >= 1
+            && triangles <= b::limits::MAX_TRIMESH_TRIANGLES,
+    )?;
+    let coordinates = packed_heights(millimetres, vertices * 3)?;
+    let points = coordinates
+        .chunks_exact(3)
+        .map(|v| [v[0], v[1], v[2]])
+        .collect::<Vec<_>>();
+    let triangles = packed_indices(indices, triangles, vertices)?;
+    let mut used = vec![false; vertices];
+    for t in &triangles {
+        let [p, q, r] = [points[t[0] as usize], points[t[1] as usize], points[t[2] as usize]];
+        let u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
+        let w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+        let cross = [
+            u[1] * w[2] - u[2] * w[1],
+            u[2] * w[0] - u[0] * w[2],
+            u[0] * w[1] - u[1] * w[0],
+        ];
+        ensure(cross.iter().any(|v| *v != 0.0))?;
+        for i in t {
+            used[*i as usize] = true;
+        }
+    }
+    ensure(used.iter().all(|v| *v))?;
+    ColliderBuilder::trimesh(
+        points
+            .iter()
+            .map(|v| Vector::new(v[0] as f32, v[1] as f32, v[2] as f32))
+            .collect(),
+        triangles,
+    )
+    .map_err(|_| Error::Invalid)
 }
 fn heightfield3d(
     rows: u32,
@@ -92,7 +168,8 @@ pub fn collider2d(program: &Program, id: &str) -> Result<rapier2d::prelude::Coll
             ColliderBuilder::convex_hull(&points).ok_or(Error::Invalid)?
         }
         b::CollisionAsset::HeightfieldCollisionAsset(_)
-        | b::CollisionAsset::PackedHeightfieldCollisionAsset(_) => return Err(Error::Invalid),
+        | b::CollisionAsset::PackedHeightfieldCollisionAsset(_)
+        | b::CollisionAsset::PackedTrimeshCollisionAsset(_) => return Err(Error::Invalid),
     })
 }
 pub fn collider3d(program: &Program, id: &str) -> Result<rapier3d::prelude::ColliderBuilder> {
@@ -131,6 +208,9 @@ pub fn collider3d(program: &Program, id: &str) -> Result<rapier3d::prelude::Coll
                 &v.scale,
                 &packed_heights(&v.millimetres, count)?,
             )?
+        }
+        b::CollisionAsset::PackedTrimeshCollisionAsset(v) => {
+            trimesh3d(v.vertex_count, v.triangle_count, &v.millimetres, &v.indices)?
         }
     })
 }

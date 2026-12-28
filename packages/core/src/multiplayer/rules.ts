@@ -3,6 +3,7 @@ import { actionValuesWidth } from './action-values'
 import { multiplayerErrorView } from './errors'
 import { MULTIPLAYER_LIMITS_V1 as limits } from './limits'
 import { decodePackedMillimetres } from './packed-heightfield'
+import { decodePackedTrimesh } from './packed-trimesh'
 import type {
   ActionDefinition,
   EntityDefinition,
@@ -607,6 +608,14 @@ function inspect(rules: RulesArtifact): void {
             assets.get(collider.assetId)?.kind !== 'packed-heightfield'),
         path,
       )
+      // A malha (MP-36/38) é chão e parede PARADOS, sem sensor nem controle (`program.rs`).
+      requireRule(
+        assets.get(collider.assetId)?.kind !== 'packed-trimesh' ||
+          (definition.bodyKind === 'static' &&
+            !definition.physics.sensor &&
+            definition.controller === 'none'),
+        path,
+      )
       requireRule(Math.abs(collider.rotation.reduce((n, v) => n + v * v, 0) - 1) < 0.00001, path)
       if (rules.dimension === '2d')
         requireRule(
@@ -760,6 +769,10 @@ function inspect(rules: RulesArtifact): void {
         path,
       )
     }
+    if (asset.kind === 'packed-trimesh')
+      // A mesma régua do kernel (`collision_assets.rs`): forma canônica, contagens exatas, índices
+      // no intervalo, nenhum triângulo sem área e todo vértice usado.
+      requireRule(rules.dimension === '3d' && decodePackedTrimesh(asset) !== null, path)
   }
   for (const phase of rules.phases) {
     const path = `$.phases.${phase.id}`

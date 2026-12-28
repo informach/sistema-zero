@@ -145,12 +145,15 @@ describe('Jogo 3D · bytes do motor individual', () => {
     expect(Object.keys(GAME_3D_MULTIPLAYER_MARKERS)).toEqual(Object.keys(GAME_3D_MULTIPLAYER_HOOKS))
   })
 
-  test('a prévia Multiplayer reconhece só as variantes sem o cenário do Molda', () => {
+  test('a prévia Multiplayer reconhece as quatro variantes, com o cenário do Molda (MP-36)', () => {
     for (const variant of GAME_3D_MULTIPLAYER_VARIANTS)
       expect(gameThreeDMultiplayerRuntimeFor(gameThreeDRuntimeForVariant(variant))).toBe(
         gameThreeDMultiplayerRuntimeForVariant(variant),
       )
-    expect(gameThreeDMultiplayerRuntimeFor(gameThreeDRuntime)).toBeNull()
+    // O runtime completo (com o cenário e o Kit Plataforma) é o da criança que usa `loadScene`.
+    expect(gameThreeDMultiplayerRuntimeFor(gameThreeDRuntime)).toBe(
+      gameThreeDMultiplayerRuntimeForVariant(''),
+    )
     expect(gameThreeDMultiplayerRuntimeFor('outro motor')).toBeNull()
   })
 

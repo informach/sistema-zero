@@ -161,8 +161,8 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     }
   })
 
-  test('um mapa fora da régua (a ponte sobre a água) é recusado pelo compilador mesmo assinado', async () => {
-    // Lote D: a água entra no kernel; a ponte sobre ela ainda não (o personagem cairia na água).
+  test('MP-38: a ponte sobre a água entra na sala como malha parada do kernel', async () => {
+    // Antes (lote D) ela era recusada: a partida não tinha o tabuleiro e o personagem cairia na água.
     const bridged = {
       ...flatWorld3dMap(),
       waterLevel: 0.5,
@@ -174,21 +174,11 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
       signal(),
       { captureWorld3dCollisionMap: async () => bridged },
     )
-    expect(result).toMatchObject({ ok: false, reason: 'rules' })
-    // É recusa de regra, não do mundo grande demais: a tela não sugere tirar obstáculos.
-    expect('hint' in result).toBe(false)
-    if (result.ok || result.reason !== 'rules') throw new Error('deveria recusar pelas regras')
-    expect(result.detail).toContain('Tire a ponte perto de x 0, z 0')
-    const problem = await compileForLab(
-      await prepareEditableStudioProject(familyProject('cooperative', 'world-3d')),
-      COMMITTED_KERNEL_HASH,
-      signal(),
-      bridged,
-    ).then(
-      () => null,
-      (error: unknown) => error,
-    )
-    expect(problem).toMatchObject({ code: 'world-map' })
+    if (!result.ok) throw new Error(JSON.stringify(result))
+    const deck = result.rules.entities.filter((entity) => entity.id.startsWith('map-ponte-'))
+    expect(deck).toHaveLength(1)
+    const asset = result.rules.assets.find((item) => item.id === deck[0]!.colliders[0]!.assetId)
+    expect(asset?.kind).toBe('packed-trimesh')
   })
 
   test('lote D: a água (rasa ou funda) entra na sala; a funda leva o resgate da regra individual', async () => {
@@ -428,6 +418,26 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
       await compileSavedMultiplayerProject(broken, COMMITTED_KERNEL_HASH, signal()),
     ).toMatchObject({ ok: false, reason: 'rules' })
   })
+
+  test('MP-36: o Jogo 3D com o cenário do Molda abre a sala com o mesmo resultado do laboratório', async () => {
+    const { criarTransporteDeEnsaio } = await import('../../../testing/scene3dTransportFixture')
+    const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+    const raw = familyProject('cooperative', 'game-3d')
+    raw.assets = fonte.assets as never
+    raw.files['script.js'] += `
+const cena = SZGame3D.createScene('palco');
+SZGame3D.loadScene(cena, ${JSON.stringify(fonte.assetId)});`
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal())
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    expect(result.rules.entities.some((e) => e.id.startsWith('cenario-molda-'))).toBe(true)
+    expect(result.rules.assets.some((a) => a.kind === 'packed-trimesh')).toBe(true)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+  }, 60_000)
 
   test('a entrada de servidor carrega e compila num processo sem DOM', async () => {
     const run = Bun.spawn(

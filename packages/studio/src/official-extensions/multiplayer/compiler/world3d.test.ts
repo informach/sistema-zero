@@ -33,13 +33,12 @@ function input() {
 }
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
 
-test('fotos inválidas, sem a grade medida e a ponte sobre a água não recebem um artefato publicável', async () => {
+test('fotos inválidas e sem a grade medida não recebem um artefato publicável', async () => {
   const { field: _field, ...unmeasured } = flatWorld3dMap()
   for (const photo of [
     { ...flatWorld3dMap(), terrain: { ...flatWorld3dMap().terrain, rows: 2.5 } },
     { ...flatWorld3dMap(), terrain: { ...flatWorld3dMap().terrain, sizeX: 600 } },
     unmeasured,
-    { ...flatWorld3dMap(), waterLevel: 2, bridges: [{ x1: 0, z1: 0, x2: 10, z2: 0, w: 4 }] },
   ]) {
     const result = await compileMultiplayerProject(input(), {
       pythonParser,
@@ -47,7 +46,6 @@ test('fotos inválidas, sem a grade medida e a ponte sobre a água não recebem 
     })
     expect(result.ok).toBe(false)
     if (result.ok) throw new Error('Invalid map accepted')
-    // A ponte sobre a água leva o lugar (o quadro de 80 m); as outras, o mundo inteiro.
     expect(result.diagnostics[0]?.path).toStartWith('$.world')
   }
 })

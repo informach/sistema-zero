@@ -20,6 +20,7 @@ import {
   MultiplayerPythonParserFailure,
 } from '../compiler'
 import { isLabPythonEngine, LabProblem, labEngineDescriptor, labSupport } from './labInputs'
+import { readMoldaSceneInWorker } from './labMoldaScene'
 import { labPythonDescriptor } from './labPython'
 import type { LabCompiled } from './labSession'
 
@@ -77,6 +78,8 @@ export async function compileForLab(
         signal,
         pythonParser: watched ?? NO_PYTHON,
         ...(worldPhoto ? { captureWorld3dCollisionMap: async () => worldPhoto } : {}),
+        // MP-36: o cenário do Molda é lido num Worker (o motor dos cenários fora do editor).
+        readMoldaSceneCollision: readMoldaSceneInWorker,
       },
     )
   } catch (error) {
@@ -104,8 +107,9 @@ export async function compileForLab(
     // MP-35: a aventura que não cabe na partida diz a fase, o lugar e o que trocar.
     if (isCampaignRefusal(result.diagnostics))
       throw new LabProblem('campaign', detail, { sugestao: detail })
-    // Lote D: o cenário do Molda diz o bloco e o que trocar; o mundo recusado por outra razão
-    // (a ponte sobre a água, o cenário do Molda na foto) diz o lugar e o que mudar.
+    // Lote D e MP-36: o cenário do Molda diz o bloco e o que trocar (ou, no Jogo 3D, o que não
+    // coube e onde); o mundo recusado por outra razão (o cenário do Molda na foto) diz o lugar e o
+    // que mudar.
     if (isMoldaSceneRefusal(result.diagnostics))
       throw new LabProblem('scene', detail, { sugestao: detail })
     if (

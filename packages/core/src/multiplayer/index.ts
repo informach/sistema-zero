@@ -56,6 +56,15 @@ export {
   PACKED_HEIGHTFIELD_MAX_CHARS,
   PACKED_HEIGHTFIELD_MAX_MILLIMETRES,
 } from './packed-heightfield'
+export {
+  type DecodedTrimesh,
+  decodePackedTrimesh,
+  encodePackedTrimesh,
+  PACKED_TRIMESH_MAX_INDEX_CHARS,
+  PACKED_TRIMESH_MAX_MILLIMETRE_CHARS,
+  type PackedTrimesh,
+  packedTriangleIsFlat,
+} from './packed-trimesh'
 export type {
   NativeStudioPublicationProvenance,
   NativeStudioPublicationProvenanceReply,

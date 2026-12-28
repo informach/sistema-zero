@@ -33,6 +33,7 @@ import {
   withCampaignStages,
 } from '../adapters/game2dAdvancedCampaign'
 import { multiplayerEngineDimension } from '../engineDimension'
+import type { MoldaSceneRead, MoldaSceneReader } from '../moldaScene'
 import { type CompilerDocument, readCompilerDocument } from './document'
 import { CAMPAIGN_DECLARATION_METHODS, lowerJavaScript, MOLDA_SCENE_METHODS } from './lower-js'
 import { lowerPython } from './lower-python'
@@ -86,6 +87,11 @@ export interface CompilerServices {
     project: CompilerDocument,
     signal: AbortSignal,
   ): Promise<World3dCollisionMapExport | World3dCollisionMapResult>
+  /**
+   * O leitor da colisão do cenário do Molda (MP-36, `moldaSceneReader.ts`), entregue pelo anfitrião
+   * aprovado: direto no serviço de salas, num Worker no editor. Sem ele, o cenário é recusado.
+   */
+  readMoldaSceneCollision?: MoldaSceneReader
 }
 export type CompileResult =
   | (Extract<MultiplayerCompileResult, { ok: true }> & {
@@ -131,9 +137,9 @@ export function isCampaignRefusal(
 class CampaignProblem extends CompilerProblem {}
 
 /**
- * O cenário do Molda (lote D): o kernel ainda não tem a colisão dos cenários do Molda (malha de
- * triângulos, além dos limites do contrato v1), então o projeto que pede um cenário nos motores 3D
- * é recusado com o lugar do bloco e o que trocar. Vai no caminho `$.scene`.
+ * O cenário do Molda (lote D; MP-36, 28/12/2026): no Jogo 3D a colisão do cenário entra no kernel
+ * (`moldaScene.ts`); nos outros motores 3D o projeto que pede um cenário é recusado com o lugar do
+ * bloco e o que trocar. Vai no caminho `$.scene`.
  */
 class MoldaSceneProblem extends CompilerProblem {}
 
@@ -142,25 +148,6 @@ export function isMoldaSceneRefusal(
   diagnostics: readonly { readonly code: string; readonly path: string }[],
 ): boolean {
   return diagnostics.some((diagnostic) => diagnostic.path === '$.scene')
-}
-
-/** O que trocar no lugar do cenário, em cada motor 3D. */
-const MOLDA_SCENE_SWAP: Readonly<Record<string, string>> = Object.freeze({
-  'world-3d': 'o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza)',
-  'game-3d': 'o chão e as plataformas do próprio Jogo 3D (caixas e formas)',
-  'game-3d-advanced': 'o chão e as plataformas do próprio Jogo 3D Avançado',
-})
-
-function moldaSceneRefusal(engineId: string, calls: readonly EngineCall[]): void {
-  const swap = MOLDA_SCENE_SWAP[engineId]
-  if (!swap) return
-  const call = calls.find((item) => MOLDA_SCENE_METHODS.has(item.method))
-  if (!call) return
-  const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
-  throw new MoldaSceneProblem(
-    `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores: o jogo junto ainda não tem o chão e as paredes dos cenários do Molda. Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
-    call.location,
-  )
 }
 
 /**
@@ -347,7 +334,17 @@ export async function compileMultiplayerProject(
       sourceMap.push(...lowered.sourceMap)
       engineCalls.push(...(lowered.engineCalls ?? []))
     }
-    moldaSceneRefusal(captured.descriptor.engineId, engineCalls)
+    // O cenário do Molda (MP-36): o módulo dele só carrega quando o projeto tem um bloco de cenário.
+    const sceneModule = engineCalls.some((call) => MOLDA_SCENE_METHODS.has(call.method))
+      ? await import('../moldaScene')
+      : null
+    const sceneChoice = sceneModule?.moldaSceneOf(
+      captured.descriptor.engineId,
+      engineCalls.filter((call) => MOLDA_SCENE_METHODS.has(call.method)),
+    )
+    if (sceneChoice && 'refusal' in sceneChoice)
+      throw new MoldaSceneProblem(sceneChoice.refusal, sceneChoice.location)
+    const moldaScene = sceneChoice?.call ?? null
     const configurations = calls.filter((call) => call.method === 'configure')
     if (configurations.length !== 1 || !record(configurations[0]!.value))
       throw new CompilerProblem('Declare uma configuração Multiplayer para este jogo.')
@@ -450,6 +447,66 @@ export async function compileMultiplayerProject(
         }
       compiledRules = merged.rules
       world3dMap = merged.map
+    }
+    if (moldaScene && sceneModule) {
+      // MP-36: o chão e as paredes do cenário do Molda, lidos da cena do projeto como o jogo
+      // individual os lê, viram corpos parados do kernel.
+      const { withMoldaSceneCollision } = sceneModule
+      const reader = services.readMoldaSceneCollision
+      if (!reader)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code: 'RULES_INVALID',
+              path: '$.scene',
+              message:
+                'O cenário do Molda precisa ser lido pelo ambiente aprovado antes de jogar junto. Seu projeto foi preservado.',
+              location: moldaScene.location,
+            },
+          ],
+        }
+      const read = await awaitWithSignal(
+        () =>
+          reader(
+            structuredClone((project as { assets?: unknown }).assets),
+            moldaScene.value as string,
+            signal,
+          ),
+        signal,
+      ).catch((): MoldaSceneRead => {
+        // O leitor falhou (o Worker caiu, a cena quebrou no meio): recusa do cenário, não das regras.
+        signal.throwIfAborted()
+        return {
+          ok: false,
+          issue: {
+            code: 'SCENE_INVALID',
+            message:
+              'O cenário do Molda não pôde ser lido agora. Tente de novo; se continuar, traga o cenário do Molda de novo. Seu projeto foi preservado.',
+          },
+        }
+      })
+      signal.throwIfAborted()
+      const merged = read.ok
+        ? await withMoldaSceneCollision(compiledRules, read.collision, read.name)
+        : read
+      signal.throwIfAborted()
+      if (!merged.ok)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code:
+                merged.issue.code === 'SCENE_BUDGET_EXCEEDED'
+                  ? 'RULES_BUDGET_EXCEEDED'
+                  : 'RULES_INVALID',
+              path: '$.scene',
+              message: merged.issue.message,
+              location: moldaScene.location,
+            },
+          ],
+        }
+      compiledRules = merged.rules
     }
     let campaignLayout: CampaignKernelLayout | undefined
     const campaign =

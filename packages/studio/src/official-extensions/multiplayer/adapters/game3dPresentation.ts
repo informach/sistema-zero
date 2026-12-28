@@ -8,6 +8,7 @@
  *   quando existe, é encaixado pela maior medida da forma das regras.
  */
 import { type AdapterPresentationDescriptor, PresentationError } from '../adapter-runtime-contract'
+import { isMoldaSceneDefinition } from '../moldaSceneIds'
 
 export const GAME_3D_PRESENTATION: AdapterPresentationDescriptor = Object.freeze({
   engineId: 'game-3d',
@@ -178,6 +179,15 @@ export function game3dReplicaShapes(rules: unknown): readonly Game3dReplicaShape
   )
   return shape.entities.map((entity) => {
     const definitionId = typeof entity.id === 'string' ? entity.id : ''
+    // O cenário do Molda (MP-36): o próprio jogo o desenha com o módulo das cenas; a réplica dele
+    // não tem peça nenhuma (a malha do kernel só colide).
+    if (isMoldaSceneDefinition(definitionId))
+      return Object.freeze({
+        definitionId,
+        parts: Object.freeze([]),
+        center: [0, 0, 0],
+        size: [0, 0, 0],
+      } satisfies Game3dReplicaShape)
     const parts: Game3dReplicaPart[] = []
     for (const attachment of entity.colliders ?? []) {
       const asset = typeof attachment.assetId === 'string' ? assets.get(attachment.assetId) : null
