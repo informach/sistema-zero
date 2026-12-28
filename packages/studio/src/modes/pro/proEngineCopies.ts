@@ -212,6 +212,11 @@ export async function currentProMultiplayerInventory(): Promise<ProMultiplayerIn
       'world-3d': await currentProMultiplayerEngineCopies('world-3d'),
     },
     sdk: sdk === annotated ? [sdk, previous] : [sdk],
+    sceneLoader: [
+      await studioProDigest(
+        (await (await import('../../three/scene3dResources')).carregarModuloDeCenas3D()).script,
+      ),
+    ],
   }
 }
 

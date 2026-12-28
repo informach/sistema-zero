@@ -40,6 +40,7 @@ import {
   PRO_MULTIPLAYER_ENGINE_IDS,
   proMultiplayerCopyPaths,
 } from '../modes/pro/multiplayerDescriptor'
+import { isIntactProSceneLoader, PRO_SCENE_LOADER_PATH } from '../modes/pro/proSceneLoader'
 import { recordMultiplayerAbsence } from './multiplayerReferences'
 
 export interface MultiplayerAbsenceFinding {
@@ -497,12 +498,12 @@ function platformCopies(tree: Record<string, unknown>): Set<string> {
  * Prova que nada no projeto usa o Multiplayer. Com a prova, a retirada passa (o projeto exato que
  * foi lido fica registrado em `multiplayerReferences.ts`); sem ela, os achados dizem o lugar.
  */
-export function proveMultiplayerAbsence(
+export async function proveMultiplayerAbsence(
   project: Pick<
     Project,
     'ir' | 'blocksState' | 'files' | 'extraFiles' | 'kind' | 'tree' | 'installedExtensions'
   >,
-): MultiplayerAbsenceProof {
+): Promise<MultiplayerAbsenceProof> {
   const analysis = new Analysis()
   if (projectBlockTypes(project.blocksState).some((type) => type.startsWith('multiplayer_')))
     analysis.add('blocos', 'o projeto ainda tem blocos do Multiplayer')
@@ -510,6 +511,14 @@ export function proveMultiplayerAbsence(
   if (project.kind === 'pro') {
     const tree = (project.tree ?? {}) as Record<string, unknown>
     const skipped = platformCopies(tree)
+    // O carregador do cenário do Molda que a conversão escreve, intacto, é da plataforma.
+    const scene = tree[PRO_SCENE_LOADER_PATH] as { kind?: string; content?: unknown } | undefined
+    if (
+      scene?.kind === 'file' &&
+      typeof scene.content === 'string' &&
+      isIntactProSceneLoader(scene.content)
+    )
+      skipped.add(PRO_SCENE_LOADER_PATH)
     for (const [path, node] of Object.entries(tree)) {
       const file = node as { kind?: string; content?: unknown }
       if (file.kind !== 'file' || typeof file.content !== 'string' || skipped.has(path)) continue

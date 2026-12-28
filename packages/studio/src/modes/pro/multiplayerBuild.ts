@@ -52,6 +52,7 @@ import {
   type ProMultiplayerEngineId,
   type ProMultiplayerInspectionOptions,
 } from './multiplayerDescriptor'
+import { isIntactProSceneLoader, PRO_SCENE_LOADER_PATH } from './proSceneLoader'
 
 /** O prefixo do nome do quadro que leva os dados da participação (versão 1). */
 export const PRO_MULTIPLAYER_FRAME_NAME_PREFIX = 'sz-multiplayer-pro:1:'
@@ -80,11 +81,6 @@ export class ProMultiplayerRefusal extends Error {
 const SUPPORT_SCRIPTS = ['sz-input.js', 'sz-audio.js', 'sz-font.js'] as const
 /** Materializado dos materiais do projeto pela plataforma (nunca fica na árvore). */
 const ASSETS_SCRIPT = 'sz-assets.js'
-/**
- * O carregador do cenário do Molda que a conversão escreve antes do motor 3D (`export/fileMap.ts`,
- * movido para `src/converted` por ser módulo). É da plataforma só quando é o de hoje.
- */
-const SCENE_MODULE = 'src/converted/sz-ext/molda-cenarios.js'
 
 type HtmlNode = DefaultTreeAdapterMap['node']
 type HtmlElement = DefaultTreeAdapterMap['element']
@@ -156,11 +152,8 @@ export async function proMultiplayerPageProblem(
   const engineSrc = publicSrc(enginePath)
   const sdkSrc = publicSrc(sdkPath)
   const texts = supportTexts()
-  const sceneCopy = fileText(tree, SCENE_MODULE)
-  const sceneIntact =
-    sceneCopy !== null &&
-    sceneCopy ===
-      (await import('../../three/scene3dResources').then((m) => m.carregarModuloDeCenas3D())).script
+  const sceneCopy = fileText(tree, PRO_SCENE_LOADER_PATH)
+  const sceneIntact = sceneCopy !== null && isIntactProSceneLoader(sceneCopy)
   let engineSeen = false
   let problem: string | null = null
   const check = (element: HtmlElement): string | null => {
@@ -193,7 +186,7 @@ export async function proMultiplayerPageProblem(
     if (src === null) return 'O index.html tem um script escrito dentro dele antes do motor.'
     if (path === sdkSrc && (loading === 'module') === isModule) return null
     if (path === ASSETS_SCRIPT && !isModule) return null
-    if (path === SCENE_MODULE && isModule && loading === 'module') {
+    if (path === PRO_SCENE_LOADER_PATH && isModule && loading === 'module') {
       if (sceneIntact) return null
       return 'O carregador do cenário do Molda foi alterado e roda antes do motor.'
     }

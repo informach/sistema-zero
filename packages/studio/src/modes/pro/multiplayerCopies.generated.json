@@ -81,5 +81,6 @@
   "sdk": [
     "6dca9ff86e5b1fb51b53e5a20dede6710bf1f46025c3cfc3227bd7ebb0251a98",
     "38cca829e86e2b6fb21d2235fd3ce6ae9330185e20564b5fed273741d4d6c65e"
-  ]
+  ],
+  "sceneLoader": ["1cb78a29140f3952ce04dc34ff262434242fa85be0a936fce54a6d7d583b7a29"]
 }

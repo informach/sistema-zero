@@ -201,8 +201,8 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
       const { multiplayerAbsenceMessage, proveMultiplayerAbsence } = await import(
         '../../extensions/multiplayerAbsence'
       )
+      const message = multiplayerAbsenceMessage(await proveMultiplayerAbsence(project))
       if (projectStoreApi.getState().project !== project) return
-      const message = multiplayerAbsenceMessage(proveMultiplayerAbsence(project))
       setExampleRefusal(message)
       if (message) return
     }

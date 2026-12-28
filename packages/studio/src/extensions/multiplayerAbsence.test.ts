@@ -22,32 +22,32 @@ function ahead(script: string, index = INDEX, extra: Partial<Project> = {}): Pro
   } as Project
 }
 
-function refused(project: Project): string {
-  const proof = proveMultiplayerAbsence(project)
+async function refused(project: Project): Promise<string> {
+  const proof = await proveMultiplayerAbsence(project)
   expect(proof.ok).toBe(false)
   return multiplayerAbsenceMessage(proof) ?? ''
 }
 
 describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-02)', () => {
-  test('código manual sem o Multiplayer libera a retirada só da revisão que foi lida', () => {
+  test('código manual sem o Multiplayer libera a retirada só da revisão que foi lida', async () => {
     const project = ahead(
       'let pontos = 0\nfunction passo() { pontos += 1 }\nsetInterval(passo, 100)',
     )
     // Antes da prova, o código manual pede revisão (a recusa do MP-02).
     expect(multiplayerRemovalNeedsReview(project)).toBe(true)
-    expect(proveMultiplayerAbsence(project)).toEqual({ ok: true })
+    expect(await proveMultiplayerAbsence(project)).toEqual({ ok: true })
     expect(multiplayerRemovalNeedsReview(project)).toBe(false)
     // Uma revisão nova (outro objeto) precisa de prova nova.
     const changed = { ...project, files: { ...project.files, 'script.js': 'mp.myPlayer()' } }
     expect(multiplayerRemovalNeedsReview(changed)).toBe(true)
   })
 
-  test('a declaração da extensão escrita pelo gerador não é uso', () => {
+  test('a declaração da extensão escrita pelo gerador não é uso', async () => {
     const project = ahead('SZMultiplayer.attachRun(__szProjectRunContext);\nlet vida = 3')
-    expect(proveMultiplayerAbsence(project)).toEqual({ ok: true })
+    expect(await proveMultiplayerAbsence(project)).toEqual({ ok: true })
   })
 
-  test('cada uso ou ambiguidade recusa com o lugar, e o código fica como está', () => {
+  test('cada uso ou ambiguidade recusa com o lugar, e o código fica como está', async () => {
     const cases: Array<[string, string]> = [
       ['mp.myPlayer()', 'usa mp'],
       ['const rede = SZMultiplayer', 'usa SZMultiplayer'],
@@ -69,44 +69,50 @@ describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-
     for (const [code, reason] of cases) {
       const project = ahead(code)
       const before = structuredClone(project.files)
-      expect(refused(project)).toContain(reason)
+      expect(await refused(project)).toContain(reason)
       expect(project.files).toEqual(before)
       expect(multiplayerRemovalNeedsReview(project)).toBe(true)
     }
   })
 
-  test('o texto fixo no HTML e o this das classes não recusam', () => {
+  test('o texto fixo no HTML e o this das classes não recusam', async () => {
     const project = ahead(
       'document.body.innerHTML = "Pontos: 0"\nclass Nave { constructor() { this.mp = 3 } }\nconst self = this\nconsole.log(self)',
     )
-    expect(proveMultiplayerAbsence(project)).toEqual({ ok: true })
+    expect(await proveMultiplayerAbsence(project)).toEqual({ ok: true })
   })
 
-  test('a página também é lida: atributos de evento e scripts escritos nela', () => {
+  test('a página também é lida: atributos de evento e scripts escritos nela', async () => {
     expect(
-      refused(ahead('', INDEX.replace('<canvas', '<button onclick="mp.ready()"></button><canvas'))),
+      await refused(
+        ahead('', INDEX.replace('<canvas', '<button onclick="mp.ready()"></button><canvas')),
+      ),
     ).toContain('usa mp')
     expect(
-      refused(ahead('', INDEX.replace('</body>', '<script>SZMultiplayer.x()</script></body>'))),
+      await refused(
+        ahead('', INDEX.replace('</body>', '<script>SZMultiplayer.x()</script></body>')),
+      ),
     ).toContain('usa SZMultiplayer')
     expect(
-      refused(ahead('', INDEX.replace('<canvas', '<a href="javascript:go()">x</a><canvas'))),
+      await refused(ahead('', INDEX.replace('<canvas', '<a href="javascript:go()">x</a><canvas'))),
     ).toContain('javascript:')
   })
 
-  test('blocos do Multiplayer, nós mp: e código avançado da IR recusam', () => {
+  test('blocos do Multiplayer, nós mp: e código avançado da IR recusam', async () => {
     expect(
-      refused(
+      await refused(
         ahead('', INDEX, {
           blocksState: { blocks: { blocks: [{ type: 'multiplayer_my_player' }] } },
         }),
       ),
     ).toContain('blocos do Multiplayer')
     expect(
-      refused(ahead('', INDEX, { ir: { type: 'program', body: [{ type: 'mp:start' }] } as never })),
+      await refused(
+        ahead('', INDEX, { ir: { type: 'program', body: [{ type: 'mp:start' }] } as never }),
+      ),
     ).toContain('os blocos ainda geram o Multiplayer')
     expect(
-      refused(
+      await refused(
         ahead('', INDEX, {
           ir: {
             type: 'program',
@@ -117,14 +123,14 @@ describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-
     ).toContain('usa mp')
   })
 
-  test('fonte que não lê recusa, sem adivinhar', () => {
-    expect(refused(ahead('let = = ;'))).toContain('não pôde ser lido')
+  test('fonte que não lê recusa, sem adivinhar', async () => {
+    expect(await refused(ahead('let = = ;'))).toContain('não pôde ser lido')
   })
 
   test('no Pro, as cópias da plataforma conferidas não contam; o código da criança conta', async () => {
     const pro = (await proProject('cooperative', 'game-2d')) as unknown as Project
     // O jogo da família usa o Multiplayer no script.js.
-    expect(refused(pro)).toContain('public/script.js')
+    expect(await refused(pro)).toContain('public/script.js')
     const clean = {
       ...pro,
       tree: {
@@ -133,7 +139,7 @@ describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-
       },
     }
     expect(multiplayerRemovalNeedsReview(clean)).toBe(true)
-    expect(proveMultiplayerAbsence(clean)).toEqual({ ok: true })
+    expect(await proveMultiplayerAbsence(clean)).toEqual({ ok: true })
     expect(multiplayerRemovalNeedsReview(clean)).toBe(false)
     // A cópia do Multiplayer alterada é código do autor: ela define o global e recusa.
     const sdk = clean.tree['public/sz-ext/multiplayer.js']
@@ -145,6 +151,6 @@ describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-
         'public/sz-ext/multiplayer.js': { kind: 'file' as const, content: `${sdk.content}\n` },
       },
     }
-    expect(refused(altered)).toContain('public/sz-ext/multiplayer.js')
+    expect(await refused(altered)).toContain('public/sz-ext/multiplayer.js')
   })
 })

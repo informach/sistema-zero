@@ -63,6 +63,8 @@ export interface ProMultiplayerInventory {
   readonly engines: Readonly<Record<ProMultiplayerEngineId, ProMultiplayerEngineCopies>>
   /** O sha256 da cópia do Multiplayer que a conversão escreve (o runtime que fecha sem sala). */
   readonly sdk: readonly string[]
+  /** MP-50: o sha256 do carregador do cenário do Molda que a conversão escreve antes do motor 3D. */
+  readonly sceneLoader: readonly string[]
 }
 
 export const PRO_MULTIPLAYER_COPIES: ProMultiplayerInventory = generated
