@@ -25,6 +25,7 @@ import {
   encodePackedTrimesh,
   estimateRuleCost,
   MULTIPLAYER_LIMITS_V1 as limits,
+  type MultiplayerSourceLocation,
   type PackedTrimesh,
   type RulesArtifact,
   validateRules,
@@ -247,6 +248,62 @@ export function densestMoldaSceneCell(
         z: Math.round((best.row + 0.5) * MOLDA_SCENE_CELL),
       }
     : null
+}
+
+/** Uma chamada de cenário do código, como o compilador a guarda (`EngineCall`). */
+export interface MoldaSceneCall {
+  readonly method: string
+  readonly value: unknown
+  readonly location: MultiplayerSourceLocation
+}
+
+/** O que trocar no lugar do cenário, nos motores 3D em que ele ainda não entra na partida. */
+const MOLDA_SCENE_SWAP: Readonly<Record<string, string>> = Object.freeze({
+  'world-3d': 'o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza)',
+  'game-3d-advanced': 'o chão e as plataformas do próprio Jogo 3D Avançado',
+})
+
+/** Os motores em que o cenário do Molda entra na partida, com a colisão no kernel. */
+const MOLDA_SCENE_ENGINES: ReadonlySet<string> = new Set(['game-3d'])
+
+/**
+ * O cenário que a partida abre, entre as chamadas de cenário do código (`loadScene` e
+ * `sceneStart`): o único `loadScene` com o nome fixo do cenário, `null` quando não há cenário (um
+ * `sceneStart` sozinho não tem cenário, como no jogo individual), ou a recusa com o lugar.
+ */
+export function moldaSceneOf(
+  engineId: string,
+  scene: readonly MoldaSceneCall[],
+):
+  | { readonly call: MoldaSceneCall | null }
+  | { readonly refusal: string; readonly location: MultiplayerSourceLocation } {
+  if (!scene.length) return { call: null }
+  const swap = MOLDA_SCENE_SWAP[engineId]
+  if (swap) {
+    const call = scene[0]!
+    const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
+    return {
+      refusal: `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores neste motor (por enquanto, só no Jogo 3D). Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
+      location: call.location,
+    }
+  }
+  if (!MOLDA_SCENE_ENGINES.has(engineId)) return { call: null }
+  const loads = scene.filter((item) => item.method === 'loadScene')
+  if (!loads.length) return { call: null }
+  for (const call of loads)
+    if (typeof call.value !== 'string')
+      return {
+        refusal:
+          'Para jogar junto, o bloco de cenário precisa do cenário escolhido na lista (um nome fixo), igual para todos os jogadores. Seu projeto foi preservado.',
+        location: call.location,
+      }
+  const other = loads.find((call) => call.value !== loads[0]!.value)
+  if (other)
+    return {
+      refusal: `Para jogar junto, use um cenário do Molda só: este bloco troca "${String(loads[0]!.value)}" por "${String(other.value)}" durante o jogo, e na partida o chão é o mesmo para todos do começo ao fim. Seu projeto foi preservado.`,
+      location: other.location,
+    }
+  return { call: loads[0]! }
 }
 
 const sceneName = (name: string | null) => (name ? ` "${name}"` : '')
