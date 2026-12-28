@@ -186,6 +186,10 @@ export const recipe = z.strictObject({
         .array(z.tuple([z.number().nonnegative(), z.number().nonnegative()]))
         .min(3)
         .optional(),
+      intervalosDeAcao: z
+        .array(z.tuple([z.number().positive(), z.number().positive().max(5)]))
+        .max(24)
+        .optional(),
       silenciar: z
         .array(z.tuple([z.number().nonnegative(), z.number().positive()]))
         .min(1)

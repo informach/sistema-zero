@@ -1,6 +1,7 @@
 """Meu jogo de explorador. Desenhos da mesma bola e do mesmo rosto nas três telas."""
 
 import re
+
 import arte_cena_viva as A
 from arte_barra_estudio import caixa
 from bichinho_pinta import salvar
@@ -61,8 +62,9 @@ def abertura():
 def oficina():
     import json
     from pathlib import Path
-    from json_editorial import salvar_json
+
     from agrupar_tracos import reduzir
+    from json_editorial import salvar_json
 
     raiz = Path(__file__).resolve().parents[3]
     dados = json.loads(
@@ -201,6 +203,64 @@ def oficina():
         )
 
 
+def blocos():
+    from receita_meu_jogo import CURSO, M, posicao
+    from receita_meu_jogo import PILHA as SEQ
+
+    A.PREFIXO = "explorador-cv-pingo-"
+    for nome, medida in M.items():
+        alvo = nome.removeprefix(CURSO)
+        if alvo.startswith(
+            (
+                "pega-dois",
+                "pega-tres",
+                "pega-extra",
+                "campo-",
+                "item-heroi-9",
+                "item-meta-2",
+                "item-casas-1",
+                "pos-tres-8-7",
+                "pos-tres-8-8",
+                "pos-rolada-4",
+                "pos-rolada-6",
+                "pos-rolada-7",
+            )
+        ):
+            w, h = medida[2:]
+            A.grava(
+                "bloco-" + alvo,
+                caixa(8, 8, w + 16, h + 16, 23, "none", "#172b4d", 12)
+                + caixa(8, 8, w + 16, h + 16, 23, "none", "#ffcd39", 7),
+                w + 32,
+                h + 32,
+            )
+    for etapa, n in [("tres-7", 8), ("tres-8", 9), ("do-seu-jeito", 9)]:
+        for i, arte in enumerate(SEQ[:n]):
+            x, y = posicao(etapa, i)
+            w, h = M[CURSO + arte][2:]
+            if y + h <= 81 or y >= 883 or x + w <= 105 or x >= 762:
+                continue
+            if x < 105 or y < 81 or x + w > 762 or y + h > 883:
+                svg = (A.SAIDA / f"explorador-cv-{CURSO}{arte}.svg").read_text(
+                    encoding="utf8"
+                )
+                dx, dy = min(0, x - 105), min(0, y - 81)
+                largura, altura = min(w + dx, 762 - x), min(h + dy, 883 - y)
+                corpo = (
+                    re.sub(r"^<svg[^>]*>|</svg>$", "", svg)
+                    .replace('id="r', 'id="br')
+                    .replace("url(#r", "url(#br")
+                )
+                A.grava(
+                    f"recorte-{etapa}-{i}",
+                    A.recorte(f'<rect width="{largura}" height="{altura}"/>')
+                    + f'<g transform="translate({dx} {dy})">{corpo}</g></g>',
+                    largura,
+                    altura,
+                )
+
+
 if __name__ == "__main__":
     abertura()
     oficina()
+    blocos()
