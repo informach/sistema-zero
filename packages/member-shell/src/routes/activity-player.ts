@@ -540,11 +540,16 @@ export function createActivityPlayerRoutes(deps: {
             // Só níveis e provas da mesma faixa e matéria. Uma página pode ficar
             // vazia após a conferência das licenças e ainda ter continuação.
             for (let i = 0; i < 10; i++) {
-              const result = await call(request, '/members/activity-libraries', 'GET', undefined, {
-                relatedTo: libraryId,
-                limit: '20',
-                ...(after ? { after } : {}),
-              })
+              const result = await readMap(
+                deps.gateway,
+                request.signal,
+                '/members/activity-libraries',
+                {
+                  relatedTo: libraryId,
+                  limit: '20',
+                  ...(after ? { after } : {}),
+                },
+              )
               if (result.status >= 400) return upstreamError(result)
               const pagina = LearnerLibraryPageSchema.safeParse(result.body)
               if (!pagina.success) return UNAVAILABLE()
