@@ -69,6 +69,16 @@ await runKidsComponentBrowser(
       assert.ok(!medida.texto.includes('—'), `${nome}: travessão na tela`)
       await foto(nome)
     }
+    const conferirEntrar = async (completo) => {
+      const entrar = page.getByRole('button', { name: 'Entrar', exact: true })
+      await entrar.waitFor()
+      assert.equal(await entrar.isEnabled(), completo)
+      const estilo = await entrar.evaluate((el) => {
+        const css = getComputedStyle(el)
+        return [css.opacity, css.backgroundColor, css.color]
+      })
+      assert.deepEqual(estilo, [completo ? '1' : '0.55', 'rgb(27, 92, 243)', 'rgb(255, 255, 255)'])
+    }
     const abrir = async (tela, largura) => {
       await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
       await page.goto(`${origin}/?tela=${tela}`)
@@ -146,7 +156,7 @@ await runKidsComponentBrowser(
       await abrir('quem', largura)
       await page.getByRole('button', { name: /Lia/ }).click()
       for (const tecla of ['1', '2', '3']) await page.getByRole('button', { name: tecla }).click()
-      assert.equal(await page.getByRole('button', { name: 'Entrar' }).isDisabled(), true)
+      await conferirEntrar(false)
       const voltar = page.getByRole('button', { name: 'Voltar', exact: true })
       const ajuda = page.getByRole('link', { name: 'Preciso de ajuda', exact: true })
       for (const acao of [voltar, ajuda]) {
@@ -158,6 +168,7 @@ await runKidsComponentBrowser(
       }
       await conferir(`numero-${largura}`)
       await page.keyboard.press('4')
+      await conferirEntrar(true)
       await page.getByRole('button', { name: 'Entrar' }).click()
       await page.getByRole('heading', { name: 'Não foi esse número.' }).waitFor()
       await conferir(`numero-errado-${largura}`)
@@ -176,7 +187,9 @@ await runKidsComponentBrowser(
 
       // O código colado com o hífen: o erro fica nas casas e o que foi digitado não se perde.
       await abrir('codigo', largura)
+      await conferirEntrar(false)
       await page.getByRole('textbox', { name: 'Código de acesso' }).fill('abcde-fghjk')
+      await conferirEntrar(true)
       await conferir(`codigo-cheio-${largura}`)
       await page.getByRole('button', { name: 'Entrar' }).click()
       await page.getByRole('heading', { name: 'Esse código não abriu.' }).waitFor()
