@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Compras na feira",
+        "title": "Laboratório 1 · Compras na feira",
         "description": "Comparar o total das compras, com frete e desconto, e conferir um pagamento por Pix.",
         "objectives": [
           {
@@ -589,9 +589,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · A meta da equipe",
+        "title": "Laboratório 2 · A meta da equipe",
         "description": "Guardar um pouco por semana, planejar um gasto e ver os juros crescerem.",
         "objectives": [
           {
@@ -1049,9 +1049,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Acompanhe o mercado",
+        "title": "Laboratório 3 · Acompanhe o mercado",
         "description": "Ler taxas no jornal e acompanhar a compra e a venda de uma ação de treino.",
         "objectives": [
           {

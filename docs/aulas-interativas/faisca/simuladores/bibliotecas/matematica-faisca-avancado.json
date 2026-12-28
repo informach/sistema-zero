@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "fa.lab.1.2.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · O canteiro",
+        "title": "Laboratório 1 · O canteiro",
         "description": "Plantar flores em um canteiro de quadrados e contar o que foi plantado ou ficou vazio.",
         "objectives": [
           {
@@ -491,9 +491,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "fa.lab.1.2.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Quente ou frio?",
+        "title": "Laboratório 2 · Quente ou frio?",
         "description": "Ler o tempo pelo desenho e pelo termômetro, e olhar os dias em ordem.",
         "objectives": [
           {
@@ -989,9 +989,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "fa.lab.1.2.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · A fruta preferida",
+        "title": "Laboratório 3 · A fruta preferida",
         "description": "Ver o que cada amigo escolheu, juntar as escolhas em filas e comparar as quantidades.",
         "objectives": [
           {

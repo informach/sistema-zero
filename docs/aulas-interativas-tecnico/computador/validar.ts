@@ -25,7 +25,10 @@ const diz = (onde: string, oque: string) => problemas.push(`${onde}: ${oque}`)
 /** Uma resposta como número ou como a frase que aparece na opção. */
 const mesmaResposta = (conta: number | string, resposta: string) => {
   if (typeof conta === 'string') return conta === resposta
-  const n = String(Math.round(conta * 100) / 100).replace('.', ',')
+  // O sinal de menos da tela é o tipográfico, como nos termômetros.
+  const n = String(Math.round(conta * 100) / 100)
+    .replace('.', ',')
+    .replace('-', '−')
   return (
     [n, reais(conta), `${n} graus`, `${n}%`, `${n} vezes`].includes(resposta) ||
     new RegExp(`^(R\\$ )?${n}( |$)`).test(resposta)

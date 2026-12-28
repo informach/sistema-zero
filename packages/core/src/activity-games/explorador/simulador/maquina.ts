@@ -88,6 +88,12 @@ const EDITOR: Partial<Record<VirtualFile['kind'], AppDoComputador>> = {
   slides: 'Slides',
   tabela: 'Planilha',
 }
+/**
+ * O texto que se abre só para ler: a missão pede para escrever em partes, e este não tem os começos.
+ * O Texto o mostra em cima da folha, e o que a criança escreve continua lá.
+ */
+export const soParaLer = (c: Pick<SimConfig, 'write'>, f: Pick<VirtualFile, 'kind' | 'body'>) =>
+  f.kind === 'texto' && !!c.write?.lines?.[0] && !f.body.startsWith(c.write.lines[0])
 const FORA = 'Essa ação não está disponível. Confira o nome e o destino.'
 const inteiroAte = (v: string, max: number, min = 0) =>
   /^\d{1,6}$/.test(v) && Number(v) >= min && Number(v) <= max
@@ -175,11 +181,12 @@ function acoesDe(c: SimConfig, s: Machine) {
       v.abertoDe = a.origin
       v[`abriu:${a.origin}`] = 'sim'
       const editor = a.kind === 'imagem' ? undefined : EDITOR[a.kind]
-      if (editor && editor !== 'Planilha') {
+      // Quem escreve em partes abre outro texto para ler: ele não ocupa a folha dela.
+      if (editor && editor !== 'Planilha' && !soParaLer(c, a)) {
         v[`nomeEditor:${editor}`] = a.name
         v[`rascunho:${editor}`] = a.body
       }
-      if (a.kind === 'texto') v.formato = v[`formato:${a.name}`] ?? 'normal'
+      if (a.kind === 'texto' && !soParaLer(c, a)) v.formato = v[`formato:${a.name}`] ?? 'normal'
       if (a.kind === 'projeto') v.editavel = a.name
       if (v.net === 'off') {
         v.offline = a.body

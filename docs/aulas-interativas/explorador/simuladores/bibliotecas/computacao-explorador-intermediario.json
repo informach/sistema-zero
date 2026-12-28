@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ex.lab.0.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Onde está meu desenho?",
+        "title": "Laboratório 1 · Onde está meu desenho?",
         "description": "Dar nomes que ajudam, copiar entre o computador e a Nuvem e trazer de volta da Lixeira.",
         "objectives": [
           {
@@ -573,9 +573,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ex.lab.0.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Procure no mural",
+        "title": "Laboratório 2 · Procure no mural",
         "description": "Escolher a palavra da busca, ver quem escreveu e quando, e separar notícia de anúncio.",
         "objectives": [
           {
@@ -1168,9 +1168,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ex.lab.0.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Dois cartazes",
+        "title": "Laboratório 3 · Dois cartazes",
         "description": "Contar uma ideia com desenho, texto e cartazes, e mandar para a turma.",
         "objectives": [
           {

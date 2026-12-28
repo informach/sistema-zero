@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ex.lab.1.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Um jardim na malha",
+        "title": "Laboratório 1 · Um jardim na malha",
         "description": "Montar jardins na malha, contar linhas iguais, dobrar, repartir e medir a volta.",
         "objectives": [
           {
@@ -519,9 +519,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ex.lab.1.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · O tempo da semana",
+        "title": "Laboratório 2 · O tempo da semana",
         "description": "Contar dias da semana, comparar temperaturas e ler o tempo em uma tabela.",
         "objectives": [
           {
@@ -1040,9 +1040,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ex.lab.1.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · O lanche da turma",
+        "title": "Laboratório 3 · O lanche da turma",
         "description": "Juntar as escolhas da turma, pôr na tabela e ler o gráfico de barras.",
         "objectives": [
           {

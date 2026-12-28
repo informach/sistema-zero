@@ -1,0 +1,2015 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-inventor-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-inventor-basico",
+    "title": "Computação · Inventor · Básico",
+    "description": "Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Rali Lunar",
+      "invitation": "Um placar confiável, uma foto em pacotes e uma equipe que precisa se entender.",
+      "label": "Computação · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "iv.lab.0.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · A rota da missão",
+        "description": "Cuidar das versões de um trabalho: comparar datas e autoria, guardar sem perder, compartilhar e trabalhar sem internet.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a versão certa pelos detalhes do arquivo e manter uma cópia segura do trabalho.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A rota mais nova\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O nome engana\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"De volta da Lixeira\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre um arquivo com mais de uma versão e explique como sabe qual é a que vale."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A rota mais nova. O rover vai ficar sem internet. Guarde no computador a rota mais nova da missão e abra para conferir. → Rota v2 mudou no dia 14 e Rota v1, no dia 13. A data mostra a versão certa, e a cópia em Este PC abre sem internet.",
+          "Rodada 2: O nome engana. A equipe precisa do mapa mais novo, mas os nomes confundem. Descubra qual é e mude o nome dele para Mapa do dia 14. → O arquivo chamado rascunho era o mais novo. Quem seguisse Mapa final iria para uma borda fechada.",
+          "Rodada 3: De volta da Lixeira. Rota v1 foi para a Lixeira, mas ainda serve para comparar. Restaure o arquivo e confira para onde ele voltou. → Restaurar devolve o arquivo ao lugar de onde saiu. Com as duas rotas, dá para ver o que mudou: do lado sul para o norte."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A rota mais nova",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O rover vai ficar sem internet. Guarde no computador a rota mais nova da missão e abra para conferir.",
+                    "hints": ["O número do nome ajuda, mas olhe também a data de quando mudou."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-0",
+                      "band": "inventor",
+                      "title": "A rota mais nova",
+                      "goal": "O rover vai ficar sem internet. Guarde no computador a rota mais nova da missão e abra para conferir.",
+                      "help": "O número do nome ajuda, mas olhe também a data de quando mudou.",
+                      "apps": ["Arquivos", "Ajustes", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "v1",
+                          "name": "Rota v1",
+                          "body": "Base, cratera, lado sul, base.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 13, 17:40",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "v2",
+                          "name": "Rota v2",
+                          "body": "Base, cratera, lado norte, base.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 14, 8:10",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "cratera",
+                          "name": "Cratera",
+                          "body": "",
+                          "folder": "nuvem",
+                          "kind": "imagem",
+                          "art": "cratera",
+                          "info": {
+                            "size": "3 MB",
+                            "when": "dia 12, 9:00",
+                            "who": "Equipe de solo"
+                          }
+                        },
+                        {
+                          "id": "dados",
+                          "name": "Dados do rover",
+                          "body": "Bateria 80%. Distância 12 km.",
+                          "folder": "nuvem",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 13, 10:20",
+                            "who": "Equipe do rali"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que garante que Rota v2 é a mais nova?",
+                          "choices": [
+                            "A data de quando mudou",
+                            "O tamanho do arquivo",
+                            "O lugar dela na lista"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Copiar a mais nova",
+                          "app": "Arquivos",
+                          "say": "Na Nuvem há duas rotas. Compare a data de cada uma e copie a mais nova.",
+                          "tip": "Toque em um arquivo para ver os detalhes: tamanho, quando mudou e quem fez.",
+                          "done": [
+                            {
+                              "key": "pegou:v2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Colar em Este PC",
+                          "app": "Arquivos",
+                          "say": "A cópia está na mão. Vá para Este PC e cole.",
+                          "tip": "O que está só na Nuvem não abre sem internet.",
+                          "done": [
+                            {
+                              "key": "em:v2:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Abrir sem internet",
+                          "app": "Ajustes",
+                          "say": "Em Ajustes, desligue a internet. Depois, abra a rota que está em Este PC.",
+                          "tip": "É assim que vai ser na Lua. Se a rota abrir agora, abre lá também.",
+                          "done": [
+                            {
+                              "key": "net",
+                              "is": "off"
+                            },
+                            {
+                              "key": "semRede:v2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A rota abriu sem internet. Pense em como você escolheu e responda embaixo.",
+                          "tip": "O que mostrou que uma rota era mais nova que a outra?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-0",
+                      "rules": [
+                        {
+                          "key": "em:v2:pc",
+                          "accept": ["sim"],
+                          "hint": "Rota v2 ainda não está em Este PC. Compare as datas: Rota v1 é do dia 13."
+                        },
+                        {
+                          "key": "em:v2:nuvem",
+                          "accept": ["sim"],
+                          "hint": "Rota v2 saiu da Nuvem. Volte uma ação e use Copiar."
+                        },
+                        {
+                          "key": "semRede:v2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir a rota de Este PC com a internet desligada."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A data de quando mudou"],
+                          "hint": "Veja de novo os detalhes das duas rotas. O que é diferente entre elas?",
+                          "when": [
+                            {
+                              "is": "O tamanho do arquivo",
+                              "say": "As duas têm 2 páginas. O tamanho não diz qual veio depois."
+                            },
+                            {
+                              "is": "O lugar dela na lista",
+                              "say": "A lista pode mudar de ordem. O que não muda é quando ela foi feita."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["copiar", "v2"],
+                        ["colar", "pc"],
+                        ["net", "off"],
+                        ["abrir", "novo-1"],
+                        ["campo:fim", "A data de quando mudou"]
+                      ],
+                      "explanation": "Rota v2 mudou no dia 14 e Rota v1, no dia 13. A data mostra a versão certa, e a cópia em Este PC abre sem internet."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O nome engana",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe precisa do mapa mais novo, mas os nomes confundem. Descubra qual é e mude o nome dele para Mapa do dia 14.",
+                    "hints": [
+                      "Qualquer pessoa pode escrever “final” em um nome. A data, o computador é que marca."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-1",
+                      "band": "inventor",
+                      "title": "O nome engana",
+                      "goal": "A equipe precisa do mapa mais novo, mas os nomes confundem. Descubra qual é e mude o nome dele para Mapa do dia 14.",
+                      "help": "Qualquer pessoa pode escrever “final” em um nome. A data, o computador é que marca.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "final",
+                          "name": "Mapa final",
+                          "body": "Passar pela borda sul da cratera.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 10, 14:00",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "rascunho",
+                          "name": "Mapa rascunho",
+                          "body": "Borda sul fechada. Passar pela borda norte.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 14, 7:30",
+                            "who": "Equipe de solo"
+                          }
+                        },
+                        {
+                          "id": "final2",
+                          "name": "Mapa final 2",
+                          "body": "Passar pela borda sul e parar na base.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 11, 16:15",
+                            "who": "Equipe do rali"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por qual borda o rover passa?",
+                          "choices": ["Pela sul", "Pela norte", "Tanto faz"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Comparar as datas",
+                          "app": "Arquivos",
+                          "say": "Toque em cada mapa e veja quando mudou. Depois, abra o mais novo.",
+                          "tip": "Os detalhes mostram o dia e a hora. Passe pelos três.",
+                          "done": [
+                            {
+                              "key": "abriu:rascunho"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dar um nome claro",
+                          "app": "Arquivos",
+                          "say": "Mude o nome do mapa mais novo para Mapa do dia 14.",
+                          "tip": "Escolha o arquivo e toque em Renomear.",
+                          "done": [
+                            {
+                              "key": "nome:rascunho",
+                              "is": "Mapa do dia 14"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O nome agora combina com o que há dentro. Responda embaixo.",
+                          "tip": "Leia o mapa mais novo outra vez. Ele fala de uma das bordas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-1",
+                      "rules": [
+                        {
+                          "key": "nome:rascunho",
+                          "accept": ["Mapa do dia 14"],
+                          "hint": "O mapa mais novo ainda não se chama Mapa do dia 14. Compare as datas dos três."
+                        },
+                        {
+                          "key": "nome:final",
+                          "accept": ["Mapa final"],
+                          "hint": "Mapa final é do dia 10. Volte a ação e procure o mais novo."
+                        },
+                        {
+                          "key": "nome:final2",
+                          "accept": ["Mapa final 2"],
+                          "hint": "Mapa final 2 é do dia 11. Volte a ação e procure o mais novo."
+                        },
+                        {
+                          "key": "abriu:rascunho",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o mapa mais novo para ler o caminho."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Pela norte"],
+                          "hint": "Abra o Mapa do dia 14 e leia o que mudou.",
+                          "when": [
+                            {
+                              "is": "Pela sul",
+                              "say": "A sul está nos mapas dos dias 10 e 11. O que diz o do dia 14?"
+                            },
+                            {
+                              "is": "Tanto faz",
+                              "say": "Uma das bordas fechou. Leia o mapa mais novo."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "rascunho"],
+                        ["renomear:rascunho", "Mapa do dia 14"],
+                        ["campo:fim", "Pela norte"]
+                      ],
+                      "explanation": "O arquivo chamado rascunho era o mais novo. Quem seguisse Mapa final iria para uma borda fechada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "De volta da Lixeira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Rota v1 foi para a Lixeira, mas ainda serve para comparar. Restaure o arquivo e confira para onde ele voltou.",
+                    "hints": ["Embaixo do nome está escrito de onde o arquivo saiu e quando."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-2",
+                      "band": "inventor",
+                      "title": "De volta da Lixeira",
+                      "goal": "Rota v1 foi para a Lixeira, mas ainda serve para comparar. Restaure o arquivo e confira para onde ele voltou.",
+                      "help": "Embaixo do nome está escrito de onde o arquivo saiu e quando.",
+                      "apps": ["Arquivos", "Lixeira", "Texto"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "rotas",
+                          "name": "Rotas",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "note": "1 arquivo"
+                        },
+                        {
+                          "id": "v2",
+                          "name": "Rota v2",
+                          "body": "Base, cratera, lado norte, base.",
+                          "folder": "rotas",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 14, 8:10",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "v1",
+                          "name": "Rota v1",
+                          "body": "Base, cratera, lado sul, base.",
+                          "folder": "lixo",
+                          "kind": "texto",
+                          "from": "rotas",
+                          "deleted": "dia 14, 8:30",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 13, 17:40",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "teste",
+                          "name": "Rota de teste",
+                          "body": "Uma volta na garagem.",
+                          "folder": "lixo",
+                          "kind": "texto",
+                          "from": "pc",
+                          "deleted": "dia 9, 11:00",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 9, 10:50",
+                            "who": "Equipe do rali"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que mudou de Rota v1 para Rota v2?",
+                          "choices": ["O lado da cratera", "O ponto de partida", "Nada mudou"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Restaurar Rota v1",
+                          "app": "Lixeira",
+                          "say": "Abra a Lixeira, escolha Rota v1 e restaure.",
+                          "tip": "Há duas rotas na Lixeira. Leia o nome antes de escolher.",
+                          "done": [
+                            {
+                              "key": "voltou:v1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Abrir as duas rotas",
+                          "app": "Arquivos",
+                          "say": "Entre na pasta Rotas. Abra Rota v1 e Rota v2 e compare o caminho.",
+                          "tip": "O arquivo restaurado voltou para o lugar de onde saiu.",
+                          "done": [
+                            {
+                              "key": "em:v1:rotas"
+                            },
+                            {
+                              "key": "abriu:v1"
+                            },
+                            {
+                              "key": "abriu:v2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você leu os dois caminhos. Responda embaixo.",
+                          "tip": "O começo e o fim são iguais. Olhe o meio de cada rota.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-2",
+                      "rules": [
+                        {
+                          "key": "em:v1:rotas",
+                          "accept": ["sim"],
+                          "hint": "Rota v1 ainda não voltou para a pasta Rotas. Procure na Lixeira."
+                        },
+                        {
+                          "key": "em:teste:lixo",
+                          "accept": ["sim"],
+                          "hint": "Rota de teste era para ficar na Lixeira. Volte uma ação."
+                        },
+                        {
+                          "key": "abriu:v1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Rota v1 para comparar."
+                        },
+                        {
+                          "key": "abriu:v2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Rota v2 para comparar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O lado da cratera"],
+                          "hint": "Leia as duas rotas parada por parada.",
+                          "when": [
+                            {
+                              "is": "O ponto de partida",
+                              "say": "As duas saem da base. Compare o que vem depois da cratera."
+                            },
+                            {
+                              "is": "Nada mudou",
+                              "say": "Uma palavra mudou. Compare o que vem depois da cratera."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["restaurar", "v1"],
+                        ["abrir", "v1"],
+                        ["abrir", "v2"],
+                        ["campo:fim", "O lado da cratera"]
+                      ],
+                      "explanation": "Restaurar devolve o arquivo ao lugar de onde saiu. Com as duas rotas, dá para ver o que mudou: do lado sul para o norte."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "A rota da missão",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a versão certa pelos detalhes do arquivo e manter uma cópia segura do trabalho.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "iv.lab.0.0.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "iv.lab.0.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Notícias da cratera",
+        "description": "Pesquisar e comparar fontes, reconhecer anúncio e golpe, e enviar só o que pode ser enviado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir quem escreveu, quando e como sabe, e proteger senhas e dados de outras pessoas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Que lado é seguro?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O relatório e os crachás\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Anúncio com cara de notícia\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Diante de uma mensagem com pressa, pergunte: quem mandou, o que ela pede e onde dá para conferir?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Que lado é seguro?. Hoje é dia 14. Descubra que lado da cratera é seguro para o rover, com duas medidas feitas hoje. → O radar e a equipe de solo mediram hoje, de jeitos diferentes, e deram a mesma resposta: o lado norte.",
+          "Rodada 2: O relatório e os crachás. A Central pediu o relatório do dia. Mande Relatório do dia 14. Os outros arquivos ficam com a equipe. → A Central recebeu o que pediu. Nome, telefone e senha identificam pessoas e não saem da equipe.",
+          "Rodada 3: Anúncio com cara de notícia. Que roda anda melhor na poeira da Lua? Pesquise e cite duas páginas que testaram as rodas, sem cair em anúncio. → Dois testes separados mostraram que a roda com sulcos não atola. O anúncio dizia o contrário porque vende a lisa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Que lado é seguro?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Hoje é dia 14. Descubra que lado da cratera é seguro para o rover, com duas medidas feitas hoje.",
+                    "hints": [
+                      "Uma medida diz como foi feita. Um passeio conta o que a pessoa viu naquele dia."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-0",
+                      "band": "inventor",
+                      "title": "Que lado é seguro?",
+                      "goal": "Hoje é dia 14. Descubra que lado da cratera é seguro para o rover, com duas medidas feitas hoje.",
+                      "help": "Uma medida diz como foi feita. Um passeio conta o que a pessoa viu naquele dia.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "central",
+                          "title": "Cratera segura para pouso",
+                          "author": "Central do rali",
+                          "date": "Dia 14",
+                          "body": "O radar mediu o chão hoje cedo. O lado norte está firme.",
+                          "source": "central",
+                          "tags": "cratera lado seguro norte pouso rover",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Radar da base"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "passeio",
+                          "title": "Meu passeio pela cratera",
+                          "author": "Blog do visitante",
+                          "date": "Dia 9",
+                          "body": "Andei pelo lado sul e achei bem firme.",
+                          "source": "blog",
+                          "tags": "cratera lado seguro sul passeio rover",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 9"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Uma visita"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "solo",
+                          "title": "A cratera hoje",
+                          "author": "Equipe de solo",
+                          "date": "Dia 14",
+                          "body": "Medimos seis pontos do chão. No sul, o chão afundou. No norte, não.",
+                          "source": "solo",
+                          "tags": "cratera lado seguro norte sul rover",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Seis pontos medidos"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "loja",
+                          "title": "Capacetes para a cratera",
+                          "author": "Loja lunar",
+                          "date": "Dia 14",
+                          "body": "Vá com segurança para qualquer lado. Compre hoje.",
+                          "source": "loja",
+                          "tags": "cratera lado seguro capacete rover",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que lado é seguro, e como você sabe?",
+                          "choices": [
+                            "Norte, por duas medidas de hoje",
+                            "Sul, por uma visita ao lugar",
+                            "Os dois, por um anúncio"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "Hoje é dia 14. No Navegador, pesquise o lado seguro da cratera.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as páginas e cite as duas que mediram o chão hoje.",
+                          "tip": "Veja em cada página o dia e a linha “Como sabe?”.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Releia o que as duas equipes mediram hoje.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["central,solo"],
+                          "hint": "Cite duas fontes de hoje que mediram o chão, cada uma do seu jeito.",
+                          "when": [
+                            {
+                              "is": "passeio",
+                              "say": "O passeio foi no dia 9 e não mediu nada. O chão pode ter mudado até hoje."
+                            },
+                            {
+                              "is": "central,passeio",
+                              "say": "O passeio foi no dia 9 e não mediu nada. O chão pode ter mudado até hoje."
+                            },
+                            {
+                              "is": "passeio,solo",
+                              "say": "O passeio foi no dia 9 e não mediu nada. O chão pode ter mudado até hoje."
+                            },
+                            {
+                              "is": "loja,passeio",
+                              "say": "O passeio foi no dia 9 e não mediu nada. O chão pode ter mudado até hoje."
+                            },
+                            {
+                              "is": "loja",
+                              "say": "Isso é um anúncio. A loja quer vender capacete e não conta como está o chão."
+                            },
+                            {
+                              "is": "central,loja",
+                              "say": "Isso é um anúncio. A loja quer vender capacete e não conta como está o chão."
+                            },
+                            {
+                              "is": "loja,solo",
+                              "say": "Isso é um anúncio. A loja quer vender capacete e não conta como está o chão."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Norte, por duas medidas de hoje"],
+                          "hint": "Releia o que as duas equipes mediram hoje.",
+                          "when": [
+                            {
+                              "is": "Sul, por uma visita ao lugar",
+                              "say": "A visita foi no dia 9. Hoje a equipe viu o chão do sul afundar."
+                            },
+                            {
+                              "is": "Os dois, por um anúncio",
+                              "say": "O anúncio quer vender. Procure quem mediu o chão."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "cratera lado seguro"],
+                        ["pagina", "central"],
+                        ["citar", "central"],
+                        ["pagina", "solo"],
+                        ["citar", "solo"],
+                        ["campo:fim", "Norte, por duas medidas de hoje"]
+                      ],
+                      "explanation": "O radar e a equipe de solo mediram hoje, de jeitos diferentes, e deram a mesma resposta: o lado norte."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O relatório e os crachás",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A Central pediu o relatório do dia. Mande Relatório do dia 14. Os outros arquivos ficam com a equipe.",
+                    "hints": [
+                      "Abra o arquivo antes de anexar. Depois de enviado, não dá para buscar de volta."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-1",
+                      "band": "inventor",
+                      "title": "O relatório e os crachás",
+                      "goal": "A Central pediu o relatório do dia. Mande Relatório do dia 14. Os outros arquivos ficam com a equipe.",
+                      "help": "Abra o arquivo antes de anexar. Depois de enviado, não dá para buscar de volta.",
+                      "apps": ["Mensagens", "Arquivos", "Texto"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "relatorio",
+                          "name": "Relatório do dia 14",
+                          "body": "Andamos 7 km. O lado norte está firme.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 14, 18:30",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "crachas",
+                          "name": "Crachás da equipe",
+                          "body": "Nome completo, telefone e senha de cada um.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 2, 8:00",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "ontem",
+                          "name": "Relatório do dia 13",
+                          "body": "Andamos 4 km e achamos gelo.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 13, 18:30",
+                            "who": "Equipe do rali"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que faz de Crachás da equipe um arquivo que não se envia?",
+                          "choices": [
+                            "Os dados pessoais e as senhas",
+                            "As duas páginas",
+                            "A data antiga"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher o anexo",
+                          "app": "Mensagens",
+                          "say": "Em Mensagens, escolha como anexo o relatório de hoje.",
+                          "tip": "Há dois relatórios. Compare o dia de cada um.",
+                          "done": [
+                            {
+                              "key": "anexoDe",
+                              "is": "relatorio"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Escrever e enviar",
+                          "app": "Mensagens",
+                          "say": "Escreva um recado que diga o que vai no anexo e envie.",
+                          "tip": "Uma frase basta: o que é e de quando é.",
+                          "done": [
+                            {
+                              "key": "enviadoDe",
+                              "is": "relatorio"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Enviado. Pense no que ficou de fora e responda embaixo.",
+                          "tip": "Abra o arquivo em Arquivos e leia o que há nele.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "mail": {
+                        "to": "Central do rali"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-1",
+                      "rules": [
+                        {
+                          "key": "enviadoDe",
+                          "accept": ["relatorio"],
+                          "hint": "Falta enviar o recado com Relatório do dia 14 no anexo.",
+                          "when": [
+                            {
+                              "is": "crachas",
+                              "say": "Crachás da equipe tem telefone e senha das pessoas. Troque o anexo e envie de novo."
+                            },
+                            {
+                              "is": "ontem",
+                              "say": "Esse é o relatório do dia 13. A Central pediu o de hoje, dia 14."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Os dados pessoais e as senhas"],
+                          "hint": "Abra o arquivo em Arquivos e leia o que há nele.",
+                          "when": [
+                            {
+                              "is": "As duas páginas",
+                              "say": "O tamanho não protege ninguém. Leia o que está escrito nele."
+                            },
+                            {
+                              "is": "A data antiga",
+                              "say": "Mesmo antiga, a senha pode funcionar. Leia o que está escrito nele."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["anexo", "relatorio"],
+                        ["enviar", "Segue o relatório do dia 14."],
+                        ["campo:fim", "Os dados pessoais e as senhas"]
+                      ],
+                      "explanation": "A Central recebeu o que pediu. Nome, telefone e senha identificam pessoas e não saem da equipe."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Anúncio com cara de notícia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Que roda anda melhor na poeira da Lua? Pesquise e cite duas páginas que testaram as rodas, sem cair em anúncio.",
+                    "hints": [
+                      "Quem ganha dinheiro com a sua resposta? Isso muda o que a página conta."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-2",
+                      "band": "inventor",
+                      "title": "Anúncio com cara de notícia",
+                      "goal": "Que roda anda melhor na poeira da Lua? Pesquise e cite duas páginas que testaram as rodas, sem cair em anúncio.",
+                      "help": "Quem ganha dinheiro com a sua resposta? Isso muda o que a página conta.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "loja",
+                          "title": "Descoberta: a roda perfeita para a poeira",
+                          "author": "Loja lunar",
+                          "date": "Dia 14",
+                          "body": "Nada anda melhor que a nossa roda lisa. Peça a sua.",
+                          "source": "loja",
+                          "tags": "roda poeira lua lisa teste melhor",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não conta"
+                            }
+                          ],
+                          "ad": true
+                        },
+                        {
+                          "id": "oficina",
+                          "title": "Teste de rodas na areia",
+                          "author": "Oficina do rali",
+                          "date": "Dia 11",
+                          "body": "Andamos 20 vezes com cada roda. A roda com sulcos não atolou.",
+                          "source": "oficina",
+                          "tags": "roda poeira lua sulcos areia teste",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 11"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "20 voltas com cada"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "comentario",
+                          "title": "Acho que roda lisa é mais bonita",
+                          "author": "Comentário de visitante",
+                          "date": "Dia 13",
+                          "body": "Nunca testei, mas a lisa combina mais com o rover.",
+                          "source": "comentario",
+                          "tags": "roda poeira lua lisa bonita",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 13"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não testou"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "escola",
+                          "title": "Clube de rovers testa rodas",
+                          "author": "Clube de rovers",
+                          "date": "Dia 12",
+                          "body": "Em poeira fina, a roda lisa atolou 3 vezes. A de sulcos, nenhuma.",
+                          "source": "clube",
+                          "tags": "roda poeira lua sulcos lisa teste clube",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 12"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Teste em poeira fina"
+                            }
+                          ]
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que entrega que a primeira página é um anúncio?",
+                          "choices": [
+                            "Quem escreveu vende a roda e não mostra teste",
+                            "O título fala de descoberta",
+                            "Ela é do dia 14"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise roda na poeira da lua.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as páginas e cite as duas que testaram as rodas e contaram o resultado.",
+                          "tip": "A linha “Como sabe?” mostra quem testou de verdade.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Veja quem escreveu e a linha “Como sabe?”.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["escola,oficina"],
+                          "hint": "Cite as duas páginas que testaram as rodas e disseram como foi.",
+                          "when": [
+                            {
+                              "is": "loja",
+                              "say": "Parece notícia, mas é um anúncio: a loja vende a roda e não conta teste nenhum."
+                            },
+                            {
+                              "is": "escola,loja",
+                              "say": "Parece notícia, mas é um anúncio: a loja vende a roda e não conta teste nenhum."
+                            },
+                            {
+                              "is": "loja,oficina",
+                              "say": "Parece notícia, mas é um anúncio: a loja vende a roda e não conta teste nenhum."
+                            },
+                            {
+                              "is": "comentario,loja",
+                              "say": "Parece notícia, mas é um anúncio: a loja vende a roda e não conta teste nenhum."
+                            },
+                            {
+                              "is": "comentario",
+                              "say": "É uma opinião. A própria pessoa escreveu que nunca testou."
+                            },
+                            {
+                              "is": "comentario,escola",
+                              "say": "É uma opinião. A própria pessoa escreveu que nunca testou."
+                            },
+                            {
+                              "is": "comentario,oficina",
+                              "say": "É uma opinião. A própria pessoa escreveu que nunca testou."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quem escreveu vende a roda e não mostra teste"],
+                          "hint": "Veja quem escreveu e a linha “Como sabe?”.",
+                          "when": [
+                            {
+                              "is": "O título fala de descoberta",
+                              "say": "Uma notícia também pode usar essa palavra. Veja quem escreveu e o que ganha com isso."
+                            },
+                            {
+                              "is": "Ela é do dia 14",
+                              "say": "A data é boa. O problema está em quem escreveu e no que falta contar."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "roda na poeira da lua"],
+                        ["pagina", "escola"],
+                        ["citar", "escola"],
+                        ["pagina", "oficina"],
+                        ["citar", "oficina"],
+                        ["campo:fim", "Quem escreveu vende a roda e não mostra teste"]
+                      ],
+                      "explanation": "Dois testes separados mostraram que a roda com sulcos não atola. O anúncio dizia o contrário porque vende a lisa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Notícias da cratera",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Conferir quem escreveu, quando e como sabe, e proteger senhas e dados de outras pessoas.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "iv.lab.0.0.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "iv.lab.0.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O diário do rali",
+        "description": "Documentar um trabalho: desenhar, escrever, organizar dados, apresentar e entregar a versão pronta.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Contar o que foi feito e como se sabe, com a ferramenta certa para cada parte do trabalho.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O desenho do rover\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O diário do dia 14\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O achado do dia\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolham algo que deu errado em um projeto e contem em três partes: o que houve, por que e o que mudar."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O desenho do rover. O diário precisa de um desenho do rover. Faça o seu, salve o projeto e exporte a imagem para a capa. → O projeto guarda o desenho para as próximas mudanças. A imagem vai para a capa do diário.",
+          "Rodada 2: O diário do dia 14. Hoje o lado norte ficou firme nas duas medidas. Escreva no diário o que a equipe viu e como sabe. → O diário diz o que a equipe viu e como descobriu. Assim, quem ler pode confiar ou conferir de novo.",
+          "Rodada 3: O achado do dia. A Central quer saber onde o rover pode pousar. Conte em dois slides: a pergunta e a resposta da equipe. → Um slide faz a pergunta e o outro responde. Quem assiste acompanha uma ideia de cada vez."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O desenho do rover",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O diário precisa de um desenho do rover. Faça o seu, salve o projeto e exporte a imagem para a capa.",
+                    "hints": [
+                      "O projeto continua dando para mudar. A imagem é para mostrar e enviar."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-0",
+                      "band": "inventor",
+                      "title": "O desenho do rover",
+                      "goal": "O diário precisa de um desenho do rover. Faça o seu, salve o projeto e exporte a imagem para a capa.",
+                      "help": "O projeto continua dando para mudar. A imagem é para mostrar e enviar.",
+                      "apps": ["Desenho", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Amanhã o rover ganha outra antena. Que arquivo você abre?",
+                          "choices": ["O projeto", "A imagem", "Qualquer um dos dois"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Desenhar",
+                          "app": "Desenho",
+                          "say": "Escolha uma cor e toque nos quadradinhos. Faça o corpo, as rodas e a antena do seu rover.",
+                          "tip": "Comece pela parte maior, o corpo. As rodas vão embaixo e a antena, em cima.",
+                          "done": [
+                            {
+                              "key": "rabiscou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar o projeto",
+                          "app": "Desenho",
+                          "say": "Dê um nome ao desenho e toque em Salvar o projeto.",
+                          "tip": "O nome fica no pé da janela. Rover é um bom nome.",
+                          "done": [
+                            {
+                              "key": "pintou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Exportar a imagem",
+                          "app": "Desenho",
+                          "say": "Agora toque em Exportar imagem.",
+                          "tip": "Mudou alguma coisa depois de salvar? Salve o projeto de novo antes de exportar.",
+                          "done": [
+                            {
+                              "key": "exportou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você tem dois arquivos do mesmo desenho. Responda embaixo.",
+                          "tip": "Qual deles abre no Desenho com os quadradinhos?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["escuro", "claro", "azul", "laranja"],
+                        "size": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-0",
+                      "rules": [
+                        {
+                          "key": "pintou",
+                          "accept": ["sim"],
+                          "hint": "Pinte o desenho e salve o projeto em Este PC."
+                        },
+                        {
+                          "key": "exportou",
+                          "accept": ["sim"],
+                          "hint": "Falta a imagem do mesmo desenho. Use Exportar imagem."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O projeto"],
+                          "hint": "Qual deles abre no Desenho com os quadradinhos?",
+                          "when": [
+                            {
+                              "is": "A imagem",
+                              "say": "A imagem é a figura pronta. Quem guarda os quadradinhos é o projeto."
+                            },
+                            {
+                              "is": "Qualquer um dos dois",
+                              "say": "Só um deles abre com os quadradinhos para mudar."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Desenho",
+                          "0000000000033000002222000222222002222220011001100110011000000000"
+                        ],
+                        [
+                          "salvar:pc",
+                          "projeto|Rover|0000000000033000002222000222222002222220011001100110011000000000"
+                        ],
+                        [
+                          "salvar:pc",
+                          "imagem|Rover.png|0000000000033000002222000222222002222220011001100110011000000000"
+                        ],
+                        ["campo:fim", "O projeto"]
+                      ],
+                      "explanation": "O projeto guarda o desenho para as próximas mudanças. A imagem vai para a capa do diário."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O diário do dia 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Hoje o lado norte ficou firme nas duas medidas. Escreva no diário o que a equipe viu e como sabe.",
+                    "hints": [
+                      "O que viu e como sabe são coisas diferentes. Quem lê precisa das duas."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-1",
+                      "band": "inventor",
+                      "title": "O diário do dia 14",
+                      "goal": "Hoje o lado norte ficou firme nas duas medidas. Escreva no diário o que a equipe viu e como sabe.",
+                      "help": "O que viu e como sabe são coisas diferentes. Quem lê precisa das duas.",
+                      "apps": ["Texto", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Para que serve escrever como sabemos?",
+                          "choices": [
+                            "Para outra pessoa poder conferir",
+                            "Para o texto ficar mais comprido",
+                            "Para esconder uma dúvida"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "O que vimos",
+                          "app": "Texto",
+                          "say": "Em Texto, conte em uma frase o que a equipe viu no lado norte.",
+                          "tip": "Diga o lugar e o que aconteceu. Exemplo: “o chão do sul afundou”.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Como sabemos",
+                          "app": "Texto",
+                          "say": "Agora escreva como a equipe descobriu isso.",
+                          "tip": "Pense no que foi medido e quantas vezes.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Diário do dia 14 é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você escreveu e responda embaixo.",
+                          "tip": "Imagine alguém que não acredita no que você viu. Do que essa pessoa precisa?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "Diário do rali, dia 14",
+                        "lines": ["O que vimos: ", "Como sabemos: "],
+                        "name": "Diário do dia 14"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-1",
+                      "rules": [
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “O que vimos:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Como sabemos:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Para outra pessoa poder conferir"],
+                          "hint": "Imagine alguém que não acredita no que você viu. Do que essa pessoa precisa?",
+                          "when": [
+                            {
+                              "is": "Para esconder uma dúvida",
+                              "say": "É o contrário: quem conta como sabe deixa a dúvida à vista e fácil de conferir."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Texto",
+                          "O que vimos: o lado norte está firme para o rover.\nComo sabemos: o radar e a equipe de solo mediram hoje."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Diário do dia 14|O que vimos: o lado norte está firme para o rover.\nComo sabemos: o radar e a equipe de solo mediram hoje."
+                        ],
+                        ["campo:fim", "Para outra pessoa poder conferir"]
+                      ],
+                      "explanation": "O diário diz o que a equipe viu e como descobriu. Assim, quem ler pode confiar ou conferir de novo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O achado do dia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A Central quer saber onde o rover pode pousar. Conte em dois slides: a pergunta e a resposta da equipe.",
+                    "hints": ["Uma ideia por slide. Salve antes de apresentar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-2",
+                      "band": "inventor",
+                      "title": "O achado do dia",
+                      "goal": "A Central quer saber onde o rover pode pousar. Conte em dois slides: a pergunta e a resposta da equipe.",
+                      "help": "Uma ideia por slide. Salve antes de apresentar.",
+                      "apps": ["Slides", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que a pergunta e a resposta ficam em slides separados?",
+                          "choices": [
+                            "Quem assiste pensa antes de ver a resposta",
+                            "Cada slide só aceita uma palavra",
+                            "A resposta não cabe na tela"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No slide 1, escreva a pergunta que a equipe respondeu.",
+                          "tip": "Uma pergunta curta chama a atenção. Ela fala do pouso.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No slide 2, escreva a resposta e o motivo.",
+                          "tip": "Diga o lado e por que ele é o melhor.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Pense em quem assiste e responda embaixo.",
+                          "tip": "Lembre do que você sentiu ao tocar em Apresentar.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["A pergunta", "A resposta"],
+                        "art": ["rover"],
+                        "name": "Achado do dia 14"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-2",
+                      "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quem assiste pensa antes de ver a resposta"],
+                          "hint": "Lembre do que você sentiu ao tocar em Apresentar.",
+                          "when": [
+                            {
+                              "is": "Cada slide só aceita uma palavra",
+                              "say": "Cabem frases. Pense em quem assiste."
+                            },
+                            {
+                              "is": "A resposta não cabe na tela",
+                              "say": "Cabe, sim. Pense em quem assiste."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["rascunho:Slides", "Onde pousar?~No lado norte, que está firme."],
+                        [
+                          "salvar:pc",
+                          "slides|Achado do dia 14|Onde pousar?~No lado norte, que está firme."
+                        ],
+                        ["apresentar", "Onde pousar?~No lado norte, que está firme."],
+                        ["campo:fim", "Quem assiste pensa antes de ver a resposta"]
+                      ],
+                      "explanation": "Um slide faz a pergunta e o outro responde. Quem assiste acompanha uma ideia de cada vez."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "O diário do rali",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Contar o que foi feito e como se sabe, com a ferramenta certa para cada parte do trabalho.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "iv.lab.0.0.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

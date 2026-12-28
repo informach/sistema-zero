@@ -168,7 +168,8 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
 
 /** Compara o que a criança fez com o que vale. Números valem pelo valor: "-3" não é "3". */
 export function confere(chave: string, vale: string, tem: string | undefined) {
-  if (tem === undefined) return false
+  // "nao": o que o pedido proíbe não aconteceu ("em:senhas:nuvem" só existe quando foi para lá).
+  if (tem === undefined) return vale === 'nao'
   if (chave.startsWith('cel:')) return tem.trim() !== '' && Number(vale) === Number(tem)
   // O desenho é uma fila de algarismos: como número, dois desenhos parecidos virariam o mesmo.
   if (/^(campo|rascunho):/.test(chave) || chave === 'citar') return vale === tem

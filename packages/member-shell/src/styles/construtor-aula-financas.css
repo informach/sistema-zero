@@ -96,8 +96,8 @@
   }
   .ct-painel .ct-recibos span:first-of-type {
     flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
+    min-width: min-content;
+    overflow-wrap: break-word;
   }
   .ct-painel .ct-recibos b {
     white-space: nowrap;

@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ex.lab.2.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Duas lojas da vila",
+        "title": "Laboratório 1 · Duas lojas da vila",
         "description": "Comparar o total de duas ou três lojas e escolher onde comprar.",
         "objectives": [
           {
@@ -528,9 +528,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ex.lab.2.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · O cofrinho da semana",
+        "title": "Laboratório 2 · O cofrinho da semana",
         "description": "Guardar um pouco por semana e descobrir quando o dinheiro chega ao preço.",
         "objectives": [
           {
@@ -983,9 +983,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ex.lab.2.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · O caixa da vila",
+        "title": "Laboratório 3 · O caixa da vila",
         "description": "Juntar notas para pagar, trocar notas de valor igual e calcular o troco.",
         "objectives": [
           {

@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "fa.lab.2.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · A lojinha",
+        "title": "Laboratório 1 · A lojinha",
         "description": "Contar as próprias moedas, comparar os preços e escolher o que cabe.",
         "objectives": [
           {
@@ -465,9 +465,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "fa.lab.2.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · O cofrinho",
+        "title": "Laboratório 2 · O cofrinho",
         "description": "Separar as moedas entre guardar, gastar e dividir com alguém.",
         "objectives": [
           {
@@ -851,9 +851,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "fa.lab.2.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Dá para comprar?",
+        "title": "Laboratório 3 · Dá para comprar?",
         "description": "Ver as moedas que já tem e os lugares vazios, e descobrir quanto falta para a compra.",
         "objectives": [
           {

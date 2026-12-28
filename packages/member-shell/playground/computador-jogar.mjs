@@ -282,6 +282,12 @@ const jogador = (p) => {
       if (!(await janela().getByRole('heading', { name: title }).count())) await FAZER.pagina(id)
       await comando(/^(Citar esta fonte|Esta página ajuda)$/)
     },
+    baixar: async (id) => {
+      const { config } = await pc()
+      const { title } = config.pages.find((x) => x.id === id)
+      if (!(await janela().getByRole('heading', { name: title }).count())) await FAZER.pagina(id)
+      await comando('Baixar para Este PC')
+    },
     favorito: () => comando('Guardar nos favoritos'),
     net: async () => {
       await programa('Ajustes')
@@ -419,7 +425,7 @@ const jogador = (p) => {
     marca: doPainel('.kz-semana-do-pc button'),
     moeda: doPainel('.kz-moedas-do-pc button'),
     nota: doPainel('.kz-bancada-do-pc .kz-linha button'),
-    porcento: () => comando(/porcento|%/i),
+    porcento: () => comando(/porcent|%/i),
     cel: async (valor, i) => {
       await painel()
       const { panel, band } = (await pc()).config

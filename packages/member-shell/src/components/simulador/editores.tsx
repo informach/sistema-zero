@@ -5,6 +5,7 @@ import {
   painelDoTipo,
   papelEmBranco,
   quantosSlides,
+  soParaLer,
 } from '@sistemazero/core/activity-games/simulador'
 import {
   Comando,
@@ -200,6 +201,7 @@ export function Texto(tela: Tela) {
     )
   }
 
+  const lendo = s.files.find((f) => f.id === s.values.aberto && soParaLer(c, f))
   // Um arquivo de outra pessoa pode não ter os começos: aí a folha é uma só.
   const linhas = body.split('\n')
   const emLinhas =
@@ -219,6 +221,12 @@ export function Texto(tela: Tela) {
         </Comando>
       }
     >
+      {lendo ? (
+        <section className="kz-carta" aria-label={lendo.name}>
+          <b className="kz-nome">{lendo.name}</b>
+          <p>{lendo.body}</p>
+        </section>
+      ) : null}
       <FolhaDoPc titulo={c.write?.title} forte={forte}>
         {emLinhas ? (
           emLinhas.map((comeco, i) => (

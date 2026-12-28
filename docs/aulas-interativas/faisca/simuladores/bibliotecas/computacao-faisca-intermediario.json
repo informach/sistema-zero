@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "fa.lab.0.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Guarde o desenho",
+        "title": "Laboratório 1 · Guarde o desenho",
         "description": "Guardar, separar e buscar figuras no computador, e escolher de onde sai o som.",
         "objectives": [
           {
@@ -593,9 +593,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "fa.lab.0.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Ache a figura",
+        "title": "Laboratório 2 · Ache a figura",
         "description": "Procurar por uma figura, olhar o que apareceu e escolher a que responde ao pedido.",
         "objectives": [
           {
@@ -1318,9 +1318,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "fa.lab.0.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Pinte e guarde",
+        "title": "Laboratório 3 · Pinte e guarde",
         "description": "Pintar quadradinho por quadradinho, continuar uma ordem de cores e contar histórias.",
         "objectives": [
           {

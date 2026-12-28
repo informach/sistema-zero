@@ -522,6 +522,23 @@ describe('o que o Explorador precisa', () => {
     expect(iniciar(config()).values).toEqual({})
   })
 
+  test('o texto aberto só para ler não ocupa a folha de quem escreve em partes', () => {
+    const c = config({ write: { title: 'Diário', lines: ['O que vimos:', 'Como sabemos:'] } })
+    const meu = 'O que vimos: uma pegada nova\nComo sabemos:'
+    const lendo = fim(c, ['rascunho:Texto', meu], ['abrir', 'velho'])
+    expect(lendo.recusas).toEqual(['', ''])
+    expect(lendo.v['abriu:velho']).toBe('sim')
+    expect(lendo.v['rascunho:Texto']).toBe(meu)
+    expect([lendo.v['escreveu:0'], lendo.v['escreveu:1']]).toEqual(['sim', undefined])
+    // Sem começos para completar, abrir é editar, como sempre foi.
+    expect(fim(config(), ['abrir', 'velho']).v['rascunho:Texto']).toBeDefined()
+  })
+
+  test('"nao" vale quando o que o pedido proíbe não aconteceu', () => {
+    expect(confere('em:senhas:nuvem', 'nao', undefined)).toBe(true)
+    expect(confere('em:senhas:nuvem', 'nao', 'sim')).toBe(false)
+  })
+
   test('a pergunta de dentro responde com as páginas lado a lado, uma por resposta', () => {
     const paginas = ['festa', 'baloes'].map((id) => ({
       id,
