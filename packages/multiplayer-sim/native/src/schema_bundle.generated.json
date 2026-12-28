@@ -325,7 +325,12 @@
           "tile-one-way",
           "tile-water",
           "tile-ladder",
-          "tile-zone"
+          "tile-zone",
+          "tile-walker",
+          "tile-spiky",
+          "tile-shell",
+          "tile-flyer",
+          "tile-boss"
         ]
       },
       "fields": {

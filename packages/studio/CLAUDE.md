@@ -183,8 +183,22 @@ Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode 
   segue `hurtHeroForm` sem vidas. O andar da aventura é `(x, y, correr, segurando, pulo)`: a ponte
   usa as teclas da campanha (cima nas setas e W, pular no espaço e no X, correr no Shift e no Z),
   manda o pulo SEGURADO como contínuo e o aperto como pulso. A tela tira do cenário o bloco que a
-  partida tirou (`campaign.setTile` da porta nativa). Continuam recusados, com o lugar: inimigos,
-  guardião, saída que pede o guardião e gatilhos.
+  partida tirou (`campaign.setTile` da porta nativa). Os gatilhos também entram (pela porta nativa
+  `campaign.emit`).
+- **Os inimigos entram na partida** (MP-35, parte 2, 28/12, recibo
+  `docs/qa/multiplayer/MP-35-PARTE2-20261228.md`): terrestre, com espinhos, casco, voador e
+  guardião são definições `aventura-inimigo`, `-espinhoso`, `-casco`, `-voador` e `-guardiao`
+  (`CAMPAIGN_ENEMY_DEFINITIONS`) com os controles do kernel `tile-walker`, `tile-spiky`,
+  `tile-shell`, `tile-flyer` e `tile-boss` (`multiplayer-sim/native/src/tiles2d.rs`), que andam
+  como `proStepCampaignEntity`/`proGroundEntity` e resolvem a pisada (9 px), o quique (180 px/s) e
+  o dano NO PASSO. O estado de cada um são os campos dele (`velocidade`, `direcao`, `no-chao`,
+  `casco`, `graca`, `alcance`, `origem-x/y`, `vida`, `vida-inicial`): o kernel lê no `sync` e
+  escreve no `read`; o derrotado sai do mundo (despawn do kernel). Só os inimigos da fase da
+  partida existem: `enter` tira todos e põe os da fase nova (`proLoadStage`), e o `maxInstances`
+  de cada tipo é o maior número dele numa fase. A saída `requiresBoss` olha o global
+  `aventura-guardiao-vivo`, refeito só no tick em que um herói encosta nela (cada escrita de um
+  valor público é um aviso às telas), e, com guardião vivo, põe o herói antes dela. A régua tick a tick é `tests/multiplayer/controller-parity-inimigos.test.ts`
+  (dez trechos, o herói e cada inimigo a 1 px). Não mude o compilador sem rodar ela.
 - **A física é a da campanha, medida.** O herói da aventura é um corpo de peças
   (`tile-platformer`, lote C2 de 26/12, `multiplayer-sim/native/src/tiles2d.rs`): o kernel o
   resolve contra as caixas paradas com o MESMO resolvedor de peças da campanha (60 Hz, sonda de

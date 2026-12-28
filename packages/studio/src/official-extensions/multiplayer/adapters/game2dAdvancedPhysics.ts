@@ -53,6 +53,9 @@ export const CAMPAIGN_SIZES_PX = Object.freeze({
   coin: { w: 10, h: 10 },
   movingPlatform: { w: 28, h: 6 },
   hazard: { w: 16, h: 16 },
+  /** O terrestre, o com espinhos, o casco e o voador (`proEntityFromSpec`). */
+  enemy: { w: 14, h: 14 },
+  boss: { w: 24, h: 22 },
 })
 
 export interface KernelBodyPhysics {
@@ -162,9 +165,10 @@ export const GAME_2D_ADVANCED_KERNEL_PHYSICS = campaignKernelPhysics()
 export const CAMPAIGN_KERNEL_DIFFERENCES: readonly string[] = [
   'A plataforma móvel do kernel vai e volta em velocidade constante (mesmo período e curso); a da campanha segue um seno, mais rápida no meio e mais lenta nas pontas.',
   'A plataforma móvel do kernel é uma caixa sólida por todos os lados e leva quem pousou nela; a da campanha só leva quem está em cima, sem barrar por baixo nem pelos lados.',
-  'Pisada em inimigo e casco não existem nas regras online desta etapa (os inimigos e o guardião são recusados).',
   'A entrada do kernel vale no tick em que chega (30 Hz) e a campanha lê as teclas a cada passo (60 Hz): o aperto que chega num tick vale no primeiro passo dele.',
-  'Na aventura da partida não há vidas: o herói pequeno que encosta nos espinhos, cai da fase ou fica sem tempo volta ao ponto de retorno dele, com a velocidade que tinha.',
+  'Na aventura da partida não há vidas: o herói pequeno que encosta nos espinhos, cai da fase ou fica sem tempo volta ao ponto de retorno dele, com a velocidade que tinha; machucado por um inimigo, volta parado, como na campanha.',
+  'Os inimigos andam nas fases da partida desde que a fase começa; na campanha, a troca de fase tem a passagem de 0,36 s em que nada anda.',
+  'Com vários heróis, cada inimigo encosta neles na ordem das vagas: o primeiro que o derrota o tira da fase para os outros no mesmo passo.',
   'Espinhos, queda, tempo da fase, moedas, blocos e poder são lidos pelas regras a cada tick (30 Hz); a campanha lê a cada passo (60 Hz), então o efeito pode sair um passo depois.',
   'Os heróis da partida passam uns pelos outros (na campanha há um herói só).',
   'Cima e baixo apertados juntos: na campanha o herói para na escada e na água; na partida o eixo vertical vale zero e a gravidade age.',

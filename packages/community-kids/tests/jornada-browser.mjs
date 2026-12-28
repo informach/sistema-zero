@@ -322,6 +322,10 @@ await runKidsComponentBrowser(
               }
             }
             if (cena === 'antes') {
+              if (faixa === 'faisca' && largura === 1440 && altura === 900) {
+                const play = await page.locator('.kz-aula-reproduzir__icone').boundingBox()
+                assert.equal(Math.round(play.y), 286, 'posição da capa no cartão da Faísca')
+              }
               const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
               await trilho.waitFor()
               // A ação com palavra usa o fundo do quadrado, mas precisa caber no próprio botão.

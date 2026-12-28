@@ -165,13 +165,23 @@ describe('a aventura no compilador do Multiplayer', () => {
   })
 
   test('o que não cabe na partida recusa com a fase, o lugar e o que fazer', async () => {
+    // O herói da fase entre duas paredes: as outras três vagas não cabem no começo. (Os inimigos,
+    // o guardião e a saída que pede o guardião entram na partida desde a MP-35, parte 2.)
     const result = await compile(
       source([
         stage('campo-1', {
+          tiles: [
+            '....................',
+            '....................',
+            '....................',
+            '....................',
+            '#####.##############',
+            '####################',
+          ],
           entities: [
-            { kind: 'hero', id: 'inicio', x: 6, y: 4 },
-            { kind: 'walker', id: 'bicho', x: 10, y: 4 },
-            { kind: 'exit', id: 'saida', x: 17, y: 4 },
+            { kind: 'hero', id: 'inicio', x: 5, y: 4 },
+            { kind: 'walker', id: 'bicho', x: 10, y: 3 },
+            { kind: 'exit', id: 'saida', x: 17, y: 3 },
           ],
         }),
       ]),
@@ -183,9 +193,9 @@ describe('a aventura no compilador do Multiplayer', () => {
       code: 'RULES_INVALID',
       path: '$.campaign.campo-1',
     })
-    expect(result.diagnostics[0]!.message).toContain('inimigo terrestre')
-    expect(result.diagnostics[0]!.message).toContain('bicho')
-    expect(result.diagnostics[0]!.message).toContain('Tire')
+    expect(result.diagnostics[0]!.message).toContain('quatro heróis')
+    expect(result.diagnostics[0]!.message).toContain('inicio')
+    expect(result.diagnostics[0]!.message).toContain('Deixe')
   })
 
   test('sem aventura nada muda, e o Jogo 2D não lê blocos do Avançado', async () => {
