@@ -11,7 +11,7 @@ import type {
 
 const GUIA_PRODUTO: FunnelCopy = {
   nome: 'Transformando o vilão em aliado',
-  precoLabel: 'R$ 47',
+  precoLabel: 'R$ 67',
   artigo: 'o',
 }
 

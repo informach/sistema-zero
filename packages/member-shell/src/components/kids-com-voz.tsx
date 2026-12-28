@@ -25,8 +25,8 @@ import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 type Frases = readonly string[] | null | undefined
 
-function Voz({ frases }: { frases: Frases }) {
-  return frases?.length ? <ZappyOuvirButton textos={frases} compacto /> : null
+function Voz({ frases, compacto = true }: { frases: Frases; compacto?: boolean }) {
+  return frases?.length ? <ZappyOuvirButton textos={frases} compacto={compacto} /> : null
 }
 
 /** O Zappy animado, do tamanho do lugar onde ele está. Com "Menos movimento", fica parado. */
@@ -57,14 +57,15 @@ export function Janela({
   pose,
   figura,
   ouvir,
+  ouvirComPalavra = false,
   ...resto
-}: SemVoz<PropsDaJanela, 'figuraEhZappy'> & { pose?: ZappyExpression }) {
+}: SemVoz<PropsDaJanela, 'figuraEhZappy'> & { pose?: ZappyExpression; ouvirComPalavra?: boolean }) {
   return (
     <JanelaBase
       {...resto}
       figura={figura ?? (pose ? <Zappy pose={pose} /> : undefined)}
       figuraEhZappy={!figura}
-      ouvir={<Voz frases={ouvir} />}
+      ouvir={<Voz frases={ouvir} compacto={!ouvirComPalavra} />}
     />
   )
 }

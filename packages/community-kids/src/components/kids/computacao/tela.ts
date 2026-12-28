@@ -49,11 +49,12 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 async function recursos(signal: AbortSignal, nivel: Nivel) {
   const resource = (path: string) => lerRecurso(path, signal)
   const faixa = faixaDeComputacao(nivel)
-  // Pedir o módulo antes que os fetches ocupem a fila de recursos.
-  const documento = import('../bibliotecas/quadro/documento')
-  const caminhos = arquivosDaTela(nivel)
-  const { pasta, pecas, arquivos } = caminhos
-  const ilhasDoFaisca = Boolean(caminhos.ilhas)
+  const ilhasDoFaisca = !nivel.includes('-')
+  // Os níveis com atividades descritas no roteiro (`telas`).
+  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario|realizador-)/.test(
+    nivel,
+  )
+  const { pasta, pecas, arquivos } = arquivosDaTela(nivel)
   const text = async (caminho: string) => (await resource(caminho)).text()
   const url = (path: string) => lerComoDados(path, signal)
   const [
@@ -73,7 +74,6 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     estudo,
     moldura,
     missao,
-    { documentoDoJogo },
   ] = await Promise.all([
     pecas ? text(pecas) : '',
     text(arquivos.estilo),
@@ -107,11 +107,11 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     ),
     text(arquivos.roteiro),
     text(arquivos.icones),
-    text(caminhos.fala),
-    text(caminhos.tela),
-    text(caminhos.palco),
-    caminhos.rodadas ? text(caminhos.rodadas) : '',
-    caminhos.ilhas ? text(caminhos.ilhas) : '',
+    resource('/computacao-comum/fala.js').then((r) => r.text()),
+    resource('/computacao-comum/tela.js').then((r) => r.text()),
+    resource('/computacao-comum/palco.css').then((r) => r.text()),
+    !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
+    !ilhasDoFaisca ? '' : resource('/computacao-faisca/ilhas.js').then((r) => r.text()),
     text(arquivos.jogos),
     nivel === 'arquiteto-intermediario'
       ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
@@ -124,7 +124,6 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
           m.prepararMissao(svg),
         )
       : undefined,
-    documento,
   ])
   // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([
@@ -159,7 +158,9 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
   // As opções de acessibilidade e as cores vêm da página atual, só ao abrir o quadro.
-  return () => ({
+  // O componente do mapa já traz o código da moldura. A antecipação de
+  // recursos continua leve para a trilha e para as outras matérias.
+  return (documentoDoJogo: typeof import('../bibliotecas/quadro/documento').documentoDoJogo) => ({
     falas,
     pacote: missao?.pacote,
     material: estudo?.material,
@@ -221,7 +222,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   // A importação adiantada também pode terminar depois da montagem. Enquanto o quadro estiver
   // ativo, ela encontra a mesma leitura. Sair libera os arquivos e permite repetir após falha.
   signal.addEventListener('abort', () => descartar(atual), { once: true })
-  const abrir = await atual.leitura
+  const montar = await atual.leitura
   signal.throwIfAborted()
-  return abrir()
+  return montar
 }

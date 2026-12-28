@@ -106,7 +106,7 @@ describe('copy da página do curso para pais', () => {
 })
 
 describe('venda do guia', () => {
-  const venda = comPreco(guiaPaisVenda(7), 'R$ 47')
+  const venda = comPreco(guiaPaisVenda(7), 'R$ 67')
   const textoVenda = JSON.stringify(venda)
 
   test('o funil do guia é registrado com a página pública, acesso por 6 meses e Termo próprio', () => {
@@ -130,13 +130,13 @@ describe('venda do guia', () => {
     expect(textoVenda).not.toMatch(/gratuit|de graça|sem cartão/i)
     expect(textoVenda).not.toContain('{{preco}}')
     expect(venda.hero.selo).toBe('Workshop para pais')
-    expect(venda.barra.titulo).toBe('R$ 47')
+    expect(venda.barra.titulo).toBe('R$ 67')
     expect(venda.duvidas.itens.map((item) => item.pergunta)).toContain('Quanto custa?')
     expect(venda.oferta.garantia).toContain('7 dias de garantia')
     expect(venda.hero.cta).toBe('Quero o guia')
     expect(venda.compra.texto).not.toMatch(/R\$|6 meses|pagamento/)
     expect(venda.formato.itens.at(-1)?.texto).toContain('por 6 meses')
-    expect(comPreco(guiaPaisVenda(null), 'R$ 47').oferta.garantia).toBeNull()
+    expect(comPreco(guiaPaisVenda(null), 'R$ 67').oferta.garantia).toBeNull()
   })
 
   test('a venda segue as regras de voz e não oferece outro benefício', () => {

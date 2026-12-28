@@ -48,6 +48,18 @@ export function createAccountCourseCredit(
     }
   }
 
+  /**
+   * Etapa seguinte pela conta: a sessão e a família relidas juntas no Auth (cada conferência vale
+   * 2 s; a autorização ainda lê Members e Payments antes de gravar, e a lista lê de novo depois).
+   */
+  async function renewHousehold(
+    accountId: string,
+    home: Household,
+    current: CurrentFamilyAccountAuthority,
+  ) {
+    await current.renew(() => deps.family.buyerFamily(accountId, home.familyId))
+  }
+
   /** Sem família ativa (ou sem cuidar da cobrança dela): os cursos aparecem, sem autorização. */
   async function householdOrNull(
     accountId: string,
@@ -109,6 +121,7 @@ export function createAccountCourseCredit(
         throw new FamilyOrderValidationError(
           'A família ainda não tem o outro adulto confirmado para receber a autorização.',
         )
+      await renewHousehold(accountId, home, current)
       await deps.orders.authorizeCourseCredit(
         {
           accountId,
@@ -119,6 +132,7 @@ export function createAccountCourseCredit(
         current,
       )
       current.assertCurrent()
+      await renewHousehold(accountId, home, current)
       return view(accountId, home, current)
     },
 
@@ -140,6 +154,7 @@ export function createAccountCourseCredit(
         current,
       )
       current.assertCurrent()
+      await renewHousehold(accountId, home, current)
       return view(accountId, home, current)
     },
   }

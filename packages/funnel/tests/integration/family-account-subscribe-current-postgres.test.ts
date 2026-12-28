@@ -18,9 +18,15 @@ import {
 import { gatewayFamilyAccountAuthority } from '../../src/server/family-order/account-authority.gateway'
 import { createAccountSubscribe } from '../../src/server/family-order/account-subscribe'
 import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
-import { FamilyOrderValidationError } from '../../src/server/family-order/ports'
+import {
+  FamilyOrderConflictError,
+  FamilyOrderValidationError,
+} from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
-import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
+import {
+  syntheticAccountSession,
+  syntheticFamilyAccountAuthority,
+} from '../fixtures/family-account-authority'
 import {
   ANNUAL_PLAN,
   acceptancesFor,
@@ -112,7 +118,9 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       payment: method === 'card' ? { kind: 'card' as const, ...CARD } : { kind: 'pix' as const },
     }
     const stages = pendingStageDoubles(),
-      payments = recordingPayments()
+      payments = recordingPayments(),
+      session = syntheticAccountSession(),
+      hooks = { onPayment: () => {} }
     const store = createFamilyOrderStore(db)
     const catalog = { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote }
     const service = createFamilyOrderService({
@@ -126,6 +134,7 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
         async createOneTime(input) {
           const result = await payments.port.createOneTime(input)
           if (expireOnPayment) now = new Date(now.getTime() + 3000)
+          hooks.onPayment()
           return result
         },
       },
@@ -148,7 +157,7 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       pix: { pix: async () => null },
     })
     const authority = () =>
-      syntheticFamilyAccountAuthority('subscribe-order', accountId, body, () => now)
+      syntheticFamilyAccountAuthority('subscribe-order', accountId, body, () => now, session)
     const send = async () =>
       subscribe.orderForAccount(accountId, body, PAYER.email, await authority())
     return {
@@ -162,6 +171,12 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       expire: () => {
         now = new Date(now.getTime() + 2000)
       },
+      /** A etapa leva `ms` no relógio do serviço e da sessão. */
+      spend: (ms: number) => {
+        now = new Date(now.getTime() + ms)
+      },
+      session,
+      hooks,
       subscribe,
       send,
       authority,
@@ -313,9 +328,14 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
     }
   }, 15000)
 
-  test('aceite anterior ao efeito sobrevive à resposta expirada e replay usa nova sessão sem nova cobrança', async () => {
-    const ctx = setup(true)
-    expect(await failure(ctx.send())).toBeInstanceOf(FamilyAccountAuthorityUnavailableError)
+  test('aceite anterior ao efeito sobrevive à sessão revogada durante a cobrança e replay usa nova sessão sem nova cobrança', async () => {
+    // Antes da MP-12 a cobrança demorada vencia a prova única e a resposta caía; hoje a sessão é
+    // conferida de novo depois da cobrança, e só a sessão revogada nesse meio derruba a resposta.
+    const ctx = setup()
+    ctx.hooks.onPayment = () => {
+      ctx.session.revoked = true
+    }
+    expect(await failure(ctx.send())).toBeInstanceOf(FamilyAccountAuthorityDeniedError)
     const [accepted] = await rows(ctx.accountId)
     if (!accepted) throw new Error('Aceite durável ausente')
     expect(ctx.payments.calls).toHaveLength(1)
@@ -329,7 +349,124 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       await syntheticFamilyAccountAuthority('subscribe-status', ctx.accountId, body, ctx.clock),
     )
     expect(view.orderId).toBe(accepted.id)
-    expect((await ctx.send()).orderId).toBe(accepted.id)
+    const fresh = await syntheticFamilyAccountAuthority(
+      'subscribe-order',
+      ctx.accountId,
+      ctx.body,
+      ctx.clock,
+    )
+    expect(
+      (await ctx.subscribe.orderForAccount(ctx.accountId, ctx.body, PAYER.email, fresh)).orderId,
+    ).toBe(accepted.id)
     expect(ctx.payments.calls).toHaveLength(1)
   }, 15000)
+
+  // MP-12 (28/12/2026): na staging o pedido pela conta respondeu 503 porque Auth, Catalog, Members,
+  // banco e Payments, somados, passavam dos 2 s de UMA conferência. Cada etapa tem a sua agora.
+  test('MP-12: pedido cujas etapas somam mais de 2 s passa com a sessão conferida em cada etapa', async () => {
+    const ctx = setup(false, randomUUID(), 'card')
+    const { scope, claim } = ctx.catalog
+    const { coverage } = ctx.stages.family
+    ctx.catalog.scope = async () => {
+      ctx.spend(700)
+      return scope()
+    }
+    ctx.stages.family.coverage = async (input) => {
+      ctx.spend(700)
+      return coverage(input)
+    }
+    ctx.catalog.claim = async () => {
+      ctx.spend(700)
+      return claim()
+    }
+    ctx.hooks.onPayment = () => ctx.spend(1500)
+    const view = await ctx.send()
+    expect(view.state).toBe('awaiting_payment')
+    expect(await rows(ctx.accountId)).toHaveLength(1)
+    expect(ctx.payments.calls).toHaveLength(1)
+    // Captura, a família, a reserva, a gravação e a vista depois da cobrança: cinco conferências.
+    expect(ctx.session.reads).toBe(5)
+  }, 15000)
+
+  test('MP-12: cobrança que passa de 2 s não derruba a resposta de um pedido já cobrado', async () => {
+    const ctx = setup(true)
+    const view = await ctx.send()
+    expect(await rows(ctx.accountId)).toHaveLength(1)
+    expect(ctx.payments.calls).toHaveLength(1)
+    expect((await ctx.send()).orderId).toBe(view.orderId)
+    expect(ctx.payments.calls).toHaveLength(1)
+  }, 15000)
+
+  test('MP-12: sessão revogada entre etapas recusa antes da reserva, sem pedido nem cobrança', async () => {
+    const ctx = setup()
+    const { scope, claim } = ctx.catalog
+    let reservas = 0
+    ctx.catalog.scope = async () => {
+      ctx.session.revoked = true
+      return scope()
+    }
+    ctx.catalog.claim = async () => {
+      reservas++
+      return claim()
+    }
+    expect(await failure(ctx.send())).toBeInstanceOf(FamilyAccountAuthorityDeniedError)
+    expect(reservas).toBe(0)
+    expect(await rows(ctx.accountId)).toHaveLength(0)
+    expect(ctx.payments.calls).toHaveLength(0)
+  })
+
+  test('MP-12: SID revogado no Auth real entre etapas recusa antes da reserva', async () => {
+    const actor = await auth.session(),
+      ctx = setup(false, actor.userId)
+    const { scope, claim } = ctx.catalog
+    let reservas = 0
+    ctx.catalog.scope = async () => {
+      await auth.connection
+        .sql`update auth.refresh_token_families set revoked_at=now() where id=${actor.sessionId}`
+      return scope()
+    }
+    ctx.catalog.claim = async () => {
+      reservas++
+      return claim()
+    }
+    expect(
+      await failure(
+        ctx.subscribe.orderForAccount(
+          actor.userId,
+          ctx.body,
+          PAYER.email,
+          await actual.capture(actor, 'subscribe-order', ctx.body),
+        ),
+      ),
+    ).toBeInstanceOf(FamilyAccountAuthorityDeniedError)
+    expect(reservas).toBe(0)
+    expect(await rows(actor.userId)).toHaveLength(0)
+    expect(ctx.payments.calls).toHaveLength(0)
+  })
+
+  test('MP-12: família trocada entre etapas recusa antes da reserva', async () => {
+    const ctx = setup()
+    const { scope, claim } = ctx.catalog
+    const { buyerFamily } = ctx.stages.family
+    let trocou = false,
+      reservas = 0
+    // Como o adaptador do Auth: com a família pedida, outra família na resposta é conflito.
+    ctx.stages.family.buyerFamily = async (accountId, familyId) => {
+      if (trocou && familyId)
+        throw new FamilyOrderConflictError('A conta não administra a cobrança desta família.')
+      return buyerFamily(accountId, familyId)
+    }
+    ctx.catalog.scope = async () => {
+      trocou = true
+      return scope()
+    }
+    ctx.catalog.claim = async () => {
+      reservas++
+      return claim()
+    }
+    expect(await failure(ctx.send())).toBeInstanceOf(FamilyOrderConflictError)
+    expect(reservas).toBe(0)
+    expect(await rows(ctx.accountId)).toHaveLength(0)
+    expect(ctx.payments.calls).toHaveLength(0)
+  })
 })

@@ -1,0 +1,31 @@
+---
+import Helena from '../../../components/comercial/Helena.astro'
+import Vivi from '../../../components/comercial/Vivi.astro'
+import { getFunnel } from '../../../funnels/registry'
+import { formatBRLFromCents, formatBRLFromCents2 } from '../../../lib/money'
+import { commercialEnabled, courses } from '../../../server/commercial'
+import { getDeps } from '../../../server/deps'
+import { checkOfferContract } from '../../../server/offer-contract'
+import { resolvePageOffer } from '../../../server/page-offer'
+
+export const prerender = false
+const { curso } = Astro.params
+if (!commercialEnabled() || (curso !== courses.helena && curso !== courses.vivi))
+  return new Response(null, { status: 404 })
+
+// A mesma oferta principal e o mesmo contrato do checkout alimentam todos os preços da página.
+const funnel = getFunnel('kids', curso)
+if (!funnel) return new Response(null, { status: 404 })
+const { gateway, log } = getDeps()
+const page = await resolvePageOffer(gateway, funnel, null, { log })
+const offer = page?.offer
+if (!offer || !checkOfferContract(funnel.offerContract, offer).ok) {
+  return new Response('Não foi possível consultar o curso agora. Tente novamente em instantes.', {
+    status: 503,
+    headers: { 'cache-control': 'no-store', 'content-type': 'text/plain; charset=utf-8' },
+  })
+}
+const format = offer.priceCents % 100 === 0 ? formatBRLFromCents : formatBRLFromCents2
+const price = format(offer.priceCents)
+---
+{curso === courses.helena ? <Helena price={price} /> : <Vivi price={price} />}

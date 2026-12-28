@@ -10,12 +10,21 @@ import { Familia } from './familia'
 const COM_VOCE = 'Um adulto vai ver com você.'
 
 /** O adulto chegou: fecha a janela ou, numa parte fechada, abre a página que é dele. */
-function AdultoChegou({ href, fechar }: { href?: string; fechar: () => void }) {
+function AdultoChegou({
+  href,
+  fechar,
+  grande = false,
+}: {
+  href?: string
+  fechar: () => void
+  grande?: boolean
+}) {
   const nome = 'Um adulto está aqui'
   return href ? (
     <Botao
       como="a"
       papel="seguir"
+      grande={grande}
       icone={Users}
       href={href}
       target="_blank"
@@ -25,7 +34,7 @@ function AdultoChegou({ href, fechar }: { href?: string; fechar: () => void }) {
       {nome}
     </Botao>
   ) : (
-    <Botao papel="seguir" icone={Users} onClick={fechar}>
+    <Botao papel="seguir" grande={grande} icone={Users} onClick={fechar}>
       {nome}
     </Botao>
   )
@@ -44,6 +53,8 @@ function Chamando({
   if (!faixa || faixa === 'faisca')
     return (
       <Janela
+        className="kz-chame-adulto"
+        ouvirComPalavra
         titulo="Chame um adulto"
         frase={COM_VOCE}
         figura={<Familia arte="adulto" faixa={faixa} />}
@@ -72,7 +83,7 @@ function Chamando({
       onFechar={onFechar}
       acoes={(fechar) => (
         <>
-          <AdultoChegou href={paraOAdulto} fechar={fechar} />
+          <AdultoChegou grande href={paraOAdulto} fechar={fechar} />
           <Botao papel="outro" onClick={fechar}>
             Não precisa mais
           </Botao>
