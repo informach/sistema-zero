@@ -9,7 +9,12 @@
     "multiplayerRaylib3d": true
   },
   "production": {
-    "releaseId": "2026-12-12-objectives-1",
+    "releaseId": "2026-12-28-multiplayer-raylib-1",
+    "multiplayer": true,
+    "multiplayerPgzero": true,
+    "multiplayerPygame": true,
+    "multiplayerRaylib2d": true,
+    "multiplayerRaylib3d": true,
     "beforePolicySha256": "1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d"
   }
 }
