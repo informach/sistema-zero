@@ -23,7 +23,7 @@ export default async function BibliotecaPage({
   // Biblioteca com mapa abre no mapa; as outras, na lista.
   return (
     <LibraryActivities
-      primeiraLeitura={await mapaInicial(session, libraryId, true)}
+      primeiraLeitura={await mapaInicial(session, libraryId)}
       key={`${session.id}:${libraryId}`}
       subjectKey={session.id}
       libraryId={libraryId}

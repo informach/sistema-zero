@@ -15,6 +15,7 @@ import {
   projectProMultiplayerTree,
   proMultiplayerRevision,
 } from './multiplayerBuild'
+import { ProMultiplayerBuildCache } from './multiplayerBuildCache'
 import { PRO_MULTIPLAYER_ENGINE_IDS, proMultiplayerCopyPaths } from './multiplayerDescriptor'
 
 const digest = (text: string) => sha256Hex(new TextEncoder().encode(text))
@@ -204,6 +205,49 @@ describe('o build da partida do Pro (MP-50)', () => {
     // A árvore da criança não mudou.
     expect(file(project, paths.engine)).not.toContain('__szInstallMultiplayer')
   })
+
+  test('as quatro telas recebem a mesma falha e só um novo pedido recompila', async () => {
+    const cache = new ProMultiplayerBuildCache()
+    let calls = 0
+    const compile = async () => {
+      calls++
+      throw new Error('Compilador indisponível')
+    }
+    const screens = Array.from({ length: 4 }, () => cache.get('revisao', compile))
+    expect(new Set(screens).size).toBe(1)
+    expect((await Promise.allSettled(screens)).every((s) => s.status === 'rejected')).toBe(true)
+    expect(calls).toBe(1)
+    await expect(cache.get('revisao', compile)).rejects.toThrow('Compilador indisponível')
+    expect(calls).toBe(2)
+  })
+
+  test('renova uma vez o artefato perto de vencer e recusa a prévia após a revogação', async () => {
+    const project = await pro('game-3d')
+    const authority = new AbortController()
+    let calls = 0
+    const runtime: StudioProRuntimeAdapter = {
+      signal: authority.signal,
+      async build() {
+        calls++
+        return {
+          artifact: {
+            id: 'a'.repeat(64),
+            url: 'https://runtime.exemplo/v1/artifacts/a/index.html',
+            sha256: 'b'.repeat(64),
+            expiresAt: Date.now() + (calls === 1 ? 30_000 : 3_600_000),
+          },
+        }
+      },
+    }
+    const open = () => buildProMultiplayerGame(project, runtime)
+    await open()
+    const screens = await Promise.all([open(), open(), open(), open()])
+    expect(new Set(screens).size).toBe(1)
+    expect(calls).toBe(2)
+    authority.abort(new Error('Prévia revogada'))
+    await expect(open()).rejects.toThrow('Prévia revogada')
+    expect(calls).toBe(2)
+  }, 15000)
 
   test('o Jogo 2D sem bibliotecas monta no navegador, com o carregador no lugar da cópia', async () => {
     const project = await pro('game-2d')

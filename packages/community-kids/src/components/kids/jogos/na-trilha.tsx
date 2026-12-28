@@ -5,6 +5,8 @@ import {
 } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { Placa } from '@sistemazero/member-shell/components/kids'
 import { LugarDoJogo, type LugarDoPalco } from '@sistemazero/ui/kids/jogo'
 import { Trophy } from 'lucide-react'
@@ -61,8 +63,6 @@ const CORES_DAS_PECAS = {
   },
 } as const
 
-export type FaixaDoJogo = NonNullable<ReturnType<typeof faiscaParadaDoJogo>>['trail']['perfil']
-
 export type JogoNaTrilha = Readonly<{
   /** A parada, quando o jogo está numa trilha; dela vêm o "O que se aprende" e o jogo para rever. */
   parada: ReturnType<typeof faiscaParadaDoJogo>
@@ -74,7 +74,7 @@ export type JogoNaTrilha = Readonly<{
   placa: ReactNode
   lugar?: LugarDoPalco
   /** De quem é a biblioteca do jogo; fora de trilha, a Faísca. */
-  faixa: FaixaDoJogo
+  faixa: AgeBand
   cores: CSSProperties
 }>
 
@@ -82,8 +82,13 @@ export type JogoNaTrilha = Readonly<{
 export const nomeDoJogo = (titulo: string) =>
   activityLearnerTitle(titulo).replace(/ · Moedinhas e planos$/, '')
 
-const NOME_DA_FAIXA = { explorador: 'Explorador', construtor: 'Construtor' } as const
-const LUGAR_DA_FAIXA = { faisca: undefined, explorador: 'atelie', construtor: 'praca' } as const
+const LUGAR_DA_FAIXA: Partial<Record<AgeBand, LugarDoPalco>> = {
+  explorador: 'atelie',
+  construtor: 'praca',
+}
+
+const NIVEIS = ['basico', 'intermediario', 'avancado'] as const
+const MATERIA_DA_MISSAO = ['computacao', 'matematica', 'financas'] as const
 
 const DESAFIO_FINAL = /^Desafio (final|das pequenas escolhas)\b/
 
@@ -97,31 +102,21 @@ export function jogoNaTrilha(
     workspace?.kind === 'interactive' && workspace.interaction.kind === 'faisca_game'
       ? workspace.interaction.config
       : null
-  const lab = config?.mechanic === 'simulador' ? config : null
-  const catalog = lab?.id.match(/^lab-([012])-([012])-/)
+  // As missões do computador das atividades dizem a matéria, o nível e a faixa delas.
+  const missao = config?.mechanic === 'simulador' ? config : null
+  const lugarDaMissao = missao?.id.match(/^lab-([012])-([012])-/)
   const parada = faiscaParadaDoJogo(titulo, mecanica)
   const desafio = !parada && DESAFIO_FINAL.test(titulo)
   const nome = nomeDoJogo(titulo)
-  const nivel =
-    parada?.trail.level ??
-    (catalog?.[2] === '2' ? 'avancado' : catalog?.[2] === '1' ? 'intermediario' : 'basico')
+  const nivel = parada?.trail.level ?? NIVEIS[Number(lugarDaMissao?.[2] ?? 0)] ?? 'basico'
   const materia =
-    catalog?.[1] === '0'
-      ? 'computacao'
-      : catalog?.[1] === '2' || nivel.startsWith('financas-')
-        ? 'financas'
-        : 'matematica'
+    MATERIA_DA_MISSAO[Number(lugarDaMissao?.[1])] ??
+    (nivel.startsWith('financas-') ? 'financas' : 'matematica')
   const { nome: nomeDaMateria, cor } = MATERIAS[materia]
   // Nos dois últimos níveis de Finanças da Faísca, cada parada do mapa tem dois jogos.
   const emPares = nivel === 'financas-intermediario' || nivel === 'financas-avancado'
   const numero = parada && Math.ceil(parada.stop.number / (emPares ? 2 : 1))
-  const faixa =
-    parada?.trail.perfil ??
-    (lab?.band === 'construtor'
-      ? 'construtor'
-      : lab?.band === 'explorador'
-        ? 'explorador'
-        : 'faisca')
+  const faixa = parada?.trail.perfil ?? missao?.band ?? 'faisca'
   return {
     faixa,
     parada,
@@ -138,7 +133,7 @@ export function jogoNaTrilha(
         lugar={
           <LugarDoJogo
             materia={nomeDaMateria}
-            faixa={NOME_DA_FAIXA[faixa]}
+            faixa={AGE_BAND_DEFINITIONS[faixa].defaultName}
             nivel={NOME_DO_NIVEL[nivel.replace('financas-', '') as keyof typeof NOME_DO_NIVEL]}
           />
         }

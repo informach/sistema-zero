@@ -471,19 +471,13 @@ test('a leitura do documento mantém os limites, isola o progresso e não reapro
   const { initialLibraryMap } = await import('../src/routes/activity-player')
   const calls: unknown[] = []
   const catalog = { page: empty, progress: [] }
-  let data: unknown = catalog,
-    access: unknown = license,
-    status = 200
-  const ler = (inicio: boolean) =>
-    initialLibraryMap(
-      async (path, opts) => {
-        calls.push([path, opts.method, opts.query])
-        return path.endsWith('/access') ? { status, body: access } : { status: 200, body: data }
-      },
-      library,
-      inicio,
-    )
-  expect(await ler(false)).toEqual({ ...catalog, access: null })
+  let data: unknown = catalog
+  const ler = () =>
+    initialLibraryMap(async (path, opts) => {
+      calls.push([path, opts.method, opts.query])
+      return { status: 200, body: data }
+    }, library)
+  expect(await ler()).toEqual(catalog)
   expect(calls).toEqual([
     [
       `/members/activity-libraries/${library}/activities`,
@@ -491,13 +485,6 @@ test('a leitura do documento mantém os limites, isola o progresso e não reapro
       { limit: '100', withProgress: 'true' },
     ],
   ])
-  expect(await ler(true)).toEqual({ ...catalog, access: license })
-  expect(calls).toHaveLength(3)
-  status = 403
-  expect((await ler(true))?.access).toBeNull()
-  status = 200
-  access = { ...license, libraryId: randomUUID() }
-  expect((await ler(true))?.access).toBeNull()
   data = {
     ...catalog,
     progress: [
@@ -512,37 +499,28 @@ test('a leitura do documento mantém os limites, isola o progresso e não reapro
       },
     ],
   }
-  expect(await ler(false)).toBeNull()
+  expect(await ler()).toBeNull()
   data = { ...catalog, extra: true }
-  expect(await ler(false)).toBeNull()
+  expect(await ler()).toBeNull()
 })
 
 test('o HTML transfere apenas o 503 transitório do acervo para a aba, sem reaproveitar a chave', async () => {
   const { initialLibraryMap } = await import('../src/routes/activity-player')
-  for (const [status, retryAfter, inicio] of [
-    [503, undefined, 200],
-    [503, undefined, 403],
-    [503, '5', 200],
-    [403, undefined, 200],
-    [429, undefined, 200],
-    [401, undefined, 200],
+  for (const [status, retryAfter] of [
+    [503, undefined],
+    [503, '5'],
+    [403, undefined],
+    [429, undefined],
+    [401, undefined],
   ] as const) {
     let reads = 0
-    const result = await initialLibraryMap(
-      async (path, options) => {
-        expect(options.method).toBe('GET')
-        if (path.endsWith('/access')) return { status: inicio, body: { private: 'nunca' } }
-        reads++
-        return { status, retryAfter, body: { private: 'nunca' } }
-      },
-      randomUUID(),
-      true,
-    )
+    const result = await initialLibraryMap(async (path, options) => {
+      expect(options.method).toBe('GET')
+      expect(path.endsWith('/activities')).toBe(true)
+      reads++
+      return { status, retryAfter, body: { private: 'nunca' } }
+    }, randomUUID())
     expect(reads).toBe(1)
-    expect(result).toEqual(
-      status === 503 && !retryAfter
-        ? { retryCatalog: true, retryAccess: inicio === 200, access: null }
-        : null,
-    )
+    expect(result).toEqual(status === 503 && !retryAfter ? { retryCatalog: true } : null)
   }
 })

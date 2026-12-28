@@ -26,7 +26,7 @@ computacao-construtor-a07-p02
 
 **Faça você.** Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.
 
-**Pistas.** Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.
+**Pistas.** Fones ficam nos ouvidos de uma pessoa só.
 
 ## Para observar
 

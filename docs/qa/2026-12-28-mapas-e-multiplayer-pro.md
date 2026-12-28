@@ -1,0 +1,17 @@
+# Mapas do Kids e Multiplayer Pro em staging
+
+## Abertura e gravação
+
+O mapa lê catálogo e progresso com uma decisão de leitura. Computação e os mapas de Matemática que antes antecipavam a licença usam agora `current_library` no início da partida. O Members compara a biblioteca indicada com a revisão, decide `start` com a autoridade atual, escolhe a fonte válida e grava a mesma origem de antes. Uma licença explícita inválida continua recusada. A ficha individual e os convites conservam o contrato anterior. Cada decisão continua aguardando a confirmação da auditoria no PostgreSQL.
+
+Implantar primeiro Members e depois Kids. Para voltar, retornar o Kids antes do Members e considerar as abas que ainda estão abertas. Nenhuma migração de dados é necessária.
+
+O build do Kids gera dois recursos por entrada de Computação, uma moldura por faixa e um arquivo por nível. São 7 molduras e 21 arquivos de nível. A ilustração do mapa e os materiais especiais continuam separados. Em desenvolvimento, a leitura direta dos arquivos permite editar sem refazer o build. A versão do formato fica no caminho dos pacotes. Uma mudança incompatível de formato exige outra versão.
+
+## Conferência
+
+- Em um perfil de teste habilitado, abrir os três níveis de Computação por link da trilha em contextos novos, repetir com cache e comparar com a navegação pela trilha. Conferir o tempo até o primeiro botão utilizável, a transferência, a ausência de recursos de outra faixa e a ausência de POST de tentativa na abertura.
+- Comparar as janelas de `access.audit.writes`. Os campos `libraryReads`, `slowLibraryReads` e `peakLibraryReadMs` contam decisões de leitura de bibliotecas, inclusive em listagens. O limiar é 500 ms para o INSERT. Um lote pode conter mais de uma decisão. Os campos gerais contam INSERTs e incluem outros recursos. O evento sai na primeira gravação confirmada após um minuto. O log não identifica perfis.
+- Repetir os testes de banco de `activity-attempts.test.ts`, incluindo acesso indevido, revogação, expiração e repetição da mesma operação. Conferir a geração em `pacotes-computacao.test.ts`.
+- No Pro, executar `multiplayer-editor-lab-pro.spec.ts` e os testes de `multiplayerBuild`. As quatro telas compartilham uma compilação por revisão e compilador. Uma falha é entregue às telas em espera. Um pedido posterior pode tentar novamente. Revogar o adaptador encerra a prévia.
+- Para os casos que dependem do compilador remoto, seguir [a validação do Worker e das salas](multiplayer/MP-44-50-PRO-PONTE-20261228.md). A compilação local do 2D não comprova a execução remota do 3D.

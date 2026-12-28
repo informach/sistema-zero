@@ -27,5 +27,4 @@ export function prepararEtapa(
 ) {
   const mapa = mapaDaEtapa(atividades)
   if (mapa) prepararMapa(mapa.desenho, momento)
-  return mapa?.adiantarAcesso ?? false
 }

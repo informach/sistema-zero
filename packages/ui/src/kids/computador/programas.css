@@ -1626,6 +1626,16 @@
     }
   }
   @container kz-pc (width < 34rem) {
+    .kz-planilha-do-pc :is(th, td) {
+      min-width: 1.75rem;
+      padding-inline: 0.4em;
+    }
+    .kz-planilha-do-pc th {
+      width: 1.75rem;
+    }
+    .kz-planilha-do-pc input {
+      min-width: 3.25rem;
+    }
     .kz-dois-lugares,
     .kz-cartazes-do-pc {
       gap: 12px;

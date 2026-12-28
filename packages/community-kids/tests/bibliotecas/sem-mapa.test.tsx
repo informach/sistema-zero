@@ -138,10 +138,10 @@ describe('a biblioteca sem mapa', () => {
       { preconnect: original.preconnect },
     )
     biblioteca('explorador')
-    expect([...pedidos].sort()).toEqual(['acervo', 'acesso', 'avaliacoes', 'tentativas'])
+    expect([...pedidos].sort()).toEqual(['acervo', 'avaliacoes', 'tentativas'])
     chegar(pagina([atividade(1, 'Mirim 1')]))
     await screen.findByRole('img', { name: /3 de 3|3 estrelas/ })
-    expect(pedidos).toHaveLength(4)
+    expect(pedidos).toHaveLength(3)
   })
 
   test('vazia, cada faixa tem a sua frase e o caminho da trilha', async () => {

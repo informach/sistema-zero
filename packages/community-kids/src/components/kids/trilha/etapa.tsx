@@ -22,7 +22,6 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 're
 import { itemStatus } from '@/lib/band-tracks'
 import { type JanelaDaEtapa, janelaDaEtapa } from '@/lib/etapa'
 import { lerMapa } from '../bibliotecas/adiantado'
-import { mapaDeComputacao } from '../computacao/catalogo'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
@@ -205,14 +204,12 @@ function AbrirEtapa({
               // Só quando a criança confirma. Uma prova única pula o mapa.
               if (comMapa && item.library) {
                 const { libraryId, activities } = item.library
-                // Se a criança for mais rápida que a importação, a chave de Computação
-                // ainda sai junto com o acervo, sem esperar a montagem da página.
-                const comAcesso = preparar.current?.(activities) ?? !!mapaDeComputacao(activities)
-                if (!preparar.current)
+                if (preparar.current) preparar.current(activities)
+                else
                   void import('../bibliotecas/preparar-mapa')
                     .then(({ prepararEtapa }) => prepararEtapa(activities))
                     .catch(() => undefined)
-                entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal, comAcesso))
+                entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
               }
             }}
           >

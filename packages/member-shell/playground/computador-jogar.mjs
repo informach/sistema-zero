@@ -16,16 +16,20 @@ contexto.setDefaultNavigationTimeout(20_000)
 const jogador = (p) => {
   const pc = () => p.evaluate(() => window.PC)
   const janela = () => p.locator('.kz-programa[data-em-uso="true"]:not([hidden])').last()
+  /** O nome de cada programa na barra, aprendido quando ele abre. */
+  const NOMES = {}
+  const naFrente = async () => {
+    const atual = p.locator('.kz-barra-do-pc button[aria-current]')
+    return (await atual.count()) ? atual.first().getAttribute('aria-label') : null
+  }
   const programa = async (app) => {
-    const atual = await p.locator('.kz-barra-do-pc button[aria-current]').count()
-    if (atual && (await p.evaluate(() => window.PC_APP)) === app) return
+    const atual = await naFrente()
+    if (atual && NOMES[app] === atual) return
     const { config } = await pc()
     const mesa = p.locator('.kz-programas button')
     if (!(await mesa.count())) await p.locator('.kz-barra-do-pc button').first().click()
     await mesa.nth(config.apps.indexOf(app)).click()
-    await p.evaluate((a) => {
-      window.PC_APP = a
-    }, app)
+    NOMES[app] = await naFrente()
   }
   /** O comando da janela; no celular, os últimos moram em "Mais comandos". */
   const comando = async (nome) => {
@@ -99,6 +103,17 @@ const jogador = (p) => {
       await janela().locator('.kz-slides-do-pc textarea').fill(texto)
     }
   }
+  /** As linhas que a missão já começa ("Vantagem:"), cada uma com o seu campo. */
+  const texto = async (corpo) => {
+    const { config } = await pc()
+    const comecos = config.write?.lines
+    if (!comecos) return escrever('Texto', corpo)
+    for (const [i, linha] of corpo.split('\n').entries())
+      await janela()
+        .locator('.kz-folha-do-pc textarea')
+        .nth(i)
+        .fill(linha.slice(comecos[i].length).trim())
+  }
   const painel = async () => {
     const { config } = await pc()
     await programa(config.apps.find((a) => !['Calculadora', 'Arquivos'].includes(a)))
@@ -106,6 +121,10 @@ const jogador = (p) => {
   const doPainel = (seletor) => async (valor) => {
     await painel()
     await janela().locator(seletor).nth(Number(valor)).click()
+  }
+  const naTabela = async (nome) => {
+    await painel()
+    await comando(nome)
   }
   const FAZER = {
     abrir: async (id) => {
@@ -124,7 +143,28 @@ const jogador = (p) => {
       const nome = await nomeDe(lugar)
       const onde = p.getByRole('navigation', { name: 'Para onde vai' })
       if (await onde.count()) await onde.getByRole('button', { name: nome, exact: true }).click()
+      const lugares = janela().locator('.kz-dois-lugares button')
+      if (await lugares.count()) return lugares.nth(lugar === 'pc' ? 0 : 1).click()
       await comando('Colar')
+      const repetido = p.getByRole('button', { name: 'Ficar com os dois' })
+      if (await repetido.count()) await repetido.click()
+    },
+    trocar: async (lugar) => {
+      const nome = await nomeDe(lugar)
+      const onde = p.getByRole('navigation', { name: 'Para onde vai' })
+      if (await onde.count()) await onde.getByRole('button', { name: nome, exact: true }).click()
+      await comando('Colar')
+      await p.getByRole('button', { name: 'Trocar o antigo' }).click()
+    },
+    versao: async (qual, id) => {
+      await escolher(id)
+      await comando('Versões')
+      const { versions } = await arquivo(id)
+      await janela()
+        .locator('.kz-versoes aside li button')
+        .nth(versions.findIndex((v) => v.id === qual))
+        .click()
+      await comando('Restaurar esta versão')
     },
     nova: async (nome, lugar) => {
       await irPara(lugar)
@@ -194,12 +234,19 @@ const jogador = (p) => {
       const [tipo, nome, ...resto] = tudo.split('|')
       const corpo = resto.join('|')
       await programa(EDITOR[tipo])
-      if (tipo === 'texto') await escrever('Texto', corpo)
+      if (tipo === 'texto') await texto(corpo)
       else if (tipo === 'slides') await slides(corpo)
       else await desenhar(corpo)
       await escrever('Nome do arquivo', tipo === 'imagem' ? nome.replace(/\.png$/, '') : nome)
       await janela().getByLabel('Guardar em').selectOption(lugar)
       await comando(tipo === 'imagem' ? 'Exportar imagem' : /^Salvar/)
+    },
+    rascunho: async (corpo, editor) => {
+      await programa(editor)
+      if (editor === 'Texto') await texto(corpo)
+      else if (editor === 'Slides') await slides(corpo)
+      else if (editor === 'Desenho') await desenhar(corpo)
+      else await escrever('Recado', corpo)
     },
     apresentar: async (textos) => {
       await programa('Slides')
@@ -234,6 +281,23 @@ const jogador = (p) => {
       await escrever('Valor em reais', valor)
     },
     pix: () => comando('Pagar'),
+    outroPix: () => comando('Fazer outro Pix'),
+    contato: doPainel('.kz-contatos-do-pc button'),
+    teste: () => comando('Guardar este teste'),
+    quantidade: async (n) => {
+      await painel()
+      const { config } = await pc()
+      await levarAte(config.panel.quantidade.nome, n)
+    },
+    ordem: () => naTabela('Maior primeiro'),
+    soma: () => naTabela('Somar'),
+    media: () => naTabela('Média'),
+    filtro: () => naTabela(/^Só /),
+    planta: doPainel('.kz-canteiro-do-pc button'),
+    marca: doPainel('.kz-semana-do-pc button'),
+    moeda: doPainel('.kz-moedas-do-pc button'),
+    nota: doPainel('.kz-bancada-do-pc .kz-linha button'),
+    porcento: () => comando(/porcento|%/i),
     cel: async (valor, i) => {
       await painel()
       await janela().locator('.kz-planilha-do-pc input').nth(i).fill(valor)

@@ -24,8 +24,10 @@ export function AdultoDoJogo({
 }) {
   const { parada, pagina, faixa } = jogoNaTrilha(content.title, mecanica, content)
   const guia = FAISCA_GAME_MECHANIC_GUIDE[mecanica]
-  // As paradas do Básico não trazem o texto delas: vale o da brincadeira.
-  const treina = parada?.stop.skill ?? guia.skill
+  // Nas missões do computador vale o objetivo da missão. As paradas do Básico não trazem o texto delas: vale o
+  // da brincadeira.
+  const daMissao = mecanica === 'simulador' ? content.objectives[0]?.observableResult : undefined
+  const treina = parada?.stop.skill ?? daMissao?.replace(/\.$/, '') ?? guia.skill
   const emCasa = parada?.stop.home ?? guia.home
   const ajudar = pagina?.ajudar ?? [
     emCasa,

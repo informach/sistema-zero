@@ -224,6 +224,7 @@ export function MapaDasFinancas({
       )}
       {aberta === 'adulto' ? (
         <AdultoDoMapa
+          materia="financas"
           biblioteca={nomeDoMapa('financas', faixa, nivel)}
           texto={adultoDasFinancas(faixa, textos)}
           onFechar={fechar}

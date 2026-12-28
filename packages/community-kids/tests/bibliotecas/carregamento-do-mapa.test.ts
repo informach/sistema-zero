@@ -91,7 +91,7 @@ test('antes da confirmação a janela antecipa só a arte da etapa, sem jogo ou 
       },
       { preconnect: anterior.preconnect },
     )
-    expect(prepararEtapa(atividades(intermediario), 'janela')).toBe(true)
+    prepararEtapa(atividades(intermediario), 'janela')
     await lerDesenho({ faixa: 'faisca', materia: 'computacao', nivel: 'intermediario' })
     await import('../../src/components/kids/computacao/mapa')
     expect(chamadas).toEqual(['/mapas/computacao-faisca-intermediario.svg'])

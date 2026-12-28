@@ -54,8 +54,12 @@ export function andamentoDaTentativa(
 }
 
 /** As tentativas desta biblioteca, sem as que são de uma turma. */
-export async function tentativas(libraryId: string, sinal: AbortSignal) {
-  const resposta = await pedir(oQueJaFez.tentativas(libraryId), {
+export async function tentativas(
+  libraryId: string,
+  sinal: AbortSignal,
+  onde: keyof typeof oQueJaFez = 'tentativas',
+) {
+  const resposta = await pedir(oQueJaFez[onde](libraryId), {
     cache: 'no-store',
     signal: sinal,
   })
@@ -91,8 +95,9 @@ export async function lerEstrelas(
   missoes: readonly Missao[],
   sinal: AbortSignal,
   mesma?: (tentativa: ActivityAttemptCard, missao: Missao) => boolean,
+  onde?: keyof typeof oQueJaFez,
 ): Promise<EstrelasDaBiblioteca> {
-  return estrelasDosCartoes(await tentativas(libraryId, sinal), missoes, sinal, mesma)
+  return estrelasDosCartoes(await tentativas(libraryId, sinal, onde), missoes, sinal, mesma)
 }
 
 /** As mesmas estrelas, para quem já leu as tentativas da biblioteca. */
@@ -131,21 +136,24 @@ export async function estrelasDosCartoes(
 
 /** `null` enquanto não chegam. Se não vierem, o mapa abre sem as estrelas, e nunca zerado. */
 export function useEstrelas(
-  libraryId: string,
+  /** `null` não busca nada: o mapa não tem estas missões. */
+  libraryId: string | null,
   missoes: readonly Missao[],
   mesma?: (tentativa: ActivityAttemptCard, missao: Missao) => boolean,
+  onde?: keyof typeof oQueJaFez,
 ): EstrelasDaBiblioteca | null {
   const [estrelas, setEstrelas] = useState<EstrelasDaBiblioteca | null>(null)
   const edicao = useEdicaoDoMapa(missoes)
   // biome-ignore lint/correctness/useExhaustiveDependencies: edicao representa os campos de missoes usados pela leitura, na mesma ordem.
   useEffect(() => {
+    if (!libraryId) return
     const pedido = new AbortController()
-    void lerEstrelas(libraryId, missoes, pedido.signal, mesma)
+    void lerEstrelas(libraryId, missoes, pedido.signal, mesma, onde)
       .catch(() => semNada(missoes, null))
       .then((lidas) => {
         if (!pedido.signal.aborted) setEstrelas(lidas)
       })
     return () => pedido.abort()
-  }, [libraryId, edicao, mesma])
+  }, [libraryId, edicao, mesma, onde])
   return estrelas
 }

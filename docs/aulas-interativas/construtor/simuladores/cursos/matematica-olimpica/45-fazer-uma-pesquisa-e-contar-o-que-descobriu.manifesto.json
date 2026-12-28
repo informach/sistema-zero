@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-45-ideia",
-      "plannedVideo": "Título: A pergunta e as respostas\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 1.\n\nDemonstração dentro da plataforma. No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam. Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: A pergunta e as respostas\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 1.\n\nDemonstração dentro da plataforma. Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam. Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "video-45-ideia-1",
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
         "hints": [],
         "required": true,
         "activity": {
@@ -25,49 +25,152 @@
           "momentos": [
             {
               "key": "como-no-video",
-              "title": "Uma resposta de cada vez",
-              "rever": "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
+              "title": "Uma pesquisa com 16 respostas",
+              "rever": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                "prompt": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
                 "hints": [
-                  "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra."
+                  "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra."
                 ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-2-45-1",
                   "band": "construtor",
-                  "title": "Uma resposta de cada vez",
-                  "goal": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
-                  "help": "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
+                  "title": "Uma pesquisa com 16 respostas",
+                  "goal": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                  "help": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
                   "apps": ["Laboratório", "Calculadora"],
-                  "model": "votos",
-                  "data": [0, 1, 0, 3, 2, 0, 1, 0, 3, 0, 2, 1, 0, 3, 1, 0],
-                  "labels": ["Morango", "Uva", "Coco", "Manga"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Quantas respostas?",
-                      "choices": ["14", "16", "17"]
+                      "label": "Quantas crianças responderam?",
+                      "choices": ["4", "14", "16"]
                     }
                   ],
-                  "id": "ct-2-45-1"
+                  "steps": [
+                    {
+                      "title": "Registrar as respostas",
+                      "app": "Laboratório",
+                      "say": "Leia cada resposta e registre na opção com o mesmo nome.",
+                      "tip": "A resposta de agora fica em destaque. Vá uma de cada vez até o fim.",
+                      "done": [
+                        {
+                          "key": "contou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Todas as respostas já estão nas barras. Responda embaixo.",
+                      "tip": "Some os números das quatro barras.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "votos",
+                    "modo": "barras",
+                    "opcoes": [
+                      {
+                        "nome": "Morango"
+                      },
+                      {
+                        "nome": "Uva"
+                      },
+                      {
+                        "nome": "Coco"
+                      },
+                      {
+                        "nome": "Manga"
+                      }
+                    ],
+                    "ja": [],
+                    "fila": [
+                      {
+                        "opcao": 0
+                      },
+                      {
+                        "opcao": 1
+                      },
+                      {
+                        "opcao": 0
+                      },
+                      {
+                        "opcao": 3
+                      },
+                      {
+                        "opcao": 2
+                      },
+                      {
+                        "opcao": 0
+                      },
+                      {
+                        "opcao": 1
+                      },
+                      {
+                        "opcao": 0
+                      },
+                      {
+                        "opcao": 3
+                      },
+                      {
+                        "opcao": 0
+                      },
+                      {
+                        "opcao": 2
+                      },
+                      {
+                        "opcao": 1
+                      },
+                      {
+                        "opcao": 0
+                      },
+                      {
+                        "opcao": 3
+                      },
+                      {
+                        "opcao": 1
+                      },
+                      {
+                        "opcao": 0
+                      }
+                    ]
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-2-45-1",
                   "rules": [
                     {
-                      "key": "total",
-                      "accept": ["16"],
-                      "hint": "Ainda há votos para registrar."
+                      "key": "contou",
+                      "accept": ["sim"],
+                      "hint": "Ainda há respostas para registrar."
                     },
                     {
                       "key": "campo:fim",
                       "accept": ["16"],
-                      "hint": "Some os números das barras."
+                      "hint": "Some os números das quatro barras.",
+                      "when": [
+                        {
+                          "is": "4",
+                          "say": "Quatro é a quantidade de sabores. Some as crianças de todas as barras."
+                        },
+                        {
+                          "is": "14",
+                          "say": "Conte de novo: 7, 4, 2 e 3."
+                        }
+                      ]
                     }
                   ],
                   "example": [
@@ -89,8 +192,7 @@
                     ["voto", "0"],
                     ["campo:fim", "16"]
                   ],
-                  "explanation": "Cada criança entrou na contagem uma vez.",
-                  "id": "ct-2-45-1"
+                  "explanation": "Foram 7, 4, 2 e 3: 16 crianças. Cada resposta entrou uma vez só."
                 }
               }
             },

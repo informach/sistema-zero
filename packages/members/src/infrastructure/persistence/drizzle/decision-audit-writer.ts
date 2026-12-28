@@ -46,6 +46,9 @@ export class DecisionAuditWriter {
   private writes = 0
   private slow = 0
   private peak = 0
+  private libraryReads = 0
+  private slowLibraryReads = 0
+  private peakLibraryRead = 0
 
   constructor(
     private readonly insert: (rows: Row[]) => Promise<void>,
@@ -90,14 +93,26 @@ export class DecisionAuditWriter {
     this.writes++
     if (elapsed >= 500) this.slow++
     this.peak = Math.max(this.peak, elapsed)
+    // Distinguir o custo da leitura de bibliotecas dos demais INSERTs do serviço.
+    // Se o lote esperar pelo disco, a espera é a mesma para todas as suas decisões.
+    for (const row of rows) {
+      if (row.resource.kind !== 'activity_library' || row.action !== 'read') continue
+      this.libraryReads++
+      if (elapsed >= 500) this.slowLibraryReads++
+      this.peakLibraryRead = Math.max(this.peakLibraryRead, elapsed)
+    }
     if (end - this.since < 60_000) return
     this.logger.info('access.audit.writes', {
       decisions: this.rows,
       inserts: this.writes,
       slowInserts: this.slow,
       peakMs: Math.round(this.peak),
+      libraryReads: this.libraryReads,
+      slowLibraryReads: this.slowLibraryReads,
+      peakLibraryReadMs: Math.round(this.peakLibraryRead),
     })
     this.rows = this.writes = this.slow = this.peak = 0
+    this.libraryReads = this.slowLibraryReads = this.peakLibraryRead = 0
     this.since = end
   }
 }

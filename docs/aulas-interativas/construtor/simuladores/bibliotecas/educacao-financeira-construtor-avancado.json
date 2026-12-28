@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.2.0",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · Compras na feira",
-        "description": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+        "description": "Comparar o total das compras, com frete e desconto, e conferir um pagamento por Pix.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de Compras na feira.",
+            "observableResult": "Escolher a compra mais barata pelo total e conferir o saldo depois de pagar.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Quatro caixas e um cupom\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"Quando A passa a valer a pena\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,14 +49,14 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"Metade para cada equipe\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["raciocinar", "testar"],
+        "skillsPracticed": ["comparar", "planejar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -65,15 +65,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Na próxima compra, comparem juntos o preço, o frete e o desconto antes de escolher."
+        ],
         "professionalGuidance": [
-          "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
-          "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
-          "Digite só o valor da compra. Se pagar outro valor, use Desfazer."
+          "Rodada 1: Quatro caixas e um cupom. A escola quer 4 caixas de papel. Compare os carrinhos com 4 caixas, contando o frete e o cupom. → A dá 48 mais 8 menos 10: R$ 46. B dá 44 mais 4: R$ 48. São R$ 2 a menos no carrinho A.",
+          "Rodada 2: Quando A passa a valer a pena. O carrinho A tem frete, mas cada caixa é mais barata. Aumente as caixas até achar a primeira quantidade em que A custa menos que B. → Com 5 caixas, os dois dão R$ 55. Com 6, A dá R$ 64 e B dá R$ 66. A partir daí, A vale a pena.",
+          "Rodada 3: Metade para cada equipe. Duas equipes dividem igualmente uma compra de R$ 58. Pague a parte da sua equipe para a banca da Rita. → A metade de 58 é 29. De R$ 80, ficaram R$ 51. Dois contatos podem ter o mesmo nome: confira o detalhe."
         ],
         "variants": [
           {
@@ -86,82 +88,161 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "A entrega também custa",
+                "title": "Quatro caixas e um cupom",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                    "prompt": "A escola quer 4 caixas de papel. Compare os carrinhos com 4 caixas, contando o frete e o cupom.",
                     "hints": [
-                      "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez."
+                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-0-0",
                       "band": "construtor",
-                      "title": "A entrega também custa",
-                      "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
-                      "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+                      "title": "Quatro caixas e um cupom",
+                      "goal": "A escola quer 4 caixas de papel. Compare os carrinhos com 4 caixas, contando o frete e o cupom.",
+                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
                       "apps": ["Mercado", "Calculadora"],
-                      "model": "loja",
-                      "data": [12, 4, 13, 0, 0],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Onde sai mais barato?",
-                          "choices": ["A", "B", "Empate"]
+                          "label": "Quanto a escola economiza no mais barato?",
+                          "choices": ["R$ 2", "R$ 4", "R$ 10"]
                         }
                       ],
-                      "id": "lab-2-2-0-0"
+                      "steps": [
+                        {
+                          "title": "Comparar com 4 caixas",
+                          "app": "Mercado",
+                          "say": "No Mercado, ponha 4 caixas e veja o total dos dois carrinhos.",
+                          "tip": "Só o preço da caixa aumenta com a quantidade. O frete e o cupom ficam iguais.",
+                          "done": [
+                            {
+                              "key": "quantidade"
+                            },
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os dois totais e responda embaixo.",
+                          "tip": "Compare os dois totais com 4 caixas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Carrinho",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Cada caixa",
+                                "valor": 12,
+                                "vezes": true
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 8
+                              },
+                              {
+                                "nome": "Cupom",
+                                "valor": -10
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Cada caixa",
+                                "valor": 11,
+                                "vezes": true
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 4
+                              }
+                            ]
+                          }
+                        ],
+                        "quantidade": {
+                          "nome": "Caixas",
+                          "max": 8
+                        }
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-0-0",
                       "rules": [
                         {
-                          "key": "comparou:1",
+                          "key": "quantidade",
+                          "accept": ["4"],
+                          "hint": "A quantidade de caixas ainda não é a do pedido. Leia de novo quantas são."
+                        },
+                        {
+                          "key": "somou:0",
                           "accept": ["sim"],
-                          "hint": "Confira também a entrega no carrinho B com uma caixa."
+                          "hint": "Falta ver o total do carrinho A."
                         },
                         {
-                          "key": "comparou:0",
+                          "key": "somou:1",
                           "accept": ["sim"],
-                          "hint": "Confira a entrega no carrinho A com uma caixa."
-                        },
-                        {
-                          "key": "caixas",
-                          "accept": ["1"],
-                          "hint": "Volte a uma caixa."
-                        },
-                        {
-                          "key": "produto",
-                          "accept": ["0"],
-                          "hint": "Abra o carrinho A para conferir o valor pago."
+                          "hint": "Falta ver o total do carrinho B."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["B"],
-                          "hint": "Compare os totais com a mesma quantidade."
+                          "accept": ["R$ 2"],
+                          "hint": "Compare os dois totais com 4 caixas.",
+                          "when": [
+                            {
+                              "is": "R$ 4",
+                              "say": "Quatro é a diferença só das caixas, ou só dos fretes. Compare os totais."
+                            },
+                            {
+                              "is": "R$ 10",
+                              "say": "Dez é o cupom. Ele entra na conta de A, mas não é a economia toda."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["produto", "1"], ["produto", "0"], ["campo:fim", "B"]],
-                      "explanation": "A custa R$ 16 com a entrega. B custa R$ 13.",
-                      "id": "lab-2-2-0-0"
+                      "example": [
+                        ["quantidade", "4"],
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "R$ 2"]
+                      ],
+                      "explanation": "A dá 48 mais 8 menos 10: R$ 46. B dá 44 mais 4: R$ 48. São R$ 2 a menos no carrinho A."
                     }
                   }
                 },
@@ -177,71 +258,156 @@
               },
               {
                 "key": "rodada-2",
-                "title": "A entrega também custa",
+                "title": "Quando A passa a valer a pena",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                    "prompt": "O carrinho A tem frete, mas cada caixa é mais barata. Aumente as caixas até achar a primeira quantidade em que A custa menos que B.",
                     "hints": [
-                      "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez."
+                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-0-1",
                       "band": "construtor",
-                      "title": "A entrega também custa",
-                      "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
-                      "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+                      "title": "Quando A passa a valer a pena",
+                      "goal": "O carrinho A tem frete, mas cada caixa é mais barata. Aumente as caixas até achar a primeira quantidade em que A custa menos que B.",
+                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
                       "apps": ["Mercado", "Calculadora"],
-                      "model": "loja",
-                      "data": [25, 5, 31, 0, 4],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Onde sai mais barato?",
-                          "choices": ["A", "B", "Empate"]
+                          "label": "Com quantas caixas A começa a custar menos?",
+                          "choices": ["2", "5", "6"]
                         }
                       ],
-                      "id": "lab-2-2-0-1"
+                      "steps": [
+                        {
+                          "title": "Testar quantidades",
+                          "app": "Mercado",
+                          "say": "Veja os dois totais e vá aumentando as caixas, uma por uma. Pare na primeira em que A fica menor.",
+                          "tip": "Em cada caixa, A economiza 2 reais. Quantas caixas pagam o frete?",
+                          "done": [
+                            {
+                              "key": "quantidade"
+                            },
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os dois totais e responda embaixo.",
+                          "tip": "Compare os totais com 5 caixas e depois com 6.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Carrinho",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Cada caixa",
+                                "valor": 9,
+                                "vezes": true
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 10
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Cada caixa",
+                                "valor": 11,
+                                "vezes": true
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 0
+                              }
+                            ]
+                          }
+                        ],
+                        "quantidade": {
+                          "nome": "Caixas",
+                          "max": 10
+                        }
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-0-1",
                       "rules": [
                         {
-                          "key": "comparou:1",
+                          "key": "quantidade",
+                          "accept": ["6"],
+                          "hint": "Deixe no Mercado a primeira quantidade em que o total de A fica menor que o de B.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Com 5 caixas os totais empatam. Tente mais uma."
+                            },
+                            {
+                              "is": "7",
+                              "say": "Com 7, A já custa menos. Mas existe uma quantidade menor em que isso acontece?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "somou:0",
                           "accept": ["sim"],
-                          "hint": "Confira também a entrega no carrinho B com uma caixa."
+                          "hint": "Falta ver o total do carrinho A."
                         },
                         {
-                          "key": "comparou:0",
+                          "key": "somou:1",
                           "accept": ["sim"],
-                          "hint": "Confira a entrega no carrinho A com uma caixa."
-                        },
-                        {
-                          "key": "caixas",
-                          "accept": ["1"],
-                          "hint": "Volte a uma caixa."
-                        },
-                        {
-                          "key": "produto",
-                          "accept": ["0"],
-                          "hint": "Abra o carrinho A para conferir o valor pago."
+                          "hint": "Falta ver o total do carrinho B."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["A"],
-                          "hint": "Compare os totais com a mesma quantidade."
+                          "accept": ["6"],
+                          "hint": "Compare os totais com 5 caixas e depois com 6.",
+                          "when": [
+                            {
+                              "is": "2",
+                              "say": "Dois é quanto A economiza por caixa. O frete ainda não está pago."
+                            },
+                            {
+                              "is": "5",
+                              "say": "Com 5 caixas os totais empatam. A pergunta quer A menor que B."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["produto", "1"], ["produto", "0"], ["campo:fim", "A"]],
-                      "explanation": "A custa R$ 26 com a entrega. B custa R$ 31.",
-                      "id": "lab-2-2-0-1"
+                      "example": [
+                        ["quantidade", "6"],
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "6"]
+                      ],
+                      "explanation": "Com 5 caixas, os dois dão R$ 55. Com 6, A dá R$ 64 e B dá R$ 66. A partir daí, A vale a pena."
                     }
                   }
                 },
@@ -257,54 +423,141 @@
               },
               {
                 "key": "rodada-3",
-                "title": "No caixa da feira",
+                "title": "Metade para cada equipe",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Banco, simule um Pix de R$ 21 para a feira. Confira o saldo após o pagamento.",
-                    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
+                    "prompt": "Duas equipes dividem igualmente uma compra de R$ 58. Pague a parte da sua equipe para a banca da Rita.",
+                    "hints": ["Confira o nome e o valor antes de pagar. É dinheiro de treino."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-0-2",
                       "band": "construtor",
-                      "title": "No caixa da feira",
-                      "goal": "No Banco, simule um Pix de R$ 21 para a feira. Confira o saldo após o pagamento.",
-                      "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
+                      "title": "Metade para cada equipe",
+                      "goal": "Duas equipes dividem igualmente uma compra de R$ 58. Pague a parte da sua equipe para a banca da Rita.",
+                      "help": "Confira o nome e o valor antes de pagar. É dinheiro de treino.",
                       "apps": ["Banco", "Calculadora"],
-                      "model": "banco",
-                      "data": [80],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Quanto sobrou?",
-                          "choices": ["21", "80", "59"]
+                          "label": "Quanto ficou na conta da sua equipe?",
+                          "choices": ["R$ 22", "R$ 29", "R$ 51"]
                         }
                       ],
-                      "id": "lab-2-2-0-2"
+                      "steps": [
+                        {
+                          "title": "Escrever o valor",
+                          "app": "Banco",
+                          "say": "Escolha a banca certa. Depois, escreva a metade de R$ 58.",
+                          "tip": "Os dois contatos têm o mesmo nome. Leia a linha de baixo.",
+                          "done": [
+                            {
+                              "key": "contato"
+                            },
+                            {
+                              "key": "pago"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir e pagar",
+                          "app": "Banco",
+                          "say": "Confira para quem vai e quanto é. Se estiver certo, pague.",
+                          "tip": "Depois de pagar, o comprovante mostra o saldo antes e o saldo agora.",
+                          "done": [
+                            {
+                              "key": "pix"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o comprovante e responda embaixo.",
+                          "tip": "Veja no comprovante o saldo depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "pix",
+                        "saldo": 80,
+                        "contatos": [
+                          {
+                            "nome": "Feira da vila",
+                            "detalhe": "Banca do João"
+                          },
+                          {
+                            "nome": "Feira da vila",
+                            "detalhe": "Banca da Rita"
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-0-2",
                       "rules": [
                         {
+                          "key": "recebeu",
+                          "accept": ["1"],
+                          "hint": "Falta pagar a banca da Rita.",
+                          "when": [
+                            {
+                              "is": "0",
+                              "say": "O dinheiro foi para a outra banca. Faça outro Pix, agora para a banca da Rita."
+                            }
+                          ]
+                        },
+                        {
                           "key": "pix",
-                          "accept": ["21"],
-                          "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
+                          "accept": ["29"],
+                          "hint": "O Pix precisa ser a metade de R$ 58.",
+                          "when": [
+                            {
+                              "is": "24",
+                              "say": "Confira a metade: a de 50 é 25 e a de 8 é 4."
+                            },
+                            {
+                              "is": "58",
+                              "say": "Cinquenta e oito é a compra inteira. Cada equipe paga a metade."
+                            }
+                          ]
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["59"],
-                          "hint": "Subtraia do saldo inicial só o que saiu."
+                          "accept": ["R$ 51"],
+                          "hint": "Veja no comprovante o saldo depois do pagamento.",
+                          "when": [
+                            {
+                              "is": "R$ 22",
+                              "say": "Vinte e dois é o que sobraria pagando a compra toda."
+                            },
+                            {
+                              "is": "R$ 29",
+                              "say": "Vinte e nove foi o que você pagou. E o que ficou?"
+                            }
+                          ]
                         }
                       ],
-                      "example": [["pago", "21"], ["pix", "21"], ["campo:fim", "59"]],
-                      "explanation": "O pagamento saiu do saldo uma vez.",
-                      "id": "lab-2-2-0-2"
+                      "example": [
+                        ["contato", "1"],
+                        ["pago", "29"],
+                        ["pix", "29"],
+                        ["campo:fim", "R$ 51"]
+                      ],
+                      "explanation": "A metade de 58 é 29. De R$ 80, ficaram R$ 51. Dois contatos podem ter o mesmo nome: confira o detalhe."
                     }
                   }
                 },
@@ -342,10 +595,12 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de Compras na feira.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a compra mais barata pelo total e conferir o saldo depois de pagar.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -368,21 +623,21 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.2.1",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · A meta da equipe",
-        "description": "Abra Banco. Avance 5 semanas e veja o que acontece com o saldo.",
+        "description": "Guardar um pouco por semana, planejar um gasto e ver os juros crescerem.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de A meta da equipe.",
+            "observableResult": "Prever em quanto tempo se chega a uma meta e entender de onde vêm os juros.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Uma semana sem guardar\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +645,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"Sobra para o museu?\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -398,14 +653,14 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"Dois jeitos de render\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["raciocinar", "testar"],
+        "skillsPracticed": ["comparar", "planejar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -414,15 +669,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Escolham uma meta pequena e calculem quantas semanas faltam para chegar nela."
+        ],
         "professionalGuidance": [
-          "Use + uma vez por período. Olhe de onde parte cada aumento.",
-          "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
-          "Use + uma vez por período. Olhe de onde parte cada aumento."
+          "Rodada 1: Uma semana sem guardar. A equipe tem R$ 45, guarda R$ 15 por semana e quer chegar a R$ 120. Avance até a meta. Depois, pense: e se na semana 2 ninguém guardar nada? → São 5 vezes de R$ 15 para juntar R$ 75. Pulando uma semana, a quinta vez cai na semana 6.",
+          "Rodada 2: Sobra para o museu?. A guia vai receber num Pix só: R$ 85 do ônibus e R$ 12 do lanche. Depois, veja se o saldo paga a entrada do museu, de R$ 25. → O Pix foi de R$ 97 e sobraram R$ 23. Para a entrada de R$ 25, faltam R$ 2. Vale somar tudo antes de pagar.",
+          "Rodada 3: Dois jeitos de render. R$ 100 rendem 10% por período de dois jeitos. No simples, os juros são sempre sobre R$ 100. No composto, são sobre o valor de agora. Avance 3 períodos. → O simples chega a R$ 130 e o composto, a R$ 133,10. A cada período, a distância entre eles aumenta."
         ],
         "variants": [
           {
@@ -435,65 +692,113 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "O tempo passa",
+                "title": "Uma semana sem guardar",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Banco. Avance 5 semanas e veja o que acontece com o saldo.",
-                    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
+                    "prompt": "A equipe tem R$ 45, guarda R$ 15 por semana e quer chegar a R$ 120. Avance até a meta. Depois, pense: e se na semana 2 ninguém guardar nada?",
+                    "hints": ["Avance uma semana de cada vez e leia o saldo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-1-0",
                       "band": "construtor",
-                      "title": "O tempo passa",
-                      "goal": "Abra Banco. Avance 5 semanas e veja o que acontece com o saldo.",
-                      "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+                      "title": "Uma semana sem guardar",
+                      "goal": "A equipe tem R$ 45, guarda R$ 15 por semana e quer chegar a R$ 120. Avance até a meta. Depois, pense: e se na semana 2 ninguém guardar nada?",
+                      "help": "Avance uma semana de cada vez e leia o saldo.",
                       "apps": ["Banco", "Calculadora"],
-                      "model": "orcamento",
-                      "data": [25, 7],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Quanto ficou guardado?",
-                          "choices": ["R$ 25", "R$ 60", "R$ 32"]
+                          "label": "Se pularem a semana 2, em que semana chegam à meta?",
+                          "choices": ["5", "6", "7"]
                         }
                       ],
-                      "id": "lab-2-2-1-0"
+                      "steps": [
+                        {
+                          "title": "Avançar até a meta",
+                          "app": "Banco",
+                          "say": "Primeiro, descubra em que semana a equipe chega guardando sempre.",
+                          "tip": "Faltam 75 reais. Conte de 15 em 15.",
+                          "done": [
+                            {
+                              "key": "periodos"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o saldo e responda embaixo.",
+                          "tip": "São necessárias as mesmas vezes de guardar. Só que uma delas atrasa.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Semanas",
+                        "max": 8,
+                        "inicio": 45,
+                        "conta": {
+                          "tipo": "soma",
+                          "valor": 15
+                        },
+                        "rotulo": "Saldo",
+                        "linha": {
+                          "valor": 120,
+                          "nome": "Meta"
+                        }
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-1-0",
                       "rules": [
                         {
                           "key": "periodos",
                           "accept": ["5"],
-                          "hint": "Confira a quantidade de semanas."
+                          "hint": "Pare na primeira semana em que o saldo chega a R$ 120."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["R$ 60"],
-                          "hint": "Veja a barra do saldo depois de avançar."
+                          "accept": ["6"],
+                          "hint": "São necessárias as mesmas vezes de guardar. Só que uma delas atrasa.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Cinco é guardando toda semana. Uma ficou sem depósito."
+                            },
+                            {
+                              "is": "7",
+                              "say": "Só uma semana ficou sem guardar. Quanto a data anda por causa dela?"
+                            }
+                          ]
                         }
                       ],
-                      "example": [["periodos", "5"], ["campo:fim", "R$ 60"]],
-                      "explanation": "O saldo inclui o que já havia e cada novo depósito.",
-                      "id": "lab-2-2-1-0"
+                      "example": [["periodos", "5"], ["campo:fim", "6"]],
+                      "explanation": "São 5 vezes de R$ 15 para juntar R$ 75. Pulando uma semana, a quinta vez cai na semana 6."
                     }
                   }
                 },
@@ -509,54 +814,122 @@
               },
               {
                 "key": "rodada-2",
-                "title": "No caixa da feira",
+                "title": "Sobra para o museu?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Banco, simule um Pix de R$ 32 para a feira. Confira o saldo após o pagamento.",
-                    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
+                    "prompt": "A guia vai receber num Pix só: R$ 85 do ônibus e R$ 12 do lanche. Depois, veja se o saldo paga a entrada do museu, de R$ 25.",
+                    "hints": ["Confira o nome e o valor antes de pagar. É dinheiro de treino."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-1-1",
                       "band": "construtor",
-                      "title": "No caixa da feira",
-                      "goal": "No Banco, simule um Pix de R$ 32 para a feira. Confira o saldo após o pagamento.",
-                      "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
+                      "title": "Sobra para o museu?",
+                      "goal": "A guia vai receber num Pix só: R$ 85 do ônibus e R$ 12 do lanche. Depois, veja se o saldo paga a entrada do museu, de R$ 25.",
+                      "help": "Confira o nome e o valor antes de pagar. É dinheiro de treino.",
                       "apps": ["Banco", "Calculadora"],
-                      "model": "banco",
-                      "data": [90],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Quanto sobrou?",
-                          "choices": ["32", "90", "58"]
+                          "label": "O que sobrou paga a entrada do museu?",
+                          "choices": ["Paga, e sobram R$ 2", "Paga certinho", "Não, faltam R$ 2"]
                         }
                       ],
-                      "id": "lab-2-2-1-1"
+                      "steps": [
+                        {
+                          "title": "Escrever o valor",
+                          "app": "Banco",
+                          "say": "Junte o ônibus e o lanche. Escreva o valor do Pix para a guia.",
+                          "tip": "São 85 mais 12. A entrada do museu não entra neste Pix.",
+                          "done": [
+                            {
+                              "key": "pago"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir e pagar",
+                          "app": "Banco",
+                          "say": "Confira para quem vai e quanto é. Se estiver certo, pague.",
+                          "tip": "Depois de pagar, o comprovante mostra o saldo antes e o saldo agora.",
+                          "done": [
+                            {
+                              "key": "pix"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o comprovante e responda embaixo.",
+                          "tip": "Compare o saldo do comprovante com 25.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "pix",
+                        "saldo": 120,
+                        "contatos": [
+                          {
+                            "nome": "Marta",
+                            "detalhe": "Guia do passeio"
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-1-1",
                       "rules": [
                         {
                           "key": "pix",
-                          "accept": ["32"],
-                          "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
+                          "accept": ["97"],
+                          "hint": "O Pix da guia paga o ônibus e o lanche: some os dois.",
+                          "when": [
+                            {
+                              "is": "85",
+                              "say": "Esse valor paga só o ônibus. Faltou o lanche."
+                            },
+                            {
+                              "is": "110",
+                              "say": "A entrada do museu não vai neste Pix. Some o ônibus e o lanche."
+                            },
+                            {
+                              "is": "122",
+                              "say": "Você juntou a entrada do museu. A guia recebe só o ônibus e o lanche."
+                            }
+                          ]
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["58"],
-                          "hint": "Subtraia do saldo inicial só o que saiu."
+                          "accept": ["Não, faltam R$ 2"],
+                          "hint": "Compare o saldo do comprovante com 25.",
+                          "when": [
+                            {
+                              "is": "Paga, e sobram R$ 2",
+                              "say": "O saldo é 23, e a entrada custa 25. Qual é maior?"
+                            },
+                            {
+                              "is": "Paga certinho",
+                              "say": "Leia o saldo no comprovante e compare com 25."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["pago", "32"], ["pix", "32"], ["campo:fim", "58"]],
-                      "explanation": "O pagamento saiu do saldo uma vez.",
-                      "id": "lab-2-2-1-1"
+                      "example": [["pago", "97"], ["pix", "97"], ["campo:fim", "Não, faltam R$ 2"]],
+                      "explanation": "O Pix foi de R$ 97 e sobraram R$ 23. Para a entrada de R$ 25, faltam R$ 2. Vale somar tudo antes de pagar."
                     }
                   }
                 },
@@ -572,54 +945,103 @@
               },
               {
                 "key": "rodada-3",
-                "title": "O tempo passa",
+                "title": "Dois jeitos de render",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
-                    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
+                    "prompt": "R$ 100 rendem 10% por período de dois jeitos. No simples, os juros são sempre sobre R$ 100. No composto, são sobre o valor de agora. Avance 3 períodos.",
+                    "hints": [
+                      "Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-1-2",
                       "band": "construtor",
-                      "title": "O tempo passa",
-                      "goal": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
-                      "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+                      "title": "Dois jeitos de render",
+                      "goal": "R$ 100 rendem 10% por período de dois jeitos. No simples, os juros são sempre sobre R$ 100. No composto, são sobre o valor de agora. Avance 3 períodos.",
+                      "help": "Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta.",
                       "apps": ["Investimentos", "Calculadora"],
-                      "model": "juros",
-                      "data": [100, 7],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Qual é o saldo na base atual?",
-                          "choices": ["R$ 100", "R$ 114,49", "R$ 107"]
+                          "label": "No período 3, qual é a diferença entre os dois?",
+                          "choices": ["Nenhuma", "R$ 3,10", "R$ 33,10"]
                         }
                       ],
-                      "id": "lab-2-2-1-2"
+                      "steps": [
+                        {
+                          "title": "Avançar 3 períodos",
+                          "app": "Investimentos",
+                          "say": "Comece com R$ 100 e avance 3 períodos, um de cada vez. Veja o valor mudar.",
+                          "tip": "A cada período entram 10% de juros. Dez por cento é uma parte de dez.",
+                          "done": [
+                            {
+                              "key": "periodos",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo.",
+                          "tip": "Leia os dois valores do período 3 e veja quanto falta de um para o outro.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Períodos",
+                        "max": 6,
+                        "inicio": 100,
+                        "conta": {
+                          "tipo": "juro",
+                          "porcento": 10,
+                          "composto": true,
+                          "comparar": true
+                        },
+                        "rotulo": "Valor"
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-1-2",
                       "rules": [
                         {
                           "key": "periodos",
-                          "accept": ["2"],
-                          "hint": "Confira a quantidade de períodos."
+                          "accept": ["3"],
+                          "hint": "Avance até o período 3."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["R$ 114,49"],
-                          "hint": "Veja a barra do saldo depois de avançar."
+                          "accept": ["R$ 3,10"],
+                          "hint": "Leia os dois valores do período 3 e veja quanto falta de um para o outro.",
+                          "when": [
+                            {
+                              "is": "Nenhuma",
+                              "say": "No período 1 eles são iguais. No período 3, já se separaram."
+                            },
+                            {
+                              "is": "R$ 33,10",
+                              "say": "Isso é tudo o que o composto rendeu. Compare um com o outro."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["periodos", "2"], ["campo:fim", "R$ 114,49"]],
-                      "explanation": "Quando a base muda, muda também o rendimento.",
-                      "id": "lab-2-2-1-2"
+                      "example": [["periodos", "3"], ["campo:fim", "R$ 3,10"]],
+                      "explanation": "O simples chega a R$ 130 e o composto, a R$ 133,10. A cada período, a distância entre eles aumenta."
                     }
                   }
                 },
@@ -657,10 +1079,12 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de A meta da equipe.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Prever em quanto tempo se chega a uma meta e entender de onde vêm os juros.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -683,21 +1107,21 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.2.2",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · Acompanhe o mercado",
-        "description": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
+        "description": "Ler taxas no jornal e acompanhar a compra e a venda de uma ação de treino.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de Acompanhe o mercado.",
+            "observableResult": "Comparar porcentagens entre si e calcular o resultado de um investimento, ganhando ou perdendo.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Três edições\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -705,7 +1129,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"Por quanto vender?\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -713,14 +1137,14 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"A taxa também conta\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["raciocinar", "testar"],
+        "skillsPracticed": ["comparar", "planejar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -729,15 +1153,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Procurem uma porcentagem numa notícia e contem um ao outro o que ela quer dizer."
+        ],
         "professionalGuidance": [
-          "Leia os dois percentuais. Subtraia o antigo do atual.",
-          "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
-          "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+          "Rodada 1: Três edições. A taxa subiu e depois desceu. Leia as três edições, deixe aberta a mais recente e compare o começo com o fim. → Subiu 3, desceu 2 e terminou 1 ponto acima. Olhar só uma edição não mostra o caminho todo.",
+          "Rodada 2: Por quanto vender?. Acompanhe os quatro momentos. No fim, descubra por quanto a ação precisava ser vendida para a equipe não perder nada. → A compra custou R$ 45 e os dividendos devolveram R$ 5. Vendendo por R$ 40, ninguém ganha nem perde.",
+          "Rodada 3: A taxa também conta. Para comprar e vender ações, a corretora cobra uma taxa. Acompanhe os cinco momentos e ache o ganho de verdade. → Sem as taxas, o ganho seria de R$ 11. As duas taxas levam R$ 6, e sobram R$ 5."
         ],
         "variants": [
           {
@@ -750,73 +1176,194 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "O jornal da reserva",
+                "title": "Três edições",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
-                    "hints": ["Leia os dois percentuais. Subtraia o antigo do atual."],
+                    "prompt": "A taxa subiu e depois desceu. Leia as três edições, deixe aberta a mais recente e compare o começo com o fim.",
+                    "hints": ["Compare a mesma informação nas edições. Taxa se compara com taxa."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-2-0",
                       "band": "construtor",
-                      "title": "O jornal da reserva",
-                      "goal": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
-                      "help": "Leia os dois percentuais. Subtraia o antigo do atual.",
+                      "title": "Três edições",
+                      "goal": "A taxa subiu e depois desceu. Leia as três edições, deixe aberta a mais recente e compare o começo com o fim.",
+                      "help": "Compare a mesma informação nas edições. Taxa se compara com taxa.",
                       "apps": ["Jornal", "Calculadora"],
-                      "model": "jornal",
+                      "model": "desktop",
                       "data": [],
-                      "labels": [
-                        "Ontem · meta anual de 8%. Pão a R$ 2.",
-                        "Hoje · meta anual de 12%. Pão a R$ 2."
-                      ],
+                      "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Aumento em pontos percentuais",
-                          "choices": ["12", "4", "8"]
+                          "label": "De janeiro a dezembro, a taxa subiu quanto?",
+                          "choices": [
+                            "1 ponto percentual",
+                            "3 pontos percentuais",
+                            "5 pontos percentuais"
+                          ]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E de junho a dezembro, o que ela fez?",
+                          "choices": ["Subiu 2 pontos", "Desceu 2 pontos", "Desceu 3 pontos"]
                         }
                       ],
-                      "id": "lab-2-2-2-0"
+                      "steps": [
+                        {
+                          "title": "Ler janeiro",
+                          "app": "Jornal",
+                          "say": "Abra a edição de janeiro e leia a taxa.",
+                          "tip": "Leia a manchete e o texto. Os números estão nos dois.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ler junho",
+                          "app": "Jornal",
+                          "say": "Agora leia a edição de junho.",
+                          "tip": "Leia a manchete e o texto. Os números estão nos dois.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ler dezembro",
+                          "app": "Jornal",
+                          "say": "Agora leia a edição de dezembro.",
+                          "tip": "Leia a manchete e o texto. Os números estão nos dois.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Responda às duas perguntas, uma de cada vez.",
+                          "tip": "Use só a primeira e a última edição: 8% e 9%.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "jornal",
+                        "edicoes": [
+                          {
+                            "nome": "Janeiro",
+                            "manchete": "Taxa anual de 8%",
+                            "texto": "Primeira edição do ano."
+                          },
+                          {
+                            "nome": "Junho",
+                            "manchete": "Taxa anual de 11%",
+                            "texto": "A taxa mudou no meio do ano."
+                          },
+                          {
+                            "nome": "Dezembro",
+                            "manchete": "Taxa anual de 9%",
+                            "texto": "Última edição do ano."
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-2-0",
                       "rules": [
                         {
                           "key": "linha:0",
                           "accept": ["sim"],
-                          "hint": "Leia a edição anterior primeiro."
+                          "hint": "Falta ler a edição de janeiro."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ler a edição de junho."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta ler a edição de dezembro."
                         },
                         {
                           "key": "linha",
-                          "accept": ["1"],
-                          "hint": "Abra a segunda edição."
+                          "accept": ["2"],
+                          "hint": "Deixe aberta a edição mais recente."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["4"],
-                          "hint": "Compare só as metas anuais."
+                          "accept": ["1 ponto percentual"],
+                          "hint": "Use só a primeira e a última edição: 8% e 9%.",
+                          "when": [
+                            {
+                              "is": "3 pontos percentuais",
+                              "say": "Isso foi de janeiro a junho. Depois ela desceu."
+                            },
+                            {
+                              "is": "5 pontos percentuais",
+                              "say": "Você somou a subida e a descida. Compare só o começo com o fim."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Desceu 2 pontos"],
+                          "hint": "Vá de 11% até 9%. O número aumentou ou diminuiu?",
+                          "when": [
+                            {
+                              "is": "Subiu 2 pontos",
+                              "say": "De 11 para 9 o número diminui."
+                            },
+                            {
+                              "is": "Desceu 3 pontos",
+                              "say": "Três foi a subida até junho. Compare 11% com 9%."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["linha", "0"], ["linha", "1"], ["campo:fim", "4"]],
-                      "explanation": "A diferença entre as duas taxas é medida em pontos percentuais.",
-                      "id": "lab-2-2-2-0"
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["campo:fim", "1 ponto percentual"],
+                        ["campo:p1", "Desceu 2 pontos"]
+                      ],
+                      "explanation": "Subiu 3, desceu 2 e terminou 1 ponto acima. Olhar só uma edição não mostra o caminho todo."
                     }
                   }
                 },
@@ -832,66 +1379,187 @@
               },
               {
                 "key": "rodada-2",
-                "title": "No caixa do Dedé",
+                "title": "Por quanto vender?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                    "prompt": "Acompanhe os quatro momentos. No fim, descubra por quanto a ação precisava ser vendida para a equipe não perder nada.",
                     "hints": [
-                      "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+                      "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-2-1",
                       "band": "construtor",
-                      "title": "No caixa do Dedé",
-                      "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
-                      "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+                      "title": "Por quanto vender?",
+                      "goal": "Acompanhe os quatro momentos. No fim, descubra por quanto a ação precisava ser vendida para a equipe não perder nada.",
+                      "help": "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima.",
                       "apps": ["Investimentos", "Calculadora"],
-                      "model": "bolsa",
-                      "data": [32, 2, 34],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Mudança no caixa em reais",
-                          "choices": ["2", "4", "36"]
+                          "label": "Que preço de venda deixaria o caixa em zero?",
+                          "choices": ["R$ 40", "R$ 43", "R$ 45"]
                         }
                       ],
-                      "id": "lab-2-2-2-1"
+                      "steps": [
+                        {
+                          "title": "Compra",
+                          "app": "Investimentos",
+                          "say": "Toque em Compra. Saem R$ 45 do caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Primeiro dividendo",
+                          "app": "Investimentos",
+                          "say": "Toque em Primeiro dividendo. Entram R$ 2 no caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Segundo dividendo",
+                          "app": "Investimentos",
+                          "say": "Toque em Segundo dividendo. Entram R$ 3 no caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Venda",
+                          "app": "Investimentos",
+                          "say": "Toque em Venda. Entram R$ 38 no caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            },
+                            {
+                              "key": "mes:4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O caixa está completo. Responda embaixo.",
+                          "tip": "Os dividendos já devolveram 5 dos 45. Quanto falta?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "momentos",
+                        "itens": [
+                          {
+                            "nome": "Compra",
+                            "valor": -45
+                          },
+                          {
+                            "nome": "Primeiro dividendo",
+                            "valor": 2
+                          },
+                          {
+                            "nome": "Segundo dividendo",
+                            "valor": 3
+                          },
+                          {
+                            "nome": "Venda",
+                            "valor": 38
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-2-1",
                       "rules": [
                         {
                           "key": "mes:1",
                           "accept": ["sim"],
-                          "hint": "Veja quanto saiu na compra."
+                          "hint": "Falta abrir o momento Compra."
                         },
                         {
                           "key": "mes:2",
                           "accept": ["sim"],
-                          "hint": "Veja o dividendo recebido."
+                          "hint": "Falta abrir o momento Primeiro dividendo."
+                        },
+                        {
+                          "key": "mes:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o momento Segundo dividendo."
+                        },
+                        {
+                          "key": "mes:4",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o momento Venda."
                         },
                         {
                           "key": "mes",
-                          "accept": ["3"],
-                          "hint": "Confira o que entrou na venda."
+                          "accept": ["4"],
+                          "hint": "Termine no último momento, venda, para ver o resultado."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["4"],
-                          "hint": "Inclua também o dividendo."
+                          "accept": ["R$ 40"],
+                          "hint": "Os dividendos já devolveram 5 dos 45. Quanto falta?",
+                          "when": [
+                            {
+                              "is": "R$ 43",
+                              "say": "Quarenta e três é tudo o que entrou. Pense no que falta para chegar a 45."
+                            },
+                            {
+                              "is": "R$ 45",
+                              "say": "Vendendo por 45, os dividendos virariam ganho. A pergunta quer zero."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "4"]],
-                      "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
-                      "id": "lab-2-2-2-1"
+                      "example": [
+                        ["mes", "1"],
+                        ["mes", "2"],
+                        ["mes", "3"],
+                        ["mes", "4"],
+                        ["campo:fim", "R$ 40"]
+                      ],
+                      "explanation": "A compra custou R$ 45 e os dividendos devolveram R$ 5. Vendendo por R$ 40, ninguém ganha nem perde."
                     }
                   }
                 },
@@ -907,66 +1575,220 @@
               },
               {
                 "key": "rodada-3",
-                "title": "No caixa do Dedé",
+                "title": "A taxa também conta",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                    "prompt": "Para comprar e vender ações, a corretora cobra uma taxa. Acompanhe os cinco momentos e ache o ganho de verdade.",
                     "hints": [
-                      "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+                      "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-2-2-2-2",
                       "band": "construtor",
-                      "title": "No caixa do Dedé",
-                      "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
-                      "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+                      "title": "A taxa também conta",
+                      "goal": "Para comprar e vender ações, a corretora cobra uma taxa. Acompanhe os cinco momentos e ache o ganho de verdade.",
+                      "help": "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima.",
                       "apps": ["Investimentos", "Calculadora"],
-                      "model": "bolsa",
-                      "data": [42, 3, 35],
+                      "model": "desktop",
+                      "data": [],
                       "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Mudança no caixa em reais",
-                          "choices": ["-7", "-4", "38"]
+                          "label": "Quanto a equipe ganhou de verdade?",
+                          "choices": ["R$ 5", "R$ 6", "R$ 11"]
                         }
                       ],
-                      "id": "lab-2-2-2-2"
+                      "steps": [
+                        {
+                          "title": "Compra",
+                          "app": "Investimentos",
+                          "say": "Toque em Compra. Saem R$ 50 do caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Taxa da compra",
+                          "app": "Investimentos",
+                          "say": "Toque em Taxa da compra. Saem R$ 3 do caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dividendo",
+                          "app": "Investimentos",
+                          "say": "Toque em Dividendo. Entram R$ 5 no caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Venda",
+                          "app": "Investimentos",
+                          "say": "Toque em Venda. Entram R$ 56 no caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            },
+                            {
+                              "key": "mes:4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Taxa da venda",
+                          "app": "Investimentos",
+                          "say": "Toque em Taxa da venda. Saem R$ 3 do caixa.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            },
+                            {
+                              "key": "mes:4"
+                            },
+                            {
+                              "key": "mes:5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O caixa está completo. Responda embaixo.",
+                          "tip": "Some o que entrou. Depois, tire a compra e as duas taxas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "momentos",
+                        "itens": [
+                          {
+                            "nome": "Compra",
+                            "valor": -50
+                          },
+                          {
+                            "nome": "Taxa da compra",
+                            "valor": -3
+                          },
+                          {
+                            "nome": "Dividendo",
+                            "valor": 5
+                          },
+                          {
+                            "nome": "Venda",
+                            "valor": 56
+                          },
+                          {
+                            "nome": "Taxa da venda",
+                            "valor": -3
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-2-2-2-2",
                       "rules": [
                         {
                           "key": "mes:1",
                           "accept": ["sim"],
-                          "hint": "Veja quanto saiu na compra."
+                          "hint": "Falta abrir o momento Compra."
                         },
                         {
                           "key": "mes:2",
                           "accept": ["sim"],
-                          "hint": "Veja o dividendo recebido."
+                          "hint": "Falta abrir o momento Taxa da compra."
+                        },
+                        {
+                          "key": "mes:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o momento Dividendo."
+                        },
+                        {
+                          "key": "mes:4",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o momento Venda."
+                        },
+                        {
+                          "key": "mes:5",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o momento Taxa da venda."
                         },
                         {
                           "key": "mes",
-                          "accept": ["3"],
-                          "hint": "Confira o que entrou na venda."
+                          "accept": ["5"],
+                          "hint": "Termine no último momento, taxa da venda, para ver o resultado."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["-4"],
-                          "hint": "Inclua também o dividendo."
+                          "accept": ["R$ 5"],
+                          "hint": "Some o que entrou. Depois, tire a compra e as duas taxas.",
+                          "when": [
+                            {
+                              "is": "R$ 6",
+                              "say": "Seis é a venda menos a compra. Faltaram o dividendo e as taxas."
+                            },
+                            {
+                              "is": "R$ 11",
+                              "say": "Onze é o ganho sem contar as taxas. São duas de R$ 3."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "-4"]],
-                      "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
-                      "id": "lab-2-2-2-2"
+                      "example": [
+                        ["mes", "1"],
+                        ["mes", "2"],
+                        ["mes", "3"],
+                        ["mes", "4"],
+                        ["mes", "5"],
+                        ["campo:fim", "R$ 5"]
+                      ],
+                      "explanation": "Sem as taxas, o ganho seria de R$ 11. As duas taxas levam R$ 6, e sobram R$ 5."
                     }
                   }
                 },
@@ -1004,10 +1826,12 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de Acompanhe o mercado.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Comparar porcentagens entre si e calcular o resultado de um investimento, ganhando ou perdendo.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],

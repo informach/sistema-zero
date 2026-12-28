@@ -1,6 +1,6 @@
 # Construtor(a)
 
-[Manifestos para produção, laboratórios obrigatórios e missões dos mapas](simuladores/README.md)
+[Manifestos para produção, computador das atividades e missões dos mapas](simuladores/README.md)
 
 [Autonomia da criança, oficinas na tela e critérios de revisão](AUTONOMIA.md)
 
