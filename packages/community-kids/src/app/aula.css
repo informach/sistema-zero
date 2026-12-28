@@ -325,6 +325,22 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   padding: 0 0.9em;
 }
 
+/* No cartão da Faísca o rótulo tem 40 px e o espaço até a capa é de 16 px. */
+@media (width >= 56.25rem) {
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-block:has(.kids-unit-cyan > .kz-rotulo) {
+    padding: 1.125rem 1.25rem 1.375rem;
+  }
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .kids-unit-cyan:has(> .kz-rotulo) {
+    gap: 1rem;
+  }
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .kids-unit-cyan > .kz-rotulo {
+    min-height: 2.5rem;
+    padding-inline: 1.125rem;
+    gap: 0.5rem;
+    font-size: 1.0625rem;
+  }
+}
+
 /* O botão continua ocupando a capa inteira. Só o desenho sobe para
  * deixar a legenda livre. Na Faísca o desenho é maior e centralizado. */
 .sz-lesson-video-slot .kz-aula-reproduzir__icone {
