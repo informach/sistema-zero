@@ -164,12 +164,17 @@ async function conferirMesaDoQuarto(page) {
     const cima = caixa('.kz-montar__em-cima')
     const baixo = caixa('.kz-montar__em-baixo')
     const cartao = caixa('.kz-familias[data-grandes] > .kz-escolha')
+    const seletor = '.kz-editor__fim > .kz-botao--figura'
+    const desfazer = raiz.querySelector(seletor)
+    const estilo = desfazer && getComputedStyle(desfazer)
     return {
       largura: raiz.clientWidth,
       faisca: !!raiz.closest('[data-band="faisca"]'),
       painel: painel.width,
       pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
-      desfazer: caixa('.kz-editor__fim > .kz-botao--figura')?.width,
+      desfazer: caixa(seletor)?.width,
+      espacos: estilo && [estilo.paddingInlineStart, estilo.columnGap, estilo.paddingInlineEnd],
+      figura: caixa(`${seletor} .kz-ladrilho`)?.width,
       cartao: cartao && [cartao.width, cartao.height],
       cenaLivre: cima?.height && baixo ? baixo.top - cima.bottom : null,
       cabe: !baixo || (baixo.top >= palco.top && baixo.bottom <= palco.bottom + 1),
@@ -180,7 +185,11 @@ async function conferirMesaDoQuarto(page) {
   if (mesa.faisca && mesa.largura >= 1216) {
     assert.equal(mesa.painel, 440)
     assert.equal(mesa.pronto, 84)
-    assert.equal(Math.round(mesa.desfazer), 188)
+    // O arredondamento do texto varia um pixel entre plataformas. A figura
+    // e os espaços da proposta devem ter as mesmas medidas em todas.
+    assert.deepEqual(mesa.espacos, ['14px', '12px', '24px'])
+    assert.equal(mesa.figura, 44)
+    assert.ok(Math.abs(Math.round(mesa.desfazer) - 188) <= 1, 'largura do Desfazer fora do padrão')
     assert.deepEqual(mesa.cartao, [186, 172])
   }
 }
