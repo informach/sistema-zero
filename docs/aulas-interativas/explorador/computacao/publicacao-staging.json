@@ -1,0 +1,284 @@
+{
+  "data": "2026-12-28",
+  "curso": "computacao-explorador",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "computacao-explorador-aula-1",
+      "revisaoPublicada": "73ca64a917e6798bcd4f6f5aefb9d87545990a51386d57827d3b5354ce0a82a9",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 90,
+          "sha256Mp4": "9cd889ad23a4187758103378ae32fd6ca5821dfbee94b951e062bda2853f4520",
+          "sha256Capa": "608e46bcfd44d77d28309fd770f6deb67e6281f8480f766cad4b298e3575c32a"
+        },
+        {
+          "parte": 2,
+          "segundos": 57,
+          "sha256Mp4": "0f0eab57828c364dcd4d3e6c79d8ebfaa691daf5217e487a7ccf84e03c6a3c61",
+          "sha256Capa": "32ae976ae939280095ac4cd74cad54078cc3efa70b93819f4af2642316b70fba"
+        },
+        {
+          "parte": 3,
+          "segundos": 73,
+          "sha256Mp4": "c37be36fcc04417fbad1d6be2900b68b6d846483655ccbfe6d4c5e020593a1a9",
+          "sha256Capa": "a15cdbdc02b4065b157fa06d07cb69f97988fc28247f79a38da3871e6c9b87ee"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "computacao-explorador-aula-2",
+      "revisaoPublicada": "870a9b324dac83ff67cdfa20cca636c99da211b6e47cef6ca1023cbf19696b68",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 74,
+          "sha256Mp4": "d3fdedd3ef3d485dc79d1e91354e6e0ffc6f6aac15d7d727ca0c90abe4a7f116",
+          "sha256Capa": "c692879bbc49c138890179a9089cc9b4f3a522baa12827df306b9f82a68d93e6"
+        },
+        {
+          "parte": 2,
+          "segundos": 70,
+          "sha256Mp4": "0fd5980414cf8201b36142980d507ce00c73ffe311fd65fb9c7e86cafac1e13e",
+          "sha256Capa": "daaa4f0a4a9cb30946135606fb5867e23a442aebe268132d2dda758b0c155e1b"
+        }
+      ]
+    },
+    {
+      "aula": 3,
+      "slug": "computacao-explorador-aula-3",
+      "revisaoPublicada": "5fd32eb5d348305a5913b6fb179a446278d0bdeea86e30dbb18c9e3c1ebddf9d",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 60,
+          "sha256Mp4": "3339d304132f0929164a1757acbe11f35e3724456a9caf08b3d1a3e5edd8d46d",
+          "sha256Capa": "4344a910fe8d3e7756d2712888c580978d69983a6462bd8be0722a8b9e7e5060"
+        },
+        {
+          "parte": 2,
+          "segundos": 71,
+          "sha256Mp4": "59ac8b9701d67df48051eac4109f039504861d34713276e5e779c27d71bdb1e2",
+          "sha256Capa": "5358f42ab830f3061b3cfd3bfc4ee24430fee3fe488842115758f14be58b67b0"
+        }
+      ]
+    },
+    {
+      "aula": 4,
+      "slug": "computacao-explorador-aula-4",
+      "revisaoPublicada": "ad027793fbdf6a6facef331c633459feb78d7807ba0659cc8c842cdebc4958ba",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "ae9474f6360c8b29779e6945e88316adc383fdc38dd6b2c4a1b343df9671181f",
+          "sha256Capa": "8e2cb58997020cc807f6aaa0edbd024c21910d6ef63be200b14af484239e50a9"
+        },
+        {
+          "parte": 2,
+          "segundos": 61,
+          "sha256Mp4": "21fe5b5ec836416e03bd1478139aede6f44529a57f0050866bb0fc88701fd312",
+          "sha256Capa": "db1bdbf5042d93578c167d5645596b1e4d51710d56928fa4bb393d95fceb2a97"
+        }
+      ]
+    },
+    {
+      "aula": 5,
+      "slug": "computacao-explorador-aula-5",
+      "revisaoPublicada": "ea733464f1b0e840f7dc487c209198d5880a71cb3ee895211236bb1ad81f79f5",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 61,
+          "sha256Mp4": "7202d7c7a4e785f1c4c0f57f66c7dc8364231a23fb2ddea8d8e557772db3124e",
+          "sha256Capa": "c5e1736c45e4412c7557159eea7f1370c9c9964f05545bdd4b4c7cbcb4ecbc48"
+        },
+        {
+          "parte": 2,
+          "segundos": 62,
+          "sha256Mp4": "f511e3b976c6bcfc30512afb039cb81ed666b27f009864041c312cf887456c79",
+          "sha256Capa": "2443ebd5ee1a3edb838e75957f76721c3c926ce0227326e5d9c0eb2456ee17bc"
+        },
+        {
+          "parte": 3,
+          "segundos": 71,
+          "sha256Mp4": "20da873d16cdf46d85e101f300c27b91e62e5d7ffa15becdbbe98d071c4bcc7c",
+          "sha256Capa": "18818060b76058def7a133f0d3f12a44e10fdc89567f168467ff3cbef4f720c9"
+        }
+      ]
+    },
+    {
+      "aula": 6,
+      "slug": "computacao-explorador-aula-6",
+      "revisaoPublicada": "da490312f2776e366065ad9c139655d1f854e6077e619e170b56b5eb0f8fd5c0",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 56,
+          "sha256Mp4": "439ee5d209f2c477071c630ac5cc626c48122593cbb5cd061981f900c6a18fe8",
+          "sha256Capa": "23404783d1b7d0d32ea551438a2bab8db3f3944220b51633d8d6e979826a5043"
+        },
+        {
+          "parte": 2,
+          "segundos": 66,
+          "sha256Mp4": "dff2106a05c84b8e9f856a811ff2cbc3f2ef1ce11b6097a1c07d4e0ad360d35f",
+          "sha256Capa": "8653e3a0b78e818ebe3a84a2619ac0b3d109e5e25afd5ca348023fb6b7ab0f16"
+        }
+      ]
+    },
+    {
+      "aula": 7,
+      "slug": "computacao-explorador-aula-7",
+      "revisaoPublicada": "5ea451c6b63c472c9c29d150c0f6bed4d27effae70956a03ea8a70d80f2efb95",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 66,
+          "sha256Mp4": "70ef2c4f4f8fd3f90e6e1b1f9d1835aef4af1ab01ed8f185e89f233a6abfa9b7",
+          "sha256Capa": "3cdcee7345ea6d90414adfaef1fa31243e4ea021da5641e899e3ecbc3eec3bdd"
+        },
+        {
+          "parte": 2,
+          "segundos": 64,
+          "sha256Mp4": "f7b16f454f192a42b22442ff1f7be20ad28eeaf4dc0481991af8b4541a277184",
+          "sha256Capa": "0cd9ba4663f0b05e363443e850f9205821d9f6e9320ee094d2b5d8feb5a10ad2"
+        },
+        {
+          "parte": 3,
+          "segundos": 64,
+          "sha256Mp4": "10e3e22d30193efbc0d59c8c4c5f6aa5666780f5efc6640ac14722cafa7febd2",
+          "sha256Capa": "53c88e89adcb62a4106ce41d6a87ffcfd2e19655215f154704ff3e489fd38adf"
+        }
+      ]
+    },
+    {
+      "aula": 8,
+      "slug": "computacao-explorador-aula-8",
+      "revisaoPublicada": "8e2b8a659d3e07a53150886155d1150bfa02f3a55848ad16e2303dc7de285faf",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 60,
+          "sha256Mp4": "3347272870e7de2a27d8a6f2da3603c086d01efd0d0aad12d4470610017b1ae2",
+          "sha256Capa": "10a06ae2de9cbd575c82c96260ed16c60c6357baea628306e1a1c845040810f8"
+        },
+        {
+          "parte": 2,
+          "segundos": 63,
+          "sha256Mp4": "ed3efbde209786883407b56df91485e22b32fbc27d48f5e20034a733a39175b0",
+          "sha256Capa": "e063e23403ca3c0162c11f0be989e5e685871ee040faf5d1dc427be24ecbd23c"
+        },
+        {
+          "parte": 3,
+          "segundos": 61,
+          "sha256Mp4": "46f2ed4bf275bfa7459af1c4b6df4be4dab94d6d1a1f5e5d56292b6697692b6b",
+          "sha256Capa": "fc4b4c3567546168a0a69dc6625580e831abefeb323f6909e848d7f16d243e91"
+        }
+      ]
+    },
+    {
+      "aula": 9,
+      "slug": "computacao-explorador-aula-9",
+      "revisaoPublicada": "8300ebcf3fdc3c7c6c45f9006ff99e27bb27e2b5b733da592b92fecb4970162c",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 63,
+          "sha256Mp4": "a906602b9d17b5d470a0062ec5382fd861f5136d84de1c96a53fd771d96336a3",
+          "sha256Capa": "e5d5c6f8ac78c36402c0442e43888a629e8407a0c1d158eb38e03bf55142e91c"
+        },
+        {
+          "parte": 2,
+          "segundos": 66,
+          "sha256Mp4": "ab24da4ca5d619197473d44c31dc1b720b4b6c3e3093b7035b237b16d98386fe",
+          "sha256Capa": "667a2226958030e20de93cd78653eb508d89122ff30d36abd0202528788da8cf"
+        },
+        {
+          "parte": 3,
+          "segundos": 66,
+          "sha256Mp4": "e3caa9ac138e7465ed7605c03814549d8c8c3c7715f0a116bc2d898b403a7278",
+          "sha256Capa": "41bf886040785bc8e126ebac70c039fa1728fa5be71da1b53ce801199d710c39"
+        }
+      ]
+    },
+    {
+      "aula": 10,
+      "slug": "computacao-explorador-aula-10",
+      "revisaoPublicada": "b8e1c0d2b432ab099f257bd01a3ef8849cdcabdcbaa05e12c17f4035383f2fe1",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 62,
+          "sha256Mp4": "660a64265bfb1ed9629c934a5bcee3220c899ff738a3bb2033d141f4086c5be4",
+          "sha256Capa": "815748f1c195b6a9309e914f6a66c6943f419878c1f7fb68302e8d98c6731449"
+        },
+        {
+          "parte": 2,
+          "segundos": 59,
+          "sha256Mp4": "a86781382837dbf0f4f52c902977915e7884ff8dc5e09836130a7800e0cca7d3",
+          "sha256Capa": "7a07eca241f9d3b0e974033eed6b58c8272a283ec8f17140c34207e117833c94"
+        },
+        {
+          "parte": 3,
+          "segundos": 70,
+          "sha256Mp4": "33c8dcc0bde2095e3a93185190645ba8146ae92ec87e48b07d97d5080f78dd00",
+          "sha256Capa": "b8a3dd8c50f48b16f926d68816a80e027163c6442181b483f21c65695392344a"
+        }
+      ]
+    },
+    {
+      "aula": 11,
+      "slug": "computacao-explorador-aula-11",
+      "revisaoPublicada": "37591981ce6a81da7a867a0ca3ba627798c72fffd9facf864483df39bccd7bff",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 60,
+          "sha256Mp4": "5e2de66f0c63bfd57faa905a55bc22399b6c256cab765d996b3ec4c18e288a27",
+          "sha256Capa": "1ec9125dd48178d6c16b4984c3db2c017dc3b5992315d3d71f221779d24eca56"
+        },
+        {
+          "parte": 2,
+          "segundos": 59,
+          "sha256Mp4": "1218242e5a8da80c0d067261769b63da9d1e68bfe9a2918442dd21b30528760f",
+          "sha256Capa": "a189310f3dd3800d761e900391d53237525f19e7455886359105397b1e35c122"
+        },
+        {
+          "parte": 3,
+          "segundos": 63,
+          "sha256Mp4": "03dcf8859bd487e3d514f9885a297522ed4f51480fc011b9956f429ff42cc685",
+          "sha256Capa": "c777f2eedf4ebc9fe381a0825a1e8769ba772f75ef1e0cfa9c510e8eeeb17269"
+        }
+      ]
+    },
+    {
+      "aula": 12,
+      "slug": "computacao-explorador-aula-12",
+      "revisaoPublicada": "9b06b20ca51edd3c4438b45511aabdcb2f84bc76e8819ca6232e8c7a7b063bf9",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 64,
+          "sha256Mp4": "544f00a12fb8618adec29c59f94be687b8a0d0bc331b1f1079234a7285dc571d",
+          "sha256Capa": "126197c4a580943c5bd4987386e86b534163a0c6faee94a5b72f12cd81c864f3"
+        },
+        {
+          "parte": 2,
+          "segundos": 61,
+          "sha256Mp4": "bc18e03454540151a74022bfbe2759083ec842f9a2ab0f7ec7e96414713366a5",
+          "sha256Capa": "777ac0db3ec43b5be29755550c3dfc37e76fac82f5ab3b1ba14b04c060b8d2ec"
+        },
+        {
+          "parte": 3,
+          "segundos": 66,
+          "sha256Mp4": "be4acfa42fdca4df5aa5389f4dedb9e512422246030bfbf7fae3af849fb698f3",
+          "sha256Capa": "512c82db201ffdf90b812d4f2ef444844f1cf8a8a3a93c756c9ee026c8844e83"
+        }
+      ]
+    }
+  ]
+}
