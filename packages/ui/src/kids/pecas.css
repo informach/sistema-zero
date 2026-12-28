@@ -787,6 +787,9 @@
   .kz-carta--cor .kz-apoio {
     color: inherit;
   }
+  .kz-grade.kz-portas {
+    gap: calc(var(--fx-vao) * 0.7);
+  }
   .kz-porta {
     display: flex;
     align-items: center;
@@ -802,7 +805,7 @@
     flex: none;
   }
   .kz-porta .kz-ladrilho {
-    --kz-lado: max(2.125rem, calc(var(--fx-ladrilho) * 1.25));
+    --kz-lado: max(2.125rem, calc(var(--fx-ladrilho) * 1.3));
   }
   .kz-porta__texto {
     flex: 1;
@@ -8890,6 +8893,12 @@
     font-family: inherit;
     text-align: start;
     text-decoration: none;
+  }
+  .kz-recados-acoes .kz-item {
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-recados-acoes .kz-item > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.3);
   }
   .kz-item > svg {
     flex: none;

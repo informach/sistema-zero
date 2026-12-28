@@ -43,7 +43,13 @@ function Bloco({
       </div>
       {children}
       {caminho ? (
-        <VerMais noCartao como={Link} href={caminho.href} prefetch={false} className="mt-auto">
+        <VerMais
+          noCartao
+          como={Link}
+          href={caminho.href}
+          prefetch={false}
+          className="mt-auto w-full"
+        >
           {caminho.nome}
         </VerMais>
       ) : null}
