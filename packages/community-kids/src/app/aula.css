@@ -1514,6 +1514,30 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   container: transmissao / inline-size;
   --espaco-ampliar: 14rem;
 }
+/* Na recepção a frase pode ocupar mais linhas do que a altura do vídeo.
+   Só a espera cresce com o texto. Ao admitir, volta a proporção da câmera. */
+.sz-live-stage > .aspect-video:has(.kz-sala__espera):not(:has(.kz-sala__oscilou)) {
+  aspect-ratio: auto;
+}
+.sz-live-stage > .aspect-video > :has(> .kz-sala__espera) {
+  min-height: 56.25cqi;
+  height: auto;
+}
+.kz-sala__espera {
+  overflow-wrap: anywhere;
+}
+@container transmissao (width < 28rem) {
+  .sz-live-stage > .aspect-video > :has(> .kz-sala__espera) {
+    padding: 1.5rem 1rem 0.875rem;
+  }
+  .kz-sala__espera {
+    gap: 0.5rem;
+  }
+  .kz-sala__espera > :first-child {
+    max-width: 3.5rem;
+    max-height: 3.5rem;
+  }
+}
 /* No celular o aviso pode ser mais alto que o vídeo 16:9. O texto determina
    a altura mínima da cena até a transmissão voltar. O vídeo continua montado. */
 .kz-selo.kz-sala__reconectando {

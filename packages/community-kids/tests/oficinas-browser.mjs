@@ -341,6 +341,29 @@ const ROTEIRO = [
   ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
+  [
+    'sala',
+    'aguardando',
+    'OficinaAguardandoProfessor',
+    depois(tocar('Entrar na oficina'), async (page) => {
+      const aviso = page.getByText(/Você está na recepção/).first()
+      await aviso.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      assert.ok(
+        await aviso.evaluate((texto) => {
+          const palco = texto.closest('.sz-live-stage').getBoundingClientRect()
+          const frase = texto.getBoundingClientRect()
+          return (
+            frase.top >= palco.top &&
+            frase.bottom <= palco.bottom &&
+            frase.left >= palco.left &&
+            frase.right <= palco.right
+          )
+        }),
+        'o quadro cortou o aviso de recepção',
+      )
+    }),
+  ],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
   [
     'sala',
