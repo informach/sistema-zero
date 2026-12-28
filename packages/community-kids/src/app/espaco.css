@@ -1317,3 +1317,58 @@
     }
   }
 }
+
+/* O personagem, como o quarto, reserva a cena acima das escolhas em telas verticais.
+   Em paisagem e em telas baixas o palco continua limitado pela altura disponível. */
+@layer components {
+  @media (height >= 64rem) {
+    @container kz-montar (40rem <= width < 56rem) {
+      [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="personagem"] {
+        & .kz-montar__mesa {
+          padding: 1.5rem 1.75rem;
+        }
+        & .kz-montar__palco {
+          height: 32.5rem;
+          padding: 1.125rem;
+        }
+        & .kz-montar__painel {
+          padding: calc(var(--fx-vao) * 0.8);
+        }
+      }
+    }
+  }
+  @container kz-montar (width < 40rem) {
+    [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="personagem"] {
+      & .kz-montar__alto {
+        gap: calc(var(--fx-icone) * 0.6);
+      }
+      & .kz-montar__palco {
+        height: clamp(15rem, 42dvh, 21.25rem);
+      }
+      & .kz-editor__fim {
+        gap: calc(var(--fx-vao) * 0.4);
+      }
+      & .kz-partes-do-personagem {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        & button {
+          justify-content: center;
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+      }
+    }
+  }
+  @container kz-montar (24rem <= width < 56rem) {
+    [data-band="explorador"]
+      .kz-montar[data-montando="personagem"]
+      .kz-editor__fim
+      > .kz-botao--figura {
+      width: var(--fx-toque);
+      font-size: 0;
+      gap: 0;
+      padding: 0;
+    }
+  }
+}

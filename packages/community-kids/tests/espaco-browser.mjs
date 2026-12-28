@@ -51,6 +51,20 @@ const RANKING = [
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
+  if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
+    if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
+    assert.equal(palco.height, width === 390 ? 340 : 520)
+    const botoes = page.locator('.kz-partes-do-personagem button')
+    if (width === 390 && (await botoes.count()) >= 3) {
+      const [primeiro, segundo, terceiro] = await Promise.all(
+        [0, 1, 2].map((i) => botoes.nth(i).boundingBox()),
+      )
+      assert.equal(primeiro.y, segundo.y)
+      assert.ok(terceiro.y >= primeiro.y + primeiro.height)
+    }
+    return
+  }
   if (width !== 1440 || height !== 900) return
   await page.evaluate(() => document.fonts.ready)
   const painel = page.locator('[data-montando="personagem"] .kz-montar__painel')
