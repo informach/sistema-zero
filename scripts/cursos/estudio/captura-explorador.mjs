@@ -626,6 +626,18 @@ for (const [curso, c] of Object.entries(CURSOS)) {
   ])
   lidas.push(...(await Promise.all(c.programas.map((x) => doPrograma(curso, x)))))
   if (c.toques) lidas.push(await porToques(curso, c.toques))
+  if (curso === 'guarda-estrelas') {
+    // Quando há um valor inicial, o indicador ocupa uma linha e muda a escala do palco.
+    const p = await pagina({ curso, aula: 2, parte: 'do-seu-jeito', etapa: 5 })
+    await expandir(p)
+    await quadro(p).getByRole('button', { name: /Rodar/ }).first().tap()
+    await quadro(p).getByText('Começou com', { exact: false }).first().waitFor()
+    lidas.push({
+      'palco-inicial': await palco(p),
+      'cena-inicial': await lugar(quadro(p).locator('.sz-palco__cena')),
+    })
+    await p.close()
+  }
   tudo[curso] = Object.assign({}, ...lidas)
   for (const [n, v] of Object.entries(tudo[curso]))
     console.log(n, v ? `${v.d.length} [${[v.x, v.y, v.w, v.h].map(Math.round)}]` : 'nada')

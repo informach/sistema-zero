@@ -370,7 +370,7 @@
 
 [long pause]
 
-[pleased, lively voice] Oi! O nosso placar já sobe e já desce. Toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo!
+[pleased, lively voice] Oi! Vamos voltar ao nosso jogo na praia! Um toque na estrela enche um lugar do placar. O pássaro tira uma estrela. Até agora, toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo!
 
 [confident, clear, unhurried voice] O gato vai cuidar do placar. Eu toco nele, embaixo do palco. Isso precisa acontecer logo no começo do jogo. Então eu abro a gaveta amarela, a da bandeira. E toco no Começar, o da bandeirinha verde. Agora, a gaveta verde, a da estrela. Este bloco, com uma bandeira e uma estrela, é o Começar com. Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma. Eu toco no bloco, e ele encaixa embaixo do Começar. Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três. Eu escolho o um: uma estrela de presente. Vou apertar Rodar. Olhe o placar!
 
@@ -384,9 +384,9 @@
 
 [long pause]
 
-[pleased, lively voice] O nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é aonde a gente quer chegar. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa!
+[pleased, lively voice] O nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é o que a gente quer conseguir. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa!
 
-[confident, clear, unhurried voice] O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três.
+[confident, clear, unhurried voice] O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número que você escolheu, o jogo faz o que estiver embaixo do Juntar. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três.
 
 [interested, animated voice] Agora, a festa!
 
@@ -400,35 +400,35 @@
 
 [long pause]
 
-[pleased, lively voice] Três estrelas, e a festa começa!
+[pleased, lively voice] Olhe o placar. Já tenho duas. Mais um toque na estrela... Pronto! Juntei três estrelas, e a festa começa!
 
 [thoughtful] Só que olha: eu toco no pássaro, e o placar desce. O jogo continuou!
 
 [curious] O que falta para a partida terminar na festa?
 
-[pleased, lively voice] Falta o fim!
+[pleased, lively voice] Falta o fim! Procure o grupo do Juntar. Ele fica mais embaixo, depois do Começar. O bloco rosa, logo embaixo do Juntar, é o Som.
 
-[confident, clear, unhurried voice] O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Depois dele, nada mais acontece. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar.
+[confident, clear, unhurried voice] O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Quando ela acaba, tocar nos personagens não muda mais o placar. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar.
 
 [pleased, lively voice] Três estrelas, palmas... acabou! Agora eu toco no pássaro, e nada muda.
 
 [reassuring, encouraging voice] Para jogar outra vez, é só apertar Rodar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Procure o Juntar. Logo embaixo dele está o bloco rosa, o Som. Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.
 
 [long pause]
 
 [pleased, lively voice] O seu jogo tem começo, regras e fim! Quem faz o jogo decide se ele é fácil ou difícil. Olhe primeiro como eu faço.
 
-[confident, clear, unhurried voice] Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar e junto duas estrelas.
+[confident, clear, unhurried voice] Eu quero um jogo mais difícil. Procure o grupo do pássaro. Ele fica mais acima, depois do grupo da estrela. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas.
 
 [curious] E se eu tocar no pássaro, como o placar vai ficar?
 
 [pleased, lively voice] Vazio! Ele tirou as duas. Ficou mais difícil.
 
-[reassuring, encouraging voice] Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! Se quiser um desafio extra, faça o gato devolver o placar do começo. O bloco Estrelas do começo mora na gaveta verde, a da estrela.
+[reassuring, encouraging voice] Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! E olha este desafio extra! Eu quero tocar no gato e voltar ao placar do começo. Eu escolho o gato, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Abro a gaveta verde, a da estrela. Este bloco, com uma seta que dá a volta, é o Estrelas do começo. Ele devolve a quantidade de estrelas que eu tinha no início. Eu toco nele, e ele encaixa embaixo do Ao tocar do gato. Aperto Rodar. Comecei com uma. Toco na estrela. Agora são duas. Toco no gato. Voltei a ter uma!
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha uma regra para mudar. Mude o número dela: pode ser igual ao meu ou outro. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha uma regra para mudar. Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [pleased, lively voice] Estas regras quem inventou foi você!
 

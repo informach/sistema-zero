@@ -301,6 +301,7 @@
   "guarda-estrelas": {
     "cena": [785.59, 282.38, 0.47627],
     "cena-pronta": [722.05, 330.39, 0.45599],
+    "cena-inicial": [836.5, 334.38, 0.38999],
     "guarda-estrelas-base-passo-1": [0, 0, 1366, 965],
     "guarda-estrelas-botao-verificar": [1130.86, 895.25, 204.34, 58],
     "guarda-estrelas-selo-parado": [838.0, 95.38, 117.16, 40],
@@ -388,6 +389,7 @@
     "guarda-estrelas-pega-extra-9": [122.4, 206.88, 311.86, 89.7],
     "guarda-estrelas-bloco-extra-9-sz-frame-cv-tocar": [430.74, 97.77, 313.86, 91.7],
     "guarda-estrelas-pega-extra-10": [122.4, 455.27, 365.71, 83.95],
-    "guarda-estrelas-bloco-extra-10-sz-cv-reiniciar-estrelas": [176.79, 178.27, 367.71, 85.95]
+    "guarda-estrelas-bloco-extra-10-sz-cv-reiniciar-estrelas": [176.79, 178.27, 367.71, 85.95],
+    "guarda-estrelas-palco-inicial": [779.59, 212.38, 574, 362]
   }
 }
