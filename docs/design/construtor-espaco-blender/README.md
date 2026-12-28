@@ -6,7 +6,7 @@ cenários 3D em WebP). São a base visual dos cursos 3D do Construtor: cada cate
 quatro variações, e a criança escolhe a que mais gosta no bloco **Criar o objeto … com o modelo …**
 (o seletor do bloco mostra a miniatura de cada uma). Trocar a variação nunca muda o jogo.
 
-Substituem os três GLBs provisórios de `docs/aulas-interativas/construtor/prototipos-base/3d/modelos/`
+Substituem os três GLBs provisórios de `docs/aulas-interativas/arquivados/prototipos-base/3d/modelos/`
 (primitivas exportadas do exemplo da galeria).
 
 ![As 16 peças](galeria/catalogo.webp)

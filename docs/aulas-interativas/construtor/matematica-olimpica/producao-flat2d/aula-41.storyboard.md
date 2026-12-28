@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/41-horas-minutos-e-segundos.
 
 ## Clipe video-41-ideia · Primeiro até a hora cheia
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `campinho` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `campinho` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Aqui, primeiro ande até o horário marcado, depois conte o que passa dele.” | detalhe | O trecho de 6h30 até a bandeirinha acende, com 30 min. | só a voz da Helena | resto da linha | nomear a ideia |
 | 7 | “Oitenta menos trinta: cinquenta minutos do ensaio passam das sete.” | detalhe | O trecho depois da bandeirinha acende, com 50 min; os dois trechos, juntos, ficam embaixo da chave de 80. | só a voz da Helena | chave | mostrar o resultado |
 | 8 | “Agora é a sua vez, com um relógio de ponteiros.” | medio (fusao) | Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Acertar o relógio”, “Contar o tempo”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Onde fica cada ponteiro?” | conjunto | Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “E o das horas?” | conjunto | Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o relógio do jogo marcando sete horas em ponto, com o cartão do plano ao lado e os espaços vazios.
 
@@ -46,7 +46,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-41-conferir · Olho no engano: setenta minutos passam de uma hora
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `onibus-da-excursao` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `onibus-da-excursao` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

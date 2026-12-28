@@ -11,3 +11,5 @@
 [engaging, energetic, conversational voice] Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes. Juros em cima de juros? Isso mesmo, Zappy, como a bola de neve.
 
 [upbeat, encouraging voice] Esses planos são de brincadeira, e nenhum deles é promessa de ganho. Agora pense: no segundo período, sobre quanto cada plano calcula os juros, e qual dos dois termina maior?
+
+[upbeat, encouraging voice] Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos. Depois, compare onde chegam os dois planos.

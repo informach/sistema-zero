@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/02-numeros-que-passam-de-mil
 
 ## Clipe video-2-ideia · Separar os milhares do resto
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `estadio` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `estadio` · Figurino: Helena `helena-aula`, Dedé criança `dede-futebol`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-2-ideia-1 · Desmontar e comparar
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-do-computador` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-do-computador` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-2-conferir · Olho no engano: olhar só o primeiro algarismo
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

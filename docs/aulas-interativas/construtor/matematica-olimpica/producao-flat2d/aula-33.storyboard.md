@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/33-girar-em-quartos-de-volta
 
 ## Clipe video-33-ideia · Quatro quartos fazem uma volta
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-33-ideia-1 · Girar não muda o tamanho
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `quintal-com-ladrilhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `quintal-com-ladrilhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-33-ideia-2 · Tirar as voltas inteiras
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-33-conferir · Olho no engano: um clique não é uma volta
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
+Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -9,18 +9,21 @@ import { carregarEdicao } from '@sistemazero/core/activity-games/edicoes-financa
 import { useCataloguePage } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
+import { pageSessionId } from '@sistemazero/member-shell/lib/session-fetch'
 import dynamic from 'next/dynamic'
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef } from 'react'
-import { preload } from 'react-dom'
 import { adiantar, lerAcervo, lerMapa } from '@/components/kids/bibliotecas/adiantado'
 import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
+import {
+  consumirDocumento,
+  type MapaInicial,
+} from '@/components/kids/bibliotecas/documento-inicial'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
-import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
-import { arquivosDaTela } from '@/components/kids/computacao/arquivos'
-import { nivelDeComputacao, ordemDosJogos } from '@/components/kids/computacao/catalogo'
+import { carregarMapaComputacao, prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
+import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 
 import {
@@ -41,10 +44,9 @@ const MapaDasFinancas = dynamic(
   { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
 )
 
-const MapaComputacao = dynamic(
-  () => import('@/components/kids/computacao/mapa').then((m) => m.MapaComputacao),
-  { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
-)
+const MapaComputacao = dynamic(carregarMapaComputacao, {
+  loading: () => <EsperaDaFaixa ferramenta="mapa" />,
+})
 
 const ConstructorMap = dynamic(
   () => import('@/components/kids/construtor/matematica/mapa').then((m) => m.ConstructorMap),
@@ -57,6 +59,7 @@ export function LibraryActivities({
   subjectKey,
   comAvaliacoes = false,
   adiantarAcesso = true,
+  primeiraLeitura,
   desenho,
   jogo = null,
   trilhaId,
@@ -68,6 +71,7 @@ export function LibraryActivities({
   /** Procurar os simulados: o botão fica embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
   adiantarAcesso?: boolean
+  primeiraLeitura?: MapaInicial
   desenho?: DesenhoDaEtapa
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
   jogo?: number | null
@@ -78,16 +82,8 @@ export function LibraryActivities({
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
   semMapa?: ReactNode
 }) {
-  // No HTML inicial, buscar apenas os arquivos públicos da edição selecionada durante a
-  // hidratação. O quadro usa fetch com as mesmas credenciais. Na navegação interna vale o clique.
-  if (typeof window === 'undefined' && desenho?.materia === 'computacao') {
-    const nivel = nivelDeComputacao(desenho.faixa, desenho.nivel)
-    if (nivel)
-      for (const href of Object.values(arquivosDaTela(nivel).arquivos))
-        preload(href, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low' })
-  }
-  // No acesso por endereço não houve o clique que antecipa a arte. A conferência do
-  // acervo abaixo ainda é obrigatória, mesmo se a composição mudou desde a trilha.
+  // No acesso direto, deixar o JavaScript inicial carregar antes dos arquivos do jogo.
+  // Depois da montagem, a arte e os recursos vêm em paralelo com a conferência do acervo.
   useEffect(() => {
     if (desenho) prepararMapa(desenho)
   }, [desenho])
@@ -104,10 +100,19 @@ export function LibraryActivities({
   const primeira = useRef<Promise<Response> | undefined>(undefined)
   useEffect(() => {
     const saida = new AbortController()
-    const inicial = trilhaId
-      ? (entry?.library(libraryId, subjectKey, saida.signal) ??
-        (combinar ? lerMapa(libraryId, saida.signal, adiantarAcesso) : undefined))
-      : undefined
+    const documento = consumirDocumento(
+      primeiraLeitura,
+      libraryId,
+      subjectKey,
+      pageSessionId(),
+      performance.now(),
+    )
+    const clique = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
+    const inicial =
+      clique ??
+      (documento || (trilhaId && combinar)
+        ? lerMapa(libraryId, saida.signal, adiantarAcesso, documento)
+        : undefined)
     inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
     const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso, inicial?.access)
@@ -116,7 +121,7 @@ export function LibraryActivities({
       liberar()
       saida.abort()
     }
-  }, [adiantarAcesso, combinar, entry, libraryId, subjectKey, trilhaId])
+  }, [adiantarAcesso, combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const inicial = !cursor ? primeira.current : undefined

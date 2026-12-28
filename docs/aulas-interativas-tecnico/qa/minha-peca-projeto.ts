@@ -46,7 +46,7 @@ import { parseJS } from '../../../packages/studio/src/parsers/js'
 
 export const MINHA_PECA_CURSO = 'jornada-construtor-extra-3'
 export const MINHA_PECA_PREFIXO = 'minha-peca'
-export const MINHA_PECA_PASTA = 'construtor/minha-primeira-peca'
+export const MINHA_PECA_PASTA = 'arquivados/minha-primeira-peca'
 /** O nome do modelo no Molda, a vaga de arte e o nome do modelo 3D nos materiais do jogo. */
 export const VAGA_PECA = 'minha-peca'
 /** O objeto que a criança cria no jogo com o modelo da vaga. */

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Organize a notícia. Cuidado com as unidades.",
+                "prompt": "Encaixe a meta anterior, a nova e a diferença entre elas. Uma peça sobra.",
                 "hints": [
                   "Procure duas taxas e uma diferença entre taxas.",
                   "A meta orienta juros. A etiqueta informa um preço."
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Some só a produção final deste ano.",
+                "prompt": "Marque os produtos finais novos e os serviços feitos neste ano.",
                 "hints": [
                   "Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?",
                   "Volte à pergunta: o que você precisaria saber sobre cada família?"

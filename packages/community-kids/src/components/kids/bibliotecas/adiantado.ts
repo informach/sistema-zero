@@ -1,6 +1,7 @@
 import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+import type { MapaInicial } from './documento-inicial'
 
 export function lerAcervo(
   libraryId: string,
@@ -22,7 +23,26 @@ const tentativas = (libraryId: string) =>
 export const oQueJaFez = { acesso, tentativas }
 
 /** Só os mapas que usam a chave de início pedem o acesso junto com as demais leituras. */
-export function lerMapa(libraryId: string, signal: AbortSignal, comAcesso = false) {
+export function lerMapa(
+  libraryId: string,
+  signal: AbortSignal,
+  comAcesso = false,
+  documento?: MapaInicial['dados'],
+) {
+  if (documento) {
+    const dados = documento.then((resultado) => {
+      signal.throwIfAborted()
+      return resultado
+    })
+    const indisponivel = () => new Response(null, { status: 503 })
+    return {
+      data: dados.then((r) => (r ? Response.json(r.page) : indisponivel())),
+      history: dados.then((r) => (r ? Response.json(r.progress) : indisponivel())),
+      access: comAcesso
+        ? dados.then((r) => (r?.access ? Response.json(r.access) : indisponivel()))
+        : undefined,
+    }
+  }
   const query = libraryItemsPageQuery(null)
   const combinado = sessionFetch(
     `/api/bibliotecas/acervo/${libraryId}?${query}&withProgress=true`,

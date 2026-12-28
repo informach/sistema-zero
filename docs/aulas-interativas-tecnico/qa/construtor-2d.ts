@@ -6,7 +6,7 @@ import type { ConstrutorBaseConfig } from './construtor-base-tipos'
 
 export const config2D: ConstrutorBaseConfig = {
   curso: 'nave-contra-asteroides',
-  pasta: resolve(import.meta.dir, '../../aulas-interativas/construtor/nave-contra-asteroides'),
+  pasta: resolve(import.meta.dir, '../../aulas-interativas/arquivados/nave-contra-asteroides'),
   prefixo: 'nave-contra-asteroides',
   nome: 'Nave Contra Asteroides',
   dimensao: '2d',

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/17-fracoes-na-reta.roteiro.m
 
 ## Clipe video-17-ideia · A pista cortada em partes iguais
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-corrida` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-corrida` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-ideia-1 · Dividir tortas e passar do inteiro
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `varanda-da-avo` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-cozinha`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `varanda-da-avo` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-cozinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-conferir · Olho no engano: número maior embaixo, pedaço maior?
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

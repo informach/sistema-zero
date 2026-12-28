@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). V
 
 ## Clipe computacao-construtor-a08-p01 · Música sem sinal
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `van-da-expedicao`
+Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `van-da-expedicao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,11 +21,11 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 9 | “Ela toca na serra? Faça o joinha.” | próximo | A música nova da Debinha na lista, com o ícone de link e a data de hoje; o sinal continua com o x. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 10 | “Não toca:” | detalhe | O papelzinho de endereço da música nova aponta para a serra sem sinal, e a rodinha de carregando gira sem parar. | Helena `apresentar`, `joinha-baixo` | outras músicas | confirmar o aquecimento |
 | 11 | “O que a Debinha teria que fazer antes de sair,” | comparação | A música nova ao lado de um lugar vazio na gaveta do celular, pulsando de leve. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | planejar |
-| 12 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a van na serra ao fundo. | Helena `apresentar` | van | passar a vez |
+| 12 | “Ela pode baixar a música antes de sair e ouvir a cópia sem internet.” | conjunto | Helena mostra o arquivo guardado antes da viagem. Na serra, a cópia toca com o sinal de rede apagado. | Helena `apresentar` | van | conferir a previsão |
 
 **Voz da Debinha:** “Ah, não, parou bem no refrão!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** a música nova ao lado do lugar vazio na gaveta do celular, a van na serra ao fundo; Helena em escuta.
+**Termina em:** Helena mostra o arquivo guardado antes da viagem. Na serra, a cópia toca com o sinal de rede apagado.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `van-da-expedicao`; objetos `van-da-expedicao`, `icone-de-sinal`, `celular-da-musica`, `notas-musicais`, `servidor-remoto`, `gaveta-do-celular`, `endereco-e-casa`, `musica-nova`.
 

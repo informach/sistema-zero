@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada papel de dívida a quem recebe o dinheiro.",
+                "prompt": "Encaixe um papel de dívida em cada espaço. Deixe de fora o que não é empréstimo.",
                 "hints": [
                   "Qual cartão representa ser dono de uma parte?",
                   "Pense no papel da pessoa antes e depois da troca."
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Some só o que o escudo do primeiro grupo cobre.",
+                "prompt": "Marque só os valores cobertos pelo escudo do primeiro grupo.",
                 "hints": [
                   "Confira o tipo e o grupo de cada linha.",
                   "Observe o grupo de cada depósito."

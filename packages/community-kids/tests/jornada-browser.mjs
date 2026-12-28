@@ -292,6 +292,18 @@ await runKidsComponentBrowser(
             if (cena === 'antes') {
               const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
               await trilho.waitFor()
+              // A ação com palavra usa o fundo do quadrado, mas precisa caber no próprio botão.
+              const cortados = await page
+                .locator('.sz-scene-workspace-actions .kz-painel-botao')
+                .evaluateAll((botoes) =>
+                  botoes
+                    .filter(
+                      (b) =>
+                        b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1,
+                    )
+                    .map((b) => b.textContent),
+                )
+              assert.deepEqual(cortados, [], 'texto maior que o botão da experiência')
               if (faixa === 'faisca' || faixa === 'explorador') {
                 const ouvir = page.getByRole('button', { name: 'Ouvir o que falta', exact: true })
                 const [barra, botao] = await Promise.all([

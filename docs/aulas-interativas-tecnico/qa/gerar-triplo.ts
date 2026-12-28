@@ -27,7 +27,7 @@ const help = `# Passo a passo do projeto: Tiro triplo\n\nPoder do Construtor. Aq
 await gerarPoder({
   nome: 'Tiro triplo',
   pasta: 'poder-tiro-triplo',
-  trilha: 'construtor',
+  trilha: 'arquivados',
   prefixo: 'triplo',
   tipo: 'Poder do Construtor',
   curso: TRIPLO_CURSO,

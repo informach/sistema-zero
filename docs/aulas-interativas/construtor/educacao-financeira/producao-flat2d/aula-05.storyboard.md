@@ -29,7 +29,7 @@ Duração estimada: 74 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `banco-brincadeira`; objetos `barra-azul`, `barra-dourada`, `seta-base`, `chave-montante`, `figurante-atendente`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a05-p02 · A bola de neve dos juros
-Duração estimada: 69 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro dos dois planos, simples e compostos
+Duração estimada: 78 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro dos dois planos, simples e compostos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,11 +41,13 @@ Duração estimada: 69 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy
 | 6 | “Juros em cima de juros?” | comparação | O Zappy pousa no canto do quadro, longe das colunas, e fala; a bola de neve pequena continua no canto oposto. | Zappy fala, espantado; Helena, de boca parada | quadro | a pergunta do Zappy |
 | 7 | “Esses planos são de brincadeira” | médio | Um selo de brincadeira no canto do quadro. | Helena `pensar` | quadro | limite do exemplo |
 | 8 | “qual dos dois termina maior?” | comparação | A coluna do segundo período vazia e pulsando nas duas linhas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 9 | “Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar empréstimo de Dedé e duas páginas do calendário. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 10 | “Depois, compare onde chegam os dois planos.” | conjunto | Ao lado, mostrar dois caminhos de moedas com a chegada em aberto. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Juros em cima de juros?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O quadro com 100 e 110 nas duas linhas, as duas setas de base e a coluna do segundo período vazia.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, empréstimo de Dedé e duas páginas do calendário. Depois, dois caminhos de moedas com a chegada em aberto. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `zappy`; cenário `quadro-planos`; objetos `meme-bola-neve`, `quadro-planos`, `seta-base`, `selo-brincadeira`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `zappy`; cenário `quadro-planos`; objetos `meme-bola-neve`, `quadro-planos`, `seta-base`, `selo-brincadeira`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

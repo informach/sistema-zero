@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/23-por-cento-uma-parte-de-qu
 
 ## Clipe video-23-ideia · Por cento é parte do inteiro
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-23-ideia-1 · O inteiro mudou
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-23-conferir · Olho no engano: subiu e desceu igual?
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

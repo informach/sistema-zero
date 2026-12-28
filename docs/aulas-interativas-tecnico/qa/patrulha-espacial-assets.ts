@@ -90,7 +90,7 @@ export function patrulhaAssetsPortateis(): ProjectAsset[] {
 if (import.meta.main) {
   const destino = resolve(
     import.meta.dirname,
-    '../../aulas-interativas/construtor/prototipos-base/fontes/3d/assets.json',
+    '../../aulas-interativas/arquivados/prototipos-base/fontes/3d/assets.json',
   )
   writeFileSync(destino, formatarJson(patrulhaAssets()))
   console.log(`assets.json com ${ESPACO_PECAS.length} referências da biblioteca`)

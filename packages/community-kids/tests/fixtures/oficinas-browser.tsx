@@ -15,9 +15,11 @@ import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
+import { Numeros } from '../../src/components/kids/moldura/numeros'
 import { voltarPara } from '../../src/components/kids/nav'
 import { Oficinas } from '../../src/components/kids/oficinas/oficinas'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { contaDe } from './conta-do-menu'
 import { agenda, DIA, encontro } from './oficinas-de-mentira'
 import { PaginaComMenu } from './pagina-com-menu'
 import { type CenaDoProjeto, PROJETO } from './projeto-de-mentira'
@@ -47,6 +49,14 @@ const AGENDA = [
   encontro('regra', -DIA, { title: 'Primeira regra do jogo', occurrenceState: 'ended' }),
 ]
 
+// Nas pranchas a Faísca vê o encontro de amanhã. As outras faixas veem a sala abrindo.
+const proposta = [
+  faixa === 'faisca'
+    ? encontro('amanha', DIA, { title: 'Vamos fazer um robô!' })
+    : encontro('abrindo', 5 * 60_000, { title: 'Vamos fazer um robô', occurrenceState: 'lobby' }),
+  ...AGENDA.slice(1),
+]
+
 if (cena === 'video') transmitirNaProva()
 const cenaDaSala = (cena === 'caiu' || cena === 'video' ? 'aberta' : cena) as CenaDaSala
 let aparelho: string | undefined
@@ -59,7 +69,15 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     return cena === 'falha'
       ? Response.json({}, { status: 503 })
       : Response.json(
-          agenda(...(cena === 'vazia' ? [] : cena === 'marcada' ? AGENDA.slice(1) : AGENDA)),
+          agenda(
+            ...(cena === 'vazia'
+              ? []
+              : cena === 'marcada'
+                ? AGENDA.slice(1)
+                : cena === 'proposta'
+                  ? proposta
+                  : AGENDA),
+          ),
         )
   if (url.pathname.startsWith('/api/live/courses/')) return Response.json(AULA)
   if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname))
@@ -85,7 +103,10 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 const TELAS: Record<string, () => ReactNode> = {
   agenda: () => (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
-      <Oficinas viewerId={CRIANCA} />
+      <Oficinas
+        viewerId={CRIANCA}
+        numeros={<Numeros dados={contaDe(faixa).gamification} no="pagina" />}
+      />
     </KidsBand>
   ),
   // O projeto depois do encontro; `nao` é o projeto que não veio.
@@ -105,19 +126,17 @@ const TELAS: Record<string, () => ReactNode> = {
     </KidsBand>
   ),
   sala: () => (
-    <div className="kids-aula pt-6 pb-40 md:pt-8 md:pb-32">
-      <LiveRoomClient
-        sessionId="missao"
-        initialRoom={sala(cenaDaSala)}
-        initialLesson={AULA}
-        viewerId={CRIANCA}
-        viewerWatermark={null}
-        lessonDraftsEnabled={false}
-        helpRequests
-        voiceInput={false}
-        faixa={faixa}
-      />
-    </div>
+    <LiveRoomClient
+      sessionId="missao"
+      initialRoom={sala(cenaDaSala)}
+      initialLesson={AULA}
+      viewerId={CRIANCA}
+      viewerWatermark={null}
+      lessonDraftsEnabled={false}
+      helpRequests
+      voiceInput={false}
+      faixa={faixa}
+    />
   ),
 }
 const montar = TELAS[tela]

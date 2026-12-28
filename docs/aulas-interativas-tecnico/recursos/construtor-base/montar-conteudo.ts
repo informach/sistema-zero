@@ -9,7 +9,7 @@ if (!['nave-contra-asteroides', 'patrulha-espacial'].includes(course))
   throw new Error('Informe nave-contra-asteroides ou patrulha-espacial.')
 const dimension = course === 'patrulha-espacial' ? '3d' : '2d'
 const folder = `construtor-${dimension === '2d' ? 'nave' : 'patrulha'}`
-const path = resolve(root, 'docs/aulas-interativas/construtor', course)
+const path = resolve(root, 'docs/aulas-interativas/arquivados', course)
 const authored = JSON.parse(readFileSync(resolve(path, 'curso-autoria.json'), 'utf8'))
 const lessons = authored.aulas
 if (!Array.isArray(lessons) || !lessons.length)

@@ -31,6 +31,8 @@ await runKidsComponentBrowser(
     for (const faixa of faixas)
       for (const [largura, altura] of [
         [1440, 900],
+        [1280, 800],
+        [1024, 768],
         [834, 1112],
         [768, 1024],
         [390, 844],
@@ -78,7 +80,7 @@ await runKidsComponentBrowser(
           if (tela !== 'nome') assert.deepEqual(medida.partidas, [], `${onde}: palavra partida`)
           assert.equal(
             Boolean(medida.numeros),
-            largura >= (tela === 'criar' ? 1024 : 640) &&
+            largura >= (tela === 'criar' ? 1280 : 640) &&
               ['inicio', 'criar'].includes(tela) &&
               ['explorador', 'construtor', 'inventor'].includes(faixa),
             `${onde}: números`,
@@ -86,7 +88,7 @@ await runKidsComponentBrowser(
           // Na ordem, da esquerda para a direita. No celular estreito, com Voltar, o título ganha a própria linha.
           const { voltar, titulo, numeros, acao, apoios } = medida
           // No tablet, mais de uma ação desce junta para a linha de baixo.
-          const largo = largura >= (tela === 'cheio' ? 1024 : 640)
+          const largo = largura >= (tela === 'cheio' ? 1280 : 640)
           const linha = [
             voltar,
             largura >= 384 || !voltar ? titulo : null,
@@ -101,6 +103,18 @@ await runKidsComponentBrowser(
           if (tela !== 'trilha') assert.ok(titulo?.w >= 40, `${onde}: o título sumiu`)
           assert.ok(apoios.h >= 44 && apoios.w >= 44, `${onde}: Apoios pequeno`)
           if (voltar) assert.ok(voltar.h >= 44 && voltar.w >= 44, `${onde}: Voltar pequeno`)
+          if (voltar && faixa === 'faisca') {
+            assert.deepEqual([voltar.w, voltar.h], [64, 64], onde)
+            const botao = alto.locator('.kz-linha > .kz-quadrado').first()
+            await page.evaluate(() => {
+              document.documentElement.dataset.szLargeControls = 'true'
+            })
+            const maior = await botao.boundingBox()
+            assert.deepEqual([maior.width, maior.height], [84, 84], onde)
+            await page.evaluate(() => {
+              delete document.documentElement.dataset.szLargeControls
+            })
+          }
           await page.screenshot({
             path: join(artifacts, `${faixa}-${tela}-${largura}.png`),
             clip: { x: 0, y: 0, width: largura, height: Math.min(altura, 420) },

@@ -12,8 +12,8 @@ const cursos = [
   'arquivados/desafio-primeiro-jogo',
   'arquivados/a-ilha-do-farol',
   'arquivados/o-jardim-secreto',
-  'construtor/nave-contra-asteroides',
-  'construtor/o-jogo-do-meu-jeito',
+  'arquivados/nave-contra-asteroides',
+  'arquivados/o-jogo-do-meu-jeito',
   'inventor/corre-dino',
 ]
 const blocos = new Set<string>()

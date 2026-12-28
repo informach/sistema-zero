@@ -26,9 +26,9 @@ def main():
         'o-bau-dos-simbolos': 'docs/aulas-interativas/arquivados/poder-o-bau-dos-simbolos/passo-a-passo-do-projeto.pdf',
         'jardim-secreto': 'docs/aulas-interativas/arquivados/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
         # O extra do Construtor "A Tartaruga" (29/11/2026), o primeiro curso em Python.
-        'a-tartaruga': 'docs/aulas-interativas/construtor/a-tartaruga/passo-a-passo-do-projeto.pdf',
+        'a-tartaruga': 'docs/aulas-interativas/arquivados/a-tartaruga/passo-a-passo-do-projeto.pdf',
         # O extra do Construtor "Minha primeira peça" (29/11/2026), o primeiro contato com o Molda.
-        'minha-primeira-peca': 'docs/aulas-interativas/construtor/minha-primeira-peca/passo-a-passo-do-projeto.pdf',
+        'minha-primeira-peca': 'docs/aulas-interativas/arquivados/minha-primeira-peca/passo-a-passo-do-projeto.pdf',
     }
     if curso != 'desafio-farol' and curso not in outros:
         raise SystemExit(f'Curso desconhecido: {curso}')

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/39-como-saber-que-nao-existe
 
 ## Clipe video-39-ideia · Olhar todas as escolhas
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “É assim que ela sabe quando parar: a lista acabou quando os retângulos começam a se repetir virados.” | conjunto | A tabela da Debinha fecha com um visto: 1 por 15 e 3 por 5; os dois comemoram. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | tabela | nomear a ideia |
 | 7 | “Agora é a sua vez, com quadradinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 39; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o perímetro”, “Escolher o menor”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “São doze quadradinhos, e o retângulo de uma linha de doze já está na lista.” | conjunto | Visual do jogo: doze quadradinhos numa linha só e a lista com um retângulo, 1 por 12. | Helena `apontar-d` (atencao) | quadradinhos | apresentar o caso |
-| 9 | “Quais retângulos faltam, e qual deles tem o menor perímetro?” | conjunto | Nenhum retângulo novo entra na lista. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?” | conjunto | Nenhum retângulo novo entra na lista. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** os doze quadradinhos do jogo soltos e a tabela só com a linha de uma linha de doze, com o cartão do plano ao lado.
 
@@ -48,7 +48,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-39-conferir · Olho no engano: parar cedo demais
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `ginasio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `ginasio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

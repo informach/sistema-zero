@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-construtor-a06-p01 · Um T pelo rádio
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `radio-da-estacao`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `radio-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,11 +20,11 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 8 | “a Debinha montou a grade começando pela linha de baixo.” | comparação | Na sala da Debinha, a grade se preenche a partir de baixo e mostra um T de ponta-cabeça, ao lado do T do Dedé. | Debinha `pensar` | T do Dedé | o problema |
 | 9 | “Ué, o T saiu de ponta-cabeça!” | comparação | A Debinha fala, coçando a cabeça diante do T de ponta-cabeça; as duas grades ficam paradas. | Debinha `falando` | as duas grades | humor e problema |
 | 10 | “Por que os dois precisam combinar a legenda” | comparação | Os dois Ts lado a lado, parados. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; as duas grades ficam ao fundo. | Helena `apresentar` | grades | passar a vez |
+| 11 | “A legenda diz o que pintar” | conjunto | Helena aponta o primeiro quadrinho nas duas grades. O mesmo T fica de pé em uma e de cabeça para baixo na outra. | Helena `apresentar` | grades | conferir a previsão |
 
 **Voz da Debinha:** “Ué, o T saiu de ponta-cabeça!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** o T certo e o T de ponta-cabeça lado a lado; Helena em escuta.
+**Termina em:** Helena aponta o primeiro quadrinho nas duas grades. O mesmo T fica de pé em uma e de cabeça para baixo na outra.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `radio-da-estacao`; objetos `radio-da-estacao`, `folha-com-t`, `numeros-no-ar`, `grade-tres-por-tres`, `legenda-um-zero`, `grade-da-debinha`.
 

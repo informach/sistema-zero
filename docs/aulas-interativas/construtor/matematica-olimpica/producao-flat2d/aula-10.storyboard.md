@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-garantir-e-pensar-no-pior
 
 ## Clipe video-10-ideia · Sorte não é certeza
 
-Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-10-ideia-1 · Encher até o limite
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-10-conferir · Olho no engano: encher demais
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

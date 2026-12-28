@@ -13,8 +13,6 @@ import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel, nivelDoMapa
 import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
 
-export { anteciparTela } from './tela'
-
 const arquivos: Partial<Record<Nivel, string>> = {
   'realizador-basico': 'Realizador-basico',
   'realizador-intermediario': 'Realizador-intermediario',

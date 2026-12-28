@@ -2,7 +2,7 @@
  * O padrão do Faísca nos cursos já revisados (levantado em 23/11/2026 a partir do Cadê Todo Mundo?,
  * da Chave do Farol e da Ilha do Farol). Cada curso entra em `CURSOS` quando a revisão dele fica
  * pronta; a Ilha é a referência. Os Poderes do Construtor seguem o mesmo padrão e entram aqui
- * também (com `posto: 'construtor'`). O teste confere, aula por aula:
+ * também (com `posto: 'arquivados'`). O teste confere, aula por aula:
  * - a Debinha (Aula 1) ou o Dedé (Aula 2) nas frases marcadas, na tabela do roteiro e na voz;
  * - nenhuma fala nem recado espera o "Salvo";
  * - o envio fecha a última construção, sem parte só de envio, e depois dele só vêm fechamentos;
@@ -92,42 +92,42 @@ const CURSOS: Curso[] = [
   },
   {
     nome: 'Escudo temporário',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'poder-escudo-temporario',
     arquivo: (s) => `escudo-${s}`,
     aulas: escudoAulas(),
   },
   {
     nome: 'Tiro triplo',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'poder-tiro-triplo',
     arquivo: (s) => `triplo-${s}`,
     aulas: triploAulas(),
   },
   {
     nome: 'Inimigo que atira',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'poder-inimigo-que-atira',
     arquivo: (s) => `inimigo-${s}`,
     aulas: inimigoAulas(),
   },
   {
     nome: 'Chefão com resistência',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'poder-chefao-com-resistencia',
     arquivo: (s) => `chefao-${s}`,
     aulas: chefaoAulas(),
   },
   {
     nome: 'Troca de arma',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'poder-troca-de-arma',
     arquivo: (s) => `arma-${s}`,
     aulas: armaAulas(),
   },
   {
     nome: 'O Jogo do Meu Jeito',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'o-jogo-do-meu-jeito',
     arquivo: (s) => `meu-jeito-${s}`,
     clipe: chaveDoVideo,

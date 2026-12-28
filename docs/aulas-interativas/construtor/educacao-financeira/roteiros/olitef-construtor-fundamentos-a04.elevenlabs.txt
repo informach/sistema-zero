@@ -11,3 +11,5 @@
 [thoughtful] Uma semana depois, a loja dá mais dez por cento de desconto na mesma bicicleta. Sobre qual preço ela calcula agora: os duzentos do começo ou os cento e oitenta da etiqueta nova? É sobre a etiqueta nova, porque é ela que está na loja. A décima parte de cento e oitenta é dezoito, e a bicicleta vai para cento e sessenta e dois.
 
 [upbeat, encouraging voice] Repare que o segundo desconto foi menor que o primeiro, porque a base encolheu. Agora pense noutro caso: um jogo de cem reais ganhou dois descontos seguidos de dez por cento. Qual é o preço depois do segundo desconto?
+
+[upbeat, encouraging voice] Comece pela faixa de quarenta reais. Encontre os valores de cada parte. Depois, refaça o preço do jogo, um desconto de cada vez.

@@ -52,7 +52,7 @@ def main():
         raise RuntimeError("Bun não encontrado.")
     resource = ROOT / "docs/aulas-interativas-tecnico/recursos" / args.course
     work = ROOT / "tmp/pdfs" / args.course
-    output = ROOT / "docs/aulas-interativas/construtor" / TARGETS[args.course] / "passo-a-passo-do-projeto.pdf"
+    output = ROOT / "docs/aulas-interativas/arquivados" / TARGETS[args.course] / "passo-a-passo-do-projeto.pdf"
     pagination_path = resource / "caderno-paginacao.json"
     pagination = json.loads(pagination_path.read_text()) if pagination_path.exists() else {}
     report = {}

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/35-blocos-de-cubos-o-volume.
 
 ## Clipe video-35-ideia · Uma camada e quantas camadas
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-35-ideia-1 · A pilha com degraus
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-35-conferir · Olho no engano: as caixas de trás também contam
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `despensa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `despensa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

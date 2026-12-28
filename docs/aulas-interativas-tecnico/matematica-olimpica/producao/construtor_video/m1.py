@@ -6,7 +6,7 @@ As fichas têm a cor da casa, a mesma das aulas 3 e 4 no Faça você: mil roxa, 
 Vozes: a aula 1, clipe 1, abre o curso com a Helena e o Zappy. O Zappy entra ainda na aula 4, clipe 2 (tenta trocar na
 casa vazia). No “Olho no engano”, quem erra diz o engano com a própria voz: Debinha (aulas 1 e 3) e Dedé (2, 4 e 5).
 """
-from . import B, C, D, F, H, J, N, V, X, Z, Zp
+from . import B, C, D, F, H, J, N, V, Z, Zp
 
 CENARIOS = {
     'estadio': 'Arquibancada de um estádio de futebol cheia, com o gramado ao fundo e um telão grande no alto',
@@ -29,9 +29,9 @@ AULAS = {
      'o placar com 406 e a casa das dezenas pulsando, enquanto quem assiste mostra com a mão quantas fichas verdes a equipe ganhou', [
     # A abertura do curso (STORYBOARD-EDISVG.md, "A abertura do curso"): a Helena se apresenta, o Zappy fala uma
     # frase, as três coisas do curso em desenho, como as aulas funcionam e "Vamos começar?". Nada de resposta.
-    F('w', 'Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.', 'medio', 'Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma.', 'h:apresentar/curiosa', 'título', 'abrir o curso', 'aparecer', 'abertura'),
-    Z('Posso construir junto com vocês, peça por peça?', 'medio', 'O Zappy entra voando, aceso, e pousa em cima das peças de encaixe, ao lado do título.', 'h:repouso/curiosa', 'título', 'apresentar o parceiro'),
-    F('p', 'Pode, Zappy! A gente vai fazer contas com números enormes, contar caminhos sem esquecer nenhum e explicar por que uma resposta está certa.', 'medio', 'Três desenhos aparecem um de cada vez, quando nomeados: um telão de estádio com um número de cinco algarismos; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto.', 'h:apontar-d/atencao z:pensando', 'título', 'contar o que vai fazer', 'aparecer', 'abertura'),
+    F('w', 'Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.', 'medio', 'Começar no rosto da Helena, centralizada e olhando para a criança. Abrir o plano quando ela disser “peça por peça” e mostrar duas peças que se encaixam.', 'h:apresentar/curiosa', 'fundo', 'abrir o curso', 'aparecer', 'abertura'),
+    Z('Posso construir junto com vocês, peça por peça?', 'medio', 'O Zappy entra voando, aceso, e pousa sobre as peças de encaixe.', 'h:repouso/curiosa', 'peças', 'apresentar o parceiro'),
+    F('p', 'Pode, Zappy! A gente vai fazer contas com números enormes, contar caminhos sem esquecer nenhum e explicar por que uma resposta está certa.', 'medio', 'Três desenhos aparecem um de cada vez, quando nomeados: um telão de estádio com um número de cinco algarismos; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto.', 'h:apontar-d/atencao z:pensando', 'peças', 'contar o que vai fazer', 'aparecer', 'abertura'),
     F('e', 'Primeiro a gente assiste, e depois é você quem brinca no Faça você.', 'medio', 'Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você.', 'h:apresentar/satisfeita z:saudacao', 'título', 'contar como a aula funciona', 'aparecer', 'abertura'),
     F('c', 'Vamos começar?', 'conjunto', 'A abertura sai da tela; entra a quadra da escola.', 'h:apresentar/curiosa', 'nada', 'passar à história', 'troca-estado', 'abertura', transicao='iris'),
     F('w', 'Na gincana da escola, cada tarefa vale fichas: a azul vale cem pontos, a verde vale dez e a amarela vale um.', 'conjunto', 'Quadra da escola; Dedé de uniforme segura um pote de fichas. À direita, uma ficha azul, uma verde e uma amarela, grandes, com 100, 10 e 1 embaixo, aparecendo quando nomeadas. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'fichas', 'situar', 'aparecer', 'cena'),
@@ -43,7 +43,6 @@ AULAS = {
     F('e', 'Sem o zero, o placar mostraria quarenta e seis, um número bem menor, porque o quatro passaria a contar dezenas.', 'comparacao', 'Lado a lado, na mesma escala: 406 sobre quatro fichas azuis e seis amarelas; 46 sobre quatro fichas verdes e seis amarelas.', '', 'os dois números', 'comparar', 'comparar', 'dois-numeros'),
     F('e', 'O zero é como uma poltrona vazia na fila do cinema: ninguém está sentado nela, mas, se você tirar a poltrona, quem estava depois dela muda de lugar.', 'proximo', 'Desenho de 2 a 3 s no mesmo traço: uma fila de três poltronas de cinema com um balde de pipoca nas duas das pontas e a do meio vazia; a vazia some e a da direita escorrega para o lado.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Mostre com a mão quantas fichas verdes a equipe ganhou.', 'conjunto', 'Volta ao placar com 406; a casa das dezenas pulsa.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'casa-das-dezenas', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('O cartão maior na casa que vale mais', [H, D, B], 'sala-mesa', {D: 'dede-casa', B: 'debinha-casa'},
      ['carta-de-numero', 'folha-de-lista', 'casa-tracejada', 'placa', 'barra', 'cubinho', 'cartao-do-plano', 'cartao-do-jogo'],
@@ -56,8 +55,7 @@ AULAS = {
     F('e', 'E com quatro cartas? Aparece mais uma casa à esquerda, a do milhar, que vale mil. O jeito é o mesmo: comece sempre pela casa que vale mais.', 'detalhe', 'Uma quarta casa se desenha à esquerda das três, com o nome milhar; uma seta passa pelas casas da esquerda para a direita.', '', 'as três casas', 'levar a ideia a outro caso', 'aparecer', 'casa-do-milhar'),
     F('p', 'Então o maior cartão vai para a casa que vale mais, e o zero guarda o lugar de uma casa vazia.', 'conjunto', 'Volta à mesa: Debinha comemora e Dedé olha a lista comprida com cara de surpresa.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'cartas', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez. O plano tem três passos: o maior na centena, depois a dezena e, por fim, ler o número.', 'medio', 'Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Qual é o maior número que dá para formar com zero, três e quatro?', 'conjunto', 'Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados; nenhum cartão entra nas casas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'casas-e-cartoes', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?', 'conjunto', 'Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados; nenhum cartão entra nas casas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'casas-e-cartoes', pausa=3),
    ]),
    C('Olho no engano: somar os algarismos', [H, D, B], 'sala-do-videogame', {D: 'dede-casa', B: 'debinha-casa'},
      ['televisao', 'placar-do-videogame', 'controle-de-videogame', 'balao-de-pensamento', 'placa', 'numeral-grande'],
@@ -70,7 +68,6 @@ AULAS = {
     F('e', 'Por isso, quando os dois números têm três casas, comece pela da esquerda: quem tem mais centenas já é o maior, e as outras casas nem precisam entrar na conta.', 'detalhe', 'Uma seta compara as centenas, 4 e 1; as dezenas e as unidades ficam apagadas.', '', 'as outras casas', 'nomear a ideia', 'comparar', 'centenas'),
     F('p', 'Então quem ganhou foi o Dedé.', 'conjunto', 'Os balões da Debinha somem; ela sorri e cumprimenta o Dedé.', 'h:apresentar/satisfeita b:surpresa d:comemorar', 'placares', 'mostrar o resultado', 'troca-estado', 'baloes'),
     F('u', 'Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.', 'medio', 'A cena parada nos dois placares.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='placares', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 2. Números que passam de mil
@@ -94,7 +91,6 @@ AULAS = {
     F('c', 'E o nove? Quantos zeros ele precisa antes dele?', 'conjunto', 'As três casas depois do ponto pulsam, vazias, com o 9 ao lado.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', 'lugar-vazio', 'casas-do-resto', pausa=3),
     F('n', 'Dois, porque depois do ponto são sempre três casas: zero, zero, nove.', 'detalhe', 'O 0, o 0 e o 9 entram nas três casas: 112.009.', '', 'milhares', 'contar junto', 'mover', 'casas-do-resto'),
     F('u', 'Leia em voz alta, com o Dedé, o número do estádio.', 'conjunto', 'Volta o telão, agora com o ponto: 36.052.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='telao', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Desmontar e comparar', [H, B, Zp], 'mesa-do-computador', {B: 'debinha-casa'},
      ['pagina-de-videos', 'casas-com-nome', 'pedaco-de-numero', 'numeral-grande', 'cartao-do-plano', 'casas-do-jogo'],
@@ -107,7 +103,6 @@ AULAS = {
     F('e', 'Antes de comparar os algarismos, veja qual número tem mais casas. O da capivara tem cinco casas, e o outro tem quatro. Cinco casas ganham.', 'detalhe', 'As casas dos dois números são contadas uma a uma; a dezena de milhar do 26.304 acende, sem nada embaixo.', '', 'algarismos', 'nomear a ideia', 'contar', 'casas'),
     F('u', 'Agora é a sua vez, com seis casas. O plano tem dois passos: pôr nas casas e separar os milhares.', 'medio', 'Fusão para o palco do jogo da aula 2; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr nas casas”, “Separar os milhares”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'O número é duzentos e cinco mil e quarenta. Que algarismo vai em cada casa?', 'conjunto', 'Visual do jogo: seis casas vazias com o nome em cima, o ponto dos milhares no meio e o número escrito em palavras ao lado; nenhum algarismo entra.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'casas-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: olhar só o primeiro algarismo', [H, D, B], 'sala-do-videogame', {D: 'dede-casa', B: 'debinha-casa'},
      ['televisao', 'placar-do-videogame', 'casas-com-nome', 'numeral-grande'],
@@ -120,7 +115,6 @@ AULAS = {
     F('e', 'Então conte as casas primeiro. Só quando os dois números têm a mesma quantidade de casas é que você compara os algarismos, começando pela esquerda.', 'detalhe', 'Embaixo de cada placar aparece a contagem: 4 casas e 5 casas.', '', 'placares', 'nomear a ideia', 'contar', 'casas'),
     F('p', 'Quem ganhou foi a Debinha.', 'conjunto', 'Debinha comemora, e o Dedé estica a mão para cumprimentar.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'placares', 'mostrar o resultado', 'nenhum', 'cena'),
     F('u', 'Explique em voz alta para o Dedé por que começar com nove não basta.', 'medio', 'A cena parada nos dois placares alinhados pela direita.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='placares', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 3. Somar com troca e pensar antes
@@ -144,7 +138,6 @@ AULAS = {
     F('c', 'Dá para confiar nesse resultado?', 'conjunto', 'Nada se mexe; 3.010 e 4.000 na mesma tela.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='resultado-do-dede', pausa=3),
     F('r', 'Não dá: está quase mil longe do que a gente pensou. Pensar antes ajuda a perceber quando a conta deu errado. Alguma coisa ficou para trás, e a gente vai descobrir o quê.', 'comparacao', 'Uma régua entre 3.010 e 4.000 mostra a distância grande; o 3.010 ganha um ponto de interrogação.', 'd:surpresa', 'números', 'usar a estimativa', 'comparar', 'distancia'),
     F('u', 'Diga em voz alta para o Dedé o número redondo que serve de aviso.', 'conjunto', 'O 4.000 pulsa no alto do quadro.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'soma-redonda', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Dez de uma casa viram uma da esquerda', [H, D], 'galpao-da-reciclagem', {D: 'dede-escola'},
      ['ficha-roxa', 'ficha-azul', 'ficha-verde', 'ficha-amarela', 'casas-com-nome', 'conta-armada', 'numeral-grande', 'cartao-do-plano', 'fichas-do-jogo'],
@@ -156,8 +149,7 @@ AULAS = {
     F('n', 'Precisa: são dez azuis, que viram uma roxa. Não sobra nenhuma azul, e o zero guarda a casa. Nos milhares, uma mais duas mais a que chegou: quatro.', 'detalhe', 'As 10 azuis viram uma roxa, que pula para os milhares; um 0 entra na casa das centenas; ficam 4 roxas.', '', 'dezenas e unidades', 'contar junto', 'troca-estado', 'casas'),
     F('p', 'Quatro mil e dez latinhas, pertinho dos quatro mil. O que faltava na conta do Dedé era a ficha que veio da troca.', 'conjunto', 'O número 4.010 aparece embaixo das casas, ao lado do 4.000 redondo; Dedé comemora.', 'h:apresentar/satisfeita d:comemorar', 'casas', 'mostrar o resultado', 'aparecer', 'numeral'),
     F('u', 'Agora é a sua vez. O plano tem três passos: pensar antes, trocar dez por uma e escrever a soma.', 'medio', 'Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pensar antes”, “Trocar dez por uma”, “Escrever a soma”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?', 'conjunto', 'Visual do jogo: quatro casas com as fichas das duas parcelas, 1.980 e 3.450, e o lugar da soma vazio; nenhuma troca acontece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'fichas-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?', 'conjunto', 'Visual do jogo: quatro casas com as fichas das duas parcelas, 1.980 e 3.450, e o lugar da soma vazio; nenhuma troca acontece.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'fichas-do-jogo', pausa=3),
    ]),
    C('Olho no engano: dois algarismos numa casa só', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['album-de-figurinhas', 'conta-armada', 'casas-com-nome', 'numeral-grande'],
@@ -170,7 +162,6 @@ AULAS = {
     F('n', 'Catorze unidades são uma dezena e quatro unidades. Com ela, as dezenas ficam treze: uma centena e três dezenas. E as centenas ficam duas. Duzentos e trinta e quatro.', 'detalhe', 'O 1 da troca sobe para cima das dezenas e depois para cima das centenas; embaixo ficam 2, 3 e 4.', '', 'parcelas', 'contar junto', 'troca-estado', 'conta-armada'),
     F('p', 'Agora sim: pertinho do que dava para esperar.', 'conjunto', 'Debinha sorri; 234 e 240 lado a lado.', 'h:apresentar/satisfeita b:comemorar', 'conta', 'conferir', 'comparar', 'cena'),
     F('u', 'Conte em voz alta para a Debinha o que fazer quando uma casa passa de nove.', 'medio', 'A cena parada na conta certa.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='conta-armada', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 4. Tirar com troca
@@ -193,7 +184,6 @@ AULAS = {
     F('c', 'E se ela tivesse perdido cento e trinta e oito? Em qual casa seria a troca?', 'conjunto', 'Volta ao tapete com as fichas do começo: 3 azuis, 5 verdes e 2 amarelas; Debinha pensa.', 'h:escuta/curiosa b:pensar d:repouso', 'tudo', 'prever', alvo='quadro-de-ordens', pausa=3),
     F('p', 'Nas unidades de novo: de duas amarelas não dá para tirar oito. Nas dezenas, depois da troca, quatro menos três dá certinho.', 'detalhe', 'A coluna das unidades acende com 2 e 8; depois a das dezenas, com 4 e 3.', '', 'centenas', 'responder', 'contorno', 'unidades'),
     F('u', 'Abra e feche as mãos, junto com a Debinha, para mostrar uma ficha de dez virando dez fichas de um.', 'conjunto', 'Uma ficha verde pulsa ao lado de dez amarelas, paradas.', 'h:escuta/atencao b:repouso d:repouso', 'tudo', 'passar a vez', 'contorno', 'troca', pausa=3),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('A casa vazia, e a soma que confere', [H, D, B, Zp], 'sala-tapete', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['ficha-azul', 'ficha-verde', 'ficha-amarela', 'quadro-de-ordens', 'conta-armada', 'cartao-do-plano', 'quadro-do-jogo'],
@@ -206,8 +196,7 @@ AULAS = {
     F('n', 'Agora tire casa por casa: catorze menos seis, oito; nove menos um, oito; dois menos um, um. Ficam cento e oitenta e oito.', 'detalhe', 'As fichas perdidas saem coluna por coluna; ficam 1, 8 e 8, e o numeral 188 aparece.', '', 'colunas já feitas', 'contar junto', 'separar-juntar', 'quadro-de-ordens'),
     F('p', 'O Dedé confere de outro jeito: some o que sobrou com o que saiu. Se voltar ao começo, a conta está certa. E voltou: trezentos e quatro!', 'comparacao', 'Lado a lado: a conta de menos da Debinha, 304 − 116 = 188, e a de mais do Dedé, 188 + 116 = 304.', '', 'as duas contas', 'conferir', 'comparar', 'duas-contas'),
     F('u', 'Agora é a sua vez, com milhares. O plano tem três passos: trocar quando falta, tirar por ordem e conferir somando.', 'medio', 'Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?', 'conjunto', 'Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'quadro-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?', 'conjunto', 'Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'quadro-do-jogo', pausa=3),
    ]),
    C('Olho no engano: virar a conta da casa', [H, D], 'quarto-do-dede', {D: 'dede-casa'},
      ['livro-grosso', 'conta-armada', 'quadro-de-ordens', 'numeral-grande'],
@@ -219,7 +208,6 @@ AULAS = {
     F('r', 'Somando de volta. Trezentos e quarenta e cinco mais duzentos e sessenta e oito dá seiscentos e treze, e o livro nem tem tudo isso de páginas.', 'comparacao', 'Ao lado, 345 + 268 = 613, com o 613 maior que o livro inteiro, 523.', 'd:surpresa', 'conta', 'conferir', 'comparar', 'soma-de-volta'),
     F('e', 'Ele tirou o de cima do de baixo. Quando falta, não se vira a conta: se troca. Treze menos oito, cinco. Onze menos seis, cinco. Quatro menos dois, dois. Faltam duzentas e cinquenta e cinco páginas.', 'detalhe', 'As setinhas somem; uma dezena vira dez unidades e uma centena vira dez dezenas; embaixo aparecem 5, 5 e 2.', '', 'parcelas', 'corrigir', 'troca-estado', 'conta-armada'),
     F('u', 'Explique em voz alta para o Dedé por que não dá para virar a conta de uma casa.', 'medio', 'A cena parada na conta certa, com 255 + 268 = 523 ao lado.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='conta-armada', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
  # ─────────────────────────────────────────────── 5. Contar pares sem esquecer nenhum
@@ -241,7 +229,6 @@ AULAS = {
     F('p', 'Doze lanches diferentes, e nenhum ficou de fora nem foi contado duas vezes.', 'detalhe', 'O 12 aparece grande; todas as casas ficam preenchidas.', '', 'tabela', 'mostrar o resultado', 'aparecer', 'total'),
     F('e', 'É como a batalha naval: cada casa do tabuleiro é o encontro de uma linha com uma coluna.', 'proximo', 'Desenho de 2 a 3 s: um tabuleiro de batalha naval com letras nas linhas, números nas colunas e um navio numa casa.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('u', 'Aponte no ar onde fica a casa do sanduíche de frango com suco de uva.', 'conjunto', 'Volta à tabela da Debinha; a linha do frango e a coluna da uva pulsam devagar.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'tabela', pausa=3, transicao='corte'),
-    X('u', 'Agora clique em Próxima parte.'),
    ]),
    C('Contar todos e tirar o proibido', [H, D, B], 'quarto-da-debinha', {D: 'dede-casa', B: 'debinha-casa'},
      ['cartao-de-bichinho', 'sapo', 'gato', 'peixe', 'fundo-colorido', 'cadeado', 'folha-de-lista', 'tabela-de-pares', 'cartao-do-plano', 'tabela-do-jogo'],
@@ -254,8 +241,7 @@ AULAS = {
     F('p', 'Os dois acharam onze. Mas, quando quase tudo pode, é mais fácil contar todos os pares e tirar só o proibido.', 'conjunto', 'Dedé e Debinha comparam a lista e a tabela; Debinha comemora.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'cartões', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez, com símbolos e molduras. O plano tem três passos: todos os pares, tirar o proibido e contar.', 'medio', 'Fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os pares”, “Tirar o proibido”, “Contar”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('e', 'São dois símbolos, a estrela e a lua, e cinco molduras. A casa do cadeado é proibida.', 'conjunto', 'Visual do jogo: a tabela vazia com a estrela e a lua nas linhas, o círculo, o quadrado, o triângulo, o losango e o hexágono nas colunas, e o cadeado numa casa.', 'h:apontar-d/atencao', 'tabela', 'apresentar o caso', 'aparecer', 'tabela-do-jogo'),
-    F('c', 'Quantos pares cabem na tabela toda?', 'conjunto', 'Nenhuma casa se preenche.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3),
-    X('u', 'Para descobrir, clique em Próxima parte.'),
+    F('c', 'Teste cada símbolo com cada moldura. Sem contar a casa do cadeado, quantos pares valem?', 'conjunto', 'Nenhuma casa se preenche.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3),
    ]),
    C('Olho no engano: contar os itens em vez dos pares', [H, D], 'pizzaria', {D: 'dede-casa'},
      ['cardapio-da-pizzaria', 'pizza-brotinho', 'borda', 'tabela-de-pares', 'balao-de-pensamento', 'numeral-grande'],
@@ -268,7 +254,6 @@ AULAS = {
     F('n', 'Na tabela, cada sabor faz três pizzas, uma com cada borda: três, seis, nove, doze. São doze brotinhos diferentes.', 'detalhe', 'Uma tabela de 4 linhas e 3 colunas se enche linha a linha, com 3, 6, 9 e 12.', '', 'tabela', 'contar junto', 'contar', 'tabela'),
     F('e', 'Então, para contar pares, pense nas casas da tabela, e não nos itens soltos.', 'medio', 'O balão do Dedé some; ele faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'tabela', 'nomear a ideia', 'troca-estado', 'balao'),
     F('u', 'Explique em voz alta, como se fosse para o Dedé, por que quatro mais três não conta as pizzas.', 'medio', 'A cena parada na tabela cheia, com o 12.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='tabela', pausa=3),
-    X('u', 'Quando terminar, clique em Concluir aula.'),
    ]),
   ]),
 }

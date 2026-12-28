@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/29-contar-caminhos.roteiro.m
 
 ## Clipe video-29-ideia · Some as entradas
 
-Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-29-ideia-1 · As bordas têm um
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 7 | “Quatro caminhos.” | comparacao | Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez, com um lápis.” | medio (fusao) | Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Um caminho”, “Somar as entradas”, “Chegar à estrela”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “A estrela está três para a direita e dois para cima.” | conjunto | Visual do jogo: a malha com o lápis no canto de baixo, à esquerda, e a estrela três encontros para a direita e dois para cima, sem nenhum número. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
-| 10 | “Quantos caminhos diferentes chegam até ela?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 10 | “Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Dedé:** “Será que eu esqueci algum caminho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -48,7 +48,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-29-conferir · Olho no engano: aqui não dá para multiplicar
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

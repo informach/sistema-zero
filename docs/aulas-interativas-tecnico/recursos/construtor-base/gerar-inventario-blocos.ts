@@ -97,7 +97,7 @@ function label(block: Block): string {
 }
 const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
 for (const course of ['nave-contra-asteroides', 'patrulha-espacial']) {
-  const folder = resolve(root, 'docs/aulas-interativas/construtor', course)
+  const folder = resolve(root, 'docs/aulas-interativas/arquivados', course)
   const read = (file: string) => JSON.parse(readFileSync(resolve(folder, file), 'utf8'))
   const authored = read('curso-autoria.json')
   const allowed = new Set<string>(read('blocos.json').allowBlocks)

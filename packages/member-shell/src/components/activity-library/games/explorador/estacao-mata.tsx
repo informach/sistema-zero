@@ -6,6 +6,7 @@ import {
   BellOff,
   BellRing,
   Bird,
+  Camera,
   Cloud,
   CloudOff,
   Cog,
@@ -748,7 +749,13 @@ export function PainelMata(q: Painel) {
       return (
         <div className="mt-nota">
           <strong>{a}</strong>
-          {c.cena === 'boletim' && p[1] === 0 ? <Bird /> : <FileText />}
+          {c.cena === 'relato' ? (
+            <Camera aria-hidden />
+          ) : c.cena === 'antes' || p[1] === 0 ? (
+            <Bird aria-hidden />
+          ) : (
+            <FileText aria-hidden />
+          )}
           {b}
           <small>{d}</small>
         </div>

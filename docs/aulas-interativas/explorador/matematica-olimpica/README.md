@@ -1,7 +1,7 @@
 # Detetives dos números e das formas
 
 <!-- matematica-staging:start -->
-**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/002cbc39-be52-4c73-8860-5cd159a3a668) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/302488e0-c46c-4be5-861c-d6233734da4b) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/002cbc39-be52-4c73-8860-5cd159a3a668) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/302488e0-c46c-4be5-861c-d6233734da4b) · [Recibo da publicação](publicacao-staging.json). As 32 aulas e suas 79 partes finais estão publicadas para homologação.
 <!-- matematica-staging:end -->
 
 Explorador · 7–8 anos
@@ -59,6 +59,6 @@ A apostila é um apoio opcional para a família e cobre as 32 aulas, com duas p�
 
 ## Estado de produção
 
-Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. As aulas abrem em sequência. Para liberar o Faça você, a criança precisa assistir a pelo menos 95% de cada vídeo anterior. Nas aulas 1 a 13, o Olho no engano vem depois do Faça você. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
-O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.
+Os 79 vídeos somam cerca de 1 hora e 59 minutos. Esse tempo exclui as atividades e não define a carga horária oficial do curso.

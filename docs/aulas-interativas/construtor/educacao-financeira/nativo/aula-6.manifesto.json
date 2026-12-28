@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o total parcelado.",
+                "prompt": "Some as quatro parcelas da mochila, sem incluir o preço à vista.",
                 "hints": ["Use os quatro vencimentos.", "Compare os totais sem inventar uma taxa."],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -68,7 +68,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mostre quanto faltou em cada mês.",
+                "prompt": "Encaixe quanto faltou para a cesta em cada mês. Um valor sobra.",
                 "hints": [
                   "Antes, o dinheiro cobria o preço exato.",
                   "Pense nos outros preços que existem além dessa cesta."

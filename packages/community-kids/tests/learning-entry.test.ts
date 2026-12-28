@@ -196,3 +196,64 @@ test('mudar de perfil cancela também a chave antecipada do quadro', () => {
   expect(calls).toHaveLength(2)
   expect(calls.every((c) => c.signal?.aborted)).toBe(true)
 })
+
+test('só o documento de navegação adianta o mapa, nunca o prefetch nem o clique interno', async () => {
+  const { documentoDoMapa } = await import('../src/components/kids/bibliotecas/documento-inicial')
+  const nav = { 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate' }
+  expect(documentoDoMapa(new Headers(nav))).toBe(true)
+  expect(documentoDoMapa(new Headers())).toBe(false)
+  for (const [k, v] of Object.entries({
+    rsc: '1',
+    'next-router-state-tree': '1',
+    'next-router-prefetch': '1',
+    'next-router-segment-prefetch': '1',
+    'sec-purpose': 'prefetch;prerender',
+    purpose: 'prefetch',
+    'sec-fetch-mode': 'cors',
+    'sec-fetch-dest': 'empty',
+  })) {
+    expect(documentoDoMapa(new Headers({ ...nav, [k]: v }))).toBe(false)
+  }
+})
+
+test('o documento não serve a outra sessão, perfil, biblioteca ou retorno pelo histórico', async () => {
+  const { consumirDocumento } = await import('../src/components/kids/bibliotecas/documento-inicial')
+  const criar = () => ({
+    libraryId,
+    subjectKey: 'perfil',
+    sessionId: 'sessão',
+    dados: Promise.resolve(null),
+  })
+  const tomar = (inicial: ReturnType<typeof criar>) =>
+    consumirDocumento(inicial, libraryId, 'perfil', 'sessão', 1100)
+  const inicial = criar()
+  expect(tomar(inicial)).toBe(inicial.dados)
+  expect(tomar(inicial)).toBeUndefined()
+  for (const [lib, perfil, sessao, ms] of [
+    [id, 'perfil', 'sessão', 1],
+    [libraryId, 'outro', 'sessão', 1],
+    [libraryId, 'perfil', 'outra', 1],
+    [libraryId, 'perfil', null, 1],
+    [libraryId, 'perfil', 'sessão', 5001],
+  ] as const) {
+    const outro = criar()
+    expect(consumirDocumento(outro, lib, perfil, sessao, ms)).toBeUndefined()
+    expect(tomar(outro)).toBeUndefined()
+  }
+})
+
+test('a montagem do documento não repete o pedido nem transforma leitura em chave de início', async () => {
+  setup()
+  const page = { items: [], hasMore: false, nextCursor: null }
+  const inicial = Promise.resolve({ page, progress: [], access: null })
+  const ctrl = new AbortController()
+  const mapa = lerMapa(libraryId, ctrl.signal, true, inicial)
+  expect(await (await mapa.data).json()).toEqual(page)
+  expect(await (await mapa.history).json()).toEqual([])
+  expect((await mapa.access)?.ok).toBe(false)
+  const depois = lerMapa(libraryId, ctrl.signal, false, inicial)
+  ctrl.abort()
+  const resultados = await Promise.allSettled([depois.data, depois.history])
+  expect(resultados.every((r) => r.status === 'rejected')).toBe(true)
+  expect(calls).toHaveLength(0)
+})

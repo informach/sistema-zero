@@ -4,7 +4,7 @@ Revisão de 24/11/2026. Esta versão substitui as instruções editoriais anteri
 
 ## Referência de cadastro
 
-Título, descrições de catálogo, públicos, slugs, posto, pré-requisitos, módulos, ordem, capa, material e duração estimada estão em [modulos.md do curso](../aulas-interativas/construtor/nave-contra-asteroides/modulos.md). O [mapa-de-aulas.md](../aulas-interativas/construtor/nave-contra-asteroides/mapa-de-aulas.md) enumera cada parte e sua conquista.
+Título, descrições de catálogo, públicos, slugs, posto, pré-requisitos, módulos, ordem, capa, material e duração estimada estão em [modulos.md do curso](../aulas-interativas/arquivados/nave-contra-asteroides/modulos.md). O [mapa-de-aulas.md](../aulas-interativas/arquivados/nave-contra-asteroides/mapa-de-aulas.md) enumera cada parte e sua conquista.
 
 Nave é o curso da trilha 2D do segundo posto, Construtor(a), anterior a Patrulha Espacial. A Jornada publicada continua sendo a autoridade para acesso e promoção. O seed preserva os cursos existentes por slug e público; esta revisão não cria UUIDs alternativos de curso nem altera direitos. No curso Kids, preservar `nave-contra-asteroides`; o cadastro adulto correlato mantém `nave-contra-asteroides-adulto`. A produção de falas e avatares desta entrega é Kids. Não foi criado novo certificado; conservar a política já existente no cadastro.
 
@@ -35,7 +35,7 @@ A partida encerra com uma única decisão: primeiro, vidas esgotadas → `derrot
 | Objetivos oficiais por conquista | [qa/construtor-2d-criterios.ts](qa/construtor-2d-criterios.ts) |
 | Geração comum com validação oficial | [qa/gerar-construtor-bases.ts](qa/gerar-construtor-bases.ts), [qa/construtor-base-gerador.ts](qa/construtor-base-gerador.ts) |
 | Livro e diagramas dos blocos reais | [recursos/construtor-base](recursos/construtor-base/README.md) |
-| Arquivos da revisão | [pasta do curso](../aulas-interativas/construtor/nave-contra-asteroides/README.md) |
+| Arquivos da revisão | [pasta do curso](../aulas-interativas/arquivados/nave-contra-asteroides/README.md) |
 
 Os derivados incluem nove propostas, nove roteiros de gravação, nove manifestos, nove masters ElevenLabs integrais, nove arquivos de criança e nove índices de edição. O master mantém a fala inteira; o arquivo Debinha/Dedé contém os parágrafos literais que serão substituídos na edição. Debinha participa das aulas ímpares e Dedé das pares. O Zappy permanece texto da página e não entra como terceira voz do áudio.
 
@@ -83,4 +83,4 @@ Referências que sustentam a revisão:
 - [Identidades, públicos e publicação do seed](https://github.com/informach/sistema-zero/blob/e085f7456a0ca76e139c4420fd38a7698191e688/docs/jornada-criador-seed.md).
 - [Diretrizes pedagógicas](https://github.com/informach/sistema-zero/blob/e085f7456a0ca76e139c4420fd38a7698191e688/docs/aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md).
 - [Contrato de roteiro e gestos](https://github.com/informach/sistema-zero/blob/e085f7456a0ca76e139c4420fd38a7698191e688/docs/aulas-interativas-tecnico/ESPEC-ROTEIRO.md).
-- [Referências aprovadas em JSON](https://github.com/informach/sistema-zero/tree/3a7fb2c2edda8d461e1d8fdc64bfd80bc6138795/docs/aulas-interativas/construtor/prototipos-base/2d).
+- [Referências aprovadas em JSON](https://github.com/informach/sistema-zero/tree/3a7fb2c2edda8d461e1d8fdc64bfd80bc6138795/docs/aulas-interativas/arquivados/prototipos-base/2d).

@@ -129,7 +129,7 @@
       ]
     },
     {
-      "pasta": "construtor/nave-contra-asteroides",
+      "pasta": "arquivados/nave-contra-asteroides",
       "posto": 2,
       "papel": "base2d",
       "blocos": [
@@ -264,7 +264,7 @@
       ]
     },
     {
-      "pasta": "construtor/o-jogo-do-meu-jeito",
+      "pasta": "arquivados/o-jogo-do-meu-jeito",
       "posto": 2,
       "papel": "extra",
       "blocos": [

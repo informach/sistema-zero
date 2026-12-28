@@ -10,7 +10,7 @@
  *
  * Uso:
  *   bun docs/aulas-interativas-tecnico/qa/gerar-meu-jeito.ts
- *     grava a pasta do curso (`docs/aulas-interativas/construtor/o-jogo-do-meu-jeito`). Recusa se a
+ *     grava a pasta do curso (`docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito`). Recusa se a
  *     plataforma ainda não tem as cenas `jeito-*` (o manifesto seria recusado na importação).
  *   bun docs/aulas-interativas-tecnico/qa/gerar-meu-jeito.ts --saida <pasta> --cenas-pendentes
  *     grava numa pasta à parte e valida tudo, trocando só os ids das cenas que a plataforma ainda
@@ -79,7 +79,7 @@ import {
   sincronizarRecadosNaPagina,
 } from './roteiro-elevenlabs'
 
-export const PASTA_MEU_JEITO = resolve(PASTA_CURSOS, 'construtor/o-jogo-do-meu-jeito')
+export const PASTA_MEU_JEITO = resolve(PASTA_CURSOS, 'arquivados/o-jogo-do-meu-jeito')
 export const ARQUIVO_DA_AULA = (slug: string) => `meu-jeito-${slug}`
 
 /**
@@ -142,7 +142,7 @@ const TIPOS = (v: unknown, achados = new Set<string>()): Set<string> => {
 export function paletaDoJeito(): string[] {
   const nave = JSON.parse(
     readFileSync(
-      resolve(PASTA_CURSOS, 'construtor/prototipos-base/2d/nave-2d-completo.szproject.json'),
+      resolve(PASTA_CURSOS, 'arquivados/prototipos-base/2d/nave-2d-completo.szproject.json'),
       'utf8',
     ),
   ) as { blocksState: unknown }

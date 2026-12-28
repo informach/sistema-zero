@@ -216,6 +216,16 @@
     gap: 1.25rem;
   }
 
+  /* A proposta mantém a cor de Entrar enquanto faltam dígitos no número ou no código. */
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    .kz-entrada__folha form > .kz-botao--projeto:disabled:not([aria-busy="true"]) {
+      background: var(--kz-cor);
+      box-shadow: 0 var(--fx-relevo) 0 var(--kz-degrau);
+      color: var(--kz-tinta);
+      opacity: 0.55;
+    }
+  }
+
   /* As casas do código e do número secreto: o campo de verdade fica por cima, invisível. */
   .kz-entrada__campo {
     position: relative;

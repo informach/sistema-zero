@@ -82,6 +82,11 @@ async function regras(js: string): Promise<string> {
   regua.walkComments((nota) => {
     nota.remove()
   })
+  // O CSS acompanha cada jogo. Tire o espaço depois dos dois-pontos só nas declarações.
+  for (const raiz of [regua, folha])
+    raiz.walkDecls((decl) => {
+      if (decl.raws.between === ': ') decl.raws.between = ':'
+    })
   return `${regua}\n${folha}`
     .replaceAll(/\n\s*/g, '\n')
     .replaceAll(/\n{2,}/g, '\n')
