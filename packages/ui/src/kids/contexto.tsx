@@ -14,6 +14,9 @@ export type JeitoDoZappy = 'speaking' | 'happy' | 'thinking' | 'sleeping' | 'cel
  */
 export type CenaDaFamilia = 'familia' | 'premio' | 'adulto' | 'turma' | 'vitoria' | 'rosto-helena'
 
+/** Apoios do perfil para as galerias que abrem o editor original, sem controles pedagógicos. */
+export const ApoiosDaGaleriaContexto = createContext<ReactNode>(null)
+
 const PecasDoKidsContexto = createContext<{
   chamarAdulto?: ChamarAdulto
   zappy?: (jeito: JeitoDoZappy) => ReactNode

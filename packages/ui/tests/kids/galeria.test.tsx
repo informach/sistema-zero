@@ -2,8 +2,15 @@ import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { Gamepad2 } from 'lucide-react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
-import { EscolhaCurta, Escolhas, EscolhasPorNivel, QualPasso } from '../../src/kids'
 import {
+  ApoiosDaGaleriaContexto,
+  EscolhaCurta,
+  Escolhas,
+  EscolhasPorNivel,
+  QualPasso,
+} from '../../src/kids'
+import {
+  AltoDaGaleria,
   ASSUNTO,
   type FerramentaDeCriar,
   frasesDaGaleria,
@@ -304,4 +311,27 @@ test('A festa reserva um lugar para o Zappy e a transferência mostra só a cria
   const transferencia = janela(true)
   expect(transferencia).toContain('kz-janela__foto')
   expect(transferencia).not.toContain('kz-figura')
+})
+
+test('a galeria original do Realizador usa os apoios do perfil quando o Kids os fornece', () => {
+  for (const ferramenta of ['estudio', 'pinta', 'molda', 'pensa'] as const) {
+    for (const faixa of AGE_BANDS) {
+      const cabecalho = (
+        <AltoDaGaleria
+          ferramenta={ferramenta}
+          faixa={faixa}
+          apoios={<button>Da ferramenta</button>}
+        />
+      )
+      const tela = html(
+        <ApoiosDaGaleriaContexto.Provider value={<button>Do perfil</button>}>
+          {cabecalho}
+        </ApoiosDaGaleriaContexto.Provider>,
+      )
+      const perfil = faixa === 'realizador' && ferramenta !== 'pensa'
+      expect(tela.includes('Do perfil')).toBe(perfil)
+      expect(tela.includes('Da ferramenta')).toBe(!perfil)
+      expect(html(cabecalho)).toContain('Da ferramenta')
+    }
+  }
 })

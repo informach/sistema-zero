@@ -4503,7 +4503,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: calc(var(--fx-vao) * 0.45);
+    gap: calc(var(--fx-icone) * 0.6);
   }
   .kz-galeria__lado:empty,
   [data-band="faisca"] .kz-galeria__guardado:not([data-pede]) {
