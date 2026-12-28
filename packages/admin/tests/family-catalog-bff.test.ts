@@ -128,3 +128,34 @@ test('ativação exige staging, quatro revisões distintas e sandbox confirmado 
     environment = 'production'
   }
 })
+
+test('aceites comerciais só usam venda no projeto e ambiente de produção', async () => {
+  const route = await import('../src/app/api/catalog/family-prices/approvals/route')
+  const production = {
+    RAILWAY_PROJECT_ID: '415d5a1c-5f75-432c-8445-b395d0977ce3',
+    RAILWAY_ENVIRONMENT_NAME: 'production',
+    RAILWAY_ENVIRONMENT_ID: '19c212a5-85c0-493c-9630-a7a0569e8412',
+  }
+  const previous = Object.keys(production).map((key) => [key, process.env[key]] as const)
+  const submit = (scope: string) =>
+    route.POST(
+      new Request('https://admin.test/api/catalog/family-prices/approvals', {
+        method: 'POST',
+        body: JSON.stringify({ scope }),
+      }),
+    )
+  try {
+    Object.assign(process.env, production)
+    expect((await submit('homologation')).status).toBe(400)
+    expect((await submit('sale')).status).toBe(200)
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    expect((await submit('sale')).status).toBe(400)
+    expect((await submit('homologation')).status).toBe(200)
+    expect(calls.map((c) => c.body)).toEqual([{ scope: 'sale' }, { scope: 'homologation' }])
+  } finally {
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
+  }
+})
