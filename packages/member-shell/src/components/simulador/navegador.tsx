@@ -28,6 +28,7 @@ import { type FormEvent, useState } from 'react'
 import { type CorDeFuncao, Desenho, desde, Ladrilho, Numero, tinta } from '../kids'
 import { Janela, semInternet, type Tela } from './comum'
 import { Figura } from './figura'
+import { perguntaDeDentro } from './perguntas'
 
 const TIPOS: Record<
   NonNullable<VirtualPage['kind']>,
@@ -142,6 +143,8 @@ export function Navegador(tela: Tela) {
         </div>
       </Janela>
     )
+
+  if (c.fields.some((f) => f.inside)) return <PaginasParaEscolher tela={tela} />
 
   if (faixa === 'faisca')
     return (
@@ -335,6 +338,32 @@ export function Navegador(tela: Tela) {
           </span>
         </div>
       )}
+    </Janela>
+  )
+}
+
+/**
+ * As páginas lado a lado, e a resposta é tocar em uma delas ("Qual é o anúncio?"). O tipo de cada
+ * uma não aparece: descobrir é a tarefa.
+ */
+function PaginasParaEscolher({ tela }: { tela: Tela }) {
+  const { pergunta, peca } = perguntaDeDentro(tela)
+  return (
+    <Janela tela={tela}>
+      <div className="kz-lojas-do-pc" role="group" aria-label={pergunta?.label}>
+        {tela.c.pages.map((p, i) => (
+          <PecaDoPc
+            key={p.id}
+            className="kz-pagina-para-escolher"
+            figura={p.art ? <Figura nome={p.art} /> : undefined}
+            nome={p.title}
+            {...peca(i)}
+          >
+            <Autoria p={p} />
+            <span>{p.body}</span>
+          </PecaDoPc>
+        ))}
+      </div>
     </Janela>
   )
 }

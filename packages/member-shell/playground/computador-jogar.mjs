@@ -85,6 +85,12 @@ const jogador = (p) => {
     throw new Error(`${rotulo} não chegou a ${valor}`)
   }
   const EDITOR = { texto: 'Texto', projeto: 'Desenho', imagem: 'Desenho', slides: 'Slides' }
+  /** Na Faísca e no Explorador a tela tem outros gestos: a caixa, os nomes e os recados prontos. */
+  const faixa = async () => (await pc()).config.band
+  const guardarComNome = async (nome) => {
+    await janela().getByRole('button', { name: nome, exact: true }).last().click()
+    await comando('Guardar')
+  }
   const desenhar = async (folha) => {
     const { s } = await pc()
     const antes = s.values['rascunho:Desenho'] ?? '0'.repeat(folha.length)
@@ -101,6 +107,20 @@ const jogador = (p) => {
     for (const [i, texto] of textos.split('~').entries()) {
       await janela().getByRole('list', { name: 'Slides' }).getByRole('button').nth(i).click()
       await janela().locator('.kz-slides-do-pc textarea').fill(texto)
+    }
+  }
+  /** No Explorador: escolher a frase de cada cartaz que ainda não tem uma. */
+  const cartazes = async (textos) => {
+    const { config, s } = await pc()
+    const prontas = config.slides.ready ?? []
+    const livres = textos.split('~').flatMap((t, i) => (prontas[i] ? [] : [[t, i]]))
+    for (const [t, i] of livres) {
+      if (s.values['rascunho:Slides']?.split('~')[i] === t) continue
+      if (livres.length > 1) await janela().locator('.kz-cartazes-do-pc > *').nth(i).click()
+      await janela()
+        .getByRole('group', { name: 'Frases' })
+        .getByRole('button', { name: t, exact: true })
+        .click()
     }
   }
   /** As linhas que a missão já começa ("Vantagem:"), cada uma com o seu campo. */
@@ -128,8 +148,33 @@ const jogador = (p) => {
   }
   const FAZER = {
     abrir: async (id) => {
+      if ((await faixa()) === 'faisca') {
+        await programa('Arquivos')
+        const { name, folder } = await arquivo(id)
+        if (
+          folder !== 'pc' &&
+          !(await janela().getByRole('button', { name: 'Fechar a caixa' }).count())
+        )
+          await janela().locator(`[data-caixa="${folder}"]`).click()
+        return janela().getByRole('button', { name }).first().click()
+      }
       await escolher(id)
       await comando('Abrir')
+    },
+    mover: async (id, lugar) => {
+      await programa('Arquivos')
+      const fechar = janela().getByRole('button', { name: 'Fechar a caixa' })
+      if (lugar === 'pc') {
+        const { name, folder } = await arquivo(id)
+        if (!(await fechar.count())) await janela().locator(`[data-caixa="${folder}"]`).click()
+        if ((await pc()).s.values.aberto !== id)
+          await janela().getByRole('button', { name }).first().click()
+        return comando('Tirar da caixa')
+      }
+      if (await fechar.count()) await fechar.click()
+      const { name } = await arquivo(id)
+      await janela().locator('.kz-arquivos').getByRole('button', { name }).first().click()
+      await janela().locator(`[data-caixa="${lugar}"]`).click()
     },
     copiar: async (ids) => {
       await escolher(ids)
@@ -188,6 +233,11 @@ const jogador = (p) => {
     },
     renomear: async (nome, id) => {
       await escolher(id)
+      if ((await faixa()) === 'explorador') {
+        await comando('Mudar o nome')
+        await janela().getByRole('button', { name: nome, exact: true }).click()
+        return comando('Guardar o nome')
+      }
       await comando('Renomear')
       await escrever('Novo nome', nome)
       await p.keyboard.press('Enter')
@@ -199,22 +249,40 @@ const jogador = (p) => {
     restaurar: async (id) => {
       await programa('Lixeira')
       await tocarArquivo(id)
-      await comando('Restaurar')
+      const qual = await faixa()
+      if (qual !== 'faisca') await comando(qual === 'explorador' ? 'Trazer de volta' : 'Restaurar')
     },
     busca: async (texto) => {
       await programa('Navegador')
+      const pronta = janela()
+        .locator('.kz-palavras-em-figura, .kz-palavras-do-pc')
+        .getByRole('button', { name: texto, exact: true })
+      if (await pronta.count()) return pronta.click()
       await janela().locator('.kz-busca-do-pc input').fill(texto)
       await p.keyboard.press('Enter')
     },
     pagina: async (id) => {
       await programa('Navegador')
-      const { config } = await pc()
+      const { config, s } = await pc()
       const { title } = config.pages.find((x) => x.id === id)
+      if (config.band === 'faisca')
+        return janela()
+          .locator('.kz-achados')
+          .getByRole('button', { name: title, exact: true })
+          .click()
       const voltar = janela().getByRole('button', { name: 'Voltar', exact: true })
       if (!(await janela().getByRole('button', { name: title }).count())) await voltar.click()
-      await janela().getByRole('button', { name: title }).first().click()
+      // Duas páginas podem ter o mesmo nome: vale a posição na lista.
+      const iguais = s.results.filter((x) => config.pages.find((y) => y.id === x).title === title)
+      await janela().getByRole('button', { name: title }).nth(iguais.indexOf(id)).click()
     },
-    citar: () => comando('Citar esta fonte'),
+    citar: async (id) => {
+      const { config } = await pc()
+      const { title } = config.pages.find((x) => x.id === id)
+      if (!(await janela().getByRole('heading', { name: title }).count())) await FAZER.pagina(id)
+      await comando(/^(Citar esta fonte|Esta página ajuda)$/)
+    },
+    favorito: () => comando('Guardar nos favoritos'),
     net: async () => {
       await programa('Ajustes')
       await janela().getByRole('switch').click()
@@ -222,18 +290,24 @@ const jogador = (p) => {
     anexo: async (id) => {
       await programa('Mensagens')
       const { config } = await pc()
-      const { name } = config.files.find((f) => f.id === id)
-      await janela().getByRole('button', { name }).first().click()
+      const { name } = config.files.find((f) => f.id === id) ?? (await arquivo(id))
+      await janela().getByRole('button', { name, exact: true }).first().click()
     },
     enviar: async (texto) => {
       await programa('Mensagens')
-      await escrever('Recado', texto)
+      const prontos = janela().locator('.kz-recados-prontos button')
+      if (await prontos.count()) await prontos.filter({ hasText: texto }).first().click()
+      else await escrever('Recado', texto)
       await comando('Enviar')
     },
     salvar: async (tudo, lugar) => {
       const [tipo, nome, ...resto] = tudo.split('|')
       const corpo = resto.join('|')
       await programa(EDITOR[tipo])
+      if ((await faixa()) === 'explorador') {
+        if (tipo === 'projeto') await desenhar(corpo)
+        return guardarComNome(nome)
+      }
       if (tipo === 'texto') await texto(corpo)
       else if (tipo === 'slides') await slides(corpo)
       else await desenhar(corpo)
@@ -243,13 +317,27 @@ const jogador = (p) => {
     },
     rascunho: async (corpo, editor) => {
       await programa(editor)
-      if (editor === 'Texto') await texto(corpo)
-      else if (editor === 'Slides') await slides(corpo)
+      const { config } = await pc()
+      if (editor === 'Texto') {
+        // Com pedaços para montar, o texto já nasce dos toques em cada um.
+        if (!config.write?.blocks) await texto(corpo)
+      } else if (editor === 'Slides')
+        await (config.slides?.choices ? cartazes(corpo) : slides(corpo))
       else if (editor === 'Desenho') await desenhar(corpo)
-      else await escrever('Recado', corpo)
+      else {
+        const prontos = janela().locator('.kz-recados-prontos button')
+        if (await prontos.count()) await prontos.filter({ hasText: corpo }).first().click()
+        else await escrever('Recado', corpo)
+      }
     },
     apresentar: async (textos) => {
       await programa('Slides')
+      const { config } = await pc()
+      if (textos === 'historia' || config.slides?.choices) {
+        if (textos !== 'historia') await cartazes(textos)
+        await comando(textos === 'historia' ? 'Ver a história' : 'Ver os cartazes')
+        return p.getByRole('button', { name: 'Voltar', exact: true }).last().click()
+      }
       await slides(textos)
       await comando('Apresentar')
       await p.getByRole('button', { name: 'Sair da apresentação' }).click()
@@ -262,8 +350,42 @@ const jogador = (p) => {
       await painel()
       await levarAte('Altura', n)
     },
+    bloco: async (i) => {
+      await programa('Texto')
+      await janela().locator('.kz-palavras-para-montar button').nth(i).click()
+    },
+    quadro: async (i, n) => {
+      await programa('Slides')
+      const { nome } = (await pc()).config.panel.quadros[i]
+      await janela()
+        .getByRole('group', { name: 'Figuras' })
+        .getByRole('button', { name: nome })
+        .click()
+      await janela()
+        .locator('.kz-historia-do-pc > li:not([data-seta])')
+        .nth(n)
+        .locator('button')
+        .click()
+    },
+    traco: async (qual) => {
+      await programa('Desenho')
+      const cores = janela().getByRole('group', { name: 'Cores' }).getByRole('button')
+      const cor = Number(qual.slice(2))
+      const botao = cores.nth(cor ? cor - 1 : (await cores.count()) - 1)
+      if ((await botao.getAttribute('aria-pressed')) !== 'true') await botao.click()
+      await janela()
+        .locator('[data-casa]')
+        .nth(Number.parseInt(qual.slice(0, 2), 16))
+        .click()
+    },
     periodos: async (n) => {
       await painel()
+      if ((await pc()).config.panel.tipo === 'semanas') {
+        for (let k = 0; k < 8; k++) {
+          if (Number((await pc()).s.values.periodos ?? 0) >= Number(n)) return
+          await comando('Mais uma semana')
+        }
+      }
       await levarAte(await janela().locator('.kz-valor-do-pc').getAttribute('aria-label'), n)
     },
     linha: doPainel('.kz-bancada-do-pc [aria-label="O que abrir"] button, .kz-edicao-do-pc'),
@@ -300,6 +422,15 @@ const jogador = (p) => {
     porcento: () => comando(/porcento|%/i),
     cel: async (valor, i) => {
       await painel()
+      const { panel, band } = (await pc()).config
+      if (band === 'explorador' && panel.preencher === 'contar') {
+        const linha = janela().locator('.kz-contagem-do-pc li').nth(i)
+        for (let k = 0; k < 13; k++) {
+          const n = Number(await linha.locator('output').textContent())
+          if (n === Number(valor)) return
+          await linha.getByRole('button', { name: n < Number(valor) ? /^Pôr/ : /^Tirar/ }).click()
+        }
+      }
       await janela().locator('.kz-planilha-do-pc input').nth(i).fill(valor)
     },
     grafico: async (qual) => {
@@ -308,6 +439,17 @@ const jogador = (p) => {
     },
     campo: async (texto, id) => {
       const { config } = await pc()
+      const dentro = config.fields.find((f) => f.id === id && f.inside)
+      if (dentro) {
+        await painel()
+        const numeros = janela().locator('.kz-respostas-de-dentro button')
+        const pecas = (await numeros.count())
+          ? numeros
+          : janela().locator(
+              '.kz-dia-do-pc, .kz-fila-de-votos, .kz-vitrine-do-pc button, button.kz-loja-do-pc, .kz-lojas-do-pc button',
+            )
+        return pecas.nth(dentro.choices.indexOf(texto)).click()
+      }
       const fora = config.fields.filter((f) => !f.inside)
       const i = fora.findIndex((f) => f.id === id)
       const { choices } = fora[i]

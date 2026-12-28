@@ -92,6 +92,10 @@ function rodada(input: unknown, missao: Missao, materia: number) {
 
   // Os passos: cada um só fica pronto depois do trabalho dele, e no fim estão todos feitos.
   if (!config.steps) return diz(onde, 'sem passos')
+  // Na Faísca e no Explorador o título do passo vira convite: "Vamos guardar o passarinho."
+  if (config.band === 'faisca' || config.band === 'explorador')
+    for (const { title } of config.steps)
+      if (!/^\p{L}+r( |$)/u.test(title)) diz(onde, `o passo "${title}" não começa pela ação`)
   let antes = -1
   for (let n = 0; n <= exemplo.length; n++) {
     const maquina = reproduzir(config, exemplo.slice(0, n))

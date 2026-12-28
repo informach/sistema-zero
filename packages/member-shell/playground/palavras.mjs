@@ -55,7 +55,10 @@ const percorrer = async (toques) => {
       const dono = no.parentElement
       if (!dono || dono.closest('.sr-only, .kz-so-leitor, script, style, [hidden], [inert]'))
         continue
-      if (dono.clientWidth === 1) continue
+      // O nome que só o leitor de tela lê mora numa caixa de 1 px: ali a palavra quebra sem ninguém ver.
+      let caixa = dono
+      while (caixa && caixa.clientWidth !== 1) caixa = caixa.parentElement
+      if (caixa) continue
       for (const { 0: palavra, index } of no.data.matchAll(/[^\s\-/]+/g)) {
         if (palavra.length < 2) continue
         trecho.setStart(no, index)

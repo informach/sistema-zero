@@ -1,0 +1,1251 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-faisca-intermediario",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-faisca-intermediario",
+    "title": "Educação financeira · Faísca · Intermediário",
+    "description": "Moedinhas e escolhas. Oito paradas, dezesseis atividades e um baú para brincar de pagar, escolher, guardar e planejar. Cada jogo tem três rodadas.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Passeio das Moedinhas",
+      "invitation": "As moedinhas vão ao parque! O que comprar e o que deixar para depois?",
+      "label": "Educação financeira · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "fa.lab.2.1.0",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · A lojinha",
+        "description": "Contar as próprias moedas, comparar os preços e escolher o que cabe.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Dizer o que dá para comprar, o que sobra e o que é preciso naquele dia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Compre e guarde 1\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Uma para cada um\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O que ainda não dá?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Brinquem de lojinha com tampinhas no lugar das moedas. O que dá para levar com 5?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Compre e guarde 1. Compre alguma coisa e fique com 1 moeda. O que você leva? → Você tinha 6 moedas e gastou 5. Sobrou 1 na carteira!",
+          "Rodada 2: Uma para cada um. Compre 2 frutas iguais: uma sua e uma do Dedé. Que fruta dá com 8 moedas? → Uma maçã custa 4 moedas. 4 mais 4 dá 8: uma para você e uma para o Dedé!",
+          "Rodada 3: O que ainda não dá?. Você tem 7 moedas. O que ainda não dá para comprar? → O carrinho custa 9 moedas, e você tem 7. Faltam 2 para ele!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Compre e guarde 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Compre alguma coisa e fique com 1 moeda. O que você leva?",
+                    "hints": ["Tire 1 moeda das suas. Quantas você pode gastar?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-0-0",
+                      "band": "faisca",
+                      "title": "Compre e guarde 1",
+                      "goal": "Compre alguma coisa e fique com 1 moeda. O que você leva?",
+                      "help": "Tire 1 moeda das suas. Quantas você pode gastar?",
+                      "apps": ["Mercado"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar a compra que sobra 1",
+                          "choices": ["Bolo", "Suco", "Banana"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a compra que sobra 1",
+                          "app": "Mercado",
+                          "say": "Compre alguma coisa e fique com 1 moeda. O que você leva?",
+                          "tip": "Tire 1 moeda das suas. Quantas você pode gastar?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "compra",
+                        "tem": 6,
+                        "itens": [
+                          {
+                            "nome": "Bolo",
+                            "art": "bolo",
+                            "preco": 6
+                          },
+                          {
+                            "nome": "Suco",
+                            "art": "suco",
+                            "preco": 5
+                          },
+                          {
+                            "nome": "Banana",
+                            "art": "banana",
+                            "preco": 3
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-0-0",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Suco"],
+                          "hint": "Tire 1 moeda das suas. Quantas você pode gastar?",
+                          "when": [
+                            {
+                              "is": "Bolo",
+                              "say": "O bolo usa as 6 moedas. Não sobra nenhuma."
+                            },
+                            {
+                              "is": "Banana",
+                              "say": "A banana custa 3 moedas. Sobram 3, e o combinado é sobrar 1."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Suco"]],
+                      "explanation": "Você tinha 6 moedas e gastou 5. Sobrou 1 na carteira!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma para cada um",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Compre 2 frutas iguais: uma sua e uma do Dedé. Que fruta dá com 8 moedas?",
+                    "hints": ["Conte as moedas da fruta duas vezes."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-0-1",
+                      "band": "faisca",
+                      "title": "Uma para cada um",
+                      "goal": "Compre 2 frutas iguais: uma sua e uma do Dedé. Que fruta dá com 8 moedas?",
+                      "help": "Conte as moedas da fruta duas vezes.",
+                      "apps": ["Mercado"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar a fruta para dois",
+                          "choices": ["Uva", "Melancia", "Maçã"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a fruta para dois",
+                          "app": "Mercado",
+                          "say": "Compre 2 frutas iguais: uma sua e uma do Dedé. Que fruta dá com 8 moedas?",
+                          "tip": "Conte as moedas da fruta duas vezes.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "compra",
+                        "tem": 8,
+                        "itens": [
+                          {
+                            "nome": "Uva",
+                            "art": "uva",
+                            "preco": 5
+                          },
+                          {
+                            "nome": "Melancia",
+                            "art": "melancia",
+                            "preco": 6
+                          },
+                          {
+                            "nome": "Maçã",
+                            "art": "maca",
+                            "preco": 4
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-0-1",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Maçã"],
+                          "hint": "Conte as moedas da fruta duas vezes.",
+                          "when": [
+                            {
+                              "is": "Uva",
+                              "say": "Uma uva custa 5. Duas custam 10, e você tem 8."
+                            },
+                            {
+                              "is": "Melancia",
+                              "say": "Uma melancia custa 6. Duas custam 12, e você tem 8."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Maçã"]],
+                      "explanation": "Uma maçã custa 4 moedas. 4 mais 4 dá 8: uma para você e uma para o Dedé!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O que ainda não dá?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Você tem 7 moedas. O que ainda não dá para comprar?",
+                    "hints": ["Procure o que custa mais do que 7 moedas."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-0-2",
+                      "band": "faisca",
+                      "title": "O que ainda não dá?",
+                      "goal": "Você tem 7 moedas. O que ainda não dá para comprar?",
+                      "help": "Procure o que custa mais do que 7 moedas.",
+                      "apps": ["Mercado"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar o que ainda não dá",
+                          "choices": ["Caderno", "Bola", "Carrinho", "Lápis"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o que ainda não dá",
+                          "app": "Mercado",
+                          "say": "Você tem 7 moedas. O que ainda não dá para comprar?",
+                          "tip": "Procure o que custa mais do que 7 moedas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "compra",
+                        "tem": 7,
+                        "itens": [
+                          {
+                            "nome": "Caderno",
+                            "art": "caderno",
+                            "preco": 7
+                          },
+                          {
+                            "nome": "Bola",
+                            "art": "bola",
+                            "preco": 6
+                          },
+                          {
+                            "nome": "Carrinho",
+                            "art": "carrinho",
+                            "preco": 9
+                          },
+                          {
+                            "nome": "Lápis",
+                            "art": "lapis",
+                            "preco": 2
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-0-2",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Carrinho"],
+                          "hint": "Procure o que custa mais do que 7 moedas.",
+                          "when": [
+                            {
+                              "is": "Caderno",
+                              "say": "O caderno custa 7, e você tem 7. Dá certinho!"
+                            },
+                            {
+                              "is": "Bola",
+                              "say": "A bola custa 6 moedas. Dá, e ainda sobra 1."
+                            },
+                            {
+                              "is": "Lápis",
+                              "say": "O lápis custa 2 moedas. Dá, e sobra bastante."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Carrinho"]],
+                      "explanation": "O carrinho custa 9 moedas, e você tem 7. Faltam 2 para ele!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "A lojinha",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Dizer o que dá para comprar, o que sobra e o que é preciso naquele dia.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "fa.lab.2.1.0",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "fa.lab.2.1.1",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · O cofrinho",
+        "description": "Separar as moedas entre guardar, gastar e dividir com alguém.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar uma quantia antes de gastar e dizer quanto ficou de cada lado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Metade guardada\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Guarde uma a mais\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O presente da Debinha\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Façam dois potes: um de guardar e um de gastar. Quantas moedas vão em cada um?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Metade guardada. Guarde a metade das moedas. A metade são duas partes iguais. → São 4 moedas guardadas e 4 de fora. As duas partes são iguais!",
+          "Rodada 2: Guarde uma a mais. Você tem 7 moedas. Guarde 1 a mais do que vai gastar. → São 4 guardadas e 3 para gastar. O cofrinho ficou com 1 a mais!",
+          "Rodada 3: O presente da Debinha. O presente da Debinha custa 7 moedas. Guarde só as moedas dele. → De 11 moedas, 7 são do presente e 4 são suas. Tudo separado!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Metade guardada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Guarde a metade das moedas. A metade são duas partes iguais.",
+                    "hints": ["Guarde até ter a mesma quantidade dentro e fora."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-1-0",
+                      "band": "faisca",
+                      "title": "Metade guardada",
+                      "goal": "Guarde a metade das moedas. A metade são duas partes iguais.",
+                      "help": "Guarde até ter a mesma quantidade dentro e fora.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Guardar a metade",
+                          "app": "Banco",
+                          "say": "Guarde a metade das moedas. A metade são duas partes iguais.",
+                          "tip": "Guarde até ter a mesma quantidade dentro e fora.",
+                          "done": [
+                            {
+                              "key": "guardou",
+                              "is": "4"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "cofre",
+                        "moedas": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-1-0",
+                      "rules": [
+                        {
+                          "key": "guardou",
+                          "accept": ["4"],
+                          "hint": "Compare: dentro e fora do cofrinho precisa ter a mesma quantidade."
+                        }
+                      ],
+                      "example": [["moeda", "0"], ["moeda", "1"], ["moeda", "2"], ["moeda", "3"]],
+                      "explanation": "São 4 moedas guardadas e 4 de fora. As duas partes são iguais!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Guarde uma a mais",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Você tem 7 moedas. Guarde 1 a mais do que vai gastar.",
+                    "hints": [
+                      "Faça pares: uma guardada, uma de fora. A que sobra vai para o cofrinho."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-1-1",
+                      "band": "faisca",
+                      "title": "Guarde uma a mais",
+                      "goal": "Você tem 7 moedas. Guarde 1 a mais do que vai gastar.",
+                      "help": "Faça pares: uma guardada, uma de fora. A que sobra vai para o cofrinho.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Guardar uma a mais",
+                          "app": "Banco",
+                          "say": "Você tem 7 moedas. Guarde 1 a mais do que vai gastar.",
+                          "tip": "Faça pares: uma guardada, uma de fora. A que sobra vai para o cofrinho.",
+                          "done": [
+                            {
+                              "key": "guardou",
+                              "is": "4"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "cofre",
+                        "moedas": 7
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-1-1",
+                      "rules": [
+                        {
+                          "key": "guardou",
+                          "accept": ["4"],
+                          "hint": "Compare as duas partes. No cofrinho precisa ter 1 moeda a mais.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Agora tem 1 a mais do lado de fora. Quem precisa ter mais é o cofrinho."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["moeda", "0"], ["moeda", "1"], ["moeda", "2"], ["moeda", "3"]],
+                      "explanation": "São 4 guardadas e 3 para gastar. O cofrinho ficou com 1 a mais!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O presente da Debinha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O presente da Debinha custa 7 moedas. Guarde só as moedas dele.",
+                    "hints": ["Conte até 7 enquanto guarda. As outras ficam de fora."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-1-2",
+                      "band": "faisca",
+                      "title": "O presente da Debinha",
+                      "goal": "O presente da Debinha custa 7 moedas. Guarde só as moedas dele.",
+                      "help": "Conte até 7 enquanto guarda. As outras ficam de fora.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "As moedas do presente estão guardadas. Quantas sobraram para você?",
+                          "choices": ["3", "4", "7"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Guardar as moedas do presente",
+                          "app": "Banco",
+                          "say": "O presente da Debinha custa 7 moedas. Guarde só as moedas dele.",
+                          "tip": "Conte até 7 enquanto guarda. As outras ficam de fora.",
+                          "done": [
+                            {
+                              "key": "guardou",
+                              "is": "7"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "As moedas do presente estão guardadas. Quantas sobraram para você?",
+                          "tip": "Conte as moedas que ficaram fora do cofrinho.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "cofre",
+                        "moedas": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-1-2",
+                      "rules": [
+                        {
+                          "key": "guardou",
+                          "accept": ["7"],
+                          "hint": "O presente custa 7 moedas. Confira quantas tem no cofrinho."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["4"],
+                          "hint": "Conte as moedas que ficaram fora do cofrinho.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Uma moeda ficou sem contar. Olhe de novo as de fora."
+                            },
+                            {
+                              "is": "7",
+                              "say": "Sete são do presente. Conte as que ficaram de fora."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["moeda", "0"],
+                        ["moeda", "1"],
+                        ["moeda", "2"],
+                        ["moeda", "3"],
+                        ["moeda", "4"],
+                        ["moeda", "5"],
+                        ["moeda", "6"],
+                        ["campo:fim", "4"]
+                      ],
+                      "explanation": "De 11 moedas, 7 são do presente e 4 são suas. Tudo separado!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "O cofrinho",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Separar uma quantia antes de gastar e dizer quanto ficou de cada lado.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "fa.lab.2.1.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "fa.lab.2.1.2",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · Dá para comprar?",
+        "description": "Ver as moedas que já tem e os lugares vazios, e descobrir quanto falta para a compra.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Achar quanto falta e quantos dias de espera são.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Achei uma moeda!\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Uma moeda por dia\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A ajuda da Debinha\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolham algo que custa 10 tampinhas. Juntem um pouco por dia e contem quantas faltam."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Achei uma moeda!. O livro custa 9 moedas. Você tem 5 e achou mais 1. Quantas ainda faltam? → 5 mais 1 dá 6. Do 6 até o 9, faltam 3 moedas!",
+          "Rodada 2: Uma moeda por dia. Você tem 6 moedas e ganha 1 por dia. Em quantos dias compra o carrinho de 10? → Faltam 4 moedas, e entra 1 por dia. Em 4 dias o carrinho é seu!",
+          "Rodada 3: A ajuda da Debinha. O Dedé tem 4 moedas, e a Debinha dá mais 3. A bola custa 9. Quantas faltam? → 4 mais 3 dá 7. Do 7 até o 9 faltam 2 moedas para a bola!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Achei uma moeda!",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O livro custa 9 moedas. Você tem 5 e achou mais 1. Quantas ainda faltam?",
+                    "hints": [
+                      "Ponha o dedo no primeiro lugar vazio: ali entra a moeda que você achou."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-2-0",
+                      "band": "faisca",
+                      "title": "Achei uma moeda!",
+                      "goal": "O livro custa 9 moedas. Você tem 5 e achou mais 1. Quantas ainda faltam?",
+                      "help": "Ponha o dedo no primeiro lugar vazio: ali entra a moeda que você achou.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Contar as que faltam",
+                          "choices": ["3", "4", "6"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Contar as que faltam",
+                          "app": "Banco",
+                          "say": "O livro custa 9 moedas. Você tem 5 e achou mais 1. Quantas ainda faltam?",
+                          "tip": "Ponha o dedo no primeiro lugar vazio: ali entra a moeda que você achou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "faltam",
+                        "nome": "Livro",
+                        "art": "livro",
+                        "preco": 9,
+                        "tem": 5
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-2-0",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3"],
+                          "hint": "Ponha o dedo no primeiro lugar vazio: ali entra a moeda que você achou.",
+                          "when": [
+                            {
+                              "is": "4",
+                              "say": "Quatro era antes de achar a moeda. Agora tem mais 1."
+                            },
+                            {
+                              "is": "6",
+                              "say": "Seis são as moedas que você tem agora. Quantas faltam?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "3"]],
+                      "explanation": "5 mais 1 dá 6. Do 6 até o 9, faltam 3 moedas!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma moeda por dia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Você tem 6 moedas e ganha 1 por dia. Em quantos dias compra o carrinho de 10?",
+                    "hints": ["Cada lugar vazio é um dia de espera."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-2-1",
+                      "band": "faisca",
+                      "title": "Uma moeda por dia",
+                      "goal": "Você tem 6 moedas e ganha 1 por dia. Em quantos dias compra o carrinho de 10?",
+                      "help": "Cada lugar vazio é um dia de espera.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Contar os dias",
+                          "choices": ["4", "6", "10"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Contar os dias",
+                          "app": "Banco",
+                          "say": "Você tem 6 moedas e ganha 1 por dia. Em quantos dias compra o carrinho de 10?",
+                          "tip": "Cada lugar vazio é um dia de espera.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "faltam",
+                        "nome": "Carrinho",
+                        "art": "carrinho",
+                        "preco": 10,
+                        "tem": 6
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-2-1",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["4"],
+                          "hint": "Cada lugar vazio é um dia de espera.",
+                          "when": [
+                            {
+                              "is": "6",
+                              "say": "Seis moedas você já tem. Conte os lugares vazios."
+                            },
+                            {
+                              "is": "10",
+                              "say": "Dez dias é se você não tivesse nenhuma moeda."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "4"]],
+                      "explanation": "Faltam 4 moedas, e entra 1 por dia. Em 4 dias o carrinho é seu!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A ajuda da Debinha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé tem 4 moedas, e a Debinha dá mais 3. A bola custa 9. Quantas faltam?",
+                    "hints": [
+                      "Conte três lugares vazios: são as moedas da Debinha. Quantos sobram?"
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-1-2-2",
+                      "band": "faisca",
+                      "title": "A ajuda da Debinha",
+                      "goal": "O Dedé tem 4 moedas, e a Debinha dá mais 3. A bola custa 9. Quantas faltam?",
+                      "help": "Conte três lugares vazios: são as moedas da Debinha. Quantos sobram?",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Contar as que faltam",
+                          "choices": ["2", "3", "5"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Contar as que faltam",
+                          "app": "Banco",
+                          "say": "O Dedé tem 4 moedas, e a Debinha dá mais 3. A bola custa 9. Quantas faltam?",
+                          "tip": "Conte três lugares vazios: são as moedas da Debinha. Quantos sobram?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "faltam",
+                        "nome": "Bola",
+                        "art": "bola",
+                        "preco": 9,
+                        "tem": 4
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-1-2-2",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2"],
+                          "hint": "Conte três lugares vazios: são as moedas da Debinha. Quantos sobram?",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Três são as moedas da Debinha. E depois delas, quantas faltam?"
+                            },
+                            {
+                              "is": "5",
+                              "say": "Cinco era antes da ajuda da Debinha."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "2"]],
+                      "explanation": "4 mais 3 dá 7. Do 7 até o 9 faltam 2 moedas para a bola!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "fa:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.2.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Dá para comprar?",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Achar quanto falta e quantos dias de espera são.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "fa.lab.2.1.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

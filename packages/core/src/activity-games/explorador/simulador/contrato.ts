@@ -110,7 +110,7 @@ const field = z.object({
   choices: z.array(text).min(2).max(12),
   /** A figura de cada resposta, na mesma ordem. */
   art: z.array(arte).optional(),
-  /** Quem desenha as respostas é o programa aberto (o termômetro, a loja), e não a faixa de baixo. */
+  /** Quem desenha as respostas é o programa aberto (o termômetro, a loja, as páginas), e não a faixa de baixo. */
   inside: z.boolean().optional(),
 })
 
@@ -362,6 +362,8 @@ const schema = z.strictObject({
   words: z.array(item).max(6).optional(),
   /** Os nomes prontos para um arquivo, onde a criança ainda digita pouco. */
   names: z.array(curto).max(4).optional(),
+  /** A missão começa com a internet desligada. */
+  offline: z.boolean().optional(),
   draw: z
     .strictObject({
       colors: z.array(z.enum(CORES_DO_DESENHO)).min(2).max(5),

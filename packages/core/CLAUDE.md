@@ -3344,3 +3344,7 @@ sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [c
   `docs/aulas-interativas-tecnico/computador/README.md` ensina a escrever, gerar e conferir. O título do manifesto é
   `Laboratório · <nome>` (interno); quem aprende lê só o nome (`activityLearnerTitle`).
 - Testes: `tests/simulador.test.ts`.
+- **Conferência:** o desenho (`rascunho:`, `campo:`, `citar`) é comparado como texto, nunca como número. Nome escrito pela
+  criança: `~passarinho|ave` aceita um nome com uma dessas palavras, com até uma letra trocada. `offline` na missão começa sem
+  internet. Pergunta `inside` sem painel pede o Navegador e uma resposta por página. Mudou a conferência? Members no ar antes de
+  publicar o conteúdo que depende dela.

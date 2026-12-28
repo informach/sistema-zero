@@ -68,6 +68,8 @@ export interface Missao {
   palavras?: { nome: string; art?: string }[]
   /** Explorador: os nomes prontos para o arquivo. */
   nomes?: string[]
+  /** A missão começa com a internet desligada. */
+  semInternet?: boolean
   desenho?: SimConfig['draw']
   escrever?: SimConfig['write']
   slides?: SimConfig['slides']
@@ -258,6 +260,7 @@ export function montar(m: Missao, faixa: Faixa, id: string): Interacao {
     ...(m.painel ? { panel: m.painel } : {}),
     ...(m.palavras ? { words: m.palavras } : {}),
     ...(m.nomes ? { names: m.nomes } : {}),
+    ...(m.semInternet ? { offline: true } : {}),
     ...(m.desenho ? { draw: m.desenho } : {}),
     ...(m.escrever ? { write: m.escrever } : {}),
     ...(m.slides ? { slides: m.slides } : {}),
@@ -309,6 +312,13 @@ export const pasta = (id: string, name: string, resto: Partial<Arquivo> = {}): A
   kind: 'pasta',
   ...resto,
 })
+/** A folha do Desenho, uma fileira por linha: 0 é o branco e os outros são as cores, na ordem delas. */
+export const folha = (...linhas: string[]) => linhas.join('')
+/** As ações que levam da folha do começo ao desenho pronto. */
+export const pintar = (comeco: string, pronto: string) =>
+  [...pronto].flatMap((cor, i) =>
+    cor === comeco[i] ? [] : [`traco ${i.toString(16).padStart(2, '0')}${cor}`],
+  )
 /** Os votos na ordem em que chegam, com quem votou quando a faixa mostra. */
 export const fila = (opcoes: readonly number[], quem?: string) => {
   const nomes = quem?.split(' ')

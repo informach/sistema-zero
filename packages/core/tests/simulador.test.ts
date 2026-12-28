@@ -494,3 +494,62 @@ describe('missões do Construtor', () => {
         }
     })
 })
+
+describe('o que o Explorador precisa', () => {
+  test('o desenho pela metade não conta como o pedido, mesmo valendo o mesmo número', () => {
+    const inteiro = `0011${'0'.repeat(60)}`
+    expect(confere('rascunho:Desenho', inteiro, inteiro)).toBe(true)
+    expect(confere('rascunho:Desenho', '0011', '11')).toBe(false)
+  })
+
+  test('com "~", vale o nome que a criança escreveu com a palavra pedida', () => {
+    for (const nome of ['Passarinho', 'Meu passarinho', 'PASARINHO azul', 'Ave'])
+      expect(confere('nome:desenho', '~passarinho|ave', nome)).toBe(true)
+    for (const nome of ['Azul', 'Coisa', 'a', ''])
+      expect(confere('nome:desenho', '~passarinho|ave', nome)).toBe(false)
+    // Sem o "~", o nome continua inteiro.
+    expect(confere('nome:desenho', 'Passarinho', 'Meu passarinho')).toBe(false)
+  })
+
+  test('a missão pode começar sem internet, e ligar de novo traz a Nuvem', () => {
+    const c = config({ offline: true })
+    const sem = fim(c, ['abrir', 'mapa'], ['abrir', 'velho'])
+    expect(sem.recusas).toEqual(['Este arquivo precisa de internet.', ''])
+    expect(sem.v['semRede:velho']).toBe('sim')
+    const com = fim(c, ['net', 'on'], ['abrir', 'mapa'])
+    expect(com.recusas).toEqual(['', ''])
+    expect(com.v['semRede:mapa']).toBeUndefined()
+    expect(iniciar(config()).values).toEqual({})
+  })
+
+  test('a pergunta de dentro responde com as páginas lado a lado, uma por resposta', () => {
+    const paginas = ['festa', 'baloes'].map((id) => ({
+      id,
+      title: id,
+      author: 'Escola da vila',
+      date: 'Dia 12',
+      body: 'A festa é hoje.',
+      tags: id,
+      source: id,
+    }))
+    const pergunta = { id: 'fim', label: 'Qual delas é um anúncio?', inside: true }
+    const missao = (choices: string[], apps = ['Navegador']) =>
+      simConfig.safeParse({
+        ...base,
+        files: [],
+        model: 'pesquisa',
+        apps,
+        pages: paginas,
+        fields: [{ ...pergunta, choices }],
+      })
+    const queixa = (choices: string[], apps?: string[]) => {
+      const lido = missao(choices, apps)
+      return lido.success ? simLogica.configIssue?.(lido.data as SimConfig) : 'fora do contrato'
+    }
+    expect(queixa(['A primeira', 'A segunda'])).toBeNull()
+    expect(queixa(['A primeira', 'A segunda', 'As duas'])).toEqual([
+      ['fields'],
+      'A pergunta de dentro do programa precisa de uma resposta por desenho.',
+    ])
+  })
+})

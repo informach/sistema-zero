@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-explorador-avancado",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-explorador-avancado",
+    "title": "Educação financeira · Explorador · Avançado",
+    "description": "Vila das Moedas. 44 missões para explorar, comparar e explicar como uma mudança afeta uma decisão financeira.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Grande Plano da Vila",
+      "invitation": "A meta mudou e o dinheiro já tinha destino. Ajude a vila a decidir.",
+      "label": "Educação financeira · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "ex.lab.2.2.0",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · Duas lojas da vila",
+        "description": "Comparar o total de duas ou três lojas e escolher onde comprar.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Olhar o preço da compra inteira e pensar no que precisa de verdade.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O pacote vale a pena?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O caderno com chaveiro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Lanche para dois\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["No mercado, escolham um produto e comparem o preço de duas marcas."],
+        "professionalGuidance": [
+          "Rodada 1: O pacote vale a pena?. Na Loja amarela, você compra um suco por vez. Na azul, só o pacote com 3. Compare os preços. → Para 3 sucos, o pacote sai 2 moedas mais barato. Para 1 só, ele faz você gastar mais.",
+          "Rodada 2: O caderno com chaveiro. Você precisa só do caderno. Na Loja azul, ele só sai junto com o chaveiro. Onde gasta menos? → Na Loja amarela, você paga 9 e leva só o que precisa. Na azul, pagaria 11.",
+          "Rodada 3: Lanche para dois. Debinha e Dedé querem um sanduíche e um suco cada um. Eles vão à loja mais barata, com 20 moedas. → Dois lanches de 8 custam 16. Das 20 moedas, sobram 4."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O pacote vale a pena?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Na Loja amarela, você compra um suco por vez. Na azul, só o pacote com 3. Compare os preços.",
+                    "hints": ["Primeiro, compare 3 sucos separados com o pacote."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-0",
+                      "band": "explorador",
+                      "title": "O pacote vale a pena?",
+                      "goal": "Na Loja amarela, você compra um suco por vez. Na azul, só o pacote com 3. Compare os preços.",
+                      "help": "Primeiro, compare 3 sucos separados com o pacote.",
+                      "apps": ["Mercado"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "tres",
+                          "label": "Você quer 3 sucos. Quanto o pacote custa a menos?",
+                          "choices": ["2 moedas", "4 moedas", "10 moedas"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E se você quer só 1 suco?",
+                          "choices": ["Compro um separado", "Levo o pacote"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Comparar o pacote",
+                          "app": "Mercado",
+                          "say": "Na Loja amarela, você compra um suco por vez. Na azul, só o pacote com 3. Compare os preços.",
+                          "tip": "Primeiro, compare 3 sucos separados com o pacote.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "lojas",
+                        "lojas": [
+                          {
+                            "nome": "Loja amarela",
+                            "itens": [
+                              {
+                                "nome": "Um suco",
+                                "art": "suco",
+                                "preco": 4
+                              },
+                              {
+                                "nome": "Outro suco",
+                                "art": "suco",
+                                "preco": 4
+                              },
+                              {
+                                "nome": "Mais um suco",
+                                "art": "suco",
+                                "preco": 4
+                              }
+                            ]
+                          },
+                          {
+                            "nome": "Loja azul",
+                            "itens": [
+                              {
+                                "nome": "Pacote com 3 sucos",
+                                "art": "suco",
+                                "preco": 10
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-0",
+                      "rules": [
+                        {
+                          "key": "campo:tres",
+                          "accept": ["2 moedas"],
+                          "hint": "Três sucos separados custam 12. O pacote custa 10.",
+                          "when": [
+                            {
+                              "is": "4 moedas",
+                              "say": "Quatro é o preço de um suco. Compare 3 separados com o pacote."
+                            },
+                            {
+                              "is": "10 moedas",
+                              "say": "Dez é o preço do pacote. Quanto é a menos que os 3 separados?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Compro um separado"],
+                          "hint": "Quanto você gasta em cada caso? Você precisa dos outros dois?",
+                          "when": [
+                            {
+                              "is": "Levo o pacote",
+                              "say": "O pacote custa 10, e você só precisa de 1. Quanto custa um separado?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:tres", "2 moedas"], ["campo:p1", "Compro um separado"]],
+                      "explanation": "Para 3 sucos, o pacote sai 2 moedas mais barato. Para 1 só, ele faz você gastar mais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O caderno com chaveiro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Você precisa só do caderno. Na Loja azul, ele só sai junto com o chaveiro. Onde gasta menos?",
+                    "hints": ["Na Loja azul, você paga as duas coisas. Olhe o total."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-1",
+                      "band": "explorador",
+                      "title": "O caderno com chaveiro",
+                      "goal": "Você precisa só do caderno. Na Loja azul, ele só sai junto com o chaveiro. Onde gasta menos?",
+                      "help": "Na Loja azul, você paga as duas coisas. Olhe o total.",
+                      "apps": ["Mercado"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual loja você escolhe?",
+                          "choices": ["Loja amarela", "Loja azul"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher a loja",
+                          "app": "Mercado",
+                          "say": "Você precisa só do caderno. Na Loja azul, ele só sai junto com o chaveiro. Onde gasta menos?",
+                          "tip": "Na Loja azul, você paga as duas coisas. Olhe o total.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "lojas",
+                        "lojas": [
+                          {
+                            "nome": "Loja amarela",
+                            "itens": [
+                              {
+                                "nome": "Caderno",
+                                "art": "caderno",
+                                "preco": 9
+                              }
+                            ]
+                          },
+                          {
+                            "nome": "Loja azul",
+                            "itens": [
+                              {
+                                "nome": "Caderno",
+                                "art": "caderno",
+                                "preco": 7
+                              },
+                              {
+                                "nome": "Chaveiro",
+                                "art": "chaveiro",
+                                "preco": 4
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-1",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Loja amarela"],
+                          "hint": "Na Loja azul, você paga as duas coisas. Olhe o total.",
+                          "when": [
+                            {
+                              "is": "Loja azul",
+                              "say": "O caderno parece mais barato, mas você paga o chaveiro junto: 11 moedas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Loja amarela"]],
+                      "explanation": "Na Loja amarela, você paga 9 e leva só o que precisa. Na azul, pagaria 11."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Lanche para dois",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Debinha e Dedé querem um sanduíche e um suco cada um. Eles vão à loja mais barata, com 20 moedas.",
+                    "hints": ["Ache o lanche mais barato. Depois, pense em dois lanches iguais."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-2",
+                      "band": "explorador",
+                      "title": "Lanche para dois",
+                      "goal": "Debinha e Dedé querem um sanduíche e um suco cada um. Eles vão à loja mais barata, com 20 moedas.",
+                      "help": "Ache o lanche mais barato. Depois, pense em dois lanches iguais.",
+                      "apps": ["Mercado"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "dois",
+                          "label": "Quanto custam os dois lanches?",
+                          "choices": ["8", "16", "18"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quantas moedas sobram das 20?",
+                          "choices": ["2", "4", "12"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Calcular os dois lanches",
+                          "app": "Mercado",
+                          "say": "Debinha e Dedé querem um sanduíche e um suco cada um. Eles vão à loja mais barata, com 20 moedas.",
+                          "tip": "Ache o lanche mais barato. Depois, pense em dois lanches iguais.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "lojas",
+                        "lojas": [
+                          {
+                            "nome": "Loja amarela",
+                            "itens": [
+                              {
+                                "nome": "Sanduíche",
+                                "art": "sanduiche",
+                                "preco": 5
+                              },
+                              {
+                                "nome": "Suco",
+                                "art": "suco",
+                                "preco": 4
+                              }
+                            ]
+                          },
+                          {
+                            "nome": "Loja azul",
+                            "itens": [
+                              {
+                                "nome": "Sanduíche",
+                                "art": "sanduiche",
+                                "preco": 6
+                              },
+                              {
+                                "nome": "Suco",
+                                "art": "suco",
+                                "preco": 2
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-2",
+                      "rules": [
+                        {
+                          "key": "campo:dois",
+                          "accept": ["16"],
+                          "hint": "Um lanche custa 8 na loja mais barata. Quanto dá o dobro?",
+                          "when": [
+                            {
+                              "is": "8",
+                              "say": "Oito é um lanche só. São dois."
+                            },
+                            {
+                              "is": "18",
+                              "say": "Dezoito são dois lanches na Loja amarela. A outra é mais barata."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["4"],
+                          "hint": "Tire das 20 moedas o preço dos dois lanches.",
+                          "when": [
+                            {
+                              "is": "2",
+                              "say": "Isso é o que sobra na Loja amarela. Na azul, sobra mais."
+                            },
+                            {
+                              "is": "12",
+                              "say": "Você tirou um lanche só. São dois."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:dois", "16"], ["campo:p1", "4"]],
+                      "explanation": "Dois lanches de 8 custam 16. Das 20 moedas, sobram 4."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Duas lojas da vila",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Olhar o preço da compra inteira e pensar no que precisa de verdade.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "ex.lab.2.2.0",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "ex.lab.2.2.1",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · O cofrinho da semana",
+        "description": "Guardar um pouco por semana e descobrir quando o dinheiro chega ao preço.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Planejar uma compra contando as semanas e mudar o plano quando algo muda.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Uma semana sem guardar\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quanto guardar por semana?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Gastar, guardar e dar\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Escolham algo para comprar juntos: quanto guardar por semana?"],
+        "professionalGuidance": [
+          "Rodada 1: Uma semana sem guardar. O cofrinho tem 8 moedas, e você guarda 4 por semana. A bola custa 24. → São 4 semanas guardando e 1 em branco: a bola chega na semana 5. O plano só atrasou um pouco.",
+          "Rodada 2: Quanto guardar por semana?. O jogo custa 30 moedas, e você quer comprar em 5 semanas. Teste com 5 moedas por semana. → Uma moeda a mais por semana resolveu: 5 semanas de 6 dão 30.",
+          "Rodada 3: Gastar, guardar e dar. Junte 3 moedas por semana, durante 7 semanas. Depois, reparta tudo em três partes iguais. → 21 moedas em três partes dão 7 em cada. Você gasta, guarda e ainda dá um presente."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma semana sem guardar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O cofrinho tem 8 moedas, e você guarda 4 por semana. A bola custa 24.",
+                    "hints": ["Comece no 8 e conte mais 4 a cada semana."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-0",
+                      "band": "explorador",
+                      "title": "Uma semana sem guardar",
+                      "goal": "O cofrinho tem 8 moedas, e você guarda 4 por semana. A bola custa 24.",
+                      "help": "Comece no 8 e conte mais 4 a cada semana.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "guardando",
+                          "label": "Quantas semanas você precisa guardar?",
+                          "choices": ["4", "5", "6"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Numa das semanas, você não guardou nada. Em que semana compra a bola?",
+                          "choices": ["Na semana 4", "Na semana 5", "Na semana 8"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Juntar as moedas",
+                          "app": "Banco",
+                          "say": "O cofrinho já tem 8. Toque em Mais uma semana até chegar a 24.",
+                          "tip": "Comece no 8 e conte mais 4 a cada semana.",
+                          "done": [
+                            {
+                              "key": "juntou",
+                              "is": "24"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora olhe as pilhas e responda embaixo.",
+                          "tip": "A pilha Já tinha não conta como semana.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "semanas",
+                        "inicio": 8,
+                        "porSemana": 4,
+                        "max": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-0",
+                      "rules": [
+                        {
+                          "key": "juntou",
+                          "accept": ["24"],
+                          "hint": "O cofrinho ainda não está no ponto do pedido. Conte as moedas da última pilha."
+                        },
+                        {
+                          "key": "campo:guardando",
+                          "accept": ["4"],
+                          "hint": "A pilha Já tinha não conta como semana.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "A primeira pilha já estava lá. Conte só as semanas em que você guardou."
+                            },
+                            {
+                              "is": "6",
+                              "say": "Seis semanas seria começando do zero. Você já tinha 8."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Na semana 5"],
+                          "hint": "Você ainda precisa guardar 4 vezes. E uma semana passou em branco.",
+                          "when": [
+                            {
+                              "is": "Na semana 4",
+                              "say": "Uma semana passou sem moedas. Ainda falta guardar uma vez."
+                            },
+                            {
+                              "is": "Na semana 8",
+                              "say": "Só uma semana passou em branco. Ponha uma a mais."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["periodos", "4"],
+                        ["campo:guardando", "4"],
+                        ["campo:p1", "Na semana 5"]
+                      ],
+                      "explanation": "São 4 semanas guardando e 1 em branco: a bola chega na semana 5. O plano só atrasou um pouco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quanto guardar por semana?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O jogo custa 30 moedas, e você quer comprar em 5 semanas. Teste com 5 moedas por semana.",
+                    "hints": ["Toque em Mais uma semana cinco vezes."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-1",
+                      "band": "explorador",
+                      "title": "Quanto guardar por semana?",
+                      "goal": "O jogo custa 30 moedas, e você quer comprar em 5 semanas. Teste com 5 moedas por semana.",
+                      "help": "Toque em Mais uma semana cinco vezes.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "faltou",
+                          "label": "Quantas moedas faltaram para as 30?",
+                          "choices": ["5", "10", "25"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quanto guardar por semana para ter as 30?",
+                          "choices": ["5 moedas", "6 moedas", "10 moedas"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Juntar as moedas",
+                          "app": "Banco",
+                          "say": "Teste primeiro com 5 moedas por semana. Pare na Semana 5.",
+                          "tip": "Toque em Mais uma semana cinco vezes.",
+                          "done": [
+                            {
+                              "key": "juntou",
+                              "is": "25"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora olhe as pilhas e responda embaixo.",
+                          "tip": "A última pilha tem 25. Quanto falta até 30?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "semanas",
+                        "inicio": 0,
+                        "porSemana": 5,
+                        "max": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-1",
+                      "rules": [
+                        {
+                          "key": "juntou",
+                          "accept": ["25"],
+                          "hint": "O cofrinho ainda não está no ponto do pedido. Conte as moedas da última pilha."
+                        },
+                        {
+                          "key": "campo:faltou",
+                          "accept": ["5"],
+                          "hint": "A última pilha tem 25. Quanto falta até 30?",
+                          "when": [
+                            {
+                              "is": "10",
+                              "say": "Conte de 25 até 30."
+                            },
+                            {
+                              "is": "25",
+                              "say": "Vinte e cinco é o que você juntou. Quanto falta?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["6 moedas"],
+                          "hint": "Reparta as moedas que faltaram: uma a mais em cada semana.",
+                          "when": [
+                            {
+                              "is": "5 moedas",
+                              "say": "Com 5 por semana, você chegou a 25. Precisa de um pouco mais."
+                            },
+                            {
+                              "is": "10 moedas",
+                              "say": "Com 10 por semana, você teria 50. Dá para guardar menos."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["periodos", "5"],
+                        ["campo:faltou", "5"],
+                        ["campo:p1", "6 moedas"]
+                      ],
+                      "explanation": "Uma moeda a mais por semana resolveu: 5 semanas de 6 dão 30."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Gastar, guardar e dar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Junte 3 moedas por semana, durante 7 semanas. Depois, reparta tudo em três partes iguais.",
+                    "hints": ["Pare quando aparecer a Semana 7."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-2",
+                      "band": "explorador",
+                      "title": "Gastar, guardar e dar",
+                      "goal": "Junte 3 moedas por semana, durante 7 semanas. Depois, reparta tudo em três partes iguais.",
+                      "help": "Pare quando aparecer a Semana 7.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Uma parte é para gastar, uma para guardar e uma para um presente. Quanto em cada?",
+                          "choices": ["3 moedas", "7 moedas", "18 moedas"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Juntar as moedas",
+                          "app": "Banco",
+                          "say": "Junte 3 moedas por semana, durante 7 semanas.",
+                          "tip": "Pare quando aparecer a Semana 7.",
+                          "done": [
+                            {
+                              "key": "juntou",
+                              "is": "21"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora olhe as pilhas e responda embaixo.",
+                          "tip": "São 21 moedas em três partes iguais.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "semanas",
+                        "inicio": 0,
+                        "porSemana": 3,
+                        "max": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-2",
+                      "rules": [
+                        {
+                          "key": "juntou",
+                          "accept": ["21"],
+                          "hint": "O cofrinho ainda não está no ponto do pedido. Conte as moedas da última pilha."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["7 moedas"],
+                          "hint": "São 21 moedas em três partes iguais.",
+                          "when": [
+                            {
+                              "is": "3 moedas",
+                              "say": "Com 3 em cada parte, você usa só 9 moedas. São 21."
+                            },
+                            {
+                              "is": "18 moedas",
+                              "say": "Dezoito é 21 menos 3. É preciso repartir em três partes."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["periodos", "7"], ["campo:fim", "7 moedas"]],
+                      "explanation": "21 moedas em três partes dão 7 em cada. Você gasta, guarda e ainda dá um presente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "O cofrinho da semana",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Planejar uma compra contando as semanas e mudar o plano quando algo muda.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "ex.lab.2.2.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "ex.lab.2.2.2",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · O caixa da vila",
+        "description": "Juntar notas para pagar, trocar notas de valor igual e calcular o troco.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Pagar o valor certo de mais de um jeito e conferir o troco.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A conta dividida\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Três ingressos do teatro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Você cuida do caixa\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Na próxima compra em dinheiro, deixe a criança contar as notas e o troco."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A conta dividida. O bolo custa 24 reais. Você e Dedé vão pagar partes iguais. Separe só a sua parte. → Para dois, 12 cada um. Para três, 8 cada um. Mais gente, parte menor.",
+          "Rodada 2: Três ingressos do teatro. Cada ingresso custa 9 reais. Separe o dinheiro de 3 ingressos. → Três ingressos são 27 reais. Com mais um, 27 mais 9 dá 36.",
+          "Rodada 3: Você cuida do caixa. Debinha comprou uma cesta de 33 reais e pagou com uma nota de 50. Separe o troco dela. → 33 mais 17 dá 50. Quando o preço e o troco juntos dão a nota, a conta está certa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A conta dividida",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O bolo custa 24 reais. Você e Dedé vão pagar partes iguais. Separe só a sua parte.",
+                    "hints": ["A sua parte é a metade. Reparta 20 e depois reparta 4."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-0",
+                      "band": "explorador",
+                      "title": "A conta dividida",
+                      "goal": "O bolo custa 24 reais. Você e Dedé vão pagar partes iguais. Separe só a sua parte.",
+                      "help": "A sua parte é a metade. Reparta 20 e depois reparta 4.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E se fossem 3 amigos, em partes iguais?",
+                          "choices": ["6 reais", "8 reais", "21 reais"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Separar o dinheiro",
+                          "app": "Banco",
+                          "say": "O bolo custa 24 reais. Você e Dedé vão pagar partes iguais. Separe só a sua parte.",
+                          "tip": "A sua parte é a metade. Reparta 20 e depois reparta 4.",
+                          "done": [
+                            {
+                              "key": "separou",
+                              "is": "12"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O dinheiro está separado! Responda embaixo.",
+                          "tip": "Reparta 24 em três partes. Conte de 8 em 8 para conferir.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "notas",
+                        "notas": [20, 5, 2, 5, 10, 2],
+                        "nome": "Bolo inteiro",
+                        "art": "bolo",
+                        "preco": 24
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-0",
+                      "rules": [
+                        {
+                          "key": "separou",
+                          "accept": ["12"],
+                          "hint": "Você ainda não separou 12 reais. Junte as notas de novo.",
+                          "when": [
+                            {
+                              "is": "10",
+                              "say": "Dez é a metade de 20. Falta a metade dos outros 4."
+                            },
+                            {
+                              "is": "22",
+                              "say": "Você tirou 2 reais. É preciso repartir em duas partes iguais."
+                            },
+                            {
+                              "is": "24",
+                              "say": "Vinte e quatro é o bolo inteiro. Dedé paga a outra metade."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["8 reais"],
+                          "hint": "Reparta 24 em três partes. Conte de 8 em 8 para conferir.",
+                          "when": [
+                            {
+                              "is": "6 reais",
+                              "say": "Com 6 cada um, os três pagam 18. O bolo custa 24."
+                            },
+                            {
+                              "is": "21 reais",
+                              "say": "Vinte e um é 24 menos 3. É preciso repartir em três partes."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["nota", "4"], ["nota", "2"], ["campo:fim", "8 reais"]],
+                      "explanation": "Para dois, 12 cada um. Para três, 8 cada um. Mais gente, parte menor."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Três ingressos do teatro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Cada ingresso custa 9 reais. Separe o dinheiro de 3 ingressos.",
+                    "hints": ["Faça 9 mais 9 mais 9. Depois, junte as notas."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-1",
+                      "band": "explorador",
+                      "title": "Três ingressos do teatro",
+                      "goal": "Cada ingresso custa 9 reais. Separe o dinheiro de 3 ingressos.",
+                      "help": "Faça 9 mais 9 mais 9. Depois, junte as notas.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto custam 4 ingressos?",
+                          "choices": ["31 reais", "36 reais", "40 reais"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Separar o dinheiro",
+                          "app": "Banco",
+                          "say": "Cada ingresso custa 9 reais. Separe o dinheiro de 3 ingressos.",
+                          "tip": "Faça 9 mais 9 mais 9. Depois, junte as notas.",
+                          "done": [
+                            {
+                              "key": "separou",
+                              "is": "27"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O dinheiro está separado! Responda embaixo.",
+                          "tip": "Você já sabe o preço de 3. Ponha mais um ingresso.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "notas",
+                        "notas": [20, 5, 2, 10, 5, 2],
+                        "nome": "Cada ingresso",
+                        "art": "ingresso",
+                        "preco": 9
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-1",
+                      "rules": [
+                        {
+                          "key": "separou",
+                          "accept": ["27"],
+                          "hint": "Você ainda não separou 27 reais. Junte as notas de novo.",
+                          "when": [
+                            {
+                              "is": "9",
+                              "say": "Nove paga um ingresso só. São três."
+                            },
+                            {
+                              "is": "12",
+                              "say": "Doze é 9 mais 3. São três ingressos de 9."
+                            },
+                            {
+                              "is": "25",
+                              "say": "Vinte e cinco está perto. Faltam 2 reais."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["36 reais"],
+                          "hint": "Você já sabe o preço de 3. Ponha mais um ingresso.",
+                          "when": [
+                            {
+                              "is": "31 reais",
+                              "say": "Você pôs 4 reais. O ingresso a mais custa 9."
+                            },
+                            {
+                              "is": "40 reais",
+                              "say": "Quarenta seria com ingresso de 10. Cada um custa 9."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["nota", "0"],
+                        ["nota", "1"],
+                        ["nota", "2"],
+                        ["campo:fim", "36 reais"]
+                      ],
+                      "explanation": "Três ingressos são 27 reais. Com mais um, 27 mais 9 dá 36."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Você cuida do caixa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Debinha comprou uma cesta de 33 reais e pagou com uma nota de 50. Separe o troco dela.",
+                    "hints": ["Comece no 33 e conte até 40. Depois, vá até 50."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-2",
+                      "band": "explorador",
+                      "title": "Você cuida do caixa",
+                      "goal": "Debinha comprou uma cesta de 33 reais e pagou com uma nota de 50. Separe o troco dela.",
+                      "help": "Comece no 33 e conte até 40. Depois, vá até 50.",
+                      "apps": ["Banco"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Para conferir, junte o preço e o troco. Quanto tem que dar?",
+                          "choices": ["17 reais", "33 reais", "50 reais"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Separar o dinheiro",
+                          "app": "Banco",
+                          "say": "Debinha comprou uma cesta de 33 reais e pagou com uma nota de 50. Separe o troco dela.",
+                          "tip": "Comece no 33 e conte até 40. Depois, vá até 50.",
+                          "done": [
+                            {
+                              "key": "separou",
+                              "is": "17"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O dinheiro está separado! Responda embaixo.",
+                          "tip": "Debinha entregou uma nota. O preço e o troco, juntos, valem essa nota.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "notas",
+                        "notas": [5, 20, 2, 10, 2, 5],
+                        "nome": "Cesta de frutas",
+                        "art": "cesta",
+                        "preco": 33
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-2",
+                      "rules": [
+                        {
+                          "key": "separou",
+                          "accept": ["17"],
+                          "hint": "Você ainda não separou 17 reais. Junte as notas de novo.",
+                          "when": [
+                            {
+                              "is": "7",
+                              "say": "Sete leva o 33 até 40. Falta chegar a 50."
+                            },
+                            {
+                              "is": "20",
+                              "say": "Vinte é um pouco demais. De 33 até 50 falta menos."
+                            },
+                            {
+                              "is": "27",
+                              "say": "Com 27, Debinha recebe demais. Confira de 33 até 50."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["50 reais"],
+                          "hint": "Debinha entregou uma nota. O preço e o troco, juntos, valem essa nota.",
+                          "when": [
+                            {
+                              "is": "17 reais",
+                              "say": "Dezessete é só o troco. Junte com o preço."
+                            },
+                            {
+                              "is": "33 reais",
+                              "say": "Trinta e três é só o preço. Junte com o troco."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["nota", "0"],
+                        ["nota", "2"],
+                        ["nota", "3"],
+                        ["campo:fim", "50 reais"]
+                      ],
+                      "explanation": "33 mais 17 dá 50. Quando o preço e o troco juntos dão a nota, a conta está certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.2.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "O caixa da vila",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Pagar o valor certo de mais de um jeito e conferir o troco.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "ex.lab.2.2.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

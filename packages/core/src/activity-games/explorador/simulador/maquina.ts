@@ -23,7 +23,7 @@ export const quantosSlides = (c: SimConfig) => c.slides?.asks.length ?? 2
 export function iniciar(c: SimConfig) {
   return {
     files: c.files.map((f): MachineFile => ({ ...f, origin: f.id })),
-    values: {} as Record<string, string>,
+    values: (c.offline ? { net: 'off' } : {}) as Record<string, string>,
     seen: [] as string[],
     results: [] as string[],
     clip: [] as string[],

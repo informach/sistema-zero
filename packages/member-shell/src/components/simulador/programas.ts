@@ -87,10 +87,13 @@ const ONDE_NA_FAISCA: Partial<Record<AppDoComputador, string>> = {
   Banco: 'Toque no Cofrinho.',
 }
 
+/** "Abra os Ajustes." ou, na Faísca, "Toque no Som." */
+export const ondeAbrir = (faixa: AgeBand, app: AppDoComputador): string =>
+  (faixa === 'faisca' && ONDE_NA_FAISCA[app]) || ONDE[app]
+
 /** "Guardar o passarinho" na Caixa vira "Vamos guardar o passarinho. Toque na Caixa." */
 export function convitePara(faixa: AgeBand, app: AppDoComputador, passo: string): string {
-  const onde = (faixa === 'faisca' && ONDE_NA_FAISCA[app]) || ONDE[app]
-  return `Vamos ${passo.charAt(0).toLowerCase()}${passo.slice(1)}. ${onde}`
+  return `Vamos ${passo.charAt(0).toLowerCase()}${passo.slice(1)}. ${ondeAbrir(faixa, app)}`
 }
 
 export function programaDe(faixa: AgeBand, app: AppDoComputador): Programa {

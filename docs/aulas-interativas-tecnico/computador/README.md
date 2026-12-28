@@ -28,6 +28,7 @@ node packages/member-shell/playground/computador-medir.mjs 390x844     # procura
 - O `fim` conta o que se aprendeu, com os números da rodada.
 - Sem travessão, sem "pais", sem "fictício" na fala (dizer "de treino" quando for preciso).
 - Texto da Faísca é para ouvir: até duas frases, sem depender de ler. No Explorador, uma ação por vez.
+- Na Faísca e no Explorador, o título do passo começa com o verbo ("Guardar o desenho"): a tela monta com ele o convite da mesa, "Vamos guardar o desenho. Toque na Caixa.".
 - Tudo acontece na tela. A pessoa faz sozinha, sem papel e sem adulto.
 - Pergunta com número tem `conta`: o validador refaz a conta pelos dados da missão.
 - As três rodadas de um nível sobem um degrau cada, e o nível seguinte não repete a mesma conta com outros números.
@@ -43,13 +44,16 @@ node packages/member-shell/playground/computador-medir.mjs 390x844     # procura
 | `arquivos`, `paginas` | O que já está no computador e no acervo da busca (`arquivo()`, `pasta()`, `pagina()`, `dados()`). |
 | `painel` | O que o Laboratório, o Banco, o Mercado, o Jornal, a Planilha, os Slides ou os Investimentos mostram. |
 | `palavras`, `nomes` | Faísca e Explorador: buscas e nomes de arquivo prontos para tocar. |
+| `semInternet` | A missão já começa sem internet. No Explorador, os Ajustes ganham a chave para ligar. |
 | `desenho`, `escrever`, `slides`, `recado` | O que cada editor pede. |
 | `passos` | `[título até 40, programa ou '', fala, dica, feito]`. `feito` junta chaves com ` + `; `chave=valor` pede um valor. |
 | `faz` | O caminho que resolve, ação por ação: `'copiar mapa'`, `'colar pc'`. |
 | `confere` | `[chave, valor ou valores, dica, enganos]`. A primeira que falta dá o recado. |
-| `perguntas` | `{texto, opcoes, certa, dica, enganos, conta}`. `dentro: true` = responde no próprio desenho; `desenhos` = respostas por figura. |
+| `perguntas` | `{texto, opcoes, certa, dica, enganos, conta}`. `dentro: true` = responde no próprio desenho, na loja ou na página (sem painel, as páginas do Navegador aparecem lado a lado, uma por resposta); `desenhos` = respostas por figura. |
 
 O passo de responder é `['Responder', '', '…', dica, 'respondeu']`. As respostas das perguntas entram sozinhas no fim de `faz`.
+
+Para conferir um nome que a criança escreve, use `~`: `nome:<arquivo>` com `~passarinho|ave` aceita qualquer nome que tenha uma dessas palavras, mesmo com uma letra trocada. Para o desenho, `folha()` escreve a figura linha por linha e `pintar()` monta os toques do começo até ela.
 
 ### Ações (`faz`)
 
@@ -57,7 +61,7 @@ Arquivos: `abrir id`, `copiar id`, `recortar id`, `colar pasta`, `trocar pasta`,
 
 Navegador: `busca texto`, `pagina id`, `citar id`, `favorito id`, `baixar id`. Ajustes: `net off`, `saida Caixas`. Mensagens: `anexo id`, `enviar recado`.
 
-Editores: `rascunho:Texto …`, `nome Texto|nome`, `formato forte`, `bloco i`, `quadro:<n> i`, `traco HHc` (linha e coluna em um dígito cada, depois a cor), `salvar:<pasta> tipo|nome|conteúdo` (slides separados por `~`), `apresentar conteúdo`.
+Editores: `rascunho:Texto …`, `nome Texto|nome`, `formato forte`, `bloco i`, `quadro:<n> i`, `traco HHc` (a posição do quadradinho, linha × lado + coluna, em dois dígitos hexadecimais; depois a cor, com 0 para apagar), `salvar:<pasta> tipo|nome|conteúdo` (slides separados por `~`), `apresentar conteúdo`.
 
 Programas de conta: `lado n`, `altura n`, `teste sim`, `planta i`, `marca i`, `moeda n`, `nota i`, `voto i`, `porcento sim`, `linha i`, `produto i`, `quantidade n`, `contato i`, `pago n`, `pix n`, `outroPix`, `periodos n`, `mes i`, `cel:<linha> n`, `grafico 1`, `ordem sim`, `filtro sim`, `soma sim`, `media sim`, `campo:<id> resposta`.
 

@@ -1,0 +1,1796 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-explorador-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-explorador-avancado",
+    "title": "Computação · Explorador · Avançado",
+    "description": "Parque das Descobertas para crianças de 7 e 8 anos. Sete missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa, privacidade e como conferir o que o computador sugere.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Parque das Descobertas",
+      "invitation": "Pare no sino, siga o som e conte a história do tucano no show das luzes.",
+      "label": "Computação · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "ex.lab.0.2.0",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · Onde está meu desenho?",
+        "description": "Dar nomes que ajudam, copiar entre o computador e a Nuvem e trazer de volta da Lixeira.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Achar um arquivo pelo nome e pelo lugar e guardar uma cópia para não perder.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Três jeitos de guardar a chuva\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A cópia muda de nome\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O barco sumiu\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Olhem juntos as fotos do celular: que nome ajudaria a achar cada uma?"],
+        "professionalGuidance": [
+          "Rodada 1: Três jeitos de guardar a chuva. Os três arquivos são da chuva. Abra cada um e descubra o que ele guarda. → A mesma chuva ficou guardada de três jeitos: para ver, para ouvir e para ler.",
+          "Rodada 2: A cópia muda de nome. Na Nuvem mora uma cópia do passarinho. Mude o nome dela e veja o que acontece com o outro. → São dois arquivos separados. O que você muda na cópia não muda o outro.",
+          "Rodada 3: O barco sumiu. O desenho do barco sumiu. Ache, traga de volta e guarde uma cópia na Nuvem. → Você achou o barco na Lixeira e guardou outro na Nuvem. Com dois lugares, fica difícil perder."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Três jeitos de guardar a chuva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Os três arquivos são da chuva. Abra cada um e descubra o que ele guarda.",
+                    "hints": ["Um é para ver, um é para ler e um é para ouvir."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-0",
+                      "band": "explorador",
+                      "title": "Três jeitos de guardar a chuva",
+                      "goal": "Os três arquivos são da chuva. Abra cada um e descubra o que ele guarda.",
+                      "help": "Um é para ver, um é para ler e um é para ouvir.",
+                      "apps": ["Arquivos", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "figura",
+                          "name": "Chuva 1",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "chuva"
+                        },
+                        {
+                          "id": "barulho",
+                          "name": "Chuva 2",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "som",
+                          "art": "chuva"
+                        },
+                        {
+                          "id": "escrito",
+                          "name": "Chuva 3",
+                          "body": "A chuva cai da nuvem e molha a horta.",
+                          "folder": "pc",
+                          "kind": "texto"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual arquivo você só entende ouvindo?",
+                          "choices": ["A figura", "O som", "O texto"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir os três",
+                          "app": "Arquivos",
+                          "say": "Os três arquivos são da chuva. Abra um de cada vez.",
+                          "tip": "Volte para a lista e abra o próximo. Falta algum?",
+                          "done": [
+                            {
+                              "key": "abriu:figura"
+                            },
+                            {
+                              "key": "abriu:barulho"
+                            },
+                            {
+                              "key": "abriu:escrito"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dar um nome ao texto",
+                          "app": "Arquivos",
+                          "say": "O texto conta o que a chuva molha. Dê a ele um nome que diga isso.",
+                          "tip": "Leia o texto de novo. Onde a chuva cai?",
+                          "done": [
+                            {
+                              "key": "nome:escrito",
+                              "is": "~horta"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Uma figura, um som e um texto. Responda embaixo.",
+                          "tip": "Pense no que você fez para entender cada um.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "names": ["Chuva na horta", "Barulho da chuva", "Chuva 4"]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-0",
+                      "rules": [
+                        {
+                          "key": "nome:escrito",
+                          "accept": ["~horta"],
+                          "hint": "O nome do texto ainda não conta onde a chuva cai.",
+                          "when": [
+                            {
+                              "is": "Barulho da chuva",
+                              "say": "Barulho é o que se ouve. O texto fala de quê?"
+                            },
+                            {
+                              "is": "Chuva 4",
+                              "say": "Chuva 4 não dá pista. O que a chuva molha?"
+                            },
+                            {
+                              "is": "Chuva 3",
+                              "say": "O texto ainda se chama Chuva 3. O que a chuva molha?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O som"],
+                          "hint": "Abra os três de novo. Qual deles não mostra letra nem desenho da chuva?",
+                          "when": [
+                            {
+                              "is": "A figura",
+                              "say": "A figura é para olhar. Qual é para ouvir?"
+                            },
+                            {
+                              "is": "O texto",
+                              "say": "O texto é para ler. Qual é para ouvir?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "figura"],
+                        ["abrir", "barulho"],
+                        ["abrir", "escrito"],
+                        ["renomear:escrito", "Chuva na horta"],
+                        ["campo:fim", "O som"]
+                      ],
+                      "explanation": "A mesma chuva ficou guardada de três jeitos: para ver, para ouvir e para ler."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A cópia muda de nome",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Na Nuvem mora uma cópia do passarinho. Mude o nome dela e veja o que acontece com o outro.",
+                    "hints": ["São dois arquivos: um na Nuvem e um em Este PC."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-1",
+                      "band": "explorador",
+                      "title": "A cópia muda de nome",
+                      "goal": "Na Nuvem mora uma cópia do passarinho. Mude o nome dela e veja o que acontece com o outro.",
+                      "help": "São dois arquivos: um na Nuvem e um em Este PC.",
+                      "apps": ["Arquivos", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "original",
+                          "name": "Passarinho",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "passaro"
+                        },
+                        {
+                          "id": "gato",
+                          "name": "Gato",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "gato"
+                        },
+                        {
+                          "id": "copia",
+                          "name": "Passarinho",
+                          "body": "",
+                          "folder": "nuvem",
+                          "kind": "imagem",
+                          "art": "passaro"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E o passarinho de Este PC?",
+                          "choices": [
+                            "Ficou com o mesmo nome",
+                            "Mudou de nome também",
+                            "Foi para a Lixeira"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Mudar o nome da cópia",
+                          "app": "Arquivos",
+                          "say": "O passarinho da Nuvem vai para o cartaz. Dê a ele um nome que conte isso.",
+                          "tip": "Abra a Nuvem primeiro. Só o de lá muda de nome.",
+                          "done": [
+                            {
+                              "key": "nome:copia",
+                              "is": "~cartaz"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Olhar o outro",
+                          "app": "Arquivos",
+                          "say": "Agora volte a Este PC e abra o passarinho que ficou lá.",
+                          "tip": "Leia o nome dele antes de abrir.",
+                          "done": [
+                            {
+                              "key": "abriu:original"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você viu os dois. Responda embaixo.",
+                          "tip": "Qual é o nome do passarinho que está em Este PC?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "names": ["Passarinho do cartaz", "Passarinho", "Azul"]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-1",
+                      "rules": [
+                        {
+                          "key": "nome:original",
+                          "accept": ["Passarinho"],
+                          "hint": "O de Este PC também mudou de nome. Chame de Passarinho de novo."
+                        },
+                        {
+                          "key": "nome:copia",
+                          "accept": ["~cartaz"],
+                          "hint": "O passarinho da Nuvem ainda não tem um nome que fale do cartaz.",
+                          "when": [
+                            {
+                              "is": "Passarinho",
+                              "say": "Assim, os dois têm o mesmo nome. Qual deles vai para o cartaz?"
+                            },
+                            {
+                              "is": "Azul",
+                              "say": "Azul diz a cor. Para onde este passarinho vai?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Ficou com o mesmo nome"],
+                          "hint": "Abra Este PC e leia o nome que está embaixo do desenho.",
+                          "when": [
+                            {
+                              "is": "Mudou de nome também",
+                              "say": "Leia o nome dele em Este PC. Ele mudou?"
+                            },
+                            {
+                              "is": "Foi para a Lixeira",
+                              "say": "Olhe em Este PC. O passarinho ainda está lá?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["renomear:copia", "Passarinho do cartaz"],
+                        ["abrir", "original"],
+                        ["campo:fim", "Ficou com o mesmo nome"]
+                      ],
+                      "explanation": "São dois arquivos separados. O que você muda na cópia não muda o outro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O barco sumiu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O desenho do barco sumiu. Ache, traga de volta e guarde uma cópia na Nuvem.",
+                    "hints": ["Procure em um lugar de cada vez: Este PC, Nuvem e Lixeira."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-2",
+                      "band": "explorador",
+                      "title": "O barco sumiu",
+                      "goal": "O desenho do barco sumiu. Ache, traga de volta e guarde uma cópia na Nuvem.",
+                      "help": "Procure em um lugar de cada vez: Este PC, Nuvem e Lixeira.",
+                      "apps": ["Arquivos", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "lago",
+                          "name": "Lago",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta"
+                        },
+                        {
+                          "id": "peixe",
+                          "name": "Peixe",
+                          "body": "",
+                          "folder": "lago",
+                          "kind": "imagem",
+                          "art": "peixe"
+                        },
+                        {
+                          "id": "carro",
+                          "name": "Carro",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "carro"
+                        },
+                        {
+                          "id": "ponte",
+                          "name": "Ponte",
+                          "body": "",
+                          "folder": "nuvem",
+                          "kind": "imagem",
+                          "art": "ponte"
+                        },
+                        {
+                          "id": "barco",
+                          "name": "Barco",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "barco",
+                          "from": "lago"
+                        },
+                        {
+                          "id": "bola",
+                          "name": "Bola",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "bola"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Se o barco da pasta Lago sumir, onde você acha outro?",
+                          "choices": ["Na Nuvem", "Na foto da ponte", "Em lugar nenhum"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o barco",
+                          "say": "O desenho do barco sumiu. Procure em Este PC, na Nuvem e na Lixeira. Depois, traga de volta.",
+                          "tip": "Olhe um lugar de cada vez. O que foi jogado fora também tem lugar.",
+                          "done": [
+                            {
+                              "key": "em:barco:lago"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Copiar o barco",
+                          "app": "Arquivos",
+                          "say": "O barco voltou para a pasta Lago. Abra a pasta, escolha o barco e toque em Copiar.",
+                          "tip": "A pasta Lago fica em Este PC.",
+                          "done": [
+                            {
+                              "key": "pegou:barco"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Colar na Nuvem",
+                          "app": "Arquivos",
+                          "say": "O barco está na sua mão. Guarde uma cópia na Nuvem.",
+                          "tip": "Abra a Nuvem e toque em Colar aqui.",
+                          "done": [
+                            {
+                              "key": "em:barco:nuvem"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora existem dois barcos guardados. Responda embaixo.",
+                          "tip": "Em que lugar você colou a cópia?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-2",
+                      "rules": [
+                        {
+                          "key": "em:barco:lago",
+                          "accept": ["sim"],
+                          "hint": "O barco ainda não voltou para a pasta Lago. Onde ele está?"
+                        },
+                        {
+                          "key": "em:barco:nuvem",
+                          "accept": ["sim"],
+                          "hint": "A Nuvem ainda não tem o barco. Copie e cole lá."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Na Nuvem"],
+                          "hint": "Você guardou uma cópia. Em que lugar?",
+                          "when": [
+                            {
+                              "is": "Em lugar nenhum",
+                              "say": "Você guardou uma cópia hoje. Onde ela ficou?"
+                            },
+                            {
+                              "is": "Na foto da ponte",
+                              "say": "A ponte é outro desenho. Onde ficou a cópia do barco?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["restaurar", "barco"],
+                        ["copiar", "barco"],
+                        ["colar", "nuvem"],
+                        ["campo:fim", "Na Nuvem"]
+                      ],
+                      "explanation": "Você achou o barco na Lixeira e guardou outro na Nuvem. Com dois lugares, fica difícil perder."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Onde está meu desenho?",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Achar um arquivo pelo nome e pelo lugar e guardar uma cópia para não perder.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "ex.lab.0.2.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "ex.lab.0.2.1",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · Procure no mural",
+        "description": "Escolher a palavra da busca, ver quem escreveu e quando, e separar notícia de anúncio.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Procurar com uma palavra do pedido e escolher a página que responde.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Duas palavras juntas\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O que é só da sua família\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Uma pista leva à outra\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Antes de procurar algo na internet, perguntem: que palavra ajuda mais?"],
+        "professionalGuidance": [
+          "Rodada 1: Duas palavras juntas. Descubra onde a tartaruga do lago dorme. Há muitas páginas no mural. → Tartaruga e lago, juntas, trouxeram a página certa para o alto da lista.",
+          "Rodada 2: O que é só da sua família. Uma destas páginas pede o que não se conta na internet. Ache qual é. → Nome inteiro, rua e escola ficam com a sua família. Página que pede isso, você fecha e conta em casa.",
+          "Rodada 3: Uma pista leva à outra. Descubra o dia da feira de livros. Você vai precisar de duas páginas. → A festa é no dia 18. Dois dias depois é o dia 20. Uma página completou a outra."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Duas palavras juntas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Descubra onde a tartaruga do lago dorme. Há muitas páginas no mural.",
+                    "hints": ["Uma palavra só traz páginas de outras coisas. Tente com duas."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-0",
+                      "band": "explorador",
+                      "title": "Duas palavras juntas",
+                      "goal": "Descubra onde a tartaruga do lago dorme. Há muitas páginas no mural.",
+                      "help": "Uma palavra só traz páginas de outras coisas. Tente com duas.",
+                      "apps": ["Navegador"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "mar",
+                          "title": "A tartaruga do mar",
+                          "author": "Museu do mar",
+                          "date": "Dia 3",
+                          "body": "Ela sobe na areia para pôr os ovos.",
+                          "source": "museu",
+                          "tags": "tartaruga mar areia",
+                          "kind": "noticia",
+                          "art": "tartaruga"
+                        },
+                        {
+                          "id": "peixes",
+                          "title": "Os peixes do lago",
+                          "author": "Clube da pesca",
+                          "date": "Dia 5",
+                          "body": "Eles dormem perto das pedras.",
+                          "source": "pesca",
+                          "tags": "peixe lago pedra",
+                          "kind": "noticia",
+                          "art": "peixe"
+                        },
+                        {
+                          "id": "barco",
+                          "title": "O barco do lago",
+                          "author": "Guia do parque",
+                          "date": "Dia 6",
+                          "body": "O passeio sai embaixo da ponte.",
+                          "source": "guia",
+                          "tags": "barco lago ponte",
+                          "kind": "noticia",
+                          "art": "barco"
+                        },
+                        {
+                          "id": "lago",
+                          "title": "A tartaruga do lago",
+                          "author": "Guarda do parque",
+                          "date": "Dia 7",
+                          "body": "Ela dorme em cima do tronco, bem na beira.",
+                          "source": "guarda",
+                          "tags": "tartaruga lago tronco",
+                          "kind": "noticia",
+                          "art": "tartaruga"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Onde a tartaruga do lago dorme?",
+                          "choices": ["Na areia", "Perto das pedras", "Em cima do tronco"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a tartaruga do lago",
+                          "app": "Navegador",
+                          "say": "Procure e abra a página da tartaruga do lago.",
+                          "tip": "Com duas palavras, a página que fala das duas coisas vem primeiro.",
+                          "done": [
+                            {
+                              "key": "viu:lago"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Achou! Leia a página e responda embaixo.",
+                          "tip": "A frase diz em cima de que ela dorme.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "words": [
+                        {
+                          "nome": "lago"
+                        },
+                        {
+                          "nome": "tartaruga"
+                        },
+                        {
+                          "nome": "tartaruga do lago"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-0",
+                      "rules": [
+                        {
+                          "key": "viu:lago",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir a página da tartaruga do lago."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Em cima do tronco"],
+                          "hint": "Abra a página da tartaruga do lago e leia de novo.",
+                          "when": [
+                            {
+                              "is": "Na areia",
+                              "say": "Na areia é a tartaruga do mar. Onde dorme a do lago?"
+                            },
+                            {
+                              "is": "Perto das pedras",
+                              "say": "Perto das pedras dormem os peixes. E a tartaruga?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "tartaruga do lago"],
+                        ["pagina", "lago"],
+                        ["campo:fim", "Em cima do tronco"]
+                      ],
+                      "explanation": "Tartaruga e lago, juntas, trouxeram a página certa para o alto da lista."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O que é só da sua família",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma destas páginas pede o que não se conta na internet. Ache qual é.",
+                    "hints": ["Nome inteiro, rua e escola são só da sua família."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-1",
+                      "band": "explorador",
+                      "title": "O que é só da sua família",
+                      "goal": "Uma destas páginas pede o que não se conta na internet. Ache qual é.",
+                      "help": "Nome inteiro, rua e escola são só da sua família.",
+                      "apps": ["Navegador"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "memoria",
+                          "title": "Jogo da memória",
+                          "author": "Clube dos jogos",
+                          "date": "Dia 4",
+                          "body": "Toque nas cartas e ache os pares.",
+                          "source": "clube",
+                          "tags": "jogo memória",
+                          "kind": "noticia",
+                          "art": "estrela"
+                        },
+                        {
+                          "id": "brinquedo",
+                          "title": "Ganhe um brinquedo!",
+                          "author": "Quem escreveu não diz o nome",
+                          "date": "Hoje",
+                          "body": "Escreva seu nome inteiro, sua rua e sua escola.",
+                          "source": "ninguem",
+                          "tags": "brinquedo ganhar",
+                          "kind": "anuncio",
+                          "ad": true,
+                          "art": "presente"
+                        },
+                        {
+                          "id": "receita",
+                          "title": "Suco de uva",
+                          "author": "Cozinha da vila",
+                          "date": "Dia 6",
+                          "body": "Amasse as uvas e misture com água.",
+                          "source": "cozinha",
+                          "tags": "suco uva",
+                          "kind": "noticia",
+                          "art": "uva"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "pede",
+                          "label": "Qual página pede coisas da sua família?",
+                          "choices": ["Jogo da memória", "Ganhe um brinquedo!", "Suco de uva"],
+                          "inside": true
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que você faz com essa página?",
+                          "choices": [
+                            "Escrevo só a rua",
+                            "Fecho e conto em casa",
+                            "Mando para os amigos"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a página",
+                          "app": "Navegador",
+                          "say": "Leia as três páginas. Qual delas pede coisas que são só da sua família?",
+                          "tip": "Uma pede para jogar, uma ensina uma receita. E a outra?",
+                          "done": [
+                            {
+                              "key": "campo:pede"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Pense no que fazer com essa página e responda embaixo.",
+                          "tip": "Rua e escola mostram onde você está todos os dias.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-1",
+                      "rules": [
+                        {
+                          "key": "campo:pede",
+                          "accept": ["Ganhe um brinquedo!"],
+                          "hint": "Leia o que cada página pede para você fazer.",
+                          "when": [
+                            {
+                              "is": "Jogo da memória",
+                              "say": "Esta só pede para jogar. Qual pede a sua rua?"
+                            },
+                            {
+                              "is": "Suco de uva",
+                              "say": "Esta ensina um suco. Qual pede a sua rua?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Fecho e conto em casa"],
+                          "hint": "Quem não diz o próprio nome precisa saber onde você mora?",
+                          "when": [
+                            {
+                              "is": "Escrevo só a rua",
+                              "say": "A rua mostra onde você mora. Ela é só da sua família."
+                            },
+                            {
+                              "is": "Mando para os amigos",
+                              "say": "Assim, os amigos também contam onde moram. E agora?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["campo:pede", "Ganhe um brinquedo!"],
+                        ["campo:p1", "Fecho e conto em casa"]
+                      ],
+                      "explanation": "Nome inteiro, rua e escola ficam com a sua família. Página que pede isso, você fecha e conta em casa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma pista leva à outra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Descubra o dia da feira de livros. Você vai precisar de duas páginas.",
+                    "hints": ["A página da feira fala de outra festa. Procure essa também."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-2",
+                      "band": "explorador",
+                      "title": "Uma pista leva à outra",
+                      "goal": "Descubra o dia da feira de livros. Você vai precisar de duas páginas.",
+                      "help": "A página da feira fala de outra festa. Procure essa também.",
+                      "apps": ["Navegador"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "feira",
+                          "title": "Feira de livros",
+                          "author": "Biblioteca da vila",
+                          "date": "Nesta semana",
+                          "body": "A feira é dois dias depois da festa da colheita.",
+                          "source": "biblioteca",
+                          "tags": "feira livro troca",
+                          "kind": "noticia",
+                          "art": "livro"
+                        },
+                        {
+                          "id": "colheita",
+                          "title": "Festa da colheita",
+                          "author": "Horta da vila",
+                          "date": "Nesta semana",
+                          "body": "A festa é no dia 18. Vai ter milho e melancia.",
+                          "source": "horta",
+                          "tags": "festa colheita milho melancia",
+                          "kind": "noticia",
+                          "art": "milho"
+                        },
+                        {
+                          "id": "usados",
+                          "title": "Livros usados",
+                          "author": "Loja da esquina",
+                          "date": "Nesta semana",
+                          "body": "Compre 3 e leve 4.",
+                          "source": "loja",
+                          "tags": "livro comprar",
+                          "kind": "anuncio",
+                          "ad": true,
+                          "art": "caderno"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que dia é a feira de livros?",
+                          "choices": ["Dia 16", "Dia 18", "Dia 20"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler a página da feira",
+                          "app": "Navegador",
+                          "say": "Procure a feira de livros e abra a página dela.",
+                          "tip": "Uma das páginas só quer vender. A outra conta da feira.",
+                          "done": [
+                            {
+                              "key": "viu:feira"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar a outra pista",
+                          "app": "Navegador",
+                          "say": "A feira é dois dias depois da festa da colheita. Que dia é a festa? Procure.",
+                          "tip": "Troque a palavra da busca.",
+                          "done": [
+                            {
+                              "key": "viu:colheita"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora junte as duas pistas e responda embaixo.",
+                          "tip": "Comece no dia da festa e conte mais dois dias.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "words": [
+                        {
+                          "nome": "livro"
+                        },
+                        {
+                          "nome": "festa"
+                        },
+                        {
+                          "nome": "feira"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-2",
+                      "rules": [
+                        {
+                          "key": "viu:feira",
+                          "accept": ["sim"],
+                          "hint": "Falta ler a página da feira de livros."
+                        },
+                        {
+                          "key": "viu:colheita",
+                          "accept": ["sim"],
+                          "hint": "Falta ler a página da festa da colheita."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Dia 20"],
+                          "hint": "Comece no dia da festa e conte mais dois dias.",
+                          "when": [
+                            {
+                              "is": "Dia 18",
+                              "say": "Dia 18 é a festa. A feira é dois dias depois."
+                            },
+                            {
+                              "is": "Dia 16",
+                              "say": "Dia 16 é antes da festa. A feira é depois."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "feira"],
+                        ["pagina", "feira"],
+                        ["busca", "festa"],
+                        ["pagina", "colheita"],
+                        ["campo:fim", "Dia 20"]
+                      ],
+                      "explanation": "A festa é no dia 18. Dois dias depois é o dia 20. Uma página completou a outra."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Procure no mural",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Procurar com uma palavra do pedido e escolher a página que responde.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "ex.lab.0.2.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "ex.lab.0.2.2",
+      "contentVersion": 4,
+      "content": {
+        "title": "Laboratório · Dois cartazes",
+        "description": "Contar uma ideia com desenho, texto e cartazes, e mandar para a turma.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher o que contar, pôr na ordem e guardar o que fez.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O tapete que se repete\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Um recado para muita gente\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Do bilhete ao cartaz\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Façam um cartaz para a porta da geladeira: o que a casa precisa saber hoje?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O tapete que se repete. Cada fileira do tapete repete um pedaço. Continue as três até o fim. → Cada fileira tinha o seu pedaço. Quem acha o que se repete sabe o que vem depois.",
+          "Rodada 2: Um recado para muita gente. Leia o convite e mande para a vila inteira, sem contar onde você mora. → A vila soube da festa, e a sua rua e a sua senha ficaram com a sua família.",
+          "Rodada 3: Do bilhete ao cartaz. Leia o bilhete de Helena e conte o passeio em dois cartazes. → Os cartazes contam o mesmo que o bilhete: lago, na sexta, com água."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O tapete que se repete",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Cada fileira do tapete repete um pedaço. Continue as três até o fim.",
+                    "hints": ["Descubra o pedaço que se repete em cada fileira."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-0",
+                      "band": "explorador",
+                      "title": "O tapete que se repete",
+                      "goal": "Cada fileira do tapete repete um pedaço. Continue as três até o fim.",
+                      "help": "Descubra o pedaço que se repete em cada fileira.",
+                      "apps": ["Desenho"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Continuar as fileiras",
+                          "app": "Desenho",
+                          "say": "Cada fileira repete um pedaço de três cores. Descubra qual é e pinte até o fim.",
+                          "tip": "Diga as cores em voz alta, uma por uma. Quando elas começam de novo?",
+                          "done": [
+                            {
+                              "key": "rascunho:Desenho",
+                              "is": "1121121100000000122122120000000012312312000000000000000000000000"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Guardar o tapete",
+                          "app": "Desenho",
+                          "say": "As três fileiras chegaram ao fim! Escolha um nome e toque em Guardar.",
+                          "tip": "Os nomes ficam embaixo do desenho.",
+                          "done": [
+                            {
+                              "key": "criou:projeto"
+                            }
+                          ]
+                        }
+                      ],
+                      "names": ["Tapete", "Cores que se repetem"],
+                      "draw": {
+                        "colors": ["azul", "amarelo", "vermelho"],
+                        "size": 8,
+                        "start": "1121100000000000122120000000000012312000000000000000000000000000"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-0",
+                      "rules": [
+                        {
+                          "key": "rascunho:Desenho",
+                          "accept": [
+                            "1121121100000000122122120000000012312312000000000000000000000000"
+                          ],
+                          "hint": "Alguma fileira saiu do pedaço que se repete. Leia as cores desde o começo."
+                        },
+                        {
+                          "key": "criou:projeto",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar o tapete com um nome."
+                        }
+                      ],
+                      "example": [
+                        ["traco", "052"],
+                        ["traco", "061"],
+                        ["traco", "071"],
+                        ["traco", "152"],
+                        ["traco", "161"],
+                        ["traco", "172"],
+                        ["traco", "253"],
+                        ["traco", "261"],
+                        ["traco", "272"],
+                        [
+                          "rascunho:Desenho",
+                          "1121121100000000122122120000000012312312000000000000000000000000"
+                        ],
+                        [
+                          "salvar:pc",
+                          "projeto|Tapete|1121121100000000122122120000000012312312000000000000000000000000"
+                        ]
+                      ],
+                      "explanation": "Cada fileira tinha o seu pedaço. Quem acha o que se repete sabe o que vem depois."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Um recado para muita gente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Leia o convite e mande para a vila inteira, sem contar onde você mora.",
+                    "hints": ["Rua, número e senha são só da sua família."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-1",
+                      "band": "explorador",
+                      "title": "Um recado para muita gente",
+                      "goal": "Leia o convite e mande para a vila inteira, sem contar onde você mora.",
+                      "help": "Rua, número e senha são só da sua família.",
+                      "apps": ["Arquivos", "Mensagens"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "convite",
+                          "name": "Convite",
+                          "body": "Festa do sorvete na praça, às 5 da tarde.",
+                          "folder": "pc",
+                          "kind": "texto"
+                        },
+                        {
+                          "id": "casa",
+                          "name": "Foto da minha casa",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "casa"
+                        },
+                        {
+                          "id": "gato",
+                          "name": "Gato",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "gato"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que fica só com a sua família?",
+                          "choices": ["A hora da festa", "A rua e a senha", "O nome da praça"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler o convite",
+                          "app": "Arquivos",
+                          "say": "Abra o convite e leia o que a vila precisa saber.",
+                          "tip": "Toque em Convite e depois em Abrir.",
+                          "done": [
+                            {
+                              "key": "abriu:convite"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Mandar o recado",
+                          "app": "Mensagens",
+                          "say": "Muita gente vai ler. Escolha o recado e o anexo que falam só da festa.",
+                          "tip": "Algum recado conta onde você mora ou a sua senha?",
+                          "done": [
+                            {
+                              "key": "enviado"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O recado foi para a vila. Responda embaixo.",
+                          "tip": "O que os outros recados contavam a mais?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "mail": {
+                        "to": "A vila inteira",
+                        "notes": [
+                          "Festa na praça! Passe antes na rua das Flores, 20.",
+                          "Festa na praça! Minha senha é gato.",
+                          "Festa do sorvete na praça, às 5 da tarde!"
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-1",
+                      "rules": [
+                        {
+                          "key": "enviado",
+                          "accept": ["Festa do sorvete na praça, às 5 da tarde!"],
+                          "hint": "Falta mandar o recado para a vila.",
+                          "when": [
+                            {
+                              "is": "Festa na praça! Passe antes na rua das Flores, 20.",
+                              "say": "Este recado conta onde você mora. Escolha outro e envie de novo."
+                            },
+                            {
+                              "is": "Festa na praça! Minha senha é gato.",
+                              "say": "Este recado conta a sua senha. Escolha outro e envie de novo."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "enviadoDe",
+                          "accept": ["convite"],
+                          "hint": "O anexo precisa ser o convite.",
+                          "when": [
+                            {
+                              "is": "casa",
+                              "say": "A foto mostra onde você mora. Troque o anexo e envie de novo."
+                            },
+                            {
+                              "is": "gato",
+                              "say": "O gato não fala da festa. Troque o anexo e envie de novo."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A rua e a senha"],
+                          "hint": "Pense no que os outros dois recados contavam.",
+                          "when": [
+                            {
+                              "is": "A hora da festa",
+                              "say": "A hora todo mundo precisa saber. O que é só seu?"
+                            },
+                            {
+                              "is": "O nome da praça",
+                              "say": "A praça é de todos. O que é só seu?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "convite"],
+                        ["rascunho:Mensagens", "Festa do sorvete na praça, às 5 da tarde!"],
+                        ["anexo", "convite"],
+                        ["enviar", "Festa do sorvete na praça, às 5 da tarde!"],
+                        ["campo:fim", "A rua e a senha"]
+                      ],
+                      "explanation": "A vila soube da festa, e a sua rua e a sua senha ficaram com a sua família."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Do bilhete ao cartaz",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Leia o bilhete de Helena e conte o passeio em dois cartazes.",
+                    "hints": ["Os cartazes precisam dizer a mesma coisa que o bilhete."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-2",
+                      "band": "explorador",
+                      "title": "Do bilhete ao cartaz",
+                      "goal": "Leia o bilhete de Helena e conte o passeio em dois cartazes.",
+                      "help": "Os cartazes precisam dizer a mesma coisa que o bilhete.",
+                      "apps": ["Arquivos", "Slides"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "bilhete",
+                          "name": "Bilhete de Helena",
+                          "body": "Na sexta, vamos ao lago. Cada um leva uma garrafa de água. A bola fica na escola.",
+                          "folder": "pc",
+                          "kind": "texto"
+                        },
+                        {
+                          "id": "lago",
+                          "name": "Barco",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "barco"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ler o bilhete",
+                          "app": "Arquivos",
+                          "say": "Abra o bilhete de Helena e leia com atenção.",
+                          "tip": "Guarde na cabeça o dia e o que levar.",
+                          "done": [
+                            {
+                              "key": "abriu:bilhete"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Contar o passeio",
+                          "app": "Slides",
+                          "say": "No cartaz 1, escolha a frase que conta o passeio.",
+                          "tip": "Confira o dia que está no bilhete.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Contar o que levar",
+                          "app": "Slides",
+                          "say": "No cartaz 2, escolha a frase que conta o que levar.",
+                          "tip": "O bilhete diz o que fica na escola. O que vai com você?",
+                          "done": [
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver os cartazes",
+                          "app": "Slides",
+                          "say": "Veja os seus dois cartazes passando.",
+                          "tip": "Toque em Ver os cartazes.",
+                          "done": [
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O passeio", "O que levar"],
+                        "choices": [
+                          "Passeio ao lago no sábado.",
+                          "Passeio ao lago na sexta.",
+                          "Leve uma bola.",
+                          "Leve uma garrafa de água."
+                        ],
+                        "art": ["barco", "mochila"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-2",
+                      "rules": [
+                        {
+                          "key": "abriu:bilhete",
+                          "accept": ["sim"],
+                          "hint": "Falta ler o bilhete de Helena."
+                        },
+                        {
+                          "key": "rascunho:Slides",
+                          "accept": ["Passeio ao lago na sexta.~Leve uma garrafa de água."],
+                          "hint": "Os cartazes ainda não combinam com o bilhete. Leia de novo o dia e o que levar.",
+                          "when": [
+                            {
+                              "is": "Passeio ao lago no sábado.~Leve uma garrafa de água.",
+                              "say": "Confira o dia no bilhete. O passeio é no sábado?"
+                            },
+                            {
+                              "is": "Passeio ao lago na sexta.~Leve uma bola.",
+                              "say": "O bilhete diz que a bola fica na escola. O que levar?"
+                            },
+                            {
+                              "is": "Leve uma garrafa de água.~Passeio ao lago na sexta.",
+                              "say": "As frases são certas, mas trocaram de lugar. O cartaz 1 conta o passeio."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Ver os cartazes."
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "bilhete"],
+                        ["rascunho:Slides", "Passeio ao lago na sexta.~Leve uma garrafa de água."],
+                        ["apresentar", "Passeio ao lago na sexta.~Leve uma garrafa de água."]
+                      ],
+                      "explanation": "Os cartazes contam o mesmo que o bilhete: lago, na sexta, com água."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "ex:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.0.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Dois cartazes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher o que contar, pôr na ordem e guardar o que fez.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "ex.lab.0.2.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

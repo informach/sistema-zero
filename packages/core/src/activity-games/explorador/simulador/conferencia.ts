@@ -1,4 +1,4 @@
-import { norm, numero } from './busca'
+import { matches, norm, numero } from './busca'
 import type { PassoDaMissao, RegraDaMissao, SimConfig } from './contrato'
 import {
   coresDaMissao,
@@ -170,7 +170,16 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
 export function confere(chave: string, vale: string, tem: string | undefined) {
   if (tem === undefined) return false
   if (chave.startsWith('cel:')) return tem.trim() !== '' && Number(vale) === Number(tem)
-  if (chave.startsWith('campo:') || chave === 'citar') return vale === tem
+  // O desenho é uma fila de algarismos: como número, dois desenhos parecidos virariam o mesmo.
+  if (/^(campo|rascunho):/.test(chave) || chave === 'citar') return vale === tem
+  // "~passarinho|ave": o nome que a criança escreveu tem uma dessas palavras ("Meu pasarinho").
+  if (chave.startsWith('nome:') && vale.startsWith('~')) {
+    const palavras = norm(tem).split(' ')
+    return vale
+      .slice(1)
+      .split('|')
+      .some((pedida) => palavras.some((p) => p.length > 2 && matches(p, norm(pedida))))
+  }
   const [a, b] = [numero(vale), numero(tem)]
   if (a !== null && b !== null) return a === b
   return norm(vale) === norm(tem) && (norm(vale) !== '' || vale === tem)
