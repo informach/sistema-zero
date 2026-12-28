@@ -183,7 +183,7 @@ export function AltoDaGaleria({
             icone={icone}
           />
         )}
-        <Dizer frases={[!daCrianca && dito, ...frases]} />
+        <Dizer compacto={faixa !== 'faisca'} frases={[!daCrianca && dito, ...frases]} />
       </div>
       <div className="kz-galeria__lado">
         {acoes}

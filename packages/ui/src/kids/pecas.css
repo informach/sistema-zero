@@ -4676,6 +4676,87 @@
   [data-band="faisca"] .kz-comecos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* Nas quatro galerias da Faísca o título tem o nome da criação e o Ouvir por extenso. */
+  @media (width < 64rem) {
+    .kz-galeria[data-band="faisca"] .kz-galeria__alto > .kz-linha > .kz-ouvir {
+      width: var(--fx-ouvir);
+      padding: 0;
+      .kz-ouvir__palavra {
+        display: none;
+      }
+    }
+  }
+  @media (width >= 64rem) {
+    .kz-galeria[data-band="faisca"] {
+      max-width: 90rem;
+      padding: 2.25rem 3.75rem 3.75rem;
+      gap: 1.75rem;
+      .kz-galeria__alto > .kz-linha {
+        gap: 1.125rem;
+      }
+      .kz-galeria__alto .kz-placa {
+        padding: 0.375rem 1.5rem 0.375rem 0.5rem;
+        min-height: 4rem;
+        border-radius: 1.25rem;
+        .kz-ladrilho {
+          --kz-lado: 3.125rem;
+        }
+        .kz-nome {
+          font-size: 2.125rem;
+          line-height: 1.08;
+        }
+      }
+      > .kz-balao {
+        max-width: 51.25rem;
+        > .kz-figura {
+          width: 7.375rem;
+          height: 7.375rem;
+        }
+        &:has(+ .kz-comecos) > .kz-figura {
+          width: 10.625rem;
+          height: 10.625rem;
+        }
+        .kz-balao__caixa {
+          flex: 1;
+          padding: 1rem 1rem 1rem 1.625rem;
+          gap: 1rem;
+          font-size: 1.5rem;
+        }
+        .kz-balao__texto > div:empty {
+          display: none;
+        }
+      }
+      .kz-comeco {
+        min-height: 15.3125rem;
+        .kz-comeco__arte {
+          width: 7.75rem;
+          margin-top: 1.375rem;
+        }
+        &.kz-comeco--claro .kz-comeco__arte {
+          width: 100%;
+          height: 8.5rem;
+          flex: none;
+          margin-top: 0;
+          padding: 1.75rem 1.5rem 0;
+          gap: 0.75rem;
+        }
+        .kz-comeco__pe {
+          padding: 0.875rem 1.5rem 1.5rem;
+        }
+        .kz-comeco__mao {
+          --kz-lado: 3.5rem;
+        }
+        .kz-nome {
+          font-size: 1.9375rem;
+          line-height: 1.08;
+        }
+        .kz-apoio {
+          margin-top: 0;
+          font-size: 1.1875rem;
+        }
+      }
+    }
+  }
   .kz-comecar {
     display: flex;
     flex-direction: column;
