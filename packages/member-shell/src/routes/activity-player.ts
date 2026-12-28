@@ -471,10 +471,11 @@ export function createActivityPlayerRoutes(deps: {
             const disponiveis: { libraryId: string; slug?: string }[] = []
             const visitados = new Set<string>()
             let after: string | undefined
-            // O cursor é do Members, sempre vinculado à sessão. Limite de segurança
-            // acima das sete páginas de todo o catálogo publicado.
+            // Só níveis e provas da mesma faixa e matéria. Uma página pode ficar
+            // vazia após a conferência das licenças e ainda ter continuação.
             for (let i = 0; i < 10; i++) {
               const result = await call(request, '/members/activity-libraries', 'GET', undefined, {
+                relatedTo: libraryId,
                 limit: '20',
                 ...(after ? { after } : {}),
               })

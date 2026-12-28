@@ -214,6 +214,7 @@ describe('atalhos da biblioteca', () => {
       storage,
       gateway: async (path, options) => {
         calls.push(path)
+        if (calls.length <= 2) expect(options.query?.relatedTo).toBe(library)
         const more = options.query?.after
         if (more) expect(JSON.parse(String(more))).toEqual(cursor)
         return {

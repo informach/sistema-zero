@@ -153,3 +153,16 @@ test('o histórico começa no clique e chega ao mapa sem um segundo pedido', asy
   }
   expect(calls.every(({ signal }) => signal?.aborted)).toBe(true)
 })
+
+test('o mapa sem chave só pede o histórico e pode obter o acesso se o acervo mudar', async () => {
+  setup()
+  const liberar = adiantar(libraryId, undefined, false)
+  try {
+    await pedir(oQueJaFez.tentativas(libraryId))
+    expect(calls.map(({ url }) => url)).toEqual([oQueJaFez.tentativas(libraryId)])
+    await pedir(oQueJaFez.acesso(libraryId))
+    expect(calls[1]?.url).toBe(oQueJaFez.acesso(libraryId))
+  } finally {
+    liberar()
+  }
+})

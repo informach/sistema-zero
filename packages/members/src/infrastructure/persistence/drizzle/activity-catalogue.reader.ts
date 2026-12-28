@@ -8,7 +8,10 @@ import {
   GuardianActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
 import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
-import { ActivitySuggestedAgesSchema } from '@sistemazero/core/activity-library'
+import {
+  ActivitySuggestedAgesSchema,
+  relatedLibraryScope,
+} from '@sistemazero/core/activity-library'
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
@@ -178,13 +181,36 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
         }),
     )
   }
-  async libraries(current: ActivityCatalogueAuthority, query: ActivityCatalogueQuery) {
+  async libraries(
+    current: ActivityCatalogueAuthority,
+    query: ActivityCatalogueQuery,
+    relatedTo?: string,
+  ) {
     const cursor = after(query, 'libraries', null)
     return this.read(current, async (tx, budget) => {
+      // A referência escolhe só os candidatos. Cada resultado ainda exige sua própria licença.
+      let related = sql`true`
+      if (relatedTo) {
+        await budget()
+        const [anchor] = await tx.execute<{ slug: string }>(sql`
+          select slug from members.activity_libraries where id=${relatedTo}::uuid and state='published'`)
+        const scope = anchor && relatedLibraryScope(anchor.slug)
+        if (!scope) return { items: [], hasMore: false, nextCursor: null }
+        const levels = sql.join(
+          scope.niveis.map(({ slug }) => sql`${slug}`),
+          sql`, `,
+        )
+        const { prova } = scope
+        const assessment =
+          prova.slug !== undefined
+            ? sql`l.slug=${prova.slug}`
+            : sql`l.slug like ${prova.prefix + '%' + prova.suffix}`
+        related = sql`(l.slug in (${levels}) or ${assessment})`
+      }
       await budget()
       const rows = await tx.execute<LibraryRow>(sql`
         select ${learnerLibrary},${exact(sql`l.created_at`)} as "createdAt"
-        from members.activity_libraries l where l.state='published' and ${lower(cursor, sql`l`)}
+        from members.activity_libraries l where l.state='published' and ${related} and ${lower(cursor, sql`l`)}
         and exists(select 1 from members.activities a join members.activity_revisions r on r.id=a.current_revision_id
           left join members.activity_revision_withdrawals w on w.revision_id=r.id
           where a.library_id=l.id and ${active})

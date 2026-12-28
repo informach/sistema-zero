@@ -17,21 +17,27 @@ type Atividade = { id: string; title: string; revisionId: string }
  * A etapa biblioteca de uma trilha abre o mapa? São os mesmos da página Bibliotecas. Cada um só abre
  * com a biblioteca inteira, então a conferência aqui é a mesma de lá.
  */
-export function etapaTemMapa(atividades: readonly Atividade[]): boolean {
-  if (mapaDeComputacao([...atividades])) return true
-  if (atividades.length === MISSOES_DA_VILA && vilaTier(atividades)) return true
+export function mapaDaEtapa(atividades: readonly Atividade[]) {
+  if (mapaDeComputacao([...atividades])) return { adiantarAcesso: true }
+  if (atividades.length === MISSOES_DA_VILA && vilaTier(atividades))
+    return { adiantarAcesso: false }
   const financeira = financeLibrary(atividades)
   if (financeira)
-    return (
-      atividades.length === financeSize(financeira) &&
+    return atividades.length === financeSize(financeira) &&
       new Set(atividades.map(({ title }) => title)).size === atividades.length
-    )
+      ? { adiantarAcesso: false }
+      : null
   const comActivityId = atividades.map(({ id, title, revisionId }) => ({
     activityId: id,
     title,
     revisionId,
   }))
-  return !!faiscaTrilhaDaBiblioteca(comActivityId) || isConstructorLibrary(comActivityId)
+  if (faiscaTrilhaDaBiblioteca(comActivityId)) return { adiantarAcesso: false }
+  return isConstructorLibrary(comActivityId) ? { adiantarAcesso: true } : null
+}
+
+export function etapaTemMapa(atividades: readonly Atividade[]): boolean {
+  return mapaDaEtapa(atividades) !== null
 }
 
 /** A última ilha do mapa: a prova que vem logo depois desta biblioteca na trilha. */

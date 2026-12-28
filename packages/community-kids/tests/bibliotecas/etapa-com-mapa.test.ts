@@ -10,7 +10,11 @@ import {
 } from '@sistemazero/core/activity-games/construtor-financas'
 import { VILA_MISSOES, vilaTitle } from '@sistemazero/core/activity-games/vila'
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
-import { etapaTemMapa, provaDaEtapa } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
+import {
+  etapaTemMapa,
+  mapaDaEtapa,
+  provaDaEtapa,
+} from '../../src/components/kids/bibliotecas/etapa-com-mapa'
 import { catalogues } from '../support/catalogos-matematica'
 
 /** A etapa biblioteca da trilha abre o mesmo mapa da página Bibliotecas, nunca o formulário. */
@@ -22,7 +26,7 @@ describe('a etapa biblioteca abre o mapa', () => {
   test('na Faísca e no Explorador, com a biblioteca completa', () => {
     const faisca = daTrilha(FAISCA_TRAILS.find((t) => t.perfil === 'faisca'))
     expect(faisca.length).toBeGreaterThan(0)
-    expect(etapaTemMapa(atividades(faisca))).toBe(true)
+    expect(mapaDaEtapa(atividades(faisca))?.adiantarAcesso).toBe(false)
     expect(etapaTemMapa(atividades(EXPLORADOR_BASICO_STOPS.map((s) => s.title)))).toBe(true)
     expect(etapaTemMapa(atividades(VILA_MISSOES.map((g) => vilaTitle(g.title))))).toBe(true)
     expect(etapaTemMapa(atividades(VILA_MISSOES.slice(1).map((g) => g.title)))).toBe(false)
@@ -35,7 +39,7 @@ describe('a etapa biblioteca abre o mapa', () => {
         title,
         revisionId: `r-${id}`,
       }))
-      expect(etapaTemMapa(completas)).toBe(true)
+      expect(mapaDaEtapa(completas)?.adiantarAcesso).toBe(true)
       expect(etapaTemMapa(completas.slice(1))).toBe(false)
     }
   })

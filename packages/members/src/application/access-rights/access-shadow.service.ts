@@ -1,6 +1,7 @@
 import type { AccessAction, ResourceRef } from '@sistemazero/core/access-rights'
 import type { Logger } from '@sistemazero/core/logging'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
+import type { GrantEvidence } from '../../domain/access-rights/access-facts'
 import { legacyToolOf } from '../../domain/access-rights/legacy-coverage'
 import { shadowOutcome } from '../../domain/access-rights/shadow'
 import type { AccessRightsOperations } from '../../domain/ports/access-rights-operations.port'
@@ -12,7 +13,12 @@ export class AccessShadowService {
 
   constructor(
     private readonly deps: {
-      rights: Pick<AccessRightsRepository, 'evidence'>
+      rights: Pick<AccessRightsRepository, 'evidence'> & {
+        toolEvidence(
+          profileId: string,
+          resources: readonly Extract<ResourceRef, { kind: 'free_tool' }>[],
+        ): Promise<readonly GrantEvidence[] | null>
+      }
       operations: Pick<AccessRightsOperations, 'recordShadow'>
       clock: () => Date
       id: () => string
@@ -105,16 +111,27 @@ export class AccessShadowService {
   }
 
   private async compareTools(profileId: string, legacy: Readonly<Record<string, boolean>>) {
-    for (const [ref, legacyAllowed] of Object.entries(legacy)) {
+    const tools = Object.entries(legacy).flatMap(([ref, legacyAllowed]) => {
       const tool = legacyToolOf(ref)
-      if (!tool) continue
-      const selection = {
-        profileId,
-        resource: { kind: 'free_tool' as const, tool },
-        action: 'start' as const,
-      }
-      const at = this.deps.clock()
-      const coverage = licenseCoverage(selection, await this.deps.rights.evidence(selection), at)
+      return tool ? [{ resource: { kind: 'free_tool' as const, tool }, legacyAllowed }] : []
+    })
+    if (!tools.length) return
+    const at = this.deps.clock()
+    const batch =
+      tools.length > 1
+        ? await this.deps.rights.toolEvidence(
+            profileId,
+            tools.map(({ resource }) => resource),
+          )
+        : null
+    for (const { resource, legacyAllowed } of tools) {
+      const { tool } = resource
+      const selection = { profileId, resource, action: 'start' as const }
+      const coverage = licenseCoverage(
+        selection,
+        batch ?? (await this.deps.rights.evidence(selection)),
+        at,
+      )
       const outcome = shadowOutcome(legacyAllowed, coverage.state)
       this.deps.logger.info('access.shadow.observed', { surface: 'tools_access', tool, outcome })
       if ((this.deps.random ?? Math.random)() >= this.deps.sampleRate) continue

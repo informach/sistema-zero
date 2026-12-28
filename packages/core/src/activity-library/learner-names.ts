@@ -417,32 +417,43 @@ export const libraryLearnerName = (slug: string): LibraryLearnerPresentation | n
 export const LIBRARY_LEARNER_SLUGS: readonly string[] = Object.keys(nomes)
 
 /** Quem é irmã de quem está escrito no endereço fixo: `matematica-construtor-basico`. */
+export function relatedLibraryScope(slug: string) {
+  const [, familia, materia, faixa] =
+    /^(([a-z-]+)-([a-z]+))-(?:basico|intermediario|avancado)$/.exec(slug) ?? []
+  if (!familia || !faixa) return null
+  const revisao = materia === 'educacao-financeira'
+  const prova =
+    materia === 'computacao'
+      ? { slug: `${familia}-simulado-final` }
+      : revisao
+        ? { slug: `${familia}-avaliacao` }
+        : { prefix: 'avaliacao-', suffix: `-${faixa}` }
+  return {
+    niveis: LIBRARY_LEVELS.map((id) => ({ id, slug: `${familia}-${id}` })),
+    prova,
+    revisao,
+  }
+}
+
 export function relatedLearnerLibraries(
   bibliotecas: readonly { libraryId: string; slug?: string }[],
   libraryId: string,
 ) {
   const atual = bibliotecas.find((b) => b.libraryId === libraryId)
-  const [, familia, materia, faixa] =
-    /^(([a-z-]+)-([a-z]+))-(?:basico|intermediario|avancado)$/.exec(atual?.slug ?? '') ?? []
-  if (!familia) return { niveis: [], final: null }
-  const comSlug = (slug: string) => bibliotecas.find((b) => b.slug === slug)
-  const niveis = LIBRARY_LEVELS.flatMap((id) => {
-    const irma = comSlug(`${familia}-${id}`)
+  const scope = relatedLibraryScope(atual?.slug ?? '')
+  if (!scope) return { niveis: [], final: null }
+  const niveis = scope.niveis.flatMap(({ id, slug }) => {
+    const irma = bibliotecas.find((b) => b.slug === slug)
     return irma ? [{ id, libraryId: irma.libraryId }] : []
   })
-  const prova =
-    materia === 'computacao'
-      ? comSlug(`${familia}-simulado-final`)
-      : materia === 'educacao-financeira'
-        ? comSlug(`${familia}-avaliacao`)
-        : bibliotecas.find((b) => b.slug?.startsWith('avaliacao-') && b.slug.endsWith(`-${faixa}`))
+  const { prova } = scope
+  const final = bibliotecas.find((b) =>
+    prova.slug !== undefined
+      ? b.slug === prova.slug
+      : b.slug?.startsWith(prova.prefix) && b.slug.endsWith(prova.suffix),
+  )
   return {
     niveis: niveis.length > 1 ? niveis : [],
-    final: prova
-      ? {
-          revisao: materia === 'educacao-financeira',
-          libraryId: prova.libraryId,
-        }
-      : null,
+    final: final ? { revisao: scope.revisao, libraryId: final.libraryId } : null,
   }
 }
