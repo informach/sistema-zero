@@ -27,6 +27,31 @@ function test(input: unknown) {
   assert.equal(check(example).result, 'passed', id)
   assert.equal(check([]).result, 'not_yet', id)
   assert.throws(() => check([['ganhou', 'sim']]))
+  const config = t.config
+  if (config.mechanic !== 'simulador') throw Error(id)
+  if (config.model === 'temperatura') assert.equal(check(example.slice(-1)).result, 'not_yet', id)
+  if (config.model === 'tabela') {
+    assert.equal(
+      check(example.map(([k, v]) => [k, k.startsWith('cel:') ? `${v}.0` : v])).result,
+      'passed',
+      id,
+    )
+    assert.equal(check(example.filter(([k]) => k !== 'cel:0')).result, 'not_yet', id)
+  }
+  if (config.model === 'bolsa') assert.equal(check(example.slice(2)).result, 'not_yet', id)
+  if (config.model === 'pesquisa') {
+    assert.equal(
+      check(example.map(([k, v]) => [k, v === 'guarda' ? 'copia' : v])).result,
+      'not_yet',
+      id,
+    )
+  }
+  if (id === 'ct-0-8-1') assert.equal(check([...example, ['excluir', 'novo-1']]).result, 'not_yet')
+  if (id === 'ct-0-8-2') {
+    assert.equal(check([...example, ['excluir', 'novo-2']]).result, 'not_yet')
+    assert.throws(() => check([['traco', 'ff1']]))
+  }
+  if (id === 'ct-0-9-2') assert.equal(check([...example, ['excluir', 'novo-1']]).result, 'not_yet')
   n++
 }
 for (const f of new Bun.Glob('**/*.json').scanSync(import.meta.dir)) {
