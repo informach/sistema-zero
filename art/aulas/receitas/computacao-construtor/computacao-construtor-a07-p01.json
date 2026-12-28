@@ -1,0 +1,183 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-07-1-0",
+      "id": "mata-07-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "fez uma viagem por dentro do aparelho."
+    },
+    {
+      "arte": "mata-07-1-1",
+      "id": "mata-07-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "fez uma viagem por dentro do aparelho.",
+      "ate": "a tela do tablet quebrou.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-1-2",
+      "id": "mata-07-1-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a câmera captou a imagem:",
+      "ate": "a tela do tablet quebrou."
+    },
+    {
+      "arte": "mata-07-1-3",
+      "id": "mata-07-1-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o processador, que trabalha como o cérebro do tablet,",
+      "ate": "a tela do tablet quebrou."
+    },
+    {
+      "arte": "mata-07-1-4",
+      "id": "mata-07-1-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o armazenamento guardou a foto,",
+      "ate": "a tela do tablet quebrou."
+    },
+    {
+      "arte": "mata-07-1-5",
+      "id": "mata-07-1-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a tela mostrou a borboleta:",
+      "ate": "a tela do tablet quebrou."
+    },
+    {
+      "arte": "mata-07-1-6",
+      "id": "mata-07-1-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a tela do tablet quebrou.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-1-7",
+      "id": "mata-07-1-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Pode, sim",
+        "offset": 0.24
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-07-1-1",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a câmera captou a imagem:",
+      "ate": "aponte as quatro paradas na ordem da viagem.",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "aponte as quatro paradas na ordem da viagem.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Então a foto mora dentro da tela?",
+        "offset": 0.24
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pode, sim",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "A foto da borboleta ainda pode estar guardada? Por quê?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A viagem da foto",
+      "ilustracao": "mata-07-1-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então a foto mora dentro da tela?",
+      "tomada": "fala-dac2649358204045f4aad5c9"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": [
+      {
+        "em": 0.68,
+        "efeito": "clique",
+        "volume": 0.13
+      }
+    ]
+  }
+}

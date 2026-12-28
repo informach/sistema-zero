@@ -117,3 +117,40 @@ Cuidados de desenho que vêm da pedagogia (o vídeo ensina noutro objeto; a ativ
 - Na `fila-de-lanternas` (a05-p01), nenhuma lanterna é destacada no quadro da pergunta sobre quando parar.
 - O `balao-de-palpite` mostra um robozinho de palpites, nunca o Zappy nem a marca de um produto de inteligência artificial. A `etiqueta-da-origem` registra que a ideia veio do assistente e quem conferiu.
 - Tudo o que parece dado pessoal é inventado e inerte: a `ficha-do-sorvete` tem os campos vazios; a `foto-do-visitante` e as pessoas da `tela-do-drone` têm desenho simples ou silhueta; nada na cena envia, publica ou pede dado de verdade.
+
+## Montagem para edição
+
+A entrega de Computação tem 14 MP4s. Cada um reúne os dois clipes da aula em ordem e vem com legenda externa e um ZIP editável. O pacote contém o EdiAula e as duas cenas EdiSVG. Preserve os dois arquivos de cena ao transferir a aula. O editor pode abrir o projeto, corrigir a animação e só depois exportar o vídeo. A vinheta e a música ficam para essa etapa.
+
+Use as instruções de instalação e de importação das vozes no [Estúdio](../../../../../scripts/cursos/estudio/README.md). O código do curso é `computacao-construtor`. As gravações e os alinhamentos ficam no acervo privado. Não solicite outra gravação se a tomada estiver lá.
+
+No PowerShell, a partir da raiz, revise o roteiro e a atividade da aula, depois execute uma aula por vez. Substitua o número em `$n`.
+
+```powershell
+$n = 1
+$env:EDISVG_SOMENTE_CONSTRUTOR = '1'
+$e = 'scripts/cursos/estudio'
+python -B -X utf8 docs/aulas-interativas/construtor/conferir-producao.py
+python -B -X utf8 "$e/revisar.py"
+python -B -X utf8 "$e/estacao_mata.py" $n
+bun "$e/producao.ts" montar computacao-construtor $n
+bun "$e/conferir-dialogos.ts" computacao-construtor $n
+```
+
+Veja os quadros das duas partes e escute as trocas de locutor. Só avance quando a fala do personagem anterior terminar por inteiro, a nova voz entrar sozinha e a boca correta se mover. A direção do Zappy deixa uma folga acima do cabelo e desloca o personagem para o lado. Nas atividades do computador, compare também a última tela de cada parte com a missão jogada. Cada espera começa depois da instrução ou pergunta completa. As marcas de tempo manuais dependem do áudio identificado pelo SHA-256 na receita. Se a gravação mudar, confira o áudio de novo.
+
+```powershell
+bun "$e/unidade.ts" lote computacao-construtor $n
+bun "$e/unidade.ts" unir computacao-construtor $n
+```
+
+O comando de união cria uma revisão em `Vídeos/Sistema Zero - Estudio SVG/Projetos/computacao-construtor/aula-N`. O arquivo `unidade.json` indica as partes, o quadro de corte e o ZIP dessa revisão. Para entregar, copie o MP4 e a legenda para `Construtor/Computação` com o mesmo nome, por exemplo `Construtor - Computacao - Aula 01 - O mapa da reserva.mp4` e `.pt-BR.vtt`. Deixe um só par por aula. Copie o ZIP para `Editaveis/computacao-construtor/computacao-construtor-aula-01.zip`. Confira a cópia que o editor vai receber.
+
+```powershell
+python -B -X utf8 "$e/conferir_entrega_construtor.py" $n
+# Sem o número, verifica as 14 aulas e detecta arquivos extras.
+python -B -X utf8 "$e/conferir_entrega_construtor.py"
+Remove-Item Env:EDISVG_SOMENTE_CONSTRUTOR
+```
+
+O Estúdio reserva 1,5 segundo de cada lado do corte. A verificação mede o silêncio efetivo no MP4, a distância das legendas ao corte, o volume integrado e o pico real. Confira o som no arquivo final, sobretudo os fins de pergunta e o reencontro da voz da Helena com a imagem. A exportação para revisão mantém a trava de vídeo e o cadastro da plataforma intactos.
