@@ -265,6 +265,47 @@ test('o checkpoint da malha grande cabe no custo cobrado e volta igual', async (
   }
 }, 120_000)
 
+test('a malha sem vértice repetido (triângulos soltos) também cabe no custo cobrado', async () => {
+  // O pior caso dos vértices: cada triângulo com três vértices só dele (2.730 × 3 = 8.190).
+  const triangles: number[] = []
+  for (let i = 0; i < 2730; i++) {
+    const x = (i % 60) * 1.5 - 45,
+      z = Math.floor(i / 60) * 1.5 - 35
+    triangles.push(x, 0, z, x, 0.05, z + 1, x + 1, 0.1, z)
+  }
+  const probes = [[0.3, 1, 0.3]] as const
+  const rules = meshRules(triangles, probes)
+  const checked = validateRules(rules)
+  if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
+  const asset = checked.value.assets.find((a) => a.id === 'malha')
+  if (asset?.kind !== 'packed-trimesh') throw new Error('Asset ausente.')
+  expect(asset.vertexCount).toBe(8190)
+  const charged =
+    limits.trimeshGeometryBaseBytes +
+    asset.vertexCount * limits.trimeshGeometryVertexBytes +
+    asset.triangleCount * limits.trimeshGeometryTriangleBytes
+  const config = await load2dFixture()
+  const small = await createSimulation({
+    ...config,
+    rules: meshRules(quad(-40, -40, 40, 40, -1), probes),
+  })
+  const game = await createSimulation({ ...config, rules })
+  try {
+    for (let tick = 1; tick <= 30; tick++) {
+      game.step([], [])
+      small.step([], [])
+    }
+    const meshBytes = game.checkpoint().byteLength - small.checkpoint().byteLength
+    console.info(
+      `triângulos soltos: ${asset.triangleCount} triângulos e ${asset.vertexCount} vértices, ${meshBytes} bytes no checkpoint; cobrado ${charged}`,
+    )
+    expect(meshBytes).toBeLessThanOrEqual(charged)
+  } finally {
+    small.dispose()
+    game.dispose()
+  }
+})
+
 test('a régua da malha: só parada, sem sensor nem controle, e o texto do kernel (Core e kernel)', async () => {
   const config = await load2dFixture()
   const cases: [string, { mesh?: Json; asset?: Json }][] = [

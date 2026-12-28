@@ -83,7 +83,7 @@ export const MULTIPLAYER_LIMITS_V1 = Object.freeze({
   maxTrimeshVertices: 8_192,
   maxTrimeshTriangles: 8_192,
   trimeshGeometryBaseBytes: 256,
-  trimeshGeometryVertexBytes: 16,
+  trimeshGeometryVertexBytes: 32,
   trimeshGeometryTriangleBytes: 96,
   maxRulesJsonNodes: 40_000,
   maxStateJsonNodes: 200_000,
