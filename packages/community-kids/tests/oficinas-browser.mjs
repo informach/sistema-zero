@@ -177,6 +177,11 @@ async function conferirPreparacao(page) {
   const porta = page.locator('[data-live-preparar]')
   const entrar = porta.getByRole('button', { name: 'Entrar na oficina' })
   assert.equal(await page.locator('.kids-aula').count(), 1, 'margens da aula duplicadas')
+  const janela = page.viewportSize()
+  if (janela.width === 1024 && janela.height === 768) {
+    const caixa = await entrar.boundingBox()
+    assert.ok(caixa.y + caixa.height <= janela.height, 'a entrada ficou abaixo da primeira tela')
+  }
   if (page.viewportSize().width === 1440) {
     const camera = porta.locator('div:has(> video)')
     assert.equal((await camera.boundingBox()).height, 420)
