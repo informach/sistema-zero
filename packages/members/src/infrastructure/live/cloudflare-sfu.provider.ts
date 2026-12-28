@@ -40,6 +40,7 @@ export class CloudflareSfuMediaProvider {
   readonly controlLeaseMs = 15_000
   /** One reconcile per occurrence at a time in this process; later requests coalesce. */
   private readonly reconciling = new Map<string, { done: Promise<void>; next?: Promise<void> }>()
+  private readonly cleaningEmpty = new Set<string>()
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>()
   private readonly holder = crypto.randomUUID()
 
@@ -86,7 +87,7 @@ export class CloudflareSfuMediaProvider {
           old.id !== connection.id &&
           old.status === 'retired'
         ) {
-          await this.cleanup(old.id)
+          if (!this.retryEmptyCleanup(old)) await this.cleanup(old.id)
         }
       }
       const response = await this.bounded(this.sfu.createSession(attemptId), async (late) => {
@@ -457,11 +458,37 @@ export class CloudflareSfuMediaProvider {
     }
   }
 
+  /**
+   * A previous pass already revoked this connection. An empty device may still
+   * need a provider inspection (including after a timeout). Keep that retry
+   * durable, but do not make the next participant wait for every old device.
+   * A new revocation, a track or a negotiation always takes the awaited path.
+   */
+  private retryEmptyCleanup(connection: LiveMediaConnection): boolean {
+    if (
+      connection.status !== 'retired' ||
+      !connection.cleanupPending ||
+      connection.pending ||
+      connection.resources.length
+    )
+      return false
+    if (!this.cleaningEmpty.has(connection.id)) {
+      this.cleaningEmpty.add(connection.id)
+      void this.supervisor
+        .retire(connection)
+        .catch(() => undefined)
+        .then(() => this.cleanup(connection.id))
+        .catch(() => undefined)
+        .finally(() => this.cleaningEmpty.delete(connection.id))
+    }
+    return true
+  }
+
   private async reconcileOnce(occurrenceId: string): Promise<void> {
     const active: LiveMediaConnection[] = []
     const expired: string[] = []
     for (const connection of await this.registry.list(occurrenceId)) {
-      if (connection.status === 'closed') continue
+      if (connection.status === 'closed' || this.retryEmptyCleanup(connection)) continue
       if (
         connection.status !== 'active' ||
         Date.parse(connection.leaseEndsAt) <= this.now() ||

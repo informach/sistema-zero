@@ -317,6 +317,32 @@ describe('mídia da sala: uma autorização por consulta e reconcile serializado
     expect(f.registry.leases.size).toBe(0)
   })
 
+  test('um aparelho já retirado sem mídias não bloqueia a turma nem duplica a limpeza', async () => {
+    const f = fixture()
+    const old = connection(caio, [])
+    old.status = 'retired'
+    old.cleanupPending = true
+    f.seed(old, connection(teacher, []))
+    let release!: () => void
+    const pending = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const attempts: string[] = []
+    f.provider.cleanup = async (id) => {
+      attempts.push(id)
+      await pending
+    }
+    try {
+      await f.provider.reconcile(occurrenceId)
+      await f.provider.reconcile(occurrenceId)
+      expect(f.calls.many).toBe(2)
+      expect(attempts).toEqual([old.id])
+      expect(f.state(caio).cleanupPending).toBe(true)
+    } finally {
+      release()
+    }
+  })
+
   test('com o lease de outra réplica o reconcile espera, desiste e não mexe em nada', async () => {
     const f = fixture(50)
     f.seed(connection(caio, [resource(caio, '0', 'microphone')]))
