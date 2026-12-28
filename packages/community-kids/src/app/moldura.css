@@ -1419,32 +1419,6 @@
   }
 }
 
-/* Novidades da próxima faixa, junto às ferramentas que a criança já usa. */
-.kz-proxima-faixa {
-  display: flex;
-  align-items: center;
-  gap: var(--fx-vao);
-  border-radius: var(--fx-raio);
-  padding: var(--fx-vao);
-  background: color-mix(in srgb, var(--kz-roxo) 9%, var(--sz-card));
-  box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
-}
-.kz-proxima-faixa > .kz-medalha {
-  --kz-lado-medalha: clamp(4rem, 10vw, 7rem);
-}
-.kz-proxima-faixa p {
-  margin-top: 0.4em;
-}
-@media (width < 32rem) {
-  .kz-proxima-faixa {
-    flex-direction: column;
-    text-align: center;
-  }
-  .kz-proxima-faixa .kz-linha {
-    justify-content: center;
-  }
-}
-
 /* A cena de Para fazer tem formato panorâmico. O enquadramento das fotos
    de criação distorcia a arte e empurrava a ação da trilha para fora da tela. */
 .kz-recado.kz-para-fazer-vazio > img {
