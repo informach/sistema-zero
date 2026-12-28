@@ -52,4 +52,22 @@ aberta usa a origem` e `::com o teto de entradas cheio...`). O teto de 32 contin
 
 - Antes: runs `52182602490` e `52188786391`, aventura do WebKit recusada com `CAPACITY_REACHED`;
   run `52195368973`, aventura do WebKit pulada.
-- Depois: ver abaixo.
+- Depois: `multiplayer-online-modos` com 33 de 33 casos verdes, a aventura do WebKit inclusive, em
+  três CI completos: `qa/multiplayer-webkit-cap-20261228-a` (`bdfe363a1a`, run `52218071256`,
+  aventura do WebKit em 29,6 s), `-b` (`8174d9aed8`, run `52222381100`) e `-c` (`93a9153db5`, run
+  `52230012409`, aventura do WebKit em 27,4 s). Nenhum `capacity.refused` no registro. Os outros
+  ensaios do `online-stack.ts` com o relógio de verdade também passaram nos runs `-b` e `-c`:
+  `multiplayer-online-browser` (telas da criança, escola e salas Python) e
+  `multiplayer-dispositivos`.
+
+## Runs
+
+- `-a`: o `multiplayer-online-modos` passou; `community-kids-e2e`, `typecheck-2` e
+  `multiplayer-dispositivos` reprovaram no erro de tipo de
+  `docs/aulas-interativas-tecnico/qa/falas-explorador/7-o-foguete-na-mesa-3d.ts`, o mesmo do
+  `community-kids-e2e` da origin/staging `4cc0a99881` (run `52216490329`), corrigido na staging em
+  `ded42764a1`. Cancelado e juntada a staging.
+- `-b`: `ci-demais` reprovou em `faixa-explorador-cena-viva.test.ts` (aulas do Explorador, fora do
+  Multiplayer) e `multiplayer-online-browser` num caso do laboratório local do Raylib 3D no Firefox
+  ("too much recursion" ao ler as regras do Python, sem a sala do ensaio). Juntada a staging de novo.
+- `-c`: ver o fim do relatório.
