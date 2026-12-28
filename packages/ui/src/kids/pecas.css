@@ -177,6 +177,15 @@
   .kz-botao--branco {
     --kz-tinta: var(--sz-action);
   }
+  /* A segunda ação da trilha ganha o tamanho da principal a partir do tablet. */
+  @media (width >= 40rem) {
+    .kz-ver-caminho {
+      min-height: var(--fx-toque-g);
+      padding-inline: calc(var(--fx-toque-g) * 0.45);
+      border-radius: calc(var(--fx-raio) + 3px);
+      font-size: var(--fx-letra-g);
+    }
+  }
   /* No recado de erro ou vazio, a decisão principal e a saída têm o mesmo porte grande. */
   .kz-botao--grande,
   :where(.kz-recado__texto > .kz-acoes) > .kz-botao {
@@ -8893,6 +8902,17 @@
     font-family: inherit;
     text-align: start;
     text-decoration: none;
+  }
+  .kz-recados-acoes .kz-botao--figura {
+    width: 100%;
+    padding-inline: 0.875rem 1.5rem;
+  }
+  .kz-recados-acoes:has(.kz-botao--figura) {
+    gap: 1.25rem;
+  }
+  /* Pedir ajuda e avisar abrem janelas, sem a seta das linhas de navegação. */
+  .kz-recados-acoes .kz-item > svg {
+    display: none;
   }
   .kz-recados-acoes .kz-item {
     padding: calc(var(--fx-vao) * 0.6);
