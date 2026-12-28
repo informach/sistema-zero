@@ -36,6 +36,8 @@ export type ActivityCatalogueQuery = z.infer<typeof ActivityCatalogueQuerySchema
  */
 export const ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT = 100
 export const ActivityLibraryItemsQuerySchema = ActivityCatalogueQuerySchema.extend({
+  /** O mapa pede o andamento apenas com a primeira página, sob a mesma leitura da biblioteca. */
+  withProgress: z.literal('true').optional(),
   limit: z.coerce
     .number()
     .int()

@@ -18,7 +18,7 @@ import {
   Trophy,
 } from 'lucide-react'
 import Link from 'next/link'
-import { type MouseEvent, type ReactNode, useState } from 'react'
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { itemStatus } from '@/lib/band-tracks'
 import { type JanelaDaEtapa, janelaDaEtapa } from '@/lib/etapa'
 import { lerMapa } from '../bibliotecas/adiantado'
@@ -143,6 +143,17 @@ function AbrirEtapa({
   onFechar: () => void
 }) {
   const entry = useLearningEntry()
+  const preparar = useRef<typeof import('../bibliotecas/preparar-mapa').prepararEtapa | null>(null)
+  const comMapa = !!href && item.kind === 'library' && (item.library?.total ?? 0) > 1
+  // Na janela só se carrega o módulo. As leituras começam ao confirmar a navegação.
+  useEffect(() => {
+    if (comMapa)
+      void import('../bibliotecas/preparar-mapa')
+        .then(({ prepararEtapa }) => {
+          preparar.current = prepararEtapa
+        })
+        .catch(() => undefined)
+  }, [comMapa])
   const faixa = useFaixa() ?? 'construtor'
   const { tipo, plaquinha, frase, conta, acao } = janelaDaEtapa(item, faixa, {
     abre: href !== null,
@@ -181,12 +192,14 @@ function AbrirEtapa({
             prefetch={false}
             onNavigate={() => {
               // Só quando a criança confirma. Uma prova única pula o mapa.
-              if (item.kind === 'library' && item.library && item.library.total > 1) {
+              if (comMapa && item.library) {
                 const { libraryId, activities } = item.library
-                void import('../bibliotecas/preparar-mapa')
-                  .then(({ prepararEtapa }) => prepararEtapa(activities))
-                  .catch(() => undefined)
-                entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
+                const comAcesso = preparar.current?.(activities)
+                if (!preparar.current)
+                  void import('../bibliotecas/preparar-mapa')
+                    .then(({ prepararEtapa }) => prepararEtapa(activities))
+                    .catch(() => undefined)
+                entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal, comAcesso))
               }
             }}
           >

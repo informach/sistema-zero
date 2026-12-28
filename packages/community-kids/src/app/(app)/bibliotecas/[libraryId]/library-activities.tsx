@@ -11,14 +11,16 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import dynamic from 'next/dynamic'
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef } from 'react'
-import { adiantar, lerAcervo } from '@/components/kids/bibliotecas/adiantado'
+import { preload } from 'react-dom'
+import { adiantar, lerAcervo, lerMapa } from '@/components/kids/bibliotecas/adiantado'
 import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
-import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
+import { arquivosDaTela } from '@/components/kids/computacao/arquivos'
+import { nivelDeComputacao, ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 
 import {
@@ -76,6 +78,14 @@ export function LibraryActivities({
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
   semMapa?: ReactNode
 }) {
+  // No HTML inicial, buscar apenas os arquivos públicos da edição selecionada durante a
+  // hidratação. O quadro usa fetch com as mesmas credenciais. Na navegação interna vale o clique.
+  if (typeof window === 'undefined' && desenho?.materia === 'computacao') {
+    const nivel = nivelDeComputacao(desenho.faixa, desenho.nivel)
+    if (nivel)
+      for (const href of Object.values(arquivosDaTela(nivel).arquivos))
+        preload(href, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low' })
+  }
   // No acesso por endereço não houve o clique que antecipa a arte. A conferência do
   // acervo abaixo ainda é obrigatória, mesmo se a composição mudou desde a trilha.
   useEffect(() => {
@@ -90,18 +100,23 @@ export function LibraryActivities({
   const daBiblioteca = { libraryId, voltar: saida, final, avaliacoes }
   // Recolher as duas leituras antes de useCataloguePage. A paginação troca o sinal
   // do acervo, mas não deve interromper o histórico enquanto o mapa está aberto.
+  const combinar = !!desenho
   const primeira = useRef<Promise<Response> | undefined>(undefined)
   useEffect(() => {
     const saida = new AbortController()
-    const inicial = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
+    const inicial = trilhaId
+      ? (entry?.library(libraryId, subjectKey, saida.signal) ??
+        (combinar ? lerMapa(libraryId, saida.signal, adiantarAcesso) : undefined))
+      : undefined
+    inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
-    const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso)
+    const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso, inicial?.access)
     return () => {
       primeira.current = undefined
       liberar()
       saida.abort()
     }
-  }, [adiantarAcesso, entry, libraryId, subjectKey, trilhaId])
+  }, [adiantarAcesso, combinar, entry, libraryId, subjectKey, trilhaId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const inicial = !cursor ? primeira.current : undefined
