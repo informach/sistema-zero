@@ -90,7 +90,7 @@
     height: 21px;
     flex: none;
   }
-  .ct-painel .ct-recibos button {
+  .ct-painel :is(.ct-recibos, .ct-alvos) button {
     justify-content: space-between;
     text-align: left;
   }
@@ -144,10 +144,6 @@
     box-shadow: none;
     border-style: dashed;
     background: #edf1f9;
-  }
-  .ct-painel .ct-alvos button {
-    justify-content: space-between;
-    text-align: left;
   }
   .ct-painel .ct-alvos b {
     background: #edf2ff;
@@ -225,9 +221,6 @@
     .ct-painel .ct-alvos[data-linha="true"] button {
       flex-wrap: wrap;
       justify-content: center;
-    }
-    .ct-painel .ct-total {
-      flex-wrap: wrap;
     }
     .ct-painel .ct-total b {
       font-size: 1.15em;

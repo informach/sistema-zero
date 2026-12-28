@@ -196,6 +196,15 @@ async function conferirDestaque(page) {
       '/oficinas/aulas/amanha',
     )
     assert.equal(await cartao.getByText('Entrar na sala').count(), 0)
+  } else {
+    const abrindo = cartao.getByText('A sala está abrindo', { exact: true })
+    assert.deepEqual(
+      await abrindo.evaluate((el) => {
+        const estilo = getComputedStyle(el)
+        return [estilo.backgroundColor, estilo.color]
+      }),
+      ['rgb(215, 255, 184)', 'rgb(43, 112, 0)'],
+    )
   }
   const { width, height } = page.viewportSize()
   if (width === 320 && height === 640) {

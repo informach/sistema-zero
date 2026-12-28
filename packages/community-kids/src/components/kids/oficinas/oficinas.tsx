@@ -312,7 +312,11 @@ function EstadoDoEncontro({
   return (
     <span className={proximo ? 'kz-linha' : 'contents'}>
       {encontro.state === 'ended' && encontro.recordingPublished ? null : (
-        <Selo tipo={semVideo ? 'lembrete' : tipo} icone={semVideo ? Clock : icone}>
+        <Selo
+          className="kz-oficina-estado"
+          tipo={semVideo ? 'lembrete' : tipo}
+          icone={semVideo ? Clock : icone}
+        >
           {semVideo ? 'A gravação está chegando' : nome}
         </Selo>
       )}

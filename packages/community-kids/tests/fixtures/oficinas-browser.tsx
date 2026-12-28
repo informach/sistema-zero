@@ -15,9 +15,11 @@ import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
+import { Numeros } from '../../src/components/kids/moldura/numeros'
 import { voltarPara } from '../../src/components/kids/nav'
 import { Oficinas } from '../../src/components/kids/oficinas/oficinas'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { contaDe } from './conta-do-menu'
 import { agenda, DIA, encontro } from './oficinas-de-mentira'
 import { PaginaComMenu } from './pagina-com-menu'
 import { type CenaDoProjeto, PROJETO } from './projeto-de-mentira'
@@ -101,7 +103,10 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 const TELAS: Record<string, () => ReactNode> = {
   agenda: () => (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
-      <Oficinas viewerId={CRIANCA} />
+      <Oficinas
+        viewerId={CRIANCA}
+        numeros={<Numeros dados={contaDe(faixa).gamification} no="pagina" />}
+      />
     </KidsBand>
   ),
   // O projeto depois do encontro; `nao` é o projeto que não veio.

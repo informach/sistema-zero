@@ -1179,6 +1179,15 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 
+/* Na agenda, o verde claro indica que já dá para entrar na sala. */
+.kz-oficina-estado.kz-selo--feito {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.kz-oficina-estado.kz-selo--neutro {
+  color: var(--sz-ink);
+}
+
 /* A próxima oficina. A foto segue as alturas das pranchas, o texto pode crescer. */
 .kz-proxima-oficina {
   display: grid;
