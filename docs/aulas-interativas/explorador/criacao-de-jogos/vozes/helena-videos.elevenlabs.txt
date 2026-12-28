@@ -800,37 +800,37 @@
 
 [curious] Desse jeito, a brincadeira não acaba nunca. O que falta?
 
-[interested, animated voice] Falta combinar um final: com três estrelas, acabou! O nosso jogo também vai ter tudo isso: um personagem, uma regra e um final.
+[interested, animated voice] Falta combinar um final! Cada vez que o Dedé encosta na estrela, ganha um ponto. Com três pontos, acabou! O nosso jogo também vai ter tudo isso: um personagem, uma regra e um final.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque várias vezes no robô e descubra quando o jogo termina.
+[upbeat, encouraging voice] Toque na bandeira verde. Toque no robô. Ele anda uma casa! Espere a estrela parar. Toque no robô de novo e descubra quando o jogo termina.
 
 [long pause]
 
 [interested, animated voice] Este é o Pinta. É aqui que nasce o personagem do seu jogo!
 
-[confident, clear, unhurried voice] Deste lado ficam as ferramentas. Do outro, as cores. O meu personagem vai ser um monstrinho. Eu começo pelo corpo. Toco em Formas, o amarelo, e aparecem três: quadrado, bola e coração. Eu escolho a bola. Agora toco no meio da folha, e a bola aparece. Ela ficou pequena. Eu toco em Maior algumas vezes, e ela cresce. Grande assim, ela aparece bem no jogo!
+[confident, clear, unhurried voice] Deste lado ficam as ferramentas. Do outro, as cores. Vou fazer um gatinho redondo, o Pingo! Primeiro, o corpo. Toco em Formas, o botão roxo. Olha as opções! Quadrado, bola e coração. Eu escolho a bola. Agora, toco no meio da folha. Apareceu uma bola com a borda azul! A bola ficou pequena. Aqui do lado, toco em Maior. A cada toque, ela cresce. Grande assim, ela aparece bem no jogo!
 
 [interested, animated voice] Agora, a cor.
 
-[confident, clear, unhurried voice] Toco no Balde, o verde. Ele enche a forma de cor. Escolho o amarelo, nas cores. E toco dentro da bola. Pintou! Para o rosto, eu toco no Lápis, o azul, e escolho o preto. Com o dedo, faço um olho, outro olho e a boca.
+[confident, clear, unhurried voice] Toco no Balde, o verde. Ele enche a forma de cor. Escolho o amarelo, nas cores. E toco dentro da bola. Pintou!
 
-[reassuring, encouraging voice] Se sair torto, tem um jeito: a setinha que volta, lá em cima, desfaz.
+[interested, animated voice] Agora vem o rosto. Lá em cima, toco em Carinhas. Eu escolho Bichinho. Olha os bigodes! O rosto ficou um pouco alto. Seguro o rostinho e arrasto para o meio da bola. Pra ver o Pingo sorrir, toco em Feliz. Esse é só um teste. Toco em Pronto, aqui na janela. O rosto volta ao normal. Quando ele ganhar o jogo, vamos usar um bloco pra ele sorrir de novo!
 
 [curious] E no seu jogo, quem vai morar?
 
 [reassuring, encouraging voice] Pode ser gente, bicho ou uma invenção só sua!
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Formas, o amarelo. Escolha uma para o corpo. Pode ser a bola, como a minha, ou outra. Toque no meio da folha. Agora, toque em Maior até o corpo ficar bem grande. Para pintar, toque no Balde, o verde. Escolha uma cor. Toque dentro do corpo. Para o rosto, toque no Lápis, o azul. Escolha outra cor e desenhe com o dedo. Quando gostar, toque em Enviar meu desenho, lá em cima. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Formas, o botão roxo. Escolha uma para o corpo. Pode ser a bola, como a minha, ou outra. Toque no meio da folha. Agora, toque em Maior até o corpo ficar bem grande. Para pintar, toque no Balde, o verde. Escolha uma cor. Toque dentro do corpo. Para o rosto, toque em Carinhas, lá em cima. Escolha o rosto que você quiser. Arraste o rostinho para o lugar certo. Na janela das carinhas, toque em Pronto. Quando gostar, toque em Enviar meu desenho, lá em cima. Se quiser, conte quem você desenhou. Depois, toque em Enviar.
 
 [long pause]
 
-[pleased, lively voice] Olha quem chegou ao palco: o desenho! Aqui eu uso o meu monstrinho. No seu Estúdio, aparece o que você desenhou. Primeiro, ele precisa andar. A cada toque, uma casa.
+[pleased, lively voice] Olha quem chegou ao palco: o desenho! Aqui está o Pingo, meu gatinho. No seu Estúdio, aparece o que você desenhou. Primeiro, ele precisa andar. A cada toque, uma casa.
 
-[confident, clear, unhurried voice] Embaixo do palco, eu toco no monstrinho. Os blocos vão ser dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar no personagem. Agora, a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. A seta está para a direita, e o número é o um. É assim mesmo que eu quero. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.
+[confident, clear, unhurried voice] Embaixo do palco, eu toco no gatinho. Os blocos vão ser dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar no personagem. Agora, a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. A seta está para a direita, e o número é o um. É assim mesmo que eu quero. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.
 
 [curious] Se eu tocar nele uma vez, quantas casas ele anda?
 
-[pleased, lively voice] Uma! Para ele andar mais, é só tocar de novo.
+[pleased, lively voice] Uma! Ele encostou na estrela! Ela ficou parada porque ainda não ensinamos a estrela a fugir.
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o seu personagem, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Aperte Rodar, o botão verde. Depois, toque no seu desenho, lá no palco. Ele andou uma casa? Toque em Verificar projeto, o botão lá embaixo, do lado direito.
 
@@ -838,7 +838,7 @@
 
 [pleased, lively voice] Oi! O nosso personagem já anda com um toque. Agora vem a regra do jogo: encostou, ganhou uma estrela, e ela foge!
 
-[confident, clear, unhurried voice] Quem foge é a estrela. Então eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Encostar, o da bolinha com o quadrado. Ele espera um encontro. A primeira figura é a estrela. Na segunda, eu toco e escolho o meu monstrinho. Para o prêmio, eu abro a gaveta verde, a da estrela. Toco no Ganhar estrela, o da estrela grande. Para ela fugir, eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. E mudo o número para dois.
+[confident, clear, unhurried voice] Quem foge é a estrela. Então eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Encostar, o da bolinha com o quadrado. Ele espera um encontro. A primeira figura é a estrela. Na segunda, eu toco e escolho o meu gatinho. Para o prêmio, eu abro a gaveta verde, a da estrela. Toco no Ganhar estrela, o da estrela grande. Para ela fugir, eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. E mudo o número para dois.
 
 [curious] Ele anda uma casa a cada toque, e ela foge duas. O que vai acontecer?
 
@@ -854,13 +854,13 @@
 
 [interested, animated voice] Falta a festa do final! Isso! Com três estrelas, ele sorri, tem festa, e o jogo acaba.
 
-[confident, clear, unhurried voice] Quem vai comemorar é o monstrinho. Eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Juntar, o da estrela. Ele espera o placar chegar a um número. Eu toco no número e escolho o três. Para ele sorrir, eu abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz. Para a festa, abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Por último, a gaveta verde, a da estrela. Toco no Fim, o do troféu. Ele termina o jogo.
+[confident, clear, unhurried voice] Quem vai comemorar é o gatinho. Eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Juntar, o da estrela. Ele espera o placar chegar a um número. Eu toco no número e escolho o três. Para ele sorrir, eu abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz. Para a festa, abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Por último, a gaveta verde, a da estrela. Toco no Fim, o do troféu. Ele termina o jogo.
 
 [curious] E se o Fim ficasse em cima do Som: a gente ouviria a festa?
 
 [thoughtful] Não! O jogo terminaria antes do som. Por isso o Fim fica embaixo de todos.
 
-[confident, clear, unhurried voice] Vou apertar Rodar e tocar no monstrinho até o final.
+[confident, clear, unhurried voice] Vou apertar Rodar e tocar no gatinho até o final.
 
 [pleased, lively voice] Uma, duas, três estrelas! Fim de jogo!
 
@@ -882,7 +882,7 @@
 
 [interested, animated voice] No seu jogo, você escolhe o que melhorar: o cenário, o som da festa ou a carinha.
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça a estrela crescer quando foge. O bloco Crescer mora na gaveta roxa.
+[reassuring, encouraging voice] Se quiser um desafio extra, faça a estrela crescer quando foge. No grupo da estrela, toque no Andar. Abra a gaveta roxa e toque em Crescer. Ele fica embaixo desse Andar.
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha uma coisa para melhorar. Mude só ela. Pode ser o cenário, como eu fiz, ou outra. Aperte Rodar e jogue até o final, para testar. Funcionou? Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 

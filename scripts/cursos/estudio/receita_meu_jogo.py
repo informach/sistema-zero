@@ -1,0 +1,761 @@
+"""Meu jogo de explorador. Aula 1 (partes 1 a 3), aula 2 (4 a 6)."""
+
+import json
+import sys
+import receita_cade_passaro as P
+import receita_robo_explorador as R
+from receita_trilha import RAIZ
+from receita_cena_viva import quadro
+from arte_cena_viva import CASA
+from arte_explorador import MEDIDAS
+from relogio_da_fala import Relogio
+
+CURSO, ID = "meu-jogo-de-explorador-", "criacao-de-jogos-explorador-a08-p0"
+M = json.loads(MEDIDAS.read_text(encoding="utf8"))[CURSO[:-1]]
+R.M, R.CURSO = P.M, P.CURSO = M, CURSO
+DEDE, DEBINHA = P.DEDE, P.DEBINHA
+TEMPOS = json.loads(
+    (RAIZ / "scripts/cursos/estudio/meu-jogo-tempos.json").read_text(encoding="utf8")
+)
+
+
+FALA = "Quero ver o seu personagem!"
+VEZ = "agora é a sua vez"
+MARCA = None
+FRASE = "O nosso jogo também vai ter tudo isso: um personagem, uma regra e um final."
+AJUSTE = {}
+POS = {"meu-heroi": (0, 2), "estrela": (1, 2)}
+
+
+def relogio(n, fala=None, quem="zappy"):
+    return Relogio(
+        "meu-jogo-tempos.json",
+        n,
+        R.CENAS[ID + str(n)],
+        fala,
+        AJUSTE.get(n),
+        quem,
+        MARCA if n == 1 else None,
+        [(FRASE, "jogo", None)] if n == 1 else (),
+    )
+
+
+class Mesa(P.Mesa):
+    def montar(self, parte):
+        self.lisa()
+        self.peca("moldura", "robo-moldura", *self.p(-20, -20), self.e)
+        self.parte("base", "base-" + parte)
+        self.parte("selo", "selo-rodando")
+        self.parte("palco", "palco")
+        return self
+
+    def foco(self, arte, nome, de, ate=None):
+        if arte == "gaveta":
+            return R.Mesa.foco(self, arte, nome, round(de, 3), round(ate, 3))
+        return super().foco(arte, nome, de, ate)
+
+    def escolhe(self, quem, em, desde):
+        chave = "personagem-" + quem
+        self.foco("personagem", chave, desde, em)
+        self.toca(em, *self.centro(chave, 0.55, 0.6))
+        self.parte("arrumacao-" + quem, "arrumacao-" + quem, de=em)
+        self.marca(POS[quem], em + 0.1, em + 1.5)
+
+
+class Clipe(P.ClipePassaro):
+    def cena(self, de, ate, antes=None, elenco=("helena",)):
+        c = Mesa(self, len(self.cenas) + 1, de, ate, True, antes, elenco)
+        self.cenas.append(c)
+        return c
+
+    def fechar(self, nome):
+        if int(nome[-1]) in AJUSTE:
+            self.r["tratamentoVoz"] = AJUSTE[int(nome[-1])]
+        R.ClipeRobo.fechar(self, nome)
+        if nome.endswith("2"):
+            self.emendar(("cena-", "mao", "toque"))
+            P.salvar_json(RAIZ / f"art/aulas/receitas/{self.pasta}/{nome}.json", self.r)
+
+
+def xy(nome):
+    return M[CURSO + nome][:2]
+
+
+def pos(teste=False, pronto=False):
+    x, y, s = M[
+        ("cena-pronto-teste" if teste else "cena-pronta")
+        if pronto
+        else "cena-palco-teste"
+        if teste
+        else "cena"
+    ]
+    if pronto:
+        a, b = xy("pronto")
+        return 670 + (x - a) * 1.78, 155 + (y - b) * 1.78, s * 1.78
+    return x, y, s
+
+
+def alvo(i, teste=False, pronto=False):
+    x, y, s = pos(teste, pronto)
+    return x + CASA[0] * (i + 0.5) * s, y + 375 * s
+
+
+AJUSTE[1] = dict(
+    sha256="2b982d5715f9152f60bbcf6a7ac61b42a625a3372ea5b09a17dbaec21df1a96b",
+    tempos=[
+        [0, 0],
+        [0.21, 0.02],
+        [0.51, 0.44],
+        [0.69, 0.69],
+        [2.09, 2.10],
+        [2.26, 2.53],
+        [2.32, 2.85],
+        [2.41, 3.08],
+        [2.66, 3.58],
+        [2.89, 3.59],
+        [3.98, 3.98],
+        [40.45, 40.45],
+        [40.81, 41.02],
+        [41.45, 41.42],
+        [41.7, 41.7],
+    ],
+)
+
+
+def pronto(c, toque=None, segundo=None):
+    c.peca("palco-pronto", CURSO + "pronto", 670, 155, 1.78, seca=True)
+    x, y, s = pos(pronto=True)
+    c.peca("cena-mata", "resgate-floresta", x, y, s, seca=True)
+    for i, quem in enumerate(("robo", "estrela")):
+        u, v = x + (CASA[0] * (i + 0.5) - 55) * s, y + 321 * s
+        moves = []
+        if toque is not None:
+            if i:
+                moves = [
+                    R.mov(toque + 0.36 + j * 0.36, (u + CASA[0] * (j + 1) * s, v), 0.36)
+                    for j in range(2)
+                ]
+            else:
+                moves = [
+                    R.mov(toque, (u + CASA[0] * s, v), 0.36),
+                    R.mov(segundo, (u + 2 * CASA[0] * s, v), 0.36),
+                ]
+        c.peca(
+            "ator-" + quem,
+            "ator-" + quem,
+            u,
+            v,
+            s,
+            seca=True,
+            **(dict(mover=moves) if moves else {}),
+        )
+    if toque is not None:
+        c.peca(
+            "halo-ponto",
+            "ator-estrela",
+            670 + 501 * 1.78 - 50,
+            155 + 50 * 1.78 - 49,
+            0.91,
+            toque + 0.36,
+            seca=True,
+        )
+
+
+def parte1():
+    t = relogio(1, FALA)
+    entra, perto, promessa, chamada, sala = (
+        t.i("e o zappy", -0.09),
+        t.i("quero ver", -0.05),
+        t.i("hoje você", -0.13),
+        t.i("vamos começar", -0.06),
+        t.p("vamos começar"),
+    )
+    k = Clipe(
+        dict(
+            id="zappy",
+            x=1190,
+            y=120,
+            escala=1.1,
+            de=round(entra - 0.35, 3),
+            ate=round(promessa + 0.32, 3),
+        ),
+        dict(id=DEDE, x=1440, y=227, escala=1.07, de=round(chamada - 0.43, 3)),
+        dict(id=DEBINHA, x=458, y=256, escala=1.02, de=round(chamada - 0.43, 3)),
+    )
+    k.r["dialogos"] = [
+        dict(ator="zappy", fala=FALA, tomada=TEMPOS["zappy"]["tomada"]),
+        dict(
+            ator="helena", fala=FRASE, tomada=TEMPOS["jogo"]["tomada"], regravacao=True
+        ),
+    ]
+    k.oi(entra)
+    c = k.cena(entra, promessa, elenco=("helena", "zappy"))
+    c.plano("conjunto", "zappy", ate=perto, atores=[("helena", 640, 70, 1.3)])
+    c.plano(
+        "proximo",
+        "zappy",
+        *quadro(k, 1090, 400, 1240),
+        de=perto,
+        atores=[("helena", 640, 70, 1.3)],
+    )
+    k.gesto("helena", round(entra + 0.27, 3), "apontar-d", 1.05, "zappy")
+    k.gesto("helena", round(perto + 0.35, 3), "olhar", 1.7, "zappy")
+    c = k.cena(promessa, chamada)
+
+    c.lisa()
+    c.peca(
+        "grande-folha",
+        "pingo-folha",
+        1050,
+        255,
+        1.21,
+        promessa,
+        t.i("e fazer"),
+        seca=True,
+    )
+    c.peca("grande-bicho", "pinta-normal", 920, 180, 2.5, t.i("e fazer"), seca=True)
+    c.plano("conjunto", "helena")
+    k.gesto("helena", promessa + 0.29, "apresentar", 1.6)
+    c = k.cena(chamada, sala)
+    c.plano(
+        "medio-da-professora",
+        "helena",
+        1.97,
+        960,
+        324,
+        atores=[("helena", 960, 53, 1.16)],
+    )
+    k.gesto("helena", chamada + 0.14, "bracos-abertos", 0.61)
+    responde = t.i("falta combinar", 0.02)
+    c = k.cena(sala, responde, antes=chamada, elenco=(DEBINHA, DEDE))
+    c.peca("fundo", "resgate-patio", 0, 0, fundoIntegral=True, frente=False)
+    c.peca("plaquinha-aro", "resgate-aro", 795, 881, frente=False, bordaLivre=True)
+    fuga = t.i("aí a estrela", 0.14)
+    c.peca("plaquinha-vara", "pingo-vareta", 665, 494, 0.95, seca=True, frente=False)
+    c.peca(
+        "halo-estrela",
+        "pingo-papel",
+        584,
+        406,
+        0.87,
+        seca=True,
+        frente=False,
+        mover=[
+            R.mov(fuga, (584, 158), 0.41),
+            R.mov(fuga + 0.41, (584, 219), 0.32),
+            R.mov(fuga + 0.73, (584, 194), 0.22),
+        ],
+    )
+    k.gesto(DEBINHA, sala + 0.29, "apresentar", responde - sala + 0.13, junto=True)
+    anda = t.i("ele anda", -0.17, 1)
+    k.gesto(DEDE, anda, "passo-e-volta", 4.54, "plaquinha-aro-5")
+    k.gesto(DEDE, anda + 1.34, "apontar-e", 1.84, "halo-estrela-5")
+    k.gesto(DEDE, fuga + 0.15, "surpresa", 1.14)
+    k.gesto(DEDE, t.i("não acaba", 0.1), "pensar", 1.87)
+    k.som(fuga, "tecido", 0.38)
+    c.plano("conjunto", DEBINHA, ate=anda)
+    c.plano("proximo", DEDE, *quadro(k, 950, 510, 1780), de=anda, ate=fuga + 1.47)
+    c.plano("conjunto", DEDE, de=fuga + 1.47)
+    jogo = t.i("toque na bandeira", -0.34)
+    c = k.cena(responde, jogo)
+    c.lisa()
+    ganha = t.i("ganha um ponto")
+    tres = t.i("com três pontos")
+    for i, (a, b) in enumerate(
+        [(responde, tres), (tres, tres + 0.42), (tres + 0.42, None)]
+    ):
+        c.peca(
+            "grande-pontos" + str(i),
+            "pingo-pontos-" + str(i + 1),
+            821,
+            362,
+            1.06,
+            a,
+            b,
+            seca=True,
+        )
+    k.gesto("helena", responde + 0.32, "apresentar", 1.37)
+    k.gesto("helena", ganha - 0.28, "cara-feliz", 1.11)
+    k.gesto("helena", t.f("acabou", -0.34), "comemorar", 1.34)
+    c.plano("conjunto", "helena", ate=ganha - 0.05)
+    c.plano(
+        "proximo",
+        "grande-pontos0",
+        *quadro(k, 1265, 485, 1150),
+        de=ganha - 0.05,
+        ate=tres,
+    )
+    c.plano("conjunto", "helena", de=tres)
+    c = k.cena(jogo, None)
+    c.lisa()
+    verde = t.f("bandeira verde", -0.14)
+    toque = t.f("toque no robô", -0.08, 1)
+    segundo = t.f("toque no robô", -0.03, 2)
+    pronto(c, toque, segundo)
+    c.peca(
+        "contorno-bandeira",
+        "contorno-redondo",
+        670 + 56 * 1.78 - 84,
+        155 + 50 * 1.78 - 84,
+        1.4,
+        verde - 1.07,
+        verde,
+        seca=True,
+    )
+    for i, (em, pt) in enumerate(
+        [
+            (verde, (670 + 56 * 1.78, 155 + 50 * 1.78)),
+            (toque, alvo(0, False, True)),
+            (segundo, alvo(1, False, True)),
+        ]
+    ):
+        c.mao(
+            em - 0.61,
+            (em, pt, True, 0.5),
+            sai=em + 0.04,
+            id="mao-joga" + str(i),
+            fora=(1380, 1130),
+        )
+    c.plano("proximo", "palco-pronto", *quadro(k, 1230, 516, 1360))
+    k.r["situacoes"] = [
+        dict(acao="completar três pontos", ilustracao="grande-pontos2-6"),
+        dict(acao="tocar no robô", ilustracao="ator-robo-7"),
+    ]
+    k.fechar(ID + "1")
+
+
+# A folha se desloca quando o painel de ferramentas muda. Cada toque usa a medição da sua etapa.
+from arte_cena_viva import simples
+
+PINTA = json.loads(
+    (RAIZ / "scripts/cursos/estudio/pinta-explorador-medidas.json").read_text(
+        encoding="utf8"
+    )
+)
+
+
+AJUSTE[2] = dict(
+    sha256="44343040d1e59f5c80f655938e006020d131aeadf5f575e086bf108d4c12acda",
+    tempos=[
+        [0, 0],
+        [0.94, 1.08],
+        [1.11, 1.43],
+        [1.7, 1.7],
+        [28.32, 28.32],
+        [28.83, 28.91],
+        [28.91, 29.33],
+        [29.43, 29.43],
+        [40.87, 40.87],
+        [41.36, 41.56],
+        [41.39, 41.79],
+        [41.8, 41.86],
+        [42.15, 42.15],
+        [69.2, 69.2],
+        [69.37, 69.53],
+        [69.42, 69.9],
+        [70, 70],
+        [91.9, 91.9],
+        [92.25, 92.4],
+        [92.31, 92.85],
+        [92.87, 92.87],
+    ],
+)
+
+
+def parte2():
+    k = Clipe()
+    t = relogio(2)
+    c = k.cena(None, None)
+    c.lisa()
+    c.peca("moldura", "robo-moldura", *c.p(-20, -20), c.e)
+    c.peca("base", "pingo-base", *c.p(0, 0), c.e)
+
+    def por(nome, a, b, x=0, y=0, **kw):
+        return c.peca(
+            "cena-" + nome + str(len(c.ids)),
+            "pingo-" + nome,
+            *c.p(x, y),
+            c.e,
+            round(a, 3),
+            round(b, 3) if b else None,
+            seca=True,
+            **kw,
+        )
+
+    def marca(nome, a, b, em=None):
+        x, y, w, h = PINTA[nome]
+        chave = "contorno-" + simples(nome) + str(len(c.ids))
+        c.peca(
+            chave,
+            "pingo-olhe-" + simples(nome),
+            *c.p(x - 16, y - 16),
+            c.e,
+            round(a, 3),
+            round(b, 3) if b else None,
+            seca=True,
+        )
+        if em is not None:
+            c.toca(em, x + w * 0.54, y + h * 0.54, fica=0.07, leva=0.52)
+        return chave
+
+    cortes = []
+
+    def geral(a):
+        cortes.append((a, "H"))
+
+    def mira(q, a, b, x, y, w, em=None):
+        chave = marca(q, a, b, em)
+        cortes.append((a, chave, x, y, w))
+
+    geral(None)
+    k.gesto("helena", 0.51, "apresentar", 1.56)
+    mira("ferramentas", t.i("deste lado"), t.i("do outro"), 410, 412, 975)
+    mira("cores", t.i("do outro"), t.i("vou fazer"), 1082, 256, 658)
+    geral(t.i("vou fazer"))
+    k.gesto("helena", t.i("gatinho redondo", 0.18), "cara-feliz", 1.08)
+    for su in [False, True]:
+        abre = t.f("botão roxo", -0.13, 2 if su else 1)
+        bola = t.f("como a minha" if su else "eu escolho a bola", -0.15)
+        toca = t.f("meio da folha", -0.12, 2 if su else 1)
+        maior = t.f("maior", 0.06, 2 if su else 1)
+        balde = t.f("balde o verde", -0.22, 2 if su else 1)
+        cor = t.f("escolha uma cor" if su else "o amarelo", -0.11)
+        pintar = t.f("toque dentro do corpo" if su else "dentro da bola", -0.1)
+        rosto = t.f("toque em carinhas" if su else "toco em carinhas", -0.12)
+        gato = t.f("rosto que você quiser" if su else "escolho bichinho", -0.11)
+        move = t.i("arraste o rostinho" if su else "seguro o rostinho", 0.45)
+        feliz = t.f("em feliz", -0.12) if not su else None
+        feito = t.f("em pronto", 0.04, 2 if su else 1)
+        fim = t.i("enviar meu desenho", 0.9) if su else t.i("e no seu jogo", -0.18)
+        por("formas", abre, toca)
+        por("maior", toca, balde)
+        por("contorno", balde, fim)
+        por("amarelo", cor, fim)
+        por("tinta", pintar, fim)
+        por("sombra", rosto, feito)
+        por("redonda", rosto, gato)
+        por("estilos", gato, feito)
+        por(
+            "rosto",
+            gato,
+            feliz or feito,
+            256,
+            230,
+            mover=[R.mov(move + 0.32, c.p(256, 266), 0.84)],
+        )
+        if feliz:
+            por("sorriso", feliz, feito, 256, 265)
+        por("final", feito, fim, 407, 370)
+        x, y, w, h = PINTA["Maior"]
+        dedos = []
+        for j in range(6):
+            r = round(74.24 * 1.2**j, 1)
+            em = round(maior + (j - 1) * 0.68, 3)
+            por(
+                f"bola-{j}",
+                em if j else toca,
+                em + 0.68 if j < 5 else balde,
+                724.7 - r - 30,
+                542.4 - r - 30,
+            )
+            if j:
+                dedos.append(
+                    (
+                        em,
+                        c.p(x + w * 0.52, y + h * 0.52),
+                        True,
+                        0.42 if j == 1 else 0.21,
+                    )
+                )
+                if j != 5:
+                    dedos.append(
+                        (em + 0.35, c.p(x + w * 0.52, y + h * 0.52 + 26), False, 0.16)
+                    )
+        c.mao(
+            round(maior - 0.58, 3),
+            *dedos,
+            sai=round(maior + 2.83, 3),
+            fora=(965, 1110),
+            id="mao-maior" + str(int(su)),
+        )
+        comeca = t.i("toque em formas" if su else "toco em formas", -0.12)
+        mira("Formas", comeca, abre, 320, 361, 690, abre)
+        if su:
+            mira("Bola", abre, bola, 330, 430, 772, bola)
+        else:
+            mira("Quadrado", abre, t.i("bola e coração"), 295, 424, 721)
+            mira("Bola", t.i("bola e coração"), t.i("e coração"), 295, 424, 721)
+            mira("Coração", t.i("e coração"), t.f("coração", 0.99), 295, 424, 721)
+            mira("Bola", t.f("coração", 0.99), bola, 295, 424, 721, bola)
+        geral(bola)
+        c.toca(toca, 660, 542, fica=0.08)
+        mira("Maior", toca + 0.22, maior + 3.26, 598, 511, 931, None)
+        geral(maior + 3.26)
+        mira(
+            "Balde",
+            t.i("toque no balde" if su else "toco no balde"),
+            balde,
+            357,
+            426,
+            759,
+            balde,
+        )
+        geral(balde)
+        mira(
+            "Amarelo",
+            t.i("escolha uma cor" if su else "escolho o amarelo"),
+            cor + 0.33,
+            1088,
+            252,
+            668,
+            cor,
+        )
+        geral(cor + 0.33)
+        c.toca(pintar, 587, 543, 0.05)
+        mira(
+            "Carinhas",
+            t.i("toque em carinhas" if su else "lá em cima toco", -0.15),
+            rosto,
+            531,
+            223,
+            753,
+            rosto,
+        )
+        mira("Bichinho", rosto, gato, 738, 457, 1312, gato)
+        geral(gato)
+        mira("figura", gato + 0.18, move + 1.25, 382, 408, 825)
+        c.mao(
+            round(move - 0.58, 3),
+            (move, c.p(363, 339), False, 0.5),
+            (round(move + 1.21, 3), c.p(363, 375), False, 0.84),
+            sai=round(move + 1.3, 3),
+            fora=(1080, 1110),
+            id="mao-arrasta" + str(int(su)),
+        )
+        if feliz:
+            mira("Feliz", move + 1.25, t.i("toco em pronto"), 383, 450, 904, feliz)
+        else:
+            geral(move + 1.25)
+        mira(
+            "Pronto!",
+            t.i("toque em pronto" if su else "toco em pronto"),
+            feito,
+            1023,
+            700,
+            721,
+            feito,
+        )
+        geral(feito)
+        if not su:
+            k.gesto("helena", t.i("volta ao normal", 0.13), "cara-feliz", 1.25)
+            k.gesto("helena", t.i("e no seu jogo", 0.18), "pensar", 1.18)
+            k.gesto("helena", t.i("agora é a sua vez", 0.08), "bracos-abertos", 0.72)
+    mira("Enviar meu desenho", t.i("quando gostar"), fim, 1070, 168, 738, fim)
+    por("sombra", fim, None)
+    por("envio", fim, None)
+    troca = t.i("depois toque")
+    mira("Falar", fim, troca, 685, 466, 1045)
+    mira("Enviar", troca, None, 805, 601, 670, t.f("toque em enviar", -0.24, 2))
+    for i, (a, obj, *v) in enumerate(cortes):
+        b = cortes[i + 1][0] if i + 1 < len(cortes) else None
+        if b and a and b <= a:
+            raise ValueError((a, obj, b))
+        if obj == "H":
+            c.plano("conjunto", "helena", de=a, ate=b)
+        else:
+            x, y, w = v
+            z, cx, cy = quadro(k, *c.p(x, y), w)
+            c.plano("proximo", obj, z, min(cx, 1920 - 961 / z), cy, de=a, ate=b)
+            c.planos[-1]["compor"].append(
+                dict(ids=["helena"], ocultar=True, firme=True)
+            )
+    k.r["situacoes"] = [dict(acao="desenhar o Pingo no Pinta", ilustracao="base-1")]
+    k.fechar(ID + "2")
+
+
+TOCA = "bloco-um-0-sz-frame-cv-tocar"
+ANDA = "bloco-um-1-sz-cv-andar"
+ENCOSTA = "bloco-dois-2-sz-frame-cv-encostar"
+PINGO = "bloco-heroi-2-sz-frame-cv-encostar"
+GANHA = "bloco-dois-3-sz-cv-estrela"
+FOGE = "bloco-dois-4-sz-cv-andar"
+DUAS = "bloco-foge-4-sz-cv-andar"
+JUNTA = "bloco-tres-5-sz-frame-cv-juntar"
+TRES = "bloco-meta-5-sz-frame-cv-juntar"
+CARA = "bloco-tres-6-sz-cv-cara"
+SOM = "bloco-tres-7-sz-cv-som"
+FIM = "bloco-tres-8-sz-cv-fim"
+PILHA = [TOCA, ANDA, PINGO, GANHA, DUAS, TRES, CARA, SOM, FIM]
+PALCO = (1066, 391, 630)
+FILA = (1056, 600, 571)
+AMARELA = (321, 225, 649)
+
+
+def pega(c, nome, tipo, arte, toque, desde, ate=None, lugar=None, destaque=None):
+    x, y = xy("pega-" + nome)
+    destino = lugar or xy(arte)
+    if destaque:
+        c.foco(tipo, (x, y), desde, destaque[0])
+        c.foco(tipo, (x, y), destaque[1], toque)
+    else:
+        c.foco(tipo, (x, y), desde, toque)
+    if nome.startswith(("tres-", "quatro-", "cinco-", "sete-")):
+        # Em trajetos longos, sair pela lateral deixa o encaixe à vista.
+        c.dedo(
+            [(round(toque, 3), x + 67, y + 46, True, 0.45)],
+            round(toque + 0.04, 3),
+            id=f"mao-{len(c.ids)}",
+            entra=round(toque - 0.52, 3),
+            fora=(364, 830),
+        )
+    else:
+        c.toca(toque, x + 67, y + 46)
+    c.peca(
+        "sai-" + nome,
+        CURSO + arte,
+        *c.p(x, y),
+        c.e,
+        toque,
+        round(toque + 0.72, 3),
+        seca=True,
+        mover=[R.mov(toque + 0.04, c.p(*destino), 0.64)],
+    )
+    c.k.som(toque + 0.68, "madeira", 0.4)
+    c.peca(
+        "bloco-" + nome,
+        CURSO + arte,
+        *c.p(*destino),
+        c.e,
+        round(toque + 0.69, 3),
+        ate,
+        seca=True,
+    )
+
+
+def mostra(c, arte, x, y, de=None, ate=None):
+    c.peca(
+        "bloco-fixo" + str(len(c.ids)),
+        CURSO + arte,
+        *c.p(x, y),
+        c.e,
+        de,
+        ate,
+        seca=True,
+    )
+
+
+def palco(c, toques, foge=False, ganhou=False):
+    x, y, s = pos()
+    c.peca("cena-mata", "resgate-floresta", *c.p(x, y), s * c.e, seca=True)
+
+    def onde(col, lado=0):
+        return c.p(x + (CASA[0] * (col + 0.5) - 55 + lado * 47) * s, y + 321 * s)
+
+    estrela = 1
+    gato, brilho = [], []
+    for i, em in enumerate(toques):
+        perto = i + 1 == estrela
+        u, v = alvo(i)
+        c.toca(em, u, v, 0.035, 0.53)
+        gato.append(R.mov(em, onde(i + 1, -1 if perto else 0), 0.36))
+        if perto:
+            brilho.append(R.mov(em, onde(estrela, 1), 0.36))
+            if foge and estrela < 5:
+                gato.append(R.mov(em + 0.36, onde(i + 1), 0.36))
+                for j in range(2):
+                    estrela += 1
+                    brilho.append(R.mov(em + 0.36 * (j + 1), onde(estrela), 0.36))
+    feliz = round(toques[-1] + 0.36, 3) if ganhou else None
+    c.peca(
+        "ator-pingo",
+        "pingo-pingo",
+        *onde(0),
+        s * c.e,
+        ate=feliz,
+        seca=True,
+        **(dict(mover=gato) if gato else {}),
+    )
+    if ganhou:
+        c.peca("ator-feliz", "pingo-feliz", *onde(5, -1), s * c.e, feliz, seca=True)
+    c.peca(
+        "ator-estrela",
+        "ator-estrela",
+        *onde(1),
+        s * c.e,
+        seca=True,
+        **(dict(mover=brilho) if brilho else {}),
+    )
+
+
+def parte3():
+    k = Clipe()
+    t = relogio(3)
+    vira = t.i(VEZ, -0.08)
+    k.gesto("helena", 0.2, "apresentar", 1.2)
+    k.gesto("helena", vira + 0.19, "bracos-abertos", 1.08)
+    for sua in [False, True]:
+        vez = 2 if sua else 1
+        c = k.cena(vira if sua else None, None if sua else vira).montar("passo-1")
+        planos = [(c.de, "H")]
+        if not sua:
+            planos.extend([(t.i("o desenho"), *PALCO), (t.i("primeiro"), "H")])
+            c.marca(POS["meu-heroi"], t.i("aqui está"), t.i("primeiro"))
+        inicio = t.i("escolha o seu" if sua else "embaixo do palco", 0, 1)
+        escolhe = t.f(
+            "embaixo do palco" if sua else "eu toco no gatinho", -0.17, 2 if sua else 1
+        )
+        c.escolhe("meu-heroi", escolhe, inicio)
+        a = t.i("gaveta amarela", -0.27, vez)
+        abre = t.f("a da bandeira", -0.27, vez)
+        tocar = t.f("ao tocar", -0.09, vez)
+        c.abre("quando", abre, a, tocar, "quando-heroi")
+        pega(c, "um-0", "tocar", TOCA, tocar, abre + 0.11)
+        azul = t.i("gaveta azul", -0.32, vez)
+        abre2 = t.f("a da seta", -0.23, vez)
+        anda = t.f("toque no andar" if sua else "toco no andar", -0.06)
+        c.abre("mover", abre2, azul, anda)
+        pega(c, "um-1", "andar", ANDA, anda, abre2 + 0.09)
+        planos.extend(
+            [
+                (inicio, *FILA),
+                (a, *AMARELA),
+                (azul, 299, 211, 641),
+                (anda + 0.98, 332, 212, 529, 0.45),
+            ]
+        )
+        if not sua:
+            c.anel(371, 249, 0.75, t.i("a seta está"), t.i("e o número"))
+            c.anel(471, 249, 0.75, t.i("e o número"), t.i("é assim"))
+            c.foco("andar", ANDA, t.i("é assim"), t.i("eu aperto", -0.23))
+        desde = t.i("aperte rodar" if sua else "eu aperto", -0.19)
+        verde = t.f(
+            "botão verde" if sua else "em cima do jogo", -0.19, vez if sua else 1
+        )
+        c.roda(verde, desde)
+        toque = (
+            t.f("lá no palco", -0.13) if sua else t.p("quantas casas ele anda", 0.69)
+        )
+        palco(c, [toque])
+        c.marca(
+            POS["estrela"],
+            toque + 0.44,
+            t.i("toque em verificar" if sua else "agora é a sua vez", -0.2),
+        )
+        planos.append((desde, *PALCO))
+        if sua:
+            planos.append(c.verifica(t))
+        else:
+            planos.extend(
+                [(t.i("se eu tocar"), "H"), (t.i("quantas casas"), 946, 411, 511)]
+            )
+            k.gesto("helena", t.i("se eu tocar", 0.04), "pensar", 1.39)
+        c.corta(*planos)
+    k.r["situacoes"] = [
+        dict(acao="andar uma casa até a estrela", ilustracao="ator-pingo-1")
+    ]
+    k.fechar(ID + "3")
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1] if len(sys.argv) > 1 else "123":
+        globals()["parte" + n]()

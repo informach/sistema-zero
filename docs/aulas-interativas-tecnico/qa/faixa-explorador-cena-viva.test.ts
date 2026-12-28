@@ -629,6 +629,26 @@ describe('a conferência olha o que acontece no jogo', () => {
     ).toBe('pousa-na-estrela')
   })
 
+  test('meu jogo: uma casa por toque, duas para a fuga e festa com o personagem certo', () => {
+    const slug = 'meu-jogo-de-explorador'
+    const teste = (p: number, de: string, por: string) =>
+      falta(slug, p, trocar(gabarito(slug, p), de, por))
+    expect(teste(1, 'eu.andar("direita", 1);', 'eu.andar("direita", 2);')).toBe(
+      'um-passo-por-toque',
+    )
+    expect(teste(2, 'eu.andar("direita", 2);', 'eu.andar("direita", 1);')).toBe('foge-duas-casas')
+    expect(teste(3, 'eu.cara("feliz");', '')).toBe('fim-com-tres')
+    expect(teste(3, 'eu.som("palma");', '')).toBe('fim-com-tres')
+    expect(
+      teste(
+        3,
+        'quando: "juntar",\n      quem: "meu-heroi"',
+        'quando: "juntar",\n      quem: "pronta:estrela"',
+      ),
+    ).toBe('tres-estrelas')
+    expect(teste(4, 'eu.cara("feliz");', 'eu.cara("triste");')).toBeNull()
+  })
+
   test('meu jogo: três encontros enchem o placar e terminam o jogo', () => {
     const jogo = playCenaViva(
       projetoCenaViva('prova', 'Meu jogo', gabarito('meu-jogo-de-explorador', 3)),

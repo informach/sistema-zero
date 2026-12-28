@@ -29,14 +29,16 @@ def ajustar(palavras, pontos):
 
 
 class Relogio:
-    def __init__(self, arquivo, parte, clipe, zappy=None, ajuste=None, tomada='zappy', marcas=None):
+    def __init__(self, arquivo, parte, clipe, zappy=None, ajuste=None, tomada='zappy', marcas=None, outras=()):
         tempos = json.loads((Path(__file__).parent / arquivo).read_text(encoding='utf8'))
         self.w = [list(p) for p in tempos[str(parte)]['palavras']]
         self.fim = tempos[str(parte)]['fim']
         if ajuste:
             ajustar(self.w, ajuste.get('tempos', []))
-        if zappy:
-            i, j = self.acha(zappy)
+        # A última substituição entra primeiro para manter as âncoras da gravação original.
+        falas = [(zappy, tomada, marcas)] if zappy else []
+        for fala, tomada, marcas in sorted([*falas, *outras], key=lambda f: self.acha(f[0])[0], reverse=True):
+            i, j = self.acha(fala)
             z = tempos[tomada]
             if marcas:
                 ajustar(z['palavras'], marcas)

@@ -14,7 +14,7 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | Decola, foguete! | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-DECOLA-FOGUETE.md) em 27/12 e entregues para validação |
 | O resgate do sapo | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-RESGATE-SAPO.md) em 27/12 e entregues para validação |
 | O foguete na mesa 3D | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-FOGUETE-3D.md) e entregues para validação em 28/12 |
-| Meu jogo de explorador | 2 | A produzir |
+| Meu jogo de explorador | 2 | [Aula 1 conferida](criacao-de-jogos/producao-flat2d/REVISAO-MEU-JOGO.md) em 28/12 e entregue para validação |
 
 ## Conferência da mixagem em 27/12
 
