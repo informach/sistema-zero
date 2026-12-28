@@ -740,6 +740,13 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
       }
       expect(resources.find((r) => r.name === 'palco-gravacao')).toBeUndefined()
       expect(resources.find((r) => r.name === 'redis-multiplayer')?.type).toBe('redis')
+      const keysFor = (name: string) =>
+        Object.keys(resources.find((r) => r.name === name)?.env ?? {})
+      expect(keysFor('api-gateway')).toContain('MULTIPLAYER_SOCKET_TICKET_KEYS')
+      expect(keysFor('members')).toContain('MEMBERS_COMMERCE_DELIVERY_TOKEN')
+      expect(keysFor('funnel')).toContain('FAMILY_COMMERCE_ENABLED')
+      expect(keysFor('messaging')).not.toContain('WA_TEST_RECIPIENT')
+      expect(keysFor('admin')).not.toContain('COURSE_PUBLICATION_SOURCE_TOKEN')
       expect(resources.find((r) => r.name === 'multiplayer')?.replicas).toEqual({ 'us-west2': 2 })
       expect(Object.keys(resources.find((r) => r.name === 'institutions')?.env ?? {})).toContain(
         'ESCOLA_URL',
