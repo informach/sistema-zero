@@ -53,6 +53,7 @@ import {
 } from './checkout'
 
 type SubscribeClientProps = {
+  indicacao?: string | null
   viewerId: string
   initialPlan: FamilyPackagePlan
   initialOrderId: string | null
@@ -124,6 +125,7 @@ const PLANS: {
  * do cartão nunca é guardado). O pedido feito vai para a URL (`?pedido=`) para a tela voltar a ele.
  */
 function AccountSubscribeClient({
+  indicacao,
   viewerId,
   initialPlan,
   initialOrderId,
@@ -249,6 +251,7 @@ function AccountSubscribeClient({
       const usable = credit && isUsableCredit(credit) ? credit : null
       await send({
         idempotencyKey: crypto.randomUUID(),
+        ...(indicacao ? { indicacao } : {}),
         quoteId: quote.quoteId,
         checkoutContextId: quote.checkoutContextId,
         acceptances: acceptancesOf(quote),

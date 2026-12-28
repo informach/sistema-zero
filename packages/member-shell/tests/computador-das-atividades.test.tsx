@@ -13,8 +13,10 @@ import {
 import { Glob } from 'bun'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { faltaNoExplorador } from '../src/components/activity-library/games/explorador/falta-no-jogo'
+import { ehFaiscaFinArt } from '../src/components/activity-library/games/faisca-fin-art'
 import MesaVirtual from '../src/components/simulador'
 import { desenhoDoComputador } from '../src/components/simulador/desenhos'
+import { convitePara } from '../src/components/simulador/programas'
 import { comMaisUma, pedidoDoPasso, semAUltima } from '../src/components/simulador/registro'
 
 const raiz = resolve(import.meta.dir, '../../..')
@@ -99,7 +101,9 @@ test('toda figura pedida pelas missões tem desenho', () => {
       }
   }
   for (const { config } of rodadas()) juntar(config)
-  expect([...artes].filter((nome) => !desenhoDoComputador(nome))).toEqual([])
+  expect([...artes].filter((nome) => !desenhoDoComputador(nome) && !ehFaiscaFinArt(nome))).toEqual(
+    [],
+  )
 })
 
 test('as telas usam só as peças do design system: nenhuma classe solta, nenhuma sem visual', () => {
@@ -161,11 +165,94 @@ test('escrever conta como uma ação só, e Desfazer tira a última', () => {
 
 test('Conferir antes de começar diz por onde a missão começa', () => {
   // Sem passos, quem manda é a ordem dos programas da missão.
-  const config = { ...(rodadas()[0] as Rodada).config, steps: undefined }
-  expect(faltaNoExplorador({ ...config, apps: ['Arquivos', 'Texto'] } as FaiscaGameConfig)).toBe(
-    'Falta começar. Abra Arquivos.',
+  const config = {
+    ...(rodadas()[0] as Rodada).config,
+    band: 'construtor' as const,
+    steps: undefined,
+  }
+  const comDois = { ...config, apps: ['Arquivos', 'Texto'] } as FaiscaGameConfig
+  expect(faltaNoExplorador(comDois)).toBe('Falta começar. Abra Arquivos.')
+  expect(faltaNoExplorador({ ...comDois, band: 'faisca' } as FaiscaGameConfig)).toBe(
+    'Falta começar. Toque na Caixa.',
   )
   expect(
     faltaNoExplorador({ ...config, apps: ['Laboratório', 'Calculadora'] } as FaiscaGameConfig),
   ).toBe('Falta começar. A missão está no computador.')
+})
+
+/** A rodada com este nome, no Explorador. */
+const doExplorador = (nome: string) => {
+  const rodada = rodadas().find((r) => r.config.band === 'explorador' && r.config.title === nome)
+  if (!rodada) throw new Error(`não achei ${nome}`)
+  return rodada
+}
+
+test('o convite da mesa diz a ação e o programa, com o nome que a criança vê', () => {
+  expect(convitePara('faisca', 'Arquivos', 'Guardar o desenho')).toBe(
+    'Vamos guardar o desenho. Toque na Caixa.',
+  )
+  expect(convitePara('explorador', 'Ajustes', 'Escolher o som')).toBe(
+    'Vamos escolher o som. Abra os Ajustes.',
+  )
+})
+
+test('no Explorador, a resposta pode ser a própria página', () => {
+  const { config, solution } = doExplorador('Notícia ou anúncio?')
+  const antes = mesa(config, [])
+  for (const { title } of config.pages) expect(antes).toContain(title)
+  expect([...antes.matchAll(/kz-pagina-para-escolher/g)]).toHaveLength(config.pages.length)
+  expect(mesa(config, solution.example as Command[])).toContain('aria-pressed="true"')
+})
+
+test('a missão sem internet começa desligada e a criança consegue ligar', () => {
+  const { config } = doExplorador('Com e sem internet')
+  expect(config.offline).toBe(true)
+  expect(reproduzir(config, [])?.values.net).toBe('off')
+  expect(mesa(config, [])).toContain('Sem internet')
+  expect(reproduzir(config, [['net', 'on']])?.values.net).toBe('on')
+})
+
+test('o Explorador compara sozinho: a tela não diz a variação da temperatura', () => {
+  const { config, solution } = doExplorador('Quanto esquentou?')
+  expect(mesa(config, solution.example as Command[])).not.toContain('Variação')
+})
+
+test('o preço até 5 aparece em moedas, e o maior, em número', () => {
+  const html = mesa(doExplorador('Três lojas, uma compra').config, [])
+  // Leite e queijo da Loja azul e queijo da Loja amarela custam mais de 5.
+  expect([...html.matchAll(/kz-preco-do-pc/g)]).toHaveLength(3)
+})
+
+test('guardar o texto montado leva a frase no primeiro toque', () => {
+  const { solution } = doExplorador('Como plantar uma flor')
+  const guardar = solution.example.find(([chave]) => chave === 'salvar:pc')
+  const montada = solution.example.find(([chave]) => chave === 'rascunho:Texto')
+  expect(guardar?.[1].endsWith(montada?.[1] ?? '?')).toBe(true)
+  // O que a tela manda não depende do rascunho desenhado antes do toque.
+  const tela = readFileSync(join(TELAS, 'editores.tsx'), 'utf8')
+  expect(tela).toContain("salvar('texto', nome, frase)")
+})
+
+test('a atividade abre a rodada de digitação pedida, sem trocar de missão', () => {
+  const c: SimConfig = {
+    mechanic: 'simulador',
+    version: 1,
+    id: 'digitar',
+    title: 'Digitação',
+    goal: 'Digite a frase.',
+    help: 'Observe as teclas.',
+    band: 'construtor',
+    model: 'desktop',
+    apps: ['Digitação'],
+    files: [],
+    pages: [],
+    fields: [],
+    labels: [],
+    data: [],
+    typing: { level: 3, round: 2 },
+  }
+  const tela = mesa(c, [])
+  expect(tela).toContain('A alface está viçosa.')
+  expect(tela).not.toContain('Missões')
+  expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })

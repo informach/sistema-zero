@@ -115,7 +115,7 @@ export function MenuLateral({
   walls?: NavWalls | null
 }) {
   const { faixa } = conta
-  const { pathname, recolhido, doLadoDesde } = useMenuDaPagina()
+  const { pathname, recolhido, doLadoDesde } = useMenuDaPagina(faixa === 'faisca')
   // Um grupo aberto por vez: o da página, até a criança escolher outro. Navegar volta ao da página.
   const [escolhido, setEscolhido] = useState<string | null>()
   // biome-ignore lint/correctness/useExhaustiveDependencies: só a página nova desfaz a escolha

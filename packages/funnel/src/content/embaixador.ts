@@ -14,7 +14,7 @@ const IMG_KIDS = '/img/comunidade-dos-criadores'
 
 export const PAINEL_EMBAIXADOR = {
   seoTitle: 'Seu painel de embaixador | Sistema Zero',
-  description: 'Indique cursos do Sistema Zero Família e acompanhe seus bônus.',
+  description: 'Indique a assinatura ou um curso do Sistema Zero e acompanhe seus bônus.',
   pular: 'Ir para o conteúdo',
   topo: {
     marcaAria: 'Sistema Zero, voltar ao topo',
@@ -28,15 +28,15 @@ export const PAINEL_EMBAIXADOR = {
   },
   aviso: {
     destaque: 'Guarde esta página só para você.',
-    texto: ' Ela abre o seu painel e a sua chave Pix. Compartilhe apenas os links dos cursos.',
+    texto: ' Ela abre o seu painel e a sua chave Pix. Compartilhe apenas os links de indicação.',
   },
   cabeca: {
     etiqueta: 'Seu espaço de embaixador',
-    titulo: 'Olá, {{nome}}. Qual curso pode ajudar essa família?',
+    titulo: 'Olá, {{nome}}. Por onde essa família poderia começar?',
     /** Sem nome no cadastro: o título sem a saudação. */
-    tituloSemNome: 'Qual curso pode ajudar essa família?',
+    tituloSemNome: 'Por onde essa família poderia começar?',
     texto:
-      'Pense numa conversa que vocês já tiveram. Escolha o curso que tem a ver com ela e envie uma mensagem do seu jeito.',
+      'Pense numa conversa que vocês já tiveram. Escolha a página que mais combina com ela e envie uma mensagem do seu jeito.',
   },
   numeros: {
     pessoas: {
@@ -135,7 +135,7 @@ export const PAINEL_EMBAIXADOR = {
   },
   bonus: {
     titulo: 'Como funciona o seu bônus',
-    antes: 'Se a primeira assinatura do Sistema Zero for confirmada',
+    antes: 'Na primeira assinatura do Sistema Zero',
     semValor: 'um bônus',
     depois: '. O valor é proporcional ao pagamento do plano base. Extras não entram no cálculo.',
     regras:
@@ -475,13 +475,13 @@ export const PAINEL_DUVIDAS = {
     {
       pergunta: 'Qual link devo mandar?',
       paragrafos: [
-        'Envie a página do curso para quem quer saber mais. O link de pagamento é para quem já decidiu comprar. O endereço deste painel é privado e permite alterar sua chave Pix.',
+        'Para indicar a assinatura, escolha Sistema Zero, Família ou Kids. Os três links levam à mesma assinatura. Para um curso avulso, envie a página ou, se a pessoa já decidiu, o link de pagamento. O endereço deste painel é privado e permite alterar sua chave Pix.',
       ],
     },
     {
       pergunta: 'E se a pessoa comprar um curso pelo meu link?',
       paragrafos: [
-        'A compra confirmada registra a indicação. Oriente a pessoa a usar o mesmo e-mail quando assinar. Comprar só o curso não gera bônus. Se ela for direto à assinatura sem comprar o curso, o clique nesse link não registra a indicação.',
+        'A compra confirmada registra a indicação. Oriente a pessoa a usar o mesmo e-mail quando assinar. Comprar só o curso não gera bônus. Também é possível assinar diretamente pelo seu link, sem comprar um curso antes.',
       ],
     },
     {

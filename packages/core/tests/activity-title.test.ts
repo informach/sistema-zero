@@ -32,5 +32,6 @@ test('nome que já é só o nome fica igual', () => {
 
 test('a missão do computador perde o marcador da equipe', () => {
   expect(activityLearnerTitle('Laboratório · Compras na feira')).toBe('Compras na feira')
+  expect(activityLearnerTitle('Laboratório 1 · Compras na feira')).toBe('Compras na feira')
   expect(activityLearnerTitle('Laboratório')).toBe('Laboratório')
 })

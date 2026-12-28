@@ -79,6 +79,7 @@ import {
 
 const uuid = z.uuid()
 export const CreateFamilyOrderInputSchema = z.strictObject({
+  indicacao: FamilyAccountSubscribeOrderRequestSchema.shape.indicacao,
   accountId: uuid,
   idempotencyKey: uuid,
   quoteId: uuid,
@@ -215,6 +216,7 @@ export type FamilyOrderAttention = FamilyOrderView &
   }>
 
 export type FamilyOrderDeps = Readonly<{
+  verifyReferral?: (code: string) => Promise<boolean | null>
   store: FamilyOrderStore
   catalog: CatalogQuotes
   family: FamilyAuthority
@@ -572,6 +574,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       const { payer, recurringCard, oneTimeMethod } = input
       if (!payer) return
       const read = readOrderSnapshot(detail.order)
+      const referral = input.indicacao
+        ? { code: input.indicacao, accountId: input.accountId }
+        : undefined
       const metadata = {
         // O comprador é o adulto tanto na recorrência quanto no pagamento único do anual.
         billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE,
@@ -579,7 +584,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         familyId: detail.order.familyId,
         chargeId: charge.id,
         // Bônus do embaixador proporcional ao dinheiro elegível da base (proposta Família).
-        ...(read.ok ? familyReferralBasisMetadata(read.snapshot, charge.componentIds) : {}),
+        ...(read.ok
+          ? familyReferralBasisMetadata(read.snapshot, charge.componentIds, referral)
+          : {}),
         ...(read.ok && charge.kind === 'one_time'
           ? familyCashAllocationMetadata(read.snapshot, charge, detail.order.familyId)
           : {}),
@@ -920,9 +927,23 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
   ): Promise<FamilyOrderView> {
     const input = CreateFamilyOrderInputSchema.parse(rawInput)
     account?.assertAccount(input.accountId)
+    if (input.indicacao && (!account || shape !== 'no_coterm'))
+      throw new FamilyOrderValidationError('Indicação exclusiva da assinatura pela conta.')
     const requestHash = createHash('sha256').update(JSON.stringify(input)).digest('hex')
     const known = await deps.store.findByIdempotency(input.accountId, input.idempotencyKey, account)
     account?.assertCurrent()
+    // O hash vincula o código ao comando original. Um código de campanha, presente ou
+    // desativado não é indicação pessoal. Falha de consulta nunca vira venda sem origem.
+    if (input.indicacao) {
+      const active = await deps.verifyReferral?.(input.indicacao)
+      account?.assertCurrent()
+      if (active == null)
+        throw new OrderDependencyUnavailableError(
+          'referrals',
+          'Não foi possível conferir a indicação agora.',
+        )
+      if (!active) delete input.indicacao
+    }
     if (known) {
       if (known.requestHash !== requestHash)
         throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
@@ -1465,6 +1486,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         checkoutContextId: input.checkoutContextId,
         acceptances: input.acceptances.map(({ acceptedAt: _acceptedAt, ...item }) => item),
         courseCredit: input.courseCredit,
+        indicacao: input.indicacao,
         payer,
         payment,
       })

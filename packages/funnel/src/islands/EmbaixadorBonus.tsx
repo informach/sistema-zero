@@ -117,17 +117,22 @@ export default function EmbaixadorBonus({ token, bonus }: EmbaixadorBonusProps) 
       <div className="emb-bonus__texto">
         <h2 className="emb-h2">{T.titulo}</h2>
         <p className="emb-p">
-          A compra de um curso pelo seu link registra a indicação. {T.antes}
-          {bonus.windowDays
-            ? ' em até ' + bonus.windowDays + ' dias após a compra'
-            : ' dentro do prazo da indicação'}
-          , você pode receber {typeof bonus.amountCents === 'number' ? 'até ' : ''}
+          {T.antes} pelo seu link, você pode receber{' '}
+          {typeof bonus.amountCents === 'number' ? 'até ' : ''}
           {typeof bonus.amountCents === 'number'
             ? typeof bonus.annualAmountCents === 'number'
               ? `${formatBRLFromCents2(bonus.amountCents)} no plano mensal ou até ${formatBRLFromCents2(bonus.annualAmountCents)} no anual`
               : formatBRLFromCents2(bonus.amountCents)
             : T.semValor}
           {T.depois}
+        </p>
+        <p className="emb-p">
+          Se a pessoa comprar um curso avulso pelo seu link primeiro, ela precisa assinar com o
+          mesmo e-mail
+          {bonus.windowDays
+            ? ' em até ' + bonus.windowDays + ' dias após a compra'
+            : ' dentro do prazo da indicação'}
+          . O curso sozinho não gera bônus.
         </p>
         <p className="emb-ajuda">{T.regras}</p>
         {bonus.items.length === 50 && (

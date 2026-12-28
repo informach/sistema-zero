@@ -34,3 +34,9 @@ No Chromium, para cada projeto, as quatro telas isoladas aceitaram a ponte com e
 ### Endereços avulsos e endereços da trilha
 
 Conferir também `/bibliotecas/<id>` sem passar pela trilha. No documento privado, a página avulsa identifica a ilustração pela própria leitura do acervo com progresso, sem bloquear o quadro inicial da página. Somente uma página completa e reconhecida de Computação antecipa os recursos daquela faixa e nível. O conteúdo e as ações continuam sob a conferência da sessão no cliente. Continuam válidos os links de treino com `?jogo=NN`. A navegação cliente, a pré-busca, a sessão de suporte e o catálogo incompleto não antecipam recursos pelo documento.
+
+### Hidratação lenta
+
+Em um contexto novo, acompanhar o primeiro botão utilizável do mapa e a hora de chegada dos scripts. O módulo da tela de erro do grupo privado vem junto com a proteção da sessão. Não deve haver busca tardia desse módulo bloqueando a montagem. Não fixar o nome do arquivo, que muda a cada build.
+
+Repetir em um link avulso atrasando no navegador de teste um dos scripts iniciais em mais de cinco segundos. O documento antigo deve ser descartado. A nova consulta deve trazer o acervo e o progresso juntos (`withProgress=true`), sem ler tentativas à parte e sem iniciar uma partida. A expiração e a troca de perfil continuam impedindo o uso dos dados anteriores.

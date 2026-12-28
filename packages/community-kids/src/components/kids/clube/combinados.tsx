@@ -85,7 +85,7 @@ export function Combinados({ viewerId }: { viewerId: string }) {
           ouvir={[`${titulo}.`, ...combinados.map(({ texto }) => texto)]}
           onFechar={fechar}
           acoes={(sair) => (
-            <Botao papel="seguir" onClick={sair}>
+            <Botao papel="seguir" grande={!crianca} onClick={sair}>
               Vamos lá!
             </Botao>
           )}

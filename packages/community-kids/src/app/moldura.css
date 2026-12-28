@@ -1423,7 +1423,7 @@
 @media (width >= 64rem) {
   [data-band="faisca"]
     .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio) {
-    min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12rem));
+    min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12.375rem));
     padding: 3.25rem 2.5rem;
     gap: 1.625rem;
   }
@@ -1437,6 +1437,16 @@
     .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
     .kz-secao {
     font-size: 2.625rem;
+    line-height: 1.08;
+  }
+  [data-band="faisca"] :is(.kz-para-fazer-vazio, .kz-certificados-vazio) .kz-linha {
+    gap: 1rem;
+  }
+  [data-band="faisca"] :is(.kz-para-fazer-vazio, .kz-certificados-vazio) .kz-acoes {
+    margin-top: 0;
+  }
+  [data-band="faisca"] .kz-cabecalho > .kz-linha:has(> .kz-quadrado) {
+    gap: 1.125rem;
   }
 }
 

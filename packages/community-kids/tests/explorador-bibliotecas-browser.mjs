@@ -176,6 +176,10 @@ await runKidsComponentBrowser(
         await orientacao.click()
         const painel = jogo.getByRole('dialog', { name: 'Para o adulto' })
         await painel.waitFor()
+        // O diálogo fica visível no iframe antes que a mensagem chegue ao Kids.
+        // Medir só depois que a página também cobrir a navegação e ampliar o quadro.
+        const cobertura = page.locator('.kz-atras-da-janela')
+        await cobertura.waitFor()
         const ficha = await painel.boundingBox()
         assert.equal(Math.round(ficha.x + ficha.width), largura, onde)
         assert.equal(Math.round(ficha.y + ficha.height), altura, onde)
@@ -189,7 +193,8 @@ await runKidsComponentBrowser(
         // No meio do jogo, sair pergunta antes: a janela escurece também o menu.
         await volta.click()
         await jogo.getByRole('dialog', { name: 'Quer parar agora?' }).waitFor()
-        assert.equal(await page.locator('.kz-atras-da-janela').count(), 1)
+        await cobertura.waitFor()
+        assert.equal(await cobertura.count(), 1)
         await jogo.getByRole('button', { name: 'Parar' }).click()
         await paradaUm.waitFor()
         // A janela do adulto é do jogo e abre por cima do mapa, com a página inteira escurecida.

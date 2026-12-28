@@ -54,6 +54,9 @@
     min-width: 0;
     max-width: 100%;
   }
+  [data-band="explorador"] .kz-trilha-alto__nome > h1 {
+    line-height: 1.08;
+  }
   .kz-trilha-alto__nome > h1 {
     min-width: 0;
     font-size: calc(var(--fx-titulo) * 0.82);

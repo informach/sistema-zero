@@ -1,0 +1,41 @@
+'use client'
+
+import { treinos } from '@sistemazero/core/activity-games/simulador'
+import { DigitacaoDoPc } from '@sistemazero/ui/kids/computador'
+import { tocarNotas } from '../../lib/scene-sons'
+import { useLearningEntry } from '../learning-entry'
+import { useLearningExecution } from '../learning-execution-context'
+import { ZAPPY_SRC } from '../lesson-ui/mascot'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
+import type { Tela } from './comum'
+
+/** Só uma rodada pedida pela atividade pode gerar uma ação no registro da missão. */
+export function Digitacao({ c, s, act, faixa, janela, programa, bloqueada }: Tela) {
+  const pessoa = useLearningEntry()?.viewerId
+  const aula = useLearningExecution()
+  const perfil = pessoa ?? aula?.viewerId
+  const storage = perfil ? `sz:digitacao:1:${faixa}:${perfil}` : undefined
+  return (
+    <DigitacaoDoPc
+      key={JSON.stringify([storage, faixa, c.id, c.typing])}
+      faixa={faixa}
+      storage={storage}
+      janela={{ programa, ...janela }}
+      ativo={!!janela.emUso && !bloqueada}
+      missions={treinos[faixa]}
+      tarefa={
+        c.typing && {
+          ...c.typing,
+          concluir: (frase) => {
+            if (s.values.digitou === 'sim' || act('digitar', frase)) janela.onFechar?.()
+          },
+        }
+      }
+      imagens={ZAPPY_SRC}
+      sound={(f) => tocarNotas([{ f, em: 0, dura: 0.1, vol: 0.035, tipo: 'sine' }])}
+      ouvir={(texto) => (
+        <ZappyOuvirButton textos={[texto]} compacto textoLivre rotulo="Ouvir o que digitar" />
+      )}
+    />
+  )
+}

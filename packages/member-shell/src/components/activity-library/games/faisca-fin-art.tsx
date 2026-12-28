@@ -245,6 +245,7 @@ const ART = {
 } as const satisfies Record<string, ReactNode>
 
 export type FaiscaFinArtName = keyof typeof ART
+export const ehFaiscaFinArt = (nome: string): nome is FaiscaFinArtName => Object.hasOwn(ART, nome)
 
 export function FaiscaFinArt({
   name,

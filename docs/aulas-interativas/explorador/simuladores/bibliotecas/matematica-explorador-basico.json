@@ -1,0 +1,1557 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-explorador-basico",
+  "contentVersion": 3,
+  "library": {
+    "slug": "matematica-explorador-basico",
+    "title": "Matemática · Explorador · Básico",
+    "description": "32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada: o objeto, o desenho e o número. Dezenas, padrões, formas, barras, medidas, direções, tabelas, balança, caminhos, área, certeza, códigos, grupos, unidades, calendário e o maior número. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Floresta dos Números",
+      "invitation": "Abra a loja de figurinhas, guie o robô e descubra os pesos escondidos.",
+      "label": "Matemática · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "ex.lab.1.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Um jardim na malha",
+        "description": "Montar jardins na malha, contar linhas iguais, dobrar, repartir e medir a volta.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Contar por linhas iguais, em vez de um por um, e explicar dobro e terça parte.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Quatro por três\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Duas fileiras de alface\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O jardim quadrado\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Contem juntos os azulejos de uma parede: quantos há em cada linha? E quantas linhas?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Quatro por três. Faça um jardim de 4 quadradinhos de largura e 3 de altura. Quantos quadradinhos ele tem? → São 3 linhas de 4 quadradinhos: 4 mais 4 mais 4 dá 12.",
+          "Rodada 2: Duas fileiras de alface. Faça um canteiro de 5 quadradinhos de largura e 2 de altura. Cada quadradinho leva um pé de alface. → Duas fileiras de 5 são 10 pés de alface. É o dobro de 5.",
+          "Rodada 3: O jardim quadrado. Faça um jardim quadrado com 3 quadradinhos de largura. No quadrado, os lados são iguais. → Largura 3 e altura 3: três linhas de 3, que dão 9."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quatro por três",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça um jardim de 4 quadradinhos de largura e 3 de altura. Quantos quadradinhos ele tem?",
+                    "hints": ["Mude uma medida de cada vez e olhe o jardim crescer."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-0",
+                      "band": "explorador",
+                      "title": "Quatro por três",
+                      "goal": "Faça um jardim de 4 quadradinhos de largura e 3 de altura. Quantos quadradinhos ele tem?",
+                      "help": "Mude uma medida de cada vez e olhe o jardim crescer.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos quadradinhos?",
+                          "choices": ["7", "12", "14"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 4 quadradinhos.",
+                          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 3 quadradinhos.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra linha igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "4"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O jardim está pronto! Responda embaixo.",
+                          "tip": "Conte uma linha. Depois, veja quantas linhas iguais existem.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 6
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-0",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["4"],
+                          "hint": "A largura ainda não é a do pedido. Conte o lado deitado."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["3"],
+                          "hint": "A altura ainda não é a do pedido. Conte o lado em pé."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["12"],
+                          "hint": "Conte uma linha. Depois, veja quantas linhas iguais existem.",
+                          "when": [
+                            {
+                              "is": "7",
+                              "say": "Sete é 4 mais 3, só os dois lados. Conte os quadradinhos de dentro."
+                            },
+                            {
+                              "is": "14",
+                              "say": "Catorze é a volta do jardim. Conte os quadradinhos de dentro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["lado", "4"], ["altura", "3"], ["campo:fim", "12"]],
+                      "explanation": "São 3 linhas de 4 quadradinhos: 4 mais 4 mais 4 dá 12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "ex:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Duas fileiras de alface",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça um canteiro de 5 quadradinhos de largura e 2 de altura. Cada quadradinho leva um pé de alface.",
+                    "hints": ["Mude uma medida de cada vez e olhe o jardim crescer."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-1",
+                      "band": "explorador",
+                      "title": "Duas fileiras de alface",
+                      "goal": "Faça um canteiro de 5 quadradinhos de largura e 2 de altura. Cada quadradinho leva um pé de alface.",
+                      "help": "Mude uma medida de cada vez e olhe o jardim crescer.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos pés de alface cabem?",
+                          "choices": ["7", "10", "15"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 5 quadradinhos.",
+                          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 2 quadradinhos.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra linha igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "5"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O jardim está pronto! Responda embaixo.",
+                          "tip": "Cada fileira leva 5. Quantas fileiras o canteiro tem?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 6
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-1",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["5"],
+                          "hint": "A largura ainda não é a do pedido. Conte o lado deitado."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["2"],
+                          "hint": "A altura ainda não é a do pedido. Conte o lado em pé."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["10"],
+                          "hint": "Cada fileira leva 5. Quantas fileiras o canteiro tem?",
+                          "when": [
+                            {
+                              "is": "7",
+                              "say": "Sete é 5 mais 2. Mas cada fileira tem 5 pés. Conte as duas."
+                            },
+                            {
+                              "is": "15",
+                              "say": "Quinze são três fileiras de 5. Quantas fileiras há no canteiro?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["lado", "5"], ["altura", "2"], ["campo:fim", "10"]],
+                      "explanation": "Duas fileiras de 5 são 10 pés de alface. É o dobro de 5."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "ex:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O jardim quadrado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça um jardim quadrado com 3 quadradinhos de largura. No quadrado, os lados são iguais.",
+                    "hints": ["Mude uma medida de cada vez e olhe o jardim crescer."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-2",
+                      "band": "explorador",
+                      "title": "O jardim quadrado",
+                      "goal": "Faça um jardim quadrado com 3 quadradinhos de largura. No quadrado, os lados são iguais.",
+                      "help": "Mude uma medida de cada vez e olhe o jardim crescer.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos quadradinhos?",
+                          "choices": ["6", "9", "12"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 3 quadradinhos.",
+                          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura. Lembre: no quadrado, os lados são iguais.",
+                          "tip": "Compare o lado em pé com o lado deitado. Eles precisam ter o mesmo tamanho.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "3"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O jardim está pronto! Responda embaixo.",
+                          "tip": "Conte uma linha. Depois, conte todas as linhas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 6
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-2",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["3"],
+                          "hint": "A largura ainda não é a do pedido. Conte o lado deitado."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["3"],
+                          "hint": "A altura ainda não é a do pedido. Conte o lado em pé."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["9"],
+                          "hint": "Conte uma linha. Depois, conte todas as linhas.",
+                          "when": [
+                            {
+                              "is": "6",
+                              "say": "Seis são só duas linhas de 3. Quantas linhas o quadrado tem?"
+                            },
+                            {
+                              "is": "12",
+                              "say": "Doze são os lados somados, a volta. Conte os quadradinhos de dentro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["lado", "3"], ["altura", "3"], ["campo:fim", "9"]],
+                      "explanation": "Largura 3 e altura 3: três linhas de 3, que dão 9."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "ex:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Um jardim na malha",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Contar por linhas iguais, em vez de um por um, e explicar dobro e terça parte.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "ex.lab.1.0.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "ex.lab.1.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · O tempo da semana",
+        "description": "Contar dias da semana, comparar temperaturas e ler o tempo em uma tabela.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Contar o tempo entre dois dias e dizer quantos a mais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Os dias de chuva\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O dia mais quente\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Quanto falta para a festa?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Marquem no calendário o próximo passeio: quantos dias faltam?"],
+        "professionalGuidance": [
+          "Rodada 1: Os dias de chuva. Olhe a semana. Em quantos dias choveu? Toque em cada um. → Choveu na terça e na quinta: 2 dias de chuva.",
+          "Rodada 2: O dia mais quente. Três dias, três calores. Abra cada dia e descubra qual foi o mais quente. → No sábado, o calor chegou a 31 graus. É o maior dos três números.",
+          "Rodada 3: Quanto falta para a festa?. Hoje é terça. A festa é no sábado. Marque os dias que ainda vão passar, de quarta até sábado. → Quarta, quinta, sexta e sábado: faltam 4 dias para a festa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Os dias de chuva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Olhe a semana. Em quantos dias choveu? Toque em cada um.",
+                    "hints": ["Procure as nuvens com gotas."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-0",
+                      "band": "explorador",
+                      "title": "Os dias de chuva",
+                      "goal": "Olhe a semana. Em quantos dias choveu? Toque em cada um.",
+                      "help": "Procure as nuvens com gotas.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos dias de chuva?",
+                          "choices": ["2", "3", "5"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Marcar a chuva",
+                          "app": "Laboratório",
+                          "say": "Olhe a semana. Em quantos dias choveu? Toque em cada um.",
+                          "tip": "Procure as nuvens com gotas.",
+                          "done": [
+                            {
+                              "key": "marcou",
+                              "is": "1,3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora use os dias que você marcou e responda embaixo.",
+                          "tip": "Conte os dias que você marcou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "semana",
+                        "dias": [
+                          {
+                            "nome": "Seg",
+                            "tempo": "sol"
+                          },
+                          {
+                            "nome": "Ter",
+                            "tempo": "chuva"
+                          },
+                          {
+                            "nome": "Qua",
+                            "tempo": "sol"
+                          },
+                          {
+                            "nome": "Qui",
+                            "tempo": "chuva"
+                          },
+                          {
+                            "nome": "Sex",
+                            "tempo": "sol"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-0",
+                      "rules": [
+                        {
+                          "key": "marcou",
+                          "accept": ["1,3"],
+                          "hint": "Marque só os dias que têm gotas de chuva."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2"],
+                          "hint": "Conte os dias que você marcou.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Três são os dias de sol. Conte os dias com gotas."
+                            },
+                            {
+                              "is": "5",
+                              "say": "Cinco são todos os dias. Conte só os de chuva."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["marca", "1"], ["marca", "3"], ["campo:fim", "2"]],
+                      "explanation": "Choveu na terça e na quinta: 2 dias de chuva."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ex:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O dia mais quente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Três dias, três calores. Abra cada dia e descubra qual foi o mais quente.",
+                    "hints": ["Abra os dias, um de cada vez, e compare os números."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-1",
+                      "band": "explorador",
+                      "title": "O dia mais quente",
+                      "goal": "Três dias, três calores. Abra cada dia e descubra qual foi o mais quente.",
+                      "help": "Abra os dias, um de cada vez, e compare os números.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual foi o dia mais quente?",
+                          "choices": ["Sexta", "Sábado", "Domingo"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir os dias",
+                          "app": "Laboratório",
+                          "say": "Abra cada dia e olhe a temperatura mais alta.",
+                          "tip": "A mais alta é o maior calor do dia.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você viu todos. Responda embaixo.",
+                          "tip": "Compare só os números da mais alta: 27, 31 e 29.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Sexta",
+                            "min": 18,
+                            "max": 27
+                          },
+                          {
+                            "nome": "Sábado",
+                            "min": 20,
+                            "max": 31
+                          },
+                          {
+                            "nome": "Domingo",
+                            "min": 21,
+                            "max": 29
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-1",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sábado."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Domingo."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Sábado"],
+                          "hint": "Compare só os números da mais alta: 27, 31 e 29.",
+                          "when": [
+                            {
+                              "is": "Sexta",
+                              "say": "Na sexta, o calor chegou a 27 graus. Algum dia passou disso?"
+                            },
+                            {
+                              "is": "Domingo",
+                              "say": "Domingo teve a noite mais quente. Compare a mais alta de cada dia."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["campo:fim", "Sábado"]
+                      ],
+                      "explanation": "No sábado, o calor chegou a 31 graus. É o maior dos três números."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ex:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quanto falta para a festa?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Hoje é terça. A festa é no sábado. Marque os dias que ainda vão passar, de quarta até sábado.",
+                    "hints": ["Comece no dia depois de hoje e vá até o dia da festa."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-2",
+                      "band": "explorador",
+                      "title": "Quanto falta para a festa?",
+                      "goal": "Hoje é terça. A festa é no sábado. Marque os dias que ainda vão passar, de quarta até sábado.",
+                      "help": "Comece no dia depois de hoje e vá até o dia da festa.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos dias faltam?",
+                          "choices": ["3", "4", "5"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Marcar os dias que faltam",
+                          "app": "Laboratório",
+                          "say": "Hoje é terça. A festa é no sábado. Marque os dias que ainda vão passar, de quarta até sábado.",
+                          "tip": "Comece no dia depois de hoje e vá até o dia da festa.",
+                          "done": [
+                            {
+                              "key": "marcou",
+                              "is": "2,3,4,5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Agora use os dias que você marcou e responda embaixo.",
+                          "tip": "Conte os dias marcados. Hoje não entra na conta.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "semana",
+                        "dias": [
+                          {
+                            "nome": "Seg",
+                            "tempo": "sol"
+                          },
+                          {
+                            "nome": "Ter",
+                            "tempo": "nuvem"
+                          },
+                          {
+                            "nome": "Qua",
+                            "tempo": "sol"
+                          },
+                          {
+                            "nome": "Qui",
+                            "tempo": "chuva"
+                          },
+                          {
+                            "nome": "Sex",
+                            "tempo": "nuvem"
+                          },
+                          {
+                            "nome": "Sáb",
+                            "tempo": "sol"
+                          },
+                          {
+                            "nome": "Dom",
+                            "tempo": "sol"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-2",
+                      "rules": [
+                        {
+                          "key": "marcou",
+                          "accept": ["2,3,4,5"],
+                          "hint": "Comece na quarta e vá até sábado, sem pular nenhum dia."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["4"],
+                          "hint": "Conte os dias marcados. Hoje não entra na conta.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Falta um. O dia da festa também entra na conta."
+                            },
+                            {
+                              "is": "5",
+                              "say": "Você contou a terça, que é hoje. Comece na quarta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["marca", "2"],
+                        ["marca", "3"],
+                        ["marca", "4"],
+                        ["marca", "5"],
+                        ["campo:fim", "4"]
+                      ],
+                      "explanation": "Quarta, quinta, sexta e sábado: faltam 4 dias para a festa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ex:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "O tempo da semana",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Contar o tempo entre dois dias e dizer quantos a mais.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "ex.lab.1.0.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "ex.lab.1.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O lanche da turma",
+        "description": "Juntar as escolhas da turma, pôr na tabela e ler o gráfico de barras.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Organizar uma pesquisa pequena e responder perguntas com ela.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A vez de cada um\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Contar os lanches\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O gráfico das bebidas\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e faça uma coisa de cada vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Perguntem o lanche preferido de cada um da casa e façam uma tabela."],
+        "professionalGuidance": [
+          "Rodada 1: A vez de cada um. Dedé, Debinha e Zappy ainda não escolheram. Marque a escolha de cada um na fila certa. → Maçã 5, sorvete 4 e banana 2. A turma mais quer maçã.",
+          "Rodada 2: Contar os lanches. Conte cada lanche e ponha o número na tabela. → Maçã 5, banana 3 e sorvete 4. Com a tabela, dá para comparar sem contar de novo.",
+          "Rodada 3: O gráfico das bebidas. A turma escolheu a bebida do lanche. Veja a tabela em barras e responda. → De 3 para 8 faltam 5. No gráfico, é o pedaço que a barra do suco tem a mais."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A vez de cada um",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dedé, Debinha e Zappy ainda não escolheram. Marque a escolha de cada um na fila certa.",
+                    "hints": ["Olhe o desenho do lado do nome. Ele mostra a escolha."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-0",
+                      "band": "explorador",
+                      "title": "A vez de cada um",
+                      "goal": "Dedé, Debinha e Zappy ainda não escolheram. Marque a escolha de cada um na fila certa.",
+                      "help": "Olhe o desenho do lado do nome. Ele mostra a escolha.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual lanche a turma mais quer?",
+                          "choices": ["Maçã", "Banana", "Sorvete"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Marcar as escolhas",
+                          "app": "Laboratório",
+                          "say": "Agora é a vez de quem falta. Marque cada escolha na fila certa.",
+                          "tip": "Olhe o desenho do lado do nome. Toque na fila que tem o mesmo desenho.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Todos escolheram! Responda embaixo.",
+                          "tip": "Conte as figuras de cada fila.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "figuras",
+                        "opcoes": [
+                          {
+                            "nome": "Maçã",
+                            "art": "maca"
+                          },
+                          {
+                            "nome": "Banana",
+                            "art": "banana"
+                          },
+                          {
+                            "nome": "Sorvete",
+                            "art": "sorvete"
+                          }
+                        ],
+                        "ja": [3, 2, 3],
+                        "fila": [
+                          {
+                            "quem": "Dedé",
+                            "opcao": 0
+                          },
+                          {
+                            "quem": "Debinha",
+                            "opcao": 2
+                          },
+                          {
+                            "quem": "Zappy",
+                            "opcao": 0
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-0",
+                      "rules": [
+                        {
+                          "key": "contou",
+                          "accept": ["sim"],
+                          "hint": "Ainda falta marcar a escolha de alguém."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Maçã"],
+                          "hint": "Procure a fila com mais figuras.",
+                          "when": [
+                            {
+                              "is": "Sorvete",
+                              "say": "O sorvete chegou perto. Conte as duas filas maiores."
+                            },
+                            {
+                              "is": "Banana",
+                              "say": "A banana tem a menor fila. Procure a maior."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["voto", "0"],
+                        ["voto", "2"],
+                        ["voto", "0"],
+                        ["campo:fim", "Maçã"]
+                      ],
+                      "explanation": "Maçã 5, sorvete 4 e banana 2. A turma mais quer maçã."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ex:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Contar os lanches",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Conte cada lanche e ponha o número na tabela.",
+                    "hints": ["Toque em cada lanche contado para não contar duas vezes."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-1",
+                      "band": "explorador",
+                      "title": "Contar os lanches",
+                      "goal": "Conte cada lanche e ponha o número na tabela.",
+                      "help": "Toque em cada lanche contado para não contar duas vezes.",
+                      "apps": ["Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "De qual lanche tem menos?",
+                          "choices": ["Maçã", "Banana", "Sorvete"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Contar cada lanche",
+                          "app": "Planilha",
+                          "say": "Conte cada lanche e ponha o número na tabela.",
+                          "tip": "Conte um tipo de cada vez. Toque no mais até chegar ao número certo.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A tabela está pronta! Responda embaixo.",
+                          "tip": "Compare os três números.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Lanches",
+                        "colunas": ["Lanche", "Quantos"],
+                        "linhas": [
+                          {
+                            "nome": "Maçã",
+                            "art": "maca",
+                            "valores": [5]
+                          },
+                          {
+                            "nome": "Banana",
+                            "art": "banana",
+                            "valores": [3]
+                          },
+                          {
+                            "nome": "Sorvete",
+                            "art": "sorvete",
+                            "valores": [4]
+                          }
+                        ],
+                        "preencher": "contar",
+                        "coluna": 1,
+                        "comandos": []
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-1",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["5"],
+                          "hint": "Conte as maçãs de novo."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["3"],
+                          "hint": "Conte as bananas de novo."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["4"],
+                          "hint": "Conte os sorvetes de novo."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Banana"],
+                          "hint": "Procure o menor número da tabela.",
+                          "when": [
+                            {
+                              "is": "Maçã",
+                              "say": "A maçã tem o maior número. A pergunta é qual tem menos."
+                            },
+                            {
+                              "is": "Sorvete",
+                              "say": "Quatro é pouco, mas há um número menor na tabela."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "5"],
+                        ["cel:1", "3"],
+                        ["cel:2", "4"],
+                        ["campo:fim", "Banana"]
+                      ],
+                      "explanation": "Maçã 5, banana 3 e sorvete 4. Com a tabela, dá para comparar sem contar de novo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ex:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O gráfico das bebidas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A turma escolheu a bebida do lanche. Veja a tabela em barras e responda.",
+                    "hints": ["Cada linha é um lanche. Leia o nome e siga até o número."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-2",
+                      "band": "explorador",
+                      "title": "O gráfico das bebidas",
+                      "goal": "A turma escolheu a bebida do lanche. Veja a tabela em barras e responda.",
+                      "help": "Cada linha é um lanche. Leia o nome e siga até o número.",
+                      "apps": ["Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas crianças a mais querem suco do que leite?",
+                          "choices": ["3", "5", "8"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver em barras",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e veja a tabela virar desenho.",
+                          "tip": "O botão fica no alto da janela.",
+                          "done": [
+                            {
+                              "key": "grafico"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a tabela e o gráfico. Depois, responda embaixo.",
+                          "tip": "Olhe a barra do suco e a do leite. Quanto falta de 3 para 8?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Bebidas",
+                        "colunas": ["Bebida", "Quantos"],
+                        "linhas": [
+                          {
+                            "nome": "Suco",
+                            "valores": [8]
+                          },
+                          {
+                            "nome": "Leite",
+                            "valores": [3]
+                          },
+                          {
+                            "nome": "Água",
+                            "valores": [6]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-2",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta tocar em Gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["5"],
+                          "hint": "Olhe a barra do suco e a do leite. Quanto falta de 3 para 8?",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Três querem leite. Quanto falta para chegar ao suco?"
+                            },
+                            {
+                              "is": "8",
+                              "say": "Oito querem suco. Quantas são a mais que as do leite?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["grafico", "2"], ["campo:fim", "5"]],
+                      "explanation": "De 3 para 8 faltam 5. No gráfico, é o pedaço que a barra do suco tem a mais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ex:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.lab.1.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "O lanche da turma",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Organizar uma pesquisa pequena e responder perguntas com ela.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Falas curtas com voz, uma ação por vez e palavras prontas para tocar."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "ex.lab.1.0.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,20 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirPreferencias(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const opcoes = page.locator('.kz-jeito .kz-escolhas--linha > button')
+  assert.equal(await opcoes.count(), 2)
+  const [a, b] = await Promise.all([opcoes.first().boundingBox(), opcoes.last().boundingBox()])
+  if (page.viewportSize().width === 1440) {
+    assert.equal(a.y, b.y, 'as duas opções de Início ficam lado a lado')
+    assert.ok(Math.abs(a.width - b.width) < 1)
+  }
+  if (page.viewportSize().width <= 390) {
+    assert.ok(b.y >= a.y + a.height, 'no celular as opções ocupam uma linha cada')
+  }
+}
+
 const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
 
 const nomeInvalido = depois(mudarNome, async (p) => {
@@ -51,6 +65,20 @@ const RANKING = [
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
+  if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
+    if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
+    assert.equal(palco.height, width === 390 ? 340 : 520)
+    const botoes = page.locator('.kz-partes-do-personagem button')
+    if (width === 390 && (await botoes.count()) >= 3) {
+      const [primeiro, segundo, terceiro] = await Promise.all(
+        [0, 1, 2].map((i) => botoes.nth(i).boundingBox()),
+      )
+      assert.equal(primeiro.y, segundo.y)
+      assert.ok(terceiro.y >= primeiro.y + primeiro.height)
+    }
+    return
+  }
   if (width !== 1440 || height !== 900) return
   await page.evaluate(() => document.fonts.ready)
   const painel = page.locator('[data-montando="personagem"] .kz-montar__painel')
@@ -338,7 +366,7 @@ const DO_EXPLORADOR = [
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
   ['dias', 'ferias', 'Ferias'],
-  ['jeito', 'cheia', 'Jeito'],
+  ['jeito', 'cheia', 'Jeito', conferirPreferencias],
   ...CERTIFICADOS,
   ...RANKING,
   ...PERSONAGEM,

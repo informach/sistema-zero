@@ -219,7 +219,7 @@ export function FocusModeProvider({
       galleryNav,
       noHtml: {
         galleryNav: galeriaNoHtml,
-        navCollapsed: onFocus && (!galeriaNoHtml || collapsibleGallery),
+        navCollapsed: onFocus && !galeriaNoHtml,
       },
     }
   }, [

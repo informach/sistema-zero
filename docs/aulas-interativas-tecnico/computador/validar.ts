@@ -25,7 +25,10 @@ const diz = (onde: string, oque: string) => problemas.push(`${onde}: ${oque}`)
 /** Uma resposta como número ou como a frase que aparece na opção. */
 const mesmaResposta = (conta: number | string, resposta: string) => {
   if (typeof conta === 'string') return conta === resposta
-  const n = String(Math.round(conta * 100) / 100).replace('.', ',')
+  // O sinal de menos da tela é o tipográfico, como nos termômetros.
+  const n = String(Math.round(conta * 100) / 100)
+    .replace('.', ',')
+    .replace('-', '−')
   return (
     [n, reais(conta), `${n} graus`, `${n}%`, `${n} vezes`].includes(resposta) ||
     new RegExp(`^(R\\$ )?${n}( |$)`).test(resposta)
@@ -92,6 +95,10 @@ function rodada(input: unknown, missao: Missao, materia: number) {
 
   // Os passos: cada um só fica pronto depois do trabalho dele, e no fim estão todos feitos.
   if (!config.steps) return diz(onde, 'sem passos')
+  // Na Faísca e no Explorador o título do passo vira convite: "Vamos guardar o passarinho."
+  if (config.band === 'faisca' || config.band === 'explorador')
+    for (const { title } of config.steps)
+      if (!/^\p{L}+r( |$)/u.test(title)) diz(onde, `o passo "${title}" não começa pela ação`)
   let antes = -1
   for (let n = 0; n <= exemplo.length; n++) {
     const maquina = reproduzir(config, exemplo.slice(0, n))
@@ -113,6 +120,9 @@ function rodada(input: unknown, missao: Missao, materia: number) {
   for (const texto of textos) {
     if (/—|–/.test(texto)) diz(onde, `travessão em "${texto}"`)
     if (/\bpais\b/i.test(texto)) diz(onde, `"pais" em "${texto}"`)
+    // Dedé, Debinha e Zappy vão sem artigo: "Dedé tem 4 moedas", "o presente de Debinha".
+    if (/(^|[\s("])(o|a|do|da|no|na|ao|à|pelo|pela) (Dedé|Debinha|Zappy)\b/i.test(texto))
+      diz(onde, `nome com artigo em "${texto}"`)
     if (/ {2}|\s$|^\s/.test(texto)) diz(onde, `espaço sobrando em "${texto}"`)
   }
   for (const regra of solution.rules)

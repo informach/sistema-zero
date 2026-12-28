@@ -77,6 +77,7 @@ export function TrilhaDeAgora({ faixa, track }: { faixa: AgeBand; track: Learner
             <Botao
               papel="outro"
               grande={faixa === 'faisca'}
+              className="kz-ver-caminho"
               icone={Route}
               como={Link}
               href={caminho}

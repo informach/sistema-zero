@@ -7,6 +7,7 @@ import { painelDe } from './painel'
 export * from './busca'
 export * from './conferencia'
 export * from './contrato'
+export * from './digitacao'
 export * from './maquina'
 export * from './painel'
 
@@ -32,12 +33,13 @@ function programaDoPainel(c: SimConfig): SimConfig['apps'][number] | null {
 
 function problemaDoPainel(c: SimConfig): Falha | null {
   const p = c.panel
-  if (!p) return null
   const pergunta = c.fields.find((f) => f.inside)
   const respostas = (n: number): Falha | null =>
     pergunta && pergunta.choices.length !== n
       ? [['fields'], 'A pergunta de dentro do programa precisa de uma resposta por desenho.']
       : null
+  // Sem painel, quem responde são as páginas, lado a lado no Navegador.
+  if (!p) return respostas(c.apps.includes('Navegador') ? c.pages.length : 0)
   switch (p.tipo) {
     case 'clima':
       if (p.modo === 'faixas' && p.dias.some((d) => d.min === undefined || d.max === undefined))
@@ -92,6 +94,8 @@ export const simLogica = defineExplorador(
     configIssue(c) {
       if (new Set(c.apps).size !== c.apps.length || c.data.some((x) => !Number.isFinite(x)))
         return [['apps'], 'Revise os aplicativos.']
+      if (c.typing && !c.apps.includes('Digitação'))
+        return [['apps'], 'Inclua o aplicativo Digitação.']
       if (!c.panel) {
         if (
           c.model === 'temperatura' &&

@@ -14,23 +14,23 @@ const valor = (cents: number) =>
   })
 const passos = [
   [
-    'Escolha um curso',
-    'No Sistema Zero Família, abra Conta, entre em Indicações e ative seu painel. Escolha a formação que combina com a conversa que vocês tiveram.',
+    'Escolha por onde começar',
+    'No Sistema Zero Família, abra Conta, entre em Indicações e ative seu painel. Você pode indicar a assinatura ou um curso avulso.',
   ],
   [
     'Envie seu link',
-    'Compartilhe a página do curso. Se a pessoa já decidiu comprar, envie o link de pagamento. Cada curso avulso dá seis meses de acesso.',
+    'Apresente a assinatura pela página principal, pelo Família ou pelo Kids. Para um desafio específico, envie a página de um curso.',
   ],
   [
     'Acompanhe a indicação',
-    'A compra confirmada registra a indicação. Se a pessoa assinar depois, com o mesmo e-mail e dentro do prazo, você pode receber um bônus por Pix.',
+    'A primeira assinatura pelo seu link pode gerar um bônus por Pix. Se a pessoa comprar um curso primeiro, ela precisa assinar com o mesmo e-mail dentro do prazo indicado no painel.',
   ],
 ]
 ---
 
 <EmbaixadorLayout
   title="Indique o Sistema Zero Família | Embaixadores"
-  description="Conheça os cursos para indicar a outras famílias e saiba quando uma indicação pode gerar um bônus."
+  description="Conheça a assinatura e os cursos para indicar a outras famílias e saiba quando uma indicação pode gerar um bônus."
   canonical={new URL('/embaixadores', Astro.url).href}
 >
   <section class="emb-sec">
@@ -40,7 +40,7 @@ const passos = [
         <h1 class="emb-h1">Uma conversa entre famílias pode virar uma boa indicação.</h1>
         <p class="emb-lead">
           Uma mãe conta que desligar o videogame virou uma briga. Um pai quer saber como acolher o filho
-          diante de uma mudança de planos. Quando você conhece um curso que pode ajudar, fica mais fácil dizer
+          diante de uma mudança de planos. Outros querem incentivar os filhos a criar jogos. Indique uma página que mostre
           por onde começar.
         </p>
         <a class="emb-btn" href={conta}>
@@ -70,7 +70,7 @@ const passos = [
         ))}
       </ol>
       <p class="emb-ajuda">
-        Compartilhe apenas o link de indicação do curso. O endereço do painel é privado e dá acesso à sua
+        Compartilhe apenas seu link de indicação. O endereço do painel é privado e dá acesso à sua
         chave Pix.
       </p>
     </div>
@@ -101,7 +101,7 @@ const passos = [
         </article>
       </div>
       <p class="emb-p">
-        Os adultos podem começar por um curso ou estudar com a assinatura do Família. Ela reúne os cursos, as
+        Os adultos podem começar por um curso ou estudar com a assinatura do Sistema Zero. Ela reúne os cursos, as
         ferramentas de criação e a comunidade. O Kids também está incluído e pode entrar na rotina quando
         fizer sentido.
       </p>
