@@ -9,7 +9,7 @@ Quando o alinhamento põe uma palavra dentro da pausa, corte a tomada nas pausas
 Use em toda tomada nova: sem ele a boca fecha antes de a palavra acabar. Repetir o comando com `--soltar` aproveita o alinhamento já feito.
 """
 from pathlib import Path
-import hashlib, json, re, os, subprocess, sys, unicodedata
+import atexit, hashlib, json, re, os, shutil, subprocess, sys, unicodedata
 from solta_fala import solta
 root=Path(__file__).resolve().parents[3]
 work=root/'.cache/estudio-aulas'
@@ -35,6 +35,9 @@ folder.mkdir(exist_ok=True,parents=True)
 # Duas aulas em paralelo precisam de históricos separados, inclusive para as vozes convidadas.
 local=work/'mfa'/key[:16]
 local.mkdir(parents=True,exist_ok=True)
+# A pasta do MFA guarda só a cópia do modelo desta chamada (110 MB): sai junto com ela, mesmo na falha.
+# O resultado que se reaproveita fica em work/NOME/CHAVE.
+atexit.register(shutil.rmtree,local,ignore_errors=True)
 os.environ.update(MFA_ROOT_DIR=str(local),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUTF8='1')
 result=folder/'aligned.json'
 # Soltar a fala é uma conta sobre o alinhamento: o que já foi alinhado não roda de novo.
