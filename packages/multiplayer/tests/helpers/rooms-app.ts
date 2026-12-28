@@ -8,6 +8,7 @@ import {
   parseMultiplayerManifest,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import type { KeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import {
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
@@ -218,9 +219,10 @@ export interface RoomsHarness {
    * MP-59: o anel da borda que leva os jogadores deste ajudante (`MULTIPLAYER_SOCKET_TICKET_KEYS`).
    * Ausente, a borda é a de sempre (só o `internalToken`) e o bilhete não é conferido aqui. Com
    * ele, `Player.connect` faz o que a borda faz: confere o bilhete com este anel (recusa lança) e
-   * assina a prova com a primeira chave.
+   * assina a prova com a primeira chave. Sempre o anel lido (`parseKeyRing`): um texto cru seria
+   * tomado pelo token interno.
    */
-  gatewayKeys?: TicketKeys
+  gatewayKeys?: KeyRing
   dispose(): Promise<void>
 }
 

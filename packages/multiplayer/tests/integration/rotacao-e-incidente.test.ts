@@ -31,6 +31,7 @@ import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import { key, publicationRequest } from '../helpers/room-service'
 import {
   gatewayProofHeaders,
+  INTERNAL_TOKEN,
   manifestFor,
   Player,
   post,
@@ -262,6 +263,12 @@ dbTest(
 /** MP-59: as chaves do anel do bilhete (32 bytes cada, só de teste). */
 const K1 = `k1:${Buffer.alloc(32, 11).toString('base64')}`
 const K2 = `k2:${Buffer.alloc(32, 22).toString('base64')}`
+/** O anel da borda como ela o lê (`MULTIPLAYER_SOCKET_TICKET_KEYS`); texto cru seria o token. */
+function gatewayRing(raw: string) {
+  const ring = parseKeyRing(raw, INTERNAL_TOKEN)
+  if (!ring) throw new Error('anel de teste')
+  return ring
+}
 
 /** O processo sai sem fechar a sala e o relógio passa da posse: a próxima réplica retoma. */
 async function replaceProcess(
@@ -307,9 +314,9 @@ dbTest(
     cleanups.push(async () => {
       if (!aStopped) await a.dispose()
     })
-    a.gatewayKeys = K1
+    a.gatewayKeys = gatewayRing(K1)
     const { roomId, host, two } = await openAndPlay(a)
-    a.gatewayKeys = `${K1},${K2}`
+    a.gatewayKeys = gatewayRing(`${K1},${K2}`)
     const three = await new Player(a).join(roomId, 1)
     expect(three.slot).not.toBeNull()
 
@@ -330,9 +337,9 @@ dbTest(
       if (!bStopped) await b.dispose()
     })
     await untilResumed(rig, roomId, 2)
-    b.gatewayKeys = `${K1},${K2}`
+    b.gatewayKeys = gatewayRing(`${K1},${K2}`)
     const host2 = await new Player(b, host.actor).join(roomId, 2)
-    b.gatewayKeys = `${K2},${K1}`
+    b.gatewayKeys = gatewayRing(`${K2},${K1}`)
     const two2 = await new Player(b, two.actor).join(roomId, 2)
     expect([host2.slot, two2.slot]).toEqual([host.slot, two.slot])
     let seen = host2.snapshots.length
@@ -349,9 +356,9 @@ dbTest(
     })
     cleanups.push(() => c.dispose())
     await untilResumed(rig, roomId, 3)
-    c.gatewayKeys = `${K2},${K1}`
+    c.gatewayKeys = gatewayRing(`${K2},${K1}`)
     const host3 = await new Player(c, host.actor).join(roomId, 3)
-    c.gatewayKeys = K2
+    c.gatewayKeys = gatewayRing(K2)
     const two3 = await new Player(c, two.actor).join(roomId, 3)
     seen = host3.snapshots.length
     await until(() => host3.snapshots.length > seen + 3, 'a partida anda no passo 3')

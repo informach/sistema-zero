@@ -29,6 +29,8 @@ const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
   // MP-45: quem pediu cancela; quem tem lugar vê os lugares.
   ['POST', `/v1/admissions/${ID}/cancel`],
   ['GET', `/v1/rooms/${ID}/roster`],
+  // MP-63: como a sala acabou (a tela de fim).
+  ['GET', `/v1/rooms/${ID}/outcome`],
   // 5.3b: o responsável da criança de outra família.
   ['GET', `/v1/guardian/children/${ID}/admissions`],
   ['GET', `/v1/guardian/children/${ID}/trusted-links`],
