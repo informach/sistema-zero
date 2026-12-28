@@ -854,7 +854,8 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
   features.add(PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE)
   features.add(PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE)
   const f = await fixture('staging', [...features])
-  const { beforePolicySha256, ...requested } = entry
+  const { beforePolicySha256, schoolOrigin, ...requested } = entry
+  expect(schoolOrigin).toBe('https://escola-staging.up.railway.app')
   const descriptor = JSON.parse(
     await readFile(join(root, 'scripts/release/objectives-python-staging.json'), 'utf8'),
   )
@@ -864,7 +865,7 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
     target: {
       ...f.input.target,
       runtimeOrigin: baseline.previewOrigin,
-      parentOrigins: baseline.worker.parentOrigins,
+      parentOrigins: [...baseline.worker.parentOrigins, schoolOrigin],
     },
     release: {
       profileId: 'python-browser',
@@ -874,6 +875,7 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
     baseline,
   })
   const { worker, members, hosts } = plan.configuration
+  expect(worker.parentOrigins).toEqual([...baseline.worker.parentOrigins, schoolOrigin])
   expect(worker.deployments).toHaveLength(baseline.worker.deployments.length + 1)
   expect(worker.deployments.filter(({ status }) => status === 'active')).toEqual([
     { status: 'active', deployment: plan.deployment },
