@@ -25,6 +25,39 @@ const robo = (passos, foguete = [4, 2]) =>
 const PALMA = 'eu.som("palma");'
 
 const CURSOS = {
+  'meu-jogo-de-explorador': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'do-seu-jeito'],
+    segunda: ['passo-2', 'passo-3', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Jeito', 'Som', 'Cena'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { quem: 'meu-heroi' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'um-0', foto: 'Quando-heroi' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'um-1' },
+        { reabrir: 'passo-2', etapa: 1 },
+        { quem: 'estrela' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_encostar', nome: 'dois-2', foto: 'Quando-estrela' },
+        { menu: 'heroi', bloco: 'sz_frame_cv_encostar', campo: 1, escolhe: 9, nome: 'heroi-2' },
+        { gaveta: 'Cena', bloco: 'sz_cv_estrela', nome: 'dois-3' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'dois-4' },
+        { menu: 'casas', bloco: 'sz_cv_andar', campo: 1, escolhe: 1, nome: 'foge-4' },
+        { quem: 'meu-heroi' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_juntar', nome: 'tres-5' },
+        { menu: 'meta', bloco: 'sz_frame_cv_juntar', campo: 1, escolhe: 2, nome: 'meta-5' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_cara', nome: 'tres-6' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'tres-7' },
+        { gaveta: 'Cena', bloco: 'sz_cv_fim', nome: 'tres-8' },
+        { reabrir: 'do-seu-jeito', etapa: 3 },
+        { quem: 'praia' },
+        { bloco: 'sz_cv_andar', selecionar: true },
+        { gaveta: 'Jeito', bloco: 'sz_cv_tamanho', nome: 'extra-9', foto: 'Jeito-extra' },
+      ],
+    },
+  },
   'o-foguete-na-mesa-3d': {
     pronto: 'conheca-o-jogo',
     partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
@@ -396,6 +429,21 @@ const navegador = await chromium.launch()
 async function pagina(busca, projeto = true) {
   const p = await navegador.newPage({ viewport: TELA, hasTouch: true })
   p.setDefaultTimeout(12000)
+  if (projeto && busca.curso === 'meu-jogo-de-explorador') {
+    // No ensaio local a criança ainda não enviou nada. Use o exemplo da Helena no mesmo espaço.
+    const heroi = readFileSync('art/aulas/estudio/explorador-cv-pinta-normal.svg', 'utf8')
+    await p.route('**/art-slots', (r) => r.fulfill({ json: { slots: [] } }))
+    await p.route(/\/(aula\.json\?|api\/members\/lessons\/.*\/studio-context)/, async (r) => {
+      const response = await r.fetch()
+      const json = await response.json()
+      const projeto =
+        json.configuration?.initialProject ??
+        json.blocks?.find((b) => b.key === 'projeto')?.content.initialProject
+      const vaga = projeto?.assets?.find((a) => a.name === 'meu-heroi')
+      if (vaga) vaga.dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(heroi)
+      await r.fulfill({ response, json })
+    })
+  }
   await p.goto(`${base}/?${new URLSearchParams(busca)}`, { timeout: 60000 })
   const pronta = projeto ? p.getByRole('treeitem').first() : p.locator('iframe').first()
   await pronta.waitFor({ timeout: 60000 })
@@ -416,7 +464,13 @@ async function pagina(busca, projeto = true) {
   })
   return p
 }
-const ler = (p, o) => p.evaluate(desenhar, o)
+const ler = (p, o) => {
+  if (p.url().includes('curso=meu-jogo-de-explorador')) {
+    const figura = readFileSync('art/aulas/estudio/explorador-cv-pinta-normal.svg', 'utf8')
+    o.original = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(figura)
+  }
+  return p.evaluate(desenhar, o)
+}
 const quadro = (p) =>
   p.frames().find((f) => f !== p.mainFrame() && f.url() !== 'about:blank') ?? p.frames().at(-1)
 const parar = async (p) => {
@@ -627,7 +681,8 @@ async function porToques(curso, { parte, passos }) {
   pecas.cena = await lugar(quadro(p).locator('.sz-palco__cena'))
   await parar(p)
   async function medirGrupos(nome) {
-    if (!['o-resgate-do-sapo', 'o-foguete-na-mesa-3d'].includes(curso)) return
+    if (!['o-resgate-do-sapo', 'o-foguete-na-mesa-3d', 'meu-jogo-de-explorador'].includes(curso))
+      return
     // A mesa acompanha o bloco inserido. Na retomada os grupos podem vir numa coluna só.
     for (const [i, b] of (
       await p.locator(MESA + ' g.blocklyDraggable:not(.blocklyFlyout *)').all()
@@ -729,6 +784,7 @@ async function porToques(curso, { parte, passos }) {
       pecas[`numero-${passo.medir}`] = await lugar(volta.locator('.blocklyDropdownField').first())
     }
     if (
+      curso === 'meu-jogo-de-explorador' ||
       curso === 'o-foguete-na-mesa-3d' ||
       passo.nome.endsWith('-6') ||
       Number(passo.nome.split('-').at(-1)) > 6

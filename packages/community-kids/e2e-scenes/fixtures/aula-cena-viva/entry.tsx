@@ -32,6 +32,9 @@ createRoot(raiz).render(
                 <LessonPlayer
                   course={{ ...course, title: aula.title }}
                   lesson={aula}
+                  lessonDraftsEnabled={
+                    new URLSearchParams(location.search).get('parte') === 'desenhar'
+                  }
                   nextLessonHref={null}
                   viewerWatermark={null}
                   viewerId={PERFIL}
