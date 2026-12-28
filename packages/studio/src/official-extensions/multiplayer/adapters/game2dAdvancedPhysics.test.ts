@@ -8,6 +8,12 @@ import { createLocalRoom } from '../simulator/controller'
 import type { LocalRoomController } from '../simulator/types'
 import { ADVANCED_LAYOUT, compileAdvancedRules } from './__fixtures__/game2dAdvanced/rules'
 import {
+  CAMPAIGN_FORM_FIELD,
+  CAMPAIGN_RETURN_X,
+  CAMPAIGN_RETURN_Y,
+  CAMPAIGN_SHIELD_FIELD,
+} from './game2dAdvancedCampaignIds'
+import {
   CAMPAIGN_FIXED_HZ,
   CAMPAIGN_KERNEL_DIFFERENCES,
   CAMPAIGN_TERMINAL_FALL_PX,
@@ -89,6 +95,40 @@ describe('física da campanha mapeada para o kernel', () => {
     expect(constant('JUMP_CUT')).toBe(CAMPAIGN_PHYSICS.corteDoPulo / px)
     expect(constant('BUFFER')).toBe(CAMPAIGN_PHYSICS.buffer)
     expect(constant('COYOTE')).toBe(CAMPAIGN_PHYSICS.coiote)
+  })
+
+  test('os números e os campos dos inimigos no kernel são os da campanha e os do compilador', () => {
+    // MP-35, parte 2: a pisada, o quique, a queda dos inimigos, o casco chutado, a graça do chute e
+    // o pisca do dano não vêm das regras; o `tiles2d.rs` os tem em células (px / 16) e ticks.
+    const source = readFileSync(
+      new URL('../../../../../multiplayer-sim/native/src/tiles2d.rs', import.meta.url),
+      'utf8',
+    )
+    const constant = (name: string) => {
+      const match = new RegExp(`pub const ${name}: f64 = ([^;]+);`).exec(source)
+      if (!match) throw new Error(`o tiles2d.rs não declara ${name}`)
+      const [left, right] = match[1]!.split('/').map((part) => Number(part.trim()))
+      return right === undefined ? left! : left! / right
+    }
+    const text = (name: string) => {
+      const match = new RegExp(`pub const ${name}: &str = "([^"]+)";`).exec(source)
+      if (!match) throw new Error(`o tiles2d.rs não declara ${name}`)
+      return match[1]
+    }
+    const px = GAME_2D_ADVANCED_PIXELS_PER_UNIT
+    expect(constant('STOMP_WINDOW')).toBe(CAMPAIGN_PHYSICS.janelaDaPisada / px)
+    expect(constant('STOMP_BOUNCE')).toBe(CAMPAIGN_PHYSICS.quiqueDaPisada / px)
+    expect(constant('ENEMY_GRAVITY')).toBe(CAMPAIGN_PHYSICS.gravidade / px)
+    expect(constant('KICKED_SHELL')).toBe(CAMPAIGN_PHYSICS.cascoChutado / px)
+    expect(constant('KICK_GRACE')).toBe(CAMPAIGN_PHYSICS.gracaDoChute)
+    // O pisca é contado em ticks do kernel (30 por segundo), como o `protegido-ate` das regras.
+    expect(constant('HURT_SHIELD_TICKS')).toBe(Math.round(CAMPAIGN_PHYSICS.piscaAoLevarDano * 30))
+    // A campanha tira quem passa 2 tiles abaixo do fundo da fase; o fundo fica no y = 0.
+    expect(constant('FALL_LINE')).toBe(-32 / px)
+    expect(text('FIELD_RETURN_X')).toBe(CAMPAIGN_RETURN_X)
+    expect(text('FIELD_RETURN_Y')).toBe(CAMPAIGN_RETURN_Y)
+    expect(text('FIELD_FORM')).toBe(CAMPAIGN_FORM_FIELD)
+    expect(text('FIELD_SHIELD')).toBe(CAMPAIGN_SHIELD_FIELD)
   })
 
   test('no kernel qualificado, o pulo e o andar têm as medidas da campanha', async () => {

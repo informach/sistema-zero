@@ -1,8 +1,9 @@
 /**
- * MP-37: o cenário do Molda (`loadScene`/`sceneStart`) no Jogo 3D Avançado ainda não entra na
- * partida (o kernel não tem o terreno do Molda, lote D do passo 3). A recusa vem antes de abrir as
- * telas, com a frase própria, e o projeto continua como está. O mesmo motor sem o cenário segue
- * para a preparação normal.
+ * O cenário do Molda (`loadScene`/`sceneStart`) na prévia Multiplayer do Jogo 3D Avançado. No lote D
+ * (passo 3) ele era recusado antes das telas; desde a MP-37 (28/12/2026) a colisão do cenário está
+ * no kernel e o documento da partida leva o módulo das cenas: o runtime completo (o da criança que
+ * usa o cenário) segue para a preparação normal, como o mesmo motor sem o cenário. A frase própria
+ * fica só para um runtime que não é nenhuma das variantes aceitas.
  */
 import { expect, test } from 'bun:test'
 import { authoringFixture } from '../../../../../multiplayer-client/tests/support/authoring-fixture'
@@ -42,15 +43,18 @@ async function prepare(js: string) {
   }
 }
 
-test('o cenário do Molda na partida é recusado antes das telas, com a frase própria', async () => {
-  expect(GAME_KIT_3D_PREVIEW_ENGINE.sceneRefusal).toContain('cenário do Molda')
+test('MP-37: o cenário do Molda segue para a preparação normal, sem a recusa antes das telas', async () => {
+  const withoutScene = await prepare('SZGameKit3D.nextLevel();')
+  // Sem o cenário, o motor não cai na recusa (as regras 2D do exemplo param depois).
+  expect(withoutScene).not.toBeNull()
+  expect(withoutScene).not.toBe(GAME_KIT_3D_PREVIEW_ENGINE.sceneRefusal)
+  // Com o cenário, o mesmo caminho: para no mesmo ponto que o motor sem o cenário.
   for (const js of [
     'SZGameKit3D.loadScene("ilha");',
     'SZGameKit3D.onEnterState("jogando", function () { SZGameKit3D.loadScene("ilha"); });',
   ])
-    expect(await prepare(js)).toBe(GAME_KIT_3D_PREVIEW_ENGINE.sceneRefusal)
-  // Sem o cenário, o motor não cai na recusa do Molda (as regras 2D do exemplo param depois).
-  expect(await prepare('SZGameKit3D.nextLevel();')).not.toBe(
-    GAME_KIT_3D_PREVIEW_ENGINE.sceneRefusal,
-  )
+    expect(await prepare(js)).toBe(withoutScene)
+  // A frase própria não fala mais do cenário: ela é de um runtime fora das variantes aceitas.
+  expect(GAME_KIT_3D_PREVIEW_ENGINE.sceneRefusal).not.toContain('cenário do Molda')
+  expect(GAME_KIT_3D_PREVIEW_ENGINE.sceneRefusal).toContain('Seu projeto foi preservado.')
 })

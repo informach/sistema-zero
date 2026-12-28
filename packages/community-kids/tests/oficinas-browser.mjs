@@ -112,6 +112,55 @@ async function girarNaChamada(page) {
     await barraNoLugar(page)
   }
 }
+// A professora avança, o título fica livre e o aviso acompanha quem rolou até a atividade.
+async function trocarParte(page) {
+  await page.evaluate(() => history.replaceState(null, '', '#placar'))
+  const parte = page.locator('.kz-sala__parte')
+  await esperar('A turma está na parte 3 de 4')(page)
+  const aviso = page.locator('.sz-lesson-live-notice:not(:empty)')
+  await aviso.waitFor({ state: 'attached' })
+  await page
+    .locator('.kz-sala__barra')
+    .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+  // A rolagem pode atualizar o observador antes de o navegador pintar o destaque.
+  // Confira as duas indicações no mesmo quadro, enquanto o aviso ainda tem texto.
+  await page.waitForFunction(
+    () => {
+      const atual = document.querySelector('.kz-sala__parte[data-parte-visivel]')
+      const mensagem = document.querySelector('.sz-lesson-live-notice:not(:empty)')
+      return (
+        atual &&
+        mensagem &&
+        getComputedStyle(mensagem).display === 'none' &&
+        getComputedStyle(atual).backgroundColor !== 'rgba(0, 0, 0, 0)'
+      )
+    },
+    undefined,
+    { timeout: 1000 },
+  )
+  assert.equal(await aviso.isVisible(), false, 'aviso duplicado sobre o título')
+  assert.notEqual(
+    await parte.evaluate((el) => getComputedStyle(el).backgroundColor),
+    'rgba(0, 0, 0, 0)',
+    'a parte atual ficou sem destaque',
+  )
+  // Dá altura para rolar mesmo com a atividade curta da prova.
+  const espaco = await page.addStyleTag({ content: '.kz-sala__corpo { min-height: 150vh }' })
+  try {
+    await page
+      .locator('.kz-sala__corpo')
+      .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    await aviso.waitFor({ state: 'visible', timeout: 2500 })
+    assert.equal(await aviso.innerText(), 'A turma está na parte 3')
+  } finally {
+    await page
+      .locator('.kz-sala__barra')
+      .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    await espaco.evaluate((el) => el.remove())
+  }
+  await page.locator('[data-parte-visivel]').waitFor()
+  await barraNoLugar(page)
+}
 async function videosNoLugar(page) {
   const antes = page.viewportSize()
   await page.waitForFunction(() => {
@@ -389,6 +438,7 @@ const ROTEIRO = [
     },
   ],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
+  ['sala', 'aberta', 'OficinaTrocaDeParte', depois(entrar, trocarParte)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
     'sala',

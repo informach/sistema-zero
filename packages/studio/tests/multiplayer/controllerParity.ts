@@ -31,6 +31,12 @@
  *
  * O corte, o buffer, o correr, a água e a escada são do resolvedor do kernel desde a MP-35 (peças
  * da campanha, 27/12/2026): o roteiro usa todos.
+ *
+ * Os inimigos (MP-35, parte 2, 28/12/2026) têm os trechos próprios (`ENEMY_PARITY_SEGMENTS`, na
+ * fase dos inimigos): além do herói, o canto de CADA inimigo é medido a cada tick, com a mesma
+ * tolerância de 1 px, e ele tem de sair da fase (pisado, derrotado ou caído) no mesmo tick nas duas
+ * pontas. Os trechos ficam antes das cinco vidas da campanha acabarem: na partida não há vidas, e o
+ * fim de jogo da campanha pararia o mundo dela.
  */
 import type { MultiplayerMode, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '../../../multiplayer-sim/src/session'
@@ -42,7 +48,10 @@ import {
   CAMPAIGN_MOVE_ACTION,
   withCampaignStages,
 } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedCampaign'
-import { CAMPAIGN_PLATFORM_DEFINITION } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedCampaignIds'
+import {
+  CAMPAIGN_ENEMY_DEFINITIONS,
+  CAMPAIGN_PLATFORM_DEFINITION,
+} from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedCampaignIds'
 import {
   CAMPAIGN_SIZES_PX,
   GAME_2D_ADVANCED_PIXELS_PER_UNIT,
@@ -107,6 +116,42 @@ export const PIECES_STAGE: GameKitCampaignStage = (() => {
   return { ...PARITY_STAGE, id: 'pecas', width, height: tiles.length, tiles }
 })()
 
+/**
+ * A fase dos inimigos (48 × 12, MP-35, parte 2): chão corrido na linha 11 com um buraco nas colunas
+ * 36 a 39; paredes de três tiles nas colunas 0 e 47 (linhas 8 a 10); um patamar solto nas colunas
+ * 18 a 23, linha 7.
+ */
+export const ENEMIES_STAGE: GameKitCampaignStage = (() => {
+  const width = 48
+  const tiles: string[] = []
+  for (let row = 0; row < 12; row++) {
+    let line = ''
+    for (let column = 0; column < width; column++) {
+      const floor = row === 11 && (column < 36 || column > 39)
+      const wall = (column === 0 || column === 47) && row >= 8 && row <= 10
+      const ledge = row === 7 && column >= 18 && column <= 23
+      line += floor || wall || ledge ? '#' : '.'
+    }
+    tiles.push(line)
+  }
+  return { ...PARITY_STAGE, id: 'inimigos', width, height: tiles.length, tiles }
+})()
+
+/** Os inimigos da campanha que o kernel anda (MP-35, parte 2). */
+type EnemyKind = keyof typeof CAMPAIGN_ENEMY_DEFINITIONS
+const ENEMY_KINDS: ReadonlySet<string> = new Set(Object.keys(CAMPAIGN_ENEMY_DEFINITIONS))
+const ENEMY_DEFINITION_IDS: ReadonlySet<string> = new Set(Object.values(CAMPAIGN_ENEMY_DEFINITIONS))
+
+/** Um inimigo, o poder ou a saída do trecho, em tiles (canto superior esquerdo), como no bloco. */
+export interface ParityEntity {
+  readonly kind: EnemyKind | 'powerup' | 'exit'
+  readonly id: string
+  readonly x: number
+  readonly y: number
+  readonly variant?: string
+  readonly props?: Readonly<Record<string, number | boolean>>
+}
+
 interface Step {
   readonly x: -1 | 0 | 1
   /** Cima (1) ou baixo (-1): nadar e subir a escada. */
@@ -127,9 +172,14 @@ export interface ParitySegment {
    * `carona`: o herói em cima da plataforma móvel, medido em relação a ela. Os três tipos têm de
    * ficar a 1 px em todo tick; o tipo só separa as linhas do recibo.
    */
-  readonly kind: 'controle' | 'contato' | 'carona' | 'peca'
-  /** A fase do trecho: a do roteiro (padrão) ou a das peças. */
-  readonly stage?: 'pecas'
+  readonly kind: 'controle' | 'contato' | 'carona' | 'peca' | 'inimigo'
+  /** A fase do trecho: a do roteiro (padrão), a das peças ou a dos inimigos. */
+  readonly stage?: 'pecas' | 'inimigos'
+  /**
+   * Os inimigos do trecho (e o poder ou a saída que pede o guardião): cada inimigo também é
+   * medido a cada tick (o canto dele, e se ainda está na fase nas duas pontas).
+   */
+  readonly entities?: readonly ParityEntity[]
   /** O herói da fase, em tiles (canto superior esquerdo), como no bloco de fase. */
   readonly hero: readonly [number, number]
   /** A plataforma móvel do trecho, em tiles (canto superior esquerdo), com os campos do bloco. */
@@ -285,6 +335,136 @@ export const PARITY_SEGMENTS: readonly ParitySegment[] = [
   },
 ]
 
+/** O pé de quem está em pé no chão da fase dos inimigos (linha 11), em tiles: herói e inimigo. */
+const HERO_ON_FLOOR = 10 + 1 / 16
+const ENEMY_ON_FLOOR = 10 + 2 / 16
+
+/**
+ * Os trechos dos inimigos (MP-35, parte 2), na fase dos inimigos: a pisada (o quique sai no passo
+ * em que o pé encosta), o dano de lado (o herói pequeno volta ao começo), o com espinhos (machuca
+ * até na pisada), o casco (pisado recolhe, encostado sai chutado e cai no buraco), a beirada e a
+ * parede (os de chão viram; quem nasce no ar cai e apoia), o voador e o guardião (o seno da fase;
+ * o guardião perde vida e muda de fase), a saída que pede o guardião (empurra o herói), a estrela
+ * (encostar derrota) e o cogumelo (o dano tira a forma e pisca, sem voltar ao começo).
+ */
+export const ENEMY_PARITY_SEGMENTS: readonly ParitySegment[] = [
+  // Pular no lugar quando o inimigo chega e cair em cima dele.
+  {
+    name: 'pisada',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [4, HERO_ON_FLOOR],
+    entities: [{ kind: 'walker', id: 'inimigo-a', x: 9, y: ENEMY_ON_FLOOR }],
+    script: script([5, 0], [50, 0], [40, 0, 18]),
+  },
+  // Andar contra o inimigo: o herói pequeno volta ao começo, parado, e segue andando (três vezes;
+  // a campanha tem cinco vidas e a partida, nenhuma: o trecho fica antes do fim das vidas).
+  {
+    name: 'dano',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [2, HERO_ON_FLOOR],
+    entities: [{ kind: 'walker', id: 'inimigo-a', x: 12, y: ENEMY_ON_FLOOR }],
+    script: script([5, 0], [90, 1]),
+  },
+  // Cair em cima do com espinhos machuca: o herói volta ao começo, no ar, e cai no chão atrás
+  // dele, que segue andando.
+  {
+    name: 'espinhoso',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [9.5, 4],
+    entities: [
+      { kind: 'spiky', id: 'espinhoso', x: 9, y: ENEMY_ON_FLOOR, props: { direction: 1 } },
+    ],
+    script: script([5, 0], [50, 0]),
+  },
+  // Pisar o casco (recolhe), sair dele pela esquerda, encostar (sai chutado para a direita) e
+  // esperar ele cair no buraco.
+  {
+    name: 'casco',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [4, HERO_ON_FLOOR],
+    entities: [{ kind: 'shell', id: 'casco', x: 9, y: ENEMY_ON_FLOOR }],
+    script: script([5, 0], [50, 0], [30, 0, 18], [12, -1], [20, 1], [140, 0]),
+  },
+  // Os de chão viram na beirada do patamar (um nasce no ar e cai nele), na beirada do buraco e na
+  // parede; o herói fica parado.
+  {
+    name: 'beirada',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [26, HERO_ON_FLOOR],
+    entities: [
+      { kind: 'walker', id: 'patamar', x: 19, y: 5, props: { direction: 1 } },
+      { kind: 'walker', id: 'buraco', x: 30, y: ENEMY_ON_FLOOR, props: { direction: 1 } },
+      { kind: 'walker', id: 'parede', x: 4, y: ENEMY_ON_FLOOR, props: { speed: 45 } },
+    ],
+    script: script([200, 0]),
+  },
+  // O voador segue o seno da fase; o herói nasce no ar, cai em cima dele e quica.
+  {
+    name: 'voador',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [8.5, 4],
+    entities: [
+      { kind: 'flyer', id: 'voador', x: 8, y: 8, props: { range: 16, speed: 1 } },
+      { kind: 'flyer', id: 'voador-longe', x: 28, y: 6 },
+    ],
+    script: script([60, 0]),
+  },
+  // O guardião (vida 3): o herói nasce no ar em cima dele, cai, quica segurando o pulo e, quando
+  // erra e encosta de lado, volta ao começo (no ar) e cai de novo; o guardião muda de fase com a
+  // vida até sair.
+  {
+    name: 'guardiao',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [10.5, 4],
+    entities: [{ kind: 'boss', id: 'guardiao', x: 10, y: 9 + 10 / 16, props: { health: 3 } }],
+    script: script([5, 0], [130, 0, 130]),
+  },
+  // A saída que pede o guardião, com o guardião vivo do outro lado do buraco: o herói que anda
+  // para ela volta para antes dela.
+  {
+    name: 'saida-do-guardiao',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [4, HERO_ON_FLOOR],
+    entities: [
+      { kind: 'exit', id: 'saida', x: 12, y: 10, props: { requiresBoss: true } },
+      { kind: 'boss', id: 'guardiao', x: 42, y: 9 + 10 / 16, props: { range: 16 } },
+    ],
+    script: script([5, 0], [70, 1], [10, 0]),
+  },
+  // A estrela: encostar no inimigo o derrota, sem quique.
+  {
+    name: 'estrela',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [2, HERO_ON_FLOOR],
+    entities: [
+      { kind: 'powerup', id: 'estrela', x: 5, y: 10, variant: 'invencivel' },
+      { kind: 'walker', id: 'inimigo-a', x: 12, y: ENEMY_ON_FLOOR },
+    ],
+    script: script([5, 0], [70, 1]),
+  },
+  // O cogumelo: o dano tira a forma e pisca; o herói não volta ao começo e atravessa o inimigo.
+  {
+    name: 'cogumelo',
+    kind: 'inimigo',
+    stage: 'inimigos',
+    hero: [2, HERO_ON_FLOOR],
+    entities: [
+      { kind: 'powerup', id: 'cogumelo', x: 5, y: 10 },
+      { kind: 'walker', id: 'inimigo-a', x: 14, y: ENEMY_ON_FLOOR },
+    ],
+    script: script([5, 0], [80, 1]),
+  },
+]
+
 export interface ControllerParitySample {
   readonly tick: number
   readonly campaign: readonly [number, number]
@@ -293,6 +473,13 @@ export interface ControllerParitySample {
 
 export interface ControllerParitySegmentReport {
   readonly name: string
+  /** O pior desvio de um inimigo do trecho (px, em x e em y) enquanto ele está nas duas pontas. */
+  readonly enemyMaxDx: number
+  readonly enemyMaxDy: number
+  /** Os ticks em que um inimigo está numa ponta e já saiu na outra (pisado, caído). */
+  readonly enemyPresenceMismatches: number
+  /** Quantos inimigos saíram da fase até o fim do trecho, nas duas pontas. */
+  readonly defeated: { readonly campaign: number; readonly kernel: number }
   readonly ticks: number
   readonly maxDx: number
   readonly maxDy: number
@@ -332,8 +519,30 @@ function stageFor(segment: ParitySegment): GameKitCampaignStage {
     const { x, y, speed, range } = segment.platform
     entities.push({ kind: 'movingPlatform', id: PARITY_PLATFORM_ID, x, y, props: { speed, range } })
   }
-  return { ...(segment.stage === 'pecas' ? PIECES_STAGE : PARITY_STAGE), entities }
+  for (const entity of segment.entities ?? [])
+    entities.push({
+      kind: entity.kind,
+      id: entity.id,
+      x: entity.x,
+      y: entity.y,
+      ...(entity.variant ? { variant: entity.variant } : {}),
+      ...(entity.props ? { props: { ...entity.props } } : {}),
+    })
+  const base =
+    segment.stage === 'pecas'
+      ? PIECES_STAGE
+      : segment.stage === 'inimigos'
+        ? ENEMIES_STAGE
+        : PARITY_STAGE
+  return { ...base, entities }
 }
+
+/** Os inimigos do trecho, na ordem da fase (a mesma em que o kernel os põe). */
+function enemiesOf(segment: ParitySegment): readonly ParityEntity[] {
+  return (segment.entities ?? []).filter((entity) => ENEMY_KINDS.has(entity.kind))
+}
+const enemySize = (kind: string) =>
+  kind === 'boss' ? CAMPAIGN_SIZES_PX.boss : CAMPAIGN_SIZES_PX.enemy
 
 /** Uma ponta do trecho a cada tick: o canto do herói e, se o trecho tem, o da plataforma. */
 interface Trajectory {
@@ -341,6 +550,8 @@ interface Trajectory {
   readonly platform: [number, number][] | null
   /** As moedas no fim do trecho (o bloco de prêmio dá uma). */
   readonly coins: number
+  /** O canto de cada inimigo do trecho a cada tick (`null` depois que ele saiu da fase). */
+  readonly enemies: ([number, number] | null)[][]
 }
 
 /** O que se compara a cada tick: o canto do herói, ou o canto dele em relação à plataforma. */
@@ -357,9 +568,10 @@ function measured(trajectory: Trajectory): [number, number][] {
 export async function measureControllerParity(
   kernel: { bytes: Uint8Array; hash: string },
   mode: MultiplayerMode,
+  list: readonly ParitySegment[] = PARITY_SEGMENTS,
 ): Promise<ControllerParityReport> {
   const segments: ControllerParitySegmentReport[] = []
-  for (const segment of PARITY_SEGMENTS) segments.push(await measureSegment(kernel, mode, segment))
+  for (const segment of list) segments.push(await measureSegment(kernel, mode, segment))
   return {
     mode,
     tolerancePx: CONTROLLER_PARITY_TOLERANCE_PX,
@@ -376,9 +588,10 @@ async function measureSegment(
   segment: ParitySegment,
 ): Promise<ControllerParitySegmentReport> {
   const stage = stageFor(segment)
-  const campaignRun = await campaignTrajectory(stage, segment.script)
+  const enemies = enemiesOf(segment)
+  const campaignRun = await campaignTrajectory(stage, segment.script, enemies)
   const campaign = measured(campaignRun)
-  const machineRun = await kernelTrajectory(kernel, stage, segment.script, mode)
+  const machineRun = await kernelTrajectory(kernel, stage, segment.script, mode, enemies)
   const machine = measured(machineRun)
   let maxDx = 0
   let maxDy = 0
@@ -394,12 +607,31 @@ async function measureSegment(
     maxDx = Math.max(maxDx, dx)
     maxDy = Math.max(maxDy, dy)
   }
-  // O quanto o herói andou na fase (na carona, é a plataforma que o leva).
-  const path = campaignRun.hero
-  const travelledPx = Math.max(
-    Math.max(...path.map((p) => Math.abs(p[0] - path[0]![0]))),
-    Math.max(...path.map((p) => Math.abs(p[1] - path[0]![1]))),
-  )
+  // Os inimigos: o canto enquanto ele está nas duas pontas; e se saiu da fase no mesmo tick.
+  let enemyMaxDx = 0
+  let enemyMaxDy = 0
+  let enemyPresenceMismatches = 0
+  for (const [index] of enemies.entries())
+    for (let tick = 0; tick < segment.script.length; tick++) {
+      const a = campaignRun.enemies[index]![tick]!
+      const b = machineRun.enemies[index]![tick]!
+      if ((a === null) !== (b === null)) enemyPresenceMismatches++
+      if (!a || !b) continue
+      enemyMaxDx = Math.max(enemyMaxDx, Math.abs(a[0] - b[0]))
+      enemyMaxDy = Math.max(enemyMaxDy, Math.abs(a[1] - b[1]))
+    }
+  const gone = (run: Trajectory) => run.enemies.filter((track) => track.at(-1) === null).length
+  const defeated = { campaign: gone(campaignRun), kernel: gone(machineRun) }
+  // O quanto o herói (ou um inimigo) andou na fase (na carona, é a plataforma que o leva).
+  const moved = (path: readonly ([number, number] | null)[]) => {
+    const points = path.filter((p): p is [number, number] => p !== null)
+    if (!points.length) return 0
+    return Math.max(
+      Math.max(...points.map((p) => Math.abs(p[0] - points[0]![0]))),
+      Math.max(...points.map((p) => Math.abs(p[1] - points[0]![1]))),
+    )
+  }
+  const travelledPx = Math.max(moved(campaignRun.hero), ...campaignRun.enemies.map(moved))
   const end = { campaign: campaign[campaign.length - 1]!, kernel: machine[machine.length - 1]! }
   const coins = { campaign: campaignRun.coins, kernel: machineRun.coins }
   return {
@@ -410,10 +642,17 @@ async function measureSegment(
     maxDx,
     maxDy,
     worst,
+    enemyMaxDx,
+    enemyMaxDy,
+    enemyPresenceMismatches,
+    defeated,
     passed:
       travelledPx > PX &&
       maxDx <= CONTROLLER_PARITY_TOLERANCE_PX &&
       maxDy <= CONTROLLER_PARITY_TOLERANCE_PX &&
+      enemyMaxDx <= CONTROLLER_PARITY_TOLERANCE_PX &&
+      enemyMaxDy <= CONTROLLER_PARITY_TOLERANCE_PX &&
+      enemyPresenceMismatches === 0 &&
       coins.campaign === coins.kernel,
     samples,
     travelledPx,
@@ -425,6 +664,7 @@ async function measureSegment(
 async function campaignTrajectory(
   stage: GameKitCampaignStage,
   script: readonly Step[],
+  enemies: readonly ParityEntity[],
 ): Promise<Trajectory> {
   const run = await playCampaign({
     build(api) {
@@ -445,6 +685,7 @@ async function campaignTrajectory(
     run.run(2)
     const out: [number, number][] = []
     const platformOut: [number, number][] = []
+    const enemiesOut: ([number, number] | null)[][] = enemies.map(() => [])
     const hasPlatform = stage.entities.some((entity) => entity.kind === 'movingPlatform')
     let right = false
     let left = false
@@ -478,12 +719,17 @@ async function campaignTrajectory(
         const platform = run.entity(PARITY_PLATFORM_ID)
         platformOut.push([platform.x, platform.y])
       }
+      for (const [index, enemy] of enemies.entries()) {
+        const entity = run.entity(enemy.id)
+        enemiesOut[index]!.push(entity.active ? [entity.x, entity.y] : null)
+      }
     }
     if (run.avisos.length) throw new Error(`a campanha avisou: ${run.avisos.join(' | ')}`)
     return {
       hero: out,
       platform: hasPlatform ? platformOut : null,
       coins: run.snap().progress.coins,
+      enemies: enemiesOut,
     }
   } finally {
     run.dispose()
@@ -496,6 +742,7 @@ async function kernelTrajectory(
   stage: GameKitCampaignStage,
   script: readonly Step[],
   mode: MultiplayerMode,
+  enemies: readonly ParityEntity[],
 ): Promise<Trajectory> {
   const compiled = await withCampaignStages(authorRulesFor(mode), {
     campaign: { id: 'paridade', firstStage: stage.id },
@@ -527,6 +774,14 @@ async function kernelTrajectory(
       events: [],
     })
     simulation.stepFrame(frame([]))
+    // Os inimigos da fase de começo nascem na ordem da fase, com ids crescentes.
+    const enemyIds = simulation.state.entities
+      .filter((entity) => ENEMY_DEFINITION_IDS.has(entity.definitionId))
+      .map((entity) => entity.entityId)
+      .sort((a, b) => a - b)
+    if (enemyIds.length !== enemies.length)
+      throw new Error(`o kernel tem ${enemyIds.length} inimigos e a fase, ${enemies.length}`)
+    const enemiesOut: ([number, number] | null)[][] = enemies.map(() => [])
     const out: [number, number][] = []
     const platformOut: [number, number][] = []
     const hasPlatform = stage.entities.some((entity) => entity.kind === 'movingPlatform')
@@ -570,12 +825,19 @@ async function kernelTrajectory(
         if (!platform) throw new Error('o kernel não tem a plataforma móvel')
         platformOut.push(corner(platform.position, CAMPAIGN_SIZES_PX.movingPlatform))
       }
+      for (const [index, enemy] of enemies.entries()) {
+        const entity = simulation.state.entities.find(
+          (item) => item.entityId === enemyIds[index] && item.generation === 1,
+        )
+        enemiesOut[index]!.push(entity ? corner(entity.position, enemySize(enemy.kind)) : null)
+      }
     }
     const coins = simulation.state.globals.find((g) => g.fieldId === CAMPAIGN_COINS_GLOBAL)?.value
     return {
       hero: out,
       platform: hasPlatform ? platformOut : null,
       coins: typeof coins === 'number' ? coins : 0,
+      enemies: enemiesOut,
     }
   } finally {
     simulation.dispose()

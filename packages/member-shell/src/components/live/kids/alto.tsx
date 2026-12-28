@@ -1,6 +1,7 @@
 'use client'
 
 import { RefreshCw, Users, Video } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { followLiveSection } from '../../../lib/live/journey'
 import { liveRoomIsOnsite } from '../../../lib/live/onsite'
 import { friendlyWhen } from '../../../lib/live/schedule'
@@ -100,12 +101,28 @@ function OndeATurmaEsta({
   const control = learnerSectionControl(room)
   const sections = outline?.sections ?? []
   const at = sections.findIndex((section) => section.id === control?.currentId)
+  // Na troca de parte a aula pode rolar até a atividade. Só substitua o aviso
+  // flutuante pelo destaque no alto enquanto a frase inteira estiver à vista.
+  const posicao = useRef<HTMLSpanElement>(null)
+  const temParte = at >= 0 && Boolean(control?.currentId)
+  useEffect(() => {
+    const texto = posicao.current
+    if (!temParte || !texto || typeof IntersectionObserver === 'undefined') return
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        texto.toggleAttribute('data-parte-visivel', entrada?.intersectionRatio === 1)
+      },
+      { threshold: 1 },
+    )
+    observador.observe(texto)
+    return () => observador.disconnect()
+  }, [temParte])
   if (!control?.currentId || at < 0) return null
   const parte = control.currentId
   return (
     <span className="ms-auto flex flex-wrap items-center gap-3">
       {/* Só o texto é anunciado: o botão dentro da região seria relido a cada troca de parte. */}
-      <span role="status" className="kz-apoio">
+      <span ref={posicao} role="status" className="kz-apoio kz-sala__parte">
         A turma está na parte {at + 1} de {sections.length}
       </span>
       {currentSection !== null && currentSection !== parte ? (

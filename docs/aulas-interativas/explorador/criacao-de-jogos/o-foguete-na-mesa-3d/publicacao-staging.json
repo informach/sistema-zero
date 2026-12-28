@@ -1,0 +1,58 @@
+{
+  "data": "2026-12-28",
+  "curso": "o-foguete-na-mesa-3d",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "41a66fca6762792ff5411ad830ea8a892a3f6a9d57da3cca7df5760dc1e16000",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 55,
+          "sha256Mp4": "50b1928327a5242adf6a6f8f333330a747aaf4bae3d2c5cd9bc723e2d69eba20",
+          "sha256Capa": "e3c4b01e04045af7f681cd4297306b6305fb9cf17524936457a21062362532ab"
+        },
+        {
+          "parte": 2,
+          "segundos": 142,
+          "sha256Mp4": "54562235b099bdf9ceb70582f6d4741e337466e0bafc70a8774031df51d137b5",
+          "sha256Capa": "7d281f756660556b5af78817786b97f63191cd6127364b3ac27a7edc83695311"
+        },
+        {
+          "parte": 3,
+          "segundos": 102,
+          "sha256Mp4": "829d43b9bde186166fb1dddd1b838867d64d6b7151ad867f7b8463bbc0028e3a",
+          "sha256Capa": "123c11c8a4fbc265b32855944903aa739d50c6ea7ae81edaa6adbcfbecd86c06"
+        },
+        {
+          "parte": 4,
+          "segundos": 89,
+          "sha256Mp4": "9fb9a85be447a4ae9b345acdaf7decb097b7bdf398c54392e54b2980debe335d",
+          "sha256Capa": "da19a11f2771afc5afeb156ecd8e168e51fef6c5d2635b1c57bcd92f574025f3"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "ec0ae4c371c4634b672eef95958dd956bab3fb9f68cd761d9fe1abef580237bc",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 122,
+          "sha256Mp4": "0f20578bb7e816ac46c9c3ced8904879b5ae579d30d074c09f811091256fcc4a",
+          "sha256Capa": "cd4ab1364bf5dcfb5b6b519edb8af1de96a72b350bfc9e008d99e354def9950b"
+        },
+        {
+          "parte": 2,
+          "segundos": 173,
+          "sha256Mp4": "a07b7aac32026b3a20aba0464e466d124924f18a07a1439bcf4c9630a49eac1b",
+          "sha256Capa": "a5e039827e3e27c7c667c79e0c923cc3bf0e03e0726995b73596513d088399a8"
+        }
+      ]
+    }
+  ]
+}

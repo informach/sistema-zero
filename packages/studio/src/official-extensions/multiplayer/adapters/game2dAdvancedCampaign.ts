@@ -32,14 +32,21 @@
  * - SAÍDA: um herói na saída leva TODOS para a próxima fase (`nextStage`); a última fase encerra
  *   a partida. A saída secreta e o portal levam à fase secreta (`secretStage`), como na campanha.
  * - PLACA: só de desenho; não entra no kernel.
+ * - INIMIGOS (MP-35, parte 2): o terrestre, o com espinhos, o casco, o voador e o guardião, cada
+ *   tipo com o controle do kernel que anda como a campanha (`tiles2d.rs`: a beirada, a parede, a
+ *   gravidade só com apoio por cima, o casco chutado, o seno do relógio da fase). A pisada, o quique
+ *   e o dano saem no passo do kernel; o estado de cada um (direção, "no chão", casco, graça do chute,
+ *   vida) são os campos dele. Só os inimigos da fase em que a partida está existem: entrar numa
+ *   fase tira os inimigos e põe os dela de novo, no lugar de começo (`proLoadStage`).
+ * - SAÍDA QUE PEDE O GUARDIÃO: com guardião vivo na fase, empurra o herói para antes dela, como a
+ *   campanha; sem guardião, leva todos à próxima fase.
  *
  * - GATILHOS da fase: uma caixa sensora por gatilho; o primeiro herói que encosta dispara, uma vez
  *   por entrada na fase, e o número dele vai a todas as telas (`aventura-gatilhos`), que avisam o
  *   projeto como a campanha (`onCampaignEvent`, pela porta nativa `campaign.emit`).
  *
- * O que não cabe é RECUSADO com a fase, a peça e o que fazer (`CampaignKernelIssue`): inimigos,
- * guardião, saída que pede o guardião, fases demais e o que passar dos limites do kernel. A recusa
- * nunca muda o projeto.
+ * O que não cabe é RECUSADO com a fase, a peça e o que fazer (`CampaignKernelIssue`): fases demais
+ * e o que passar dos limites do kernel. A recusa nunca muda o projeto.
  */
 import {
   type CollisionAsset,
@@ -51,6 +58,7 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { CAMPAIGN_ENTITY_CATALOG } from '../../game-2d-advanced/campaignEntityCatalog'
+import { CAMPAIGN_PHYSICS } from '../../game-2d-advanced/campaignPhysics'
 import { normalizeCampaignStage } from '../../game-2d-advanced/campaignSchema'
 import type { GameKitCampaignStage } from '../../game-2d-advanced/runtimeContract'
 import {
@@ -66,9 +74,11 @@ const PX = GAME_2D_ADVANCED_PIXELS_PER_UNIT
 export * from './game2dAdvancedCampaignIds'
 
 import {
+  CAMPAIGN_BOSS_ALIVE_GLOBAL,
   CAMPAIGN_BRICK_DEFINITION,
   CAMPAIGN_COIN_DEFINITION,
   CAMPAIGN_COINS_GLOBAL,
+  CAMPAIGN_ENEMY_DEFINITIONS,
   CAMPAIGN_FORM_FIELD,
   CAMPAIGN_GEM_DEFINITION,
   CAMPAIGN_GEMS_GLOBAL,
@@ -89,6 +99,7 @@ import {
   CAMPAIGN_TRIGGER_NUMBER,
   CAMPAIGN_TRIGGERS_GLOBAL,
   CAMPAIGN_ZONE_PREFIXES,
+  type CampaignEnemyKind,
   campaignPhaseId,
   campaignStageOffset,
 } from './game2dAdvancedCampaignIds'
@@ -169,7 +180,28 @@ const SUPPORTED_ENTITIES = new Set([
   'portal',
   'sign',
   'powerup',
+  'walker',
+  'spiky',
+  'shell',
+  'flyer',
+  'boss',
 ])
+/** O controle do kernel de cada inimigo (`tiles2d.rs`). */
+const ENEMY_CONTROLLERS: Readonly<Record<CampaignEnemyKind, string>> = {
+  walker: 'tile-walker',
+  spiky: 'tile-spiky',
+  shell: 'tile-shell',
+  flyer: 'tile-flyer',
+  boss: 'tile-boss',
+}
+const isEnemy = (kind: string): kind is CampaignEnemyKind => kind in CAMPAIGN_ENEMY_DEFINITIONS
+/** O casco anda (1), recolhido (2), chutado (3); o kernel escreve a fase dele neste campo. */
+const SHELL_WALKING = 1
+/** A velocidade, o alcance e a vida que a campanha usa (`proStepCampaignEntity`). */
+const enemyNumber = (props: Readonly<Record<string, unknown>> | undefined, key: string) => {
+  const value = props?.[key]
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+}
 /** Tamanhos da campanha (`proEntityFromSpec`), em px. */
 const ENTITY_SIZE_PX: Readonly<Record<string, { w: number; h: number }>> = {
   coin: CAMPAIGN_SIZES_PX.coin,
@@ -448,16 +480,6 @@ export async function withCampaignStages(
             `Tire "${entity.id}" da fase "${stage.id}" para jogar junto.`,
           ),
         )
-      } else if (entity.kind === 'exit' && entity.props?.requiresBoss === true) {
-        issues.push(
-          issue(
-            'CAMPAIGN_ENTITY_UNSUPPORTED',
-            stage.id,
-            entity.id,
-            'A saída que pede o guardião derrotado não entra no jogo junto (o guardião não entra).',
-            `Desligue "exigir guardião derrotado" na saída "${entity.id}".`,
-          ),
-        )
       }
     }
     for (const key of ['nextStage', 'secretStage'] as const) {
@@ -637,10 +659,21 @@ export async function withCampaignStages(
     speed: number
   }[] = []
   const marks = new Map<string, Json>()
-  const stageMarks: { checkpoints: number[]; exits: number[]; secrets: number[] }[] = []
+  const stageMarks: {
+    checkpoints: number[]
+    exits: number[]
+    /** As saídas que pedem o guardião derrotado (`requiresBoss`). */
+    bossExits: number[]
+    secrets: number[]
+  }[] = []
   for (const [index, stage] of stages.entries()) {
     const layout = layouts[index]!
-    const own = { checkpoints: [] as number[], exits: [] as number[], secrets: [] as number[] }
+    const own = {
+      checkpoints: [] as number[],
+      exits: [] as number[],
+      bossExits: [] as number[],
+      secrets: [] as number[],
+    }
     stageMarks.push(own)
     for (const entity of stage.entities) {
       const size = ENTITY_SIZE_PX[entity.kind]
@@ -699,13 +732,131 @@ export async function withCampaignStages(
         ;(entity.kind === 'checkpoint'
           ? own.checkpoints
           : entity.kind === 'exit'
-            ? own.exits
+            ? entity.props?.requiresBoss === true
+              ? own.bossExits
+              : own.exits
             : own.secrets
         ).push(entityId)
         initial.push(instance(entityId, kind, at))
       }
     }
   }
+  // Os inimigos de cada fase, na ordem da fase: o tipo, onde nasce e os campos (o estado de começo
+  // de `proEntityFromSpec`: a velocidade, a direção e a vida com os pisos da campanha). Só os da
+  // fase da partida existem; cada definição cabe o maior número de um tipo numa fase.
+  type EnemySpawn = {
+    kind: CampaignEnemyKind
+    at: readonly [number, number]
+    fields: { fieldId: string; value: number | boolean }[]
+  }
+  const stageEnemies: EnemySpawn[][] = stages.map((stage, index) => {
+    const layout = layouts[index]!
+    const out: EnemySpawn[] = []
+    for (const entity of stage.entities) {
+      if (!isEnemy(entity.kind)) continue
+      const size = entity.kind === 'boss' ? CAMPAIGN_SIZES_PX.boss : CAMPAIGN_SIZES_PX.enemy
+      const at = stagePoint(stage, layout.offsetX, entity.x * PX, entity.y * PX, size)
+      const props = entity.props as Readonly<Record<string, unknown>> | undefined
+      const speed = enemyNumber(props, 'speed')
+      const range = enemyNumber(props, 'range')
+      const fields: EnemySpawn['fields'] = []
+      if (entity.kind === 'flyer' || entity.kind === 'boss') {
+        const boss = entity.kind === 'boss'
+        fields.push(
+          { fieldId: 'velocidade', value: Math.max(boss ? 0.2 : 1, speed ?? (boss ? 1 : 2)) },
+          { fieldId: 'alcance', value: Math.max(16, range ?? (boss ? 30 : 48)) / PX },
+          { fieldId: 'origem-x', value: at[0] },
+          { fieldId: 'origem-y', value: at[1] },
+        )
+        if (boss) {
+          const health = enemyNumber(props, 'health') ?? 6
+          fields.push(
+            { fieldId: 'vida', value: Math.max(3, health) },
+            { fieldId: 'vida-inicial', value: health },
+          )
+        }
+      } else {
+        fields.push(
+          {
+            fieldId: 'velocidade',
+            value:
+              Math.max(
+                CAMPAIGN_PHYSICS.inimigoVelocidadeMinima,
+                speed ?? CAMPAIGN_PHYSICS.inimigoVelocidade,
+              ) / PX,
+          },
+          { fieldId: 'direcao', value: (enemyNumber(props, 'direction') ?? -1) < 0 ? -1 : 1 },
+          { fieldId: 'no-chao', value: false },
+        )
+        if (entity.kind === 'shell')
+          fields.push({ fieldId: 'casco', value: SHELL_WALKING }, { fieldId: 'graca', value: 0 })
+      }
+      out.push({ kind: entity.kind, at, fields })
+    }
+    return out
+  })
+  const enemyKinds = (Object.keys(CAMPAIGN_ENEMY_DEFINITIONS) as CampaignEnemyKind[]).filter(
+    (kind) => stageEnemies.some((list) => list.some((enemy) => enemy.kind === kind)),
+  )
+  /** Quantos de cada tipo cabem: o maior número numa fase. */
+  const enemyMax = new Map(
+    enemyKinds.map((kind) => [
+      kind,
+      Math.max(...stageEnemies.map((list) => list.filter((enemy) => enemy.kind === kind).length)),
+    ]),
+  )
+  const numberField = (id: string, minimum: number, maximum: number, initialValue: number) => ({
+    id,
+    scope: 'public',
+    valueType: { kind: 'number', minimum, maximum },
+    initialValue,
+  })
+  const enemyFields = (kind: CampaignEnemyKind): Json[] => {
+    const speed = numberField('velocidade', 0, 1000, 0)
+    if (kind === 'flyer' || kind === 'boss')
+      return [
+        speed,
+        numberField('alcance', 0, 1000, 0),
+        { id: 'origem-x', scope: 'public', valueType: NUMBER, initialValue: 0 },
+        { id: 'origem-y', scope: 'public', valueType: NUMBER, initialValue: 0 },
+        ...(kind === 'boss'
+          ? [numberField('vida', 0, 1000, 0), numberField('vida-inicial', 0, 1000, 0)]
+          : []),
+      ]
+    return [
+      speed,
+      numberField('direcao', -1, 1, -1),
+      { id: 'no-chao', scope: 'public', valueType: { kind: 'boolean' }, initialValue: false },
+      ...(kind === 'shell'
+        ? [numberField('casco', 1, 3, SHELL_WALKING), numberField('graca', 0, 1, 0)]
+        : []),
+    ]
+  }
+  if (enemyKinds.some((kind) => kind !== 'boss'))
+    assets.push(box('aventura-inimigo-forma', CAMPAIGN_SIZES_PX.enemy))
+  if (enemyKinds.includes('boss'))
+    assets.push(box('aventura-guardiao-forma', CAMPAIGN_SIZES_PX.boss))
+  for (const kind of enemyKinds)
+    definitions.push({
+      id: CAMPAIGN_ENEMY_DEFINITIONS[kind],
+      owner: 'world',
+      bodyKind: 'kinematic',
+      controller: ENEMY_CONTROLLERS[kind],
+      maxInstances: enemyMax.get(kind)!,
+      fields: enemyFields(kind),
+      physics: body(true),
+      colliders: collider(kind === 'boss' ? 'aventura-guardiao-forma' : 'aventura-inimigo-forma'),
+    })
+  for (const enemy of stageEnemies[indexOf.get(startStageId)!]!)
+    initial.push(
+      instance(
+        take(),
+        CAMPAIGN_ENEMY_DEFINITIONS[enemy.kind],
+        enemy.at,
+        enemy.fields.map(({ fieldId, value }) => ({ fieldId, value })),
+      ),
+    )
+
   // Os blocos que a cabeçada tira da fase, um por peça: o de prêmio sempre; o tijolo só quando
   // pode quebrar (com poder na aventura). Sem poder, o tijolo é chão como o `#`.
   const blockTiles: readonly (readonly [string, string])[] = forms
@@ -1056,6 +1207,23 @@ export async function withCampaignStages(
     ...stageTriggers[layouts.indexOf(layout)]!.map(({ entityId }) =>
       setField(fixed(entityId), CAMPAIGN_TRIGGER_FIRED, lit(false)),
     ),
+    // Os inimigos da fase que fica saem e os da fase nova nascem no lugar de começo, com o estado
+    // de começo (`proLoadStage` refaz as entidades da fase).
+    ...enemyKinds.map((kind) => ({
+      kind: 'for-entities',
+      iteratorId: 'inimigo',
+      definitionId: CAMPAIGN_ENEMY_DEFINITIONS[kind],
+      maxIterations: enemyMax.get(kind)!,
+      body: [{ kind: 'despawn', target: { kind: 'iterated', iteratorId: 'inimigo' } }],
+    })),
+    ...stageEnemies[layouts.indexOf(layout)]!.map((enemy) => ({
+      kind: 'spawn',
+      definitionId: CAMPAIGN_ENEMY_DEFINITIONS[enemy.kind],
+      owner: null,
+      position: [lit(enemy.at[0]), lit(enemy.at[1]), lit(0)],
+      fields: enemy.fields.map(({ fieldId, value }) => ({ fieldId, value: lit(value) })),
+      bindPlayer: false,
+    })),
     ...heroIds.flatMap((_, slotIndex) => {
       const spawn = layout.spawns[slotIndex]!
       return [
@@ -1143,6 +1311,18 @@ export async function withCampaignStages(
     valueType: { kind: 'number', minimum: 0, maximum: item.total },
     initialValue: 0,
   }))
+  // A saída que pede o guardião olha se há guardião vivo na fase (refeito quando um herói encosta
+  // nela; só os inimigos da fase da partida existem). Sem guardião na aventura, ela é sempre aberta.
+  const bossGate = enemyKinds.includes('boss') && stageMarks.some((own) => own.bossExits.length > 0)
+  if (bossGate)
+    globals.push({
+      id: CAMPAIGN_BOSS_ALIVE_GLOBAL,
+      scope: 'public',
+      valueType: { kind: 'boolean' },
+      initialValue: stageEnemies[indexOf.get(startStageId)!]!.some(
+        (enemy) => enemy.kind === 'boss',
+      ),
+    })
   if (triggerShapes.size)
     globals.push({
       id: CAMPAIGN_TRIGGERS_GLOBAL,
@@ -1414,6 +1594,71 @@ export async function withCampaignStages(
       })
     }
     leave(own.exits, stage.nextStage || undefined)
+    // A saída que pede o guardião: com guardião vivo, o herói que encosta nela volta para antes dela
+    // (`hero.x = Math.min(hero.x, saida.x - hero.w)`); sem guardião, é a saída de sempre.
+    if (own.bossExits.length) {
+      const pushBack = own.bossExits.flatMap((exitId) => {
+        const exit = initial.find((entry) => entry.entityId === exitId)!.position
+        const limit = exit[0] - ENTITY_SIZE_PX.exit!.w / PX / 2 - CAMPAIGN_SIZES_PX.hero.w / PX / 2
+        return heroIds.map((_, slotIndex) => ({
+          kind: 'if',
+          condition: touching(heroTarget(slotIndex), fixed(exitId)),
+          onTrue: [
+            {
+              kind: 'transform',
+              target: heroTarget(slotIndex),
+              position: [
+                {
+                  kind: 'binary',
+                  op: 'min',
+                  left: { kind: 'position', target: heroTarget(slotIndex), axis: 0 },
+                  right: lit(limit),
+                },
+                { kind: 'position', target: heroTarget(slotIndex), axis: 1 },
+                lit(0),
+              ],
+            },
+          ],
+          onFalse: [],
+        }))
+      })
+      const destination = stage.nextStage ? layouts[indexOf.get(stage.nextStage)!] : undefined
+      const reached = or(
+        own.bossExits.flatMap((id) =>
+          heroIds.map((_, slot) => touching(heroTarget(slot), fixed(id))),
+        ),
+      )
+      const leaveNow = destination
+        ? grouped(enter(destination))
+        : [{ kind: 'result', winner: null }]
+      // Só quando um herói encosta numa dessas saídas: há guardião vivo (só existem os da fase)?
+      // O valor é refeito ali, e não a cada tick (cada escrita é um aviso às telas).
+      effects.push({
+        kind: 'if',
+        condition: reached,
+        onTrue: enemyKinds.includes('boss')
+          ? [
+              { kind: 'set-global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL, value: lit(false) },
+              {
+                kind: 'for-entities',
+                iteratorId: 'guardiao',
+                definitionId: CAMPAIGN_ENEMY_DEFINITIONS.boss,
+                maxIterations: enemyMax.get('boss')!,
+                body: [
+                  { kind: 'set-global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL, value: lit(true) },
+                ],
+              },
+              {
+                kind: 'if',
+                condition: { kind: 'global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL },
+                onTrue: grouped(pushBack),
+                onFalse: leaveNow,
+              },
+            ]
+          : leaveNow,
+        onFalse: [],
+      })
+    }
     // Sem fase secreta, a saída secreta e o portal não fazem nada (como na campanha).
     if (stage.secretStage) leave(own.secrets, stage.secretStage)
     const timeLimit = stage.timeLimit ?? 300

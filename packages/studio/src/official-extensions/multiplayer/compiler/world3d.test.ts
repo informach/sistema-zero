@@ -158,16 +158,13 @@ test('a falha da porta da foto sobe a quem compila: nunca vira regra nem diagnó
 })
 
 test('lote D: o cenário do Molda é recusado na compilação com o bloco, o lugar e o que trocar', async () => {
+  // No Jogo 3D Avançado o cenário entra na partida desde a MP-37 (`moldaScene.test.ts`); aqui fica o
+  // Mundo 3D, que continua recusado pelo motor.
   const sources = [
     [
       'world-3d',
       `${world3dProjectScript('cooperative', flatWorld3dMap())}\nSZWorld3D.loadScene("ilha-do-farol");`,
       'terreno do próprio Mundo 3D',
-    ],
-    [
-      'game-3d-advanced',
-      `${game3dAdvancedProjectScript('cooperative')}\nSZGameKit3D.loadScene("campo");`,
-      'Jogo 3D Avançado',
     ],
   ] as const
   for (const [engineId, source, swap] of sources) {
@@ -198,4 +195,24 @@ test('lote D: o cenário do Molda é recusado na compilação com o bloco, o lug
     // A recusa vem antes da foto do mundo: nenhum ambiente aprovado é chamado à toa.
     expect(asked).toBe(false)
   }
+})
+
+test('MP-37: no Jogo 3D Avançado o cenário não é mais recusado pelo motor; sem o leitor da cena, a falha é fechada', async () => {
+  const source = `${game3dAdvancedProjectScript('cooperative')}\nSZGameKit3D.loadScene("campo");`
+  const result = await compileMultiplayerProject(
+    {
+      project: classicDocument(source, 'game-3d-advanced', 'bridge'),
+      descriptor: descriptor('game-3d-advanced'),
+      kernelHash,
+      minimumPlayers: 2,
+    },
+    { pythonParser },
+  )
+  if (result.ok) throw new Error('sem o leitor da cena, o cenário não pode entrar')
+  expect(isMoldaSceneRefusal(result.diagnostics)).toBe(true)
+  const [diagnostic] = result.diagnostics
+  expect(diagnostic?.message).toContain('ambiente aprovado')
+  expect(diagnostic?.message).not.toContain('Para jogar junto, troque o cenário')
+  const location = (diagnostic as { location?: { start: number } }).location
+  expect(location?.start).toBe(source.lastIndexOf('\n') + 1)
 })

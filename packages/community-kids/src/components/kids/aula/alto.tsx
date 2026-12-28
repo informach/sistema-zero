@@ -118,8 +118,8 @@ export function AltoDaAula({
           +{XP_SOURCE_VALUES.aula} XP<span className="sr-only"> ao concluir esta aula</span>
         </b>
       ) : null}
-      {jovem ? <ComoFazer /> : null}
       {aulas ? <VerAulas {...aulas} /> : null}
+      {jovem ? <ComoFazer /> : null}
     </header>
   )
 }

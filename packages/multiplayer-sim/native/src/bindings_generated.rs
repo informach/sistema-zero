@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema 2c2c41f5453299d99d7e3297d538c8614aa77fd1fb9cceb0f52bce4e3166627b; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 5ee19c9d00969fc1d925afad094c9cc1da0a45c26361d43d79136e3aea8054e0; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "2c2c41f5453299d99d7e3297d538c8614aa77fd1fb9cceb0f52bce4e3166627b";
+pub const SCHEMA_HASH: &str = "5ee19c9d00969fc1d925afad094c9cc1da0a45c26361d43d79136e3aea8054e0";
 pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
@@ -1661,6 +1661,16 @@ pub enum EntityDefinitionController {
     TileLadder,
     #[serde(rename="tile-zone")]
     TileZone,
+    #[serde(rename="tile-walker")]
+    TileWalker,
+    #[serde(rename="tile-spiky")]
+    TileSpiky,
+    #[serde(rename="tile-shell")]
+    TileShell,
+    #[serde(rename="tile-flyer")]
+    TileFlyer,
+    #[serde(rename="tile-boss")]
+    TileBoss,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum EntityFieldExpressionKind {
@@ -2082,7 +2092,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "DespawnEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("despawn"))),("target",WireSchema::Ref("EntityTarget"))])),
 "DistanceExpression"=>Some(&WireSchema::Object(&[("a",WireSchema::Ref("EntityTarget")),("b",WireSchema::Ref("EntityTarget")),("kind",WireSchema::Const(WireLiteral::Text("distance")))])),
 "ElapsedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("elapsed-ticks")))])),
-"EntityDefinition"=>Some(&WireSchema::Object(&[("bodyKind",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("static"),WireLiteral::Text("kinematic"),WireLiteral::Text("dynamic")])),("colliders",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("ColliderAttachment")}),("controller",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("drawing"),WireLiteral::Text("top-down"),WireLiteral::Text("platformer"),WireLiteral::Text("vehicle"),WireLiteral::Text("free-3d"),WireLiteral::Text("tile-platformer"),WireLiteral::Text("tile-one-way"),WireLiteral::Text("tile-water"),WireLiteral::Text("tile-ladder"),WireLiteral::Text("tile-zone")])),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("SharedFieldDefinition")}),("id",WireSchema::Ref("RuleId")),("maxInstances",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(128.0)}),("owner",WireSchema::Enum(&[WireLiteral::Text("world"),WireLiteral::Text("player")])),("physics",WireSchema::Ref("PhysicsSettings"))])),
+"EntityDefinition"=>Some(&WireSchema::Object(&[("bodyKind",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("static"),WireLiteral::Text("kinematic"),WireLiteral::Text("dynamic")])),("colliders",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("ColliderAttachment")}),("controller",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("drawing"),WireLiteral::Text("top-down"),WireLiteral::Text("platformer"),WireLiteral::Text("vehicle"),WireLiteral::Text("free-3d"),WireLiteral::Text("tile-platformer"),WireLiteral::Text("tile-one-way"),WireLiteral::Text("tile-water"),WireLiteral::Text("tile-ladder"),WireLiteral::Text("tile-zone"),WireLiteral::Text("tile-walker"),WireLiteral::Text("tile-spiky"),WireLiteral::Text("tile-shell"),WireLiteral::Text("tile-flyer"),WireLiteral::Text("tile-boss")])),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("SharedFieldDefinition")}),("id",WireSchema::Ref("RuleId")),("maxInstances",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(128.0)}),("owner",WireSchema::Enum(&[WireLiteral::Text("world"),WireLiteral::Text("player")])),("physics",WireSchema::Ref("PhysicsSettings"))])),
 "EntityFieldExpression"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("entity-field"))),("target",WireSchema::Ref("EntityTarget"))])),
 "EntityInstance"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("entityId",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("FieldAssignment")}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("ownerSlot",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("playerBinding",WireSchema::Boolean),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion"))])),
 "EntityReferenceType"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("entity-ref"))),("ownership",WireSchema::Enum(&[WireLiteral::Text("any"),WireLiteral::Text("actor")]))])),

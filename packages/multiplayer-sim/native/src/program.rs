@@ -587,6 +587,74 @@ impl Program {
                     ))?;
                 }
             }
+            // Inimigo da campanha (MP-35, parte 2, `tiles2d.rs`): 2D, cinemático, sensor, do mundo,
+            // uma caixa no centro e sem giro, com os campos públicos do tipo dele (o estado).
+            if let Some(kind) = super::tiles2d::ActorKind::of(d.controller) {
+                ensure(
+                    *self.rules.dimension == b::RuleDimension::V2d
+                        && d.body_kind == b::EntityDefinitionBodyKind::Kinematic
+                        && d.physics.sensor
+                        && d.owner == b::EntityDefinitionOwner::World
+                        && d.colliders.len() == 1,
+                )?;
+                let attachment = &d.colliders[0];
+                ensure(
+                    attachment.position[0] == 0.0
+                        && attachment.position[1] == 0.0
+                        && attachment.rotation[2] == 0.0
+                        && attachment.rotation[3] == 1.0,
+                )?;
+                match self.asset(&attachment.asset_id)? {
+                    b::CollisionAsset::BoxCollisionAsset(v) => ensure(
+                        v.half_extents[0] <= super::tiles2d::MAX_HALF_EXTENT
+                            && v.half_extents[1] <= super::tiles2d::MAX_HALF_EXTENT,
+                    )?,
+                    _ => return Err(Error::Invalid),
+                }
+                for (id, field_kind) in kind.fields() {
+                    let field = d
+                        .fields
+                        .iter()
+                        .find(|f| f.id.as_str() == *id)
+                        .ok_or(Error::Invalid)?;
+                    ensure(
+                        *field.scope == b::FieldScope::Public
+                            && matches!(
+                                (field_kind, field.value_type.as_ref()),
+                                (
+                                    super::tiles2d::FieldKind::Number,
+                                    b::RuleValueType::NumberValueType(_)
+                                ) | (
+                                    super::tiles2d::FieldKind::Boolean,
+                                    b::RuleValueType::BooleanValueType(_)
+                                )
+                            ),
+                    )?;
+                }
+            }
+            // Onde há inimigos, o corpo de peças tem o ponto de retorno (o dano volta para ele) e,
+            // se tiver a forma, tem o pisca junto (`Harm::read`).
+            if d.controller == b::EntityDefinitionController::TilePlatformer
+                && self
+                    .rules
+                    .entities
+                    .iter()
+                    .any(|other| super::tiles2d::ActorKind::of(other.controller).is_some())
+            {
+                let number = |id: &str| {
+                    d.fields.iter().find(|f| f.id.as_str() == id).map(|f| {
+                        *f.scope == b::FieldScope::Public
+                            && matches!(f.value_type.as_ref(), b::RuleValueType::NumberValueType(_))
+                    })
+                };
+                ensure(
+                    number(super::tiles2d::FIELD_RETURN_X) == Some(true)
+                        && number(super::tiles2d::FIELD_RETURN_Y) == Some(true),
+                )?;
+                let form = number(super::tiles2d::FIELD_FORM);
+                let shield = number(super::tiles2d::FIELD_SHIELD);
+                ensure(form == shield && form != Some(false))?;
+            }
             entities += d.max_instances as usize;
             colliders += d.max_instances as usize * d.colliders.len();
             if d.body_kind == b::EntityDefinitionBodyKind::Dynamic {

@@ -16,6 +16,20 @@ export const CAMPAIGN_PRIZE_DEFINITION = 'aventura-premio'
 export const CAMPAIGN_BRICK_DEFINITION = 'aventura-tijolo'
 /** O poder: o cogumelo deixa o herói forte, a estrela, invencível. */
 export const CAMPAIGN_POWER_DEFINITION = 'aventura-poder'
+/**
+ * Os inimigos da campanha (MP-35, parte 2): uma definição por tipo, cada uma com o controle do
+ * kernel que anda como a campanha (`tiles2d.rs`).
+ */
+export const CAMPAIGN_ENEMY_DEFINITIONS = Object.freeze({
+  walker: 'aventura-inimigo',
+  spiky: 'aventura-espinhoso',
+  shell: 'aventura-casco',
+  flyer: 'aventura-voador',
+  boss: 'aventura-guardiao',
+} as const)
+export type CampaignEnemyKind = keyof typeof CAMPAIGN_ENEMY_DEFINITIONS
+/** Há guardião vivo na fase: a saída que pede o guardião derrotado olha este valor. */
+export const CAMPAIGN_BOSS_ALIVE_GLOBAL = 'aventura-guardiao-vivo'
 /** Os gatilhos da fase (uma definição por tamanho: `aventura-gatilho-1`, …). */
 export const CAMPAIGN_TRIGGER_DEFINITION = 'aventura-gatilho'
 export const CAMPAIGN_TRIGGER_FIRED = 'disparado'
@@ -104,6 +118,12 @@ export const CAMPAIGN_APPEARANCE: Readonly<
   [CAMPAIGN_GEM_DEFINITION]: { color: '#66f5ff', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
   [CAMPAIGN_PLATFORM_DEFINITION]: { color: '#c7925b' },
   [CAMPAIGN_POWER_DEFINITION]: { color: '#ff4d55', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
+  // Os inimigos com as cores de `proDrawEntity`; o derrotado sai do mundo (a réplica some).
+  [CAMPAIGN_ENEMY_DEFINITIONS.walker]: { color: '#7a4c2a' },
+  [CAMPAIGN_ENEMY_DEFINITIONS.spiky]: { color: '#cf4454' },
+  [CAMPAIGN_ENEMY_DEFINITIONS.shell]: { color: '#7a4c2a' },
+  [CAMPAIGN_ENEMY_DEFINITIONS.flyer]: { color: '#5b73d6' },
+  [CAMPAIGN_ENEMY_DEFINITIONS.boss]: { color: '#8e3b9c' },
   'aventura-retorno': { color: '#55e37b' },
   'aventura-saida': { color: '#63f5ad' },
   'aventura-saida-secreta': { color: '#b96cff' },
