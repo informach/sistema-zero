@@ -122,7 +122,22 @@ async function trocarParte(page) {
   await page
     .locator('.kz-sala__barra')
     .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
-  await page.locator('[data-parte-visivel]').waitFor()
+  // A rolagem pode atualizar o observador antes de o navegador pintar o destaque.
+  // Confira as duas indicações no mesmo quadro, enquanto o aviso ainda tem texto.
+  await page.waitForFunction(
+    () => {
+      const atual = document.querySelector('.kz-sala__parte[data-parte-visivel]')
+      const mensagem = document.querySelector('.sz-lesson-live-notice:not(:empty)')
+      return (
+        atual &&
+        mensagem &&
+        getComputedStyle(mensagem).display === 'none' &&
+        getComputedStyle(atual).backgroundColor !== 'rgba(0, 0, 0, 0)'
+      )
+    },
+    undefined,
+    { timeout: 1000 },
+  )
   assert.equal(await aviso.isVisible(), false, 'aviso duplicado sobre o título')
   assert.notEqual(
     await parte.evaluate((el) => getComputedStyle(el).backgroundColor),
