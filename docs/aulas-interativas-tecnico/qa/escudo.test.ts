@@ -49,7 +49,7 @@ const daTrilha = {
       readFileSync(
         resolve(
           import.meta.dirname,
-          '../../aulas-interativas/construtor/prototipos-base/2d/nave-2d-completo.szproject.json',
+          '../../aulas-interativas/arquivados/prototipos-base/2d/nave-2d-completo.szproject.json',
         ),
         'utf8',
       ),
@@ -207,7 +207,7 @@ describe('conteúdo do Escudo', () => {
 
 const pasta = resolve(
   import.meta.dirname,
-  '../../aulas-interativas/construtor/poder-escudo-temporario',
+  '../../aulas-interativas/arquivados/poder-escudo-temporario',
 )
 describe.skipIf(!existsSync(resolve(pasta, 'escudo-aula-1.manifesto.json')))(
   'manifestos do Escudo',

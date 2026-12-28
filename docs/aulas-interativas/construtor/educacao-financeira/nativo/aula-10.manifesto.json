@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque cada data no seu lugar.",
+                "prompt": "Ligue cada data ao que aconteceu na poupança.",
                 "hints": [
                   "Comece pelo dia em que o dinheiro entrou.",
                   "Separe poder retirar de já ter recebido rendimento."

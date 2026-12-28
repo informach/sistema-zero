@@ -30,11 +30,11 @@ test('repertório local usa a derivação do Members, preserva públicos e expõ
 
 test('inventário lê o allowBlocks da autoria atual da Nave', async () => {
   const fonte = artefatoDeRepertorio().fontes.find(
-    (f) => f.pasta === 'construtor/nave-contra-asteroides',
+    (f) => f.pasta === 'arquivados/nave-contra-asteroides',
   )!
   const doc = await Bun.file(
     new URL(
-      '../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/blocos.json',
+      '../../../../docs/aulas-interativas/arquivados/nave-contra-asteroides/blocos.json',
       import.meta.url,
     ),
   ).json()

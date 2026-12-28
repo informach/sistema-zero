@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/21-somar-e-tirar-com-virgula
 
 ## Clipe video-21-ideia · Vírgula embaixo de vírgula
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `padaria-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `padaria-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-21-ideia-1 · O troco é o que falta
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `padaria-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `padaria-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Vinte e cinco centavos: chegou a sete e cinquenta.” | detalhe | Três pulos na reta: 7,25 para 7,50, para 8,00, para 10,00; em cada pulo cai o dinheiro: moeda de 25, moeda de 50, nota de 2. | só a voz da Helena | reta | contar junto |
 | 6 | “O troco é de dois reais e setenta e cinco centavos.” | comparacao | O dinheiro dos três pulos se junta, com R$ 2,75; ao lado, 10,00 − 7,25 = 2,75, com vírgula embaixo de vírgula. | só a voz da Helena | reta | conferir |
 | 7 | “Agora é a sua vez, com outra compra.” | medio (fusao) | Fusão para o palco do jogo da aula 21; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Juntar e trocar”, “Escrever a soma”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?” | conjunto | Visual do jogo: as casas com as fichas de 3,80 e 2,65 e o resultado vazio; nenhuma troca aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?” | conjunto | Visual do jogo: as casas com as fichas de 3,80 e 2,65 e o resultado vazio; nenhuma troca aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “E se a gente for completando até chegar no dez?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -45,7 +45,7 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-21-conferir · Olho no engano: a vírgula ficou torta
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -63,7 +63,7 @@
           "ancora": "Oi! Eu sou a Helena",
           "alvo": "abertura-curso",
           "mecanismo": "aparecer",
-          "detalhe": "Abertura do curso: Helena em plano médio, sobre um fundo claro; ao lado dela, uma moeda grande de um real."
+          "detalhe": "Abertura do curso: Helena em primeiro plano, centralizada e olhando para a criança desde o Oi. Abrir o plano na palavra dinheiro e revelar a moeda de um real."
         },
         {
           "ancora": "Oi! Eu sou a Helena",
@@ -227,7 +227,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "padaria-contas",
       "objetos": [
@@ -241,7 +241,9 @@
         "calendario",
         "extrato-quatro-linhas",
         "figurante-avo",
-        "figurante-padeiro"
+        "figurante-padeiro",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -260,6 +262,10 @@
           "ancora": "olhe o extrato da caixa da turma",
           "plano": "superior",
           "alvo": "extrato"
+        },
+        {
+          "ancora": "Comece na papelaria. Escolha o papel e algo para colorir sem gastar a reserva.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -364,9 +370,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece na papelaria. Escolha o papel e algo para colorir sem gastar a reserva.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar papel, canetas, giz e envelope da reserva. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Comece na papelaria. Escolha o papel e algo para colorir sem gastar a reserva.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, volte ao extrato e marque só o que mudou o saldo de hoje.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar extrato e calendário com hoje marcado. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, volte ao extrato e marque só o que mudou o saldo de hoje.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O extrato da turma com as quatro linhas sem valores e nenhuma marcada."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, papel, canetas, giz e envelope da reserva. Depois, extrato e calendário com hoje marcado. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a02-p01",
@@ -514,7 +542,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-colunas",
       "objetos": [
@@ -526,7 +554,9 @@
         "sanduiche",
         "bilhete-passeio",
         "quadro-plano",
-        "cartoes-despesa"
+        "cartoes-despesa",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -537,6 +567,10 @@
           "ancora": "ganhou vinte reais da avó",
           "plano": "superior",
           "alvo": "folha"
+        },
+        {
+          "ancora": "Na vitrine, separe o que falta, o que já temos e o que só dá pressa.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -643,9 +677,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Na vitrine, separe o que falta, o que já temos e o que só dá pressa.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar cartolina, lápis e relógio do anúncio. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Na vitrine, separe o que falta, o que já temos e o que só dá pressa.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, confira quais despesas entram na conta desta semana.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar calendário com duas semanas e três recibos. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, confira quais despesas entram na conta desta semana.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A folha da turma com a entrada de oitenta e os três cartões de despesa fora das colunas; nenhum saldo escrito."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, cartolina, lápis e relógio do anúncio. Depois, calendário com duas semanas e três recibos. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a03-p01",
@@ -792,7 +848,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "estante-cofrinho",
       "objetos": [
@@ -801,7 +857,9 @@
         "cofrinho",
         "barra-meta",
         "bloco-dez",
-        "faixa-semanas"
+        "faixa-semanas",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -820,6 +878,10 @@
         {
           "ancora": "Agora a turma tem uma meta maior",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -912,9 +974,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar duas lojas, caixas iguais e uma bicicleta de entrega. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, acompanhe o dinheiro no cofrinho, semana por semana.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar cofrinho e três marcas de tempo. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, acompanhe o dinheiro no cofrinho, semana por semana.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A barra de noventa e cinco com vinte preenchidos e a faixa das semanas vazia; nenhum aporte desenhado."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, duas lojas, caixas iguais e uma bicicleta de entrega. Depois, cofrinho e três marcas de tempo. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a04-p01",
@@ -1053,7 +1137,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena"],
       "cenario": "vitrine-bicicleta",
       "objetos": [
@@ -1062,7 +1146,9 @@
         "barra-segmentos",
         "tesoura",
         "etiqueta",
-        "jogo-caixa"
+        "jogo-caixa",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -1072,6 +1158,10 @@
         {
           "ancora": "dividir a etiqueta em dez partes iguais",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Comece pela faixa de quarenta reais. Encontre os valores de cada parte.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1171,9 +1261,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece pela faixa de quarenta reais. Encontre os valores de cada parte.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar faixa com quatro pedaços iguais e valores ainda soltos. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Comece pela faixa de quarenta reais. Encontre os valores de cada parte.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, refaça o preço do jogo, um desconto de cada vez.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar jogo e duas etiquetas de desconto viradas para baixo. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, refaça o preço do jogo, um desconto de cada vez.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A etiqueta 100 e duas etiquetas vazias ao lado; nenhum desconto calculado."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, faixa com quatro pedaços iguais e valores ainda soltos. Depois, jogo e duas etiquetas de desconto viradas para baixo. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a05-p01",
@@ -1310,10 +1422,17 @@
     {
       "clipe": "olitef-construtor-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "zappy"],
       "cenario": "quadro-planos",
-      "objetos": ["meme-bola-neve", "quadro-planos", "seta-base", "selo-brincadeira"],
+      "objetos": [
+        "meme-bola-neve",
+        "quadro-planos",
+        "seta-base",
+        "selo-brincadeira",
+        "caso-1",
+        "caso-2"
+      ],
       "planos": [
         {
           "ancora": "Sabe a bola de neve que desce o morro",
@@ -1330,6 +1449,10 @@
         {
           "ancora": "qual dos dois termina maior?",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1411,9 +1534,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar empréstimo de Dedé e duas páginas do calendário. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, compare onde chegam os dois planos.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar dois caminhos de moedas com a chegada em aberto. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, compare onde chegam os dois planos.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O quadro com 100 e 110 nas duas linhas, as duas setas de base e a coluna do segundo período vazia."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, empréstimo de Dedé e duas páginas do calendário. Depois, dois caminhos de moedas com a chegada em aberto. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a06-p01",
@@ -1572,7 +1717,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "banca-cesta",
       "objetos": [
@@ -1585,7 +1730,9 @@
         "cesta-compras",
         "barra-cem",
         "barra-cento-dez",
-        "figurante-jornaleiro"
+        "figurante-jornaleiro",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -1603,6 +1750,10 @@
         {
           "ancora": "Ela separou cem reais para a cesta de compras do mês",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Na mochila, descubra quanto custam as quatro parcelas juntas.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1707,9 +1858,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Na mochila, descubra quanto custam as quatro parcelas juntas.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar mochila e quatro parcelas separadas. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Na mochila, descubra quanto custam as quatro parcelas juntas.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, compare o que faltou para a cesta em cada mês.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, compare o que faltou para a cesta em cada mês.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "As barras de cem e de cento e dez alinhadas na mesma escala, sem o trecho que passa marcado."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, mochila e quatro parcelas separadas. Depois, mesma cesta em dois meses ao lado das notas. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a07-p01",
@@ -1860,7 +2033,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a07-p02",
       "aula": 7,
-      "duracaoEstimadaS": 75,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena"],
       "cenario": "rua-manha",
       "objetos": [
@@ -1873,7 +2046,9 @@
         "casas-interrogacao",
         "figurante-padeiro",
         "figurante-mecanico",
-        "figurantes-familias"
+        "figurantes-familias",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -1891,6 +2066,10 @@
         {
           "ancora": "um número chamado PIB",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -1979,9 +2158,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar recorte do jornal com os três lugares vazios. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, escolha o que entra na produção da cidade neste ano.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, escolha o que entra na produção da cidade neste ano.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "As caixas do PIB deste ano e do ano passado e as casinhas com pontos de interrogação, sem divisão desenhada."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, recorte do jornal com os três lugares vazios. Depois, padaria, oficina e bicicleta usada. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a08-p01",
@@ -2131,7 +2332,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "mesa-caixas",
       "objetos": [
@@ -2140,7 +2341,9 @@
         "caixa-aberta",
         "caixa-cadeado",
         "linha-data",
-        "lugares-vazios"
+        "lugares-vazios",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -2150,6 +2353,10 @@
         {
           "ancora": "Ele pode guardar esse dinheiro em dois lugares",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Primeiro, confira quanto a Debinha já tem para a excursão.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -2232,9 +2439,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, confira quanto a Debinha já tem para a excursão.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar Debinha com o extrato da excursão. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Primeiro, confira quanto a Debinha já tem para a excursão.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, ligue cada pista ao tipo de risco.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar calendário, contrato e etiqueta de preço sem ligações. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, ligue cada pista ao tipo de risco.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "As duas caixas, o calendário e dois lugares vazios pulsando ao lado, sem ícone nem palavra."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, Debinha com o extrato da excursão. Depois, calendário, contrato e etiqueta de preço sem ligações. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a09-p01",
@@ -2381,7 +2610,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena"],
       "cenario": "mesa-siglas",
       "objetos": [
@@ -2390,7 +2619,9 @@
         "grupo-ponteiro",
         "grupo-cesta",
         "jornal",
-        "cartao-contrato"
+        "cartao-contrato",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -2419,6 +2650,10 @@
         {
           "ancora": "o contrato da avó de Debinha segue o CDI",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Nos contratos, procure a regra que diz como o dinheiro rende.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -2506,9 +2741,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Nos contratos, procure a regra que diz como o dinheiro rende.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar três contratos e seus espaços de classificação. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Nos contratos, procure a regra que diz como o dinheiro rende.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, use a legenda para descobrir o que cada sigla representa.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar cartões de siglas separados das descrições. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, use a legenda para descobrir o que cada sigla representa.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O cartão Selic no grupo do ponteiro, os outros três soltos, e o contrato do CDI ao lado do jornal, sem ligação."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, três contratos e seus espaços de classificação. Depois, cartões de siglas separados das descrições. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a10-p01",
@@ -2644,7 +2901,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "rua-governo",
       "objetos": [
@@ -2658,7 +2915,9 @@
         "cartao-titulo",
         "figurante-avo",
         "figurante-vizinho",
-        "figurante-familia"
+        "figurante-familia",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -2752,9 +3011,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Na poupança, coloque as datas em ordem, começando pelo depósito.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar linha do tempo vazia e três datas ainda soltas. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Na poupança, coloque as datas em ordem, começando pelo depósito.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, compare os títulos pelas pistas que aparecem em cada um.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar três títulos ao lado dos cartões de características. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, compare os títulos pelas pistas que aparecem em cada um.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois cartões de título com as setas desenhadas pela metade, sem destino destacado."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, linha do tempo vazia e três datas ainda soltas. Depois, três títulos ao lado dos cartões de características. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a11-p01",
@@ -2883,7 +3164,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "zappy"],
       "cenario": "vitrine-escudo",
       "objetos": [
@@ -2895,7 +3176,9 @@
         "folha-regras",
         "predio-banco",
         "faixa-grupo",
-        "ficha"
+        "ficha",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -2913,6 +3196,10 @@
         {
           "ancora": "Imagine um escudo que cobre até dez fichas",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Primeiro, descubra quem recebe o dinheiro emprestado em cada papel de dívida.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -3000,9 +3287,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, descubra quem recebe o dinheiro emprestado em cada papel de dívida.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar papéis e destinatários sem setas entre eles. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Primeiro, descubra quem recebe o dinheiro emprestado em cada papel de dívida.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, confira quais valores ficam no mesmo escudo.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar um escudo e cartões dos dois grupos separados. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, confira quais valores ficam no mesmo escudo.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os cartões CDB e RDB dentro da faixa do mesmo grupo e o escudo do FGC parado acima, sem cobrir nenhum."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, papéis e destinatários sem setas entre eles. Depois, um escudo e cartões dos dois grupos separados. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a12-p01",
@@ -3143,7 +3452,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a12-p02",
       "aula": 12,
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -3155,7 +3464,9 @@
         "contorno-tracejado",
         "meme-placar",
         "jogadores",
-        "cartoes-virados"
+        "cartoes-virados",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -3185,6 +3496,10 @@
         {
           "ancora": "Hoje o jornal disse que o Ibovespa subiu",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -3267,9 +3582,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar sorveteria e movimentos da conta de Dedé. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, descubra o que cada sigla representa.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar cartões de siglas e figuras das pistas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, descubra o que cada sigla representa.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O cartão Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, cartões de siglas e figuras das pistas. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a13-p01",
@@ -3467,7 +3804,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-figurinhas",
       "objetos": [
@@ -3478,7 +3815,9 @@
         "icone-lupa",
         "icone-visto",
         "cartao-questao",
-        "figurante-amigo"
+        "figurante-amigo",
+        "caso-1",
+        "caso-2"
       ],
       "planos": [
         {
@@ -3497,6 +3836,10 @@
         {
           "ancora": "Agora uma questão de prova",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.",
+          "plano": "conjunto"
         }
       ],
       "eventos": [
@@ -3601,9 +3944,31 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.",
+          "alvo": "caso-1",
+          "mecanismo": "aparecer",
+          "detalhe": "Depois da pausa, voltar ao caso inicial. Mostrar mochila e etiquetas da compra, sem soma. Dar tempo para reconhecer o cenário."
+        },
+        {
+          "ancora": "Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, descubra qual valor é o empréstimo, qual é o juro e qual é o total.",
+          "alvo": "caso-2",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, mostrar contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+        },
+        {
+          "ancora": "Depois, descubra qual valor é o empréstimo, qual é o juro e qual é o total.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O cartão da questão com as barras de 80 e 100 e nenhuma parte destacada."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, mochila e etiquetas da compra, sem soma. Depois, contrato com três espaços em branco. O primeiro fica em destaque, sem solução."
     }
   ]
 }

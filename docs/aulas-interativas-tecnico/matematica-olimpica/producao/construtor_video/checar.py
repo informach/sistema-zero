@@ -6,9 +6,7 @@
 Roda antes do `gerar_conteudo.py --faixa construtor`; o `conferir.py` da pasta `producao-flat2d/` confere depois
 os arquivos gerados. Aqui:
 1. cada aula tem objetivo, resumo, engano e verificação, e de 3 a 4 clipes (duas ou três ideias e o engano comum); o
-   último segmento é o convite certo
-   (“Agora clique em Próxima parte.”, “Para descobrir, clique em Próxima parte.” no clipe que vem antes do jogo,
-   “Quando terminar, clique em Concluir aula.” no engano que fecha a aula);
+   último segmento da fala tem imagem e deixa a criança agir, sem comandos de navegação;
 2. a âncora de cada linha está no trecho, há no mínimo duas pausas por clipe, a última linha é uma pausa e o
    clipe cabe em MAXIMO_S segundos estimados (mais VOZ_S com as vozes e ABERTURA_S na abertura do curso);
 3. elenco, figurino, cenário, poses, expressões, planos, mecanismos e transições existem no vocabulário e no
@@ -167,14 +165,6 @@ def catalogo():
     return {int(k): v for k, v in json.loads(saida.stdout).items()}
 
 
-def convite_esperado(indice, total):
-    if indice == total - 1:
-        return 'Quando terminar, clique em Concluir aula.'
-    if indice == total - 2:
-        return 'Para descobrir, clique em Próxima parte.'
-    return 'Agora clique em Próxima parte.'
-
-
 def conferir(aulas, jogo):
     erros = []
     resumo = []
@@ -216,11 +206,11 @@ def conferir(aulas, jogo):
             teto = MAXIMO_S + (VOZ_S if tem_voz(linhas) else 0) + (ABERTURA_S if abertura else 0)
             if segundos > teto:
                 erros.append(f'{nome}: {segundos} s estimados; o máximo deste clipe é {teto} s (uma ideia por clipe)')
-            # 1. convite
-            ultimo = c['segmentos'][-1]
-            esperado = convite_esperado(i, len(clipes))
-            if ultimo['linha'] is not None or ultimo['texto'] != esperado:
-                erros.append(f'{nome}: o último segmento precisa ser X(..., "{esperado}")')
+            # A criança deve saber o que fazer mesmo que o vídeo seja visto fora da plataforma.
+            if re.search(r'próxima parte|concluir aula', fala, re.I):
+                erros.append(f'{nome}: retire a instrução de navegação da fala')
+            if not linhas or c['segmentos'][-1]['linha'] is None or not fala.endswith('[short pause]'):
+                erros.append(f'{nome}: encerre com uma ação ou pergunta visível e tempo para responder')
             # 2. pausas
             pausas = [l for l in linhas if l['pausaS']]
             if len(pausas) < 2:

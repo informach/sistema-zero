@@ -95,11 +95,6 @@ def V(quem, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', t
     return s
 
 
-def X(tag, texto):
-    """Fala sem linha própria na folha (o convite para a ação real da plataforma)."""
-    return dict(tag=tag, texto=texto, linha=None)
-
-
 def C(titulo, elenco, cenario, figurino, objetos, termina, segmentos):
     return dict(titulo=titulo, elenco=elenco, cenario=cenario, figurino=figurino, objetos=objetos, terminaEm=termina, segmentos=segmentos)
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/25-receita-para-mais-gente.r
 
 ## Clipe video-25-ideia · Primeiro uma parte, depois todas
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-pasteis` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`, Debinha criança `debinha-passeio`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-pasteis` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-25-ideia-1 · Nem tudo cresce junto
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-coral`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-coral`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Isso, Zappy!” | comparacao | À esquerda, o relógio com 3 minutos para 5 e para 10 pessoas; à direita, 5 garrafinhas viram 10. | só a voz da Helena | coral | comparar os dois casos |
 | 5 | “Então nem tudo cresce junto.” | medio | A pergunta escrita em cima dos dois casos: a música com “não dobra” e a água com “dobra”. | Helena `apresentar` (satisfeita); Debinha `comemorar` | coral | nomear a ideia |
 | 6 | “Agora é a sua vez, com uma receita em que tudo cresce junto.” | medio (fusao) | Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Completar a tabela”, “Ir além da tabela”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?” | conjunto | Visual do jogo: a tabela com a coluna de 4 pessoas pronta, 6, 2 e 400, e as colunas de 2 e de 6 pessoas em zero. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?” | conjunto | Visual do jogo: a tabela com a coluna de 4 pessoas pronta, 6, 2 e 400, e as colunas de 2 e de 6 pessoas em zero. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Não! Todo mundo canta junto, ao mesmo tempo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -44,7 +44,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-25-conferir · Olho no engano: somou em vez de multiplicar
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quintal-com-limoeiro` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-jardineira`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quintal-com-limoeiro` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

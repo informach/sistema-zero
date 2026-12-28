@@ -4,7 +4,7 @@
 
 O curso foi de 25 para 45 aulas, em nove módulos, pelo [plano aprovado](../PLANO-DE-AULAS-2026-12-27.md): as 53 habilidades de Matemática da BNCC do 4º e do 5º ano e os 26 conteúdos da Mirim 2 e do Canguru P e E têm aula. Nenhum vídeo foi gravado.
 
-- **Cada aula:** dois vídeos de ideia (três nas aulas 31, 33 e 40), o Faça você e o "Olho no engano", que agora fecha as 45 aulas. São 138 clipes e cerca de 153 minutos já com as pausas, pouco mais de três minutos por aula.
+- **Cada aula:** dois vídeos de ideia (três nas aulas 31, 33 e 40), o Faça você e o "Olho no engano", que agora fecha as 45 aulas. São 138 clipes e cerca de 149 minutos já com as pausas, pouco mais de três minutos por aula.
 - **Faça você:** 109 atividades, duas ou três por aula. Os dois primeiros momentos seguem o vídeo e um caso novo; o terceiro é um desafio ou "Agora crie o seu". Em sete aulas (4, 5, 9, 14, 21, 22 e 36), a criança inventa a história ou o problema na tela.
 - **O que mudou de lugar:** a mediana e a soma dos ângulos saíram do curso, porque o Inventor já ensina as duas. A sobra da divisão ficou junto da divisão (aula 7), e o dominó, junto dos giros (aula 33).
 - **Correções das aulas de antes:** a seta gira para a direita, e a fala diz isso (aula 33); com duas cores, três bolinhas garantem duas iguais (aula 10); os aros têm nome de verdade, skate e patins, no vídeo e no jogo (aula 15); perímetro, volume, múltiplo, dobro e triplo são ditos e explicados.

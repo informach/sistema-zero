@@ -48,7 +48,7 @@ test('fontes opcionais não comprovam repertório universal e cursos futuros nã
     'arquivados/desafio-primeiro-jogo',
     'arquivados/a-ilha-do-farol',
     'arquivados/o-jardim-secreto',
-    'construtor/nave-contra-asteroides',
+    'arquivados/nave-contra-asteroides',
     'inventor/corre-dino',
   ])
   // Lacunas (01/11/2026, pela Jornada): o Vale usa só blocos da trilha, sem clique em grupo nem

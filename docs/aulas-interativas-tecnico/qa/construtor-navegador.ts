@@ -23,7 +23,7 @@ type Projeto = Parameters<typeof renderProjectToPreviewDocAsync>[0] & {
   files: Record<string, string>
 }
 
-const raiz = resolve(import.meta.dirname, '../../aulas-interativas/construtor')
+const raiz = resolve(import.meta.dirname, '../../aulas-interativas/arquivados')
 const [saida = '/tmp/construtor-navegador', modo = 'tudo'] = process.argv.slice(2)
 mkdirSync(saida, { recursive: true })
 

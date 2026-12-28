@@ -60,7 +60,7 @@ import { extrairPartesElevenLabs } from './roteiro-elevenlabs'
 
 const AULAS = ['aula-1', 'aula-2'] as const
 const dir = fileURLToPath(
-  new URL('../../aulas-interativas/construtor/minha-primeira-peca/', import.meta.url),
+  new URL('../../aulas-interativas/arquivados/minha-primeira-peca/', import.meta.url),
 )
 const ler = (nome: string) => readFileSync(`${dir}${nome}`, 'utf8')
 

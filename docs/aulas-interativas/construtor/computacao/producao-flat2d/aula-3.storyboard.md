@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). V
 
 ## Clipe computacao-construtor-a03-p01 · Fileiras de cadeiras
 
-Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `patio-da-estacao`
+Duração estimada: 57 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `patio-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,26 +18,26 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 6 | “Conte comigo:” | superior | A plateia vista de cima, sem números e sem arcos. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | contar |
 | 7 | “Três fileiras de quatro cadeiras:” | superior | Os números 1, 2 e 3 acendem nas fileiras; depois, 1 a 4 nas cadeiras da primeira; no fim, o 12 grande ao lado. | Helena `comemorar` | plateia | confirmar o aquecimento |
 | 8 | “se ele fizesse quatro fileiras de três,” | comparação | Ao lado da plateia larga, o contorno vazio de uma plateia comprida, de quatro fileiras de três, só com os lugares tracejados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | comparar forma e total |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; as duas plateias ficam ao fundo. | Helena `apresentar` | plateias | passar a vez |
+| 9 | “Ainda são doze! O que muda é o desenho das fileiras.” | conjunto | Deslocar as mesmas doze cadeiras, de três fileiras de quatro para quatro de três. Deixar os dois desenhos lado a lado. | Helena `apresentar` | plateias | conferir a previsão |
 
-**Termina em:** a plateia de três fileiras de quatro ao lado do contorno vazio da plateia de quatro fileiras de três; Helena em escuta.
+**Termina em:** Deslocar as mesmas doze cadeiras, de três fileiras de quatro para quatro de três. Deixar os dois desenhos lado a lado.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `patio-da-estacao`; objetos `telao-de-pano`, `cadeiras`, `arco-de-dentro`, `arco-de-fora`, `numero-doze`, `plateias-lado-a-lado`.
 
 ## Clipe computacao-construtor-a03-p02 · Até a mesa do som
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-estacao`
+Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “a mesa do som ficou ali do lado,” | superior | Vista de cima: na ponta da terceira fileira aparece a mesa do som, com fios e uma caixa de som. | Helena `apontar-d` | duas fileiras prontas | mudar o caso |
+| 1 | “a mesa do som ocupa o último lugar” | superior | Vista de cima: na ponta da terceira fileira aparece a mesa do som, com fios e uma caixa de som. | Helena `apontar-d` | duas fileiras prontas | mudar o caso |
 | 2 | “Ih, a última cadeira vai bater na mesa!” | superior | Uma quarta cadeira tracejada aparece em cima da mesa, com estrelinhas de batida. | Dedé `falando`, o Dedé fala segurando a quarta cadeira no ar | outras fileiras | a contagem fixa falha |
 | 3 | “antes de cada cadeira, olhar o próximo lugar.” | próximo | A Debinha se abaixa e olha o lugar à frente, com a mão na testa; acima dela, um balão com um olho e um ponto de interrogação. | Debinha `pensar` | fileira | regra que olha antes |
 | 4 | “Se ainda tem espaço, põe a cadeira e anda;” | superior | Uma cadeira entra no lugar livre e a Debinha dá um passo; o próximo lugar ganha um contorno de checagem. | Helena `apresentar` | mesa | continuar |
 | 5 | “se chegou na mesa, para e começa a fileira seguinte.” | superior | O lugar à frente encosta na mesa, e o contorno vira uma placa de pare desenhada, sem texto. | Helena `apresentar` | cadeiras | parar |
 | 6 | “É como pôr livros numa prateleira:” | detalhe | Uma mão põe livros numa prateleira, um ao lado do outro, até o último encostar na lateral. | Helena `apresentar` | prateleira | analogia |
 | 7 | “Quantas cadeiras a regra da Debinha põe?” | superior | A terceira fileira vazia até a mesa, sem cadeiras e sem números. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | prever |
-| 8 | “Três, e ela para sozinha,” | superior | Três cadeiras entram uma a uma, com 1, 2 e 3; a placa de pare aparece encostada na mesa. | Helena `comemorar` | outras fileiras | confirmar a previsão |
+| 8 | “Três, e ela para sozinha,” | superior | Depois da pausa, a Debinha mostra três dedos. Três cadeiras entram uma a uma, com 1, 2 e 3; a placa de pare aparece encostada na mesa. | Helena `comemorar` | outras fileiras | confirmar a previsão |
 | 9 | “Por que essa regra serve para qualquer fileira,” | comparação | Duas fileiras vazias de tamanhos diferentes, uma curta e uma comprida, lado a lado, com a placa de pare no fim de cada uma. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o viveiro da estação com a terra em fileiras e a cerca, sem nenhuma muda plantada. | Helena `apresentar` | viveiro | passar a vez |
 

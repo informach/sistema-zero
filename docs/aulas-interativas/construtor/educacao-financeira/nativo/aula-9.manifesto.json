@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada contrato à sua regra.",
+                "prompt": "Ligue cada contrato à regra que define o rendimento.",
                 "hints": [
                   "Procure primeiro a regra que soma duas partes.",
                   "Lembre qual pedaço da regra foi travado no começo."
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Use as descrições para montar a legenda.",
+                "prompt": "Leia as pistas e encaixe uma sigla em cada espaço. Uma sigla fica de fora.",
                 "hints": [
                   "Leia cada descrição e procure a sigla que mede aquilo.",
                   "Qual referência foi combinada?"

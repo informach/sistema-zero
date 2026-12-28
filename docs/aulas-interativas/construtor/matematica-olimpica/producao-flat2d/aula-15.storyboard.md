@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/15-quem-esta-nos-dois-grupos
 
 ## Clipe video-15-ideia · Quem faz as duas coisas fica no meio
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “E quem não faz nenhum dos dois fica do lado de fora e também conta na turma.” | detalhe | Bolinhas cinza aparecem fora dos aros, dentro de uma moldura com a palavra “turma”. | só a voz da Helena | aros | mostrar o lado de fora |
 | 7 | “Agora é a sua vez, com dois aros.” | medio (fusao) | Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só skate e só patins”, “Todos”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “Treze usam skate, onze usam patins, e três usam os dois.” | conjunto | Visual do jogo: os dois aros vazios, skate azul e patins laranja, e os números 13, 11 e 3 em cima, aparecendo quando são ditos. | Helena `apontar-d` (atencao) | aros | apresentar o caso |
-| 9 | “Para que região vai o cartão dos que usam os dois?” | conjunto | O cartão com o 3 ao lado dos aros; ele não entra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Encontre o lugar de quem usa tanto o skate quanto os patins. Para onde vai esse cartão?” | conjunto | O cartão com o 3 ao lado dos aros; ele não entra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** os dois aros vazios do jogo, skate e patins, com 13, 11 e 3 ao lado e o cartão do plano.
 
@@ -45,7 +45,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-15-conferir · Olho no engano: quem ficou de fora
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

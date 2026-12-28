@@ -1,12 +1,12 @@
 # Aula 30 · Ampliar e reduzir sem deformar
 
-Ampliar e reduzir uma figura na malha usando a mesma regra em todos os lados e dizer por que ela não deformou, comparando os lados e os cantos. · Faça você: Desenhe a casinha duas vezes maior. Ligue os pontos e feche a figura. Depois, outros casos: Uma destas fotos diminuiu sem esticar. Toque nela para medir. · Plano do jogo: Desenhar o dobro · Conferir a medida · Olhar os cantos · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Ampliar e reduzir uma figura na malha usando a mesma regra em todos os lados e dizer por que ela não deformou, comparando os lados e os cantos. · Faça você: Desenhe a casinha duas vezes maior. Ligue os pontos e feche a figura. Depois, outros casos: Uma destas fotos diminuiu sem deformar. Toque nela para medir. · Plano do jogo: Desenhar o dobro · Conferir a medida · Olhar os cantos · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/30-ampliar-e-reduzir-sem-deformar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-30-ideia · O dobro em todos os lados
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `computador-da-sala` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `computador-da-sala` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-30-ideia-1 · Reduzir com a mesma regra
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Vai para dois.” | detalhe | A moldura fecha em 5 por 2, com o foguete inteiro dentro; ela pula para o chaveiro. | só a voz da Helena | foto | mostrar o resultado |
 | 5 | “Agora veja o que acontece quando a altura diminui e a largura fica em quatro.” | comparacao | Lado a lado: a foto certa, 5 por 2, e outra com 5 de altura e 4 de largura, em que o foguete aparece baixo e largo. | Dedé `surpresa` | foto certa | comparar com a que deforma |
 | 6 | “Agora é a sua vez de desenhar.” | medio (fusao) | Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desenhar o dobro”, “Conferir a medida”, “Olhar os cantos”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “Esta casinha tem dois de largura. Como ela fica duas vezes maior?” | conjunto | Visual do jogo: a malha de pontos com a casinha azul à esquerda, 2 espaços de largura; o resto da malha está vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?” | conjunto | Visual do jogo: a malha de pontos com a casinha azul à esquerda, 2 espaços de largura; o resto da malha está vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a casinha azul do jogo na malha de pontos, com o espaço ao lado vazio, e o cartão do plano.
 
@@ -42,7 +42,7 @@ Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-30-conferir · Olho no engano: somar em vez de multiplicar
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-da-sala` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-da-sala` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

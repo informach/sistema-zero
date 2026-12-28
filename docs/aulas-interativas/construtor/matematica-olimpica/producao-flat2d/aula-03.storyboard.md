@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-somar-com-troca-e-pensar-
 
 ## Clipe video-3-ideia · Pensar antes quanto vai dar
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `galpao-da-reciclagem` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `galpao-da-reciclagem` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-ideia-1 · Dez de uma casa viram uma da esquerda
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `galpao-da-reciclagem` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `galpao-da-reciclagem` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Precisa: são dez azuis, que viram uma roxa.” | detalhe | As 10 azuis viram uma roxa, que pula para os milhares; um 0 entra na casa das centenas; ficam 4 roxas. | só a voz da Helena | dezenas e unidades | contar junto |
 | 6 | “Quatro mil e dez latinhas, pertinho dos quatro mil.” | conjunto | O número 4.010 aparece embaixo das casas, ao lado do 4.000 redondo; Dedé comemora. | Helena `apresentar` (satisfeita); Dedé `comemorar` | casas | mostrar o resultado |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pensar antes”, “Trocar dez por uma”, “Escrever a soma”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?” | conjunto | Visual do jogo: quatro casas com as fichas das duas parcelas, 1.980 e 3.450, e o lugar da soma vazio; nenhuma troca acontece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?” | conjunto | Visual do jogo: quatro casas com as fichas das duas parcelas, 1.980 e 3.450, e o lugar da soma vazio; nenhuma troca acontece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as quatro casas do jogo com as fichas de 1.980 e de 3.450 juntas e nenhuma troca feita, com o cartão do plano ao lado.
 
@@ -45,7 +45,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-conferir · Olho no engano: dois algarismos numa casa só
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

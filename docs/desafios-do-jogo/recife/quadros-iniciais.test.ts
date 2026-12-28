@@ -30,7 +30,7 @@ const faisca = new Set([
   ...blocos('arquivados/desafio-primeiro-jogo'),
   ...blocos('arquivados/o-jardim-secreto'),
 ])
-const construtor = new Set([...faisca, ...blocos('construtor/nave-contra-asteroides')])
+const construtor = new Set([...faisca, ...blocos('arquivados/nave-contra-asteroides')])
 const inventor = new Set([...construtor, ...blocos('inventor/corre-dino')])
 
 test('os cinco quadros são determinísticos, por público, e só usam o repertório declarado', () => {

@@ -27,7 +27,7 @@ const help = `# Passo a passo do projeto: Escudo temporário\n\nPoder do Constru
 await gerarPoder({
   nome: 'Escudo temporário',
   pasta: 'poder-escudo-temporario',
-  trilha: 'construtor',
+  trilha: 'arquivados',
   prefixo: 'escudo',
   tipo: 'Poder do Construtor',
   curso: ESCUDO_CURSO,

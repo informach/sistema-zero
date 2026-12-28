@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/42-semanas-meses-e-calendari
 
 ## Clipe video-42-ideia · A semana volta de sete em sete
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `clube-de-xadrez` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `clube-de-xadrez` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-42-ideia-1 · Virar a página do mês
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `jardim-da-casa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `jardim-da-casa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “O Dedé foi de semana em semana: sete, catorze, e mais dois.” | comparacao | Embaixo, o caminho do Dedé: de 25 de março a 1º de abril, a 8 de abril e mais dois dias; os dois caminhos terminam no dia 10. | só a voz da Helena | caminho da Debinha | mostrar a estratégia 2 |
 | 6 | “Nem todo mês tem trinta e um dias.” | detalhe | Doze folhinhas, uma de cada mês: as de 30 dias acendem em azul, a de fevereiro em laranja e as outras ficam com 31. | só a voz da Helena | folhinhas | mostrar os meses |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 42; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar 23 dias”, “Contar as semanas”, “Dizer o dia”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Que dia da semana vai ser daqui a vinte e três dias?” | conjunto | Visual do jogo: a página de maio com o dia 4 marcado numa quinta, sem nenhum salto dado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Daqui a vinte e três dias, que dia da semana será?” | conjunto | Visual do jogo: a página de maio com o dia 4 marcado numa quinta, sem nenhum salto dado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o calendário de maio do jogo com o dia 4 marcado, nenhum salto dado, e o cartão do plano ao lado.
 
@@ -46,7 +46,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-42-conferir · Olho no engano: hoje ainda não passou
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

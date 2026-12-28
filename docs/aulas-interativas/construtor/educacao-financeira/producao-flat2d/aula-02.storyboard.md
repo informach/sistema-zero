@@ -30,7 +30,7 @@ Duração estimada: 81 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`, `debinha-crianca`; cenário `vitrine-papelaria`; objetos `cartaz-relogio`, `caixa-lapis`, `balao-pensamento`, `cartolina`, `tres-colunas`, `verba`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a02-p02 · Entradas, saídas e saldo
-Duração estimada: 80 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa de casa com a folha de duas colunas
+Duração estimada: 91 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa de casa com a folha de duas colunas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,11 +45,13 @@ Duração estimada: 80 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 9 | “Ele fica anotado no plano” | superior | O bilhete vai para um quadrinho de plano, ao lado da folha, sem tocar nas colunas. | Helena `apresentar` | colunas | o que não foi pago fica no plano |
 | 10 | “Agora olhe o caixa da feira da turma” | superior | Folha nova com a entrada de oitenta e três cartões sem valor: materiais, transporte e lanche da semana que vem. | Helena sai do quadro | folha | nova situação |
 | 11 | “Quais dessas despesas entram no saldo desta semana” | superior | Os três cartões fora das colunas. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 12 | “Na vitrine, separe o que falta, o que já temos e o que só dá pressa.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar cartolina, lápis e relógio do anúncio. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 13 | “Depois, confira quais despesas entram na conta desta semana.” | conjunto | Ao lado, mostrar calendário com duas semanas e três recibos. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Já vou tirar os quatro do saldo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A folha da turma com a entrada de oitenta e os três cartões de despesa fora das colunas; nenhum saldo escrito.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, cartolina, lápis e relógio do anúncio. Depois, calendário com duas semanas e três recibos. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `mesa-colunas`; objetos `carteira`, `folha-colunas`, `nota-dez`, `moeda`, `copo-suco`, `sanduiche`, `bilhete-passeio`, `quadro-plano`, `cartoes-despesa`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `mesa-colunas`; objetos `carteira`, `folha-colunas`, `nota-dez`, `moeda`, `copo-suco`, `sanduiche`, `bilhete-passeio`, `quadro-plano`, `cartoes-despesa`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

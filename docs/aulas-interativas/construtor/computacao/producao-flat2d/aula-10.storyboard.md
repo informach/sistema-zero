@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-10.md). 
 
 ## Clipe computacao-construtor-a10-p01 · Quem disse, quando e como sabe
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
+Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 7 | “Qual dessas fontes responde às três perguntas?” | comparação | As três fontes lado a lado, embaixo dos três cartões de pergunta; nada é marcado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | avaliar as fontes |
 | 8 | “O aviso da guarda-parque:” | detalhe | Os três cartões de pergunta ganham um visto, um por vez, ligados ao aviso da guarda-parque. | Helena `apresentar` | outras fontes | confirmar o aquecimento |
 | 9 | “Elas contam como três confirmações, ou como uma só?” | detalhe | Os três balões encaminhados, parados, sem nenhuma linha entre eles. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | cópia ou nova evidência |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; as três fontes ficam ao fundo. | Helena `apresentar` | fontes | passar a vez |
+| 10 | “É uma só fonte” | conjunto | Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista. | Helena `apresentar` | fontes | conferir a previsão |
 
 **Voz do Dedé:** “Vou avisar todo mundo agora mesmo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** as três fontes ao fundo, com os balões encaminhados sem ligação entre si; Helena em escuta.
+**Termina em:** Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `tablet-da-estacao`, `balao-de-mensagem`, `tres-perguntas`, `print-antigo`, `mensagens-encaminhadas`, `aviso-da-guarda`, `fontes-lado-a-lado`.
 

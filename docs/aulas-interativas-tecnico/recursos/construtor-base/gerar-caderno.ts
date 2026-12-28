@@ -30,7 +30,7 @@ export function gerarCaderno(
   const directory = resolve(root, 'docs/aulas-interativas-tecnico/recursos', resource)
   const meta = JSON.parse(readFileSync(resolve(directory, 'caderno-metadados.json'), 'utf8'))
   const pages = JSON.parse(readFileSync(resolve(directory, 'caderno-conteudo.json'), 'utf8'))
-  const course = resolve(root, 'docs/aulas-interativas/construtor', meta.course)
+  const course = resolve(root, 'docs/aulas-interativas/arquivados', meta.course)
   const cache = new Map<string, any>()
   const project = (stage: string) => {
     if (!cache.has(stage))

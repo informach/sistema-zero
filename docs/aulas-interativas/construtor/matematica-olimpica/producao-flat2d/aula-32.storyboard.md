@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/32-espelhar-e-deslizar.rotei
 
 ## Clipe video-32-ideia · A outra metade no espelho
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-32-ideia-1 · Deslizar sem girar
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Então espelhar e deslizar são a mesma coisa?” | conjunto | O Zappy aparece ao lado da tela, longe da cama, e fala. | Zappy `falando`; Debinha `repouso` | malha | tentar o engano comum |
 | 6 | “Não são, Zappy.” | comparacao | Dois adesivos de peixe na parede: em cima, um peixe desliza e continua olhando para a direita; embaixo, outro passa pela linha do espelho e fica olhando para a esquerda. | Zappy `pensando` | cama | separar os dois movimentos |
 | 7 | “Agora é a sua vez, com uma borboleta.” | medio (fusao) | Fusão para o palco do jogo da aula 32; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Completar o desenho”, “Dizer a regra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Onde ficam as casas da outra asa?” | conjunto | Visual do jogo: a malha com a linha rosa do espelho no meio, a asa da esquerda pintada e o lado direito vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?” | conjunto | Visual do jogo: a malha com a linha rosa do espelho no meio, a asa da esquerda pintada e o lado direito vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Então espelhar e deslizar são a mesma coisa?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -46,7 +46,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-32-conferir · Olho no engano: copiar para o lado não é espelhar
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `computador-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

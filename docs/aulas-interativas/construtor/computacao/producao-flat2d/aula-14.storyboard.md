@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-14.md). 
 
 ## Clipe computacao-construtor-a14-p01 · As figurinhas do álbum
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
+Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,11 +18,11 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 6 | “faça o joinha para cada figurinha que entra no álbum.” | superior | A fila parada; uma setinha pequena fica sobre a primeira figurinha, e nenhuma é marcada. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | aplicar o filtro |
 | 7 | “Entram a onça e o sapo:” | superior | A onça e o sapo deslizam para os espaços vazios do álbum; o número 2 aparece grande ao lado. | Helena `comemorar` | outras figurinhas | confirmar o aquecimento |
 | 8 | “o jogador e os tucanos ficaram de fora,” | comparação | O jogador e os dois tucanos parados num canto da mesa, em dois grupinhos separados, sem nenhuma explicação. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | explicar o critério |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o álbum e as figurinhas ficam ao fundo. | Helena `apresentar` | álbum | passar a vez |
+| 9 | “O jogador é de outro álbum” | conjunto | Helena compara o jogador com a capa do álbum e os dois tucanos com o tucano já colado. | Helena `apresentar` | álbum | conferir a previsão |
 
 **Voz do Dedé:** “Tomara que venha a onça!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o jogador e os dois tucanos fora do álbum, em dois grupinhos; Helena em escuta.
+**Termina em:** Helena compara o jogador com a capa do álbum e os dois tucanos com o tucano já colado.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `album-da-reserva`, `pacotinhos`, `filtro-duas-perguntas`, `fila-de-figurinhas`, `numero-dois`.
 

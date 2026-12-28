@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua o saldo de hoje.",
+                "prompt": "Marque só o que já entrou na conta da excursão.",
                 "hints": [
                   "Marque o que já entrou de verdade.",
                   "Compare trinta e sete com o saldo de hoje."
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque cada pista no risco certo.",
+                "prompt": "Ligue cada pista ao tipo de risco que ela mostra.",
                 "hints": [
                   "Comece pelo prazo. Depois, veja quem deve.",
                   "Verifique o dia em que o dinheiro já deve estar disponível."

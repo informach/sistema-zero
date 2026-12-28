@@ -30,7 +30,7 @@ for (const audience of ['kids', 'adult'] as const)
       const authored: unknown = await Bun.file(
         resolve(
           import.meta.dirname,
-          `../../../../docs/aulas-interativas/construtor/a-tartaruga/tartaruga-${lessonSlug}.manifesto.json`,
+          `../../../../docs/aulas-interativas/arquivados/a-tartaruga/tartaruga-${lessonSlug}.manifesto.json`,
         ),
       ).json()
       if (!isLearningManifest(authored)) throw Error('Autoria inválida')

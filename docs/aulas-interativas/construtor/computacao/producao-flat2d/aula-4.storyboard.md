@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-4.md). V
 
 ## Clipe computacao-construtor-a04-p01 · O colete e o adulto
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `beira-do-lago`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `beira-do-lago`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,11 +20,11 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 8 | “Não pode, porque falta o colete,” | detalhe | O cartão do colete ganha um x; o do adulto continua com o visto; o cartão do barco mostra um joinha para baixo. | Helena `apresentar`, `joinha-baixo` | cartão do adulto | explicar o não |
 | 9 | “basta faltar uma condição para a resposta virar não.” | médio da professora | Os dois casos lado a lado, ao fundo: dois vistos e o barco liberado; um x e o barco parado. | Helena `apresentar` | casos | nomear a ideia |
 | 10 | “de quantos jeitos diferentes dá para combinar colete e adulto,” | comparação | Os dois casos já conferidos e, ao lado, um espaço com um ponto de interrogação; nada se acrescenta. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | combinar os casos |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o deque e os cartões ao fundo. | Helena `apresentar` | deque | passar a vez |
+| 11 | “São quatro combinações” | conjunto | Helena aponta os quatro pares possíveis. Destacar o par em que as duas condições valem e deixar o barco parado. | Helena `apresentar` | deque | conferir a previsão |
 
 **Voz da Debinha:** “Já estou de colete, posso entrar no barco?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** os dois casos conferidos e um espaço com um ponto de interrogação ao lado; Helena em escuta.
+**Termina em:** Helena aponta os quatro pares possíveis. Destacar o par em que as duas condições valem e deixar o barco parado.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `beira-do-lago`; objetos `deque`, `barco-a-remo`, `colete-salva-vidas`, `banco-do-deque`, `cartao-colete`, `cartao-adulto`, `cartao-e`, `cartao-barco`, `quadro-de-combinacoes`.
 

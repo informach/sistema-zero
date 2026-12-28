@@ -39,7 +39,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha o papel e um item para colorir.",
+                "prompt": "Escolha papel e um item para colorir. Deixe pelo menos R$ 40 guardados.",
                 "hints": [
                   "Compare o que sobra usando canetas ou giz.",
                   "Troco é a diferença entre o que se entrega e o que se paga."
@@ -80,7 +80,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Marque só os movimentos de hoje.",
+                "prompt": "Marque só o que já mudou o saldo de hoje.",
                 "hints": [
                   "Procure o que já entrou e o que já saiu.",
                   "Use o saldo de hoje como ponto de partida."

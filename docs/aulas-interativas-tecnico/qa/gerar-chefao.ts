@@ -28,7 +28,7 @@ const help = `# Passo a passo do projeto: Chefão com resistência\n\nPoder do C
 await gerarPoder({
   nome: 'Chefão com resistência',
   pasta: 'poder-chefao-com-resistencia',
-  trilha: 'construtor',
+  trilha: 'arquivados',
   prefixo: 'chefao',
   tipo: 'Poder do Construtor',
   curso: CHEFAO_CURSO,

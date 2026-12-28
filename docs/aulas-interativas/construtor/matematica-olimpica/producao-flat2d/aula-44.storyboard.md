@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/44-temperatura-a-mais-alta-e
 
 ## Clipe video-44-ideia · Ler o termômetro
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `duas-cidades` · Figurino: Helena `helena-aula`, Dedé criança `dede-casaco`, Debinha criança `debinha-praia`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `duas-cidades` · Figurino: Helena `helena-aula`, Dedé criança `dede-casaco`, Debinha criança `debinha-praia`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Na terça mudou oito graus.” | detalhe | Uma seta sobe da coluna azul à laranja em cada dia, com 8, 11 e 6; a quarta ganha contorno. | Debinha `comemorar` | colunas | contar junto |
 | 6 | “Veja só: o dia que mais mudou é o que tem a maior diferença entre as duas colunas.” | conjunto | A seta da quarta, a mais comprida, pulsa. | Helena `apresentar` (satisfeita); Debinha `apontar-d` | gráfico | nomear a regra |
 | 7 | “Agora é a sua vez, com um termômetro.” | medio (fusao) | Fusão para o palco do jogo da aula 44; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Marcar a tarde”, “Achar a diferença”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos graus subiu?” | conjunto | Visual do jogo: o termômetro em 17 °C, com a marca “de manhã”, e o espaço do resultado vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Quantos graus a temperatura subiu?” | conjunto | Visual do jogo: o termômetro em 17 °C, com a marca “de manhã”, e o espaço do resultado vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “O dia tem duas temperaturas! Qual eu anoto?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -45,7 +45,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-44-conferir · Olho no engano: o mais quente não é o que mais mudou
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `piscina-do-clube` · Figurino: Helena `helena-aula`, Dedé criança `dede-natacao`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `piscina-do-clube` · Figurino: Helena `helena-aula`, Dedé criança `dede-natacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

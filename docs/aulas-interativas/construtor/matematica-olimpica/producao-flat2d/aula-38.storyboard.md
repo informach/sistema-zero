@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/38-perimetro-a-volta-da-figu
 
 ## Clipe video-38-ideia · Dar a volta sem pular nenhum lado
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `palco-do-show` · Figurino: Helena `helena-aula`, Debinha criança `debinha-danca`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `palco-do-show` · Figurino: Helena `helena-aula`, Debinha criança `debinha-danca`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-38-ideia-1 · A mesma volta, áreas diferentes
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `canteiro-da-praca` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `canteiro-da-praca` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “No comprido são seis.” | superior | Cada canteiro se enche de flores, um de cada vez, com 6, 10 e 12. | só a voz da Helena | cercas | contar junto |
 | 7 | “Olha só: dois canteiros podem ter a mesma volta e áreas diferentes.” | conjunto | Dedé olha o canteiro de três por quatro, o mais florido, com cara de surpresa. | Helena `apresentar` (satisfeita); Dedé `surpresa` | canteiros | nomear a ideia |
 | 8 | “Agora é a sua vez, num jardim em L.” | medio (fusao) | Fusão para o palco do jogo da aula 38; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Dar a volta”, “Somar os lados”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “O jardim tem seis lados. Quantos metros tem a volta toda?” | conjunto | Visual do jogo: o jardim em L na malha, com os seis lados apagados e o lugar do perímetro vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?” | conjunto | Visual do jogo: o jardim em L na malha, com os seis lados apagados e o lugar do perímetro vazio. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “A volta é igual, então cabem as mesmas flores?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -47,7 +47,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-38-conferir · Olho no engano: contar os quadrados da beirada
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-do-cachorro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-do-cachorro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

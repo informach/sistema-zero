@@ -58,15 +58,15 @@ Na primeira montagem de cada curso, antes desse encerramento, foi acrescentado:
 
 | Curso e aula | Vídeos de montagem com encerramento atualizado |
 | --- | --- |
-| [nave-contra-asteroides / primeira-nave](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-primeira-nave.roteiro.md) | `video-montar-areas-tela`, `video-criar-nave`, `video-motor-e-nave` |
-| [nave-contra-asteroides / dia-1](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-1.roteiro.md) | `video-setas-e-rastro`, `video-limpeza`, `video-limite-da-nave`, `video-fundo-estrelado`, `video-teste-e-envio` |
-| [nave-contra-asteroides / dia-2](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-2.roteiro.md) | `video-criar-tiro`, `video-tiros-voam`, `video-faxina` |
-| [nave-contra-asteroides / chuva-de-asteroides](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-chuva-de-asteroides.roteiro.md) | `video-grupo-e-relogio`, `video-asteroide`, `video-entrega` |
-| [nave-contra-asteroides / dia-3](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-3.roteiro.md) | `video-colisao`, `video-fecho` |
-| [nave-contra-asteroides / pontos](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-pontos.roteiro.md) | `video-pontos-e-placar` |
-| [nave-contra-asteroides / dia-4](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-4.roteiro.md) | `video-vidas`, `video-batida-e-coracoes`, `video-fecho` |
-| [nave-contra-asteroides / comecar-partida](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-comecar-partida.roteiro.md) | `video-embrulhar`, `video-relogio-e-tiro`, `video-enter` |
-| [nave-contra-asteroides / dia-5](../../aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5.roteiro.md) | `video-finais`, `video-mostrar-telas`, `video-enter`, `video-ciclo-completo` |
+| [nave-contra-asteroides / primeira-nave](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-primeira-nave.roteiro.md) | `video-montar-areas-tela`, `video-criar-nave`, `video-motor-e-nave` |
+| [nave-contra-asteroides / dia-1](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-1.roteiro.md) | `video-setas-e-rastro`, `video-limpeza`, `video-limite-da-nave`, `video-fundo-estrelado`, `video-teste-e-envio` |
+| [nave-contra-asteroides / dia-2](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-2.roteiro.md) | `video-criar-tiro`, `video-tiros-voam`, `video-faxina` |
+| [nave-contra-asteroides / chuva-de-asteroides](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-chuva-de-asteroides.roteiro.md) | `video-grupo-e-relogio`, `video-asteroide`, `video-entrega` |
+| [nave-contra-asteroides / dia-3](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-3.roteiro.md) | `video-colisao`, `video-fecho` |
+| [nave-contra-asteroides / pontos](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-pontos.roteiro.md) | `video-pontos-e-placar` |
+| [nave-contra-asteroides / dia-4](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-4.roteiro.md) | `video-vidas`, `video-batida-e-coracoes`, `video-fecho` |
+| [nave-contra-asteroides / comecar-partida](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-comecar-partida.roteiro.md) | `video-embrulhar`, `video-relogio-e-tiro`, `video-enter` |
+| [nave-contra-asteroides / dia-5](../../aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-5.roteiro.md) | `video-finais`, `video-mostrar-telas`, `video-enter`, `video-ciclo-completo` |
 | [corre-dino / aula-01](../../aulas-interativas/inventor/corre-dino/corre-dino-aula-01.roteiro.md) | `video-area-e-tela`, `video-borda`, `video-criar-dino`, `video-entrega` |
 | [corre-dino / aula-02](../../aulas-interativas/inventor/corre-dino/corre-dino-aula-02.roteiro.md) | `video-motor-e-dino`, `video-limpeza`, `video-ordem-certa`, `video-retirar-borda`, `video-descrever-jogo`, `video-entrega` |
 | [corre-dino / aula-03](../../aulas-interativas/inventor/corre-dino/corre-dino-aula-03.roteiro.md) | `video-aplicar-gravidade`, `video-comando-de-pulo`, `video-entrega` |

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/24-dobro-triplo-e-partes-dif
 
 ## Clipe video-24-ideia · Dobro e triplo em barras
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-natacao`, Debinha criança `debinha-passeio`
+Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-natacao`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-24-ideia-1 · Repartir quando um tem o dobro
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`, Debinha criança `debinha-horta`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`, Debinha criança `debinha-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-24-conferir · Olho no engano: metade e depois o dobro
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-arte`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

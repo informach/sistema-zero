@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o resultado de Dedé com a ação.",
+                "prompt": "Marque o dinheiro que entrou ou saiu da conta do Dedé.",
                 "hints": [
                   "Pense no dinheiro que saiu e no que voltou para quem comprou.",
                   "Mantenha o dividendo e troque só o preço da venda."
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada sigla à sua descrição.",
+                "prompt": "Ligue cada sigla ao que ela representa.",
                 "hints": [
                   "Comece pelas duas referências a setores.",
                   "Pense em onde se negocia e em como se acompanha o conjunto."
