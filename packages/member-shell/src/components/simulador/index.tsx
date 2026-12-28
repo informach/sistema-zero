@@ -8,11 +8,15 @@ import {
   type VirtualFile,
 } from '@sistemazero/core/activity-games/simulador'
 import {
+  ArrowRight,
   Brush,
   Calculator,
   ChartNoAxesCombined,
+  ChevronDown,
   CircleHelp,
+  Compass,
   FileText,
+  Flag,
   FlaskConical,
   FolderOpen,
   Globe2,
@@ -34,10 +38,11 @@ import {
   WifiOff,
   X,
 } from 'lucide-react'
-import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
 import { Arquivos, Editor, Navegador } from './aplicativos'
 import { Laboratorio } from './laboratorio'
+import { orientar } from './trilha'
 
 type Props = Pick<ExploradorGameProps<'simulador'>, 'config' | 'play' | 'disabled' | 'onPlay'>
 export type App = SimConfig['apps'][number]
@@ -104,7 +109,10 @@ function Janela({
       aria-label={app}
       onPointerDown={focus}
       onFocus={focus}
-      style={{ left: max ? 0 : pos.x, top: max ? 0 : pos.y }}
+      style={{
+        left: max ? 0 : `min(${pos.x}px, max(0px, 100% - 300px))`,
+        top: max ? 0 : `min(${pos.y}px, max(0px, 100% - 215px))`,
+      }}
     >
       <header
         onPointerDown={(e) => {
@@ -118,7 +126,7 @@ function Janela({
           if (!w || !b || max || !h.hasPointerCapture(e.pointerId)) return
           move((p) => ({
             x: Math.max(0, Math.min(b.clientWidth - w.offsetWidth, p.x + e.movementX)),
-            y: Math.max(0, Math.min(b.clientHeight - h.offsetHeight, p.y + e.movementY)),
+            y: Math.max(0, Math.min(b.clientHeight - w.offsetHeight, p.y + e.movementY)),
           }))
         }}
       >
@@ -149,6 +157,7 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
     [big, expand] = useState(false),
     [help, guide] = useState(false)
   const [file, edit] = useState<VirtualFile>()
+  const questions = useRef<HTMLFieldSetElement>(null)
   const [msg, notice] = useState('')
   const s = useMemo(() => reproduzir(c, play.steps), [c, play.steps])
   function change(steps: Command[]) {
@@ -170,6 +179,9 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
         Tentativa incompatível. Recomeçar
       </button>
     )
+  const route = orientar(c, s)
+  const next = route.app
+  const jump = next && next !== active.at(-1)
   function open(app: App) {
     start(false)
     run((a) => (a.includes(app) ? a : [...a, app]))
@@ -197,7 +209,20 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
     },
     act: (key, value, msg = '') => {
       if (disabled) return false
+      if (key === 'canteiro' && c.model === 'geometria') {
+        const i = Number(value)
+        return change([
+          ...play.steps,
+          ['lado', String((i % 10) + 1)],
+          ['altura', String(Math.floor(i / 10) + 1)],
+        ])
+      }
       const cmd: Command = [key, String(value)]
+      if (
+        key === 'traco' &&
+        s.values['rascunho:Desenho']?.[Number.parseInt(cmd[1].slice(0, 2), 16)] === cmd[1][2]
+      )
+        return true
       const err = executar(c, structuredClone(s), cmd)
       if (err) {
         notice(err)
@@ -205,17 +230,33 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
       }
       const steps = play.steps.slice()
       if (
-        /^(rascunho:|campo:|cel:|pago$|periodos$|lado$|altura$)/.test(key) &&
-        steps.at(-1)?.[0] === key
+        /^(rascunho:(?!Desenho)|nome$|campo:|cel:|pago$)/.test(key) &&
+        steps.at(-1)?.[0] === key &&
+        (key !== 'nome' || steps.at(-1)?.[1].split('|')[0] === cmd[1].split('|')[0])
       )
         steps.pop()
+      if (key === 'traco' && steps.length >= 90) {
+        let last = steps.length
+        while (last > 0 && steps[last - 1]?.[0] === 'traco') last--
+        if (steps.length - last > 60) {
+          const cut = steps.length - 30
+          const pic = reproduzir(c, steps.slice(0, cut))?.values['rascunho:Desenho']
+          if (pic) steps.splice(last, cut - last, ['rascunho:Desenho', pic])
+        }
+      }
       if (!change([...steps, cmd])) return false
       notice(msg)
       return true
     },
   }
   const iconsList = c.apps.map((app, i) => (
-    <button type="button" key={app} data-tone={i % 4} onClick={() => open(app)}>
+    <button
+      type="button"
+      key={app}
+      data-next={app === next}
+      data-tone={i % 4}
+      onClick={() => open(app)}
+    >
       <Icon app={app} />
       {app}
     </button>
@@ -251,6 +292,55 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
           {big ? <Minimize /> : <Maximize />}
         </button>
       </div>
+      <div className="sv-compass">
+        <span className="sv-sign" aria-hidden>
+          {route.done === route.count && route.count > 0 ? <Flag /> : <Compass />}
+        </span>
+        <div className="sv-tip" role="status" aria-live="polite">
+          <span>{route.tip}</span>
+          {route.count > 1 && (
+            <div
+              className="sv-track"
+              role="img"
+              aria-label={`${route.done} de ${route.count} ações exploradas`}
+            >
+              {Array.from({ length: route.count }, (_, j) => (
+                <i key={String(j + 1)} data-done={j < route.done} />
+              ))}
+            </div>
+          )}
+        </div>
+        {next && jump && (
+          <button type="button" aria-label={`Ir para ${next}`} onClick={() => open(next)}>
+            <Icon app={next} />
+            {next}
+            <ArrowRight />
+          </button>
+        )}
+        {!next && route.pending > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              const field = questions.current?.querySelector<HTMLElement>(
+                '[data-pending="true"] button',
+              )
+              field?.focus({ preventScroll: true })
+              field?.scrollIntoView({ block: 'center' })
+            }}
+          >
+            Responder
+            <ChevronDown />
+          </button>
+        )}
+        {!next && !route.pending && big && (
+          <button type="button" onClick={() => expand(false)}>
+            Voltar à atividade
+          </button>
+        )}
+      </div>
+      <div role="status" className="sv-feedback">
+        {msg}
+      </div>
       {help && (
         <p className="sv-note">
           Abra um aplicativo pelo ícone. {c.help} Use a seta curva para desfazer.
@@ -273,6 +363,12 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
             opacity=".4"
             d="M0 277 250 165 390 278 532 148 713 286 800 200V400H0Z"
           />
+          <path
+            d="M182 204l68-39 54 44-39-14-16 10-13-14zm309-17 41-39 65 49-51-19-11 10-13-13z"
+            fill="white"
+            opacity=".85"
+          />
+          <path d="M484 253Q619 180 800 238V335H456Z" fill="var(--kz-verde,#24b38d)" opacity=".5" />
           <path fill="var(--kz-verde,#24b38d)" d="M0 219Q271 152 500 295T800 229V400H0Z" />
           <path fill="currentColor" d="M0 360Q180 310 450 292T800 242V400H0Z" />
           <path
@@ -280,6 +376,22 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
             opacity=".5"
             d="M550 286Q435 323 546 337T682 400H450Q610 375 480 354T550 286"
           />
+          <g fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" opacity=".7">
+            <path d="M161 325h57m34 20h68m-104 15h29m392-63h47m-53 68h78m-461-45h15" />
+          </g>
+          <g transform="translate(365 271)" className="sv-sail">
+            <path fill="var(--sz-ink,#153451)" d="M0 35h74L62 47H14Z" />
+            <path stroke="var(--sz-ink,#153451)" strokeWidth="3" d="M39 35V-18" />
+            <path fill="white" d="M35-14V31H2Z" />
+            <path fill="var(--kz-amarelo,#ffcb46)" d="M43 2V31H69Z" />
+            <path
+              stroke="white"
+              opacity=".7"
+              strokeLinecap="round"
+              strokeWidth="4"
+              d="M5 53H73M30 61h22"
+            />
+          </g>
           {[65, 100, 640, 710, 755].map((x, i) => (
             <path
               key={x}
@@ -290,7 +402,9 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
             />
           ))}
         </svg>
-        <div className="sv-icons">{iconsList}</div>
+        <div className="sv-icons" inert={menu}>
+          {iconsList}
+        </div>
         {running.map((app) => (
           <div
             key={app}
@@ -367,19 +481,24 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
           disabled={!play.steps.length || disabled}
           onClick={undo}
           aria-label="Desfazer"
+          title="Desfazer a última ação"
         >
           <Undo2 />
         </button>
-        <span style={{ marginLeft: 'auto' }}>
+        <span
+          style={{ marginLeft: 'auto' }}
+          aria-label={s.values.net === 'off' ? 'Sem internet' : 'Conectado'}
+          role="img"
+        >
           {s.values.net === 'off' ? <WifiOff /> : <Wifi />}
         </span>
         <Relogio />
       </div>
-      <div role="status">{msg}</div>
+
       {!!c.fields.length && (
-        <fieldset disabled={disabled} className="sv-fields">
+        <fieldset ref={questions} disabled={disabled} className="sv-fields">
           {c.fields.map((f) => (
-            <div className="sv-row" key={f.id}>
+            <div className="sv-row" data-pending={!s.values[`campo:${f.id}`]} key={f.id}>
               <strong>{f.label}</strong>
               {f.choices.map((a) => (
                 <button
