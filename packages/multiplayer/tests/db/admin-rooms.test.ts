@@ -436,16 +436,17 @@ dbTest('o direito de quem abriu: o gravado na sala e o que o Members resolve ago
   const { rig, admin, openRoom } = await setup({ rights })
   const room = await openRoom(teamActor())
   const [saved] = await rig.db.orm.select().from(rooms).where(eq(rooms.id, room.roomId))
+  if (!saved) throw new Error('A sala não foi gravada.')
   const view = await admin.roomRights(reader(), room.roomId)
   expect(AdminRoomRightsSchema.parse(view)).toEqual(view)
   expect(view).toMatchObject({
     roomId: room.roomId,
     open: true,
     recorded: {
-      accessEnd: saved?.accessEnd?.toISOString() ?? null,
-      recheckAt: saved?.rightsRecheckAt?.toISOString() ?? null,
-      policyVersion: saved?.policyVersion,
-      rightsEpoch: saved?.rightsEpoch,
+      accessEnd: saved.accessEnd?.toISOString() ?? null,
+      recheckAt: saved.rightsRecheckAt?.toISOString() ?? null,
+      policyVersion: saved.policyVersion,
+      rightsEpoch: saved.rightsEpoch,
       origin: 'publication',
       school: false,
     },
@@ -457,7 +458,7 @@ dbTest('o direito de quem abriu: o gravado na sala e o que o Members resolve ago
     accessEnd: '2027-03-31T03:00:00.000Z',
     sources: ['family-plan'],
   })
-  expect(asked).toEqual([{ audience: saved?.audience, profileId: saved?.authorProfileId }])
+  expect(asked).toEqual([{ audience: saved.audience, profileId: saved.authorProfileId }])
   // O Members fora do ar: só o gravado, nunca um direito inventado.
   down = true
   expect((await admin.roomRights(reader(), room.roomId)).current).toBeNull()
