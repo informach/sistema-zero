@@ -11,9 +11,10 @@ export const GAME_KIT_3D_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.freez
   label: 'Jogo 3D Avançado',
   dimension: '3d',
   multiplayerRuntimeFor: gameKit3DMultiplayerRuntimeFor,
-  // O documento da partida ainda não leva o módulo das cenas do Molda.
+  // O documento da partida leva o módulo das cenas (MP-37): as duas variantes do runtime (com e sem
+  // o cenário) abrem a partida; esta frase só sai para um runtime que não é nenhuma delas.
   sceneRefusal:
-    'Este projeto usa um cenário do Molda (bloco loadScene), que ainda não abre a partida com quatro jogadores. Para jogar junto, troque o cenário por o chão e as plataformas do próprio Jogo 3D Avançado. Seu projeto foi preservado.',
+    'Este Jogo 3D Avançado não é o preparado para a partida com quatro jogadores. Abra o projeto de novo. Seu projeto foi preservado.',
   loading: MULTIPLAYER_PREVIEW_LOADING['game-3d-advanced'],
   bootstrapSource: bundle.source,
 })

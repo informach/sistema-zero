@@ -30,9 +30,9 @@ export const CAMPAIGN_NAVIGATION_METHODS: ReadonlySet<string> = new Set([
   'setCampaignCheckpoint',
 ])
 /**
- * O cenário do Molda (lote D; MP-36): `loadScene` e `sceneStart` dos motores 3D, guardados com o
- * lugar no código. No Jogo 3D o compilador lê a colisão do cenário do `loadScene`; nos outros
- * motores 3D é a recusa da partida.
+ * O cenário do Molda (lote D; MP-36 e MP-37): `loadScene` e `sceneStart` dos motores 3D, guardados
+ * com o lugar no código. No Jogo 3D e no Jogo 3D Avançado o compilador lê a colisão do cenário do
+ * `loadScene` (o primeiro texto da chamada); no Mundo 3D é a recusa da partida.
  */
 export const MOLDA_SCENE_METHODS: ReadonlySet<string> = new Set(['loadScene', 'sceneStart'])
 const STATIC_INVALID = Symbol('static-invalid')
