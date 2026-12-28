@@ -580,6 +580,19 @@ describe('a conferência olha o que acontece no jogo', () => {
     expect(falta(slug, 1, trocar(inicio, 'eu.som("bicho");', 'eu.som("sino");'))).toBeNull()
   })
 
+  test('sapo: a mudança para a floresta vem depois do som do encontro', () => {
+    const slug = 'o-resgate-do-sapo'
+    const modelo = gabarito(slug, 5)
+    expect(falta(slug, 5, modelo)).toBeNull()
+    const invertido = trocar(
+      modelo,
+      /eu\.som\("palma"\);\s*eu\.mudarCena\("pronta:floresta"\);/,
+      'eu.mudarCena("pronta:floresta"); eu.som("palma");',
+    )
+    expect(falta(slug, 5, invertido)).toBe('muda-para-a-floresta')
+    expect(falta(slug, 5, trocar(modelo, 'eu.som("palma");', 'eu.som("sino");'))).toBeNull()
+  })
+
   test('sapo: sinais diferentes não se encontram', () => {
     const slug = 'o-resgate-do-sapo'
     expect(falta(slug, 2, trocar(gabarito(slug, 2), 'com: ["coracao"]', 'com: ["sol"]'))).toBe(

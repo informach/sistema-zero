@@ -107,6 +107,25 @@ const CURSOS = {
         { selecionar: true, bloco: 'sz_cv_som' },
         { gaveta: 'Mover', bloco: 'sz_cv_ir_ate', nome: 'tres-5' },
         { menu: 'ate', bloco: 'sz_cv_ir_ate', escolhe: 4, nome: 'sapo-5' },
+        { reabrir: 'passo-4', etapa: 3 },
+        { quem: 'robô' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_encostar', nome: 'quatro-6', foto: 'Quando-robo' },
+        { menu: 'outro', bloco: 'sz_frame_cv_encostar', campo: 1, escolhe: 4, nome: 'junto-6' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'quatro-7' },
+        { selecionar: true, bloco: 'sz_cv_som' },
+        { gaveta: 'Cena', bloco: 'sz_cv_mudar_cena', nome: 'cinco-8' },
+        { menu: 'muda', bloco: 'sz_cv_mudar_cena', escolhe: 1, nome: 'mata-8' },
+        { quem: 'sapo' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_cena', nome: 'seis-9' },
+        { menu: 'lugar', bloco: 'sz_frame_cv_cena', campo: 1, escolhe: 1, nome: 'casa-9' },
+        { gaveta: 'Mover', bloco: 'sz_cv_pular', nome: 'seis-10' },
+        { reabrir: 'do-seu-jeito', etapa: 6, subir: [594] },
+        { selecionar: true, bloco: 'sz_cv_pular' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_cara', nome: 'sete-11' },
+        { quem: 'robô' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_cena', nome: 'extra-12' },
+        { menu: 'festa', bloco: 'sz_frame_cv_cena', campo: 1, escolhe: 1, nome: 'mais-12' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'extra-13' },
       ],
     },
   },
@@ -571,12 +590,22 @@ async function porToques(curso, { parte, passos }) {
   await expandir(p)
   pecas.cena = await lugar(quadro(p).locator('.sz-palco__cena'))
   await parar(p)
+  async function medirGrupos(nome) {
+    if (curso !== 'o-resgate-do-sapo') return
+    // A mesa acompanha o bloco inserido. Na retomada os grupos podem vir numa coluna só.
+    for (const [i, b] of (
+      await p.locator(MESA + ' g.blocklyDraggable:not(.blocklyFlyout *)').all()
+    ).entries()) {
+      pecas['pos-' + nome + '-' + i] = await lugar(b.locator('.blocklyPath').first())
+    }
+  }
   for (const passo of passos) {
     if (passo.reabrir) {
       await p.close()
       p = await pagina({ curso, parte: passo.reabrir, aula: 2, etapa: passo.etapa })
       await expandir(p)
       await parar(p)
+      await medirGrupos(passo.reabrir)
       for (const altura of passo.subir ?? []) {
         await p.mouse.move(654, 800)
         await p.mouse.down()
@@ -584,6 +613,7 @@ async function porToques(curso, { parte, passos }) {
         await p.mouse.up()
         await p.waitForTimeout(400)
       }
+      if (passo.subir) await medirGrupos('rolada')
       continue
     }
     if (passo.quem) {
@@ -662,6 +692,8 @@ async function porToques(curso, { parte, passos }) {
       pecas[`repetir-${passo.medir}`] = await soEle(p, volta)
       pecas[`numero-${passo.medir}`] = await lugar(volta.locator('.blocklyDropdownField').first())
     }
+    if (passo.nome.endsWith('-6') || Number(passo.nome.split('-').at(-1)) > 6)
+      await medirGrupos(passo.nome)
     pecas.entrada ??= await lugar(naMesa.last().locator('.blocklyPath').first())
     pecas[`bloco-${passo.nome}-${passo.bloco}`] = await soEle(p, naMesa.last())
   }

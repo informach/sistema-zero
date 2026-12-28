@@ -630,11 +630,14 @@ const RESGATE = {
   muda: bloco(
     'muda-para-a-floresta',
     'O encontro leva os dois para a floresta.',
-    'Ponha o Encostar do robô com o sapo. Embaixo, o Mudar cena com a floresta.',
+    'No Encostar do robô com o sapo, coloque Mudar cena depois do Som e escolha a floresta.',
     {
-      blockType: 'sz_cv_mudar_cena',
-      withinBlock: 'sz_frame_cv_encostar',
-      fields: { CENA: 'pronta:floresta' },
+      blockType: 'sz_frame_cv_encostar',
+      fields: { QUEM: nome('robo'), EM: nome('sapo') },
+      beforePattern: {
+        blockType: 'sz_cv_som',
+        beforePattern: { blockType: 'sz_cv_mudar_cena', fields: { CENA: nome('floresta') } },
+      },
     },
   ),
   festa: noToque(
