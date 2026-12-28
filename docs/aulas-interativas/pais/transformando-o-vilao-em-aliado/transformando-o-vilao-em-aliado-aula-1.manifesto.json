@@ -53,17 +53,13 @@
       "title": "Só mais esse, pai",
       "objective": "Identificar o que ficou para depois e o que dificultou parar.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a1-passeio"
-      ],
+      "blockKeys": ["video-a1-passeio"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a1-passeio"
-        ]
+        "blockIds": ["video-a1-passeio"]
       }
     },
     {
@@ -71,17 +67,13 @@
       "title": "Como escolher um limite?",
       "objective": "Separar os riscos de conteúdo e de uso prolongado. Proteger sono, atividade física e convivência.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a1-cuidados"
-      ],
+      "blockKeys": ["video-a1-cuidados"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a1-cuidados"
-        ]
+        "blockIds": ["video-a1-cuidados"]
       }
     },
     {
@@ -89,26 +81,15 @@
       "title": "A tela como ferramenta",
       "objective": "Comparar dois usos de duração igual e guardar uma oportunidade na rotina da própria família.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a1-ferramenta",
-        "pratica-a1",
-        "resumo-a1",
-        "apostila"
-      ],
+      "blockKeys": ["video-a1-ferramenta", "pratica-a1", "resumo-a1", "apostila"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a1-ferramenta"
-        ]
+        "blockIds": ["video-a1-ferramenta"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "video-a1-tres-usos",
-    "para-casa-a1",
-    "quiz-a1"
-  ]
+  "retireBlockKeys": ["video-a1-tres-usos", "para-casa-a1", "quiz-a1"]
 }

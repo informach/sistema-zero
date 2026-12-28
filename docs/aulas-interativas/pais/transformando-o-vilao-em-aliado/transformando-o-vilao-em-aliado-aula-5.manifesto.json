@@ -44,17 +44,13 @@
       "title": "Antes de entrar na partida",
       "objective": "Verificar se o jogo é adequado e combinar um ponto de parada realista.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a5-antes"
-      ],
+      "blockKeys": ["video-a5-antes"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a5-antes"
-        ]
+        "blockIds": ["video-a5-antes"]
       }
     },
     {
@@ -62,17 +58,13 @@
       "title": "O que mudou de uma tentativa pra outra?",
       "objective": "Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a5-rodada"
-      ],
+      "blockKeys": ["video-a5-rodada"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a5-rodada"
-        ]
+        "blockIds": ["video-a5-rodada"]
       }
     },
     {
@@ -80,25 +72,15 @@
       "title": "Quando o jogo vira assunto",
       "objective": "Abrir espaço para um relato espontâneo e agir diante de um contato estranho.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a5-vinculo",
-        "pratica-a5",
-        "resumo-a5"
-      ],
+      "blockKeys": ["video-a5-vinculo", "pratica-a5", "resumo-a5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a5-vinculo"
-        ]
+        "blockIds": ["video-a5-vinculo"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "video-a5-suporte",
-    "para-casa-a5",
-    "quiz-a5"
-  ]
+  "retireBlockKeys": ["video-a5-suporte", "para-casa-a5", "quiz-a5"]
 }

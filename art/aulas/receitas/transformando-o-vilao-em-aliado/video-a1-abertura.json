@@ -1218,10 +1218,7 @@
       "plano": "medio",
       "compor": [
         {
-          "ids": [
-            "julio",
-            "compras"
-          ],
+          "ids": ["julio", "compras"],
           "ocultar": true,
           "firme": true
         }
@@ -1247,11 +1244,7 @@
       "plano": "medio",
       "compor": [
         {
-          "ids": [
-            "dede-inventor",
-            "manta",
-            "revendo"
-          ],
+          "ids": ["dede-inventor", "manta", "revendo"],
           "ocultar": true,
           "firme": true
         }
@@ -1277,9 +1270,7 @@
       "plano": "medio",
       "compor": [
         {
-          "ids": [
-            "julio"
-          ],
+          "ids": ["julio"],
           "ocultar": true,
           "firme": true
         }
@@ -1305,11 +1296,7 @@
       "plano": "medio",
       "compor": [
         {
-          "ids": [
-            "dede-inventor",
-            "manta",
-            "revendo"
-          ],
+          "ids": ["dede-inventor", "manta", "revendo"],
           "ocultar": true,
           "firme": true
         }
@@ -1335,9 +1322,7 @@
       "plano": "medio",
       "compor": [
         {
-          "ids": [
-            "julio"
-          ],
+          "ids": ["julio"],
           "ocultar": true,
           "firme": true
         }

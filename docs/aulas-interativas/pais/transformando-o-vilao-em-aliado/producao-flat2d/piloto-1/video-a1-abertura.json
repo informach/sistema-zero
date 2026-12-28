@@ -932,9 +932,7 @@
       "ate": "Hoje eu quero",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 665,
           "dy": -48
         }
@@ -957,9 +955,7 @@
       "ate": "Essa foi",
       "compor": [
         {
-          "ids": [
-            "debinha-crianca"
-          ],
+          "ids": ["debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -977,16 +973,12 @@
       "ate": "E se eu desligar",
       "compor": [
         {
-          "ids": [
-            "debinha-crianca"
-          ],
+          "ids": ["debinha-crianca"],
           "ocultar": true,
           "firme": true
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 50
         }
       ]
@@ -1003,14 +995,7 @@
       "ate": "Olha Zappy",
       "compor": [
         {
-          "ids": [
-            "debinha-crianca",
-            "dede-inventor",
-            "fone",
-            "controle",
-            "sofa",
-            "manta"
-          ],
+          "ids": ["debinha-crianca", "dede-inventor", "fone", "controle", "sofa", "manta"],
           "ocultar": true,
           "firme": true
         }
@@ -1028,14 +1013,7 @@
       "ate": "Filho daqui",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-inventor",
-            "controle",
-            "fone",
-            "sofa",
-            "manta"
-          ],
+          "ids": ["helena", "dede-inventor", "controle", "fone", "sofa", "manta"],
           "ocultar": true,
           "firme": true
         }
@@ -1075,9 +1053,7 @@
       "ate": "Na hora de desligar",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -1285,90 +1261,27 @@
   "tratamentoVoz": {
     "sha256": "e639ea64503f4b8bb37b879aa78f9b62fb7b520d0b335cbb5baa8e2acbbb31d4",
     "tempos": [
-      [
-        6.05,
-        6.05
-      ],
-      [
-        6.32,
-        6.57
-      ],
-      [
-        6.67,
-        6.67
-      ],
-      [
-        7.09,
-        7.39
-      ],
-      [
-        7.66,
-        7.66
-      ],
-      [
-        9.43,
-        9.43
-      ],
-      [
-        9.54,
-        9.91
-      ],
-      [
-        9.61,
-        10.02
-      ],
-      [
-        10.16,
-        10.16
-      ],
-      [
-        12.46,
-        12.46
-      ],
-      [
-        12.74,
-        13.25
-      ],
-      [
-        12.86,
-        13.55
-      ],
-      [
-        12.94,
-        14.29
-      ],
-      [
-        12.98,
-        14.46
-      ],
-      [
-        13.05,
-        14.63
-      ],
-      [
-        14.65,
-        14.65
-      ],
-      [
-        17.93,
-        17.93
-      ],
-      [
-        18.31,
-        18.56
-      ],
-      [
-        18.44,
-        18.88
-      ],
-      [
-        18.73,
-        18.93
-      ],
-      [
-        19.24,
-        19.24
-      ]
+      [6.05, 6.05],
+      [6.32, 6.57],
+      [6.67, 6.67],
+      [7.09, 7.39],
+      [7.66, 7.66],
+      [9.43, 9.43],
+      [9.54, 9.91],
+      [9.61, 10.02],
+      [10.16, 10.16],
+      [12.46, 12.46],
+      [12.74, 13.25],
+      [12.86, 13.55],
+      [12.94, 14.29],
+      [12.98, 14.46],
+      [13.05, 14.63],
+      [14.65, 14.65],
+      [17.93, 17.93],
+      [18.31, 18.56],
+      [18.44, 18.88],
+      [18.73, 18.93],
+      [19.24, 19.24]
     ]
   }
 }

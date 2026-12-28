@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transformando o vilão em aliado · Escola de Pais</title>
 <style>
-__FONT__
+/*__FONT__*/
 *{box-sizing:border-box}
 body{margin:0;background:#eef3fa;color:#0f1a33;font:600 1rem/1.5 Nunito,sans-serif;overflow-wrap:anywhere}
 header{background:#012c73;color:white;padding:24px max(5%,calc((100% - 1100px)/2)) 46px}
@@ -40,7 +40,7 @@ header .baixar{background:#ffdb75;color:#10284a;padding:8px 14px;border-radius:1
 <div><div id="materiais"></div>__FRAMES__<div class="atalhos"><a id="ler" target="_blank" rel="noopener">Ler esta aula</a><a id="folha" target="_blank" rel="noopener">Abrir ficha da aula</a><a id="proxima">Próxima prática</a></div><footer>Prévia local. As escolhas ficam nesta página enquanto ela estiver aberta. O certificado é emitido na plataforma.</footer></div></article>
 <script>
 const frames=[...document.querySelectorAll('iframe')],links=[...document.querySelectorAll('nav a')],selector=document.querySelector('select')
-links.forEach((a,i)=>selector.add(new Option((i+1)+'. '+a.lastChild.textContent,i)))
+links.forEach((a,i)=>{selector.add(new Option((i+1)+'. '+a.lastChild.textContent,i))})
 selector.onchange=()=>location.hash=Number(selector.value)+1
 addEventListener('message',e=>{const f=frames.find(x=>x.contentWindow===e.source);if(f&&Number.isFinite(e.data?.h)){const height=Math.min(1600,Math.max(240,e.data.h+5));if(Number(f.height)!==height)f.height=height}})
 const fichas=__FICHAS__,porAula=__PAGINAS__

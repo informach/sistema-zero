@@ -36,11 +36,7 @@
         "De que ajuda ele precisa hoje?",
         "Pela idade dele, preciso ficar junto ou já basta um combinado?"
       ],
-      [
-        "escudo",
-        "O que vai aparecer?",
-        "Confira idade indicada, anúncios, compras e contatos."
-      ],
+      ["escudo", "O que vai aparecer?", "Confira idade indicada, anúncios, compras e contatos."],
       [
         "fala",
         "Como ele chegou?",
@@ -118,10 +114,7 @@
         "Copiar a curva ajudou Debinha a aprender o traço. Inventar um túnel trouxe outra escolha. Onde a estrada vai aparecer de novo?"
       ]
     ],
-    "fields": [
-      "Eu vi meu filho...",
-      "O que ele decidiu? O que eu só imaginei?"
-    ]
+    "fields": ["Eu vi meu filho...", "O que ele decidiu? O que eu só imaginei?"]
   },
   {
     "id": "a4",
@@ -151,10 +144,7 @@
         "“Hoje reparei nos motores!” Se seu filho te mandou um vídeo por mensagem, responda com um detalhe que você notou."
       ]
     ],
-    "fields": [
-      "Que detalhe eu quero lembrar?",
-      "Uma frase que eu diria com as minhas palavras"
-    ]
+    "fields": ["Que detalhe eu quero lembrar?", "Uma frase que eu diria com as minhas palavras"]
   },
   {
     "id": "propaganda",
@@ -212,10 +202,7 @@
         "“Como vocês se dividiram pra conseguir?” Se ele pedir ajuda, pergunte se prefere uma pista ou um exemplo. Se quer só companhia, deixe o controle com ele."
       ]
     ],
-    "fields": [
-      "O que ele decidiu e o que aconteceu?",
-      "Qual seria um bom momento pra participar?"
-    ]
+    "fields": ["O que ele decidiu e o que aconteceu?", "Qual seria um bom momento pra participar?"]
   },
   {
     "id": "seguranca",
@@ -303,10 +290,7 @@
         "Alternem as fotos. Se a almofada pulou, o que se mexeu? Mudem só isso na próxima tentativa. Vocês podem ver juntos e apagar os registros."
       ]
     ],
-    "fields": [
-      "Qual foi a ordem que ele escolheu?",
-      "O que percebeu depois que viu o resultado?"
-    ]
+    "fields": ["Qual foi a ordem que ele escolheu?", "O que percebeu depois que viu o resultado?"]
   },
   {
     "id": "escola",
@@ -361,9 +345,7 @@
         "“Me mostra por que você achou que serviam os dois.” Se a ideia era um jogo de sorte, duas respostas podem até ser divertidas. A regra depende do que a criança quis inventar."
       ]
     ],
-    "fields": [
-      "O que o jogador entendeu? O que quero mudar?"
-    ]
+    "fields": ["O que o jogador entendeu? O que quero mudar?"]
   },
   {
     "id": "conversa",
@@ -388,10 +370,7 @@
         "Se ouvir “aqui, ó”, olhe pra onde ele apontou. Se for um adolescente, peça licença antes de entrar no assunto. Um convite recusado pode continuar aberto."
       ]
     ],
-    "fields": [
-      "O que ele quis compartilhar?",
-      "Quando seria uma boa hora pra retomar?"
-    ]
+    "fields": ["O que ele quis compartilhar?", "Quando seria uma boa hora pra retomar?"]
   },
   {
     "id": "plano",

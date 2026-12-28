@@ -44,17 +44,13 @@
       "title": "A mesma curva",
       "objective": "Comparar observar uma decisão e escolher a própria jogada.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a3-curva"
-      ],
+      "blockKeys": ["video-a3-curva"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a3-curva"
-        ]
+        "blockIds": ["video-a3-curva"]
       }
     },
     {
@@ -62,17 +58,13 @@
       "title": "O desenho da pista",
       "objective": "Distinguir seguir um modelo de fazer uma escolha própria e aplicar a comparação a um tema de interesse.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a3-desenho"
-      ],
+      "blockKeys": ["video-a3-desenho"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a3-desenho"
-        ]
+        "blockIds": ["video-a3-desenho"]
       }
     },
     {
@@ -80,19 +72,13 @@
       "title": "Que pensamento apareceu?",
       "objective": "Aprender a descrever uma ação observável e identificar quando deixar o lazer em paz.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a3-escolha",
-        "pratica-a3",
-        "resumo-a3"
-      ],
+      "blockKeys": ["video-a3-escolha", "pratica-a3", "resumo-a3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a3-escolha"
-        ]
+        "blockIds": ["video-a3-escolha"]
       }
     }
   ],

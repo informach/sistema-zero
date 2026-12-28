@@ -44,17 +44,13 @@
       "title": "Um assunto, três vontades",
       "objective": "Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a6-interesse"
-      ],
+      "blockKeys": ["video-a6-interesse"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a6-interesse"
-        ]
+        "blockIds": ["video-a6-interesse"]
       }
     },
     {
@@ -62,17 +58,13 @@
       "title": "Um recado que dá pra testar",
       "objective": "Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a6-recado"
-      ],
+      "blockKeys": ["video-a6-recado"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a6-recado"
-        ]
+        "blockIds": ["video-a6-recado"]
       }
     },
     {
@@ -80,19 +72,13 @@
       "title": "Um truque com o celular",
       "objective": "Planejar uma sequência curta, rever o resultado e manter a experiência privada.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a6-truque",
-        "pratica-a6",
-        "resumo-a6"
-      ],
+      "blockKeys": ["video-a6-truque", "pratica-a6", "resumo-a6"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a6-truque"
-        ]
+        "blockIds": ["video-a6-truque"]
       }
     }
   ],

@@ -7,15 +7,9 @@
       "aula": 1,
       "titulo": "Só mais esse, pai",
       "duracaoEstimadaS": 100,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "celular"
-      ],
+      "objetos": ["celular"],
       "planos": [
         {
           "ancora": "Oi, eu sou a Helena.",
@@ -272,13 +266,9 @@
       "aula": 1,
       "titulo": "Como escolher um limite?",
       "duracaoEstimadaS": 125,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "sala",
-      "objetos": [
-        "relogio"
-      ],
+      "objetos": ["relogio"],
       "planos": [
         {
           "ancora": "A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam.",
@@ -397,15 +387,9 @@
       "aula": 1,
       "titulo": "A tela como ferramenta",
       "duracaoEstimadaS": 179,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Dá pra tirar o celular da hora de dormir.",
@@ -657,15 +641,9 @@
       "aula": 2,
       "titulo": "A mochila da piscina",
       "duracaoEstimadaS": 88,
-      "elenco": [
-        "helena",
-        "julio",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "mochila"
-      ],
+      "objetos": ["mochila"],
       "planos": [
         {
           "ancora": "Sabe quando a gente fala Eu acabei de te pedir isso, filho?",
@@ -901,15 +879,9 @@
       "aula": 2,
       "titulo": "Esperar a vez e mudar o plano",
       "duracaoEstimadaS": 84,
-      "elenco": [
-        "helena",
-        "julio",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "celular"
-      ],
+      "objetos": ["celular"],
       "planos": [
         {
           "ancora": "Os chinelos já estão na mochila.",
@@ -1159,13 +1131,9 @@
       "aula": 2,
       "titulo": "Quanto da solução ficou com ele?",
       "duracaoEstimadaS": 143,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Lembrar do pedido, segurar uma vontade e mudar de plano.",
@@ -1328,15 +1296,9 @@
       "aula": 3,
       "titulo": "A mesma curva",
       "duracaoEstimadaS": 83,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "controle"
-      ],
+      "objetos": ["controle"],
       "planos": [
         {
           "ancora": "Se você passar pela sala e vir esse carro amarelo chegando na curva, dá pra saber o que o Dedé tá fazendo?",
@@ -1530,16 +1492,9 @@
       "aula": 3,
       "titulo": "O desenho da pista",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-crianca",
-        "julio"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-crianca", "julio"],
       "cenario": "sala",
-      "objetos": [
-        "desenho"
-      ],
+      "objetos": ["desenho"],
       "planos": [
         {
           "ancora": "Agora, em outra tarde, é a Debinha que tá desenhando uma pista na tela.",
@@ -1712,13 +1667,9 @@
       "aula": 3,
       "titulo": "Que pensamento apareceu?",
       "duracaoEstimadaS": 130,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Agora vem uma pergunta que eu faria antes de escolher uma atividade.",
@@ -1869,15 +1820,9 @@
       "aula": 4,
       "titulo": "Olha o motor, pai",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "celular"
-      ],
+      "objetos": ["celular"],
       "planos": [
         {
           "ancora": "Você tá fazendo o jantar e ouve lá da sala...",
@@ -2164,16 +2109,9 @@
       "aula": 4,
       "titulo": "Uma pausa que cabe na história",
       "duracaoEstimadaS": 150,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "tv"
-      ],
+      "objetos": ["tv"],
       "planos": [
         {
           "ancora": "Agora a Debinha tá vendo um desenho no tablet.",
@@ -2549,15 +2487,9 @@
       "aula": 4,
       "titulo": "Quem ganha com essa indicação?",
       "duracaoEstimadaS": 96,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "julio"
-      ],
+      "elenco": ["helena", "dede-inventor", "julio"],
       "cenario": "sala",
-      "objetos": [
-        "celular"
-      ],
+      "objetos": ["celular"],
       "planos": [
         {
           "ancora": "Pai, olha esse fone! O cara falou que é o melhor que tem.",
@@ -2723,15 +2655,9 @@
       "aula": 5,
       "titulo": "Antes de entrar na partida",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "controle"
-      ],
+      "objetos": ["controle"],
       "planos": [
         {
           "ancora": "Pai, posso jogar com o Léo antes da gente sair?",
@@ -2906,15 +2832,9 @@
       "aula": 5,
       "titulo": "O que mudou de uma tentativa pra outra?",
       "duracaoEstimadaS": 140,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "controle"
-      ],
+      "objetos": ["controle"],
       "planos": [
         {
           "ancora": "O Dedé escolheu jogar sozinho.",
@@ -3216,15 +3136,9 @@
       "aula": 5,
       "titulo": "Quando o jogo vira assunto",
       "duracaoEstimadaS": 114,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "fone"
-      ],
+      "objetos": ["fone"],
       "planos": [
         {
           "ancora": "Agora imagina outro dia.",
@@ -3405,15 +3319,9 @@
       "aula": 6,
       "titulo": "Um assunto, três vontades",
       "duracaoEstimadaS": 99,
-      "elenco": [
-        "helena",
-        "julio",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "desenho"
-      ],
+      "objetos": ["desenho"],
       "planos": [
         {
           "ancora": "Helena, meu filho só assiste.",
@@ -3573,16 +3481,9 @@
       "aula": 6,
       "titulo": "Um recado que dá pra testar",
       "duracaoEstimadaS": 113,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "mapa"
-      ],
+      "objetos": ["mapa"],
       "planos": [
         {
           "ancora": "Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!",
@@ -3820,15 +3721,9 @@
       "aula": 6,
       "titulo": "Um truque com o celular",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "celular"
-      ],
+      "objetos": ["celular"],
       "planos": [
         {
           "ancora": "Lembra daquele vídeo do gato dentro do tênis?",
@@ -4040,16 +3935,9 @@
       "aula": 7,
       "titulo": "A ideia nasceu de um interesse",
       "duracaoEstimadaS": 89,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Quando o André era pequeno, gostava muito de jogar.",
@@ -4244,14 +4132,9 @@
       "aula": 7,
       "titulo": "Mudar uma coisa e conferir",
       "duracaoEstimadaS": 96,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido.",
@@ -4374,13 +4257,9 @@
       "aula": 7,
       "titulo": "O que a tela acrescenta?",
       "duracaoEstimadaS": 115,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "sala",
-      "objetos": [
-        "controle"
-      ],
+      "objetos": ["controle"],
       "planos": [
         {
           "ancora": "Na mesa, dá pra cobrir as cartas com a mão.",
@@ -4519,15 +4398,9 @@
       "aula": 8,
       "titulo": "Voltar à cena que você escolheu",
       "duracaoEstimadaS": 110,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Na primeira aula eu te pedi pra guardar uma cena.",
@@ -4715,16 +4588,9 @@
       "aula": 8,
       "titulo": "Se a resposta for não",
       "duracaoEstimadaS": 84,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "fala"
-      ],
+      "objetos": ["fala"],
       "planos": [
         {
           "ancora": "Quando acabar, me mostra a fase que você falou ontem?",
@@ -4975,16 +4841,9 @@
       "aula": 8,
       "titulo": "Um teste que cabe na semana",
       "duracaoEstimadaS": 166,
-      "elenco": [
-        "helena",
-        "julio",
-        "dede-inventor",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
-      "objetos": [
-        "caderno"
-      ],
+      "objetos": ["caderno"],
       "planos": [
         {
           "ancora": "Na prática Meu combinado da semana, escolha uma situação e o que você quer proteger.",
