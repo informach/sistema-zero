@@ -1574,3 +1574,31 @@
     text-align: center;
   }
 }
+
+@media (width < 40rem) {
+  /* A dica do Explorador ocupa duas linhas no celular. A resposta cresce até seis
+     linhas, depois o próprio campo rola e as ações continuam acessíveis. */
+  .kz-ajuda--aula .kz-campo textarea[rows] {
+    field-sizing: content;
+    min-height: calc(2lh + 1em + 4px);
+    max-height: calc(6lh + 1em + 4px);
+    padding-block: 0.5em;
+    overflow-wrap: anywhere;
+  }
+
+  .kz-ajuda--aula .kz-campo textarea[rows="2"] {
+    min-height: calc(3lh + 1em + 4px);
+  }
+
+  /* Com quatro motivos e dois botões, o rodapé fixo cobria o botão Falar. */
+  .kz-ajuda--aula:has(.kz-escolhas--linha) {
+    padding-block: 0.875rem;
+    scroll-padding-bottom: 1rem;
+  }
+
+  .kz-ajuda--aula:has(.kz-escolhas--linha) .kz-janela__miolo > .kz-acoes:last-child {
+    position: static;
+    margin-bottom: 0;
+    padding-block: 0;
+  }
+}
