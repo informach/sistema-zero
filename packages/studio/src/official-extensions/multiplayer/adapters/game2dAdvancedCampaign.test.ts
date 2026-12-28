@@ -315,7 +315,8 @@ describe('a aventura vira regras do kernel', () => {
         },
       ],
     ])
-    // A saída que pede o guardião olha se há guardião vivo; a fase de começo tem um.
+    // A saída que pede o guardião olha se há guardião vivo (refeito só quando um herói encosta
+    // nela); a fase de começo tem um.
     expect(rules.globals.find((g) => g.id === CAMPAIGN_BOSS_ALIVE_GLOBAL)).toMatchObject({
       initialValue: true,
     })
@@ -674,8 +675,6 @@ describe('a aventura na partida, no kernel qualificado', () => {
 
   test('a saída que pede o guardião empurra enquanto ele vive; pisado até sair, ela leva à fase seguinte', async () => {
     const tiles = [row(40), row(40), row(40), row(40), row(40), row(40), row(40), row(40, '#')]
-    const alive = (room: LocalRoomController) =>
-      state(room).globals.find((g) => g.fieldId === CAMPAIGN_BOSS_ALIVE_GLOBAL)!.value
     const boss = (room: LocalRoomController) =>
       state(room).entities.find((e) => e.definitionId === CAMPAIGN_ENEMY_DEFINITIONS.boss)
     // O guardião vivo, longe do alcance (no alto, à direita): quem anda para a saída volta para
@@ -706,7 +705,7 @@ describe('a aventura na partida, no kernel qualificado', () => {
       }
     }
     expect(pushed).toBeGreaterThan(100)
-    expect(alive(far.room)).toBe(true)
+    expect(boss(far.room)).toBeDefined()
     // O guardião (vida 3) debaixo de onde os heróis nascem, no ar: os heróis 1 e 2 seguram o pulo
     // (o quique sobe inteiro); quem erra e encosta de lado volta ao começo e cai de novo. Ele perde
     // a vida, muda de fase e sai; aí a saída leva todos à fase seguinte.
@@ -739,7 +738,6 @@ describe('a aventura na partida, no kernel qualificado', () => {
       await near.room.step()
       moved = state(near.room).phaseId === campaignPhaseId(1)
     }
-    expect(alive(near.room)).toBe(false)
     expect(moved).toBe(true)
   }, 120_000)
 

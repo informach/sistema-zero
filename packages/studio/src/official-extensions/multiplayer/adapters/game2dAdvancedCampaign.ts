@@ -1311,9 +1311,9 @@ export async function withCampaignStages(
     valueType: { kind: 'number', minimum: 0, maximum: item.total },
     initialValue: 0,
   }))
-  // A saída que pede o guardião olha se há guardião vivo na fase (refeito a cada tick nas fases com
-  // essa saída; só os inimigos da fase da partida existem).
-  const bossGate = stageMarks.some((own) => own.bossExits.length > 0)
+  // A saída que pede o guardião olha se há guardião vivo na fase (refeito quando um herói encosta
+  // nela; só os inimigos da fase da partida existem). Sem guardião na aventura, ela é sempre aberta.
+  const bossGate = enemyKinds.includes('boss') && stageMarks.some((own) => own.bossExits.length > 0)
   if (bossGate)
     globals.push({
       id: CAMPAIGN_BOSS_ALIVE_GLOBAL,
@@ -1597,23 +1597,6 @@ export async function withCampaignStages(
     // A saída que pede o guardião: com guardião vivo, o herói que encosta nela volta para antes dela
     // (`hero.x = Math.min(hero.x, saida.x - hero.w)`); sem guardião, é a saída de sempre.
     if (own.bossExits.length) {
-      const alive = { kind: 'global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL }
-      effects.push(
-        { kind: 'set-global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL, value: lit(false) },
-        ...(enemyKinds.includes('boss')
-          ? [
-              {
-                kind: 'for-entities',
-                iteratorId: 'guardiao',
-                definitionId: CAMPAIGN_ENEMY_DEFINITIONS.boss,
-                maxIterations: enemyMax.get('boss')!,
-                body: [
-                  { kind: 'set-global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL, value: lit(true) },
-                ],
-              },
-            ]
-          : []),
-      )
       const pushBack = own.bossExits.flatMap((exitId) => {
         const exit = initial.find((entry) => entry.entityId === exitId)!.position
         const limit = exit[0] - ENTITY_SIZE_PX.exit!.w / PX / 2 - CAMPAIGN_SIZES_PX.hero.w / PX / 2
@@ -1645,18 +1628,35 @@ export async function withCampaignStages(
           heroIds.map((_, slot) => touching(heroTarget(slot), fixed(id))),
         ),
       )
+      const leaveNow = destination
+        ? grouped(enter(destination))
+        : [{ kind: 'result', winner: null }]
+      // Só quando um herói encosta numa dessas saídas: há guardião vivo (só existem os da fase)?
+      // O valor é refeito ali, e não a cada tick (cada escrita é um aviso às telas).
       effects.push({
         kind: 'if',
-        condition: alive,
-        onTrue: grouped(pushBack),
-        onFalse: [
-          {
-            kind: 'if',
-            condition: reached,
-            onTrue: destination ? grouped(enter(destination)) : [{ kind: 'result', winner: null }],
-            onFalse: [],
-          },
-        ],
+        condition: reached,
+        onTrue: enemyKinds.includes('boss')
+          ? [
+              { kind: 'set-global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL, value: lit(false) },
+              {
+                kind: 'for-entities',
+                iteratorId: 'guardiao',
+                definitionId: CAMPAIGN_ENEMY_DEFINITIONS.boss,
+                maxIterations: enemyMax.get('boss')!,
+                body: [
+                  { kind: 'set-global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL, value: lit(true) },
+                ],
+              },
+              {
+                kind: 'if',
+                condition: { kind: 'global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL },
+                onTrue: grouped(pushBack),
+                onFalse: leaveNow,
+              },
+            ]
+          : leaveNow,
+        onFalse: [],
       })
     }
     // Sem fase secreta, a saída secreta e o portal não fazem nada (como na campanha).

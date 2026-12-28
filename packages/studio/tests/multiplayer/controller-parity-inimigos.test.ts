@@ -60,7 +60,7 @@ describe('controller-parity dos inimigos do Jogo 2D Avançado', () => {
         expect(segment.enemyMaxDx, segment.name).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
         expect(segment.enemyMaxDy, segment.name).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
         expect(segment.enemyPresenceMismatches, segment.name).toBe(0)
-        const defeated = DEFEATED[segment.name]
+        const defeated = DEFEATED[segment.name] ?? -1
         expect(segment.defeated, segment.name).toEqual({ campaign: defeated, kernel: defeated })
         expect(segment.coins, segment.name).toEqual({ campaign: 0, kernel: 0 })
       }
