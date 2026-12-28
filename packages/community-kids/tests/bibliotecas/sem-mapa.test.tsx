@@ -73,6 +73,8 @@ test('a espera do quadro não gasta a leitura da ilha antes de receber os jogos'
   const chamadas: string[] = []
   responder((url) => {
     chamadas.push(url)
+    // Não deixar uma resposta de histórico no cache compartilhado da arte pública.
+    if (url.startsWith('/mapas/')) return new Response(null, { status: 503 })
     return Response.json([])
   })
   const sair = adiantar(LIB, Promise.resolve(Response.json([])))
@@ -83,7 +85,7 @@ test('a espera do quadro não gasta a leitura da ilha antes de receber os jogos'
           libraryId={LIB}
           faixa="faisca"
           materia="computacao"
-          nivel="basico"
+          nivel="intermediario"
           jogos={null}
           voltar={{ href: '/bibliotecas', label: 'Voltar' }}
           abrir={() => ({ onClick() {} })}
