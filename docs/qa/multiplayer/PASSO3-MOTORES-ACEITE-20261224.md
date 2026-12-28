@@ -283,6 +283,15 @@ diferença máxima de 1,4·10⁻¹³ px e o ensaio online prova a cabeçada, a e
 vínculo da criança).
 Ficam recusados, com o lugar, os inimigos, o guardião e a saída que pede o guardião (kernel novo).
 
+## O cenário do Molda e a ponte no kernel (28/12/2026)
+
+O [recibo MP-36/38](MP-36-38-MOLDA-KERNEL-20261228.md) (kernel `61bb61b4…`) pôs no kernel a malha de
+triângulos parada (`packed-trimesh`, com os tetos de vértices e triângulos e o custo medido no
+checkpoint, dentro do orçamento de geometria da v1), abriu a partida do Jogo 3D com o cenário do Molda
+(a colisão lida pelo mesmo caminho do jogo individual, a 0,42 mm dele; a cena desenhada nas telas) e
+pôs a ponte do Mundo 3D no mapa como malha, sobre a água ou não (0,84 mm do motor). O cenário segue
+recusado com o lugar no Jogo 3D Avançado, no Mundo 3D e no Pro.
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
@@ -304,8 +313,9 @@ Ficam recusados, com o lugar, os inimigos, o guardião e a saída que pede o gua
 | MP-35 | ~~Água, escada, plataforma de passar por baixo, bloco de prêmio, poder e gatilhos; buffer e corte do pulo~~ feitos nas [peças da campanha](MP-35-PECAS-20261227.md) (kernel `a6b955bc…`) | — | feito |
 | MP-35 | Inimigos (terrestre, voador, com espinhos, casco), guardião e saída que pede o guardião na aventura da partida | c | 16–24 h (kernel novo) |
 | MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
-| MP-36 a 38 | Cenário do Molda no kernel (colisor de malha, limites v2, módulo das cenas na prévia e na foto) | d (decisão de contrato), depois c | 40 h+ |
-| MP-38 | Ponte do Mundo 3D no kernel (o tabuleiro em arco; hoje recusada sobre a água) | c | 8 h |
+| MP-36 a 38 | ~~Colisor de malha e limites no kernel; o cenário do Molda no Jogo 3D (prévia e sala)~~ feitos no [recibo MP-36/38](MP-36-38-MOLDA-KERNEL-20261228.md) | a | feito |
+| MP-37, 38 | Cenário do Molda no Jogo 3D Avançado (variante com cenário no runtime da partida) e no Mundo 3D (os arquivos do cenário na foto do mundo e o mapa com o cenário no lugar do terreno) | c, e d (deploy do Worker) no Mundo 3D | 16 a 24 h |
+| MP-38 | ~~Ponte do Mundo 3D no kernel~~ feita como malha no [recibo MP-36/38](MP-36-38-MOLDA-KERNEL-20261228.md) | a | feito |
 | MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
 | MP-39 a 43 | ~~Reconexão online, perda do WebGL com a frase do Raylib e erro solto do canal de arquivos~~ feitos no [lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md); resta a mesma soltura na queda no pacote local (`multiplayer-python`, MP-49) | c | 3 h + MP-53 |
 | todos | Toque em aparelho real, conferência logada | d | aparelhos e conta de teste |
