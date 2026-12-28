@@ -43,13 +43,29 @@ async function conferirCapa(page) {
   assert.ok(ordem && filtros && ordem.y + ordem.height <= filtros.y, 'Filtros abaixo da ordem')
 }
 
+async function conferirGaleriaVazia(page) {
+  const params = new URL(page.url()).searchParams
+  const faixa = params.get('faixa')
+  if (!DESDE_CONSTRUTOR.includes(faixa)) return
+  const galeria = page.locator('.kz-galeria')
+  const pensa = params.get('ferramenta') === 'pensa'
+  assert.equal(await galeria.locator('.kz-fecho').count(), pensa ? 0 : 1)
+  if (page.viewportSize().width !== 1440 || ['construtor', 'inventor'].includes(faixa)) return
+  // A altura da galeria é definida pelo contêiner do editor no app.
+  await galeria.evaluate((el) => {
+    el.parentElement.style.height = '900px'
+  })
+  const cartao = await galeria.locator('.kz-recado--pagina').boundingBox()
+  assert.equal(Math.round(cartao.height), 620)
+}
+
 const TELAS = [
   ['estudio', 'cheia', 'GalEstudio', FAIXAS],
   ['pinta', 'cheia', 'GalPinta', FAIXAS, conferirCapa],
   ['molda', 'cheia', 'GalMolda', FAIXAS],
   ['pensa', 'cheia', 'GalPensa', FAIXAS],
-  ['estudio', 'vazia', 'GalEstudioVazia', FAIXAS],
-  ['pensa', 'vazia', 'GalPensaVazia', FAIXAS],
+  ['estudio', 'vazia', 'GalEstudioVazia', FAIXAS, conferirGaleriaVazia],
+  ['pensa', 'vazia', 'GalPensaVazia', FAIXAS, conferirGaleriaVazia],
   ['pinta', 'falha', 'GalNao', FAIXAS],
   ['pinta', 'sumiu', 'GalSumiu', ['faisca', 'explorador', 'arquiteto']],
   ['pinta', 'espera', 'GalEspera', ['faisca', 'construtor', 'realizador']],

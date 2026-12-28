@@ -4480,6 +4480,12 @@
       padding-inline: 1rem;
     }
   }
+  /* O cartão vazio ocupa o espaço entre a capa e o rodapé, até 620 px nas pranchas. */
+  .kz-galeria > .kz-recado--pagina {
+    flex: 1 0 auto;
+    min-height: min-content;
+    max-height: 38.75rem;
+  }
   .kz-galeria > :is(p, .kz-apoio) {
     margin: 0;
   }
@@ -4694,13 +4700,13 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.6);
-    padding: calc(var(--fx-vao) * 0.7);
+    padding: calc(var(--fx-vao) * 0.8);
   }
   .kz-fecho__linha {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.6);
+    gap: calc(var(--fx-vao) * 0.7);
   }
   .kz-fecho__linha + .kz-fecho__linha {
     padding-top: calc(var(--fx-vao) * 0.6);
@@ -8651,12 +8657,12 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin: 2px 0 0;
+    margin: calc(var(--fx-vao) * 0.22) 0 0;
     padding: 0 0 0 calc(var(--fx-ladrilho) * 0.5 + 10px);
     list-style: none;
   }
   .kz-menu__dentro .kz-menu__item {
-    min-height: max(44px, calc(var(--fx-toque) - 8px));
+    min-height: max(40px, calc(var(--fx-toque) - 8px));
     font-size: var(--fx-apoio);
   }
   /* A barra do celular: o quadrado em cima do nome. */
