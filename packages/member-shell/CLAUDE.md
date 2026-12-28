@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A sala de quem entra, comum ao Kids e ao Família (MP-45/MP-46, 28/12/2026)
+
+- `lib/sala-de-jogo.ts` (`useSalaDeJogo`): a lógica da sala de quem entra pelo convite (o jogador
+  do Estúdio, os lugares a cada 3 s com o `credit` da sala do jogo de outro autor, as reações, o fim
+  pelo `…/como-acabou` com o desfecho `withdrawn` = `retirado`, o tempo do dia e o anúncio de quem
+  entrou e saiu, `anuncioDeChegadas`). A tela é de cada app: `community-kids/.../sala-de-jogo.tsx`
+  (peças do Kids) e `familia/.../sala-de-outra-pessoa.tsx` (peças do Família). A região
+  `[data-sala-chegadas]` (`role="status"`, `aria-live="polite"`) é a que o ensaio dos aparelhos ouve.
+- `lib/convite-da-sala.ts`: o código do convite (lido do `#`, guardado só na aba), a consulta e o
+  pedido, com os motivos (`adulto-de-fora` para `other_family_adult`). As frases ficam em cada app.
+- A sala de um jogo publicado (`routes/multiplayer.ts`, `publicationRoom`) abre também para quem não
+  é o autor: o BFF só confere que o recibo da publicação existe neste público; o serviço de salas
+  confere o post visível no Mural e o direito de hospedar de quem pede. `publicationRoomViewer`
+  (`author` | `other` | `null`) decide só o que a página mostra.
+
 ## O conteúdo do ano do Construtor (27/12/2026)
 
 - `games/explorador/aula-con-ano.tsx` desenha a mecânica `aula_con_ano`: o plano no alto, o material à esquerda

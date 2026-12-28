@@ -92,6 +92,18 @@ describe('a página do convite da sala', () => {
     )
     // O código fica guardado nesta aba para depois do login (nunca no endereço).
     expect(window.sessionStorage.getItem('sz:convite-da-sala')).toBe(CODE)
+    // Sem o endereço do Família, nenhum caminho para o adulto (nunca um link quebrado).
+    expect(screen.queryByRole('link', { name: 'Entrar pelo Sistema Zero Família' }) === null).toBe(
+      true,
+    )
+  })
+
+  test('MP-45/MP-46: o adulto segue para o convite do Família com o mesmo código', async () => {
+    abrirCom(CODE)
+    const { fn } = buscar({ '/convites/consulta': { status: 401, body: {} } })
+    render(<ConviteDaSala buscar={fn} familiaOrigem="https://familia.exemplo.test" />)
+    const adulto = await screen.findByRole('link', { name: 'Entrar pelo Sistema Zero Família' })
+    expect(adulto.getAttribute('href')).toBe(`https://familia.exemplo.test/sala#${CODE}`)
   })
 
   test('convite vencido, sem código ou trocado: "Este convite não vale mais"', async () => {

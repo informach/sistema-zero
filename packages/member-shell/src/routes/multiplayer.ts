@@ -464,22 +464,18 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     return { user, actor }
   }
   /**
-   * MP-27: a sala de um jogo publicado. Só o autor (o recibo de propriedade da publicação, o mesmo
-   * da limpeza); o serviço de salas confere de novo pelo Members e o direito de hospedar é a regra
-   * dele. A revisão é a ativa do serviço de versões; o Worker a prende à sala e devolve as
-   * capacidades (fonte por 10 min e o lease). O serviço lê a fonte sozinho e confere o hash.
+   * MP-27: a sala de um jogo publicado. A revisão é a ativa do serviço de versões; o Worker a prende
+   * à sala e devolve as capacidades (fonte por 10 min e o lease). O serviço lê a fonte sozinho e
+   * confere o hash. MP-45 (28/12/2026): quem pede pode ser o autor ou outra pessoa do mesmo
+   * público; o serviço de salas confere no Members que o post está VISÍVEL no Mural (nunca a cópia
+   * privada de alguém) e decide pelo direito de hospedar de quem pede. O recibo de propriedade só
+   * confirma que a publicação existe neste público (sem ele, nada é preso no Worker).
    */
-  async function publicationRoom(
-    user: SessionUser,
-    playId: string,
-    clientKey: string,
-    signal: AbortSignal,
-  ): Promise<Response> {
+  async function publicationRoom(playId: string, clientKey: string, signal: AbortSignal) {
     const audience = deps.session.audience
     try {
       const owner = await readStudioPublicationOwner(audience, playId)
-      if (!owner || owner.authorId.toLowerCase() !== user.id.toLowerCase())
-        return json({ error: { code: 'OWNERSHIP_UNRESOLVED' } }, 403)
+      if (!owner) return json({ error: { code: 'OWNERSHIP_UNRESOLVED' } }, 403)
       const current = await callStudioPublication({ operation: 'resolve-metadata', playId }, signal)
       if (!isStudioPublication(current) || current.disabled)
         return json({ error: { code: 'NOT_FOUND' } }, 404)
@@ -542,7 +538,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         const idempotencyKey = request.headers.get('idempotency-key') ?? ''
         if (!parsed.success || !IDEMPOTENCY_KEY.test(idempotencyKey)) return invalid()
         if (parsed.data.origin.kind === 'publication')
-          return publicationRoom(user, parsed.data.origin.playId, idempotencyKey, request.signal)
+          return publicationRoom(parsed.data.origin.playId, idempotencyKey, request.signal)
         const { projectId } = parsed.data.origin
         const answer = await deps.members.getCreationDownload(
           'studio',

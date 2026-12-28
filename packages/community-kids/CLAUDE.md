@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Multiplayer: o jogo de outro autor e o adulto pelo convite (MP-45/MP-46, 28/12/2026)
+
+- `/jogar/<id>` mostra "Jogar junto" também no jogo de OUTRA pessoa do Mural
+  (`childMayOpenPublicationRoom` devolve `author` | `other` | `null`, com a chave "Abrir salas de
+  jogo"); a sala diz que o crédito continua com quem criou. Quem decide é o serviço de salas.
+- `/sala` sem login: além da conta e do convidado, "É adulto? Entrar pelo Sistema Zero Família"
+  leva ao convite do Família com o mesmo código (`COMMUNITY_URL`; sem ele, nada aparece).
+- A sala de quem entra (`sala-de-jogo.tsx`) usa o `useSalaDeJogo` do member-shell; ganhou o
+  anúncio de quem entrou e saiu (`[data-sala-chegadas]`), o crédito do autor e o fim "O jogo saiu do
+  Mural". `convite-api.ts` reexporta o convite do member-shell e guarda só as frases do Kids.
+
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
 ## Toda tela é feita com as peças do design system (24/12/2026)
