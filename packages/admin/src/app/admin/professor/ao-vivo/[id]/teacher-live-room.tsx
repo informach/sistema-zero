@@ -34,19 +34,25 @@ type PublishedDocument = LessonDraftDocument<{ kind: string } & Record<string, u
 /**
  * A sala de QUEM CONDUZ (cursos ao vivo, 14/10/2026). O Admin não tem as rotas de aula do aluno,
  * então a aula do encontro é montada a partir do documento PUBLICADO
- * (`GET /members/admin/lessons/:id/draft/published`), em modo prévia (como o ensaio da autoria),
+ * (`GET /members/live/sessions/:id/published-lesson`), em modo prévia (como o ensaio da autoria),
  * com a transmissão no alto da coluna da esquerda e as anotações dela na parte que está na tela.
  * O bloco Estúdio mostra o PROJETO AO VIVO da criança que ela escolher acompanhar.
  */
 export function TeacherLiveRoom({ sessionId }: { sessionId: string }) {
   const renderLesson = useCallback(
-    (slot: LiveLessonSlotProps) => <TeacherLessonPreview slot={slot} />,
-    [],
+    (slot: LiveLessonSlotProps) => <TeacherLessonPreview slot={slot} sessionId={sessionId} />,
+    [sessionId],
   )
   return <LiveClassroom sessionId={sessionId} teacher renderLesson={renderLesson} />
 }
 
-function TeacherLessonPreview({ slot }: { slot: LiveLessonSlotProps }) {
+function TeacherLessonPreview({
+  slot,
+  sessionId,
+}: {
+  slot: LiveLessonSlotProps
+  sessionId: string
+}) {
   const { lessonId } = slot.lesson
   const [loaded, setLoaded] = useState<{
     lessonId: string
@@ -55,10 +61,12 @@ function TeacherLessonPreview({ slot }: { slot: LiveLessonSlotProps }) {
   } | null>(null)
   useEffect(() => {
     let active = true
-    apiGet<{ document: PublishedDocument }>(
-      `/api/members/lessons/${encodeURIComponent(lessonId)}/draft/published`,
+    apiGet<{ lessonId: string; document: PublishedDocument }>(
+      `/api/live/sessions/${encodeURIComponent(sessionId)}/published-lesson`,
     )
       .then((value) => {
+        if (value.lessonId !== lessonId)
+          throw new Error('A aula do encontro mudou. Abra a sala de novo.')
         if (active) setLoaded({ lessonId, document: value.document, error: null })
       })
       .catch((cause) => {
@@ -75,7 +83,7 @@ function TeacherLessonPreview({ slot }: { slot: LiveLessonSlotProps }) {
     return () => {
       active = false
     }
-  }, [lessonId])
+  }, [lessonId, sessionId])
   const document = loaded?.lessonId === lessonId ? loaded.document : null
   const error = loaded?.lessonId === lessonId ? loaded.error : null
   if (error)
