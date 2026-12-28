@@ -8,7 +8,7 @@ mock.module('next/link', () => ({
     <a href={href}>{children}</a>
   ),
 }))
-const { ContinueActivityCard } = await import('../../src/app/(app)/bibliotecas/libraries-entry')
+const { ContinueActivityCard } = await import('./bibliotecas/libraries-entry')
 const originalFetch = globalThis.fetch
 const card = (
   title: string,

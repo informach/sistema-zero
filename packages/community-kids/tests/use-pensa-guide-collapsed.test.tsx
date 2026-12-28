@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
+import { usePensaGuideCollapsed } from '@sistemazero/member-shell/components/creator/use-pensa-guide-collapsed'
 import { act, cleanup, render } from '@testing-library/react'
-import { usePensaGuideCollapsed } from '../src/components/kids/use-pensa-guide-collapsed'
 
 afterEach(() => {
   cleanup()

@@ -1,8 +1,8 @@
 import { expect, mock, test } from 'bun:test'
+import { MoldaMissionGuide } from '@sistemazero/member-shell/components/creator/molda-mission-guide'
 import { createModelAsset } from '@sistemazero/molda/assets'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { missionSessionFixture } from '../../ui/tests/mission-fixture'
-import { MoldaMissionGuide } from '../src/components/kids/molda-mission-guide'
 
 test('vincula um modelo guardado ao slot correto sem marcar a missão pronta', async () => {
   const asset = createModelAsset({ name: 'Rocha guardada' })

@@ -19,7 +19,7 @@ mock.module('next/link', () => ({
 mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
 const { renderNaFaixa } = await import('../support/plataforma')
 const render = renderNaFaixa('explorador')
-const { LibrariesHome } = await import('../../src/app/(app)/bibliotecas/libraries-home')
+const { LibrariesHome } = await import('./bibliotecas/libraries-home')
 const { LibraryActivities } = await import(
   '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
 )

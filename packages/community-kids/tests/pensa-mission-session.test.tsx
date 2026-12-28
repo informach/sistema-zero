@@ -1,15 +1,15 @@
 import { afterEach, expect, test } from 'bun:test'
+import {
+  usePensaMissionHandoff,
+  usePensaMissionOutline,
+  usePensaMissionSession,
+} from '@sistemazero/member-shell/components/creator/use-pensa-mission-session'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import {
   handoffFixture,
   PROFILE_ID,
   projectFixture,
 } from '../../pensa/src/components/pensa.fixture'
-import {
-  usePensaMissionHandoff,
-  usePensaMissionOutline,
-  usePensaMissionSession,
-} from '../src/components/kids/use-pensa-mission-session'
 import type { CloudPeek } from '../src/lib/creations-cloud'
 
 const originalFetch = globalThis.fetch

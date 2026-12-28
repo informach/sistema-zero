@@ -110,10 +110,34 @@ async function videosNoLugar(page) {
     await page.setViewportSize(antes)
   }
 }
+// A barra fixa pode cobrir a borda de baixo mesmo com o centro do botão livre.
+async function acaoDaAgenda(page) {
+  const antes = page.viewportSize()
+  if (antes.width !== 390) return
+  await page.evaluate(() => document.fonts.ready)
+  try {
+    for (const tamanho of [antes, { width: 320, height: 640 }]) {
+      await page.setViewportSize(tamanho)
+      const livre = await page.locator('.kz-oficinas-vazio a').evaluate((link) => {
+        const { left, width, bottom } = link.getBoundingClientRect()
+        const x = left + width / 2
+        return bottom <= innerHeight && link.contains(document.elementFromPoint(x, bottom - 2))
+      })
+      assert.ok(livre, `ação da agenda coberta em ${tamanho.width}px`)
+    }
+  } finally {
+    await page.setViewportSize(antes)
+  }
+}
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
-  ['agenda', 'vazia', 'OficinasVazio', esperar(/oficina (aparece|por|vai aparecer)/)],
+  [
+    'agenda',
+    'vazia',
+    'OficinasVazio',
+    depois(esperar(/oficina (aparece|por|vai aparecer)/), acaoDaAgenda),
+  ],
   ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
