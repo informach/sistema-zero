@@ -1,11 +1,9 @@
 import 'server-only'
 import { CourseNextStepResponseSchema } from '@sistemazero/core/learning-identity'
-import {
-  courseAccessPeriodText,
-  movedCourseFromBody,
-} from '@sistemazero/member-shell/lib/course-view'
+import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
 import type { CourseContentPreviewView } from '@sistemazero/member-shell/lib/types'
 import { type AnotacoesDaAula, anotacoesDoCurso, type CursoData } from '@/lib/aprender-cursos'
+import { coberturaCurso } from '@/lib/cobertura-curso'
 import { getEnv } from '@/lib/env'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
 import { ler, readNextSteps } from '@/server/aprender-leituras'
@@ -75,7 +73,7 @@ export async function readCurso(slug: string): Promise<CursoRead> {
         avatarUrl: avatar?.status === 200 ? (avatar.body?.photoUrl ?? null) : null,
       },
       shareUrl: course.salesPageUrl ?? getEnv().FUNNEL_URL ?? null,
-      accessPeriod: courseAccessPeriodText(course.accessPeriod),
+      accessPeriod: coberturaCurso(course),
     },
   }
 }

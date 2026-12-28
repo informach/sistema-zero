@@ -13,6 +13,7 @@ export interface MeRoutesDeps {
   /** Snapshot da env BONUS_AMOUNT_CENTS — o app NUNCA hardcoda o valor na copy. */
   bonusAmountCents: number
   bonusAnnualAmountCents?: number
+  bonusWindowDays?: number
   internalToken?: string
 }
 
@@ -73,6 +74,7 @@ export function meRoutes(deps: MeRoutesDeps) {
         paidCount: bonusCounts.paid ?? 0,
         amountCents: deps.bonusAmountCents,
         annualAmountCents: deps.bonusAnnualAmountCents,
+        windowDays: deps.bonusWindowDays,
       },
     }
   }
@@ -85,6 +87,7 @@ export function meRoutes(deps: MeRoutesDeps) {
         bonus: {
           amountCents: deps.bonusAmountCents,
           annualAmountCents: deps.bonusAnnualAmountCents,
+          windowDays: deps.bonusWindowDays,
         },
       }
     }
@@ -120,6 +123,7 @@ export function meRoutes(deps: MeRoutesDeps) {
           bonus: {
             amountCents: deps.bonusAmountCents,
             annualAmountCents: deps.bonusAnnualAmountCents,
+            windowDays: deps.bonusWindowDays,
           },
         }
       }
