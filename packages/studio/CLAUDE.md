@@ -115,8 +115,8 @@ Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode 
   escreve no `read`; o derrotado sai do mundo (despawn do kernel). Só os inimigos da fase da
   partida existem: `enter` tira todos e põe os da fase nova (`proLoadStage`), e o `maxInstances`
   de cada tipo é o maior número dele numa fase. A saída `requiresBoss` olha o global
-  `aventura-guardiao-vivo` (refeito a cada tick nas fases com essa saída) e, com guardião vivo,
-  põe o herói antes dela. A régua tick a tick é `tests/multiplayer/controller-parity-inimigos.test.ts`
+  `aventura-guardiao-vivo`, refeito só no tick em que um herói encosta nela (cada escrita de um
+  valor público é um aviso às telas), e, com guardião vivo, põe o herói antes dela. A régua tick a tick é `tests/multiplayer/controller-parity-inimigos.test.ts`
   (dez trechos, o herói e cada inimigo a 1 px). Não mude o compilador sem rodar ela.
 - **A física é a da campanha, medida.** O herói da aventura é um corpo de peças
   (`tile-platformer`, lote C2 de 26/12, `multiplayer-sim/native/src/tiles2d.rs`): o kernel o
