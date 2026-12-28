@@ -191,6 +191,7 @@ export function Pecas({
           {partes.length > 1 ? (
             <Abas
               rotulo="Qual parte"
+              className="kz-partes-do-personagem"
               abas={partes.map((id) =>
                 faixa === 'explorador' ? comPeca(id) : { id, nome: PARTES_DO_PERSONAGEM[id].nome },
               )}
