@@ -90,6 +90,8 @@ export const StartActivityAttemptCommandSchema = z
     variantId: IdentityUuidSchema,
     origin: z.discriminatedUnion('kind', [
       z.strictObject({ kind: z.literal('family_library'), libraryLicenseId: IdentityUuidSchema }),
+      // O mapa conhece a biblioteca, não precisa obter uma licença antes de pedir o início.
+      z.strictObject({ kind: z.literal('current_library'), libraryId: IdentityUuidSchema }),
       z.strictObject({ kind: z.literal('assignment'), recipientId: IdentityUuidSchema }),
       z.strictObject({
         kind: z.literal('workshop_enrollment'),

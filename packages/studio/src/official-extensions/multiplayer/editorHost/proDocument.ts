@@ -31,7 +31,11 @@ export async function buildSavedProMultiplayerDocument(
 ): Promise<PreviewDocumentResult> {
   const preparation = request.multiplayer
   if (!preparation) throw new Error('Esta execução não tem uma preparação Multiplayer.')
-  const signal = AbortSignal.any([lifetime, preparation.signal])
+  const signal = AbortSignal.any(
+    runtime?.signal
+      ? [lifetime, preparation.signal, runtime.signal]
+      : [lifetime, preparation.signal],
+  )
   const live = () => !signal.aborted && current()
   if (!live()) return { unavailable: 'loading' }
   const { buildProMultiplayerGame, proMultiplayerFrameName } = await import(

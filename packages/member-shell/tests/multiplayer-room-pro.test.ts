@@ -104,3 +104,29 @@ test('outra geração, sala recusada pela borda, jogo que não é Pro e cópia a
   expect(await refusal(call())).toEqual({ status: 409, code: 'PRO_COPIES' })
   expect(built).toHaveLength(0)
 })
+
+test('cancelar durante a leitura ou o build não entrega um artefato tardio', async () => {
+  const { state } = await setup()
+  for (const at of ['read', 'build']) {
+    const controller = new AbortController()
+    let builds = 0
+    const abort = () => controller.abort(new Error('Sala fechada'))
+    await expect(
+      buildMultiplayerRoomProGame({
+        roomId: ROOM,
+        generation: 2,
+        signal: controller.signal,
+        readArtifact: async () => {
+          if (at === 'read') abort()
+          return state.artifact
+        },
+        build: async () => {
+          builds++
+          abort()
+          return { artifact: ARTIFACT }
+        },
+      }),
+    ).rejects.toThrow('Sala fechada')
+    expect(builds).toBe(at === 'read' ? 0 : 1)
+  }
+})

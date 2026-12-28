@@ -27,7 +27,7 @@ describe('a etapa biblioteca abre o mapa', () => {
   test('na Faísca e no Explorador, com a biblioteca completa', () => {
     const faisca = daTrilha(FAISCA_TRAILS.find((t) => t.perfil === 'faisca'))
     expect(faisca.length).toBeGreaterThan(0)
-    expect(mapaDaEtapa(atividades(faisca))?.adiantarAcesso).toBe(false)
+    expect(mapaDaEtapa(atividades(faisca))?.desenho.faixa).toBe('faisca')
     expect(etapaTemMapa(atividades(EXPLORADOR_BASICO_STOPS.map((s) => s.title)))).toBe(true)
     expect(etapaTemMapa(atividades(VILA_MISSOES.map((g) => vilaTitle(g.title))))).toBe(true)
     expect(etapaTemMapa(atividades(VILA_MISSOES.slice(1).map((g) => g.title)))).toBe(false)
@@ -40,7 +40,7 @@ describe('a etapa biblioteca abre o mapa', () => {
         title,
         revisionId: `r-${id}`,
       }))
-      expect(mapaDaEtapa(completas)?.adiantarAcesso).toBe(true)
+      expect(mapaDaEtapa(completas)?.desenho.materia).toBe('matematica')
       expect(etapaTemMapa(completas.slice(1))).toBe(false)
     }
   })

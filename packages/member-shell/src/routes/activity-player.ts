@@ -377,47 +377,22 @@ const mapSchema = (libraryId: string) =>
   })
 
 /**
- * Só para o documento inicial da criança. As duas decisões continuam independentes.
- * Compartilha com o BFF o limite da primeira consulta e os esquemas. Nunca serializar
- * respostas de erro, licenças de outra biblioteca ou dados crus do Gateway.
+ * Documento inicial da criança. Autorizar só a leitura do acervo e do progresso, com
+ * os mesmos limites e esquemas do BFF. O início tem decisão própria no Members.
  */
-export async function initialLibraryMap(
-  gateway: ActivityGateway,
-  libraryId: string,
-  withAccess: boolean,
-) {
+export async function initialLibraryMap(gateway: ActivityGateway, libraryId: string) {
   if (!uuid(libraryId)) return null
-  const signal = AbortSignal.timeout(8000)
-  const base = `/members/activity-libraries/${libraryId}`
-  const [catalog, access] = await Promise.all([
-    // O Gateway já tenta a leitura de novo. Se o documento se esgotar, deixe
-    // a recuperação para a rota autenticada da aba em vez de segurar o HTML.
-    gateway(base + '/activities', {
-      method: 'GET',
-      signal,
-      timeoutMs: MAP_READ_MS,
-      query: { limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT), withProgress: 'true' },
-    }),
-    withAccess ? readMap(gateway, signal, base + '/access') : undefined,
-  ])
-  if (catalog.status === 503 && !catalog.retryAfter) {
-    // Não entregar uma chave obtida antes da falha nem repetir uma negativa.
-    return {
-      retryCatalog: true as const,
-      retryAccess: access?.status === 200 || (access?.status === 503 && !access.retryAfter),
-      access: null,
-    }
-  }
+  const catalog = await gateway(`/members/activity-libraries/${libraryId}/activities`, {
+    method: 'GET',
+    signal: AbortSignal.timeout(8000),
+    timeoutMs: MAP_READ_MS,
+    query: { limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT), withProgress: 'true' },
+  })
+  // O Gateway já tenta de novo. Só a aba pode recuperar uma falha transitória.
+  if (catalog.status === 503 && !catalog.retryAfter) return { retryCatalog: true as const }
   if (catalog.status !== 200) return null
   const parsed = mapSchema(libraryId).safeParse(catalog.body)
-  if (!parsed.success) return null
-  if (!access) return { ...parsed.data, access: null }
-  const license = access.status === 200 ? LearnerLibraryAccessSchema.safeParse(access.body) : null
-  // O acervo pode ser de leitura apenas. Só a consulta de início fornece a chave.
-  return {
-    ...parsed.data,
-    access: license?.success && license.data.libraryId === libraryId ? license.data : null,
-  }
+  return parsed.success ? parsed.data : null
 }
 
 /**
