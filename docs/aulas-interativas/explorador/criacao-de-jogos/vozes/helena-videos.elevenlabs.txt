@@ -530,15 +530,21 @@
 
 [curious] Com o dois, o foguete vai subir mais ou subir menos?
 
-[confident, clear, unhurried voice] Vamos ver. Eu acendo a luz e toco no foguete.
+[confident, clear, unhurried voice] Vamos ver. Aperto Rodar, acendo a luz e toco no foguete.
 
 [pleased, lively voice] Subiu menos: só duas casas!
 
 [interested, animated voice] No seu jogo, você escolhe o que mudar: a altura do foguete ou a carinha do pássaro.
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro. Ele precisa de outro Se, com a lâmpada apagada.
+[reassuring, encouraging voice] Se quiser um desafio extra, faça o foguete dar um aviso se alguém tocar nele no escuro. Olha como eu faço.
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[confident, clear, unhurried voice] Mais embaixo, no grupo do foguete, eu toco na beiradinha laranja do Se. Abro a gaveta laranja, a das setas que dão a volta. Toco em outro Se, o do ponto de interrogação. Nesse novo Se, toco na lâmpada e escolho a apagada. Abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Aperto Rodar. No escuro, eu toco no foguete.
+
+[pleased, lively voice] Uma palma! No escuro ele avisa. Com a luz acesa, ele sobe!
+
+[reassuring, encouraging voice] Esse desafio é só se você quiser.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar. Toque na lâmpada e depois no foguete. Veja a diferença! Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [pleased, lively voice] Esta decolagem quem programou foi você!
 

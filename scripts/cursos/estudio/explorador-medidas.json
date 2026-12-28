@@ -471,6 +471,7 @@
     "decola-foguete-pega-quatro-7": [175.4, 89.57, 219.48, 158.7],
     "decola-foguete-bloco-quatro-7-sz-cv-se": [350.13, 183.87, 221.48, 160.7],
     "decola-foguete-pega-quatro-8": [175.4, 89.57, 378.38, 94.3],
+    "decola-foguete-bloco-pai-quatro-8": [174.4, 183.87, 221.48, 218.2],
     "decola-foguete-bloco-quatro-8-sz-cv-andar": [192.8, 268.97, 380.38, 96.3],
     "decola-foguete-campo-seta": [365.18, 279.17, 92, 66.7],
     "decola-foguete-menu-seta": [255.0, 361.0, 312, 312],
@@ -492,6 +493,7 @@
     "decola-foguete-pega-cinco-10": [175.4, 275.88, 346.71, 158.7],
     "decola-foguete-bloco-cinco-10-sz-cv-repetir-ate": [223.39, 526.57, 348.71, 160.7],
     "decola-foguete-pega-cinco-11": [175.4, 211.47, 160.14, 83.95],
+    "decola-foguete-bloco-pai-cinco-11": [189.16, 526.57, 348.71, 207.85],
     "decola-foguete-bloco-cinco-11-sz-cv-pular": [207.56, 611.67, 162.14, 85.95],
     "decola-foguete-campo-altura": [471.98, 283.38, 138.0, 66.7],
     "decola-foguete-menu-altura": [194.0, 366.0, 568, 116],
@@ -513,6 +515,7 @@
     "decola-foguete-item-cond-5": [247.0, 590.0, 88, 88],
     "decola-foguete-bloco-escuro-12-sz-cv-se": [180.0, 385.28, 221.48, 160.7],
     "decola-foguete-pega-extra-13": [175.4, 89.57, 247.95, 94.3],
+    "decola-foguete-bloco-pai-extra-13": [180.0, 385.28, 221.48, 218.2],
     "decola-foguete-bloco-extra-13-sz-cv-som": [198.4, 470.38, 249.95, 96.3],
     "decola-foguete-pronto-teste": [667.58, 225.41, 647, 404],
     "decola-foguete-palco-teste": [779.59, 212.38, 574, 362]
