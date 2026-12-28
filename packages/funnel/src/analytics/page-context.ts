@@ -5,6 +5,28 @@ import type { PageContext } from './types'
 export function analyticsPage(path: string): PageContext | null {
   if (!/^\/[a-z0-9/_-]*$/.test(path) || path.length > 220) return null
   const normalized = path.replace(/\/$/, '') || '/'
+  if (normalized === '/links' || normalized === '/familia' || normalized === '/kids/familia')
+    return {
+      id: normalized.slice(1),
+      path: normalized,
+      kind: normalized === '/links' ? 'bio' : 'oferta',
+      funnel: null,
+      publicText: true,
+    }
+  if (
+    normalized === '/familia/cursos/vilao-em-aliado' ||
+    normalized === '/familia/cursos/como-ajudar-seu-filho-autista-nas-frustracoes'
+  ) {
+    const course = getFunnel('kids', normalized.split('/')[3])
+    if (course)
+      return {
+        id: normalized.slice(1),
+        path: normalized,
+        kind: 'oferta',
+        funnel: course.key,
+        publicText: true,
+      }
+  }
   // `/como-funciona` virou 301 em 20/10/2026 e não gera eventos novos; segue reconhecida para o painel
   // abrir os dados de antes.
   if (normalized === '/' || normalized === '/como-funciona')

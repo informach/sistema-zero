@@ -15,6 +15,8 @@ const RATE_LIMITED_GET = new RegExp(
 export function isRateLimitedGetPath(pathname: string): boolean {
   return (
     RATE_LIMITED_GET.test(pathname) ||
+    /^\/obrigado\/?$/.test(pathname) ||
+    /^\/familia\/cursos\/[^/]+\/?$/.test(pathname) ||
     /^\/kids\/comunidade-dos-criadores\/oferta\/[^/]+\/?$/.test(pathname) ||
     /^\/kids\/(?:pensar-tambem-se-treina|apoiar-a-preparacao-matematica|educacao-financeira-realizador-responsaveis|tecnologia-para-aprender-a-vida-toda|vilao-em-aliado|como-ajudar-seu-filho-autista-nas-frustracoes)\/?$/.test(
       pathname,

@@ -1,4 +1,5 @@
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
+import { programaDe } from '../../../simulador/programas'
 
 type Falta = string | Partial<Record<'objeto' | 'desenho' | 'brinquedo', string>>
 
@@ -64,6 +65,15 @@ const FALTA_NO_QUADRO = {
 
 /** O “Conferir” do Explorador antes da primeira jogada: diz o que falta. */
 export function faltaNoExplorador(config: FaiscaGameConfig): string {
+  // Uma missão de um programa só já abre com ele.
+  if (config.mechanic === 'simulador') {
+    const [primeiro] = config.steps?.map((p) => p.app).filter(Boolean) ?? []
+    const app = primeiro ?? config.apps[0]
+    const so = config.apps.filter((a) => a !== 'Calculadora').length === 1
+    return so || !app
+      ? 'Falta começar. A missão está no computador.'
+      : `Falta começar. Abra ${programaDe(config.band, app).nome}.`
+  }
   if (config.mechanic === 'aula_exp_ano') {
     const { quadro } = config
     if (quadro.tipo === 'reta' && quadro.mostraAlvo) return 'Falta fazer o sapo saltar.'

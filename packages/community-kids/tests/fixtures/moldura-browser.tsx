@@ -9,6 +9,7 @@ import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { MainContainer } from '../../src/components/kids/main-container'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
+import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { BarraDoCelular, TopoDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
 import { MenuLateral } from '../../src/components/kids/moldura/menu-lateral'
 import { Numeros } from '../../src/components/kids/moldura/numeros'
@@ -106,6 +107,7 @@ createRoot(raiz).render(
                     <KidsBand tone="creme">
                       <Alto tela={busca.get('alto') ?? ''} />
                       <Criacao />
+                      {busca.has('adulto') && <ChamarAdulto />}
                     </KidsBand>
                   </PlatformSupports>
                 </MainContainer>

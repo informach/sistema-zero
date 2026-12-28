@@ -2,17 +2,25 @@
 import Footer from '../components/Footer.astro'
 import { FUNNELS } from '../funnels/registry'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { commercialEnabled, courses } from '../server/commercial'
 
 // Índice dos Termos de Uso: um por oferta (20/10/2026). `/pro/termos` e `/termos-de-uso` chegam
 // aqui por redirecionamento. SSR pelo mesmo motivo das outras páginas legais (security headers).
 export const prerender = false
 
-const termos = Object.values(FUNNELS).map((f) => ({
-  href: `${f.basePath}/termos`,
-  titulo: f.legal.termos.titulo,
-  descricao: f.legal.termos.descricao,
-  atualizadoEm: f.legal.termos.atualizadoEm,
-}))
+const commercial = commercialEnabled()
+const termos = Object.values(FUNNELS)
+  .filter(
+    (f) =>
+      !commercial ||
+      (f.audience === 'kids' && (f.produto === courses.vivi || f.produto === courses.helena)),
+  )
+  .map((f) => ({
+    href: `${f.basePath}/termos`,
+    titulo: f.legal.termos.titulo,
+    descricao: f.legal.termos.descricao,
+    atualizadoEm: f.legal.termos.atualizadoEm,
+  }))
 
 Astro.response.headers.set('cache-control', 'public, max-age=300, stale-while-revalidate=3600')
 ---
@@ -28,6 +36,12 @@ Astro.response.headers.set('cache-control', 'public, max-age=300, stale-while-re
       Cada oferta do Sistema Zero tem o seu Termo de Uso, com as condições de contratação,
       pagamento, acesso e garantia daquela compra. A Política de Privacidade é uma só para todas.
     </p>
+    {commercial && (
+      <p class="mt-4 text-muted">
+        Aqui você encontra as condições dos cursos avulsos. Os termos da assinatura são apresentados no Família antes da contratação.
+        Para consultar uma compra anterior, <a class="underline" href="/entrar#compras">acesse sua conta</a>.
+      </p>
+    )}
     <ul class="mt-8 flex flex-col gap-4">
       {
         termos.map((t) => (

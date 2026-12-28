@@ -465,12 +465,12 @@ test('o catálogo permite testar e reiniciar sem alterar o manifesto aberto', as
     await act(async () => {
       await import('@sistemazero/member-shell/components/simulador')
     })
-    const first = b.container.querySelector<HTMLButtonElement>('.sv-icons button')
+    const first = b.container.querySelector<HTMLButtonElement>('.kz-programas button')
     expect(first).toBeTruthy()
     await act(async () => first!.click())
-    expect(b.container.querySelector('.sv-window')).toBeTruthy()
+    expect(b.container.querySelector('.kz-programa')).toBeTruthy()
     await act(async () => button('Reiniciar prévia').click())
-    expect(b.container.querySelector('.sv-window')).toBeNull()
+    expect(b.container.querySelector('.kz-programa')).toBeNull()
     expect(b.value).toEqual(EMPTY_LEARNING)
   } finally {
     await b.fechar()

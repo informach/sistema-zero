@@ -61,6 +61,25 @@ await runKidsComponentBrowser(
         assert.deepEqual(pequenos, [], `${faixa} ${nome}: alvo pequeno`)
       }
 
+      // A ação principal tem o porte grande da faixa na tela que a criança mostra ao adulto.
+      const adulto = { explorador: [334, 70], construtor: [295, 62], inventor: [269, 58] }[faixa]
+      if (adulto) {
+        await abrir('/', 1440, 900, '&adulto')
+        await page.getByRole('button', { name: 'Chamar um adulto', exact: true }).last().click()
+        await janela.waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        const principal = janela.getByRole('button', { name: 'Um adulto está aqui' })
+        const secundaria = janela.getByRole('button', { name: 'Não precisa mais' })
+        const a = await principal.boundingBox()
+        const b = await secundaria.boundingBox()
+        assert.equal(a.height, adulto[1])
+        assert.ok(Math.abs(a.width - adulto[0]) <= 2)
+        assert.ok(Math.abs(a.y + a.height / 2 - (b.y + b.height / 2)) < 1)
+        await foto('chame-adulto')
+        await secundaria.click()
+        await janela.waitFor({ state: 'hidden' })
+      }
+
       // ── Computador ──
       await abrir('/', 1440, 900)
       if (faixa === faixas[0]) await assertFonts()

@@ -1,6 +1,8 @@
 ---
+import Kids from '../../components/comercial/Kids.astro'
 // Porta do Kids do pacote da família. Fechada (404) até `FAMILY_COMMERCE_ENABLED`.
 import PortaDaFamilia from '../../components/familia/PortaDaFamilia.astro'
+import { commercialEnabled } from '../../server/commercial'
 import { getDeps } from '../../server/deps'
 
 export const prerender = false
@@ -9,4 +11,6 @@ if (!env.FAMILY_COMMERCE_ENABLED) return new Response(null, { status: 404 })
 Astro.response.headers.set('cache-control', 'no-store')
 ---
 
+{commercialEnabled() ? <Kids /> : (
 <PortaDaFamilia porta="kids" communityUrl={env.COMMUNITY_URL} />
+)}

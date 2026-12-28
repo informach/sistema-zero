@@ -13,11 +13,28 @@ import {
 } from '@sistemazero/core/activity-games'
 import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '../../../lib/cn'
 import { RespostaNoPe } from '../../atividade/resposta-no-pe'
-import { AvisoCurto, Botao, BotaoComFigura, FaixaDeResposta, usePecasDoKids } from '../../kids'
+import {
+  AvisoCurto,
+  Botao,
+  BotaoComFigura,
+  desde,
+  FaixaDeResposta,
+  usePecasDoKids,
+} from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
+import { MissaoNaAula } from '../../simulador/na-aula'
+import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
 import { DecisaoStage } from './decisao-stage'
@@ -123,6 +140,8 @@ export type GameStageProps = Readonly<{
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela da biblioteca no Kids. Sem ela, o jogo está dentro de uma aula. */
   naAula?: boolean
+  /** O computador na aula: o que vem depois de acertar, no pé, onde estava o Conferir. */
+  aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode }>
   tela?: TelaDoPlayer
 }>
 export function FaiscaGameStage(props: GameStageProps) {
@@ -150,6 +169,7 @@ function GameStage({
   onCheck,
   onDecide,
   naAula = false,
+  aoAcertar,
   tela,
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
@@ -225,6 +245,9 @@ function GameStage({
           doCon?.pergunta ?? prever ?? mudar ?? (segundoGesto ? (depois ?? prompt) : prompt),
         )
   const passed = !delayed && result?.result === 'passed'
+  // A missão que já estava certa ao abrir a aula não solta as estrelas de novo.
+  const [jaCerta, setJaCerta] = useState(passed)
+  if (jaCerta && !passed) setJaCerta(false)
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
     if (checked && result?.feedback) falar(null)
@@ -250,6 +273,8 @@ function GameStage({
     segundaDoAno || (segundoPedido && hints.length > 1)
       ? hints.slice(1)
       : dicasDaParte(config, hints, pedidos)
+  /** No computador, o pedido e a dica são os do passo da vez. */
+  const doComputador = usePedidoDoComputador(config, state.play)
   const retorno = useRecadoDoErro(checked ? result : undefined, dicas, avancou)
   const etapa = !fixa
     ? null
@@ -262,6 +287,7 @@ function GameStage({
     state.play.mechanic === 'ninhos' &&
     state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
   const pergunta =
+    doComputador?.pergunta ??
     etapa?.pergunta ??
     falaDaRodada(montandoNinhos ? prompt.replace(/([.!])\s+Quantos? [^?]+\?$/u, '$1') : prompt)
   const dito = said === pergunta ? null : said
@@ -386,6 +412,11 @@ function GameStage({
       // A estimativa, o registro e as cartas conferem no próprio toque.
       (!doCon || doCon.etapa === 'quadro'))
   function pedirDica() {
+    if (doComputador?.dica) {
+      if (hintCount < hints.length) onHint()
+      setSaid(doComputador.dica, 'dica')
+      return
+    }
     // As dicas do momento falam do quadro; nas outras etapas a dica é a da etapa.
     if (doCon?.dica) {
       setSaid(doCon.dica, 'dica')
@@ -409,6 +440,20 @@ function GameStage({
     setView('cartao')
     onReset()
   }
+  /** Do Construtor em diante, o computador volta uma ação de cada vez. */
+  const desfazer =
+    config.mechanic === 'simulador' &&
+    state.play.mechanic === 'simulador' &&
+    desde(config.band, 'construtor')
+      ? {
+          disabled: locked || !state.play.steps.length,
+          onClick: () => {
+            if (state.play.mechanic !== 'simulador') return
+            play({ ...state, play: semAUltima(state.play) })
+            setSaid('Última ação desfeita.')
+          },
+        }
+      : null
   function conferir() {
     // Ligado sempre: antes da jogada ele diz o que falta.
     if (faltaUmPassarinho) {
@@ -605,7 +650,9 @@ function GameStage({
                   onConferir={temConferir ? conferir : undefined}
                 />
               }
-            />
+            >
+              {desfazer ? <BotaoComFigura acao="desfazer" {...desfazer} /> : null}
+            </PeDaRodada>
           )
         }
       >
@@ -645,6 +692,66 @@ function GameStage({
           {passed ? <EstrelasQueSobem /> : null}
         </Palco>
       </TelaDoJogo>
+    )
+  }
+  if (config.mechanic === 'simulador') {
+    const quase = checked && !passed && !largou
+    const texto = passed || quase || dito ? balloon : null
+    const respondido = texto === asked ? null : texto
+    return (
+      <MissaoNaAula
+        faixa={config.band}
+        fala={{
+          pose: passed ? 'celebrating' : respondido && !quase ? 'speaking' : 'thinking',
+          ouvir: respondido ? [respondido, ...(passed ? [] : [asked])] : [asked],
+          resposta: respondido
+            ? {
+                tipo: passed ? 'certa' : (tipo ?? (quase ? 'quase' : undefined)),
+                texto: respondido,
+              }
+            : null,
+          children: asked,
+        }}
+        comandos={
+          passed ? (
+            aoAcertar?.comandos
+          ) : (
+            <>
+              {hints.length ? (
+                <BotaoComFigura
+                  acao="dica"
+                  emPeNoCelular
+                  aria-pressed={tipo === 'dica' && said !== null}
+                  disabled={locked}
+                  onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+                />
+              ) : null}
+              <BotaoComFigura
+                acao="recomecar"
+                emPeNoCelular
+                disabled={locked}
+                onClick={recomecar}
+              />
+            </>
+          )
+        }
+        acao={
+          passed ? (
+            aoAcertar?.acao
+          ) : readOnly ? null : quase && !dito ? (
+            <Botao papel="denovo" onClick={largar}>
+              Tentar de novo
+            </Botao>
+          ) : (
+            <Botao papel="terminar" disabled={disabled || !canCheck} onClick={conferir}>
+              Conferir
+            </Botao>
+          )
+        }
+      >
+        {pecas}
+        {passed && !jaCerta ? <EstrelasQueSobem /> : null}
+      </MissaoNaAula>
     )
   }
   return (

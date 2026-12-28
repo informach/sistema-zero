@@ -17,6 +17,7 @@ import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
+import { Botao, BotaoComFigura } from './kids'
 import { OficinaDePratica } from './oficinas-de-pratica'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
@@ -41,10 +42,16 @@ const DA_FAISCA: ReadonlySet<string> = new Set([
 /**
  * O Rever fala assim que abre onde a criança ainda lê pouco: a Faísca (mecânicas de `DA_FAISCA`) e o
  * Explorador (as mecânicas `aula_exp_*`: Computação, Educação financeira e Matemática). Do
- * Construtor em diante o Rever abre o resumo para ler, com o Ouvir ao lado.
+ * Construtor em diante o Rever abre o resumo para ler, com o Ouvir ao lado. O computador é o mesmo
+ * em todas as faixas, então quem diz é a faixa dele.
  */
-export function reverFalaAoAbrir(mechanic: string): boolean {
-  return DA_FAISCA.has(mechanic) || mechanic.startsWith('aula_exp_')
+export function reverFalaAoAbrir(mechanic: string, faixa?: string): boolean {
+  return (
+    DA_FAISCA.has(mechanic) ||
+    mechanic.startsWith('aula_exp_') ||
+    faixa === 'faisca' ||
+    faixa === 'explorador'
+  )
 }
 
 /** O estado guardado do momento, ou o do começo (resposta antiga ou de outra mecânica: recomeça). */
@@ -192,7 +199,15 @@ export function FaiscaGameMomentos({
   const momentoFeito = (i: number) =>
     i < index || (i === index && passou) || Boolean(result?.passed)
 
-  const falaAoAbrir = reverFalaAoAbrir(momento.interaction.config.mechanic)
+  // No computador, o que vem depois mora no pé da aula, no lugar do Conferir.
+  const noComputador = momento.interaction.config.mechanic === 'simulador'
+  const proximo = activity.momentos[index + 1]?.title ?? 'Continuar'
+  const falaAoAbrir = reverFalaAoAbrir(
+    momento.interaction.config.mechanic,
+    momento.interaction.config.mechanic === 'simulador'
+      ? momento.interaction.config.band
+      : undefined,
+  )
   /** Os botões redondos da linha dos momentos (Rever e Orientação). */
   const botaoDaLinha =
     'fg-rever flex min-h-14 min-w-14 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-border bg-background px-4 font-bold text-lg sm:px-5'
@@ -299,6 +314,30 @@ export function FaiscaGameMomentos({
       <OficinaDePratica activity={activity} />
       <FaiscaGameStage
         naAula
+        aoAcertar={
+          !noComputador
+            ? undefined
+            : ultimo
+              ? {
+                  comandos: (
+                    <BotaoComFigura acao="recomecar" emPeNoCelular onClick={deNovo}>
+                      Fazer de novo
+                    </BotaoComFigura>
+                  ),
+                }
+              : {
+                  acao: (
+                    <Botao
+                      papel="terminar"
+                      icone={ArrowRight}
+                      iconeNoFim
+                      onClick={() => irPara(index + 1)}
+                    >
+                      {proximo}
+                    </Botao>
+                  ),
+                }
+        }
         key={`${momento.key}:${index}:${reinicios}`}
         stepId={momento.key}
         prompt={momento.interaction.prompt}
@@ -340,7 +379,7 @@ export function FaiscaGameMomentos({
           conferir()
         }}
       />
-      {passou ? (
+      {passou && !noComputador ? (
         <div className="flex flex-wrap items-center justify-end gap-3">
           {!ultimo ? (
             <button
@@ -348,7 +387,7 @@ export function FaiscaGameMomentos({
               onClick={() => irPara(index + 1)}
               className="flex min-h-16 items-center gap-3 rounded-full bg-primary px-7 font-bold text-primary-foreground text-xl"
             >
-              {activity.momentos[index + 1]?.title ?? 'Continuar'}
+              {proximo}
               <ArrowRight aria-hidden className="size-6" />
             </button>
           ) : (

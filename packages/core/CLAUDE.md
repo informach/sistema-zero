@@ -3322,3 +3322,22 @@ publicado.
   o navegador não recebe. A aula recebe `lessonObjectiveView(check)`, nunca a regra. Bloco novo na Cena Viva entra em
   `DO_BLOCO` ou `DA_ESCOLHA`; sem isso o objetivo dele aparece só com a frase.
 - Testes: `tests/objective-symbols.test.ts` e `tests/section-progression.test.ts`.
+
+## O computador das atividades (28/12/2026)
+
+`activity-games/explorador/simulador/` (`@sistemazero/core/activity-games/simulador`): a mecânica `simulador`, uma só nas
+sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [chave, valor][]`), refeito por
+`reproduzir(config, steps)`; a tela e o servidor usam a mesma máquina.
+
+- `contrato.ts`: a missão (`SimConfig`) e a resposta (`SimSolution`, privada). Campo novo entra opcional: conteúdo já
+  publicado e tentativa em andamento continuam valendo. Os campos antigos `model`, `data` e `labels` viram um painel por
+  `painelDe`. Contrato novo pede o members publicado antes dos apps.
+- **Passos e dicas são da missão** (`steps[{title, app, say, tip, done}]`), nunca adivinhados pelo texto do pedido. Sem
+  `steps`, valem o pedido e as dicas da rodada. `configIssue` recusa passo já feito no começo, passo que entrega a
+  resposta de uma pergunta e passo num programa que a missão não tem; `solutionIssue` exige que o exemplo resolva a
+  missão e cumpra todos os passos.
+- `conferencia.ts`: `rules[{key, accept, hint, when}]`. A `hint` diz o que olhar; `when` dá uma frase própria a cada resposta
+  errada. As marcas (`campo:<id>`, `arquivo:<id>`, `ajustar`) destacam o lugar na tela.
+- `maquina.ts`: `executar(config, estado, ação)` devolve `''` ou a frase que explica por que não deu.
+- Limites: 240 ações, 7400 caracteres no registro, 36 arquivos.
+- Testes: `tests/simulador.test.ts`.
