@@ -22,7 +22,7 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Tomara que venha a onça!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Helena compara o jogador com a capa do álbum e os dois tucanos com o tucano já colado.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `album-da-reserva`, `pacotinhos`, `filtro-duas-perguntas`, `fila-de-figurinhas`, `numero-dois`.
 
@@ -41,10 +41,10 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 7 | “aponte um problema.” | conjunto | O rascunho inteiro, parado; nenhum problema marcado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | revisar |
 | 8 | “qual dos três problemas pode prejudicar uma pessoa de verdade?” | comparação | Os três cartões de conferência lado a lado, parados. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar as consequências |
 | 9 | “um boletim bom não é só bonito:” | médio da professora | Os três cartões se alinham embaixo de uma folha de boletim em branco. | Helena `apresentar` | rascunho | nomear a ideia |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o caderno de registros das aves e o boletim da Estação da Mata em branco. | Helena `apresentar` | caderno e boletim | passar a vez |
+| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Passe da contagem para o seletor de anexo em Mensagens. Mostre a área do recado e a posição da manchete e do crédito. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz do Zappy:** “Ficou lindo, pode publicar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o caderno de registros das aves e o boletim da estação em branco; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`; cenário `corredor-da-escola`; objetos `mural-da-escola`, `rascunho-da-noticia`, `pegadas-repetidas`, `foto-do-visitante`, `tatu-desenhado`, `faixa-de-credito`, `tres-conferencias`, `caderno-de-registros`, `boletim-da-estacao`.

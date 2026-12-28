@@ -43,7 +43,7 @@ Duração estimada: 76 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 7 | “Imagine duas lojas nessa feira” | conjunto | Duas fachadas entram com as setas ainda cobertas. | sem gesto novo | cartões B3 e Ibovespa | comparar as lojas |
 | 8 | “Hoje o jornal disse que o Ibovespa subiu” | comparação | O cartão Ibovespa ganha uma seta para cima. | sem gesto novo | jogadores | nova situação |
 | 9 | “dá para dizer que todas as ações do grupo subiram?” | comparação | As ações do grupo cobertas por cartões virados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
-| 10 | “Volte à sorveteria. Marque o dinheiro que entrou e o que saiu da conta do Dedé.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar sorveteria e movimentos da conta de Dedé. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 10 | “Abra Investimentos. Acompanhe a compra, o dividendo e a venda. Quanto mudou o dinheiro do Dedé?” | conjunto | Aproxime os três eventos do investimento fictício. Mostre a mudança no caixa em um exemplo e espere a barra se estabilizar. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
 | 11 | “Depois, monte o painel da feira com o lugar, o placar e as duas lojas.” | conjunto | Ao lado, mostrar B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
