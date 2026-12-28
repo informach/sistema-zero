@@ -20,10 +20,19 @@ import {
   VolumeX,
   Zap,
 } from 'lucide-react'
-import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import { Botao } from '../botao'
 import { Ladrilho } from '../ladrilho'
 import { HortaDoPc, MaoDoPc } from './arte-teclado'
+import { carregar, type Historico, type Resultado, registrar, ritmo } from './historico-digitacao'
 import { Programa } from './programa'
 import { marks, nextKey, TecladoDoPc, virtualKey } from './teclado'
 import { coresDaMissao, icones, niveis } from './treinos'
@@ -46,41 +55,6 @@ const tabs = [
   ['Evolução', ChartNoAxesColumn],
 ] as const
 
-type Resultado = {
-  hits: number
-  errors: number
-  elapsed: number
-  chars: number
-  counts: Record<string, [number, number]>
-}
-type Historico = Record<string, Resultado>
-function ler(chave?: string): Historico {
-  if (!chave) return {}
-  try {
-    const valor = JSON.parse(localStorage.getItem(chave) ?? '{}')
-    if (!valor || typeof valor !== 'object') return {}
-    const dados: Historico = {}
-    for (const [id, item] of Object.entries(valor)) {
-      if (!/^[0-3]-[0-2]$/.test(id) || !item || typeof item !== 'object') continue
-      const r = item as Resultado
-      if (
-        ![r.hits, r.errors, r.elapsed, r.chars].every((v) => Number.isFinite(v) && v >= 0) ||
-        !r.counts ||
-        typeof r.counts !== 'object'
-      )
-        continue
-      if (
-        Object.values(r.counts).every(
-          (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite),
-        )
-      )
-        dados[id] = r
-    }
-    return dados
-  } catch {
-    return {}
-  }
-}
 function empty() {
   return {
     pos: 0,
@@ -149,13 +123,29 @@ export function DigitacaoDoPc({
   const pequeno = inicio || faixa === 'explorador'
   const adulto = faixa === 'realizador'
   const simples = adulto || faixa === 'visionario' || faixa === 'arquiteto'
+  const tituloDialogo = useId()
   const foco = useRef<HTMLDivElement>(null)
   const [tab, go] = useState(0),
     [mission, pick] = useState((tarefa?.level ?? 1) - 1),
     [round, level] = useState((tarefa?.round ?? 1) - 1),
-    [history, save] = useState(() => ler(storage))
+    [history, save] = useState<Historico>({}),
+    [persistente, persistir] = useState(false)
+  useEffect(() => {
+    const sincronizar = () => {
+      const dados = carregar(storage, missions)
+      persistir(dados !== null)
+      if (dados) save(dados)
+    }
+    sincronizar()
+    if (!storage) return
+    const mudou = (e: StorageEvent) => {
+      if (e.key === storage || e.key === null) sincronizar()
+    }
+    window.addEventListener('storage', mudou)
+    return () => window.removeEventListener('storage', mudou)
+  }, [storage, missions])
   const [s, update] = useState(empty),
-    [modal, show] = useState(''),
+    [modal, show] = useState<'' | 'pause' | 'restart' | 'finish' | 'close'>(''),
     [soundOn, volume] = useState(true),
     [tips, guide] = useState(faixa !== 'visionario')
   const [shift, up] = useState(false),
@@ -177,8 +167,7 @@ export function DigitacaoDoPc({
   const total = Object.keys(history).length
   const elapsed = s.elapsed + (s.start ? Math.max(0, stamp - s.start) : 0)
   const acc = s.errors + s.hits ? Math.round((100 * s.hits) / (s.errors + s.hits)) : null
-  const ppm =
-    elapsed > 600 && s.pos >= 2 ? Math.max(1, Math.round((12000 * s.pos) / elapsed)) : null
+  const ppm = ritmo(s.pos, elapsed)
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
     if (!running || pequeno || !s.start) return
@@ -208,13 +197,27 @@ export function DigitacaoDoPc({
     el?.focus({ preventScroll: true })
   }, [running])
   useEffect(() => {
+    if (!running) return
     const blur = () => {
-      if (running && (s.pos || s.errors)) show('pause')
+      if (s.pos || s.errors || accent) show('pause')
       up(false)
     }
+    const porToque = () => {
+      keyboardFocus.current = false
+    }
+    const visibilidade = () => {
+      if (document.hidden) blur()
+    }
+    const programa = foco.current?.closest('.kz-programa')
+    programa?.addEventListener('pointerdown', porToque)
     window.addEventListener('blur', blur)
-    return () => window.removeEventListener('blur', blur)
-  })
+    document.addEventListener('visibilitychange', visibilidade)
+    return () => {
+      programa?.removeEventListener('pointerdown', porToque)
+      window.removeEventListener('blur', blur)
+      document.removeEventListener('visibilitychange', visibilidade)
+    }
+  }, [running, s.pos, s.errors, accent])
   function begin(i = mission, r = 0) {
     pick(i)
     level(r)
@@ -241,11 +244,9 @@ export function DigitacaoDoPc({
       chars: v.pos,
       counts: v.counts,
     }
-    const data = { ...history, [`${mission}-${round}`]: record }
-    save(data)
-    try {
-      if (storage) localStorage.setItem(storage, JSON.stringify(data))
-    } catch {}
+    const { dados, salvo } = registrar(storage, missions, history, `${mission}-${round}`, record)
+    save(dados)
+    persistir(salvo)
     show('finish')
   }
   function press(key: string, physical = false) {
@@ -266,6 +267,7 @@ export function DigitacaoDoPc({
     let c = physical ? key : virtualKey(key, shift, caps)
     if (!physical) up(false)
     if (marks[c]) {
+      if (inicio) return
       mark(c)
       update({ ...s, bad: '' })
       return
@@ -293,68 +295,54 @@ export function DigitacaoDoPc({
     tick(time)
     update(v)
   }
-  useEffect(() => {
-    function down(e: KeyboardEvent) {
-      if (
-        !running ||
-        e.defaultPrevented ||
-        !(e.target instanceof HTMLElement) ||
-        !foco.current?.closest('.kz-programa')?.contains(e.target) ||
-        e.target.closest('input,textarea,select,[contenteditable=true]')
-      )
-        return
-      if (modal || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        show('pause')
-        return
-      }
-      if (pequeno && ['Shift', 'CapsLock'].includes(e.key)) return
-      if (e.key === 'Shift') {
-        up(true)
-        return
-      }
-      if (e.key === 'CapsLock') {
-        lock(e.getModifierState('CapsLock'))
-        return
-      }
-      if (e.key === ' ' && e.target.closest?.('button') && keyboardFocus.current) return
-      if (e.key === 'Tab') {
-        keyboardFocus.current = true
-        return
-      }
-      if (e.key === 'Dead') {
-        e.preventDefault()
-        const map: Record<string, string> = {
-          Quote: e.shiftKey ? '^' : '~',
-          BracketLeft: e.shiftKey ? '`' : '´',
-        }
-        mark(map[e.code] || (marks[target[0]] && target[0]) || '´')
-        return
-      }
-      if (e.key !== 'Backspace' && e.key.length !== 1) return
+  function down(e: KeyboardEvent<HTMLElement>) {
+    if (
+      !running ||
+      e.defaultPrevented ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.nativeEvent.isComposing ||
+      !(e.target instanceof HTMLElement) ||
+      e.target.closest('input,textarea,select,[contenteditable=true]')
+    )
+      return
+    if (e.key === 'Escape') {
       e.preventDefault()
-      if (e.repeat) return
-      if (e.target.closest('button')) foco.current?.focus({ preventScroll: true })
-      press(e.key === 'Backspace' ? 'Apagar' : e.key, true)
+      show('pause')
+      return
     }
-    const release = (e: KeyboardEvent) => {
-      if (pequeno && ['Shift', 'CapsLock'].includes(e.key)) return
-      if (e.key === 'Shift') up(false)
+    if (pequeno && ['Shift', 'CapsLock'].includes(e.key)) return
+    if (e.key === 'Shift') {
+      up(true)
+      return
     }
-    const byPointer = () => {
-      keyboardFocus.current = false
+    if (e.key === 'CapsLock') {
+      lock(e.getModifierState('CapsLock'))
+      return
     }
-    if (!running) return
-    window.addEventListener('pointerdown', byPointer)
-    document.addEventListener('keydown', down, true)
-    window.addEventListener('keyup', release)
-    return () => {
-      window.removeEventListener('pointerdown', byPointer)
-      document.removeEventListener('keydown', down, true)
-      window.removeEventListener('keyup', release)
+    if (e.key === ' ' && e.target.closest?.('button') && keyboardFocus.current) return
+    if (e.key === 'Tab' || e.key.startsWith('Arrow')) {
+      keyboardFocus.current = true
+      return
     }
-  })
+    if (e.key === 'Dead') {
+      e.preventDefault()
+      if (inicio || e.repeat) return
+      const map: Record<string, string> = {
+        Quote: e.shiftKey ? '^' : '~',
+        BracketLeft: e.shiftKey ? '`' : '´',
+      }
+      press(map[e.code] || (marks[target[0]] && target[0]) || '´', true)
+      return
+    }
+    if (e.key !== 'Backspace' && e.key.length !== 1) return
+    e.preventDefault()
+    if (e.repeat) return
+    if (!pequeno) lock(e.getModifierState('CapsLock'))
+    if (e.target.closest('button')) foco.current?.focus({ preventScroll: true })
+    press(e.key === 'Backspace' ? 'Apagar' : e.key, true)
+  }
   const nav = !tarefa && (
     <nav aria-label="Digitação">
       {tabs.map(([title, Icon], i) => (
@@ -370,20 +358,28 @@ export function DigitacaoDoPc({
       ))}
     </nav>
   )
-  const restart = () => (s.pos || s.errors ? show('restart') : begin(mission, round))
+  const restart = () => (s.pos || s.errors || accent ? show('restart') : begin(mission, round))
   const prompt = inicio
-    ? 'Toque na tecla igual'
+    ? s.bad
+      ? tips
+        ? 'Tente a tecla iluminada.'
+        : 'Tente outra vez.'
+      : 'Toque na tecla igual'
     : s.bad
       ? s.bad.toLowerCase() === expected.toLowerCase()
         ? expected === expected.toLowerCase()
           ? 'Use a letra minúscula.'
           : 'Use a letra maiúscula.'
         : 'Tente outra vez.'
-      : accent
-        ? 'Agora complete o acento.'
-        : pequeno
-          ? 'Digite o que aparece'
-          : 'Digite a frase'
+      : target[0] === 'Apagar'
+        ? 'Apague o acento.'
+        : accent
+          ? marks[target[0]]
+            ? 'Troque o acento.'
+            : 'Agora complete o acento.'
+          : pequeno
+            ? 'Digite o que aparece'
+            : 'Digite a frase'
   const hint =
     target[0] === 'Shift' && shift
       ? 'Solte o Shift'
@@ -393,18 +389,22 @@ export function DigitacaoDoPc({
           ? 'Use o polegar'
           : `Use o ${fingers[finger]} ${finger < 5 ? 'esquerdo' : 'direito'}`
   const result = modal === 'finish',
-    end = round === 2
+    end = round === 2 && !tarefa
   return (
     <Programa
       {...janela}
       className="kz-digitacao"
+      onTecla={down}
+      onSoltarTecla={(e) => {
+        if (e.key === 'Shift') up(false)
+      }}
       titulo={
         <>
           <span className="kz-dt-title">Digitação</span>
           {nav}
         </>
       }
-      onFechar={() => (s.pos || s.errors ? show('close') : janela.onFechar?.())}
+      onFechar={() => (s.pos || s.errors || accent ? show('close') : janela.onFechar?.())}
     >
       {nav && <div className="kz-dt-mobileNav">{nav}</div>}
       {tab === 0 ? (
@@ -463,15 +463,25 @@ export function DigitacaoDoPc({
               role="img"
               aria-label={phrase}
             >
-              {[...phrase].map((c, i) => (
-                <span
-                  aria-hidden
-                  key={phrase.slice(0, i + 1)}
-                  className={i === s.pos ? 'kz-dt-cursor' : i < s.pos ? 'kz-dt-typed' : ''}
-                >
-                  {c === ' ' ? (i === s.pos ? '␣' : ' ') : inicio ? c.toUpperCase() : c}
-                </span>
-              ))}
+              {Array.from(phrase.matchAll(/\S+ */g), (match) => {
+                const word = match[0]
+                const start = match.index
+                return (
+                  <span className="kz-dt-word" aria-hidden key={phrase.slice(0, start + 1)}>
+                    {[...word].map((c, j) => {
+                      const i = start + j
+                      return (
+                        <span
+                          key={phrase.slice(0, i + 1)}
+                          className={i === s.pos ? 'kz-dt-cursor' : i < s.pos ? 'kz-dt-typed' : ''}
+                        >
+                          {c === ' ' ? (i === s.pos ? '␣' : ' ') : inicio ? c.toUpperCase() : c}
+                        </span>
+                      )
+                    })}
+                  </span>
+                )
+              })}
             </div>
             <div
               className="kz-dt-progress"
@@ -543,7 +553,7 @@ export function DigitacaoDoPc({
                 key={m.name}
                 onClick={() => {
                   const r = m.lines.findIndex((_, j) => !history[`${i}-${j}`])
-                  if (i === mission && (s.pos || s.errors) && r === round) go(0)
+                  if (i === mission && (s.pos || s.errors || accent)) go(0)
                   else begin(i, Math.max(0, r))
                 }}
               >
@@ -561,6 +571,7 @@ export function DigitacaoDoPc({
         </div>
       ) : (
         <Progress
+          persistente={persistente}
           missions={missions}
           pequeno={pequeno}
           imagem={adulto ? undefined : total ? celebrate : happy}
@@ -574,6 +585,7 @@ export function DigitacaoDoPc({
         <dialog
           tabIndex={-1}
           ref={dialog}
+          aria-labelledby={tituloDialogo}
           onCancel={(e) => {
             e.preventDefault()
             dismiss()
@@ -582,7 +594,7 @@ export function DigitacaoDoPc({
           {!adulto && (
             <img src={result ? celebrate : modal === 'pause' ? happy : thinking} alt="Zappy" />
           )}
-          <h2>
+          <h2 id={tituloDialogo}>
             {result
               ? end
                 ? 'Missão cumprida!'
@@ -604,7 +616,7 @@ export function DigitacaoDoPc({
               {modal === 'pause'
                 ? 'A frase fica aqui esperando por você.'
                 : modal === 'close'
-                  ? 'Ao fechar, você volta à atividade e deixa esta frase para depois.'
+                  ? 'Ao fechar, você perde o que digitou nesta rodada.'
                   : 'Você vai voltar ao começo desta frase.'}
             </p>
           )}
@@ -648,6 +660,7 @@ export function DigitacaoDoPc({
   )
 }
 function Progress({
+  persistente,
   history,
   total,
   passed,
@@ -656,6 +669,7 @@ function Progress({
   pequeno,
   imagem,
 }: {
+  persistente: boolean
   history: Historico
   total: number
   passed: (i: number) => number
@@ -681,7 +695,11 @@ function Progress({
   return (
     <div className="kz-dt-panel">
       <h1>Minha evolução</h1>
-      <p>Último resultado de cada rodada concluída.</p>
+      <p>
+        {persistente
+          ? 'Último resultado de cada rodada neste navegador.'
+          : 'A evolução fica disponível só enquanto o programa estiver aberto.'}
+      </p>
       <div className="kz-dt-summary">
         {imagem && <img src={imagem} alt="Zappy" />}
         <div>
@@ -689,7 +707,7 @@ function Progress({
           {!pequeno && (
             <Stats
               acc={hits ? Math.round((100 * hits) / (hits + errors)) : null}
-              ppm={elapsed ? Math.round((12000 * chars) / elapsed) : null}
+              ppm={ritmo(chars, elapsed)}
             />
           )}
         </div>
