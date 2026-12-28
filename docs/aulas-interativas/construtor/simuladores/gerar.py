@@ -10,6 +10,8 @@ OUT = Path(__file__).resolve().parent
 BASE = OUT.parent
 ROOT = OUT.parents[3]
 GENERATED = []
+MODELS = {}
+ADMIN = ROOT / "packages/admin/src/lib/modelos-laboratorio.json"
 PC = "Arquivos Ajustes Lixeira Navegador Texto Desenho Slides Planilha Calculadora Mensagens"
 
 
@@ -18,7 +20,7 @@ def read(p):
 
 
 def save(path, obj):
-    if path.is_relative_to(OUT):
+    if path.is_relative_to(OUT) or path == ADMIN:
         GENERATED.append(path.relative_to(ROOT))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -730,6 +732,7 @@ def courses(destino=None):
                             "A nuvem precisa de conexão.",
                         )
                     m.update(interaction=t, title=t["config"]["title"], rever=t["config"]["help"])
+                    MODELS.setdefault(t["config"]["title"], t)
                     review.extend(
                         [
                             "- **Laboratório obrigatório** · " + t["prompt"],
@@ -760,7 +763,7 @@ def courses(destino=None):
             if destino:
                 save(destino / "cursos" / course / path.name, doc)
             review.append("")
-    (OUT / "producao.md").write_text("\n".join(review), encoding="utf8")
+    (OUT / "producao.md").write_text("\n".join(review), encoding="utf8", newline="\n")
 
 
 def libraries(destino=None):
@@ -908,6 +911,15 @@ def libraries(destino=None):
                         sourceItemId=key + ":" + str(r + 1),
                     )
                     step["title"] = rounds[r]["config"]["title"]
+                    if j == 0 and (k, i, r) in {
+                        (0, 0, 0),
+                        (0, 0, 1),
+                        (0, 0, 2),
+                        (1, 0, 0),
+                        (1, 1, 0),
+                        (2, 0, 2),
+                    }:
+                        MODELS.setdefault(step["title"], step["workspace"]["interaction"])
                 batch["activities"].append(entry)
             save(OUT / "bibliotecas" / (batch["key"] + ".json"), batch)
             if destino:
@@ -924,9 +936,13 @@ if __name__ == "__main__":
     destino = cli.parse_args().destino
     biome = ROOT / "node_modules/.bin/biome"
     if not biome.is_file():
-        biome = biome.with_suffix(".cmd")
+        biome = next(
+            (p for p in (biome.with_suffix(".exe"), biome.with_suffix(".cmd")) if p.is_file()), biome
+        )
     if not biome.is_file():
-        cli.error("Instale as dependências do repositório com bun install antes de gerar os manifestos.")
+        cli.error(
+            "Instale as dependências do repositório com bun install antes de gerar os manifestos."
+        )
     if destino:
         destino = destino.resolve()
         if destino.is_relative_to(BASE):
@@ -934,5 +950,6 @@ if __name__ == "__main__":
         destino.mkdir(parents=True, exist_ok=False)
     courses(destino)
     libraries(destino)
+    save(ADMIN, list(MODELS.values()))
     # Formate só os manifestos versionados criados nesta execução, como no CI.
     subprocess.run([str(biome), "format", "--write", *GENERATED], cwd=ROOT, check=True)
