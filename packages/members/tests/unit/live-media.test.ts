@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { CloudflareSfuClient } from '../../src/infrastructure/live/cloudflare-sfu.client'
 import { CloudflareSfuMediaProvider } from '../../src/infrastructure/live/cloudflare-sfu.provider'
+import { liveMediaRoutes } from '../../src/infrastructure/live/live-media.routes'
 import {
   canReceiveLivePublication,
   type LiveMediaAccess,
@@ -130,6 +132,32 @@ describe('live media authorization and negotiation', () => {
     expect(
       canReceiveLivePublication('recorder', { ...screen, role: 'teacher', kind: 'demo' }),
     ).toBe(true)
+  })
+
+  test('o contexto de mídia preserva o papel professor sem promover a staff', async () => {
+    for (const role of ['professor', 'customer']) {
+      const f = fixture()
+      const app = liveMediaRoutes({ media: f.provider, internalToken: 'test-token' })
+      const attemptId = randomUUID()
+      const response = await app.handle(
+        new Request(`http://localhost/members/live/occurrences/${randomUUID()}/media/join`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-internal-token': 'test-token',
+            'x-auth-user-id': randomUUID(),
+            'x-auth-user-status': 'active',
+            'x-auth-user-role': role,
+          },
+          body: JSON.stringify({ attemptId, deviceId: randomUUID() }),
+        }),
+      )
+      expect(response.status).toBe(200)
+      expect((await f.registry.get(attemptId))?.actor).toMatchObject({
+        staff: false,
+        educator: role === 'professor',
+      })
+    }
   })
 
   test('join exposes no SFU credentials or provider session identifiers', async () => {

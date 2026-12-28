@@ -195,6 +195,11 @@ async function conferirMesaDoQuarto(page) {
     )
   }
   if (mesa.largura === 390 && page.viewportSize().height >= 736) {
+    if (await page.locator('[data-band="explorador"]').count()) {
+      const girar = await page.getByRole('button', { name: 'Girar o quarto' }).boundingBox()
+      const foto = await page.getByRole('button', { name: 'Tirar foto' }).boundingBox()
+      assert.ok(foto.y >= girar.y + girar.height, 'Tirar foto fica abaixo de Girar o quarto')
+    }
     const cima = page.locator('.kz-montar__em-cima')
     const grade = cima.locator('.kz-montar__ferramentas > .kz-botao')
     if ((await grade.count()) && !(await cima.locator('.kz-lembrete').count())) {

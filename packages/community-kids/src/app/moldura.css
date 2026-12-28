@@ -1718,6 +1718,13 @@
       white-space: nowrap;
     }
   }
+  /* Entre Voltar e Apoios, preservar palavras como “certificados” inteiras.
+     Abaixo de 24rem o título já tem a linha toda. */
+  @media (24rem <= width < 40rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho__centro:not(:first-child) .kz-titulo {
+      font-size: min(var(--fx-titulo), max(1.75rem, 8vw));
+    }
+  }
   @media (width < 40rem) {
     [data-band="faisca"]
       .kids-pagina
