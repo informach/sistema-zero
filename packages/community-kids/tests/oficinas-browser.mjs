@@ -200,7 +200,24 @@ const ROTEIRO = [
     'sala',
     'caiu',
     'OficinaReconectando',
-    depois(entrar, (p) => p.getByText('A internet oscilou').waitFor({ timeout: 20_000 })),
+    depois(entrar, async (p) => {
+      await p.getByText('A internet oscilou').waitFor({ timeout: 20_000 })
+      await p.evaluate(() => document.fonts.ready)
+      const aviso = p.locator('.kz-sala__oscilou')
+      assert.ok(
+        await aviso.evaluate((el) => {
+          const palco = el.closest('.sz-live-stage').getBoundingClientRect()
+          const caixa = el.getBoundingClientRect()
+          return (
+            caixa.top >= palco.top &&
+            caixa.bottom <= palco.bottom &&
+            caixa.left >= palco.left &&
+            caixa.right <= palco.right
+          )
+        }),
+        'aviso de reconexão cortado pelo vídeo',
+      )
+    }),
   ],
   ['sala', 'terminou', 'OficinaFim', esperar('O encontro terminou. Que criação!')],
   ['sala', 'gravacao', 'OficinaGravacao', esperar('As partes')],

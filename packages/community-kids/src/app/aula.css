@@ -1191,6 +1191,42 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 .sz-live-stage {
   container: transmissao / inline-size;
 }
+/* No celular o aviso pode ser mais alto que o vídeo 16:9. O texto determina
+   a altura mínima da cena até a transmissão voltar. O vídeo continua montado. */
+.kz-selo.kz-sala__reconectando {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.sz-live-stage > div > :has(> .kz-sala__oscilou) {
+  background: var(--kz-cinza);
+  overflow: auto;
+}
+.sz-live-stage > .aspect-video:has(.kz-sala__oscilou) {
+  aspect-ratio: auto;
+}
+.sz-live-stage > .aspect-video:has(.kz-sala__oscilou) > :first-child {
+  position: absolute;
+  inset: 0;
+}
+.sz-live-stage > .aspect-video > :has(> .kz-sala__oscilou) {
+  position: relative;
+  min-height: 56.25cqi;
+}
+.sz-live-stage:has(.kz-sala__oscilou) .sz-live-stage-enlarge[aria-pressed="false"] {
+  visibility: hidden;
+}
+.sz-live-stage:has(.kz-sala__oscilou) .sz-live-stage-enlarge[aria-pressed="true"] {
+  z-index: 1;
+}
+@container transmissao (width < 28rem) {
+  .kz-sala__oscilou .kz-figura {
+    display: none;
+  }
+  .kz-sala__oscilou .kz-cartao {
+    text-align: center;
+    padding: 0.75rem;
+  }
+}
 .sz-live-stage-labels {
   right: 14rem;
 }
