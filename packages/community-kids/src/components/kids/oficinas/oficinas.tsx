@@ -39,7 +39,7 @@ import {
   X,
 } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { FimDaLista } from '../convivio/fim-da-lista'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
@@ -83,6 +83,8 @@ export function Oficinas({ viewerId, numeros }: { viewerId: string | null; numer
   )
 }
 
+const CARTOES_POR_VEZ = 3
+
 export function Agenda({
   agenda,
   viewerId = null,
@@ -91,6 +93,7 @@ export function Agenda({
   viewerId?: string | null
 }) {
   const faixa = useFaixa() ?? 'construtor'
+  const [limite, setLimite] = useState(CARTOES_POR_VEZ)
   const { meetings } = agenda
   if (!meetings)
     return agenda.error ? (
@@ -110,6 +113,12 @@ export function Agenda({
     return um ? <Encontro encontro={um} /> : <SemOficina agenda={agenda} />
   }
   const outros = meetings.filter(({ id }) => id !== proximo?.id)
+  // O Explorador revela primeiro os cartões que já chegaram. Só depois pede mais à agenda.
+  const temCartoes = faixa === 'explorador' && outros.length > limite
+  function verMais() {
+    if (faixa === 'explorador') setLimite(Math.min(outros.length, limite) + CARTOES_POR_VEZ)
+    if (!temCartoes) agenda.loadMore()
+  }
   return (
     <>
       {proximo ? <Encontro encontro={proximo} /> : null}
@@ -122,11 +131,11 @@ export function Agenda({
         <Parte id="oficinas-encontros" titulo="Os encontros" ouvir={['Os encontros']}>
           <Grade colunas={3}>
             {/* Primeiro o que vem; depois o que já foi, do mais novo para o mais antigo. */}
-            {[...outros.filter((item) => !jaFoi(item)), ...outros.filter(jaFoi).reverse()].map(
-              (item) => (
+            {[...outros.filter((item) => !jaFoi(item)), ...outros.filter(jaFoi).reverse()]
+              .slice(0, limite)
+              .map((item) => (
                 <CartaoDoEncontro key={item.id} encontro={item} />
-              ),
-            )}
+              ))}
           </Grade>
         </Parte>
       ) : null}
@@ -135,7 +144,11 @@ export function Agenda({
           Não veio tudo agora. Tente de novo.
         </Lembrete>
       ) : null}
-      <FimDaLista ha={agenda.hasMore} buscando={agenda.loadingMore} onMais={agenda.loadMore} />
+      <FimDaLista
+        ha={temCartoes || agenda.hasMore}
+        buscando={agenda.loadingMore}
+        onMais={verMais}
+      />
       {faixa === 'explorador' && proximo ? (
         <Balao pose="happy" ouvir={[VIDEO]}>
           {VIDEO}

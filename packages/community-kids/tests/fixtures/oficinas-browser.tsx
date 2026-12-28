@@ -13,7 +13,6 @@ import { createRoot } from 'react-dom/client'
 import { LiveRoomClient } from '../../src/app/(app)/oficinas/aulas/[id]/live-room-client'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { KidsBand } from '../../src/components/kids/kids-band'
-import { MainContainer } from '../../src/components/kids/main-container'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
 import { voltarPara } from '../../src/components/kids/nav'
@@ -144,26 +143,22 @@ createRoot(raiz).render(
     <AppRouterContext.Provider value={router}>
       <PathnameContext.Provider value={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}>
         <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
-          {tela === 'agenda' ? (
+          {tela === 'agenda' || tela === 'sala' ? (
             <SearchParamsContext.Provider value={params}>
-              <PaginaComMenu tela={tela} faixa={faixa} viewerId={CRIANCA} caminho="/oficinas">
+              <PaginaComMenu
+                tela={tela}
+                faixa={faixa}
+                viewerId={CRIANCA}
+                caminho={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}
+              >
                 <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
               </PaginaComMenu>
             </SearchParamsContext.Provider>
           ) : (
             <FocusModeProvider viewerId={CRIANCA}>
-              {tela === 'sala' ? (
-                // A sala ocupa a tela inteira. A chamada tem a própria barra de controles.
-                <div data-tela={tela} className="flex min-h-dvh flex-col bg-background">
-                  <MainContainer>
-                    <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-                  </MainContainer>
-                </div>
-              ) : (
-                <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background">
-                  <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-                </main>
-              )}
+              <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background">
+                <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+              </main>
             </FocusModeProvider>
           )}
         </PlatformSupports>

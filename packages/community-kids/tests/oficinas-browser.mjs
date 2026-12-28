@@ -63,7 +63,37 @@ async function painelNoLugar(page) {
   }
   assert.ok(sobra <= 1, `o painel cobre ${Math.round(sobra)}px da barra da chamada`)
 }
-const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)
+async function menuDaOficina(page, emChamada = false) {
+  const menu = page.locator('#kids-app-sidebar')
+  const recolhido = emChamada || page.viewportSize().width < 1024
+  await page.waitForFunction((fechado) => {
+    const painel = document.querySelector('#kids-app-sidebar')
+    if (painel?.getAttribute('aria-hidden') !== String(fechado) || painel.inert !== fechado)
+      return false
+    const largura = painel.getBoundingClientRect().width
+    // Espera a transição de largura terminar, inclusive quando a sala já abriu.
+    return fechado
+      ? largura <= 1
+      : largura > 0 &&
+          Math.abs(largura - painel.firstElementChild.getBoundingClientRect().width) <= 1
+  }, recolhido)
+  if (!recolhido) {
+    const [barra, miolo] = await Promise.all([
+      menu.boundingBox(),
+      page.locator('#main-content').boundingBox(),
+    ])
+    assert.ok(
+      barra && miolo && barra.width > 0 && barra.x + barra.width <= miolo.x + 1,
+      'menu sobre o conteúdo da oficina',
+    )
+  }
+}
+const entrar = depois(
+  tocar('Entrar na oficina'),
+  esperar('Pedir ajuda'),
+  (page) => menuDaOficina(page, true),
+  barraNoLugar,
+)
 // Gira o aparelho com a sala já aberta, sem reiniciar a chamada entre as medidas.
 async function girarNaChamada(page) {
   const antes = page.viewportSize()
@@ -154,7 +184,7 @@ const ROTEIRO = [
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
-  ['sala', 'aberta', 'OficinaPreparar', esperar('Tudo pronto para entrar?')],
+  ['sala', 'aberta', 'OficinaPreparar', depois(esperar('Tudo pronto para entrar?'), menuDaOficina)],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
@@ -219,8 +249,13 @@ const ROTEIRO = [
       )
     }),
   ],
-  ['sala', 'terminou', 'OficinaFim', esperar('O encontro terminou. Que criação!')],
-  ['sala', 'gravacao', 'OficinaGravacao', esperar('As partes')],
+  [
+    'sala',
+    'terminou',
+    'OficinaFim',
+    depois(esperar('O encontro terminou. Que criação!'), menuDaOficina),
+  ],
+  ['sala', 'gravacao', 'OficinaGravacao', depois(esperar('As partes'), menuDaOficina)],
   ['sala', 'cancelada', 'OficinaCancelada', esperar('Este encontro foi cancelado')],
   ['sala', 'venceu', 'OficinaVenceu', esperar('O prazo deste encontro terminou')],
   ['projeto', 'criando', 'ProjetoCriando', esperar('Guardar')],
