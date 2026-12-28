@@ -40,10 +40,14 @@ describe('harness comum nos dez motores e o adapter-support.json', () => {
   for (const engine of ENGINES)
     test(`${engine}: os cenários comuns passam nos três modos e conferem com o adapter-support.json`, async () => {
       for (const mode of MODES) {
-        // Cada modo abre várias instâncias do kernel WASM. Libera a memória externa do
-        // modo anterior antes de montar a próxima partida, como nas provas de ciclos.
-        Bun.gc(true)
-        const evidence = await verifyAdapter(engine, mode, 'browser')
+        const evidence = await verifyAdapter(engine, mode, 'browser', {
+          // Cada partida usa várias instâncias WASM. Após fechar a anterior, deixar
+          // terminar as tarefas pendentes e liberar a memória antes de abrir a próxima.
+          async beforeScenario() {
+            await Bun.sleep(0)
+            Bun.gc(true)
+          },
+        })
         expect(`${mode}:\n${describeFailures(evidence.checks)}`).toBe(`${mode}:\n`)
         expect(evidence).toMatchObject({
           engineId: engine,
