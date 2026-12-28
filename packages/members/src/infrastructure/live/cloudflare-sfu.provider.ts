@@ -87,9 +87,12 @@ export class CloudflareSfuMediaProvider {
           old.id !== connection.id &&
           old.status === 'retired'
         ) {
-          // On device replacement, await the old device's known media.
-          if (old.resources.length || old.pending || !this.retryRetiredCleanup(old))
-            await this.cleanup(old.id)
+          // Wait for a previous device that may still be sending. Once its
+          // supervised lease has expired, retry teardown without spending
+          // the new device's lease inspecting historical SFU sessions.
+          const expired = Date.parse(old.leaseEndsAt) <= this.now()
+          const maySend = old.resources.some((track) => track.state !== 'closed') || old.pending
+          if ((!expired && maySend) || !this.retryRetiredCleanup(old)) await this.cleanup(old.id)
         }
       }
       const response = await this.bounded(this.sfu.createSession(attemptId), async (late) => {

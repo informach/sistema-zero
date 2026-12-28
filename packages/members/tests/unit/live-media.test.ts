@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createLogger } from '@sistemazero/core/logging'
 import { CloudflareSfuClient } from '../../src/infrastructure/live/cloudflare-sfu.client'
 import { CloudflareSfuMediaProvider } from '../../src/infrastructure/live/cloudflare-sfu.provider'
 import { liveMediaRoutes } from '../../src/infrastructure/live/live-media.routes'
@@ -7,8 +8,10 @@ import {
   canReceiveLivePublication,
   type LiveMediaAccess,
   type LiveMediaConnection,
+  LiveMediaError,
   type LiveMediaRegistryPort,
 } from '../../src/infrastructure/live/media-registry'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 
 class Registry implements LiveMediaRegistryPort {
   entries = new Map<string, LiveMediaConnection>()
@@ -53,7 +56,9 @@ const offer = {
   sdp: 'v=0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\na=mid:0\r\n',
 }
 
-function fixture(options: { creation?: Promise<void>; timeoutMs?: number } = {}) {
+function fixture(
+  options: { creation?: Promise<void>; inspection?: Promise<void>; timeoutMs?: number } = {},
+) {
   const registry = new Registry()
   const requests: string[] = []
   let closed!: () => void
@@ -78,6 +83,7 @@ function fixture(options: { creation?: Promise<void>; timeoutMs?: number } = {})
         return Response.json({ tracks: [{ mid: '0' }] })
       }
       if (url.includes('renegotiate')) return Response.json({})
+      await options.inspection
       return Response.json({ tracks: [{ mid: '0' }] })
     }) as typeof fetch,
   )
@@ -118,6 +124,58 @@ function fixture(options: { creation?: Promise<void>; timeoutMs?: number } = {})
 }
 
 describe('live media authorization and negotiation', () => {
+  test('o tratador global preserva a resposta de mídia sem erro interno', () => {
+    const error = new LiveMediaError('MEDIA_CONNECTION_RETIRED', 'Reconecte.')
+    const result = buildErrorResponse({
+      code: 'UNKNOWN',
+      error,
+      logger: createLogger({ level: 'error' }),
+    })
+    expect(result.status).toBe(409)
+    expect(JSON.stringify(result.body)).toContain(error.code)
+  })
+
+  for (const expired of [true, false]) {
+    test(
+      'troca de aparelho com câmera antiga e autorização ' + (expired ? 'vencida' : 'vigente'),
+      async () => {
+        let release!: () => void
+        const inspection = new Promise<void>((resolve) => {
+          release = resolve
+        })
+        const f = fixture({ inspection })
+        await f.provider.join(context, 'first')
+        await f.provider.publish(context, {
+          connectionId: 'first',
+          operationId: 'op',
+          kind: 'camera',
+          mid: '0',
+          sessionDescription: offer,
+        })
+        await f.provider.complete(context, { connectionId: 'first', operationId: 'op' })
+        if (expired)
+          await f.registry.mutate('first', (c) => {
+            c.leaseEndsAt = new Date(0).toISOString()
+          })
+        const join = f.provider.join({ ...context, deviceId: 'next' }, 'replacement')
+        try {
+          const joined = await Promise.race([
+            join.then(() => true),
+            Bun.sleep(100).then(() => false),
+          ])
+          expect(joined).toBe(expired)
+          expect((await f.registry.get('first'))?.status).toBe('retired')
+          expect((await f.registry.get('first'))?.cleanupPending).toBe(true)
+        } finally {
+          release()
+        }
+        await join
+        await f.closure
+        expect(f.requests.some((x) => x.includes('tracks/close'))).toBe(true)
+      },
+    )
+  }
+
   test('child screens are private to teachers, including the recorder', () => {
     const screen = {
       id: 's',
