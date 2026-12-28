@@ -182,7 +182,10 @@ function AbrirEtapa({
             onNavigate={() => {
               // Só quando a criança confirma. Uma prova única pula o mapa.
               if (item.kind === 'library' && item.library && item.library.total > 1) {
-                const { libraryId } = item.library
+                const { libraryId, activities } = item.library
+                void import('../bibliotecas/preparar-mapa')
+                  .then(({ prepararEtapa }) => prepararEtapa(activities))
+                  .catch(() => undefined)
                 entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
               }
             }}

@@ -571,6 +571,7 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
         <FocusModeProvider viewerId={EU}>
           <div className="kids-shell-row flex flex-col">
             <TopoDoCelular conta={{ ...conta, faixa }} />
+            <FocusModeToggle target="nav" />
             <FocusModeToggle target="outline" />
             <div data-tela="aula" className="flex min-h-dvh flex-col">
               <MainContainer>

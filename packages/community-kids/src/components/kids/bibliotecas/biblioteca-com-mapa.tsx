@@ -5,9 +5,10 @@ import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { Materia } from '@sistemazero/ui/kids/mapa'
 import { useEffect, useState } from 'react'
 import { MATERIAS } from './dados'
+import { type Desenho, lerDesenho } from './desenho'
 import { EstadoDoMapa } from './estado-do-mapa'
 import { MapaDasBibliotecas, type PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
-import { MAPAS, type MapaDesenhado, type NivelDoMapa } from './mapas'
+import type { NivelDoMapa } from './mapas'
 import { useVizinhas } from './vizinhas'
 
 const NO_ENDERECO: Record<Materia, string> = {
@@ -19,16 +20,6 @@ const NO_ENDERECO: Record<Materia, string> = {
 /** O nome da biblioteca para quem aprende: "Oficina dos Quebra-Cabeças". */
 export const nomeDoMapa = (materia: Materia, faixa: AgeBand, nivel: NivelDoMapa) =>
   libraryLearnerName(`${NO_ENDERECO[materia]}-${faixa}-${nivel}`)?.title ?? MATERIAS[materia].nome
-
-type Desenho = { desenho: MapaDesenhado; cena?: string }
-
-async function lerDesenho(faixa: AgeBand, materia: Materia, nivel: NivelDoMapa): Promise<Desenho> {
-  const desenho = (await MAPAS[faixa][materia]()).default[nivel]
-  if (!desenho.cena) return { desenho }
-  const resposta = await fetch(`/mapas/${desenho.cena}.svg`)
-  if (!resposta.ok) throw new Error('O mar do mapa não veio.')
-  return { desenho, cena: await resposta.text() }
-}
 
 /**
  * O mapa de uma biblioteca com o que ele precisa buscar: o desenho da faixa, os outros níveis que a
@@ -52,7 +43,7 @@ export function BibliotecaComMapa({
   useEffect(() => {
     let vale = true
     setDesenho(null)
-    void lerDesenho(faixa, materia, nivel)
+    void lerDesenho({ faixa, materia, nivel })
       .catch(() => 'falhou' as const)
       .then((lido) => {
         if (vale) setDesenho(lido)

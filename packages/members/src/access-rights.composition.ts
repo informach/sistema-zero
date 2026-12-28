@@ -77,7 +77,7 @@ export function createAccessRights(input: {
         },
       }
   const guardian = auth ? createGuardianAuthorizationHttpGateway(auth) : undefined
-  const rights = new DrizzleAccessRightsRepository(db)
+  const rights = new DrizzleAccessRightsRepository(db, logger)
   const operations = new DrizzleAccessRightsOperationsRepository(db)
   const ownership = new DrizzleWorkOwnership(db)
   const id = () => randomUUID()

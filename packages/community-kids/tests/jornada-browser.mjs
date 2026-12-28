@@ -221,6 +221,34 @@ await runKidsComponentBrowser(
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
             }
+            if (nome === 'AulaVideo') {
+              const pequena = faixa === 'faisca'
+              if (pequena && largura === 1440) {
+                const alto = page.locator('.kz-aula-alto')
+                assert.equal((await alto.boundingBox()).width, 1100)
+                assert.equal((await alto.locator('.kz-progresso__trilho').boundingBox()).height, 24)
+              }
+              for (const lado of ['left', 'right']) {
+                const alca = page.locator(`.kids-shell-row > [data-side="${lado}"]`)
+                const caixa = (await alca.count()) ? await alca.boundingBox() : null
+                if (largura < (lado === 'left' ? 768 : 1024)) {
+                  assert.equal(caixa, null, 'alça por cima da aula no celular ou tablet')
+                  continue
+                }
+                assert.ok(caixa, 'faltou a alça da aula')
+                assert.equal(caixa.y, 118)
+                assert.equal(caixa.height, pequena ? 60 : 56)
+                assert.equal(caixa.width, pequena ? 34 : lado === 'left' ? 30 : 32)
+                assert.ok(
+                  await alca.evaluate((el) => {
+                    const x = el.dataset.side === 'left' ? 43 : innerWidth - 44
+                    const y = el.getBoundingClientRect().top + 20
+                    return el.contains(document.elementFromPoint(x, y))
+                  }),
+                  'a área de toque deve alcançar 44px',
+                )
+              }
+            }
             if (cena === 'antes') {
               const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
               await trilho.waitFor()

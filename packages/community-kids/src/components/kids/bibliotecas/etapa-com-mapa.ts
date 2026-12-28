@@ -1,39 +1,94 @@
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
-import { mapaDeComputacao } from '@/components/kids/computacao/catalogo'
-import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
-import { isConstructorLibrary } from '@/components/kids/construtor/matematica/niveis'
+import type { Materia } from '@sistemazero/ui/kids/mapa'
+import {
+  faixaDeComputacao,
+  mapaDeComputacao,
+  nivelDoMapa,
+} from '@/components/kids/computacao/catalogo'
+import {
+  financeEdition,
+  financeLibrary,
+  financeSize,
+} from '@/components/kids/construtor/financeira-progress'
+import {
+  constructorLevel,
+  isConstructorLibrary,
+} from '@/components/kids/construtor/matematica/niveis'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
 import { libraryActivityHref } from '@/lib/band-tracks'
-import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
+import {
+  type FaiscaParada,
+  faiscaTrilhaDaBiblioteca,
+  faiscaTrilhaDasParadas,
+} from '@/lib/faisca-biblioteca'
+import { faixaDaMatematica, nivelDaMatematica } from '../construtor/matematica/nomes'
 import { MATERIAS } from './dados'
 import type { PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
+import type { NivelDoMapa } from './mapas'
 
 /** As missões da Vila das Moedas em cada nível (o mapa só abre com todas). */
 const MISSOES_DA_VILA = 44
 
 type Atividade = { id: string; title: string; revisionId: string }
 
-/**
- * A etapa biblioteca de uma trilha abre o mapa? São os mesmos da página Bibliotecas. Cada um só abre
- * com a biblioteca inteira, então a conferência aqui é a mesma de lá.
- */
-export function mapaDaEtapa(atividades: readonly Atividade[]) {
-  if (mapaDeComputacao([...atividades])) return { adiantarAcesso: true }
-  if (atividades.length === MISSOES_DA_VILA && vilaTier(atividades))
-    return { adiantarAcesso: false }
+export type DesenhoDaEtapa = { faixa: AgeBand; materia: Materia; nivel: NivelDoMapa }
+export function desenhoDasMissoes(paradas: readonly FaiscaParada[]) {
+  const { perfil, level } = faiscaTrilhaDasParadas(paradas)
+  return {
+    faixa: perfil,
+    materia: level.startsWith('financas-') ? 'financas' : 'matematica',
+    nivel: level.replace('financas-', '') as NivelDoMapa,
+  } satisfies DesenhoDaEtapa
+}
+
+/** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
+export function mapaDaEtapa(
+  atividades: readonly Atividade[],
+): { adiantarAcesso: boolean; desenho: DesenhoDaEtapa } | null {
+  const computacao = mapaDeComputacao(atividades)
+  if (computacao)
+    return {
+      adiantarAcesso: true,
+      desenho: {
+        faixa: faixaDeComputacao(computacao),
+        materia: 'computacao',
+        nivel: nivelDoMapa(computacao),
+      },
+    }
+  const vila = atividades.length === MISSOES_DA_VILA && vilaTier(atividades)
+  if (vila)
+    return {
+      adiantarAcesso: false,
+      desenho: { faixa: 'explorador', materia: 'financas', nivel: vila },
+    }
   const financeira = financeLibrary(atividades)
-  if (financeira)
-    return atividades.length === financeSize(financeira) &&
-      new Set(atividades.map(({ title }) => title)).size === atividades.length
-      ? { adiantarAcesso: false }
-      : null
+  if (financeira) {
+    if (
+      atividades.length !== financeSize(financeira) ||
+      new Set(atividades.map(({ title }) => title)).size !== atividades.length
+    )
+      return null
+    const { faixa, nivel } = financeEdition(financeira)
+    return { adiantarAcesso: false, desenho: { faixa, nivel, materia: 'financas' } }
+  }
   const comActivityId = atividades.map(({ id, title, revisionId }) => ({
     activityId: id,
     title,
     revisionId,
   }))
-  if (faiscaTrilhaDaBiblioteca(comActivityId)) return { adiantarAcesso: false }
-  return isConstructorLibrary(comActivityId) ? { adiantarAcesso: true } : null
+  const paradas = faiscaTrilhaDaBiblioteca(comActivityId)
+  if (paradas) return { adiantarAcesso: false, desenho: desenhoDasMissoes(paradas) }
+  if (!isConstructorLibrary(comActivityId)) return null
+  const level = constructorLevel(comActivityId)
+  return {
+    adiantarAcesso: true,
+    desenho: {
+      faixa: faixaDaMatematica(level),
+      nivel: nivelDaMatematica(level),
+      materia: 'matematica',
+    },
+  }
 }
 
 export function etapaTemMapa(atividades: readonly Atividade[]): boolean {

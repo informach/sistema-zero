@@ -212,6 +212,35 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     expect(rows.map((row) => row.decision.status).sort()).toEqual(['allowed', 'denied'])
   })
 
+  test('auditoria concorrente confirma as linhas juntas e não faz gravação parcial em conflito', async () => {
+    const actorUserId = randomUUID()
+    const record = (id: string) =>
+      repository.recordDecision({
+        id,
+        actorUserId,
+        selection: { profileId, resource: game, action: 'read' },
+        decision: { status: 'denied', reason: 'not_covered' },
+        at: now,
+      })
+    const ids = Array.from({ length: 4 }, () => randomUUID())
+    await Promise.all(ids.map(record))
+    const results = await Promise.allSettled([record(randomUUID()), record(ids[0]!)])
+    expect(results.map((r) => r.status)).toEqual(['rejected', 'rejected'])
+    const rows = await current()
+      .db.select()
+      .from(accessDecisionAudit)
+      .where(eq(accessDecisionAudit.actorUserId, actorUserId))
+    expect(rows.map((r) => r.id).sort()).toEqual([...ids].sort())
+    expect(
+      rows.every(
+        (r) =>
+          r.decidedAt.getTime() === now.getTime() &&
+          r.profileId === profileId &&
+          r.decision.status === 'denied',
+      ),
+    ).toBe(true)
+  })
+
   test('retry é idempotente, mudança de payload não reaproveita a mesma operação', async () => {
     const input = command()
     const results = await Promise.all([

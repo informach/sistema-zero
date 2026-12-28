@@ -50,6 +50,7 @@ export default async function EtapaBibliotecaPage({
     <LibraryActivities
       subjectKey={session.id}
       adiantarAcesso={mapa.adiantarAcesso}
+      desenho={mapa.desenho}
       libraryId={libraryId}
       trilhaId={track.id}
       final={provaDaEtapa(track, item)}

@@ -14,8 +14,10 @@ import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef } fro
 import { adiantar, lerAcervo } from '@/components/kids/bibliotecas/adiantado'
 import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
+import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
+import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 
@@ -53,6 +55,7 @@ export function LibraryActivities({
   subjectKey,
   comAvaliacoes = false,
   adiantarAcesso = true,
+  desenho,
   jogo = null,
   trilhaId,
   final,
@@ -63,6 +66,7 @@ export function LibraryActivities({
   /** Procurar os simulados: o botão fica embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
   adiantarAcesso?: boolean
+  desenho?: DesenhoDaEtapa
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
   jogo?: number | null
   /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
@@ -72,6 +76,11 @@ export function LibraryActivities({
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
   semMapa?: ReactNode
 }) {
+  // No acesso por endereço não houve o clique que antecipa a arte. A conferência do
+  // acervo abaixo ainda é obrigatória, mesmo se a composição mudou desde a trilha.
+  useEffect(() => {
+    if (desenho) prepararMapa(desenho)
+  }, [desenho])
   const entry = useLearningEntry()
   const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
   const saida = trilhaId
