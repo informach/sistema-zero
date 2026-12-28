@@ -10,24 +10,10 @@
           "painel": {
             "tipo": "extrato",
             "base": 8000,
-            "itens": [
-              "Papel",
-              "Canetas",
-              "Giz",
-              "Adesivos"
-            ],
-            "valores": [
-              -2250,
-              -1750,
-              -1250,
-              -800
-            ]
+            "itens": ["Papel", "Canetas", "Giz", "Adesivos"],
+            "valores": [-2250, -1750, -1250, -800]
           },
-          "respostas": [
-            "R$ 40",
-            "R$ 10",
-            "R$ 30"
-          ],
+          "respostas": ["R$ 40", "R$ 10", "R$ 30"],
           "leituras": [
             "O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40. Começo com 80 reais. Papel, menos 22 reais e 50 centavos. Canetas, menos 17 reais e 50 centavos. Giz, menos 12 reais e 50 centavos. Adesivos, menos 8 reais.",
             "R$ 40 ou R$ 10 ou R$ 30."
@@ -39,16 +25,7 @@
           "Troco é a diferença entre o que se entrega e o que se paga."
         ],
         "rever": "A turma separou a reserva e juntou centavos com centavos, reais com reais. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            1
-          ],
-          [
-            0,
-            2
-          ]
-        ],
+        "inicio": [[0, 1], [0, 2]],
         "ajuste": "Confira: papel, um item para colorir e a reserva inteira.",
         "depois": "O kit com canetas custa R$ 40. Quanto volta de uma nota de R$ 50?",
         "fim": 1,
@@ -63,24 +40,10 @@
           "painel": {
             "tipo": "extrato",
             "base": 0,
-            "itens": [
-              "Depósito",
-              "Limite do cartão",
-              "Pix enviado",
-              "Conta de amanhã"
-            ],
-            "valores": [
-              8000,
-              5000,
-              -4000,
-              -1500
-            ]
+            "itens": ["Depósito", "Limite do cartão", "Pix enviado", "Conta de amanhã"],
+            "valores": [8000, 5000, -4000, -1500]
           },
-          "respostas": [
-            "R$ 65",
-            "R$ 40",
-            "R$ 25"
-          ],
+          "respostas": ["R$ 65", "R$ 40", "R$ 25"],
           "leituras": [
             "Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.",
             "R$ 65 ou R$ 40 ou R$ 25."
@@ -92,12 +55,7 @@
           "Use o saldo de hoje como ponto de partida."
         ],
         "rever": "A avó pagou com Pix, e o banco anotou a mudança. Na tela também apareceu o limite do cartão. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            2
-          ]
-        ],
+        "inicio": [[0, 2]],
         "ajuste": "Pergunte de cada linha: isso já mudou o dinheiro da conta hoje?",
         "depois": "Amanhã sai a cobrança de R$ 15. Quanto vai sobrar?",
         "fim": 2,
@@ -116,21 +74,10 @@
           "consulta": "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Faz falta hoje",
-              "Já temos",
-              "Cria pressão"
-            ],
-            "itens": [
-              "Última hora!",
-              "Cartolina",
-              "Lápis"
-            ]
+            "alvos": ["Faz falta hoje", "Já temos", "Cria pressão"],
+            "itens": ["Última hora!", "Cartolina", "Lápis"]
           },
-          "respostas": [
-            "Rever o que falta",
-            "Comprar porque há oferta"
-          ],
+          "respostas": ["Rever o que falta", "Comprar porque há oferta"],
           "leituras": [
             "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora. Espaços. Faz falta hoje, Já temos, Cria pressão. Peças. Última hora!, Cartolina, Lápis.",
             "Rever o que falta ou Comprar porque há oferta."
@@ -142,13 +89,7 @@
           "Pense no que a exposição ainda precisa hoje."
         ],
         "rever": "Dedé separou o que a turma já tem, o que falta hoje e o que só cria pressa. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            1,
-            2,
-            0
-          ]
-        ],
+        "inicio": [[1, 2, 0]],
         "ajuste": "Releia o quadro: o que falta, o que a turma já tem e o que vem do anúncio?",
         "depois": "A escola doou a cartolina. O que fazer antes de gastar?",
         "fim": 0,
@@ -163,22 +104,10 @@
           "painel": {
             "tipo": "extrato",
             "base": 8000,
-            "itens": [
-              "Materiais",
-              "Lanche futuro",
-              "Transporte"
-            ],
-            "valores": [
-              -3200,
-              -1400,
-              -2400
-            ]
+            "itens": ["Materiais", "Lanche futuro", "Transporte"],
+            "valores": [-3200, -1400, -2400]
           },
-          "respostas": [
-            "R$ 20",
-            "R$ 28",
-            "R$ 24"
-          ],
+          "respostas": ["R$ 20", "R$ 28", "R$ 24"],
           "leituras": [
             "Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana. Começo com 80 reais. Materiais, menos 32 reais. Lanche futuro, menos 14 reais. Transporte, menos 24 reais.",
             "R$ 20 ou R$ 28 ou R$ 24."
@@ -190,12 +119,7 @@
           "Veja para onde vão os quatro reais do recibo."
         ],
         "rever": "Debinha anotou o que entrou e o que saiu. O passeio ainda não pago ficou só no plano. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            2
-          ]
-        ],
+        "inicio": [[0, 2]],
         "ajuste": "Pergunte de cada despesa: já foi paga nesta semana?",
         "depois": "O transporte ficou R$ 4 mais barato. Qual é o saldo agora?",
         "fim": 1,
@@ -214,21 +138,10 @@
           "consulta": "Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Total de A",
-              "Total de B"
-            ],
-            "itens": [
-              "R$ 44",
-              "R$ 40",
-              "R$ 46"
-            ]
+            "alvos": ["Total de A", "Total de B"],
+            "itens": ["R$ 44", "R$ 40", "R$ 46"]
           },
-          "respostas": [
-            "B ainda custa menos",
-            "As lojas empataram",
-            "A ficou R$ 1 mais barata"
-          ],
+          "respostas": ["B ainda custa menos", "As lojas empataram", "A ficou R$ 1 mais barata"],
           "leituras": [
             "Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída. Espaços. Total de A, Total de B. Peças. R$ 44, R$ 40, R$ 46.",
             "B ainda custa menos ou As lojas empataram ou A ficou R$ 1 mais barata."
@@ -240,12 +153,7 @@
           "Troque só o frete de A e refaça o total."
         ],
         "rever": "Dedé juntou tudo o que ia sair do caixa antes de comparar as lojas. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            0
-          ]
-        ],
+        "inicio": [[2, 0]],
         "ajuste": "Quarenta é o preço de A sem a entrega. B já inclui esse custo.",
         "depois": "O frete de A caiu para R$ 3. O que mudou?",
         "fim": 2,
@@ -259,23 +167,10 @@
           "consulta": "Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
           "painel": {
             "tipo": "etapas",
-            "alvos": [
-              "Após 1 semana",
-              "Após 3 semanas",
-              "Após 5 semanas"
-            ],
-            "itens": [
-              "R$ 65",
-              "R$ 95",
-              "R$ 35",
-              "R$ 80"
-            ]
+            "alvos": ["Após 1 semana", "Após 3 semanas", "Após 5 semanas"],
+            "itens": ["R$ 65", "R$ 95", "R$ 35", "R$ 80"]
           },
-          "respostas": [
-            "R$ 5",
-            "R$ 10",
-            "R$ 15"
-          ],
+          "respostas": ["R$ 5", "R$ 10", "R$ 15"],
           "leituras": [
             "Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo. Espaços. Após 1 semana, Após 3 semanas, Após 5 semanas. Peças. R$ 65, R$ 95, R$ 35, R$ 80.",
             "R$ 5 ou R$ 10 ou R$ 15."
@@ -287,13 +182,7 @@
           "Compare o depósito menor com o previsto."
         ],
         "rever": "Debinha descobriu quanto faltava e acompanhou o cofrinho depois de cada aporte. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            0,
-            1
-          ]
-        ],
+        "inicio": [[2, 0, 1]],
         "ajuste": "Comece em vinte e dê um salto de quinze a cada semana, até a quinta.",
         "depois": "Um aporte foi de R$ 10, e não de R$ 15. Quanto falta para a meta?",
         "fim": 0,
@@ -312,22 +201,10 @@
           "consulta": "Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Metade · 50%",
-              "Um quarto · 25%",
-              "Todo · 100%"
-            ],
-            "itens": [
-              "R$ 40",
-              "R$ 10",
-              "R$ 20"
-            ]
+            "alvos": ["Metade · 50%", "Um quarto · 25%", "Todo · 100%"],
+            "itens": ["R$ 40", "R$ 10", "R$ 20"]
           },
-          "respostas": [
-            "R$ 10",
-            "R$ 40",
-            "R$ 20"
-          ],
+          "respostas": ["R$ 10", "R$ 40", "R$ 20"],
           "leituras": [
             "Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais. Espaços. Metade · 50%, Um quarto · 25%, Todo · 100%. Peças. R$ 40, R$ 10, R$ 20.",
             "R$ 10 ou R$ 40 ou R$ 20."
@@ -339,13 +216,7 @@
           "Um quarto continua sendo uma das quatro partes iguais."
         ],
         "rever": "Dedé dobrou a faixa duas vezes e contou as partes iguais. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            1,
-            0
-          ]
-        ],
+        "inicio": [[2, 1, 0]],
         "ajuste": "Um quarto usa um pedaço. O total usa os quatro.",
         "depois": "Agora a faixa vale R$ 80. Quanto vale um quarto?",
         "fim": 2,
@@ -359,23 +230,10 @@
           "consulta": "Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
           "painel": {
             "tipo": "etapas",
-            "alvos": [
-              "Preço após o 1º",
-              "2º desconto",
-              "Preço final"
-            ],
-            "itens": [
-              "R$ 9",
-              "R$ 80",
-              "R$ 81",
-              "R$ 90"
-            ]
+            "alvos": ["Preço após o 1º", "2º desconto", "Preço final"],
+            "itens": ["R$ 9", "R$ 80", "R$ 81", "R$ 90"]
           },
-          "respostas": [
-            "Mesmo preço",
-            "Pagaria R$ 1 a menos",
-            "Pagaria R$ 1 a mais"
-          ],
+          "respostas": ["Mesmo preço", "Pagaria R$ 1 a menos", "Pagaria R$ 1 a mais"],
           "leituras": [
             "Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual. Espaços. Preço após o 1º, 2º desconto, Preço final. Peças. R$ 9, R$ 80, R$ 81, R$ 90.",
             "Mesmo preço ou Pagaria R$ 1 a menos ou Pagaria R$ 1 a mais."
@@ -387,13 +245,7 @@
           "No desconto único, a parte que sai é calculada uma vez só, sobre os cem."
         ],
         "rever": "Na bicicleta, o segundo desconto foi calculado sobre a etiqueta nova. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            3,
-            0,
-            2
-          ]
-        ],
+        "inicio": [[3, 0, 2]],
         "ajuste": "O segundo desconto é a décima parte da etiqueta nova, e não da de cem.",
         "depois": "E se fosse um desconto único de 20% sobre os R$ 100?",
         "fim": 1,
@@ -413,41 +265,19 @@
           "painel": {
             "tipo": "extrato",
             "base": 8000,
-            "itens": [
-              "1º período",
-              "Novo depósito",
-              "2º período",
-              "3º período"
-            ],
-            "valores": [
-              800,
-              2000,
-              800,
-              800
-            ]
+            "itens": ["1º período", "Novo depósito", "2º período", "3º período"],
+            "valores": [800, 2000, 800, 800]
           },
-          "respostas": [
-            "R$ 16",
-            "R$ 8",
-            "R$ 96"
-          ],
+          "respostas": ["R$ 16", "R$ 8", "R$ 96"],
           "leituras": [
             "Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80. Começo com 80 reais. 1º período, mais 8 reais. Novo depósito, mais 20 reais. 2º período, mais 8 reais. 3º período, mais 8 reais.",
             "R$ 16 ou R$ 8 ou R$ 96."
           ]
         },
         "prompt": "Marque só os juros dos dois primeiros períodos.",
-        "hints": [
-          "A décima parte de oitenta é oito.",
-          "Retire o capital do montante."
-        ],
+        "hints": ["A décima parte de oitenta é oito.", "Retire o capital do montante."],
         "rever": "Dedé pegou emprestado, e os juros vieram sempre sobre o valor do começo. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            2
-          ]
-        ],
+        "inicio": [[0, 2]],
         "ajuste": "Procure os dois períodos pedidos. Um depósito não é juro.",
         "depois": "Dos R$ 96, quanto é só de juros?",
         "fim": 0,
@@ -461,21 +291,10 @@
           "consulta": "Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Simples · base 100",
-              "Compostos · base 110"
-            ],
-            "itens": [
-              "R$ 121",
-              "R$ 110",
-              "R$ 120"
-            ]
+            "alvos": ["Simples · base 100", "Compostos · base 110"],
+            "itens": ["R$ 121", "R$ 110", "R$ 120"]
           },
-          "respostas": [
-            "De um depósito",
-            "De uma taxa maior",
-            "De juros sobre os primeiros juros"
-          ],
+          "respostas": ["De um depósito", "De uma taxa maior", "De juros sobre os primeiros juros"],
           "leituras": [
             "Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%. Espaços. Simples · base 100, Compostos · base 110. Peças. R$ 121, R$ 110, R$ 120.",
             "De um depósito ou De uma taxa maior ou De juros sobre os primeiros juros."
@@ -487,12 +306,7 @@
           "A taxa foi igual. Observe a diferença entre as bases."
         ],
         "rever": "Na bola de neve, a neve nova gruda em tudo o que já se juntou. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            0
-          ]
-        ],
+        "inicio": [[2, 0]],
         "ajuste": "Comece ambos em cento e dez no segundo período. Só a base do cálculo muda.",
         "depois": "De onde veio o real de diferença?",
         "fim": 2,
@@ -512,44 +326,19 @@
           "painel": {
             "tipo": "extrato",
             "base": 0,
-            "itens": [
-              "Parcela 1",
-              "Parcela 2",
-              "Preço à vista",
-              "Parcela 3",
-              "Parcela 4"
-            ],
-            "valores": [
-              2500,
-              2500,
-              8000,
-              2500,
-              2500
-            ]
+            "itens": ["Parcela 1", "Parcela 2", "Preço à vista", "Parcela 3", "Parcela 4"],
+            "valores": [2500, 2500, 8000, 2500, 2500]
           },
-          "respostas": [
-            "Os juros são 5% ao mês",
-            "O total parcelado custa R$ 20 a mais"
-          ],
+          "respostas": ["Os juros são 5% ao mês", "O total parcelado custa R$ 20 a mais"],
           "leituras": [
             "Uma mochila custa R$ 80 à vista ou quatro parcelas de R$ 25. As opções são alternativas. Começo com 0 reais. Parcela 1, mais 25 reais. Parcela 2, mais 25 reais. Preço à vista, mais 80 reais. Parcela 3, mais 25 reais. Parcela 4, mais 25 reais.",
             "Os juros são 5% ao mês ou O total parcelado custa R$ 20 a mais."
           ]
         },
         "prompt": "Some as quatro parcelas da mochila, sem incluir o preço à vista.",
-        "hints": [
-          "Use os quatro vencimentos.",
-          "Compare os totais sem inventar uma taxa."
-        ],
+        "hints": ["Use os quatro vencimentos.", "Compare os totais sem inventar uma taxa."],
         "rever": "Debinha pôs os pagamentos numa fila, um em cada mês. Cada parcela é um compromisso. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            1,
-            3,
-            4
-          ]
-        ],
+        "inicio": [[0, 1, 3, 4]],
         "ajuste": "O preço à vista não entra no plano parcelado. Inclua cada parcela uma vez.",
         "depois": "Com esses dois preços, o que dá para afirmar?",
         "fim": 1,
@@ -563,20 +352,10 @@
           "consulta": "A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Faltou antes",
-              "Falta agora"
-            ],
-            "itens": [
-              "R$ 10",
-              "R$ 0",
-              "R$ 110"
-            ]
+            "alvos": ["Faltou antes", "Falta agora"],
+            "itens": ["R$ 10", "R$ 0", "R$ 110"]
           },
-          "respostas": [
-            "Não, os preços variam de modos diferentes",
-            "Sim, todos mudam juntos"
-          ],
+          "respostas": ["Não, os preços variam de modos diferentes", "Sim, todos mudam juntos"],
           "leituras": [
             "A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses. Espaços. Faltou antes, Falta agora. Peças. R$ 10, R$ 0, R$ 110.",
             "Não, os preços variam de modos diferentes ou Sim, todos mudam juntos."
@@ -588,12 +367,7 @@
           "Pense nos outros preços que existem além dessa cesta."
         ],
         "rever": "Com os mesmos vinte reais, Dedé passou a levar menos pacotes de figurinhas. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            1,
-            0
-          ]
-        ],
+        "inicio": [[1, 0]],
         "ajuste": "O preço inteiro da cesta não é o valor que falta. Compare com o orçamento.",
         "depois": "Uma única cesta prova que todos os preços subiram 10%?",
         "fim": 0,
@@ -612,22 +386,10 @@
           "consulta": "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Meta anterior",
-              "Meta nova",
-              "Variação da meta"
-            ],
-            "itens": [
-              "12% ao ano",
-              "2 pontos percentuais",
-              "10% ao ano",
-              "R$ 2"
-            ]
+            "alvos": ["Meta anterior", "Meta nova", "Variação da meta"],
+            "itens": ["12% ao ano", "2 pontos percentuais", "10% ao ano", "R$ 2"]
           },
-          "respostas": [
-            "Sim, na mesma proporção",
-            "Não há esse reajuste automático"
-          ],
+          "respostas": ["Sim, na mesma proporção", "Não há esse reajuste automático"],
           "leituras": [
             "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
             "Sim, na mesma proporção ou Não há esse reajuste automático."
@@ -639,13 +401,7 @@
           "A meta orienta juros. A etiqueta informa um preço."
         ],
         "rever": "O pão está em reais, e a Selic, em por cento ao ano. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            0,
-            1
-          ]
-        ],
+        "inicio": [[2, 0, 1]],
         "ajuste": "Confira a unidade de cada peça. Uma delas é de outro assunto.",
         "depois": "A Selic mudou. A padaria é obrigada a aumentar o pão no mesmo dia?",
         "fim": 1,
@@ -666,18 +422,9 @@
               "Consertos",
               "Farinha usada nos pães"
             ],
-            "valores": [
-              5000,
-              8000,
-              3000,
-              2000
-            ]
+            "valores": [5000, 8000, 3000, 2000]
           },
-          "respostas": [
-            "A cor da bicicleta",
-            "O nome da padaria",
-            "A distribuição da renda"
-          ],
+          "respostas": ["A cor da bicicleta", "O nome da padaria", "A distribuição da renda"],
           "leituras": [
             "Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos. Começo com 0 reais. Pães vendidos às famílias, mais 50 reais. Revenda da bicicleta, mais 80 reais. Consertos, mais 30 reais. Farinha usada nos pães, mais 20 reais.",
             "A cor da bicicleta ou O nome da padaria ou A distribuição da renda."
@@ -689,12 +436,7 @@
           "Volte à pergunta: o que você precisaria saber sobre cada família?"
         ],
         "rever": "Na cidade, Helena separou o que chega pronto para quem usa do que já está dentro de outro produto. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            2
-          ]
-        ],
+        "inicio": [[0, 2]],
         "ajuste": "Duas linhas não entram: uma já foi contada, a outra é de outro ano.",
         "depois": "O PIB cresceu. Que dado falta para saber quem ganhou mais?",
         "fim": 2,
@@ -714,22 +456,10 @@
           "painel": {
             "tipo": "extrato",
             "base": 2000,
-            "itens": [
-              "Juros previstos",
-              "Depósito feito",
-              "Limite disponível"
-            ],
-            "valores": [
-              200,
-              1500,
-              3000
-            ]
+            "itens": ["Juros previstos", "Depósito feito", "Limite disponível"],
+            "valores": [200, 1500, 3000]
           },
-          "respostas": [
-            "R$ 17",
-            "R$ 2",
-            "R$ 15"
-          ],
+          "respostas": ["R$ 17", "R$ 2", "R$ 15"],
           "leituras": [
             "Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte. Começo com 20 reais. Juros previstos, mais 2 reais. Depósito feito, mais 15 reais. Limite disponível, mais 30 reais.",
             "R$ 17 ou R$ 2 ou R$ 15."
@@ -741,11 +471,7 @@
           "Compare trinta e sete com o saldo de hoje."
         ],
         "rever": "No extrato de Debinha havia um depósito e um aviso de rendimento para o mês seguinte. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            1
-          ]
-        ],
+        "inicio": [[1]],
         "ajuste": "Separe dinheiro depositado de limite e de promessa futura.",
         "depois": "Um mês depois, o saldo chegou a R$ 37, sem depósitos nem saídas. Qual foi o rendimento?",
         "fim": 1,
@@ -759,21 +485,10 @@
           "consulta": "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Liquidez",
-              "Crédito",
-              "Mercado"
-            ],
-            "itens": [
-              "Preço caiu",
-              "Só libera no dia 30",
-              "Emissor não pagou"
-            ]
+            "alvos": ["Liquidez", "Crédito", "Mercado"],
+            "itens": ["Preço caiu", "Só libera no dia 30", "Emissor não pagou"]
           },
-          "respostas": [
-            "Resgate hoje",
-            "Somente no dia 30"
-          ],
+          "respostas": ["Resgate hoje", "Somente no dia 30"],
           "leituras": [
             "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
             "Resgate hoje ou Somente no dia 30."
@@ -785,13 +500,7 @@
           "Verifique o dia em que o dinheiro já deve estar disponível."
         ],
         "rever": "Dedé precisava do dinheiro na sexta. Render mais não ajudava se o dinheiro chegasse depois. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            1,
-            2,
-            0
-          ]
-        ],
+        "inicio": [[1, 2, 0]],
         "ajuste": "Atraso de acesso, falta de pagamento e queda de preço são problemas diferentes.",
         "depois": "Hoje é dia 10, e o dinheiro é para amanhã. Qual prazo serve?",
         "fim": 0,
@@ -810,22 +519,10 @@
           "consulta": "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Prefixada",
-              "Pós-fixada",
-              "Híbrida"
-            ],
-            "itens": [
-              "IPCA + 4% ao ano",
-              "9% ao ano",
-              "100% do CDI"
-            ]
+            "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
+            "itens": ["IPCA + 4% ao ano", "9% ao ano", "100% do CDI"]
           },
-          "respostas": [
-            "9% ao ano",
-            "100% do CDI",
-            "IPCA + 4% ao ano"
-          ],
+          "respostas": ["9% ao ano", "100% do CDI", "IPCA + 4% ao ano"],
           "leituras": [
             "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
             "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
@@ -837,13 +534,7 @@
           "Lembre qual pedaço da regra foi travado no começo."
         ],
         "rever": "Nos contratos, um número fica travado como um cadeado e outro acompanha um ponteiro. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            1,
-            2,
-            0
-          ]
-        ],
+        "inicio": [[1, 2, 0]],
         "ajuste": "O número cem no CDI indica quanto da referência se usa. O CDI ainda pode variar.",
         "depois": "Se a inflação mudar, qual contrato muda junto?",
         "fim": 2,
@@ -862,17 +553,9 @@
               "Preços ao consumidor · índice amplo",
               "Referência de depósitos entre bancos"
             ],
-            "itens": [
-              "CDI",
-              "IPCA",
-              "Selic",
-              "IGP-M"
-            ]
+            "itens": ["CDI", "IPCA", "Selic", "IGP-M"]
           },
-          "respostas": [
-            "Não, falta saber o CDI",
-            "Sim, basta usar a inflação"
-          ],
+          "respostas": ["Não, falta saber o CDI", "Sim, basta usar a inflação"],
           "leituras": [
             "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
             "Não, falta saber o CDI ou Sim, basta usar a inflação."
@@ -884,13 +567,7 @@
           "Qual referência foi combinada?"
         ],
         "rever": "Umas siglas acompanham juros, como um ponteiro. Outras acompanham preços, como uma cesta. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            1,
-            0
-          ]
-        ],
+        "inicio": [[2, 1, 0]],
         "ajuste": "O IPCA acompanha os preços para o consumidor. Procure essa pista antes de escolher entre os dois índices de preços.",
         "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
         "fim": 0,
@@ -909,21 +586,10 @@
           "consulta": "Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode sair antes, em qualquer dia.",
           "painel": {
             "tipo": "etapas",
-            "alvos": [
-              "Depósito",
-              "Retirada antecipada possível",
-              "Aniversário se mantiver"
-            ],
-            "itens": [
-              "5 de abril",
-              "5 de março",
-              "20 de março"
-            ]
+            "alvos": ["Depósito", "Retirada antecipada possível", "Aniversário se mantiver"],
+            "itens": ["5 de abril", "5 de março", "20 de março"]
           },
-          "respostas": [
-            "Depósito e juros do mês",
-            "Só o valor depositado"
-          ],
+          "respostas": ["Depósito e juros do mês", "Só o valor depositado"],
           "leituras": [
             "Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode sair antes, em qualquer dia. Espaços. Depósito, Retirada antecipada possível, Aniversário se mantiver. Peças. 5 de abril, 5 de março, 20 de março.",
             "Depósito e juros do mês ou Só o valor depositado."
@@ -935,13 +601,7 @@
           "Separe poder retirar de já ter recebido rendimento."
         ],
         "rever": "A avó guardou dinheiro na poupança, e uma linha ligou um dia cinco ao outro no calendário. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            1,
-            2,
-            0
-          ]
-        ],
+        "inicio": [[1, 2, 0]],
         "ajuste": "O crédito de rendimento do ciclo só pode ocorrer depois de completar o mês.",
         "depois": "Quem retirou tudo em 20 de março recebeu o quê?",
         "fim": 1,
@@ -955,22 +615,10 @@
           "consulta": "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Estudos por 5 anos",
-              "Renda por 20 anos",
-              "Taxa já definida"
-            ],
-            "itens": [
-              "Tesouro Prefixado",
-              "Tesouro RendA+",
-              "Tesouro Educa+"
-            ]
+            "alvos": ["Estudos por 5 anos", "Renda por 20 anos", "Taxa já definida"],
+            "itens": ["Tesouro Prefixado", "Tesouro RendA+", "Tesouro Educa+"]
           },
-          "respostas": [
-            "A universidade",
-            "A corretora",
-            "O governo federal"
-          ],
+          "respostas": ["A universidade", "A corretora", "O governo federal"],
           "leituras": [
             "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
             "A universidade ou A corretora ou O governo federal."
@@ -982,13 +630,7 @@
           "Siga a seta do dinheiro, como no vídeo."
         ],
         "rever": "A avó comprou um título pensando nos estudos, e o vizinho, numa renda. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            1,
-            0
-          ]
-        ],
+        "inicio": [[2, 1, 0]],
         "ajuste": "Leia a consulta: quanto tempo dura cada título e qual tem a taxa definida?",
         "depois": "Nos três títulos, quem recebe o dinheiro emprestado?",
         "fim": 2,
@@ -1007,22 +649,10 @@
           "consulta": "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Banco",
-              "Cooperativa",
-              "Empresa que toma emprestado"
-            ],
-            "itens": [
-              "Ação",
-              "RDC",
-              "CDB",
-              "Debênture"
-            ]
+            "alvos": ["Banco", "Cooperativa", "Empresa que toma emprestado"],
+            "itens": ["Ação", "RDC", "CDB", "Debênture"]
           },
-          "respostas": [
-            "De credor para sócio",
-            "De sócio para credor"
-          ],
+          "respostas": ["De credor para sócio", "De sócio para credor"],
           "leituras": [
             "O banco pede dinheiro com CDB, a cooperativa com RDC e a empresa com debênture. Uma ação dá parte da empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
             "De credor para sócio ou De sócio para credor."
@@ -1034,13 +664,7 @@
           "Pense no papel da pessoa antes e depois da troca."
         ],
         "rever": "Helena seguiu a seta: quem ficou com o dinheiro e prometeu devolver? Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            1,
-            3
-          ]
-        ],
+        "inicio": [[2, 1, 3]],
         "ajuste": "Um dos cartões não é dívida. Confira os três emissores na consulta.",
         "depois": "Se a pessoa trocar a debênture por uma ação, como muda o papel dela?",
         "fim": 0,
@@ -1055,18 +679,8 @@
           "painel": {
             "tipo": "extrato",
             "base": 0,
-            "itens": [
-              "CDB do grupo",
-              "Ação",
-              "RDB do grupo",
-              "CDB de outro grupo"
-            ],
-            "valores": [
-              12000,
-              5000,
-              8000,
-              6000
-            ]
+            "itens": ["CDB do grupo", "Ação", "RDB do grupo", "CDB de outro grupo"],
+            "valores": [12000, 5000, 8000, 6000]
           },
           "respostas": [
             "Sim, cada nome tem um limite",
@@ -1078,17 +692,9 @@
           ]
         },
         "prompt": "Marque só os valores cobertos pelo escudo do primeiro grupo.",
-        "hints": [
-          "Confira o tipo e o grupo de cada linha.",
-          "Observe o grupo de cada depósito."
-        ],
+        "hints": ["Confira o tipo e o grupo de cada linha.", "Observe o grupo de cada depósito."],
         "rever": "O FGC é um escudo com limite, que vale por pessoa em cada grupo de bancos. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            2
-          ]
-        ],
+        "inicio": [[0, 2]],
         "ajuste": "Uma linha é de outro grupo, e outra não é depósito.",
         "depois": "No mesmo grupo, um produto com outro nome ganha outro escudo?",
         "fim": 1,
@@ -1108,24 +714,10 @@
           "painel": {
             "tipo": "extrato",
             "base": 0,
-            "itens": [
-              "Dividendo",
-              "Venda",
-              "Preço anunciado depois",
-              "Compra"
-            ],
-            "valores": [
-              400,
-              4800,
-              6000,
-              -5000
-            ]
+            "itens": ["Dividendo", "Venda", "Preço anunciado depois", "Compra"],
+            "valores": [400, 4800, 6000, -5000]
           },
-          "respostas": [
-            "Ganho de R$ 4",
-            "Perda de R$ 4",
-            "Empate"
-          ],
+          "respostas": ["Ganho de R$ 4", "Perda de R$ 4", "Empate"],
           "leituras": [
             "Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 48. Ignore taxas e impostos. Começo com 0 reais. Dividendo, mais 4 reais. Venda, mais 48 reais. Preço anunciado depois, mais 60 reais. Compra, menos 50 reais.",
             "Ganho de R$ 4 ou Perda de R$ 4 ou Empate."
@@ -1137,13 +729,7 @@
           "Mantenha o dividendo e troque só o preço da venda."
         ],
         "rever": "Dedé juntou tudo o que voltou para ele e comparou com o que pagou. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            1,
-            3
-          ]
-        ],
+        "inicio": [[0, 1, 3]],
         "ajuste": "Um preço que apareceu depois da venda não entrou no bolso.",
         "depois": "E se a venda fosse por R$ 46, com o mesmo dividendo?",
         "fim": 2,
@@ -1157,23 +743,10 @@
           "consulta": "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Onde se negocia",
-              "Placar do grupo",
-              "Loja que caiu",
-              "Loja que subiu"
-            ],
-            "itens": [
-              "Sorveteria",
-              "Loja de sucos",
-              "B3",
-              "Ibovespa"
-            ]
+            "alvos": ["Onde se negocia", "Placar do grupo", "Loja que caiu", "Loja que subiu"],
+            "itens": ["Sorveteria", "Loja de sucos", "B3", "Ibovespa"]
           },
-          "respostas": [
-            "Não. Uma loja caiu.",
-            "Sim. Todas subiram."
-          ],
+          "respostas": ["Não. Uma loja caiu.", "Sim. Todas subiram."],
           "leituras": [
             "Na feira das ações, a loja de sucos subiu. A sorveteria caiu. Mesmo assim, o placar do grupo subiu. Espaços. Onde se negocia, Placar do grupo, Loja que caiu, Loja que subiu. Peças. Sorveteria, Loja de sucos, B3, Ibovespa.",
             "Não. Uma loja caiu. Ou Sim. Todas subiram."
@@ -1185,14 +758,7 @@
           "Olhe a sorveteria. A seta dela aponta para onde?"
         ],
         "rever": "Na história, a bolsa é como a feira e o índice é como um placar. Toque em uma peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            3,
-            0,
-            1
-          ]
-        ],
+        "inicio": [[2, 3, 0, 1]],
         "ajuste": "B3 é a bolsa. Ibovespa é o índice. Compare agora o que aconteceu em cada loja.",
         "depois": "O placar do grupo subiu. Isso quer dizer que todas as lojas subiram?",
         "fim": 0,
@@ -1212,23 +778,10 @@
           "painel": {
             "tipo": "extrato",
             "base": 0,
-            "itens": [
-              "Produto A",
-              "Preço de B",
-              "Frete A",
-              "Desconto A"
-            ],
-            "valores": [
-              4000,
-              5000,
-              1500,
-              -500
-            ]
+            "itens": ["Produto A", "Preço de B", "Frete A", "Desconto A"],
+            "valores": [4000, 5000, 1500, -500]
           },
-          "respostas": [
-            "Informar só parte da senha",
-            "Fechar a mensagem e pedir ajuda"
-          ],
+          "respostas": ["Informar só parte da senha", "Fechar a mensagem e pedir ajuda"],
           "leituras": [
             "A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte. Começo com 0 reais. Produto A, mais 40 reais. Preço de B, mais 50 reais. Frete A, mais 15 reais. Desconto A, menos 5 reais.",
             "Informar só parte da senha ou Fechar a mensagem e pedir ajuda."
@@ -1240,13 +793,7 @@
           "Nenhum desconto exige compartilhar senha."
         ],
         "rever": "Com a avó, Debinha abriu o frete antes de correr e tirou o desconto uma vez só. Toque num lançamento para incluir ou retirar.",
-        "inicio": [
-          [
-            0,
-            2,
-            3
-          ]
-        ],
+        "inicio": [[0, 2, 3]],
         "ajuste": "Use apenas dados de A. O desconto reduz o total com entrega.",
         "depois": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
         "fim": 1,
@@ -1260,17 +807,8 @@
           "consulta": "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
           "painel": {
             "tipo": "ligar",
-            "alvos": [
-              "Capital",
-              "Juros",
-              "Montante"
-            ],
-            "itens": [
-              "R$ 20",
-              "R$ 100",
-              "R$ 80",
-              "R$ 180"
-            ]
+            "alvos": ["Capital", "Juros", "Montante"],
+            "itens": ["R$ 20", "R$ 100", "R$ 80", "R$ 180"]
           },
           "respostas": [
             "Manter o total",
@@ -1288,13 +826,7 @@
           "Volte à palavra juros."
         ],
         "rever": "Antes de calcular, Dedé achou a palavra que decide e separou os dados que ela pede. Toque numa peça e depois no espaço.",
-        "inicio": [
-          [
-            2,
-            0,
-            1
-          ]
-        ],
+        "inicio": [[2, 0, 1]],
         "ajuste": "Releia quanto foi emprestado e quanto voltou. O juro é só o que veio a mais.",
         "depois": "Uma colega marcou R$ 100 quando pediram só os juros. O que ela deve marcar?",
         "fim": 2,
