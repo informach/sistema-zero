@@ -176,9 +176,10 @@ test.describe
         .getByLabel('Motivo (vai para a Auditoria)')
         .fill('Jogo retirado no ensaio da equipe.')
       await dialog.getByRole('button', { name: 'Retirar do Mural' }).click()
-      // O aviso do Admin sai pelo `Toaster` do layout, que o ensaio não monta: confere a linha,
-      // que a fila relê depois da decisão.
-      await expect(linha.getByText('Retirada do Mural')).toBeVisible()
+      // O aviso do Admin sai pelo `Toaster` do layout, que o ensaio não monta: a janela fecha
+      // quando o Hub responde, e o Hub de mentira grava a decisão.
+      await expect(dialog).toBeHidden()
+      await expect.poll(async () => (await estado(page)).hub.decisions.length).toBe(1)
       const depois = await estado(page)
       expect(depois.hub.decisions).toEqual([
         {
@@ -201,5 +202,11 @@ test.describe
           .filter({ hasText: 'Pulo do sapo' })
           .getByText('A publicação saiu do Mural'),
       ).toBeVisible()
+      // Na fila, entre as encerradas: a causa e o post retirado no Mural.
+      await page.goto('/admin/publicacoes')
+      await page.getByLabel('Salas', { exact: true }).selectOption('closed')
+      const encerrada = page.getByRole('row').filter({ hasText: 'Pulo do sapo' })
+      await expect(encerrada.getByText('Retirada do Mural')).toBeVisible()
+      await expect(encerrada.getByText('Encerrada: A publicação saiu do Mural')).toBeVisible()
     })
   })
