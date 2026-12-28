@@ -117,6 +117,7 @@ describe('as cópias publicadas do motor são a lista de todo host', () => {
       'public/sz-ext/game-2d.js',
       'src/converted/sz-ext/game-3d-advanced.js',
       'src/converted/sz-ext/game-3d.js',
+      'src/converted/sz-ext/molda-cenarios.js',
       'src/converted/sz-ext/world-3d.js',
     ])
     const hashes = Object.values(STUDIO_PRO_PLATFORM_FILES).flat()

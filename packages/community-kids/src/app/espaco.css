@@ -1153,3 +1153,39 @@
     padding-top: max(24px, env(safe-area-inset-top));
   }
 }
+@layer components {
+  /* Quarto em pé: a Grade fica por extenso embaixo das paredes. Os controles
+     de câmera continuam só com os ícones. Durante o guia, reservar a linha da dica. */
+  @media (height >= 46rem) {
+    @container kz-montar (24rem <= width < 40rem) {
+      .kz-montar[data-montando="quarto"] .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
+        line-height: normal;
+        border-radius: calc(var(--fx-raio) + 2px);
+      }
+      .kz-montar[data-montando="quarto"]
+        .kz-montar__palco:has(.kz-montar__em-cima > .kz-montar__ferramentas):not(
+          :has(.kz-montar__em-cima > .kz-lembrete)
+        ) {
+        height: calc(21.625rem + 2 * var(--fx-toque));
+        margin-block-start: 0.4375rem;
+        padding-block: 1.125rem;
+        & .kz-montar__cena {
+          inset-block-start: 3.75rem;
+        }
+        & .kz-montar__em-cima {
+          gap: 0.5rem 1rem;
+        }
+        & .kz-montar__em-cima .kz-abas button {
+          min-height: 2.75rem;
+          padding-inline: 1em;
+        }
+        & .kz-montar__em-cima .kz-montar__ferramentas > .kz-botao {
+          width: auto;
+          gap: calc(var(--fx-icone) * 0.42);
+          padding: 0.35em calc(var(--fx-toque) * 0.4);
+          font-size: var(--fx-letra);
+        }
+      }
+    }
+  }
+}
