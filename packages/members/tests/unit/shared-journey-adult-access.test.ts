@@ -224,3 +224,54 @@ test('o catálogo do Família mostra a Jornada e deixa a formação docente no E
   expect(catalogue).toHaveLength(1)
   expect(catalogue[0]).toMatchObject({ hasAccess: true })
 })
+
+test('a Jornada arquivada recusa a chave geral por link e preserva o id da compra adulta', async () => {
+  const archived: Course = {
+    ...canonical,
+    status: 'archived',
+    metadata: { archivedJourneyTrackId: 'arquivo' },
+  }
+  const adult: Course = {
+    ...archived,
+    ...copy,
+    origin: 'app_specific',
+    destination: 'familia',
+    audience: 'adult',
+  }
+  let purchased = false
+  const right = EntitlementAggregate.virtualCourse(
+    accountId,
+    copy.slug,
+    now,
+    new Date(now.getTime() + 10000),
+    'family-course',
+  )
+  const access = new CheckAccessService(
+    { findCourseBySlug: async (slug: string) => (slug === copy.slug ? adult : archived) } as never,
+    {
+      findActiveForCourse: async (
+        _user: string,
+        slug: string,
+        _date: Date,
+        opts: { masterType?: string | null },
+      ) => {
+        expect(opts.masterType).toBeNull()
+        return purchased && slug === copy.slug ? right : null
+      },
+      listActiveByUser: async () => [right],
+    } as never,
+    {
+      owners: async () => {
+        throw Error('Não deve consultar perfis')
+      },
+    },
+    () => now,
+    {} as never,
+  )
+  const open = (slug: string) =>
+    access.requireBySlug(accountId, slug, false, accountId, 'course', familyAdult)
+  await expect(open(copy.slug)).rejects.toBeInstanceOf(AccessDeniedError)
+  purchased = true
+  await expect(open(canonical.slug)).rejects.toBeInstanceOf(AccessDeniedError)
+  expect((await open(copy.slug)).course.id).toBe(copy.id)
+})
