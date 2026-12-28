@@ -37,6 +37,6 @@ O guia de perfis orienta as escolhas de leitura, duração, autonomia e represen
 
 ## Manutenção
 
-- [Mapa das 72 aulas](REVISAO-2026-12-28.md) e [componentes das oficinas](../../../packages/member-shell/src/components/oficinas-construtor/).
+- [Mapa das 72 aulas](REVISAO-2026-12-28.md) e [componentes das oficinas](../../../packages/member-shell/src/components/oficinas-de-pratica/).
 - [Teste de autonomia](../../../packages/member-shell/tests/oficinas-construtor.test.tsx) com as aulas, bibliotecas e versões de simulado desta revisão. A busca de frases é uma proteção contra regressões conhecidas. Sempre conferir visualmente o que o jogo faz.
 - Para atualizar a interface, distribuir o código do player. Para atualizar enunciados e correção, importar as versões correspondentes no Admin, conferindo a prévia e preservando histórico, tentativas e mídias. Regenerar a voz apenas das falas que mudaram.

@@ -1,94 +1,50 @@
-.oc-abrir,
-.oc-janela button {
+.kz-botao.oc-abrir {
+  display: flex;
+  max-width: 100%;
+  margin: 0.5rem auto 1rem;
+  overflow-wrap: anywhere;
+}
+.oc-abrir small {
+  display: block;
+}
+.oc-conteudo :where(button:not(.kz-botao)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 13px;
-  border-radius: 14px;
-  border: 2px solid #b7d2eb;
-  background: #fff;
-  box-shadow: 0 2px 0 #c3d9e9;
-  color: #173967;
+  min-height: var(--fx-toque);
+  padding: 0.5rem 0.7rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: var(--fx-raio);
+  border: 2px solid var(--sz-line);
+  background: var(--kz-branco);
+  box-shadow: 0 2px 0 var(--sz-line);
+  color: var(--sz-ink);
   line-height: 1.28;
   font-weight: 800;
   font-size: 1rem;
   cursor: pointer;
 }
-.oc-abrir {
-  display: flex;
-  margin: 6px auto 12px;
-  background: #eef5ff;
-  text-align: left;
-}
-.oc-abrir small {
-  font-size: 0.8rem;
-  color: #385773;
-}
-.oc-abrir svg,
-.oc-janela svg:not([viewBox^="0 0 3"]) {
+.oc-conteudo svg.lucide {
   flex: none;
-  width: 21px;
-  height: 21px;
+  width: 1.3rem;
+  height: 1.3rem;
 }
-.oc-abrir:hover,
-.oc-janela button:hover:not(:disabled) {
-  border-color: #067972;
+.oc-conteudo button:not(.kz-botao):hover:not(:disabled) {
+  border-color: var(--sz-action);
 }
-.oc-abrir:focus-visible,
-.oc-janela :focus-visible {
-  outline: 3px solid #bd5200;
+.oc-conteudo :focus-visible {
+  outline: 3px solid var(--sz-action);
   outline-offset: 2px;
 }
-.oc-janela {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 0;
-  color: #17355b;
-  background: #fff;
-  border: 0;
-  border-radius: 24px;
-  width: min(590px, calc(100vw - 20px));
-  max-height: 90dvh;
-  overscroll-behavior: contain;
-  box-shadow: 0 16px 64px #06245045;
-  line-height: 1.45;
-  font-family: inherit;
-}
-.oc-janela::backdrop {
-  background: #091f44a8;
-}
-.oc-janela header {
-  display: flex;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 18px;
-  gap: 10px;
-  background: #153b6d;
-  color: white;
-}
-.oc-janela h3 {
-  margin: 0;
-  font-size: 1.22rem;
-  line-height: 1.22;
-  font-weight: 900;
-  color: inherit;
-}
-.oc-janela header button {
-  width: 44px;
-  flex: none;
-  box-shadow: none;
-}
 .oc-conteudo {
+  container: pratica / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
@@ -97,34 +53,34 @@
   margin: 0;
 }
 .oc-conteudo > button:not(.oc-aviso),
-.oc-janela button[aria-pressed="true"] {
-  background: #1554aa;
-  color: white;
-  box-shadow: 0 2px 0 #123c74;
-  border-color: #1554aa;
+.oc-conteudo button:not(.kz-botao)[aria-pressed="true"] {
+  background: var(--kz-azul);
+  color: var(--kz-branco);
+  box-shadow: 0 2px 0 var(--kz-azul-degrau);
+  border-color: var(--kz-azul);
 }
-.oc-janela button:disabled:not(.oc-colunas button) {
+.oc-conteudo button:not(.kz-botao):disabled:not(.oc-colunas button) {
   opacity: 0.55;
   cursor: default;
   box-shadow: none;
 }
-.oc-janela .oc-aviso {
+.oc-conteudo .oc-aviso {
   display: grid;
   text-align: left;
   justify-content: stretch;
   gap: 4px;
   font-weight: 600;
 }
-.oc-janela .oc-aviso small {
+.oc-conteudo .oc-aviso small {
   font-size: 0.92rem;
 }
-.oc-janela fieldset {
+.oc-conteudo fieldset {
   min-width: 0;
   padding: 0;
   border: none;
   margin: 0;
 }
-.oc-janela legend {
+.oc-conteudo legend {
   font-weight: 850;
   margin-bottom: 8px;
 }
@@ -136,22 +92,22 @@
   align-items: center;
   gap: 9px;
 }
-.oc-janela .oc-feedback {
+.oc-conteudo .oc-feedback {
   flex-wrap: nowrap;
   align-items: flex-start;
-  border-radius: 14px;
+  border-radius: var(--fx-raio);
   padding: 12px;
-  color: #743805;
-  background: #fff1cf;
+  color: var(--kz-quase-texto);
+  background: var(--kz-quase-suave);
   font-weight: 750;
 }
-.oc-janela .oc-feedback[data-ok="true"] {
-  background: #d8f8ed;
-  color: #085549;
+.oc-conteudo .oc-feedback[data-ok="true"] {
+  background: var(--kz-guardado-suave);
+  color: var(--kz-guardado-texto);
 }
 .oc-quadro {
-  background: #eef6fd;
-  border-radius: 18px;
+  background: var(--kz-acao-suave);
+  border-radius: var(--fx-raio-carta);
   padding: 16px;
   display: grid;
   gap: 12px;
@@ -176,29 +132,33 @@
 }
 .oc-passo button {
   font-size: 1.25rem;
-  width: 44px;
+  width: var(--fx-toque);
   padding: 6px;
 }
 .oc-grade {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 5px;
-  width: fit-content;
+  width: calc(3 * var(--fx-toque) + 10px);
+  max-width: 100%;
   margin: auto;
 }
 .oc-grade span,
 .oc-grade button {
-  width: 46px;
-  height: 46px;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--fx-toque);
+  aspect-ratio: 1;
+  padding: 0;
   display: grid;
   place-items: center;
-  background: #dbeafa;
-  color: #194a81;
+  background: var(--kz-acao-suave);
+  color: var(--sz-ink);
   border-radius: 10px;
 }
 .oc-grade [data-ativo="true"] {
-  background: #0e756c;
-  color: white;
+  background: var(--kz-verde);
+  color: var(--kz-branco);
 }
 .oc-codigo {
   font-family: monospace;
@@ -206,15 +166,15 @@
   line-height: 2;
   font-weight: 800;
 }
-.oc-janela input {
-  color: #122c56;
+.oc-conteudo input {
+  color: var(--sz-ink);
   font-weight: 850;
-  border: 2px solid #aac6de;
-  background: #fff;
+  border: 2px solid var(--sz-line);
+  background: var(--kz-branco);
   border-radius: 10px;
   text-align: center;
   padding: 4px;
-  min-height: 44px;
+  min-height: var(--fx-toque);
   width: 7em;
   max-width: 100%;
 }
@@ -231,8 +191,8 @@
   padding: 0;
 }
 .oc-tabela input[data-atual="true"] {
-  border-color: #1a57b7;
-  background: #fff4c8;
+  border-color: var(--kz-azul);
+  background: var(--kz-quase-suave);
 }
 .oc-colunas {
   display: grid;
@@ -256,16 +216,16 @@
   box-shadow: none;
 }
 .oc-colunas i {
-  background: #2474d0;
+  background: var(--kz-azul);
   width: 60%;
   height: 21px;
   border-radius: 4px;
 }
 .oc-colunas > :nth-child(2) i {
-  background: #008775;
+  background: var(--kz-verde);
 }
 .oc-colunas > :nth-child(3) i {
-  background: #e47b1d;
+  background: var(--kz-laranja);
 }
 .oc-placar {
   display: grid;
@@ -278,21 +238,20 @@
   align-items: center;
   grid-template-columns: 20px 1fr 22px 48px;
   gap: 5px;
-  background: #daf7eb;
-  color: #125545;
+  background: var(--kz-guardado-suave);
+  color: var(--kz-guardado-texto);
   padding: 6px;
   border-radius: 10px;
 }
 .oc-placar span:first-child {
-  background: #fff0dc;
-  color: #8c3900;
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
 }
 .oc-placar svg {
   width: 20px;
   height: 20px;
 }
 @media (max-width: 480px) {
-  .oc-conteudo,
   .oc-quadro {
     padding: 10px;
     gap: 12px;
@@ -300,16 +259,10 @@
   .oc-opcoes {
     gap: 6px;
   }
-  .oc-janela header {
-    padding: 10px;
-  }
+
   .oc-tabela,
   .oc-colunas button {
     font-size: 0.85rem;
-  }
-  .oc-abrir {
-    padding: 8px;
-    font-size: 0.95rem;
   }
 }
 .oc-calendario {
@@ -319,19 +272,35 @@
   text-align: center;
 }
 .oc-calendario span {
-  background: white;
+  background: var(--kz-branco);
   border-radius: 8px;
   padding: 6px 0;
   font-weight: 800;
 }
 .oc-calendario [data-prazo="true"] {
-  background: #ffcd68;
+  background: var(--kz-amarelo);
 }
-.oc-janela table {
+.oc-conteudo table {
   width: 100%;
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
-.oc-janela td {
+.oc-conteudo td {
   text-align: right;
+}
+
+.oc-opcoes > .kz-botao {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.oc-conteudo .oc-ficha {
+  min-width: var(--fx-toque);
+}
+@container pratica (width < 21rem) {
+  /* Em vez de espremer os campos, cada dia ganha uma linha com mínimo e máximo. */
+  .oc-tabela {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+  }
 }

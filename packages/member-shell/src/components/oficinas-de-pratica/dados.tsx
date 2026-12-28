@@ -57,6 +57,7 @@ export function Pesquisa() {
               key={posicao('ficha', i)}
               type="button"
               disabled={feitas.includes(i) || resposta !== undefined}
+              className="oc-ficha"
               aria-label={`Ficha ${i + 1}`}
               onClick={() => coletar([...feitas, i])}
             >

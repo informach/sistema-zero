@@ -25,7 +25,13 @@ export function Viveiro() {
       <Passo nome="Espaços por fileira" n={m} max={5} mudar={ajustar(colunas)} />
       <Passo nome="Limite da cerca" n={limite} max={20} mudar={ajustar(cerca)} />
       <div className="oc-quadro">
-        <div className="oc-grade" style={{ gridTemplateColumns: `repeat(${m},1fr)` }}>
+        <div
+          className="oc-grade"
+          style={{
+            gridTemplateColumns: `repeat(${m}, minmax(0, 1fr))`,
+            width: `calc(${m} * var(--fx-toque) + ${(m - 1) * 5}px)`,
+          }}
+        >
           {Array.from({ length: n * m }, (_, i) => (
             <span key={posicao('muda', i)} data-ativo={teste && i < total}>
               {teste && i < total ? (

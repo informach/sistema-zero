@@ -1,7 +1,8 @@
 'use client'
 import type { PublicFaiscaGameActivity } from '@sistemazero/core/learning'
-import { FlaskConical, X } from 'lucide-react'
-import { type ReactElement, useId, useRef, useState } from 'react'
+import { Botao, Janela } from '@sistemazero/ui/kids'
+import { FlaskConical } from 'lucide-react'
+import { Activity, type ReactElement, useState } from 'react'
 
 // A aula monta só o botão. A matéria escolhida carrega no primeiro uso da oficina.
 type Oficina = { titulo: string; carregar: () => Promise<ReactElement> }
@@ -125,17 +126,16 @@ function selecionar(activity: PublicFaiscaGameActivity): Oficina | null {
   return null
 }
 
-export function OficinaConstrutor({ activity }: { activity: PublicFaiscaGameActivity }) {
+export function OficinaDePratica({ activity }: { activity: PublicFaiscaGameActivity }) {
   const oficina = selecionar(activity)
   if (!oficina) return null
-  return <Janela key={oficina.titulo + activity.momentos[0]?.interaction.prompt} {...oficina} />
+  return <Pratica key={oficina.titulo + activity.momentos[0]?.interaction.prompt} {...oficina} />
 }
 
 // O treino vive ao lado da rodada. Abrir e voltar deixa as duas tentativas intactas.
-function Janela({ titulo, carregar }: Oficina) {
-  const dialog = useRef<HTMLDialogElement>(null)
+function Pratica({ titulo, carregar }: Oficina) {
+  const [aberta, abrir] = useState(false)
   const [conteudo, mostrar] = useState<ReactElement | 'abrindo' | 'erro' | null>(null)
-  const id = useId()
   function preparar() {
     if (conteudo && conteudo !== 'erro') return
     mostrar('abrindo')
@@ -143,47 +143,40 @@ function Janela({ titulo, carregar }: Oficina) {
   }
   return (
     <>
-      <button
-        type="button"
+      <Botao
+        papel="outro"
+        icone={FlaskConical}
         className="oc-abrir"
         aria-haspopup="dialog"
         onClick={() => {
           preparar()
-          dialog.current?.showModal()
+          abrir(true)
         }}
       >
-        <FlaskConical aria-hidden />
-        <span>Oficina · {titulo}</span>
-        <small>Opcional</small>
-      </button>
-      <dialog ref={dialog} className="oc-janela" aria-labelledby={id}>
-        <header>
-          <h3 id={id}>{titulo}</h3>
-          <button
-            type="button"
-            aria-label="Voltar à atividade"
-            onClick={() => dialog.current?.close()}
-          >
-            <X aria-hidden />
-          </button>
-        </header>
-        <div className="oc-conteudo">
-          {conteudo === 'abrindo' ? (
-            <p role="status">Abrindo a oficina…</p>
-          ) : conteudo === 'erro' ? (
-            <>
-              <p role="alert">
-                Não deu para abrir a oficina agora. Você pode continuar a atividade.
-              </p>
-              <button type="button" onClick={preparar}>
-                Tentar de novo
-              </button>
-            </>
-          ) : (
-            conteudo
-          )}
-        </div>
-      </dialog>
+        Oficina · {titulo} <small className="kz-apoio">Opcional</small>
+      </Botao>
+      {conteudo && (
+        <Activity mode={aberta ? 'visible' : 'hidden'}>
+          <Janela titulo={titulo} largura="larga" onFechar={() => abrir(false)}>
+            <div className="oc-conteudo">
+              {conteudo === 'abrindo' ? (
+                <p role="status">Abrindo a oficina…</p>
+              ) : conteudo === 'erro' ? (
+                <>
+                  <p role="alert">
+                    Não deu para abrir a oficina agora. Você pode continuar a atividade.
+                  </p>
+                  <button type="button" onClick={preparar}>
+                    Tentar de novo
+                  </button>
+                </>
+              ) : (
+                conteudo
+              )}
+            </div>
+          </Janela>
+        </Activity>
+      )}
     </>
   )
 }
