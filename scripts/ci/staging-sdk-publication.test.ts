@@ -155,3 +155,46 @@ test('the staging baseline is the state selected now, or the one the committed p
     expect(host.origin).toBe(baseline.previewOrigin)
   }
 })
+
+test('an expired pinned SDK artifact is restored from the bytes already published, never skipped', () => {
+  const { steps } = workflow('deploy-qualified-runtime').jobs.release!
+  const bundle = steps.findIndex((step) =>
+    step.run?.includes(
+      'bun build packages/studio-runtime/scripts/restore-objectives-python-sdk.ts --target=node --external wrangler',
+    ),
+  )
+  expect(bundle).toBeGreaterThan(0)
+  for (const [proofId, directory] of [
+    ['staging_sdk', 'qualified/public'],
+    ['sdk', '.cache/qualified-public-sdk'],
+  ] as const) {
+    const proof = steps.findIndex((step) => step.id === proofId)
+    const download = steps.findIndex(
+      (step) => step.uses?.startsWith('actions/download-artifact') && step.with?.path === directory,
+    )
+    const restore = steps.findIndex(
+      (step) =>
+        step.name?.startsWith('Restaurar do bucket de staging') &&
+        step.env?.PINNED_SDK_DIRECTORY === directory,
+    )
+    const publisher = steps.findIndex(
+      (step, index) =>
+        index > restore &&
+        step.run?.includes('node packages/studio-runtime/.publish-objectives-python-runtime.mjs'),
+    )
+    expect(proof).toBeGreaterThan(bundle)
+    expect(download).toBeGreaterThan(proof)
+    expect(restore).toBeGreaterThan(download)
+    expect(publisher).toBeGreaterThan(restore)
+    // Exactly one source of bytes per run: the unexpired artifact or the published bucket.
+    expect(steps[download]!.if).toContain(`steps.${proofId}.outputs.origin == 'artifact'`)
+    expect(steps[restore]!.if).toContain(`steps.${proofId}.outputs.origin == 'bucket'`)
+    expect(steps[restore]!.run).toBe(
+      'node packages/studio-runtime/.restore-objectives-python-sdk.mjs',
+    )
+    expect(steps[restore]!.env?.QUALIFICATION_RUN).toBe(`\${{ steps.${proofId}.outputs.run }}`)
+    expect(steps[restore]!.env?.QUALIFICATION_SHA).toBe(`\${{ steps.${proofId}.outputs.sha }}`)
+  }
+  const tsconfig = JSON.parse(readFileSync('packages/studio-runtime/tsconfig.release.json', 'utf8'))
+  expect(tsconfig.include).toContain('scripts/restore-objectives-python-sdk.ts')
+})

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { resolvePythonReleaseSource } from './python-release-source.mjs'
+import { locatePinnedSdkBytes, resolvePythonReleaseSource } from './python-release-source.mjs'
 
 function fixture() {
   const descriptor = {
@@ -73,4 +73,43 @@ test('refuses a different source, wrong workflow and incomplete job metadata', a
       resolvePythonReleaseSource(f.descriptor, 'staging', f.get, async () => true),
     )
   }
+})
+
+function artifacts(...entries) {
+  const listing = { total_count: entries.length, artifacts: entries }
+  const calls = []
+  const get = async (path) => {
+    calls.push(path)
+    return listing
+  }
+  return { listing, calls, get }
+}
+const pinned = { run: '123', sha: 'a'.repeat(40) }
+const name = `studio-runtime-image-${'a'.repeat(40)}`
+
+test('reads the pinned SDK from its own unexpired artifact while it exists', async () => {
+  const f = artifacts({ name, expired: false })
+  assert.equal(await locatePinnedSdkBytes(pinned, f.get), 'artifact')
+  assert.deepEqual(f.calls, [`/actions/runs/123/artifacts?name=${name}&per_page=100`])
+})
+test('an expired, absent or differently named artifact sends the deploy to the published bytes', async () => {
+  assert.equal(await locatePinnedSdkBytes(pinned, artifacts({ name, expired: true }).get), 'bucket')
+  assert.equal(await locatePinnedSdkBytes(pinned, artifacts().get), 'bucket')
+  assert.equal(
+    await locatePinnedSdkBytes(
+      pinned,
+      artifacts({ name: `studio-runtime-image-${'b'.repeat(40)}`, expired: false }).get,
+    ),
+    'bucket',
+  )
+})
+test('refuses ambiguous or truncated artifact listings and malformed sources', async () => {
+  await assert.rejects(
+    locatePinnedSdkBytes(pinned, artifacts({ name, expired: false }, { name, expired: false }).get),
+  )
+  const truncated = artifacts({ name, expired: false })
+  truncated.listing.total_count = 2
+  await assert.rejects(locatePinnedSdkBytes(pinned, truncated.get))
+  await assert.rejects(locatePinnedSdkBytes({ run: 'x', sha: pinned.sha }, artifacts().get))
+  await assert.rejects(locatePinnedSdkBytes({ run: '123', sha: 'A'.repeat(40) }, artifacts().get))
 })
