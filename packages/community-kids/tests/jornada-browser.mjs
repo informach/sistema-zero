@@ -252,6 +252,17 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Aprender' && ['arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+              const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
+              await ajuda.waitFor()
+              const caixa = await ajuda.boundingBox()
+              assert.equal(
+                Math.round(caixa.width),
+                236,
+                'texto, espaço e seta da ajuda de Aprender',
+              )
+              assert.equal(caixa.height, 44)
+            }
             if (nome === 'Inicio' && (faixa === 'construtor' || faixa === 'inventor')) {
               const ouvir = await page
                 .locator('.kz-cabecalho__titulo > .kz-ouvir')

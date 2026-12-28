@@ -1205,11 +1205,13 @@
         & .kz-montar__cena {
           inset-block-end: 8rem;
         }
+        /* O aviso de peça na mão ocupa uma linha, sem empurrar Girar e Parar para fora. */
         & .kz-montar__em-baixo {
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
         }
         & .kz-montar__em-baixo > .kz-botao {
-          flex: none;
           padding-inline: calc(var(--fx-toque) * 0.4);
         }
       }
@@ -1341,6 +1343,10 @@
     [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="personagem"] {
       & .kz-montar__alto {
         gap: calc(var(--fx-icone) * 0.6);
+      }
+      & .kz-montar__alto > .kz-moedas > img {
+        width: 1.625rem;
+        height: 1.625rem;
       }
       & .kz-montar__palco {
         height: clamp(15rem, 42dvh, 21.25rem);

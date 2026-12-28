@@ -2289,13 +2289,13 @@
   .kz-ver:not(.kz-botao) {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
+    gap: 0.375rem;
     width: fit-content;
     min-height: 2.75rem;
     border-radius: var(--fx-raio);
     color: var(--sz-action);
     font-weight: 900;
-    font-size: var(--fx-letra);
+    font-size: var(--fx-texto);
     line-height: 1.2;
     text-decoration: none;
   }
@@ -2303,9 +2303,9 @@
     outline: 3px solid var(--sz-ink);
     outline-offset: 2px;
   }
-  .kz-ver > svg {
-    width: calc(var(--fx-icone) * 0.9);
-    height: calc(var(--fx-icone) * 0.9);
+  .kz-ver:not(.kz-botao) > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
     flex: none;
   }
   /* No celular vira só a palavra, para caber ao lado do título. Até o Explorador continua botão. */
@@ -3063,7 +3063,7 @@
       display: flex;
       flex-wrap: wrap;
     }
-    .kz-abas button {
+    .kz-abas:where(:not(.kz-abas--naturais)) button {
       flex: 1 1 auto;
       padding: 0 0.7em;
     }
@@ -4688,6 +4688,41 @@
   [data-band="faisca"] .kz-comecos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* Na galeria do Explorador o modelo tem as três imagens acima do texto. */
+  @media (width >= 64rem) {
+    .kz-galeria[data-band="explorador"] {
+      & .kz-comeco--claro {
+        justify-content: center;
+        gap: 0.6em;
+        padding: calc(var(--fx-vao) * 0.6);
+        & .kz-comeco__arte {
+          flex: none;
+          padding: 0;
+          gap: 0.625rem;
+        }
+        & .kz-comeco__pe {
+          padding: 0;
+          gap: calc(var(--fx-icone) * 0.6);
+        }
+        & .kz-nome {
+          font-size: calc(var(--fx-cartao) * 1.1);
+        }
+        & .kz-apoio {
+          margin-top: 0;
+          display: inline;
+        }
+      }
+      & .kz-comeco:not(.kz-comeco--claro) .kz-apoio {
+        margin-top: calc(var(--fx-texto) * 0.45);
+      }
+      & .kz-comecos + ul {
+        gap: calc(var(--fx-vao) * 0.6);
+        & .kz-apoio {
+          display: inline;
+        }
+      }
+    }
+  }
   /* Nas quatro galerias da Faísca o título tem o nome da criação e o Ouvir por extenso. */
   @media (width < 64rem) {
     .kz-galeria[data-band="faisca"] .kz-galeria__alto > .kz-linha > .kz-ouvir {
@@ -6223,7 +6258,7 @@
       line-height: normal;
     }
     :is([data-band="explorador"], [data-band="faisca"])
-      .kz-montar[data-montando="quarto"]
+      .kz-montar:where([data-montando="quarto"])
       .kz-editor__fim
       > .kz-botao--figura
       .kz-ladrilho {

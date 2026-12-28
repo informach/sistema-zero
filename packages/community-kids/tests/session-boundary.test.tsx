@@ -1,7 +1,7 @@
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { SessionBoundary } from '../src/app/(app)/error'
 import { PerfilMudou } from '../src/components/kids/moldura/janelas-da-sessao'
-import { SessionBoundary } from '../src/components/kids/session-boundary'
 
 const originalFetch = globalThis.fetch
 afterEach(() => {
