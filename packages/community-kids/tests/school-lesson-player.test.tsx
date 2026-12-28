@@ -384,19 +384,24 @@ test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, co
   Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
   Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   try {
+    // A galeria aparece antes da importação do Estúdio e do preparo do IndexedDB.
+    // Cada etapa espera o próprio sinal de prontidão, inclusive com o pacote ainda fora do cache.
+    const carregamento = { timeout: 10_000 }
     mount(python)
     // D3: a galeria da aula escolhe entre os trabalhos desta aula (nunca a galeria de casa).
     await waitFor(
       () => expect(screen.queryAllByRole('button', { name: 'Escolher nesta aula' }).length).toBe(1),
-      { timeout: 10_000 },
+      carregamento,
     )
     expect(screen.queryAllByText(/galeria de casa/).length).toBe(0)
     // O bloco do Estúdio está na aula, no lugar do "Compartilhar": D2, o Python vai ao mural da
     // escola com a mesma régua do Clássico ("Mandar para o mural da escola").
-    await waitFor(() =>
-      expect(
-        screen.queryAllByRole('button', { name: 'Mandar para o mural da escola' }).length,
-      ).toBe(1),
+    await waitFor(
+      () =>
+        expect(
+          screen.queryAllByRole('button', { name: 'Mandar para o mural da escola' }).length,
+        ).toBe(1),
+      carregamento,
     )
     expect(screen.queryAllByRole('button', { name: /Compartilhar/ }).length).toBe(0)
     expect(
@@ -410,9 +415,12 @@ test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, co
     expect(posts.every((post) => post.session === SESSAO)).toBe(true)
     // O ambiente Python sai pelo BFF do crachá e o bloco fica pronto (a mesma régua da prova).
     const runtime = `/api/escola/membros/lessons/${python.id}/blocks/${BLOCO_PYTHON}/studio-runtime`
-    await waitFor(() => expect(posts.some((post) => post.path === runtime)).toBe(true))
+    await waitFor(
+      () => expect(posts.some((post) => post.path === runtime)).toBe(true),
+      carregamento,
+    )
     const block = () => document.getElementById(`lesson-block-${BLOCO_PYTHON}`)?.textContent ?? ''
-    await waitFor(() => expect(block().includes('Preparando o jogo')).toBe(false))
+    await waitFor(() => expect(block().includes('Preparando o jogo')).toBe(false), carregamento)
     expect(
       /Não foi possível preparar o ambiente Python|Seu acesso mudou|O ambiente Python mudou/.test(
         block(),
@@ -428,4 +436,4 @@ test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, co
     if (keyRange) Object.defineProperty(globalThis, 'IDBKeyRange', keyRange)
     else Reflect.deleteProperty(globalThis, 'IDBKeyRange')
   }
-})
+}, 30_000)
