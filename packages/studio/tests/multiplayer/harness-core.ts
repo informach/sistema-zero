@@ -193,6 +193,8 @@ export interface VerificationRequest {
   readonly environment: HarnessEnvironment
   /** Só para os testes do próprio harness: limita os cenários. */
   readonly scenarios?: readonly string[]
+  /** A suíte longa pode liberar recursos da partida anterior antes de criar a próxima. */
+  readonly beforeScenario?: () => Promise<void>
 }
 
 const SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
@@ -983,6 +985,7 @@ async function runScenario(
   ledger: CheckLedger,
   label = definition.name,
 ): Promise<ScenarioHashes> {
+  await request.beforeScenario?.()
   let match: Match | undefined
   try {
     match = await Match.open(
