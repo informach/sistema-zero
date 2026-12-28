@@ -168,6 +168,25 @@ test('o mapa pede apenas o histórico e a troca de perfil cancela a consulta em 
   expect(calls.every((c) => c.signal?.aborted)).toBe(true)
 })
 
+test('os jogos do mapa e a ilha do computador leem as mesmas partidas, num pedido só', async () => {
+  setup()
+  const liberar = adiantar(libraryId)
+  try {
+    const [jogos, ilha] = await Promise.all([
+      pedir(oQueJaFez.tentativas(libraryId)).then((r) => r.json()),
+      pedir(oQueJaFez.daIlha(libraryId)).then((r) => r.json()),
+    ])
+    expect(ilha).toEqual(jogos)
+    expect(calls).toHaveLength(1)
+  } finally {
+    liberar()
+  }
+  // Ao sair, nada fica guardado: a volta pede de novo, no mesmo endereço.
+  await pedir(oQueJaFez.daIlha(libraryId))
+  expect(calls).toHaveLength(2)
+  expect(calls[1]?.url.split('#')[0]).toBe(oQueJaFez.tentativas(libraryId))
+})
+
 test('mudar de perfil cancela a leitura combinada e não busca uma chave', () => {
   const entry = setup()
   entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))

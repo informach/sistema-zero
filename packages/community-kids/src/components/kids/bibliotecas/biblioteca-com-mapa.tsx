@@ -50,7 +50,7 @@ export function BibliotecaComMapa({
   // aparecem com os jogos e não devem disputar a rede com o início da partida.
   const vizinhas = useVizinhas(jogos ? libraryId : null)
   const missoes = useContext(Laboratorios)
-  const doLaboratorio = useEstrelas(missoes.length ? libraryId : null, missoes)
+  const doLaboratorio = useEstrelas(missoes.length ? libraryId : null, missoes, undefined, 'daIlha')
   const laboratorio = missoes.length ? doLaboratorio : SEM_LABORATORIO
   const quantos = jogos?.length ?? 0
   const lugares = desenho && desenho !== 'falhou' ? desenho.desenho : null

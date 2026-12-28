@@ -18,7 +18,10 @@ export function lerAcervo(
 const tentativas = (libraryId: string) =>
   `/api/bibliotecas/tentativas?${new URLSearchParams({ libraryId })}`
 
-export const oQueJaFez = { tentativas }
+/** A mesma leitura para a ilha do computador. O `#` não vai ao servidor: só separa quem já leu. */
+const daIlha = (libraryId: string) => `${tentativas(libraryId)}#ilha`
+
+export const oQueJaFez = { tentativas, daIlha }
 
 /** O início só será autorizado e auditado quando a criança pedir uma partida. */
 export function lerMapa(libraryId: string, signal: AbortSignal, documento?: MapaInicial['dados']) {
@@ -71,10 +74,18 @@ export function adiantar(libraryId: string, historico?: Promise<Response>): () =
   const saida = new AbortController()
   const endereco = tentativas(libraryId)
   const pedido = historico ?? sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
-  void pedido.catch(() => undefined)
-  pedidos.set(endereco, pedido)
+  // O mapa lê a resposta, e a ilha do computador lê a cópia dela.
+  const leituras = [
+    [endereco, pedido],
+    [daIlha(libraryId), pedido.then((resposta) => resposta.clone())],
+  ] as const
+  for (const [chave, leitura] of leituras) {
+    void leitura.catch(() => undefined)
+    pedidos.set(chave, leitura)
+  }
   return () => {
-    if (pedidos.get(endereco) === pedido) pedidos.delete(endereco)
+    for (const [chave, leitura] of leituras)
+      if (pedidos.get(chave) === leitura) pedidos.delete(chave)
     saida.abort()
   }
 }
