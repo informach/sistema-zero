@@ -1232,7 +1232,7 @@
 @layer components {
   /* A linha do título mantém o espaço do Ouvir mesmo se o aparelho não tem voz. */
   [data-band="construtor"]
-    .kz-montar[data-montando="quarto"]
+    .kz-montar:is([data-montando="quarto"], [data-montando="personagem"])
     .kz-montar__painel
     > .kz-familias
     + .kz-linha {
@@ -1242,6 +1242,18 @@
     min-height: 2.75rem;
     font-size: calc(var(--fx-letra) * 0.92);
     padding: 0 1em;
+  }
+  /* A lista nativa de tipos cabe ao lado das partes quando sobra espaço. */
+  .kz-partes-do-personagem + .kz-filtro--lista {
+    flex: 1 1 8rem;
+    & .kz-filtro__lista {
+      min-width: 0;
+      max-width: 100%;
+    }
+    & select {
+      padding-inline: 0.65em 2.1em;
+      text-overflow: ellipsis;
+    }
   }
   /* Quarto em pé: a Grade fica por extenso embaixo das paredes. Os controles
      de câmera continuam só com os ícones. Durante o guia, reservar a linha da dica. */

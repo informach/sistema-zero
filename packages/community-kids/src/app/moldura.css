@@ -1384,6 +1384,27 @@
   }
 }
 
+/* A orientação do Criar mantém o título na coluna dos passos. */
+.kz-orientacao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-icone) * 0.6);
+  padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.9);
+}
+.kz-orientacao .kz-secao {
+  flex: 1;
+  font-size: var(--fx-cartao);
+}
+@media (width >= 40rem) {
+  .kz-orientacao:has(> .kz-botao) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .kz-orientacao > .kz-figura {
+    margin-inline-end: calc(var(--fx-vao) * 0.9 - var(--fx-icone) * 0.6);
+  }
+}
+
 /* Novidades da próxima faixa, junto às ferramentas que a criança já usa. */
 .kz-proxima-faixa {
   display: flex;
