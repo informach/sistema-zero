@@ -359,6 +359,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem
   espaço (32 entradas, 256 MiB de JSON conferido, reservas pendentes contando), `CAPACITY_REACHED`.
   Só a varredura (`retainOnly`) solta o que nenhuma sala aberta usa. Nunca guarde no resolvedor.
+  A varredura mede os 2 min no `now` do serviço: o `startRooms` usa por padrão o relógio PARADO do
+  banco de teste, então ensaio em tempo real passa `clock: () => new Date()` (o `online-stack.ts`
+  passa). Sem isso, a 33ª origem nova da suíte era recusada (`WEBKIT-CAPACIDADE-20261228.md`).
 - **Prazo da criação.** A conferência da cópia tem `SAVED_PROJECT_RESOLVE_TIMEOUT_MS` (7 s), dentro
   dos 10 s da borda (teste de contrato em `saved-project-origin.test.ts`). O sinal do pedido vai da
   API ao resolvedor e à transação: cancelado antes do commit, nada fica. Depois do commit, a mesma
