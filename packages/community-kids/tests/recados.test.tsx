@@ -106,6 +106,10 @@ describe('a lista', () => {
 
   test('sem recado e sem resposta: cada um com a sua frase, e pedir ajuda continua', () => {
     comPedidos(() => [])
+    const semConversas = abrirRecados('inventor')
+    sumiu(semConversas, 'Como funciona um recado')
+    expect(semConversas.getByText('Tudo tranquilo por aqui')).toBeTruthy()
+    cleanup()
     const vazio = abrirRecados('explorador')
     expect(vazio.getByText('Tudo tranquilo por aqui')).toBeTruthy()
     expect(vazio.getByRole('link', { name: 'Continuar criando' }).getAttribute('href')).toBe(

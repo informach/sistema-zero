@@ -199,6 +199,21 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (nome === 'ParaFazerVazio' && !JOVENS.includes(faixa)) {
+              const arte = page.locator('.kz-para-fazer-vazio > img')
+              await arte.evaluate((img) => img.decode())
+              const { proporcao, natural, fim } = await arte.evaluate((img) => ({
+                proporcao: img.width / img.height,
+                natural: img.naturalWidth / img.naturalHeight,
+                fim: img.closest('section').querySelector('a').getBoundingClientRect().bottom,
+              }))
+              assert.ok(
+                Math.abs(proporcao - natural) < 0.04,
+                'a arte de Para fazer ficou deformada',
+              )
+              if (largura >= 1280 && altura >= 900)
+                assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
+            }
             if (cena === 'antes') {
               const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
               await trilho.waitFor()

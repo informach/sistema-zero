@@ -1315,3 +1315,67 @@
     justify-content: center;
   }
 }
+
+/* A cena de Para fazer tem formato panorâmico. O enquadramento das fotos
+   de criação distorcia a arte e empurrava a ação da trilha para fora da tela. */
+.kz-recado.kz-para-fazer-vazio > img {
+  width: min(100%, var(--fx-zappy) * 2.8);
+  height: auto;
+  border-radius: var(--fx-raio-carta);
+}
+[data-band="faisca"] .kz-para-fazer-vazio > img {
+  width: min(100%, 38rem);
+}
+@media (width >= 64rem) {
+  [data-band="faisca"]
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio) {
+    min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12rem));
+    padding: 3.25rem 2.5rem;
+    gap: 1.625rem;
+  }
+  [data-band="faisca"]
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-recado__texto {
+    font-size: var(--fx-cartao);
+    gap: 1.625rem;
+  }
+  [data-band="faisca"]
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-secao {
+    font-size: 2.625rem;
+  }
+}
+
+/* A agenda de recados reserva o alto para os dois pedidos de ajuda. */
+@media (width >= 64rem) {
+  .kz-recados-vazio {
+    --kz-vazio-reserva: 19rem;
+    min-height: min(var(--kz-recados-altura, 28.75rem), 100dvh - var(--kz-vazio-reserva));
+  }
+  [data-band="explorador"] .kz-recados-vazio {
+    --kz-recados-altura: 37.5rem;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-recados-vazio {
+    --kz-recados-altura: 35rem;
+  }
+  .kz-recados-vazio > .kz-familia {
+    height: calc(var(--fx-zappy) * 3);
+  }
+  [data-band="faisca"] .kz-recados-vazio > .kz-familia {
+    height: 17.75rem;
+  }
+  .kz-certificados-vazio > .kz-familia {
+    width: 13.75rem;
+    height: auto;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-certificados-vazio > .kz-familia {
+    width: 16.875rem;
+  }
+  [data-band="explorador"] .kz-certificados-vazio > .kz-familia {
+    width: 18.75rem;
+  }
+  [data-band="faisca"] .kz-certificados-vazio > .kz-familia {
+    width: auto;
+    height: 19.4375rem;
+  }
+}
