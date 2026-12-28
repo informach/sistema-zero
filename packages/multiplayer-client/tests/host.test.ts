@@ -351,6 +351,37 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     expect(r.admissions).toEqual([1])
   })
 
+  test('MP-45: o segundo pedido de saída espera a mesma saída consentida (a página só navega depois)', async () => {
+    const slow = new FakeRoomConnection()
+    let confirm: () => void = () => {}
+    slow.leave = () =>
+      new Promise<void>((resolve) => {
+        confirm = () => {
+          slow.leftConsented = true
+          resolve()
+        }
+      })
+    const controller = new AbortController()
+    const r = rig({ join: async () => slow })
+    const session = await createHostSession({ ...r.config, signal: controller.signal })
+    // O sinal da página aborta (a primeira saída começa) e a tela também pede para fechar.
+    controller.abort()
+    let second = false
+    const closing = session.close().then(() => {
+      second = true
+    })
+    await settle()
+    expect(slow.ofType(ROOM_CLIENT_MESSAGES.leave)).toEqual([{}])
+    // A sala ainda não confirmou: quem pediu de novo continua esperando.
+    expect(second).toBe(false)
+    confirm()
+    await closing
+    expect(second).toBe(true)
+    expect(slow.leftConsented).toBe(true)
+    expect(slow.terminated).toBe(0)
+    expect(await session.closed).toBe('left')
+  })
+
   test('a saída que a sala não confirma no prazo encerra o socket e a sessão (falha fechada)', async () => {
     const stuck = new FakeRoomConnection()
     stuck.leave = () => new Promise<void>(() => {})
