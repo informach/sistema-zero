@@ -720,6 +720,20 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   font-weight: 800;
   font-size: var(--fx-texto);
 }
+@media (width < 40rem) {
+  /* No Construtor, a proposta reserva duas linhas ao título. Manter a reserva também
+     com Ouvir desativado evita deslocar Fechar e Avaliar quando o nome cabe em uma. */
+  [data-band="construtor"] .kz-lista-de-aulas__alto > .kz-secao {
+    min-block-size: 2lh;
+    display: grid;
+    align-content: center;
+  }
+  /* No Inventor as duas linhas compactas cabem na altura do botão de fechar.
+     Nomes que precisam de mais linhas continuam aumentando a altura do cabeçalho. */
+  [data-band="inventor"] .kz-lista-de-aulas__alto > .kz-secao {
+    line-height: 1.08;
+  }
+}
 .kz-lista-de-aulas li {
   display: flex;
   align-items: center;
