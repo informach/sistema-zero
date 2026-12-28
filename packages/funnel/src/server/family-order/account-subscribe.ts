@@ -162,6 +162,9 @@ export function createAccountSubscribe(
         libraries: [],
       })
       account.assertCurrent()
+      // A cotação gravada no Catalog e, depois, os cursos dos adultos são etapas próprias: a sessão
+      // e a família são relidas antes de cada uma (cada conferência vale 2 s).
+      await account.renew(() => deps.family.buyerFamily(accountId, authority.familyId))
       const quoteId = newId()
       const checkoutContextId = newId()
       const quote = await deps.catalog.quote({
@@ -217,6 +220,7 @@ export function createAccountSubscribe(
       )
       if (paymentMethods.length === 0)
         throw new OrderDependencyUnavailableError('catalog', 'Componentes sem meio em comum.')
+      await account.renew(() => deps.family.buyerFamily(accountId, authority.familyId))
       const { options } = await deps.orders.courseCreditOptions({
         accountId,
         baseNetCents: base.netCents,

@@ -5,6 +5,7 @@
 import Footer from '../components/Footer.astro'
 import { ENTRAR_TEXTOS, entrarLinks } from '../content/entrar'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { commercialEnabled } from '../server/commercial'
 import { getDeps } from '../server/deps'
 
 export const prerender = false
@@ -58,6 +59,23 @@ const cartoes = [
       }
     </div>
     <p class="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{t.rodape}</p>
+    {commercialEnabled() && (
+      <div class="mt-8 grid gap-6 text-ink">
+        <section id="alunos-pro" class="scroll-mt-6">
+          <h2 class="text-xl font-bold">Já era aluno do Pro?</h2>
+          <p>Seu curso agora fica no Sistema Zero Família. Use o e-mail da compra para continuar durante o período contratado, sem pagar de novo.</p>
+          <a class="font-bold underline" href={links.familia}>Entrar no Família</a> · <a class="underline" href="/familia">Conhecer o Família</a>
+        </section>
+        <section id="compras" class="scroll-mt-6">
+          <h2 class="text-xl font-bold">Já comprou?</h2>
+          <p>Entre com o e-mail da compra para consultar seu acesso. Se precisar de ajuda com um pedido ou uma renovação, <a class="underline" href={links.ajuda}>fale com a equipe</a>.</p>
+        </section>
+        <section id="indicacoes" class="scroll-mt-6">
+          <h2 class="text-xl font-bold">Indicações</h2>
+          <p>Novas inscrições estão pausadas. Se você já participa, use o link pessoal do seu painel ou <a class="underline" href={links.ajuda}>peça ajuda para acessar</a>.</p>
+        </section>
+      </div>
+    )}
     <section
       id="ajuda"
       aria-labelledby="entrar-ajuda"

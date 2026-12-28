@@ -174,11 +174,11 @@ export function RecadoDaPorta({
 }
 
 /** "Chamar um adulto" em branco: o marinho de sempre sumiria no fundo da entrada. */
-export function ChamarDaEntrada({ cheio }: { cheio?: boolean }) {
+export function ChamarDaEntrada({ cheio, desligado }: { cheio?: boolean; desligado?: boolean }) {
   return (
     <ChamarAdulto
       gatilho={(abrir) => (
-        <Botao papel="outro" icone={Users} cheio={cheio} onClick={abrir}>
+        <Botao papel="outro" icone={Users} cheio={cheio} disabled={desligado} onClick={abrir}>
           Chamar um adulto
         </Botao>
       )}

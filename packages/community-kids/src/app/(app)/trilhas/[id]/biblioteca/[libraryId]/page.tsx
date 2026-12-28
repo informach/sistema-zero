@@ -3,7 +3,7 @@ import { preload } from 'react-dom'
 import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
 import { mapaDaEtapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
-import { antecipacoesDaTela } from '@/components/kids/computacao/arquivos'
+import { marDaTela } from '@/components/kids/computacao/arquivos'
 import { nivelDeComputacao } from '@/components/kids/computacao/catalogo'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
@@ -56,11 +56,8 @@ export default async function EtapaBibliotecaPage({
   // interna o clique já antecipou os recursos. Não competir com os scripts da página.
   if (primeiraLeitura && mapa.desenho.materia === 'computacao') {
     const nivel = nivelDeComputacao(mapa.desenho.faixa, mapa.desenho.nivel)
-    if (nivel) {
-      for (const href of antecipacoesDaTela(nivel)) {
-        preload(href, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low' })
-      }
-    }
+    const mar = nivel && marDaTela(nivel)
+    if (mar) preload(mar, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low' })
   }
   return (
     <LibraryActivities

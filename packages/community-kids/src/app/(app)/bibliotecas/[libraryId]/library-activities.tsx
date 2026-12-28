@@ -24,7 +24,7 @@ import { separarLaboratorios } from '@/components/kids/bibliotecas/etapa-com-map
 import { Laboratorios } from '@/components/kids/bibliotecas/laboratorios'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
-import { carregarMapaComputacao, prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
+import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 
@@ -46,9 +46,13 @@ const MapaDasFinancas = dynamic(
   { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
 )
 
-const MapaComputacao = dynamic(carregarMapaComputacao, {
-  loading: () => <EsperaDaFaixa ferramenta="mapa" />,
-})
+// O Next precisa ver o import aqui para antecipar o JS no HTML da etapa.
+const MapaComputacao = dynamic(
+  () => import('@/components/kids/computacao/mapa').then((m) => m.MapaComputacao),
+  {
+    loading: () => <EsperaDaFaixa ferramenta="mapa" />,
+  },
+)
 
 const ConstructorMap = dynamic(
   () => import('@/components/kids/construtor/matematica/mapa').then((m) => m.ConstructorMap),
@@ -175,6 +179,8 @@ export function LibraryActivities({
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
+  if (desenho?.materia === 'computacao' && !catalog.page && !catalog.error)
+    return <MapaComputacao espera />
   if (computacao && !catalog.page?.hasMore)
     return map(
       <MapaComputacao {...daBiblioteca} items={computacao} subject={subjectKey} jogo={jogo} />,

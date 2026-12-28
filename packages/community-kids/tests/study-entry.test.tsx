@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, mock, setSystemTime, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { StudentEntry } from '../src/components/kids/student-entry'
 import { SupportProfileSelector } from '../src/components/kids/support-profile-selector'
 import { CONNECTION_MESSAGE } from '../src/lib/study-access-client'
@@ -201,10 +202,26 @@ describe('entrada da criança', () => {
     expect(Boolean(screen.queryByLabelText('Código de acesso'))).toBe(false)
   })
 
+  test('a entrada inicial só anuncia ações locais depois de ligar os cliques', () => {
+    for (const dados of [[], profiles]) {
+      const tela = document.createElement('div')
+      tela.innerHTML = renderToStaticMarkup(<StudentEntry profiles={dados} />)
+      const acoes = [...tela.querySelectorAll('button')].filter((botao) =>
+        /Chamar um adulto|Tenho um código/.test(botao.textContent ?? ''),
+      )
+      expect(acoes.length).toBe(dados.length ? 2 : 1)
+      for (const botao of acoes) expect(botao.disabled).toBe(true)
+    }
+  })
+
   test('no aparelho novo, só aceita o código quando a entrada está pronta', async () => {
     const preparo = Promise.withResolvers<Response>()
     install(() => preparo.promise)
     render(<StudentEntry profiles={[]} />)
+    // Chamar um adulto independe do servidor, mesmo com o preparo ainda pendente.
+    expect(screen.getByRole('button', { name: 'Chamar um adulto' }).hasAttribute('disabled')).toBe(
+      false,
+    )
     const campo = screen.getByRole('textbox', { name: 'Código de acesso' })
     const entrar = screen.getByRole('button', { name: 'Entrar' })
     expect(campo.hasAttribute('disabled')).toBe(true)
