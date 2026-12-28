@@ -348,6 +348,23 @@ const ROTEIRO = [
     'OficinaPreparar',
     depois(esperar('Tudo pronto para entrar?'), conferirPreparacao),
   ],
+  [
+    'sala',
+    'encerrou-na-chamada',
+    'OficinaProfessorEncerrou',
+    async (page) => {
+      await page.evaluate(() => {
+        const raiz = document.querySelector('[data-tela]') ?? document.body
+        new MutationObserver(() => {
+          if (raiz.querySelector('.kz-sala__oscilou, .kz-sala__reconectando'))
+            raiz.setAttribute('data-avisou-queda', '')
+        }).observe(raiz, { childList: true, subtree: true })
+      })
+      await tocar('Entrar na oficina')(page)
+      await esperar('O encontro terminou. Que criação!')(page)
+      assert.equal(await page.locator('[data-avisou-queda]').count(), 0, 'falso aviso de queda')
+    },
+  ],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
