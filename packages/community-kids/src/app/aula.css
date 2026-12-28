@@ -690,12 +690,23 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 /* ── A lista de aulas ──
    A coluna, a alça e o rodapé leem a MESMA largura (`--lesson-outline-width`). */
 .kids-shell-row:has(#kids-lesson-outline) {
-  --lesson-outline-width: min(23.75rem, 92vw);
+  --lesson-outline-width: 23.75rem;
 }
-@media (width >= 64rem) {
-  .kids-shell-row:has(:is([data-band="faisca"], [data-band="explorador"]) #kids-lesson-outline) {
-    --lesson-outline-width: 26.25rem;
+@media (width >= 40rem) {
+  .kids-shell-row:has([data-band="explorador"] #kids-lesson-outline) {
+    --lesson-outline-width: 26.875rem;
   }
+  .kids-shell-row:has(:is([data-band="construtor"], [data-band="inventor"]) #kids-lesson-outline) {
+    --lesson-outline-width: 25.625rem;
+  }
+}
+@media (width < 40rem) {
+  .kids-shell-row:has(#kids-lesson-outline) {
+    --lesson-outline-width: 100vw;
+  }
+}
+aside#kids-lesson-outline:not([aria-hidden="true"]) {
+  box-shadow: -2px 0 0 var(--sz-line);
 }
 .kz-lista-de-aulas {
   display: flex;

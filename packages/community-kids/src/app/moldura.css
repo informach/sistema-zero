@@ -1791,6 +1791,12 @@
   }
 }
 @layer components {
+  @media (width < 40rem) {
+    /* A frase já tem margem própria nestas aberturas sem uma segunda linha de ações. */
+    .kz-cabecalho:has(+ :is(.kz-eu, .kz-recados-acoes, .kz-ajuda__busca)) > .kz-linha {
+      row-gap: 0;
+    }
+  }
   /* Em Como fazer, a busca é a ação principal, com a mesma altura dos botões grandes. */
   .kz-ajuda__busca > .kz-procurar__caixa {
     display: flex;

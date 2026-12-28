@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Botao, Cartao, desde, Estrelas, Selo } from '@sistemazero/member-shell/components/kids'
 import { BedDouble, Coins, Compass, Shirt, Sparkles, Trophy, User } from 'lucide-react'
 import Link from 'next/link'
+import { OuvirTexto } from '../convivio/quem-fez'
 import { KidsAvatar } from '../kids-avatar'
 import { MudarNome } from './mudar-nome'
 
@@ -56,7 +57,10 @@ export function QuemEuSou({
         )}
       </div>
       <div className="kz-eu__nome">
-        <h2 className="kz-titulo">{nome}</h2>
+        <div className="kz-linha kz-eu__apelido">
+          <h2 className="kz-titulo">{nome}</h2>
+          {!desde(faixa, 'arquiteto') ? <OuvirTexto texto={nome} rotulo="Ouvir meu nome" /> : null}
+        </div>
         <p className="kz-acoes">
           <Selo tipo="lembrete" icone={Compass}>
             {nomeDaFaixa}
