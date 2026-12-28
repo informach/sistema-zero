@@ -224,23 +224,23 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "31205"
+                          "label": "31.205"
                         },
                         {
                           "id": "b",
-                          "label": "3125"
+                          "label": "3.125"
                         },
                         {
                           "id": "c",
-                          "label": "4205"
+                          "label": "4.205"
                         },
                         {
                           "id": "d",
-                          "label": "4250"
+                          "label": "4.250"
                         },
                         {
                           "id": "e",
-                          "label": "3205"
+                          "label": "3.205"
                         },
                         {
                           "id": "blank",
@@ -257,7 +257,7 @@
                         "d": "Trocou dezenas e unidades: as 5 fichas estão na unidade.",
                         "e": "Faltou a troca: 12 centenas são 1 milhar e 2 centenas."
                       },
-                      "explanation": "12 centenas são 1 milhar e 2 centenas. Com os 3 milhares, ficam 4 milhares, 2 centenas, 0 dezena e 5 unidades: 4205."
+                      "explanation": "12 centenas são 1 milhar e 2 centenas. Com os 3 milhares, ficam 4 milhares, 2 centenas, 0 dezena e 5 unidades: 4.205."
                     },
                     "figure": {
                       "kind": "explorador",
@@ -692,7 +692,7 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "b": "Com 20 estojos, você guardou 240 lápis. Ainda sobram 48 na caixa.",
-                        "c": "Pôs um zero no meio. 200 estojos guardariam 2400 lápis.",
+                        "c": "Pôs um zero no meio. 200 estojos guardariam 2.400 lápis.",
                         "d": "Tirou 12 de 288: guardou um estojo só.",
                         "e": "Com 22 estojos, você guardou 264 lápis. Os 24 que sobram enchem mais 2."
                       },

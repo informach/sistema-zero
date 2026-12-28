@@ -113,7 +113,11 @@ test('matemática: cada simulado é uma tentativa completa, sem pistas ou soluç
 test('matemática: a conferência independente corresponde aos bancos atuais', () => {
   const report = read(resolve(common, 'pesquisa/verificacao-editorial.json'))
   expect(report.errors).toEqual([])
-  expect(report.lacunasDaMatriz).toEqual([])
+  // As duas conhecidas: a aula tem jogo nos outros dois níveis (`producao/cobertura_do_construtor.py`).
+  expect(report.lacunasDaMatriz).toEqual([
+    { faixa: 'construtor', aula: 'garantir-e-pensar-no-pior-caso', nivel: 'intermediarias' },
+    { faixa: 'construtor', aula: 'por-cento-uma-parte-de-que', nivel: 'avancadas' },
+  ])
   expect(report.verificadasPorReferenciaIndependente).toBe(report.fechadas)
   expect(report.questoesDeSimuladoRecalculadas).toBe(report.alternativasVerificadas)
   expect(report.arquivosVerificados).toHaveLength(23)
@@ -361,16 +365,16 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
           from: definition.minAge,
           to: definition.maxAge,
         })
-        const match = /\/adaptado-([\w-]+)(\.v2)?\.json$/.exec(file)
+        const match = /\/adaptado-([\w-]+)(?:\.v(\d+))?\.json$/.exec(file)
         if (!match?.[1]) throw Error(`Nome de adaptação inválido: ${file}`)
         const examId = match[1]
         const originalLibrary = libraries.get(`avaliacao-${examId}`)
         const source = originalLibrary?.files[0]
         if (!source) throw Error(`Sem avaliação de origem para ${file}`)
         // As adaptações v1 do Realizador continuam ligadas à edição original, inclusive
-        // quando a prova de outra faixa passou a ter uma v2 com questões próprias.
+        // quando a prova de outra faixa passou a ter outra versão com questões próprias.
         const original = read(
-          resolve(root, match[2] ? source : source.replace(/\.v2\.json$/, '.json')),
+          resolve(root, match[2] ? source : source.replace(/\.v\d+\.json$/, '.json')),
         )
         const activity = manifest.activities[0]!
         if (match[2]) {
@@ -378,7 +382,7 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
             resolve(root, file.replace('/importacao/', '/').replace(/\.json$/, '.privado.json')),
           )
           expect(activity.key).toBe(`exam.mo.${examId}.${track.ageBand}`)
-          expect(exam.versao).toBe(2)
+          expect(exam.versao).toBe(Number(match[2]))
           expect(exam.band).toBe(track.ageBand)
           expect(exam.items).toHaveLength(original.activities[0].content.variants[0].steps.length)
           expect(activity.content.variants).toHaveLength(1)

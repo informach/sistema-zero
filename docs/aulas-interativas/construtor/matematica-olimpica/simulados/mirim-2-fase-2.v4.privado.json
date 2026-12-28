@@ -28,9 +28,9 @@
         "jogo": 20,
         "caso": "mo.construtor.trocas-posicionais.intermediate.1"
       },
-      "prompt": "A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
+      "prompt": "A escola juntou 5.003 tampinhas e já levou 2.748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
       "correctChoice": "D",
-      "answer": "2255"
+      "answer": "2.255"
     },
     {
       "numero": 3,
@@ -43,7 +43,7 @@
       },
       "prompt": "No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?",
       "correctChoice": "E",
-      "answer": "1058"
+      "answer": "1.058"
     },
     {
       "numero": 4,

@@ -1,6 +1,6 @@
 [warm, playful voice] No quadro há 3 fichas no milhar, 12 na centena, nenhuma na dezena e 5 na unidade. Que número o quadro mostra?
 
-[warm, clear voice, reading options slowly] A, 31205. B, 3125. C, 4205. D, 4250. E, 3205.
+[warm, clear voice, reading options slowly] A, 31.205. B, 3.125. C, 4.205. D, 4.250. E, 3.205.
 
 [warm, playful voice] A barra tem 12 quadradinhos. Pintaram ¾ da barra. Quantos quadradinhos ficaram sem pintar?
 
@@ -62,13 +62,13 @@
 
 [warm, clear voice, reading options slowly] A, 8. B, 41. C, 77. D, 185. E, 72.
 
-[warm, playful voice] A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?
+[warm, playful voice] A escola juntou 5.003 tampinhas e já levou 2.748 para a reciclagem. Quantas tampinhas ainda faltam levar?
 
-[warm, clear voice, reading options slowly] A, 3745. B, 3255. C, 2256. D, 2255. E, 2355.
+[warm, clear voice, reading options slowly] A, 3.745. B, 3.255. C, 2.256. D, 2.255. E, 2.355.
 
 [warm, playful voice] No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?
 
-[warm, clear voice, reading options slowly] A, 818. B, 938. C, 920. D, 966. E, 1058.
+[warm, clear voice, reading options slowly] A, 818. B, 938. C, 920. D, 966. E, 1.058.
 
 [warm, playful voice] Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?
 
@@ -118,9 +118,9 @@
 
 [warm, clear voice, reading options slowly] A, 9. B, 3. C, 14. D, 11. E, 10.
 
-[warm, playful voice] No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?
+[warm, playful voice] No cofre há 2.350 reais. Quantas notas de 10 reais formam esse mesmo valor?
 
-[warm, clear voice, reading options slowly] A, 5. B, 23. C, 235. D, 350. E, 2350.
+[warm, clear voice, reading options slowly] A, 5. B, 23. C, 235. D, 350. E, 2.350.
 
 [warm, playful voice] A régua quebrou e agora começa no 5. O lápis vai do 7 ao 16. Quantos centímetros mede o lápis?
 
@@ -166,9 +166,9 @@
 
 [warm, clear voice, reading options slowly] A, 1, 3 e 2. B, 2, 3 e 1. C, 1, 1 e 2. D, 3, 2 e 1. E, 2, 4 e 3.
 
-[warm, playful voice] Três turmas juntaram 2986, 4007 e 1995 tampinhas. A meta da escola é 9000. Quantas tampinhas ainda faltam para a meta?
+[warm, playful voice] Três turmas juntaram 2.986, 4.007 e 1.995 tampinhas. A meta da escola é 9.000. Quantas tampinhas ainda faltam para a meta?
 
-[warm, clear voice, reading options slowly] A, 26. B, 19. C, 8988. D, 1012. E, 12.
+[warm, clear voice, reading options slowly] A, 26. B, 19. C, 8.988. D, 1.012. E, 12.
 
 [warm, playful voice] Debinha é a 6ª da frente para trás. Helena é a 4ª de trás para a frente. Entre as duas há 3 pessoas. Quantas pessoas há na fila?
 
@@ -192,7 +192,7 @@
 
 [warm, playful voice] Os algarismos de um número somam 10, e nenhum algarismo se repete. Qual é o maior número assim?
 
-[warm, clear voice, reading options slowly] A, 910. B, 7210. C, 4321. D, 43210. E, 9100.
+[warm, clear voice, reading options slowly] A, 910. B, 7.210. C, 4.321. D, 43.210. E, 9.100.
 
 [warm, playful voice] Na conta do quadro, a estrela e a lua são algarismos diferentes. Quanto vale a estrela mais a lua?
 

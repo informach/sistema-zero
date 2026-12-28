@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parents[5]
 CACHE = RAIZ / '.cache' / 'caderno-de-desafios'
+FONTES = RAIZ / 'docs/aulas-interativas-tecnico/matematica-olimpica/assets/fontes'
 FAIXAS = ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']
 
 
@@ -50,6 +51,35 @@ def miolo(im):
         x0, y0, x1, y1 = x0 + 5, y0 + 5, x1 - 5, y1 - 5
         limite = (x0, y0, x1, y1)
     return im.crop((max(limite[0], x0 - 6), max(limite[1], y0 - 6), min(limite[2], x1 + 6), min(limite[3], y1 + 6)))
+
+
+LETRAS = ''.join(
+    f"@font-face{{font-family:'{nome}';src:url({(FONTES / arquivo).as_uri()});font-weight:400 900}}"
+    for nome, arquivo in (('Nunito', 'Nunito.woff2'), ('Baloo 2', 'Baloo2.woff2'))
+)
+
+
+def desenhar(navegador, faixa):
+    """Os desenhos feitos para o papel (SVG) viram a foto da rodada."""
+    desenhos = sorted((CACHE / faixa).glob('*.svg'))
+    if not desenhos:
+        return
+    folha = CACHE / faixa / 'desenhos.html'
+    corpo = ''.join(f'<div id="{d.stem}">{d.read_text(encoding="utf-8")}</div>' for d in desenhos)
+    folha.write_text(
+        f'<!doctype html><meta charset="utf-8"><style>{LETRAS}body{{margin:20px;background:#fff}}'
+        f'div{{width:max-content;padding:8px}}svg{{display:block}}</style>{corpo}',
+        encoding='utf-8',
+    )
+    pagina = navegador.new_page(viewport={'width': 700, 'height': 900}, device_scale_factor=2)
+    pagina.goto(folha.as_uri())
+    # O SVG não diz a largura: cada um sai no tamanho em que foi desenhado.
+    pagina.evaluate("""async () => { for (const s of document.querySelectorAll('svg')) {
+      s.setAttribute('width', s.viewBox.baseVal.width); s.setAttribute('height', s.viewBox.baseVal.height) }
+      await document.fonts.ready }""")
+    for d in desenhos:
+        pagina.locator(f'[id="{d.stem}"]').screenshot(path=str(d.with_suffix('.png')))
+    pagina.close()
 
 
 def recortar(faixa):
@@ -114,6 +144,7 @@ def imprimir(faixas, livros=('atividades', 'resolucoes')):
     with sync_playwright() as p:
         navegador = p.chromium.launch(channel='chrome')
         for faixa in faixas:
+            desenhar(navegador, faixa)
             recortar(faixa)
             saida = RAIZ / 'docs/aulas-interativas' / faixa / 'matematica-olimpica/materiais'
             for livro in livros:

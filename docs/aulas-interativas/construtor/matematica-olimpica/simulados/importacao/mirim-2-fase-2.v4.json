@@ -289,30 +289,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
+                    "prompt": "A escola juntou 5.003 tampinhas e já levou 2.748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3745"
+                          "label": "3.745"
                         },
                         {
                           "id": "b",
-                          "label": "3255"
+                          "label": "3.255"
                         },
                         {
                           "id": "c",
-                          "label": "2256"
+                          "label": "2.256"
                         },
                         {
                           "id": "d",
-                          "label": "2255"
+                          "label": "2.255"
                         },
                         {
                           "id": "e",
-                          "label": "2355"
+                          "label": "2.355"
                         },
                         {
                           "id": "blank",
@@ -326,15 +326,15 @@
                         "blank": "Ficou em branco.",
                         "a": "Tirou o menor do maior em cada coluna. 3 menos 8 não dá: é preciso trocar.",
                         "b": "Fez as trocas pelos zeros, mas não tirou 1 do 5 do milhar.",
-                        "c": "Some sua resposta a 2748. O resultado passa do total por uma tampinha.",
+                        "c": "Some sua resposta a 2.748. O resultado passa do total por uma tampinha.",
                         "e": "Ao trocar uma centena por dez dezenas, você fica com nove centenas para subtrair."
                       },
-                      "explanation": "Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas, 1 centena por 10 dezenas e 1 dezena por 10 unidades: ficam 4 milhares, 9 centenas, 9 dezenas e 13 unidades. 13 − 8 = 5, 9 − 4 = 5, 9 − 7 = 2 e 4 − 2 = 2: 2255. Confira: 2255 + 2748 = 5003."
+                      "explanation": "Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas, 1 centena por 10 dezenas e 1 dezena por 10 unidades: ficam 4 milhares, 9 centenas, 9 dezenas e 13 unidades. 13 − 8 = 5, 9 − 4 = 5, 9 − 7 = 2 e 4 − 2 = 2: 2.255. Confira: 2.255 + 2.748 = 5.003."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "A conta armada",
-                      "description": "A conta armada com as casas do milhar, da centena, da dezena e da unidade: 5003 menos 2748. Embaixo do traço, quatro casas vazias com ponto de interrogação.",
+                      "description": "A conta armada com as casas do milhar, da centena, da dezena e da unidade: 5.003 menos 2.748. Embaixo do traço, quatro casas vazias com ponto de interrogação.",
                       "desenho": "co2-conta-armada",
                       "valores": {
                         "cima": "5003",
@@ -385,7 +385,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "1058"
+                          "label": "1.058"
                         },
                         {
                           "id": "blank",
@@ -402,7 +402,7 @@
                         "c": "Essa é a quantidade de cadeiras em 20 fileiras. Faltam três fileiras.",
                         "d": "Você contou 20 fileiras e mais uma. Faltam outras duas de 46 lugares."
                       },
-                      "explanation": "Separe as fileiras em 20 e 3. Em 20 fileiras: 20 vezes 46 dá 920. Em 3 fileiras: 3 vezes 46 dá 138. Juntando: 920 + 138 = 1058 cadeiras."
+                      "explanation": "Separe as fileiras em 20 e 3. Em 20 fileiras: 20 vezes 46 dá 920. Em 3 fileiras: 3 vezes 46 dá 138. Juntando: 920 + 138 = 1.058 cadeiras."
                     },
                     "figure": {
                       "kind": "explorador",
@@ -470,11 +470,11 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "b": "Dividiu 250 por 5: os números estão em unidades diferentes.",
-                        "c": "Contou 1 kg como 100 g. Um quilo tem 1000 gramas.",
-                        "d": "Pôs um zero a mais: 5 kg são 5000 g, não 50000 g.",
+                        "c": "Contou 1 kg como 100 g. Um quilo tem 1.000 gramas.",
+                        "d": "Pôs um zero a mais: 5 kg são 5.000 g, não 50.000 g.",
                         "e": "Quatro pacotes formam um quilo. A saca tem cinco quilos."
                       },
-                      "explanation": "Primeiro a mesma unidade: 5 kg são 5000 g. Em 1000 g cabem 4 pacotes de 250 g; em 5000 g cabem 5 vezes 4, que dá 20 pacotes."
+                      "explanation": "Primeiro a mesma unidade: 5 kg são 5.000 g. Em 1.000 g cabem 4 pacotes de 250 g; em 5.000 g cabem 5 vezes 4, que dá 20 pacotes."
                     },
                     "figure": {
                       "kind": "explorador",
