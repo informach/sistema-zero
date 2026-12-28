@@ -41,7 +41,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 7 | “Isso, logo a primeira:” | detalhe | A primeira lanterna ganha um contorno: facho curto, com o pote de pilhas fechado ao lado. | Helena `apontar-d` | outras lanternas | confirmar o aquecimento |
 | 8 | “a parte que percorre a fila funcionou;” | comparação | A regra se separa em duas partes: a seta circular ganha um visto, e a balança de decisão ganha um x. | Helena `apresentar` | fila | isolar a parte errada |
 | 9 | “conserta essa parte e anota” | detalhe | Os dois lados da balança trocam de lugar; embaixo da regra aparece a etiqueta: ideia do assistente, conferida pela equipe. | Helena `apresentar` | seta circular | corrigir e registrar |
-| 10 | “E por que vale testar até a última lanterna,” | superior | A fila inteira, parada, com as cinco lanternas apagadas. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste |
+| 10 | “E por que vale testar até a última lanterna, e não só as primeiras?” | superior | A fila inteira, parada, com as cinco lanternas apagadas. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste |
 | 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, três vasos em fila e o robô da rega parado no começo. | Helena `apresentar` | vasos | passar a vez |
 
 **Voz do Zappy:** “O computador sugeriu, então está certo, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

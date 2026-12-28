@@ -1,0 +1,168 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-13-2-0",
+      "id": "mata-13-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "tirar foto da folha e mandar no grupo.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-2-1",
+      "id": "mata-13-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "tirar foto da folha e mandar no grupo.",
+      "ate": "um documento compartilhado:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-2-2",
+      "id": "mata-13-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "numa foto ninguém consegue mudar o texto.",
+      "ate": "um documento compartilhado:"
+    },
+    {
+      "arte": "mata-13-2-3",
+      "id": "mata-13-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "um documento compartilhado:",
+      "ate": "quem edita, quem só vê e quem nem abre.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-2-4",
+      "id": "mata-13-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "quem edita, quem só vê e quem nem abre.",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-2-5",
+      "id": "mata-13-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Só para ver.",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "seca": true
+    },
+    {
+      "arte": "mata-13-2-6",
+      "id": "mata-13-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "ate": "Com sinal, libere a edição do mapa na Nuvem.",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-2-7",
+      "id": "mata-13-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Com sinal, libere a edição do mapa na Nuvem.",
+      "seca": true
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Deixa todo mundo mexer, assim fica mais rápido!",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Só para ver.",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Que permissão você daria para ela? Pense na resposta.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quem pode mexer",
+      "ilustracao": "mata-13-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Deixa todo mundo mexer, assim fica mais rápido!",
+      "tomada": "fala-0412822caee1f048cb5191f8"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

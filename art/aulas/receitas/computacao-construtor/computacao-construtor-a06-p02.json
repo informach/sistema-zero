@@ -1,0 +1,258 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-06-2-0",
+      "id": "mata-06-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "usar dois números para cada pixel.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-2-1",
+      "id": "mata-06-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "usar dois números para cada pixel.",
+      "ate": "zero zero, zero um, um zero e um um.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-2-2",
+      "id": "mata-06-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "zero zero, zero um, um zero e um um.",
+      "ate": "zero zero é branco, zero um é vermelho, um zero é azul e um um é amarelo.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-2-3",
+      "id": "mata-06-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "zero zero é branco, zero um é vermelho, um zero é azul e um um é amarelo.",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-2-4",
+      "id": "mata-06-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "E o recado dela chegou:",
+      "ate": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?"
+    },
+    {
+      "arte": "mata-06-2-5",
+      "id": "mata-06-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Amarelo e branco.",
+        "offset": 0.24
+      },
+      "ate": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?"
+    },
+    {
+      "arte": "mata-06-2-6",
+      "id": "mata-06-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-06-2-7",
+      "id": "mata-06-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-06-2-3",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "zero zero é branco, zero um é vermelho, um zero é azul e um um é amarelo.",
+      "ate": {
+        "fala": "Amarelo e branco.",
+        "offset": 0.24
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Eu queria um pixel colorido, que nem eu!",
+      "pose": "bracos-abertos",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "diga as duas cores, na ordem.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dois números para cada cor",
+      "ilustracao": "mata-06-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu queria um pixel colorido, que nem eu!",
+      "tomada": "fala-bdca58b526a1f1030a700bdd"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "5202d3f7fb759c6fb5e9797d146d02c4cd6eb62bd12813029fb0c982730ee41b",
+    "tempos": [
+      [
+        7.71,
+        7.71
+      ],
+      [
+        8.118,
+        7.76
+      ],
+      [
+        8.22,
+        7.85
+      ],
+      [
+        8.52,
+        7.91
+      ],
+      [
+        8.69,
+        8.02
+      ],
+      [
+        8.72,
+        8.42
+      ],
+      [
+        8.93,
+        8.88
+      ],
+      [
+        9.44,
+        9.44
+      ],
+      [
+        51.02,
+        51.02
+      ],
+      [
+        51.52,
+        51.58
+      ],
+      [
+        51.7,
+        51.95
+      ],
+      [
+        51.71,
+        52.36
+      ],
+      [
+        51.85,
+        52.61
+      ],
+      [
+        51.89,
+        52.91
+      ],
+      [
+        53.43,
+        53.43
+      ]
+    ]
+  }
+}

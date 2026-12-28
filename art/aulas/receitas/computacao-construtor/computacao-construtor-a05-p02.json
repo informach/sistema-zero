@@ -1,0 +1,193 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-05-2-0",
+      "id": "mata-05-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "se a luz está forte, troca as pilhas; se está fraca, deixa.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-05-2-1",
+      "id": "mata-05-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "se a luz está forte, troca as pilhas; se está fraca, deixa.",
+      "ate": "Ela seguiu a regra, lanterna por lanterna.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-05-2-2",
+      "id": "mata-05-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Ela seguiu a regra, lanterna por lanterna.",
+      "ate": "conserta essa parte e anota",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-05-2-3",
+      "id": "mata-05-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Isso, logo a primeira:",
+        "offset": 0.24
+      },
+      "ate": "conserta essa parte e anota"
+    },
+    {
+      "arte": "mata-05-2-4",
+      "id": "mata-05-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a parte que percorre a fila funcionou;",
+      "ate": "conserta essa parte e anota"
+    },
+    {
+      "arte": "mata-05-2-5",
+      "id": "mata-05-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "conserta essa parte e anota",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-05-2-6",
+      "id": "mata-05-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-05-2-2",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela seguiu a regra, lanterna por lanterna.",
+      "ate": {
+        "fala": "Isso, logo a primeira:",
+        "offset": 0.24
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "O computador sugeriu, então está certo, né?",
+      "pose": "cara-surpresa",
+      "segundos": 1.66
+    },
+    {
+      "ator": "helena",
+      "em": "palpite a gente testa.",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "conserta essa parte e anota",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "pose": "bracos-abertos",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "aponte a primeira lanterna em que a regra errou.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "E por que vale testar até a última lanterna, e não só as primeiras?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A sugestão do assistente",
+      "ilustracao": "mata-05-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "O computador sugeriu, então está certo, né?",
+      "tomada": "fala-47e791303e1ade5302e41992"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}
