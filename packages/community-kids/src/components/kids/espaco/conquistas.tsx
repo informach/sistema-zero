@@ -12,7 +12,7 @@ import {
   Recado,
   tinta,
 } from '@sistemazero/member-shell/components/kids'
-import { ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { trackInitials } from '@/lib/band-tracks'
@@ -48,7 +48,17 @@ export function AcabouDeGanhar({ medalhas, comDias }: { medalhas: Medalhas; comD
       id="acabou-de-ganhar"
       titulo="Acabou de ganhar"
       ouvir={frases(faixa, 'Acabou de ganhar', ...ganhas.slice(0, 3).map(({ nome }) => nome))}
-      ver={{ href: '/perfil/conquistas', nome: 'Ver todas' }}
+      lado={
+        <Botao
+          como={Link}
+          href="/perfil/conquistas"
+          prefetch={false}
+          papel="outro"
+          icone={ArrowRight}
+        >
+          Ver todas
+        </Botao>
+      }
     >
       <Grade colunas={3} className="[&>:nth-child(n+3)]:max-xl:hidden">
         {ganhas.slice(0, 3).map(({ slug, icone, cor, nome, frase }) => (

@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-construtor-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "educacao-financeira-construtor-intermediario",
     "title": "Educação financeira · Construtor · Intermediário",
-    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "description": "44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.",
     "curriculumFramework": null,
     "learner": {
       "title": "O Caixa do Clube",
@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Compras na feira",
+        "title": "Laboratório 1 · Compras na feira",
         "description": "Comparar o total das compras, com frete e desconto, e conferir um pagamento por Pix.",
         "objectives": [
           {
@@ -107,9 +107,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "A equipe precisa de 3 caixas de sementes. Ponha 3 caixas e compare os dois carrinhos.",
-                    "hints": [
-                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                    ],
+                    "hints": ["Some o frete ao preço de cada carrinho. Compare os totais."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -117,7 +115,7 @@
                       "band": "construtor",
                       "title": "Três caixas",
                       "goal": "A equipe precisa de 3 caixas de sementes. Ponha 3 caixas e compare os dois carrinhos.",
-                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                      "help": "Some o frete ao preço de cada carrinho. Compare os totais.",
                       "apps": ["Mercado", "Calculadora"],
                       "model": "desktop",
                       "data": [],
@@ -262,9 +260,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Os dois carrinhos têm o mesmo kit de jardim. Um dá cupom e o outro tem frete menor. Descubra a diferença entre os totais.",
-                    "hints": [
-                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                    ],
+                    "hints": ["Some o frete ao preço e tire o desconto onde houver cupom."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -272,7 +268,7 @@
                       "band": "construtor",
                       "title": "O cupom e o frete",
                       "goal": "Os dois carrinhos têm o mesmo kit de jardim. Um dá cupom e o outro tem frete menor. Descubra a diferença entre os totais.",
-                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                      "help": "Some o frete ao preço e tire o desconto onde houver cupom.",
                       "apps": ["Mercado", "Calculadora"],
                       "model": "desktop",
                       "data": [],
@@ -295,7 +291,7 @@
                           "title": "Ver o total de A",
                           "app": "Mercado",
                           "say": "Toque no carrinho A para ver o total.",
-                          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                          "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
                           "done": [
                             {
                               "key": "somou:0"
@@ -306,7 +302,7 @@
                           "title": "Ver o total de B",
                           "app": "Mercado",
                           "say": "Agora toque no carrinho B e compare os dois totais.",
-                          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                          "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
                           "done": [
                             {
                               "key": "somou:0"
@@ -593,9 +589,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · A meta da equipe",
+        "title": "Laboratório 2 · A meta da equipe",
         "description": "Guardar um pouco por semana, planejar um gasto e ver os juros crescerem.",
         "objectives": [
           {
@@ -1053,9 +1049,9 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "ct.lab.2.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Acompanhe o mercado",
+        "title": "Laboratório 3 · Acompanhe o mercado",
         "description": "Ler taxas no jornal e acompanhar a compra e a venda de uma ação de treino.",
         "objectives": [
           {

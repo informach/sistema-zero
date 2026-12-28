@@ -192,7 +192,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // A confirmação faz um POST explícito para o Família. Restrito às duas páginas de acesso.
   if (
     !ctx.isPrerendered &&
-    process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' &&
+    (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+      process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
     /^\/kids\/(vilao-em-aliado|como-ajudar-seu-filho-autista-nas-frustracoes)\/obrigado\/?$/.test(
       ctx.url.pathname,
     ) &&
@@ -220,6 +221,14 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     } catch (err) {
       captureError(err)
     }
+  }
+  // Os CTAs comerciais podem incluir a indicação do cookie deste navegador.
+  if (
+    method === 'GET' &&
+    (ctx.url.searchParams.has('indicacao') ||
+      ctx.request.headers.get('cookie')?.includes(ORIGIN_COOKIE + '='))
+  ) {
+    res.headers.set('cache-control', 'private, no-store')
   }
   // API nunca é cacheável — default p/ handlers que não setam o próprio header
   // (alguns setam no-store explicitamente; nenhum quer cache compartilhado).

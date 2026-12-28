@@ -60,7 +60,11 @@ export function AltoDaPagina({
   )
   return (
     <Cabecalho
-      className={tituloDeCurso && `kz-curso--${tituloDeCurso}`}
+      className={
+        saudacao !== undefined
+          ? 'kz-cabecalho--saudacao'
+          : tituloDeCurso && `kz-curso--${tituloDeCurso}`
+      }
       titulo={titulo}
       frase={frase}
       ouvir={fala}

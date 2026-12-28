@@ -1,6 +1,6 @@
 # O computador das atividades: guia de quem escreve missões
 
-O computador das atividades é uma mecânica só (`simulador`) com quinze programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
+O computador das atividades é uma mecânica só (`simulador`) com dezesseis programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
 
 A proposta visual está em `docs/propostas/computador-das-atividades-2026-12-28/`. O funcionamento por dentro está em `packages/member-shell/CLAUDE.md` e `packages/core/CLAUDE.md`.
 
@@ -28,6 +28,7 @@ node packages/member-shell/playground/computador-medir.mjs 390x844     # procura
 - O `fim` conta o que se aprendeu, com os números da rodada.
 - Sem travessão, sem "pais", sem "fictício" na fala (dizer "de treino" quando for preciso).
 - Texto da Faísca é para ouvir: até duas frases, sem depender de ler. No Explorador, uma ação por vez.
+- Na Faísca e no Explorador, o título do passo começa com o verbo ("Guardar o desenho"): a tela monta com ele o convite da mesa, "Vamos guardar o desenho. Toque na Caixa.".
 - Tudo acontece na tela. A pessoa faz sozinha, sem papel e sem adulto.
 - Pergunta com número tem `conta`: o validador refaz a conta pelos dados da missão.
 - As três rodadas de um nível sobem um degrau cada, e o nível seguinte não repete a mesma conta com outros números.
@@ -39,17 +40,38 @@ node packages/member-shell/playground/computador-medir.mjs 390x844     # procura
 | Campo | O que é |
 | --- | --- |
 | `nome`, `fala`, `dica`, `fim` | Título, pedido inteiro, dica geral e o que se aprendeu. Até 220 letras. |
-| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira. |
+| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira, Digitação. |
 | `arquivos`, `paginas` | O que já está no computador e no acervo da busca (`arquivo()`, `pasta()`, `pagina()`, `dados()`). |
 | `painel` | O que o Laboratório, o Banco, o Mercado, o Jornal, a Planilha, os Slides ou os Investimentos mostram. |
 | `palavras`, `nomes` | Faísca e Explorador: buscas e nomes de arquivo prontos para tocar. |
+| `semInternet` | A missão já começa sem internet. No Explorador, os Ajustes ganham a chave para ligar. |
 | `desenho`, `escrever`, `slides`, `recado` | O que cada editor pede. |
 | `passos` | `[título até 40, programa ou '', fala, dica, feito]`. `feito` junta chaves com ` + `; `chave=valor` pede um valor. |
 | `faz` | O caminho que resolve, ação por ação: `'copiar mapa'`, `'colar pc'`. |
 | `confere` | `[chave, valor ou valores, dica, enganos]`. A primeira que falta dá o recado. |
-| `perguntas` | `{texto, opcoes, certa, dica, enganos, conta}`. `dentro: true` = responde no próprio desenho; `desenhos` = respostas por figura. |
+| `perguntas` | `{texto, opcoes, certa, dica, enganos, conta}`. `dentro: true` = responde no próprio desenho, na loja ou na página (sem painel, as páginas do Navegador aparecem lado a lado, uma por resposta); `desenhos` = respostas por figura. |
 
 O passo de responder é `['Responder', '', '…', dica, 'respondeu']`. As respostas das perguntas entram sozinhas no fim de `faz`.
+
+Para conferir um nome que a criança escreve, use `~`: `nome:<arquivo>` com `~passarinho|ave` aceita qualquer nome que tenha uma dessas palavras, mesmo com uma letra trocada. Para o desenho, `folha()` escreve a figura linha por linha e `pintar()` monta os toques do começo até ela.
+
+### Digitação
+
+O menu Programas oferece treino livre, sem registrar ações na missão aberta. O histórico de treino guarda no navegador os resultados por perfil e faixa. A conferência da atividade independe desse histórico.
+
+Para pedir uma rodada específica em uma aula ou biblioteca, inclua Digitação em `apps` e preencha `digitacao` (campo `typing` da configuração). Os níveis 1 a 4 são Básico, Intermediário, Avançado e Desafio final. Cada nível tem três rodadas. O texto vem de [treinos](../../../packages/core/src/activity-games/explorador/simulador/digitacao.ts) pela faixa, nível e rodada.
+
+Exemplo de campos para o Construtor
+
+```ts
+apps: 'Digitação',
+digitacao: { level: 1, round: 1 },
+passos: [['Digitar a frase', 'Digitação', 'Digite a frase da horta.', 'Observe o dedo indicado.', 'digitou']],
+faz: ['digitar fui ver a horta'],
+confere: [['digitou', 'sim', 'Complete a frase e volte à atividade.']],
+```
+
+Ao voltar à atividade, o programa envia uma ação `digitar` com a frase concluída. O motor compara o texto exato da rodada e registra `digitou=sim`. Erros, ritmo e teclas individuais ficam fora da tentativa.
 
 ### Ações (`faz`)
 
@@ -57,7 +79,7 @@ Arquivos: `abrir id`, `copiar id`, `recortar id`, `colar pasta`, `trocar pasta`,
 
 Navegador: `busca texto`, `pagina id`, `citar id`, `favorito id`, `baixar id`. Ajustes: `net off`, `saida Caixas`. Mensagens: `anexo id`, `enviar recado`.
 
-Editores: `rascunho:Texto …`, `nome Texto|nome`, `formato forte`, `bloco i`, `quadro:<n> i`, `traco HHc` (linha e coluna em um dígito cada, depois a cor), `salvar:<pasta> tipo|nome|conteúdo` (slides separados por `~`), `apresentar conteúdo`.
+Editores: `rascunho:Texto …`, `nome Texto|nome`, `formato forte`, `bloco i`, `quadro:<n> i`, `traco HHc` (a posição do quadradinho, linha × lado + coluna, em dois dígitos hexadecimais; depois a cor, com 0 para apagar), `salvar:<pasta> tipo|nome|conteúdo` (slides separados por `~`), `apresentar conteúdo`.
 
 Programas de conta: `lado n`, `altura n`, `teste sim`, `planta i`, `marca i`, `moeda n`, `nota i`, `voto i`, `porcento sim`, `linha i`, `produto i`, `quantidade n`, `contato i`, `pago n`, `pix n`, `outroPix`, `periodos n`, `mes i`, `cel:<linha> n`, `grafico 1`, `ordem sim`, `filtro sim`, `soma sim`, `media sim`, `campo:<id> resposta`.
 
@@ -90,4 +112,4 @@ Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fe
 
 ## Publicar
 
-O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Mudou o texto ou a regra de uma missão já publicada? Suba `VERSAO_DO_CONTEUDO` em [bibliotecas.ts](bibliotecas.ts), senão o Admin entende que nada mudou.
+O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Confira a prévia de cada missão alterada. O Admin compara o conteúdo mesmo com a mesma versão. Preserve a chave para manter o progresso e publique apenas as revisões esperadas.

@@ -26,7 +26,7 @@ import {
   Thermometer,
   UserRound,
 } from 'lucide-react'
-import { FiguraPlano } from '../activity-library/games/plano-pecas'
+import { rostoDaFamilia } from '../activity-library/rostos-da-familia'
 import { Desenho, desde, Ladrilho } from '../kids'
 import { escrito, Janela, reais, type Tela } from './comum'
 import { Figura, Figuras } from './figura'
@@ -188,7 +188,9 @@ function Clima({ tela, p }: { tela: Tela; p: PainelDe<'clima'> }) {
               figura={
                 <>
                   <Figura nome={d.tempo ?? 'sol'} rotulo={d.nome} />
-                  {d.max === undefined ? null : <TermometroDoPc valor={d.max} min={0} max={42} />}
+                  {d.max === undefined ? null : (
+                    <TermometroDoPc valor={d.max} min={0} max={42} rotulo={graus(d.max)} />
+                  )}
                 </>
               }
             />
@@ -238,7 +240,9 @@ function Clima({ tela, p }: { tela: Tela; p: PainelDe<'clima'> }) {
             <div className="kz-saidas-do-pc" aria-live="polite">
               <SaidaDoPc nome="Mais baixa" valor={graus(dia.min)} />
               <SaidaDoPc nome="Mais alta" valor={graus(dia.max)} cor="laranja" />
-              <SaidaDoPc nome="Variação" valor={graus(dia.max - dia.min)} cor="verde" />
+              {desde(faixa, 'construtor') ? (
+                <SaidaDoPc nome="Variação" valor={graus(dia.max - dia.min)} cor="verde" />
+              ) : null}
               {p.media ? (
                 <SaidaDoPc nome="Média" valor={graus((dia.min + dia.max) / 2)} cor="roxo" />
               ) : null}
@@ -258,8 +262,6 @@ function Clima({ tela, p }: { tela: Tela; p: PainelDe<'clima'> }) {
 }
 
 /* ══ votos ══ */
-const TURMA: Record<string, 'leo' | 'lia'> = { Dedé: 'leo', Debinha: 'lia' }
-
 function Votos({ tela, p }: { tela: Tela; p: PainelDe<'votos'> }) {
   const { s, faixa, act } = tela
   const registrados = Number(s.values.total || 0)
@@ -267,19 +269,20 @@ function Votos({ tela, p }: { tela: Tela; p: PainelDe<'votos'> }) {
   const total = votos.reduce((t, n) => t + n, 0)
   const vez = p.fila[registrados]
   const quer = vez && p.opcoes[vez.opcao]
+  const rosto = rostoDaFamilia(vez?.quem ?? '')
   if (p.modo === 'figuras') {
     const { peca } = perguntaDeDentro(tela)
     return (
       <Janela tela={tela}>
         {vez && quer ? (
           <p className="kz-vez-do-voto" aria-live="polite">
-            {vez.quem && TURMA[vez.quem] ? (
-              <FiguraPlano icon={TURMA[vez.quem] as 'leo'} size={74} />
+            {rosto ? (
+              <img src={rosto} alt="" width={74} height={74} />
             ) : (
               <Ladrilho icone={UserRound} cor="noite" />
             )}
             <b className="kz-nome">
-              {vez.quem ? `${vez.quem} quer` : 'Este voto é de'}
+              {vez.quem ? `${vez.quem} quer` : 'Mais um amigo quer'}
               <span className="kz-so-leitor"> {quer.nome}</span>
             </b>
             <Figura nome={quer.art ?? 'maca'} />

@@ -1,5 +1,6 @@
 import type { DesenhoDaEtapa } from './etapa-com-mapa'
 import { MAPAS, type MapaDesenhado } from './mapas'
+import { moduloDeComputacao } from './mapas/modulo-de-computacao'
 
 export type Desenho = { desenho: MapaDesenhado; cena?: string }
 
@@ -10,7 +11,9 @@ export function lerDesenho({ faixa, materia, nivel }: DesenhoDaEtapa): Promise<D
   const chave = [faixa, materia, nivel].join('/')
   const atual = desenhos.get(chave)
   if (atual) return atual
-  const pedido = MAPAS[faixa][materia]().then(async ({ default: niveis }) => {
+  const carregar = MAPAS[faixa][materia]
+  const modulo = materia === 'computacao' ? moduloDeComputacao(faixa, carregar) : carregar()
+  const pedido = modulo.then(async ({ default: niveis }) => {
     const desenho = niveis[nivel]
     if (!desenho.cena) return { desenho }
     const resposta = await fetch(`/mapas/${desenho.cena}.svg`)

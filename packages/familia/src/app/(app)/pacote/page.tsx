@@ -100,10 +100,12 @@ export default async function PackageLockPage({
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
   // O catálogo Kids também contém cursos para adultos. Ofereça apenas a compra
   // vinculada a este curso e confirme produto e prazo na oferta vigente.
-  const staging = process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
-  const entry = parentCourse && staging ? entradaCurso(parentCourse.courseSlug) : null
+  const entradaAtiva =
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
+  const entry = parentCourse && entradaAtiva ? entradaCurso(parentCourse.courseSlug) : null
   const standalone =
-    parentCourse && (!staging || entry) && standaloneFamilyCourse(parentCourse.courseSlug)
+    parentCourse && (!entradaAtiva || entry) && standaloneFamilyCourse(parentCourse.courseSlug)
   const resolved =
     standalone && parentCourse?.salesOfferRef
       ? await getSaleOfferReadonly(parentCourse.salesOfferRef, 'kids').catch(() => null)

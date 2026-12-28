@@ -25,6 +25,8 @@ function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean
 
 export interface CourseAccess {
   familyProofUntil?: number
+  /** Informação comercial adicional. Nunca autoriza a leitura. */
+  familyCatalogEndsAt?: string
   accessReason?: CourseAccessReason
   course: Course
   entitlement: EntitlementAggregate
@@ -200,9 +202,26 @@ export class CheckAccessService {
     }
     if (!entitlement)
       return this.requireRecordedCohortSeat(userId, course, learnerId ?? userId, scope)
-    const active = await this.entitlements.listActiveByUser(userId, this.clock())
+    // A validade da compra não representa toda a cobertura quando a conta também
+    // assina. Leia em paralelo, somente para a grade. Uma falha não trava o avulso.
+    const [active, coverage] = await Promise.all([
+      this.entitlements.listActiveByUser(userId, this.clock()),
+      parentsCourse &&
+      familyAdultSession(session) &&
+      course.status === 'published' &&
+      course.modality === 'recorded' &&
+      scope === 'course' &&
+      this.familyCourseAccess
+        ? this.displayCoverage(userId)
+        : null,
+    ])
     if (parentsCourse)
       return {
+        ...(coverage &&
+        coverage.validUntil > this.clock().getTime() &&
+        coverage.endsAt > this.clock().getTime()
+          ? { familyCatalogEndsAt: new Date(coverage.endsAt).toISOString() }
+          : {}),
         course,
         entitlement,
         accessReason: parentsCourseAccessReason(course.slug, active, this.clock()),
@@ -219,6 +238,22 @@ export class CheckAccessService {
     }
     // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
     return { course, entitlement, accessReason: directAccess ?? 'journey' }
+  }
+
+  private async displayCoverage(userId: string) {
+    let timeout: ReturnType<typeof setTimeout> | undefined
+    try {
+      return await Promise.race([
+        this.familyCourseAccess?.(userId),
+        new Promise<null>((resolve) => {
+          timeout = setTimeout(() => resolve(null), 650)
+        }),
+      ])
+    } catch {
+      return null
+    } finally {
+      clearTimeout(timeout)
+    }
   }
 
   private async familyCourse(

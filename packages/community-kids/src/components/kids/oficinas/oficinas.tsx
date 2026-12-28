@@ -36,6 +36,7 @@ import {
   Play,
   Users,
   Video,
+  VideoOff,
   X,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -308,16 +309,13 @@ function EstadoDoEncontro({
   // A Faísca lê o dia ao lado do calendário: só a sala aberta ganha selo.
   if (faixa === 'faisca' && !abriu(encontro)) return null
   const mudou = encontro.rescheduled && ADIANTE.has(encontro.state)
+  // A agenda só informa se o vídeo foi publicado. O encontro pode ter terminado sem gravação.
   const semVideo = encontro.state === 'ended' && !encontro.recordingPublished
   return (
     <span className={proximo ? 'kz-linha' : 'contents'}>
       {encontro.state === 'ended' && encontro.recordingPublished ? null : (
-        <Selo
-          className="kz-oficina-estado"
-          tipo={semVideo ? 'lembrete' : tipo}
-          icone={semVideo ? Clock : icone}
-        >
-          {semVideo ? 'A gravação está chegando' : nome}
+        <Selo className="kz-oficina-estado" tipo={tipo} icone={semVideo ? VideoOff : icone}>
+          {semVideo ? 'Sem gravação publicada' : nome}
         </Selo>
       )}
       {mudou ? <Selo tipo="novo">Data nova</Selo> : null}
@@ -440,7 +438,9 @@ function EmLinhas({
                 frase={
                   item.state === 'expired'
                     ? `${item.day}. O prazo terminou em ${item.until}.`
-                    : `${item.day}. ${item.deadline ?? `Dá para rever até ${item.until}`}.`
+                    : !item.recordingPublished
+                      ? `${item.day}. Dá para continuar até ${item.until}.`
+                      : `${item.day}. ${item.deadline ?? `Dá para rever até ${item.until}`}.`
                 }
                 lado={
                   <>

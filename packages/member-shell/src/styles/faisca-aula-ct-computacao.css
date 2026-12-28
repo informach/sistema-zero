@@ -52,7 +52,7 @@
   transition:
     transform 0.16s,
     background 0.18s;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .mt-estacao button svg {
   flex: none;
@@ -126,8 +126,8 @@
   padding: 9px 12px;
   border-radius: 14px;
   background: #ffffffeb;
-  overflow-wrap: anywhere;
-  min-width: 0;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 .mt-fita svg,
 .mt-resumo svg {

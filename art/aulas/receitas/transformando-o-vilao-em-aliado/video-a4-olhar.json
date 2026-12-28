@@ -1,0 +1,2012 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "debinha-crianca",
+      "x": 1382,
+      "y": 116,
+      "escala": 2.06,
+      "de": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "retornos": []
+    },
+    {
+      "id": "julio",
+      "x": 488,
+      "y": 60,
+      "escala": 2.21,
+      "de": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 488,
+          "y": 60,
+          "escala": 2.21,
+          "de": {
+            "fala": "Se fosse aí na sua casa, o que você diria? Pensa numa pergunta que ajude o Dedé a descobrir onde se atrapalhou.",
+            "offset": -0.2,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+            "offset": 1.33,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1353,
+      "y": 122,
+      "escala": 2.11,
+      "de": {
+        "fala": "Se fosse aí na sua casa, o que você diria? Pensa numa pergunta que ajude o Dedé a descobrir onde se atrapalhou.",
+        "offset": -0.2,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "retornos": []
+    },
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+            "offset": -0.08,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+            "offset": -2.45,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+            "offset": -0.09,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Se fosse aí na sua casa, o que você diria? Pensa numa pergunta que ajude o Dedé a descobrir onde se atrapalhou.",
+            "offset": -0.2,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+            "offset": -0.17,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Reparou na pergunta do Júlio? Até onde ele foi do jeito que você queria? O pai nem precisou saber programar. Deu tempo pro Dedé olhar, descobrir o que tinha acontecido e tentar de novo. E se, nessa hora, seu filho perder o interesse ou pedir pra você fazer por ele? É o que a gente vai ver na próxima aula.",
+            "offset": 2.4,
+            "fim": true
+          }
+        }
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "toalha",
+      "arte": "aliado-toalha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "piso-1",
+      "arte": "aliado-piso-1",
+      "x": 153,
+      "y": 274,
+      "escala": 1,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-2",
+      "arte": "aliado-piso-2",
+      "x": 481,
+      "y": 274,
+      "escala": 1,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-3",
+      "arte": "aliado-piso-3",
+      "x": 809,
+      "y": 274,
+      "escala": 1,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-4",
+      "arte": "aliado-piso-4",
+      "x": 1137,
+      "y": 274,
+      "escala": 1,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-5",
+      "arte": "aliado-piso-5",
+      "x": 1465,
+      "y": 274,
+      "escala": 1,
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "quantas-setas",
+      "arte": "aliado-quantas-setas",
+      "x": 403,
+      "y": 108,
+      "escala": 1,
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 0.83,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "robot-conta",
+      "arte": "aliado-robot-conta",
+      "x": 354,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 0.83,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 10.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "robot-total",
+      "arte": "aliado-robot-total",
+      "x": 333,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 10.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-pia",
+      "arte": "aliado-brinca-pia",
+      "x": 1476,
+      "y": 290,
+      "escala": 0.96,
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-pia-r",
+      "arte": "aliado-brinca-pia",
+      "x": 1530,
+      "y": 345,
+      "escala": 0.61,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+            "offset": 8.08,
+            "fim": false
+          },
+          "x": 1595,
+          "y": 345,
+          "duracao": 0.36,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "seta-dir-acesa",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 550,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 5.21,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 6.0,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita",
+      "arte": "aliado-seta-dir-feita",
+      "x": 550,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 6.0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa-r",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 766,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 6.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 7.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita-r",
+      "arte": "aliado-seta-dir-feita",
+      "x": 766,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 7.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa-r-r",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 982,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 7.45,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.24,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita-r-r",
+      "arte": "aliado-seta-dir-feita",
+      "x": 982,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.24,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa-r-r-r",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 1198,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.51,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 9.3,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita-r-r-r",
+      "arte": "aliado-seta-dir-feita",
+      "x": 1198,
+      "y": 738,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 9.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo",
+      "arte": "aliado-brinca-robo",
+      "x": 164,
+      "y": 292,
+      "escala": 0.94,
+      "ate": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+            "offset": 5.28,
+            "fim": false
+          },
+          "x": 492,
+          "y": 292,
+          "duracao": 0.58,
+          "arco": 86
+        },
+        {
+          "em": {
+            "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+            "offset": 6.32,
+            "fim": false
+          },
+          "x": 820,
+          "y": 292,
+          "duracao": 0.58,
+          "arco": 86
+        },
+        {
+          "em": {
+            "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+            "offset": 7.52,
+            "fim": false
+          },
+          "x": 1148,
+          "y": 292,
+          "duracao": 0.58,
+          "arco": 86
+        }
+      ]
+    },
+    {
+      "id": "brinca-robo-r",
+      "arte": "aliado-brinca-robo",
+      "x": 1195,
+      "y": 337,
+      "escala": 0.61,
+      "de": {
+        "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+        "offset": 8.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+            "offset": 8.58,
+            "fim": false
+          },
+          "x": 1459,
+          "y": 337,
+          "duracao": 0.58,
+          "arco": 86
+        }
+      ]
+    },
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "bancada",
+      "arte": "aliado-bancada",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "brinca-robo-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 444,
+      "y": 723,
+      "escala": 0.75,
+      "de": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-espuma",
+      "arte": "aliado-brinca-espuma",
+      "x": 1189,
+      "y": 721,
+      "escala": 0.79,
+      "de": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Ah, não! Agora lava!",
+            "offset": 0.84,
+            "fim": false
+          },
+          "x": 706,
+          "y": 721,
+          "duracao": 0.89,
+          "arco": 16
+        }
+      ]
+    },
+    {
+      "id": "conversa-cap9",
+      "arte": "aliado-conversa-cap9",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -2.38,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "planejou-pia",
+      "arte": "aliado-planejou-pia",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Enquanto a Debinha escolhia as setas, ela precisou imaginar onde o robô ia parar. Isso é planejar. Quando o pai andou, ela pôde comparar o que tinha imaginado com o que aconteceu. E se sair diferente? É bem nessa hora que a gente fica com vontade de dar a resposta. Olha o que o Júlio fez.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando o pai andou",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "comparou-pia",
+      "arte": "aliado-comparou-pia",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quando o pai andou",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se sair diferente",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "conversa-cap10",
+      "arte": "aliado-conversa-cap10",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+        "offset": -2.45,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "robo-copo",
+      "arte": "aliado-robo-copo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "missao-copo",
+      "arte": "aliado-missao-copo",
+      "x": 546,
+      "y": 75,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 7.39,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "missao-borda",
+      "arte": "aliado-missao-borda",
+      "x": 595,
+      "y": 75,
+      "escala": 1,
+      "de": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 7.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se fosse aí na sua casa, o que você diria? Pensa numa pergunta que ajude o Dedé a descobrir onde se atrapalhou.",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "missao-pista",
+      "arte": "aliado-missao-pista",
+      "x": 382,
+      "y": 75,
+      "escala": 1,
+      "de": {
+        "fala": "Se fosse aí na sua casa, o que você diria? Pensa numa pergunta que ajude o Dedé a descobrir onde se atrapalhou.",
+        "offset": 0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo-r-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 500,
+      "y": 488,
+      "escala": 0.78,
+      "de": {
+        "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+            "offset": 0.78,
+            "fim": false
+          },
+          "x": 500,
+          "y": 218,
+          "duracao": 0.65,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+            "offset": 6.81,
+            "fim": false
+          },
+          "x": 432,
+          "y": 218,
+          "duracao": 0.36,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+            "offset": 7.17,
+            "fim": false
+          },
+          "x": 500,
+          "y": 218,
+          "duracao": 0.32,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "impacto",
+      "arte": "aliado-impacto",
+      "x": 342,
+      "y": 202,
+      "escala": 1,
+      "de": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 7.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 8.36,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-cima",
+      "arte": "aliado-seta-cima",
+      "x": 548,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Essas são as quatro",
+        "offset": 0.32,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-esq",
+      "arte": "aliado-seta-esq",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Essas são as quatro",
+        "offset": 0.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 4.05,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir",
+      "arte": "aliado-seta-dir",
+      "x": 980,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Essas são as quatro",
+        "offset": 1.16,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-baixo",
+      "arte": "aliado-seta-baixo",
+      "x": 1196,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Essas são as quatro",
+        "offset": 1.58,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-cima-acesa",
+      "arte": "aliado-seta-cima-acesa",
+      "x": 548,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 1.59,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-cima-feita",
+      "arte": "aliado-seta-cima-feita",
+      "x": 548,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 1.59,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-esq-acesa",
+      "arte": "aliado-seta-esq-acesa",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 4.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 7.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-esq-bateu",
+      "arte": "aliado-seta-esq-bateu",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+        "offset": 7.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "sala-r",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se fosse aí na sua casa, o que você diria? Pensa numa pergunta que ajude o Dedé a descobrir onde se atrapalhou.",
+        "offset": -0.2,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "bancada-r",
+      "arte": "aliado-bancada",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa-copo",
+      "arte": "aliado-mesa-copo",
+      "x": 714,
+      "y": 714,
+      "escala": 0.748,
+      "de": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "robo-copo-r",
+      "arte": "aliado-robo-copo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "missao-borda-r",
+      "arte": "aliado-missao-borda",
+      "x": 595,
+      "y": 75,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 3.88,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "missao-teste",
+      "arte": "aliado-missao-teste",
+      "x": 634,
+      "y": 75,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 3.88,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 7.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "missao-feita",
+      "arte": "aliado-missao-feita",
+      "x": 634,
+      "y": 75,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 7.45,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "parabens",
+      "arte": "aliado-parabens",
+      "x": 1498,
+      "y": 444,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 7.45,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo-r-r-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 500,
+      "y": 218,
+      "escala": 0.78,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 4.43,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-esq-bateu-r",
+      "arte": "aliado-seta-esq-bateu",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 3.88,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-cima-r",
+      "arte": "aliado-seta-cima",
+      "x": 548,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 5.13,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-cima-acesa-r",
+      "arte": "aliado-seta-cima-acesa",
+      "x": 548,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 5.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 5.65,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-cima-feita-r",
+      "arte": "aliado-seta-cima-feita",
+      "x": 548,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 5.65,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-r",
+      "arte": "aliado-seta-dir",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 3.88,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 5.72,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa-r-r-r-r",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 5.72,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.24,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita-r-r-r-r",
+      "arte": "aliado-seta-dir-feita",
+      "x": 764,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.24,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-r-r",
+      "arte": "aliado-seta-dir",
+      "x": 980,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa-r-r-r-r-r",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 980,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.83,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita-r-r-r-r-r",
+      "arte": "aliado-seta-dir-feita",
+      "x": 980,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.83,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-baixo-r",
+      "arte": "aliado-seta-baixo",
+      "x": 1196,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 1.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.9,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-baixo-acesa",
+      "arte": "aliado-seta-baixo-acesa",
+      "x": 1196,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.9,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 7.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-baixo-feita",
+      "arte": "aliado-seta-baixo-feita",
+      "x": 1196,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 7.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo-r-r-r-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 500,
+      "y": 488,
+      "escala": 0.78,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 4.43,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.83,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+            "offset": 5.15,
+            "fim": false
+          },
+          "x": 500,
+          "y": 218,
+          "duracao": 0.45,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+            "offset": 5.74,
+            "fim": false
+          },
+          "x": 843,
+          "y": 218,
+          "duracao": 0.45,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+            "offset": 6.33,
+            "fim": false
+          },
+          "x": 1186,
+          "y": 218,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "brinca-robo-r-r-r-r-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 1215,
+      "y": 245,
+      "escala": 0.59,
+      "de": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 6.83,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+            "offset": 6.92,
+            "fim": false
+          },
+          "x": 1136,
+          "y": 505,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ver-o-robo",
+      "arte": "aliado-ver-o-robo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na página seis",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "abrir-desafio",
+      "arte": "aliado-abrir-desafio",
+      "x": 909,
+      "y": 708,
+      "escala": 1,
+      "de": {
+        "fala": "Ver o caminho do Dedé",
+        "offset": -0.27,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Avance um passo",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "rodar-um",
+      "arte": "aliado-rodar-um",
+      "x": 1097,
+      "y": 708,
+      "escala": 1,
+      "de": {
+        "fala": "Avance um passo",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na página seis",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "folha-seis",
+      "arte": "aliado-folha-seis",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Na página seis",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou na pergunta do Júlio? Até onde ele foi do jeito que você queria? O pai nem precisou saber programar. Deu tempo pro Dedé olhar, descobrir o que tinha acontecido e tentar de novo. E se, nessa hora, seu filho perder o interesse ou pedir pra você fazer por ele? É o que a gente vai ver na próxima aula.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pista-de-pai",
+      "arte": "aliado-pista-de-pai",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "O pai nem precisou",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se nessa hora",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "E se sair diferente",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora é a vez do Dedé. A missão é chegar até o copo. O robô pode subir, descer e andar pros dois lados. Tem uma caixa no caminho. O Dedé planejou dar a volta por cima. Essas são as quatro setas que ele escolheu. Vamos seguir uma de cada vez?",
+        "offset": -2.45,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Reparou na pergunta do Júlio? Até onde ele foi do jeito que você queria? O pai nem precisou saber programar. Deu tempo pro Dedé olhar, descobrir o que tinha acontecido e tentar de novo. E se, nessa hora, seu filho perder o interesse ou pedir pra você fazer por ele? É o que a gente vai ver na próxima aula.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O pai nem precisou",
+        "offset": -0.12,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "E se nessa hora",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou na pergunta do Júlio? Até onde ele foi do jeito que você queria? O pai nem precisou saber programar. Deu tempo pro Dedé olhar, descobrir o que tinha acontecido e tentar de novo. E se, nessa hora, seu filho perder o interesse ou pedir pra você fazer por ele? É o que a gente vai ver na próxima aula.",
+        "offset": 2.4,
+        "fim": true
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Cheguei na pia. Agora eu vou embora, né?",
+        "offset": 0.5,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.47
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Ah, não! Agora lava!",
+        "offset": 0.07,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.87
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Ah, não! Agora lava!",
+        "offset": 0.74,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.26
+    },
+    {
+      "ator": "helena",
+      "em": "ela precisou imaginar",
+      "pose": "pensar",
+      "segundos": 1.81
+    },
+    {
+      "ator": "helena",
+      "em": "Isso é planejar",
+      "pose": "apresentar",
+      "segundos": 1.35
+    },
+    {
+      "ator": "helena",
+      "em": "E se sair diferente",
+      "pose": "cara-curiosa",
+      "segundos": 1.38
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 0.38,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.8
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Filho, até onde ele foi do jeito que você queria?",
+        "offset": 1.53,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.26
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+        "offset": 0.09,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.02
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quer experimentar? Na prática O robô da cozinha, toque em Ver o caminho do Dedé. Avance um passo de cada vez e veja onde ele para. Depois, troque uma seta e teste de novo. Na página seis da apostila, dá pra fazer o mesmo caminho com o dedo.",
+        "offset": 0.24,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.35
+    },
+    {
+      "ator": "helena",
+      "em": "Na prática O robô",
+      "pose": "apresentar",
+      "segundos": 2.28
+    },
+    {
+      "ator": "helena",
+      "em": "Na página seis",
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Reparou na pergunta do Júlio? Até onde ele foi do jeito que você queria? O pai nem precisou saber programar. Deu tempo pro Dedé olhar, descobrir o que tinha acontecido e tentar de novo. E se, nessa hora, seu filho perder o interesse ou pedir pra você fazer por ele? É o que a gente vai ver na próxima aula.",
+        "offset": 0.08,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "em": "Deu tempo pro Dedé",
+      "pose": "apresentar",
+      "segundos": 1.97
+    },
+    {
+      "ator": "helena",
+      "em": "seu filho perder",
+      "pose": "cara-curiosa",
+      "segundos": 1.55
+    },
+    {
+      "ator": "helena",
+      "em": "na próxima aula",
+      "pose": "cara-feliz",
+      "segundos": 0.93
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O plano e o resultado",
+      "ilustracao": "conversa-cap9"
+    },
+    {
+      "acao": "Cadê o primeiro desvio?",
+      "ilustracao": "conversa-cap10"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "julio",
+      "fala": "Cheguei na pia. Agora eu vou embora, né?",
+      "tomada": "aliado-blocos-fala-41-4bb7eac1c021"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Ah, não! Agora lava!",
+      "tomada": "aliado-blocos-fala-42-08d42f96a2a9"
+    },
+    {
+      "ator": "julio",
+      "fala": "Filho, até onde ele foi do jeito que você queria?",
+      "tomada": "aliado-blocos-fala-49-78372ecd6b67"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+      "tomada": "aliado-blocos-fala-50-5c644d997d4b"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+          "offset": 5.87,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.084
+      },
+      {
+        "em": {
+          "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+          "offset": 6.91,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.084
+      },
+      {
+        "em": {
+          "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+          "offset": 8.11,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.084
+      },
+      {
+        "em": {
+          "fala": "Quatro. Vamos conferir? Conta comigo cada vez que ele muda de casa. Um. Dois. Três. Quatro. Chegou! Viu a diferença? São cinco casas, mas ele já tava na primeira. Por isso foram quatro passos.",
+          "offset": 9.17,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.084
+      },
+      {
+        "em": {
+          "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+          "offset": 1.46,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.088
+      },
+      {
+        "em": {
+          "fala": "A primeira manda subir. Até aí, tudo bem. Agora olha a segunda. Ela manda ir pra esquerda. Opa! Bateu na borda.",
+          "offset": 7.17,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.14
+      },
+      {
+        "em": {
+          "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+          "offset": 5.6,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.082
+      },
+      {
+        "em": {
+          "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+          "offset": 6.19,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.082
+      },
+      {
+        "em": {
+          "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+          "offset": 6.78,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.082
+      },
+      {
+        "em": {
+          "fala": "Subiu certinho. Ih, mandei pra esquerda! Vou trocar pela direita. Agora vai!",
+          "offset": 7.37,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.082
+      }
+    ]
+  }
+}

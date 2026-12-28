@@ -26,7 +26,6 @@ import { MenuLateral } from '@/components/kids/moldura/menu-lateral'
 import { navWallsOf } from '@/components/kids/nav'
 import { PlatformFrame } from '@/components/kids/platform-frame'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
-import { SessionBoundary } from '@/components/kids/session-boundary'
 import { KidsTeacherUnreadProvider } from '@/components/kids/teacher-unread-provider'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
@@ -49,6 +48,7 @@ import {
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { SessionBoundary } from './error'
 
 export const dynamic = 'force-dynamic'
 

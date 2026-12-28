@@ -10,7 +10,7 @@ import {
   Recolhivel,
   Selo,
 } from '@sistemazero/member-shell/components/kids'
-import { Eye, Sparkles, Target } from 'lucide-react'
+import { Sparkles, Target } from 'lucide-react'
 import Link from '@/components/kids/learning-link'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction } from '@/lib/home-model'
@@ -125,7 +125,7 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
           {faixa === 'arquiteto' && acao.kind === 'course' ? (
             <Botao
               papel="outro"
-              icone={Eye}
+              icone={null}
               como={Link}
               href={acao.href.replace(/\/aulas\/.*$/, '')}
               prefetch={false}

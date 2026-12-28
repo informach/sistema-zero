@@ -28,6 +28,7 @@ import {
   History,
   ListChecks,
   Monitor,
+  PackageOpen,
   PenLine,
   Play,
   RotateCcw,
@@ -869,9 +870,21 @@ function CaixaDeDesenhos(tela: Tela) {
         tela={tela}
         titulo={caixa.name}
         comandos={
-          <Comando icone={ArrowLeft} onClick={() => entrar('')}>
-            Fechar a caixa
-          </Comando>
+          <>
+            <Comando icone={ArrowLeft} onClick={() => entrar('')}>
+              Fechar a caixa
+            </Comando>
+            {visto ? (
+              <Comando
+                icone={PackageOpen}
+                onClick={() => {
+                  if (act('mover:pc', visto.id, `${visto.name} voltou para a mesa.`)) entrar('')
+                }}
+              >
+                Tirar da caixa
+              </Comando>
+            ) : null}
+          </>
         }
       >
         {guardados.length ? (

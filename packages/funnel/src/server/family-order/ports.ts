@@ -42,7 +42,14 @@ import type { CurrentFamilyAccountAuthority } from './account-authority'
 /** Dependência de outra etapa ou serviço: o pedido para sem simular autorização nem catálogo. */
 export class OrderDependencyUnavailableError extends Error {
   constructor(
-    readonly dependency: 'P1-02' | 'P1-10' | 'P1-16' | 'catalog' | 'payments' | 'members',
+    readonly dependency:
+      | 'P1-02'
+      | 'P1-10'
+      | 'P1-16'
+      | 'catalog'
+      | 'payments'
+      | 'members'
+      | 'referrals',
     message: string,
   ) {
     super(message)

@@ -7233,3 +7233,11 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
 - `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e
   pelo caminho certo. `node playground/computador-medir.mjs 390x844` procura texto cortado, letra pequena, alvo menor que 44 px e
   peça para fora da janela. Rodar os dois em 1280x800, 820x1180 e 390x844 ao mudar uma tela ou uma missão.
+- `node playground/palavras.mjs 390x844 8 missoes` acusa palavra partida no meio (regra dela de 28/12). Nas peças do
+  computador, use `overflow-wrap: break-word`, nunca `anywhere`: com `anywhere` a largura mínima é uma letra.
+- **Faísca e Explorador**: um programa e uma ação por vez, sem a fila de passos. A mesa convida com `convitePara` ("Vamos guardar
+  o desenho. Toque na Caixa."), e o Conferir antes de começar usa a mesma frase (`ondeAbrir`). No Explorador, preço acima de 5
+  vira número com uma moeda, a loja tem a cor do nome, a Variação não aparece (entregava a conta) e a resposta pode ser a própria
+  página (`PaginasParaEscolher`). Missão com `offline` ganha a chave da internet nos Ajustes.
+- O que a tela manda numa ação composta vai inteiro nela: o Guardar do Texto levava o rascunho do desenho anterior e o primeiro
+  toque não guardava.

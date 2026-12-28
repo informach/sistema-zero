@@ -9,6 +9,7 @@ import {
   Folder,
   Globe,
   Inbox,
+  Keyboard,
   Landmark,
   Mail,
   Newspaper,
@@ -31,6 +32,7 @@ type Rosto = [nome: string, icone: Programa['icone'], cor: Programa['cor']]
 const ROSTOS: Record<AppDoComputador, Rosto> = {
   Arquivos: ['Arquivos', Folder, 'azul'],
   Navegador: ['Navegador', Globe, 'teal'],
+  Digitação: ['Digitação', Keyboard, 'azul'],
   Texto: ['Texto', FileText, 'roxo'],
   Desenho: ['Desenho', PenLine, 'rosa'],
   Slides: ['Slides', Presentation, 'laranja'],
@@ -55,6 +57,47 @@ const NA_FAISCA: Partial<Record<AppDoComputador, Rosto>> = {
   Laboratório: ['Descobrir', FlaskConical, 'verde'],
   Mercado: ['Lojinha', Store, 'verde'],
   Banco: ['Cofrinho', PiggyBank, 'verde'],
+}
+
+/** Como o Zappy chama a criança para o programa, da mesa ou de outro programa. */
+const ONDE: Record<AppDoComputador, string> = {
+  Arquivos: 'Abra Arquivos.',
+  Navegador: 'Abra o Navegador.',
+  Digitação: 'Abra a Digitação.',
+  Texto: 'Abra o Texto.',
+  Desenho: 'Abra o Desenho.',
+  Slides: 'Abra os Slides.',
+  Planilha: 'Abra a Planilha.',
+  Calculadora: 'Abra a Calculadora.',
+  Mensagens: 'Abra as Mensagens.',
+  Ajustes: 'Abra os Ajustes.',
+  Lixeira: 'Abra a Lixeira.',
+  Laboratório: 'Abra o Laboratório.',
+  Mercado: 'Abra o Mercado.',
+  Banco: 'Abra o Banco.',
+  Jornal: 'Abra o Jornal.',
+  Investimentos: 'Abra os Investimentos.',
+}
+const ONDE_NA_FAISCA: Partial<Record<AppDoComputador, string>> = {
+  Digitação: 'Toque na Digitação.',
+  Arquivos: 'Toque na Caixa.',
+  Lixeira: 'Toque na Lixeira.',
+  Navegador: 'Toque em Procurar.',
+  Desenho: 'Toque em Pintar.',
+  Slides: 'Toque na História.',
+  Ajustes: 'Toque no Som.',
+  Laboratório: 'Toque em Descobrir.',
+  Mercado: 'Toque na Lojinha.',
+  Banco: 'Toque no Cofrinho.',
+}
+
+/** "Abra os Ajustes." ou, na Faísca, "Toque no Som." */
+export const ondeAbrir = (faixa: AgeBand, app: AppDoComputador): string =>
+  (faixa === 'faisca' && ONDE_NA_FAISCA[app]) || ONDE[app]
+
+/** "Guardar o passarinho" na Caixa vira "Vamos guardar o passarinho. Toque na Caixa." */
+export function convitePara(faixa: AgeBand, app: AppDoComputador, passo: string): string {
+  return `Vamos ${passo.charAt(0).toLowerCase()}${passo.slice(1)}. ${ondeAbrir(faixa, app)}`
 }
 
 export function programaDe(faixa: AgeBand, app: AppDoComputador): Programa {

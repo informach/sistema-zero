@@ -2,8 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
 import { mapaDaEtapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
-import { ArteDaEtapa } from '@/components/kids/bibliotecas/mapas/arte-da-etapa'
-import { nivelDeComputacao } from '@/components/kids/computacao/catalogo'
+import { ArteDoDocumento } from '@/components/kids/bibliotecas/mapas/arte-do-documento'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { mapaInicial } from '@/server/mapa-inicial'
@@ -52,11 +51,9 @@ export default async function EtapaBibliotecaPage({
   if (!mapa) return lista
   const primeiraLeitura = await mapaInicial(session, libraryId)
   // Somente na primeira resposta privada, depois de conferir a sessão, a trilha e a etapa.
-  const { faixa, materia, nivel } = mapa.desenho
-  const tela = primeiraLeitura && materia === 'computacao' && nivelDeComputacao(faixa, nivel)
   return (
     <>
-      {tela && <ArteDaEtapa faixa={faixa} nivel={nivel} tela={tela} />}
+      {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} />}
       <LibraryActivities
         primeiraLeitura={primeiraLeitura}
         subjectKey={session.id}

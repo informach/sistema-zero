@@ -49,6 +49,39 @@ const RANKING = [
 ]
 // As partes chegam com a tela; a cena 3D, um pouco depois.
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
+async function conferirMesaDoPersonagem(page) {
+  const { width, height } = page.viewportSize()
+  if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
+    if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
+    assert.equal(palco.height, width === 390 ? 340 : 520)
+    const botoes = page.locator('.kz-partes-do-personagem button')
+    if (width === 390 && (await botoes.count()) >= 3) {
+      const [primeiro, segundo, terceiro] = await Promise.all(
+        [0, 1, 2].map((i) => botoes.nth(i).boundingBox()),
+      )
+      assert.equal(primeiro.y, segundo.y)
+      assert.ok(terceiro.y >= primeiro.y + primeiro.height)
+    }
+    return
+  }
+  if (width !== 1440 || height !== 900) return
+  await page.evaluate(() => document.fonts.ready)
+  const painel = page.locator('[data-montando="personagem"] .kz-montar__painel')
+  const caixa = await painel.boundingBox()
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const pronto = await botao(page, 'Pronto!').first().boundingBox()
+  const surpresa = await botao(page, 'Me surpreenda').first().boundingBox()
+  const foto = await botao(page, 'Tirar foto').first().boundingBox()
+  assert.equal(Math.round(surpresa.y), Math.round(foto.y))
+  assert.ok(foto.y + foto.height <= caixa.y + caixa.height)
+  if (faixa === 'faisca') {
+    assert.equal(caixa.width, 640)
+    assert.equal(pronto.height, 84)
+    assert.equal(Math.round(surpresa.y), 764)
+    assert.equal(Math.round(foto.x - surpresa.x - surpresa.width), 16)
+  }
+}
 const experimentar = depois(
   montado,
   tocar('Roupa'),
@@ -73,7 +106,12 @@ const PERSONAGEM = [
     depois(montado, tocar('Me surpreenda'), esperar('Guardando')),
   ],
   ['personagem', 'cheia', 'Personagem', montado],
-  ['personagem', 'cheia', 'PersonagemRoupa', depois(montado, tocar('Roupa'))],
+  [
+    'personagem',
+    'cheia',
+    'PersonagemRoupa',
+    depois(montado, tocar('Roupa'), conferirMesaDoPersonagem),
+  ],
   ['personagem', 'cheia', 'PersonagemProva', experimentar],
   ['personagem', 'cheia', 'PersonagemQuer', querer],
   ['personagem', 'sem-moedas', 'PersonagemMoedas', querer],
@@ -195,6 +233,11 @@ async function conferirMesaDoQuarto(page) {
     )
   }
   if (mesa.largura === 390 && page.viewportSize().height >= 736) {
+    if (await page.locator('[data-band="explorador"]').count()) {
+      const girar = await page.getByRole('button', { name: 'Girar o quarto' }).boundingBox()
+      const foto = await page.getByRole('button', { name: 'Tirar foto' }).boundingBox()
+      assert.ok(foto.y >= girar.y + girar.height, 'Tirar foto fica abaixo de Girar o quarto')
+    }
     const cima = page.locator('.kz-montar__em-cima')
     const grade = cima.locator('.kz-montar__ferramentas > .kz-botao')
     if ((await grade.count()) && !(await cima.locator('.kz-lembrete').count())) {
@@ -204,6 +247,25 @@ async function conferirMesaDoQuarto(page) {
       assert.ok(Math.abs(botao.x + botao.width / 2 - 195) < 1, 'Grade deve ficar centralizada')
       assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
     }
+  }
+  if (!mesa.faisca && mesa.largura === 834 && page.viewportSize().height >= 1024) {
+    const selo = page.locator('.kz-montar .kz-editor__guardado .kz-selo--feito')
+    assert.ok(
+      await selo.evaluate((el) => {
+        const barra = el.closest('.kz-barra')
+        const fim = barra.querySelector('.kz-editor__fim')
+        return (
+          parseFloat(getComputedStyle(el).fontSize) > 0 &&
+          el.getBoundingClientRect().right <= fim.getBoundingClientRect().left
+        )
+      }),
+      'Guardado deve caber por extenso antes dos comandos do Quarto',
+    )
+    if (mesa.cenaLivre !== null)
+      assert.ok(
+        Math.abs(mesa.cenaLivre - ((560 * 860) / 1200 + 28)) < 1,
+        'o espaço da cena corresponde à prancha de tablet',
+      )
   }
   assert.ok(mesa.cabe, 'as ferramentas saíram da cena')
   if (mesa.cenaLivre !== null) assert.ok(mesa.cenaLivre > 0, 'as ferramentas se sobrepõem')

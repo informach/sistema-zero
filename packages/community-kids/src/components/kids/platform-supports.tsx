@@ -7,6 +7,7 @@ import {
   type KidsPlatformPreferences,
 } from '@sistemazero/core/kids-platform'
 import { avisarApoios, ouvirApoios } from '@sistemazero/member-shell/lib/apoios-evento'
+import { Apoios, ApoiosDaGaleriaContexto } from '@sistemazero/ui/kids'
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 
@@ -95,7 +96,15 @@ export function PlatformSupports({
         data-sz-palavras={words === undefined ? undefined : String(words)}
         data-sz-ouvir={listen === undefined ? undefined : String(listen)}
       >
-        {children}
+        <ApoiosDaGaleriaContexto.Provider
+          value={
+            band ? (
+              <Apoios faixa={band} apoios={apoios} somenteLeitura={readOnly} onMudar={save} />
+            ) : null
+          }
+        >
+          {children}
+        </ApoiosDaGaleriaContexto.Provider>
       </div>
     </Context.Provider>
   )

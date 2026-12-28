@@ -28,7 +28,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import Link from 'next/link'
-import { type Ref, useMemo, useRef, useState } from 'react'
+import { type Ref, useEffect, useMemo, useRef, useState } from 'react'
 import { type AssuntoDaAjuda, assuntosDaAjuda, tutoriaisDoInicio } from '@/lib/ajuda'
 import { type DicaDeUso, dicasDaFaixa } from '@/lib/dicas-de-uso'
 import { corDoAssunto, HELP_COLLECTION_ICON } from '@/lib/help-collections'
@@ -68,6 +68,15 @@ export function Ajuda({
   const crianca = useCrianca()
   const [busca, setBusca] = useState('')
   const resultados = useRef<HTMLDivElement>(null)
+  const [mostrarExemplo, setMostrarExemplo] = useState(false)
+  useEffect(() => {
+    if (crianca || !window.matchMedia) return
+    const ampla = window.matchMedia('(min-width: 40rem)')
+    const atualizar = () => setMostrarExemplo(ampla.matches)
+    atualizar()
+    ampla.addEventListener('change', atualizar)
+    return () => ampla.removeEventListener('change', atualizar)
+  }, [crianca])
   const procurando = busca.trim().length >= 2
   const assuntos = assuntosDaAjuda(collections, crianca)
   const dicas = dicasDaFaixa(faixa)
@@ -78,7 +87,13 @@ export function Ajuda({
     faixa !== 'faisca' && tutorials.length ? (
       <Procurar
         key="procurar"
+        className="kz-ajuda__busca"
         rotulo="O que você quer fazer?"
+        dica={
+          !crianca && mostrarExemplo
+            ? 'O que você quer fazer? Escreva uma palavra, como jogo ou camada'
+            : undefined
+        }
         valor={busca}
         onMudar={setBusca}
         onDescer={() => resultados.current?.querySelector('a')?.focus()}
@@ -189,6 +204,7 @@ function Assuntos({
             como={Link}
             href={enderecoDoAssunto(assunto.slug)}
             prefetch={false}
+            className={crianca ? undefined : 'p-[calc(var(--fx-vao)*.7)]'}
             nome={assunto.titulo}
             frase={crianca ? undefined : tutoriais(assunto.quantos)}
             icone={HELP_COLLECTION_ICON[assunto.icone] ?? HELP_COLLECTION_ICON.book}

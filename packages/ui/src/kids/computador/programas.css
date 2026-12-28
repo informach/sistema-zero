@@ -342,6 +342,7 @@
     gap: 0.35em;
   }
   .kz-autoria svg {
+    flex: none;
     width: 1.15em;
     height: 1.15em;
   }
@@ -684,6 +685,21 @@
     width: 2.75rem;
     height: 2.75rem;
   }
+  /* Na janela estreita, o número do quadro já diz a ordem: a seta sai, e quatro quadros viram dois e dois. */
+  @container kz-janela (width < 30rem) {
+    .kz-historia-do-pc {
+      --pc-peca: min(6rem, 18cqi);
+    }
+    .kz-historia-do-pc > li[data-seta] {
+      display: none;
+    }
+    .kz-historia-do-pc:has(> li:nth-child(7)) {
+      --pc-peca: min(7rem, 24cqi);
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: calc(var(--fx-vao) * 0.5) var(--fx-vao);
+    }
+  }
   .kz-quadro-da-historia {
     --pc-peca: min(26rem, 62cqi, 46dvh);
     display: grid;
@@ -859,9 +875,12 @@
   .kz-canteiro-do-pc {
     --pc-peca: 74%;
     display: grid;
-    grid-template-columns: repeat(var(--kz-colunas), min(5.75rem, 13cqi));
-    gap: 8px;
-    padding: 14px;
+    /* A fileira comprida diminui os quadrados: nenhum pode sair da janela. */
+    grid-template-columns: repeat(var(--kz-colunas), minmax(0, min(5.75rem, 14.5cqi)));
+    gap: min(8px, 1.2cqi);
+    min-width: 0;
+    max-width: 100%;
+    padding: min(14px, 2cqi);
     border-radius: var(--fx-raio);
     background: #a9713f;
   }
@@ -1097,6 +1116,20 @@
     gap: 18px;
     padding: 6px;
   }
+  .kz-pagina-para-escolher {
+    --pc-peca: min(9rem, 26cqi);
+    justify-content: flex-start;
+    gap: 10px;
+    padding: calc(var(--fx-vao) * 0.6);
+    line-height: 1.4;
+  }
+  .kz-pagina-para-escolher > .kz-nome {
+    font-size: var(--fx-cartao);
+    line-height: 1.15;
+  }
+  .kz-pagina-para-escolher > .kz-autoria {
+    justify-content: center;
+  }
   :is(.kz-loja-do-pc, .kz-carrinho-do-pc) {
     align-items: stretch;
     justify-content: flex-start;
@@ -1118,10 +1151,23 @@
     gap: 10px;
     font-weight: 800;
   }
+  /* A cor do cartão é a do nome: Loja amarela, Loja azul, Loja verde. */
+  .kz-lojas-do-pc > .kz-loja-do-pc {
+    --loja: var(--kz-amarelo);
+    background: color-mix(in oklab, var(--loja) 20%, white);
+  }
+  .kz-lojas-do-pc > .kz-loja-do-pc:nth-child(2) {
+    --loja: var(--kz-azul);
+    background: color-mix(in oklab, var(--loja) 13%, white);
+  }
+  .kz-lojas-do-pc > .kz-loja-do-pc:nth-child(3) {
+    --loja: var(--kz-verde);
+    background: color-mix(in oklab, var(--loja) 13%, white);
+  }
   .kz-loja-do-pc > span {
     --pc-peca: 3rem;
   }
-  .kz-loja-do-pc .kz-figuras-do-pc {
+  .kz-loja-do-pc :is(.kz-figuras-do-pc, .kz-preco-do-pc) {
     margin-inline-start: auto;
   }
   :is(.kz-loja-do-pc, .kz-carrinho-do-pc) > span > b:last-child,
@@ -1239,9 +1285,12 @@
   .kz-compra-do-pc > [role="status"] {
     padding: 0.35em 0.9em;
     border-radius: 99px;
+    background: var(--sz-surface);
+    font-weight: 900;
+  }
+  .kz-compra-do-pc > [data-certo] {
     background: var(--kz-certo-suave);
     color: var(--kz-certo-texto);
-    font-weight: 900;
   }
   .kz-faltam-do-pc {
     --pc-peca: min(9rem, 24cqi);
@@ -1287,6 +1336,24 @@
   .kz-pilhas-do-pc .kz-figuras-do-pc {
     --pc-peca: 2.375rem;
     max-width: 5.25rem;
+  }
+  .kz-pilhas-do-pc[data-altas] {
+    gap: 14px;
+  }
+  .kz-pilhas-do-pc[data-altas] .kz-figuras-do-pc {
+    --pc-peca: 1.125rem;
+    gap: 2px;
+    max-width: calc(5 * 1.125rem + 8px);
+  }
+  .kz-pilhas-do-pc[data-altas] > li {
+    gap: 4px;
+  }
+  .kz-preco-do-pc {
+    --pc-peca: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-weight: 900;
   }
   .kz-linha--meio {
     justify-content: center;
@@ -1625,6 +1692,31 @@
       width: 100%;
     }
   }
+  @container kz-pc (width < 26rem) {
+    /* No celular: a tabela, as notas e o "+" cabem inteiros, sem rolar para o lado. */
+    .kz-planilha-do-pc td {
+      font-size: 0.88em;
+    }
+    .kz-nota-do-pc {
+      width: 7rem;
+      height: 3.75rem;
+      font-size: var(--fx-cartao);
+    }
+    .kz-contagem-do-pc > li {
+      --pc-peca: 2.25rem;
+      gap: 6px 8px;
+    }
+    .kz-contagem-do-pc > li > span:not(.kz-figura-do-pc, .kz-figuras-do-pc) {
+      gap: 2px;
+    }
+    .kz-contagem-do-pc output {
+      min-width: 1.3em;
+    }
+    .kz-loja-do-pc .kz-figuras-do-pc {
+      --pc-peca: 1.4rem;
+      flex-wrap: nowrap;
+    }
+  }
   @container kz-pc (width < 34rem) {
     .kz-planilha-do-pc :is(th, td) {
       min-width: 1.75rem;
@@ -1654,8 +1746,23 @@
     .kz-slides-do-pc > .kz-slide-do-pc {
       flex: 1 0 100%;
     }
+    /* O campo é curto: o "x" do navegador tiraria uma letra da busca. */
+    .kz-busca-do-pc > input {
+      padding-inline: 0.8em 0;
+    }
+    .kz-busca-do-pc > input::-webkit-search-cancel-button {
+      display: none;
+    }
+    /* A etiqueta desce: o título fica com a largura toda. */
     .kz-resultado {
       flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .kz-resultado > span:not(.kz-figura-do-pc, .kz-tipo-da-pagina) {
+      flex-basis: 11rem;
+    }
+    .kz-resultado > .kz-figura-do-pc ~ .kz-tipo-da-pagina {
+      margin-inline-start: calc(var(--pc-peca) + 14px);
     }
     .kz-opcoes-de-voto {
       gap: 10px;

@@ -191,6 +191,7 @@ export function Pecas({
           {partes.length > 1 ? (
             <Abas
               rotulo="Qual parte"
+              className="kz-partes-do-personagem"
               abas={partes.map((id) =>
                 faixa === 'explorador' ? comPeca(id) : { id, nome: PARTES_DO_PERSONAGEM[id].nome },
               )}
@@ -216,6 +217,7 @@ export function Pecas({
           </span>
           <Abas
             rotulo="Peças de"
+            className="kz-abas--naturais"
             abas={AVATAR_FILTERS.map((f) => ({ id: f.id, nome: f.label }))}
             aberta={editor.filter ?? 'all'}
             onAbrir={editor.chooseFilter}

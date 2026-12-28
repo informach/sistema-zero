@@ -249,6 +249,7 @@ for n in range(1, 21):
         p = next(x for x in casa if x['foundationLesson'] == n)
         rl = REALIZADOR['lessons'][n - 1]
         md = [f'# Aula {n} · {rl["title"]}', '',
+              *(['Na primeira fala da Helena no trecho exclusivo dos pais, depois dos dois vídeos compartilhados, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.', ''] if n == 1 else []),
               f'**Clipes 1 e 2:** os do Realizador, sem mudança ({", ".join("`" + x["key"] + "`" for x in rl["parts"])}); storyboard em [realizador/aula-{n:02d}](../../../realizador/educacao-financeira/producao-flat2d/aula-{n:02d}.storyboard.md). O Faça você desta aula resolve os dois casos que esses clipes deixam em aberto.', '',
               f'**Clipe 3, próprio deste curso:** Em casa. **BNCC de referência (o que o filho faz):** {BNCC_CASA[n]}.', '', *CABECALHO]
         sec, cl = secao(p, cena.CASA[n], n)

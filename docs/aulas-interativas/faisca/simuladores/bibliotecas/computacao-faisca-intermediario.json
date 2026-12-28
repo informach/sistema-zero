@@ -1,0 +1,1742 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-faisca-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-faisca-intermediario",
+    "title": "Computação · Faísca · Intermediário",
+    "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A Banda do Zappy",
+      "invitation": "Repita a batida, acenda as luzes e mande o convite com som.",
+      "label": "Computação · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "fa.lab.0.1.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Guarde o desenho",
+        "description": "Guardar, separar e buscar figuras no computador, e escolher de onde sai o som.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar figuras pelo que elas têm em comum e achar de novo o que guardou.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Bichos e brinquedos\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quem entrou na caixa errada?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"As figuras do céu\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Na hora de arrumar os brinquedos, pergunte: quem fica junto? Por quê?"],
+        "professionalGuidance": [
+          "Rodada 1: Bichos e brinquedos. Vamos guardar os bichos numa caixa e os brinquedos na outra. → Bichos com bichos, brinquedos com brinquedos! Assim fica fácil achar.",
+          "Rodada 2: Quem entrou na caixa errada?. Um bicho entrou na caixa das frutas! Vamos levar o bicho para a caixa dele. → O sapo está com os bichos, e as frutas, com as frutas. Tudo no lugar!",
+          "Rodada 3: As figuras do céu. Debinha vai fazer um céu. Busque na lixeira só as figuras do céu. → A lua e a estrela voltaram! Você escolheu só o que Debinha precisava."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Bichos e brinquedos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Vamos guardar os bichos numa caixa e os brinquedos na outra.",
+                    "hints": ["Olhe a figura de cada caixa. Quem combina com ela?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-0",
+                      "band": "faisca",
+                      "title": "Bichos e brinquedos",
+                      "goal": "Vamos guardar os bichos numa caixa e os brinquedos na outra.",
+                      "help": "Olhe a figura de cada caixa. Quem combina com ela?",
+                      "apps": ["Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "bichos",
+                          "name": "Bichos",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "art": "cachorro"
+                        },
+                        {
+                          "id": "brinquedos",
+                          "name": "Brinquedos",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "art": "bola"
+                        },
+                        {
+                          "id": "sapo",
+                          "name": "Sapo",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "sapo"
+                        },
+                        {
+                          "id": "pipa",
+                          "name": "Pipa",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "pipa"
+                        },
+                        {
+                          "id": "gato",
+                          "name": "Gato",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "gato"
+                        },
+                        {
+                          "id": "carro",
+                          "name": "Carrinho",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "carro"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Guardar os bichos",
+                          "app": "Arquivos",
+                          "say": "Os bichos vão na caixa do cachorro. São dois!",
+                          "tip": "Procure quem tem olhos e respira. Toque nele e depois na caixa do cachorro.",
+                          "done": [
+                            {
+                              "key": "em:sapo:bichos"
+                            },
+                            {
+                              "key": "em:gato:bichos"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Guardar os brinquedos",
+                          "app": "Arquivos",
+                          "say": "Agora, os brinquedos. Eles vão na caixa da bola.",
+                          "tip": "Toque num brinquedo e depois na caixa da bola.",
+                          "done": [
+                            {
+                              "key": "em:pipa:brinquedos"
+                            },
+                            {
+                              "key": "em:carro:brinquedos"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-0",
+                      "rules": [
+                        {
+                          "key": "em:sapo:bichos",
+                          "accept": ["sim"],
+                          "hint": "E o sapo? Ele é bicho ou brinquedo?"
+                        },
+                        {
+                          "key": "em:gato:bichos",
+                          "accept": ["sim"],
+                          "hint": "E o gato? Ele é bicho ou brinquedo?"
+                        },
+                        {
+                          "key": "em:pipa:brinquedos",
+                          "accept": ["sim"],
+                          "hint": "E a pipa? Ela é bicho ou brinquedo?"
+                        },
+                        {
+                          "key": "em:carro:brinquedos",
+                          "accept": ["sim"],
+                          "hint": "E o carrinho? Ele é bicho ou brinquedo?"
+                        }
+                      ],
+                      "example": [
+                        ["mover:bichos", "sapo"],
+                        ["mover:bichos", "gato"],
+                        ["mover:brinquedos", "pipa"],
+                        ["mover:brinquedos", "carro"]
+                      ],
+                      "explanation": "Bichos com bichos, brinquedos com brinquedos! Assim fica fácil achar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quem entrou na caixa errada?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um bicho entrou na caixa das frutas! Vamos levar o bicho para a caixa dele.",
+                    "hints": ["Abra a caixa da maçã e procure quem não é fruta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-1",
+                      "band": "faisca",
+                      "title": "Quem entrou na caixa errada?",
+                      "goal": "Um bicho entrou na caixa das frutas! Vamos levar o bicho para a caixa dele.",
+                      "help": "Abra a caixa da maçã e procure quem não é fruta.",
+                      "apps": ["Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "frutas",
+                          "name": "Frutas",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "art": "maca"
+                        },
+                        {
+                          "id": "bichos",
+                          "name": "Bichos",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "art": "gato"
+                        },
+                        {
+                          "id": "banana",
+                          "name": "Banana",
+                          "body": "",
+                          "folder": "frutas",
+                          "kind": "imagem",
+                          "art": "banana"
+                        },
+                        {
+                          "id": "sapo",
+                          "name": "Sapo",
+                          "body": "",
+                          "folder": "frutas",
+                          "kind": "imagem",
+                          "art": "sapo"
+                        },
+                        {
+                          "id": "uva",
+                          "name": "Uva",
+                          "body": "",
+                          "folder": "frutas",
+                          "kind": "imagem",
+                          "art": "uva"
+                        },
+                        {
+                          "id": "melancia",
+                          "name": "Melancia",
+                          "body": "",
+                          "folder": "frutas",
+                          "kind": "imagem",
+                          "art": "melancia"
+                        },
+                        {
+                          "id": "peixe",
+                          "name": "Peixe",
+                          "body": "",
+                          "folder": "bichos",
+                          "kind": "imagem",
+                          "art": "peixe"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Achar o bicho",
+                          "app": "Arquivos",
+                          "say": "Toque na caixa da maçã para abrir. Quem não é fruta?",
+                          "tip": "Olhe uma figura de cada vez. Dá para comer?",
+                          "done": [
+                            {
+                              "key": "abriu:sapo"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Tirar o sapo da caixa",
+                          "app": "Arquivos",
+                          "say": "Achou! Agora, toque em Tirar da caixa.",
+                          "tip": "O botão Tirar da caixa fica no alto.",
+                          "done": [
+                            {
+                              "key": "moveu:sapo"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Guardar o sapo",
+                          "app": "Arquivos",
+                          "say": "Toque no sapo. Depois, toque na caixa do gato.",
+                          "tip": "O gato é um bicho. O sapo combina com ele.",
+                          "done": [
+                            {
+                              "key": "em:sapo:bichos"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-1",
+                      "rules": [
+                        {
+                          "key": "em:banana:frutas",
+                          "accept": ["sim"],
+                          "hint": "A banana é uma fruta. Ela mora na caixa da maçã."
+                        },
+                        {
+                          "key": "em:uva:frutas",
+                          "accept": ["sim"],
+                          "hint": "A uva é uma fruta. Ela mora na caixa da maçã."
+                        },
+                        {
+                          "key": "em:melancia:frutas",
+                          "accept": ["sim"],
+                          "hint": "A melancia é uma fruta. Ela mora na caixa da maçã."
+                        },
+                        {
+                          "key": "em:sapo:bichos",
+                          "accept": ["sim"],
+                          "hint": "O sapo ainda não chegou na caixa do gato."
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "sapo"],
+                        ["mover:pc", "sapo"],
+                        ["mover:bichos", "sapo"]
+                      ],
+                      "explanation": "O sapo está com os bichos, e as frutas, com as frutas. Tudo no lugar!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "As figuras do céu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Debinha vai fazer um céu. Busque na lixeira só as figuras do céu.",
+                    "hints": ["Pense no que você vê quando olha para cima, de noite."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-2",
+                      "band": "faisca",
+                      "title": "As figuras do céu",
+                      "goal": "Debinha vai fazer um céu. Busque na lixeira só as figuras do céu.",
+                      "help": "Pense no que você vê quando olha para cima, de noite.",
+                      "apps": ["Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "bola",
+                          "name": "Bola",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "bola",
+                          "from": "pc"
+                        },
+                        {
+                          "id": "lua",
+                          "name": "Lua",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "lua",
+                          "from": "pc"
+                        },
+                        {
+                          "id": "peixe",
+                          "name": "Peixe",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "peixe",
+                          "from": "pc"
+                        },
+                        {
+                          "id": "estrela",
+                          "name": "Estrela",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "estrela",
+                          "from": "pc"
+                        },
+                        {
+                          "id": "livro",
+                          "name": "Livro",
+                          "body": "",
+                          "folder": "lixo",
+                          "kind": "imagem",
+                          "art": "livro",
+                          "from": "pc"
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Buscar as figuras do céu",
+                          "app": "Lixeira",
+                          "say": "São duas figuras do céu. Toque nelas para buscar.",
+                          "tip": "Quais brilham lá no alto, de noite?",
+                          "done": [
+                            {
+                              "key": "voltou:lua"
+                            },
+                            {
+                              "key": "voltou:estrela"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-2",
+                      "rules": [
+                        {
+                          "key": "em:peixe:lixo",
+                          "accept": ["sim"],
+                          "hint": "O peixe vive na água. Recomece e busque só as figuras do céu."
+                        },
+                        {
+                          "key": "em:bola:lixo",
+                          "accept": ["sim"],
+                          "hint": "A bola fica no chão. Recomece e busque só as figuras do céu."
+                        },
+                        {
+                          "key": "em:livro:lixo",
+                          "accept": ["sim"],
+                          "hint": "O livro fica na estante. Recomece e busque só as figuras do céu."
+                        },
+                        {
+                          "key": "voltou:lua",
+                          "accept": ["sim"],
+                          "hint": "Falta uma figura do céu. Ela brilha de noite e é bem grande."
+                        },
+                        {
+                          "key": "voltou:estrela",
+                          "accept": ["sim"],
+                          "hint": "Falta uma figura do céu. Ela tem pontas e brilha."
+                        }
+                      ],
+                      "example": [["restaurar", "lua"], ["restaurar", "estrela"]],
+                      "explanation": "A lua e a estrela voltaram! Você escolheu só o que Debinha precisava."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Guarde o desenho",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Separar figuras pelo que elas têm em comum e achar de novo o que guardou.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "fa.lab.0.1.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "fa.lab.0.1.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Ache a figura",
+        "description": "Procurar por uma figura, olhar o que apareceu e escolher a que responde ao pedido.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher o que procurar e reconhecer, no que apareceu, a figura certa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Quem brinca com a bola?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O que nasce da semente?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Um dia de chuva\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Abram um livro juntos e brinquem de achar: quem faz miau? O que anda na água?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Quem brinca com a bola?. A bola tem um amigo que brinca com ela. Vamos descobrir quem é? → É o cachorro! Procurar a bola mostrou o amigo dela também.",
+          "Rodada 2: O que nasce da semente?. Dedé achou uma semente. O que vai nascer dela? → Da semente nasce a flor! Você procurou e descobriu uma coisa nova.",
+          "Rodada 3: Um dia de chuva. Está chovendo, e Debinha precisa sair. O que protege a cabeça dela? → Debinha saiu com o guarda-chuva! Você olhou o dia antes de procurar."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quem brinca com a bola?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A bola tem um amigo que brinca com ela. Vamos descobrir quem é?",
+                    "hints": ["Procure a bola e olhe tudo o que apareceu."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-0",
+                      "band": "faisca",
+                      "title": "Quem brinca com a bola?",
+                      "goal": "A bola tem um amigo que brinca com ela. Vamos descobrir quem é?",
+                      "help": "Procure a bola e olhe tudo o que apareceu.",
+                      "apps": ["Navegador"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "bola",
+                          "title": "Bola",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Bola",
+                          "source": "zappy",
+                          "tags": "bola",
+                          "art": "bola"
+                        },
+                        {
+                          "id": "caixa",
+                          "title": "Caixa da bola",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Caixa da bola",
+                          "source": "zappy",
+                          "tags": "bola",
+                          "art": "caixa"
+                        },
+                        {
+                          "id": "cachorro",
+                          "title": "Cachorro que brinca com a bola",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Cachorro que brinca com a bola",
+                          "source": "zappy",
+                          "tags": "bola",
+                          "art": "cachorro"
+                        },
+                        {
+                          "id": "livro",
+                          "title": "Livro",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Livro",
+                          "source": "zappy",
+                          "tags": "livro",
+                          "art": "livro"
+                        },
+                        {
+                          "id": "caderno",
+                          "title": "Caderno perto do livro",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Caderno perto do livro",
+                          "source": "zappy",
+                          "tags": "livro",
+                          "art": "caderno"
+                        },
+                        {
+                          "id": "flor",
+                          "title": "Flor",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Flor",
+                          "source": "zappy",
+                          "tags": "flor",
+                          "art": "flor"
+                        },
+                        {
+                          "id": "borboleta",
+                          "title": "Borboleta na flor",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Borboleta na flor",
+                          "source": "zappy",
+                          "tags": "flor",
+                          "art": "borboleta"
+                        }
+                      ],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Procurar a bola",
+                          "app": "Navegador",
+                          "say": "Quem brinca com a bola? Primeiro, procure a bola.",
+                          "tip": "Toque na figura redonda.",
+                          "done": [
+                            {
+                              "key": "busca",
+                              "is": "Bola"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Descobrir o amigo",
+                          "app": "Navegador",
+                          "say": "Olhe o que apareceu. Quem corre atrás da bola?",
+                          "tip": "Procure quem tem patas para correr.",
+                          "done": [
+                            {
+                              "key": "pagina"
+                            }
+                          ]
+                        }
+                      ],
+                      "words": [
+                        {
+                          "nome": "Bola",
+                          "art": "bola"
+                        },
+                        {
+                          "nome": "Livro",
+                          "art": "livro"
+                        },
+                        {
+                          "nome": "Flor",
+                          "art": "flor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-0",
+                      "rules": [
+                        {
+                          "key": "busca",
+                          "accept": ["Bola"],
+                          "hint": "Toque na figura redonda.",
+                          "when": [
+                            {
+                              "is": "Livro",
+                              "say": "Você procurou o livro. Queremos saber da bola."
+                            },
+                            {
+                              "is": "Flor",
+                              "say": "Você procurou a flor. Queremos saber da bola."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "pagina",
+                          "accept": ["cachorro"],
+                          "hint": "Procure quem tem patas para correr.",
+                          "when": [
+                            {
+                              "is": "bola",
+                              "say": "Essa é a bola. Quem corre atrás dela?"
+                            },
+                            {
+                              "is": "caixa",
+                              "say": "A caixa só guarda a bola. Quem corre atrás dela?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["busca", "Bola"], ["pagina", "cachorro"]],
+                      "explanation": "É o cachorro! Procurar a bola mostrou o amigo dela também."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O que nasce da semente?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dedé achou uma semente. O que vai nascer dela?",
+                    "hints": ["Procure a semente e olhe o que apareceu."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-1",
+                      "band": "faisca",
+                      "title": "O que nasce da semente?",
+                      "goal": "Dedé achou uma semente. O que vai nascer dela?",
+                      "help": "Procure a semente e olhe o que apareceu.",
+                      "apps": ["Navegador"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "semente",
+                          "title": "Semente",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Semente",
+                          "source": "zappy",
+                          "tags": "semente",
+                          "art": "semente"
+                        },
+                        {
+                          "id": "agua",
+                          "title": "Água para a semente",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Água para a semente",
+                          "source": "zappy",
+                          "tags": "semente",
+                          "art": "torneira"
+                        },
+                        {
+                          "id": "flor",
+                          "title": "Da semente nasce a flor",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Da semente nasce a flor",
+                          "source": "zappy",
+                          "tags": "semente",
+                          "art": "flor"
+                        },
+                        {
+                          "id": "casa",
+                          "title": "Casa de tijolo",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Casa de tijolo",
+                          "source": "zappy",
+                          "tags": "tijolo",
+                          "art": "casa"
+                        },
+                        {
+                          "id": "tijolo",
+                          "title": "Tijolo",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Tijolo",
+                          "source": "zappy",
+                          "tags": "tijolo",
+                          "art": "tijolo"
+                        },
+                        {
+                          "id": "bola",
+                          "title": "Bola",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Bola",
+                          "source": "zappy",
+                          "tags": "bola",
+                          "art": "bola"
+                        },
+                        {
+                          "id": "livro",
+                          "title": "Livro",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Livro",
+                          "source": "zappy",
+                          "tags": "livro",
+                          "art": "livro"
+                        }
+                      ],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Procurar a semente",
+                          "app": "Navegador",
+                          "say": "Dedé achou uma semente na terra. Procure a figura dela.",
+                          "tip": "A semente fica dentro da terra, bem pequena.",
+                          "done": [
+                            {
+                              "key": "busca",
+                              "is": "Semente"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Descobrir o que nasce",
+                          "app": "Navegador",
+                          "say": "A semente bebe água e cresce. O que nasce dela?",
+                          "tip": "Procure a figura que tem folhas verdes.",
+                          "done": [
+                            {
+                              "key": "pagina"
+                            }
+                          ]
+                        }
+                      ],
+                      "words": [
+                        {
+                          "nome": "Tijolo",
+                          "art": "tijolo"
+                        },
+                        {
+                          "nome": "Semente",
+                          "art": "semente"
+                        },
+                        {
+                          "nome": "Bola",
+                          "art": "bola"
+                        },
+                        {
+                          "nome": "Livro",
+                          "art": "livro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-1",
+                      "rules": [
+                        {
+                          "key": "busca",
+                          "accept": ["Semente"],
+                          "hint": "A semente fica dentro da terra, bem pequena.",
+                          "when": [
+                            {
+                              "is": "Tijolo",
+                              "say": "Esse é o tijolo. A semente é bem pequena."
+                            },
+                            {
+                              "is": "Bola",
+                              "say": "Essa é a bola. A semente fica na terra."
+                            },
+                            {
+                              "is": "Livro",
+                              "say": "Esse é o livro. A semente fica na terra."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "pagina",
+                          "accept": ["flor"],
+                          "hint": "Procure a figura que tem folhas verdes.",
+                          "when": [
+                            {
+                              "is": "semente",
+                              "say": "Essa é a semente. O que nasce dela?"
+                            },
+                            {
+                              "is": "agua",
+                              "say": "A água ajuda a semente. O que nasce dela?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["busca", "Semente"], ["pagina", "flor"]],
+                      "explanation": "Da semente nasce a flor! Você procurou e descobriu uma coisa nova."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um dia de chuva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Está chovendo, e Debinha precisa sair. O que protege a cabeça dela?",
+                    "hints": ["Pense em como está o dia lá fora."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-2",
+                      "band": "faisca",
+                      "title": "Um dia de chuva",
+                      "goal": "Está chovendo, e Debinha precisa sair. O que protege a cabeça dela?",
+                      "help": "Pense em como está o dia lá fora.",
+                      "apps": ["Navegador"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "bota",
+                          "title": "Bota para o dia de chuva",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Bota para o dia de chuva",
+                          "source": "zappy",
+                          "tags": "chuva",
+                          "art": "bota"
+                        },
+                        {
+                          "id": "nuvem-cinza",
+                          "title": "Nuvem de chuva",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Nuvem de chuva",
+                          "source": "zappy",
+                          "tags": "chuva",
+                          "art": "nuvem"
+                        },
+                        {
+                          "id": "guarda",
+                          "title": "Guarda-chuva",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Guarda-chuva",
+                          "source": "zappy",
+                          "tags": "chuva",
+                          "art": "guardachuva"
+                        },
+                        {
+                          "id": "sorvete",
+                          "title": "Sorvete no dia de sol",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Sorvete no dia de sol",
+                          "source": "zappy",
+                          "tags": "sol",
+                          "art": "sorvete"
+                        },
+                        {
+                          "id": "sol",
+                          "title": "Sol",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Sol",
+                          "source": "zappy",
+                          "tags": "sol",
+                          "art": "sol"
+                        },
+                        {
+                          "id": "lua",
+                          "title": "Lua",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Lua",
+                          "source": "zappy",
+                          "tags": "lua",
+                          "art": "lua"
+                        },
+                        {
+                          "id": "estrela",
+                          "title": "Estrela perto da lua",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Estrela perto da lua",
+                          "source": "zappy",
+                          "tags": "lua",
+                          "art": "estrela"
+                        },
+                        {
+                          "id": "pipa",
+                          "title": "Pipa no vento",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Pipa no vento",
+                          "source": "zappy",
+                          "tags": "vento",
+                          "art": "pipa"
+                        },
+                        {
+                          "id": "folha",
+                          "title": "Árvore no vento",
+                          "author": "Zappy",
+                          "date": "Hoje",
+                          "body": "Árvore no vento",
+                          "source": "zappy",
+                          "tags": "vento",
+                          "art": "arvore"
+                        }
+                      ],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Procurar o tempo de hoje",
+                          "app": "Navegador",
+                          "say": "Está chovendo lá fora. Que figura mostra o dia de hoje?",
+                          "tip": "Procure a figura que tem gotas de água.",
+                          "done": [
+                            {
+                              "key": "busca",
+                              "is": "Chuva"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Escolher o que protege",
+                          "app": "Navegador",
+                          "say": "O que Debinha abre em cima da cabeça?",
+                          "tip": "Uma das figuras protege os pés. Outra protege a cabeça.",
+                          "done": [
+                            {
+                              "key": "pagina"
+                            }
+                          ]
+                        }
+                      ],
+                      "words": [
+                        {
+                          "nome": "Sol",
+                          "art": "sol"
+                        },
+                        {
+                          "nome": "Lua",
+                          "art": "lua"
+                        },
+                        {
+                          "nome": "Chuva",
+                          "art": "chuva"
+                        },
+                        {
+                          "nome": "Vento",
+                          "art": "vento"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-2",
+                      "rules": [
+                        {
+                          "key": "busca",
+                          "accept": ["Chuva"],
+                          "hint": "Procure a figura que tem gotas de água.",
+                          "when": [
+                            {
+                              "is": "Sol",
+                              "say": "Esse é o dia de sol. Hoje tem água caindo do céu."
+                            },
+                            {
+                              "is": "Lua",
+                              "say": "Essa é a lua, da noite. Hoje tem água caindo do céu."
+                            },
+                            {
+                              "is": "Vento",
+                              "say": "Esse é o vento. Hoje tem água caindo do céu."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "pagina",
+                          "accept": ["guarda"],
+                          "hint": "Uma das figuras protege os pés. Outra protege a cabeça.",
+                          "when": [
+                            {
+                              "is": "bota",
+                              "say": "A bota protege os pés. E a cabeça?"
+                            },
+                            {
+                              "is": "nuvem-cinza",
+                              "say": "É da nuvem que cai a chuva. O que protege a cabeça?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["busca", "Chuva"], ["pagina", "guarda"]],
+                      "explanation": "Debinha saiu com o guarda-chuva! Você olhou o dia antes de procurar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Ache a figura",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher o que procurar e reconhecer, no que apareceu, a figura certa.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "fa.lab.0.1.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "fa.lab.0.1.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · Pinte e guarde",
+        "description": "Pintar quadradinho por quadradinho, continuar uma ordem de cores e contar histórias.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Seguir uma sequência e pôr os acontecimentos na ordem.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A asa que falta\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A fila de cores\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A história da maçã\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a criança conte o dia dela na ordem: o que veio primeiro? E depois?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A asa que falta. A borboleta tem duas asas iguais. Pinte a asa que falta. → A borboleta pode voar! Um lado ficou igual ao outro, como no espelho.",
+          "Rodada 2: A fila de cores. As cores seguem uma ordem que se repete. Continue as duas filas. → Em cima, uma de cada cor. Embaixo, duas amarelas e uma azul. Você achou a ordem!",
+          "Rodada 3: A história da maçã. De onde vem a maçã? Conte em três quadros. → Primeiro, a semente. Depois, a árvore. No fim, a maçã!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A asa que falta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A borboleta tem duas asas iguais. Pinte a asa que falta.",
+                    "hints": ["Olhe a asa pronta e faça a outra virada para o outro lado."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-0",
+                      "band": "faisca",
+                      "title": "A asa que falta",
+                      "goal": "A borboleta tem duas asas iguais. Pinte a asa que falta.",
+                      "help": "Olhe a asa pronta e faça a outra virada para o outro lado.",
+                      "apps": ["Desenho"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Pintar a outra asa",
+                          "app": "Desenho",
+                          "say": "As duas asas são iguais. Pinte a asa que falta.",
+                          "tip": "Conte os quadradinhos da asa pronta, fileira por fileira.",
+                          "done": [
+                            {
+                              "key": "rascunho:Desenho",
+                              "is": "110011121121013310013310121121110011"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["roxo", "amarelo", "azul"],
+                        "size": 6,
+                        "start": "110000121100013300013300121100110000"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-0",
+                      "rules": [
+                        {
+                          "key": "rascunho:Desenho",
+                          "accept": ["110011121121013310013310121121110011"],
+                          "hint": "As asas ainda não estão iguais. Compare a primeira fileira de um lado e do outro."
+                        }
+                      ],
+                      "example": [
+                        ["traco", "041"],
+                        ["traco", "051"],
+                        ["traco", "0a2"],
+                        ["traco", "0b1"],
+                        ["traco", "101"],
+                        ["traco", "161"],
+                        ["traco", "1c2"],
+                        ["traco", "1d1"],
+                        ["traco", "221"],
+                        ["traco", "231"]
+                      ],
+                      "explanation": "A borboleta pode voar! Um lado ficou igual ao outro, como no espelho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A fila de cores",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "As cores seguem uma ordem que se repete. Continue as duas filas.",
+                    "hints": ["Fale as cores em voz alta: a ordem aparece."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-1",
+                      "band": "faisca",
+                      "title": "A fila de cores",
+                      "goal": "As cores seguem uma ordem que se repete. Continue as duas filas.",
+                      "help": "Fale as cores em voz alta: a ordem aparece.",
+                      "apps": ["Desenho"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Continuar as filas",
+                          "app": "Desenho",
+                          "say": "Fale as cores de cada fila. Que cor vem agora? Pinte até o fim.",
+                          "tip": "Na fila de cima: amarelo, azul, amarelo. E depois?",
+                          "done": [
+                            {
+                              "key": "rascunho:Desenho",
+                              "is": "000000121212000000000000112112000000"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["amarelo", "azul"],
+                        "size": 6,
+                        "start": "000000121000000000000000112000000000"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-1",
+                      "rules": [
+                        {
+                          "key": "rascunho:Desenho",
+                          "accept": ["000000121212000000000000112112000000"],
+                          "hint": "Uma das filas saiu da ordem. Fale as cores dela, uma por uma."
+                        }
+                      ],
+                      "example": [
+                        ["traco", "092"],
+                        ["traco", "0a1"],
+                        ["traco", "0b2"],
+                        ["traco", "1b1"],
+                        ["traco", "1c1"],
+                        ["traco", "1d2"]
+                      ],
+                      "explanation": "Em cima, uma de cada cor. Embaixo, duas amarelas e uma azul. Você achou a ordem!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A história da maçã",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "De onde vem a maçã? Conte em três quadros.",
+                    "hints": ["Comece pelo que é menor."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-2",
+                      "band": "faisca",
+                      "title": "A história da maçã",
+                      "goal": "De onde vem a maçã? Conte em três quadros.",
+                      "help": "Comece pelo que é menor.",
+                      "apps": ["Slides"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Achar o começo",
+                          "app": "Slides",
+                          "say": "O que foi para a terra primeiro? Ponha no quadro 1.",
+                          "tip": "Procure o que é bem pequeno e fica na terra.",
+                          "done": [
+                            {
+                              "key": "quadro:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar o meio",
+                          "app": "Slides",
+                          "say": "O que cresceu depois? Ponha no quadro 2.",
+                          "tip": "Procure o que cresce e fica bem alto.",
+                          "done": [
+                            {
+                              "key": "quadro:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar o fim",
+                          "app": "Slides",
+                          "say": "E o que apareceu no fim? Ponha no quadro 3.",
+                          "tip": "Procure o que dá para comer.",
+                          "done": [
+                            {
+                              "key": "quadro:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver a história",
+                          "app": "Slides",
+                          "say": "A história está montada. Toque em Ver a história.",
+                          "tip": "O botão Ver a história fica embaixo.",
+                          "done": [
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "historia",
+                        "quadros": [
+                          {
+                            "nome": "Maçã",
+                            "art": "maca"
+                          },
+                          {
+                            "nome": "Semente",
+                            "art": "semente"
+                          },
+                          {
+                            "nome": "Árvore",
+                            "art": "arvore"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-2",
+                      "rules": [
+                        {
+                          "key": "quadro:0",
+                          "accept": ["1"],
+                          "hint": "Olhe o quadro 1. O que a gente põe na terra para crescer?"
+                        },
+                        {
+                          "key": "quadro:1",
+                          "accept": ["2"],
+                          "hint": "Olhe o quadro 2. Onde a maçã fica pendurada?"
+                        },
+                        {
+                          "key": "quadro:2",
+                          "accept": ["0"],
+                          "hint": "Olhe o quadro 3. O que a gente colhe no fim?"
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta ver a história. Toque em Ver a história."
+                        }
+                      ],
+                      "example": [
+                        ["quadro:0", "1"],
+                        ["quadro:1", "2"],
+                        ["quadro:2", "0"],
+                        ["apresentar", "historia"]
+                      ],
+                      "explanation": "Primeiro, a semente. Depois, a árvore. No fim, a maçã!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "fa:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.0.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Pinte e guarde",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Seguir uma sequência e pôr os acontecimentos na ordem.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "fa.lab.0.1.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

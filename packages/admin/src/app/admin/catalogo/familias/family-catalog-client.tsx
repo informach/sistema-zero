@@ -47,7 +47,11 @@ function coverage(benefits: FamilyOfferBenefits): string {
   return 'Ferramentas fora das aulas, por perfil.'
 }
 
-function FamilyCatalog({ audience }: { audience: Platform }) {
+type ApprovalProps = { scope?: 'homologation' | 'sale' }
+function FamilyCatalog({
+  audience,
+  scope = 'homologation',
+}: ApprovalProps & { audience: Platform }) {
   const { get, send } = useCommunityRequests(audience)
   const [source, setSource] = useState<FamilyCatalogSourceView | null>(null)
   const [loading, setLoading] = useState(true)
@@ -258,6 +262,7 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
             </div>
           ) : null}
           <FamilyPriceRevisions
+            scope={scope}
             audience="kids"
             productId={productScope}
             refreshKey={libraryReceipt?.operationId ?? receipt?.operationId ?? null}
@@ -281,4 +286,4 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
     </div>
   )
 }
-export const FamilyCatalogClient = communityPage(FamilyCatalog)
+export const FamilyCatalogClient = communityPage<ApprovalProps>(FamilyCatalog)

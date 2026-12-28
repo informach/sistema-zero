@@ -24,7 +24,11 @@ export default async function LoginPage({ searchParams }: LoginProps) {
   // dos pais e, pela revisão do lote F, o bilhete da escola); o resto vai ao Início.
   const next = safeLoginNext(rawNext)
   const user = await getSession()
-  const slug = process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? cursoDeRetorno(next) : undefined
+  const slug =
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
+      ? cursoDeRetorno(next)
+      : undefined
   if (user) redirect(slug ? afterLoginHref(next) : (next ?? '/'))
   const curso = slug && entradaCurso(slug)
   if (slug && curso) {

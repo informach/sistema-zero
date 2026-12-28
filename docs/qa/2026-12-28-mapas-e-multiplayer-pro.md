@@ -24,3 +24,19 @@ A chamada com `withProgress=true` já tem a leitura inteira do mapa. Ela envia o
 Para comparar, registrar a versão e separar o primeiro acesso por link direto, a recarga com cache e a navegação pela trilha. Medir até a primeira parada utilizável e conferir, separadamente, a resposta do documento e a hora em que chegou o módulo do desenho. A referência a esse módulo e os links da arte devem corresponder à faixa e ao nível abertos.
 
 O tempo de INSERT inclui a espera pelo PostgreSQL. Uma demora no disco pode ultrapassar a janela de dois segundos da decisão. Verificar também `access.decision.expired_before_delivery` e `access.audit.unavailable`. Nenhuma das duas situações permite entregar o conteúdo com a decisão antiga.
+
+### Prova local do artefato do Pro
+
+Em 28/12, a projeção de cada um dos quatro motores Jogo 2D e 3D, simples e avançados, e de um quinto projeto Jogo 3D com cenário e rampa do Molda passou pelo Vite com a configuração confiável, pelo `pack-artifact.mjs` e pela entrega local de `serveCompiledFile`. Usar o endereço do artefato é importante. A transformação de um script externo com `defer` em script clássico embutido muda a ordem de execução.
+
+No Chromium, para cada projeto, as quatro telas isoladas aceitaram a ponte com estados do simulador e o encerramento. O projeto de ensaio do Molda cria uma única cena no canvas. Reaproveitar o roteiro inteiro do parque antes do cenário desmontava o primeiro renderizador ao criar o segundo. Esta prova local não testa admissão na sala online nem substitui a qualificação do Worker.
+
+### Endereços avulsos e endereços da trilha
+
+Conferir também `/bibliotecas/<id>` sem passar pela trilha. No documento privado, a página avulsa identifica a ilustração pela própria leitura do acervo com progresso, sem bloquear o quadro inicial da página. Somente uma página completa e reconhecida de Computação antecipa os recursos daquela faixa e nível. O conteúdo e as ações continuam sob a conferência da sessão no cliente. Continuam válidos os links de treino com `?jogo=NN`. A navegação cliente, a pré-busca, a sessão de suporte e o catálogo incompleto não antecipam recursos pelo documento.
+
+### Hidratação lenta
+
+Em um contexto novo, acompanhar o primeiro botão utilizável do mapa e a hora de chegada dos scripts. O módulo da tela de erro do grupo privado vem junto com a proteção da sessão. Não deve haver busca tardia desse módulo bloqueando a montagem. Não fixar o nome do arquivo, que muda a cada build.
+
+Repetir em um link avulso atrasando no navegador de teste um dos scripts iniciais em mais de cinco segundos. O documento antigo deve ser descartado. A nova consulta deve trazer o acervo e o progresso juntos (`withProgress=true`), sem ler tentativas à parte e sem iniciar uma partida. A expiração e a troca de perfil continuam impedindo o uso dos dados anteriores.

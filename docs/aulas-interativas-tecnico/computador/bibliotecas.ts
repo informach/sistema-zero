@@ -1,6 +1,6 @@
 /** Os nove lotes de cada faixa: três paradas em cada nível de Computação, Matemática e Finanças. */
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readdirSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { type Faixa, montar, type Parada } from './missao'
 
 export const RAIZ = resolve(import.meta.dir, '../../..')
@@ -122,7 +122,7 @@ const BNCC =
   'https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf'
 
 /** A versão que o Admin compara: sobe a cada mudança no texto ou nas regras já publicadas. */
-export const VERSAO_DO_CONTEUDO = 4
+export const VERSAO_DO_CONTEUDO = 5
 
 function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, origem: string) {
   const f = FAIXA[faixa]
@@ -142,7 +142,7 @@ function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, ori
     key: chave,
     contentVersion: VERSAO_DO_CONTEUDO,
     content: {
-      title: `Laboratório · ${p.nome}`,
+      title: `Laboratório ${i + 1} · ${p.nome}`,
       description: p.sobre,
       objectives: [
         {
@@ -249,15 +249,28 @@ function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, ori
   }
 }
 
+type Cabecalho = { key: string; sourceNamespace: string; contentVersion: number }
+/**
+ * O cabeçalho da biblioteca que já existe. Ela é publicada em vários lotes, e o texto que a família
+ * lê muda com o tempo: vale o do lote de maior versão.
+ */
+function cabecalhoDe(lote: string): Cabecalho {
+  const ler = (arquivo: string) => JSON.parse(readFileSync(arquivo, 'utf8')) as Cabecalho
+  const pasta = dirname(lote)
+  const base = ler(lote)
+  return readdirSync(pasta)
+    .filter((nome) => nome.endsWith('.json'))
+    .map((nome) => ler(resolve(pasta, nome)))
+    .filter((x) => x.key === base.key && x.sourceNamespace === base.sourceNamespace)
+    .reduce((maior, x) => (x.contentVersion > maior.contentVersion ? x : maior), base)
+}
+
 /** Os nove lotes da faixa. O cabeçalho é o da biblioteca que já existe, sem as atividades dela. */
 export function bibliotecasDa(faixa: Faixa, materias: Materias) {
   return NIVEIS.flatMap((nivel, j) =>
     MATERIAS.map((materia, k) => {
       const existente = resolve(AULAS_DA_FAIXA(faixa), 'bibliotecas', materia.lote(faixa, nivel))
-      const lote = JSON.parse(readFileSync(existente, 'utf8')) as {
-        key: string
-        sourceNamespace: string
-      }
+      const lote = cabecalhoDe(existente)
       return {
         ...lote,
         activities: (materias[k] ?? []).map((p, i) =>

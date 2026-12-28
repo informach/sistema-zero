@@ -1,6 +1,7 @@
 import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
+import { activeFamilyReferral } from '../family-referral'
 import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
 import { type AccountExtra, createAccountExtra } from './account-extra'
 import { createExtraBaseBillingStore } from './account-extra-store'
@@ -65,6 +66,7 @@ export function familyOrderService(
 ): FamilyOrderService {
   service ??= createFamilyOrderService({
     store: createFamilyOrderStore(db),
+    verifyReferral: (code) => activeFamilyReferral(gateway, code),
     catalog: gatewayCatalogQuotes(gateway),
     family: gatewayFamilyAuthority(gateway),
     libraries: gatewayLibraryDirectory(gateway),

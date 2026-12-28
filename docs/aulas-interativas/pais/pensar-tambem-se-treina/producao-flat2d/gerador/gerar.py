@@ -190,6 +190,7 @@ cenas = {'curso': 'pensar-tambem-se-treina', 'versao': 1, 'clipes': []}
 for n in range(1, 9):
     titulo_aula, objetivo = objetivos[n]
     out = [f'# Aula {n} · {titulo_aula}', '',
+           *(['Quando a Helena começar a falar, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.', ''] if n == 1 else []),
            f'Objetivo observável: {objetivo} · Faça você em casa: {FACA[n]}', '',
            f'Fala: [roteiro da aula](../{BASE}{n}.roteiro.md). Voz da professora: [{BASE}{n}.elevenlabs.txt](../{BASE}{n}.elevenlabs.txt). '
            'Guia de Perfis e BNCC dos filhos: [ALINHAMENTO.md](ALINHAMENTO.md). Acervo e poses: [README](README.md).', '']

@@ -1,0 +1,2207 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "julio",
+      "x": 496,
+      "y": 69,
+      "escala": 2.2,
+      "de": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "retornos": []
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1347,
+      "y": 133,
+      "escala": 2.11,
+      "de": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "retornos": []
+    },
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "de": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "retornos": []
+    }
+  ],
+  "pecas": [
+    {
+      "id": "conversa-cap4",
+      "arte": "aliado-conversa-cap4",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mapinha-pronto",
+      "arte": "aliado-mapinha-pronto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancelinha",
+      "arte": "aliado-cancelinha",
+      "x": 990,
+      "y": 889,
+      "escala": 0.55,
+      "de": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carrinho-papel",
+      "arte": "aliado-carrinho-papel",
+      "x": 594,
+      "y": 915,
+      "escala": 0.41,
+      "de": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pista-sem-carro",
+      "arte": "aliado-pista-sem-carro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+        "offset": 2.54,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "carrinho-papel-r",
+      "arte": "aliado-carrinho-papel",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Tenta agora",
+            "offset": 0.18,
+            "fim": false
+          },
+          "x": 886,
+          "y": 522,
+          "duracao": 0.98,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 0.64,
+            "fim": false
+          },
+          "x": 244,
+          "y": 522,
+          "duracao": 0.83,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 1.66,
+            "fim": false
+          },
+          "x": 328,
+          "y": 525,
+          "duracao": 0.22,
+          "arco": 0,
+          "graus": 12
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 1.893,
+            "fim": false
+          },
+          "x": 391,
+          "y": 576,
+          "duracao": 0.24,
+          "arco": 0,
+          "graus": 48
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 2.146,
+            "fim": false
+          },
+          "x": 450,
+          "y": 645,
+          "duracao": 0.19,
+          "arco": 0,
+          "graus": 27
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 2.349,
+            "fim": false
+          },
+          "x": 538,
+          "y": 674,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 2.572,
+            "fim": false
+          },
+          "x": 643,
+          "y": 642,
+          "duracao": 0.225,
+          "arco": 0,
+          "graus": -35
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 2.81,
+            "fim": false
+          },
+          "x": 702,
+          "y": 568,
+          "duracao": 0.23,
+          "arco": 0,
+          "graus": -42
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.053,
+            "fim": false
+          },
+          "x": 759,
+          "y": 526,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": -12
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.276,
+            "fim": false
+          },
+          "x": 877,
+          "y": 522,
+          "duracao": 0.28,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 4.11,
+            "fim": false
+          },
+          "x": 1432,
+          "y": 522,
+          "duracao": 0.82,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "faltou-chave",
+      "arte": "aliado-faltou-chave",
+      "x": 220,
+      "y": 174,
+      "escala": 1,
+      "de": {
+        "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+        "offset": 1.46,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "com-chave",
+      "arte": "aliado-com-chave",
+      "x": 296,
+      "y": 175,
+      "escala": 1,
+      "de": {
+        "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+        "offset": 2.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "cancela-a3",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta agora",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.55,
+            "fim": false
+          },
+          "x": 801.33,
+          "y": 323.91,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -15
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.64,
+            "fim": false
+          },
+          "x": 774.59,
+          "y": 388.96,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -30
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.73,
+            "fim": false
+          },
+          "x": 765.59,
+          "y": 458.71,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -45
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.82,
+            "fim": false
+          },
+          "x": 774.96,
+          "y": 528.41,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -60
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.91,
+            "fim": false
+          },
+          "x": 802.04,
+          "y": 593.32,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -75
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 4.0,
+            "fim": false
+          },
+          "x": 845.0,
+          "y": 649.0,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -90
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-cancela",
+      "arte": "aliado-mao-cancela",
+      "x": 997,
+      "y": -120,
+      "escala": 0.96,
+      "de": {
+        "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+        "offset": 3.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+        "offset": 4.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.55,
+            "fim": false
+          },
+          "x": 1042.03,
+          "y": -125.93,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.64,
+            "fim": false
+          },
+          "x": 1084.0,
+          "y": -143.31,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.73,
+            "fim": false
+          },
+          "x": 1120.04,
+          "y": -170.96,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.82,
+            "fim": false
+          },
+          "x": 1147.69,
+          "y": -207.0,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 3.91,
+            "fim": false
+          },
+          "x": 1165.07,
+          "y": -248.97,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 4.0,
+            "fim": false
+          },
+          "x": 1171.0,
+          "y": -294.0,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+            "offset": 4.11,
+            "fim": false
+          },
+          "x": 1181,
+          "y": -842,
+          "duracao": 0.34,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "pista-sem-carro-r",
+      "arte": "aliado-pista-sem-carro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel-r",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio-r",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa-r",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-desvio",
+      "arte": "aliado-seta-desvio",
+      "x": 329,
+      "y": 516,
+      "escala": 0.89,
+      "de": {
+        "fala": "essa seta aqui",
+        "offset": -0.41,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "carrinho-papel-r-r",
+      "arte": "aliado-carrinho-papel",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "teto-tunel-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aí eu desenhei",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "setinha-folha",
+      "arte": "aliado-setinha-folha",
+      "x": 656,
+      "y": 916,
+      "escala": 0.33,
+      "de": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.8,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "portas-pai",
+      "arte": "aliado-portas-pai",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "pro pessoal do trabalho",
+        "offset": 0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "entraram-aqui",
+      "arte": "aliado-entraram-aqui",
+      "x": 561,
+      "y": 613,
+      "escala": 1,
+      "de": {
+        "fala": "pra entrada errada",
+        "offset": -0.21,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-nova",
+      "arte": "aliado-seta-nova",
+      "x": 1199,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "uma seta também",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "virou-assunto",
+      "arte": "aliado-virou-assunto",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na chave do jogo",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "historia-chave",
+      "arte": "aliado-historia-chave",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Na chave do jogo",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "No trabalho do Júlio",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "historia-porta",
+      "arte": "aliado-historia-porta",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "No trabalho do Júlio",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando o pai contou",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "normal",
+      "arte": "aliado-normal",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "e ouve",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora se ontem",
+        "offset": 0.13,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "ontem",
+      "arte": "aliado-ontem",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Agora se ontem",
+        "offset": 0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "você já tem o que",
+        "offset": -0.03,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "virou-assunto-r",
+      "arte": "aliado-virou-assunto",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pra explicar o que",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pista-sem-carro-r-r",
+      "arte": "aliado-pista-sem-carro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel-r-r",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio-r-r",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa-r-r",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "carrinho-papel-r-r-r",
+      "arte": "aliado-carrinho-papel",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "teto-tunel-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se ele disser",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "dedo-dede",
+      "arte": "aliado-dedo-dede",
+      "x": 511,
+      "y": 760,
+      "escala": 0.87,
+      "de": {
+        "fala": "disser Aqui",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true
+    },
+    {
+      "id": "pergunta-ouvir",
+      "arte": "aliado-pergunta-ouvir",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa na última coisa que seu filho te mostrou. O que você ficou com vontade de saber?",
+        "offset": 0.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Com um adolescente, às vezes basta dizer Quando você quiser mostrar, eu quero ver. E, quando ele vier, dá uma olhada antes de dar palpite.",
+        "offset": 0.26,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "sem-sugestao",
+      "arte": "aliado-sem-sugestao",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E quando ele vier",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na prática desta aula, em Um assunto em comum, seu filho chega todo feliz com uma novidade sobre o Léo. Escolha o que você diria e veja como a conversa continua. Depois, na página cinco da apostila, anote um detalhe que você quer lembrar da próxima vez que conversar com o seu filho.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pratica-tres",
+      "arte": "aliado-pratica-tres",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Na prática desta aula, em Um assunto em comum, seu filho chega todo feliz com uma novidade sobre o Léo. Escolha o que você diria e veja como a conversa continua. Depois, na página cinco da apostila, anote um detalhe que você quer lembrar da próxima vez que conversar com o seu filho.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "seu filho chega",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pratica-leo",
+      "arte": "aliado-pratica-leo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "seu filho chega",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Escolha o que você",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pratica-resposta",
+      "arte": "aliado-pratica-resposta",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Escolha o que você",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na página cinco",
+        "offset": -0.35,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pagina-cinco",
+      "arte": "aliado-pagina-cinco",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "na página cinco",
+        "offset": -0.35,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mais pra frente eu vou te contar como os jogos abriram essa porta lá em casa.",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "conversa-cap5",
+      "arte": "aliado-conversa-cap5",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -2.57,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pista-sem-carro-r-r-r",
+      "arte": "aliado-pista-sem-carro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel-r-r-r",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio-r-r-r",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa-r-r-r",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": 3.87,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "seta-desvio-r",
+      "arte": "aliado-seta-desvio",
+      "x": 329,
+      "y": 516,
+      "escala": 0.89,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carrinho-papel-r-r-r-r",
+      "arte": "aliado-carrinho-papel",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 2.97,
+            "fim": false
+          },
+          "x": 328,
+          "y": 525,
+          "duracao": 0.22,
+          "arco": 0,
+          "graus": 12
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 3.203,
+            "fim": false
+          },
+          "x": 391,
+          "y": 576,
+          "duracao": 0.24,
+          "arco": 0,
+          "graus": 48
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 3.456,
+            "fim": false
+          },
+          "x": 450,
+          "y": 645,
+          "duracao": 0.19,
+          "arco": 0,
+          "graus": 27
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 3.659,
+            "fim": false
+          },
+          "x": 538,
+          "y": 674,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 3.882,
+            "fim": false
+          },
+          "x": 643,
+          "y": 642,
+          "duracao": 0.225,
+          "arco": 0,
+          "graus": -35
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 4.12,
+            "fim": false
+          },
+          "x": 702,
+          "y": 568,
+          "duracao": 0.23,
+          "arco": 0,
+          "graus": -42
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 4.363,
+            "fim": false
+          },
+          "x": 759,
+          "y": 526,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": -12
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 4.586,
+            "fim": false
+          },
+          "x": 877,
+          "y": 522,
+          "duracao": 0.28,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 6.1,
+            "fim": false
+          },
+          "x": 1402,
+          "y": 522,
+          "duracao": 0.85,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel-r-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.37,
+            "fim": false
+          },
+          "x": 801.33,
+          "y": 323.91,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -15
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.46,
+            "fim": false
+          },
+          "x": 774.59,
+          "y": 388.96,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -30
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.55,
+            "fim": false
+          },
+          "x": 765.59,
+          "y": 458.71,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -45
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.64,
+            "fim": false
+          },
+          "x": 774.96,
+          "y": 528.41,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -60
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.73,
+            "fim": false
+          },
+          "x": 802.04,
+          "y": 593.32,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -75
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.82,
+            "fim": false
+          },
+          "x": 845.0,
+          "y": 649.0,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -90
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-cancela-r",
+      "arte": "aliado-mao-cancela",
+      "x": 997,
+      "y": -120,
+      "escala": 0.96,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": 5.16,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": 6.29,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.37,
+            "fim": false
+          },
+          "x": 1042.03,
+          "y": -125.93,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.46,
+            "fim": false
+          },
+          "x": 1084.0,
+          "y": -143.31,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.55,
+            "fim": false
+          },
+          "x": 1120.04,
+          "y": -170.96,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.64,
+            "fim": false
+          },
+          "x": 1147.69,
+          "y": -207.0,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.73,
+            "fim": false
+          },
+          "x": 1165.07,
+          "y": -248.97,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.82,
+            "fim": false
+          },
+          "x": 1171.0,
+          "y": -294.0,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+            "offset": 5.93,
+            "fim": false
+          },
+          "x": 1181,
+          "y": -842,
+          "duracao": 0.34,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "cancela-papel",
+      "arte": "aliado-cancela-papel",
+      "x": 215,
+      "y": 123,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": 3.84,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "com-chave-r",
+      "arte": "aliado-com-chave",
+      "x": 291,
+      "y": 165,
+      "escala": 1,
+      "de": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": 3.91,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "ponte-tela",
+      "arte": "aliado-ponte-tela",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E na tela",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Será que pra ajudar",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pergunta-codigo",
+      "arte": "aliado-pergunta-codigo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Será que pra ajudar",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos ver isso",
+        "offset": -0.2,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Quando o pai contou",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e ouve",
+        "offset": -0.09,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "você já tem o que",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra explicar o que",
+        "offset": -0.12,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Pode ser só",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa na última coisa que seu filho te mostrou. O que você ficou com vontade de saber?",
+        "offset": 0.74,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Com um adolescente, às vezes basta dizer Quando você quiser mostrar, eu quero ver. E, quando ele vier, dá uma olhada antes de dar palpite.",
+        "offset": 0.26,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E quando ele vier",
+        "offset": -0.05,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Mais pra frente eu vou te contar como os jogos abriram essa porta lá em casa.",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": -2.57,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Vamos ver isso",
+        "offset": -0.2,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+        "offset": 1.12,
+        "fim": true
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Pai, vem ver o que eu fiz!",
+        "offset": 0.15,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.16
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Ué, você pôs uma cancela aqui na entrada do túnel?",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.44
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "É! Antes dava pra entrar sem a chave. Tenta agora!",
+        "offset": 0.18,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "E o Léo, quando jogou, achou a chave?",
+        "offset": 0.46,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.58
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "O Léo passou reto três vezes, pai! Aí eu desenhei essa seta aqui.",
+        "offset": 0.17,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.81
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+        "offset": 0.33,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.8
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Ué, o que aconteceu, pai?",
+        "offset": 0.07,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Reparou onde começou essa conversa? Na chave do jogo. E onde foi parar? No trabalho do Júlio. Quando o pai contou um pedacinho do dia dele, foi o Dedé que quis saber mais.",
+        "offset": 0.05,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": "que quis saber mais",
+      "pose": "cara-feliz",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "Como foi o dia",
+      "pose": "cara-curiosa",
+      "segundos": 1.13
+    },
+    {
+      "ator": "helena",
+      "em": "E aí alguém",
+      "pose": "cara-curiosa",
+      "segundos": 1.67
+    },
+    {
+      "ator": "helena",
+      "em": "vai escolhendo",
+      "pose": "apresentar",
+      "segundos": 1.91
+    },
+    {
+      "ator": "helena",
+      "em": "Pensa na última",
+      "pose": "cara-curiosa",
+      "segundos": 1.47
+    },
+    {
+      "ator": "helena",
+      "em": "Quando você quiser",
+      "pose": "cara-feliz",
+      "segundos": 1.88
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na prática desta aula, em Um assunto em comum, seu filho chega todo feliz com uma novidade sobre o Léo. Escolha o que você diria e veja como a conversa continua. Depois, na página cinco da apostila, anote um detalhe que você quer lembrar da próxima vez que conversar com o seu filho.",
+        "offset": 0.13,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.95
+    },
+    {
+      "ator": "helena",
+      "em": "todo feliz",
+      "pose": "cara-feliz",
+      "segundos": 2.39
+    },
+    {
+      "ator": "helena",
+      "em": "anote um detalhe",
+      "pose": "apresentar",
+      "segundos": 2.21
+    },
+    {
+      "ator": "helena",
+      "em": "Mais pra frente",
+      "pose": "cara-feliz",
+      "segundos": 1.87
+    },
+    {
+      "ator": "helena",
+      "em": "E na tela",
+      "pose": "cara-curiosa",
+      "segundos": 1.94
+    },
+    {
+      "ator": "helena",
+      "em": "aprender a programar",
+      "pose": "pensar",
+      "segundos": 1.44
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos ver isso",
+      "pose": "cara-feliz",
+      "segundos": 1.73
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Outro dia, ele chama o pai",
+      "ilustracao": "conversa-cap4"
+    },
+    {
+      "acao": "E pra pôr isso na tela?",
+      "ilustracao": "conversa-cap5"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Pai, vem ver o que eu fiz!",
+      "tomada": "aliado-conversa-fala-140-539341b99f3b"
+    },
+    {
+      "ator": "julio",
+      "fala": "Ué, você pôs uma cancela aqui na entrada do túnel?",
+      "tomada": "aliado-conversa-fala-141-f8567661db83"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "É! Antes dava pra entrar sem a chave. Tenta agora!",
+      "tomada": "aliado-conversa-fala-142-a0f110488c87"
+    },
+    {
+      "ator": "julio",
+      "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+      "tomada": "aliado-conversa-fala-143-7b976e31ce7b"
+    },
+    {
+      "ator": "julio",
+      "fala": "E o Léo, quando jogou, achou a chave?",
+      "tomada": "aliado-conversa-fala-144-47dd23989407"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "O Léo passou reto três vezes, pai! Aí eu desenhei essa seta aqui.",
+      "tomada": "aliado-conversa-fala-145-e4244e4876c8"
+    },
+    {
+      "ator": "julio",
+      "fala": "Ah, se eu tivesse pensado nisso hoje cedo!",
+      "tomada": "aliado-conversa-fala-146-46195bd65db3"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Ué, o que aconteceu, pai?",
+      "tomada": "aliado-conversa-fala-147-37e4aaf59fbf"
+    },
+    {
+      "ator": "julio",
+      "fala": "Mandei um mapa pro pessoal do trabalho. Foi todo mundo pra entrada errada!",
+      "tomada": "aliado-conversa-fala-148-9bdcf74f369f"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Pai, põe uma seta também!",
+      "tomada": "aliado-conversa-fala-149-8f8b7fa1e2cb"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+          "offset": 4.09,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.09
+      },
+      {
+        "em": {
+          "fala": "Ih, travou! Pera aí, vou voltar pra pegar a chave.",
+          "offset": -0.11,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "Na pista de papel, quem levantava a cancela era o Dedé. Ele olhava pra mão do pai e via se ele tinha pegado a chave. E na tela? Como é que o computador vai saber? Será que pra ajudar seu filho você vai precisar aprender a programar? Vamos ver isso na próxima aula.",
+          "offset": 5.91,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.09
+      }
+    ]
+  }
+}

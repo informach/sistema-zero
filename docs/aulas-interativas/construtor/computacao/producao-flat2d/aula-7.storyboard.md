@@ -1,6 +1,6 @@
 # Aula 7 · Por dentro da estação
 
-Objetivo observável: Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa. · BNCC: EF05CO05 · EF05CO07 · Faça você: Ligar as peças do caminho do canto da ave; depois, quem organiza o pedido e a saída que leva o som à turma.
+Objetivo observável: Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa. · BNCC: EF05CO05 · EF05CO07 · Faça você: Monte o caminho do canto da ave. Depois, em Ajustes, escolha por onde o som vai sair. Toque o canto em Arquivos. A turma toda consegue ouvir?
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -24,7 +24,7 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 
 **Voz do Zappy:** “Então a foto mora dentro da tela?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `jardim-da-estacao`; objetos `borboleta`, `tablet-da-estacao`, `tablet-por-dentro`, `camera`, `processador`, `armazenamento`, `tela-do-tablet`, `linha-pontilhada`.
 
@@ -44,10 +44,11 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 8 | “adianta mudar a cor da borboleta? Faça o joinha.” | comparação | As duas impressoras e o cartaz na tela, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | separar o conteúdo do destino |
 | 9 | “o que precisa mudar é o destino do pedido.” | superior | No diagrama, o trecho da linha do pedido entre o sistema operacional e as peças ganha um contorno; a impressora da sala pisca uma vez. | Helena `apresentar`, `joinha-baixo` | programa | nomear o destino |
 | 10 | “Pense num outro pedido do dia a dia” | médio da professora | O diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
-| 11 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Mostre a primeira etapa do caminho. Em seguida, aproxime o ícone Ajustes e abra as opções de saída de som. | Helena `apresentar` | aplicativo | passar a vez |
+| 11 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a ave e as peças do caminho do som soltas. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 12 | “Em Ajustes, escolha a saída. Em Arquivos, teste o canto.” | detalhe | Aproxime Ajustes e as opções de saída. Em Arquivos, localize Canto da ave. Deixe o teste terminar antes de voltar ao caminho. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz da Debinha:** “Ué, cadê o meu cartaz?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `cartaz-da-borboleta`, `programa-de-desenho`, `camada-do-sistema`, `recepcao-da-estacao`, `impressora-da-sala`, `impressora-da-secretaria`, `ave-no-galho`, `pecas-do-som`.
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `cartaz-da-borboleta`, `programa-de-desenho`, `camada-do-sistema`, `recepcao-da-estacao`, `impressora-da-sala`, `impressora-da-secretaria`, `ave-no-galho`, `pecas-do-som`, `computador-da-missao`.

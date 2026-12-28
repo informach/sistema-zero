@@ -49,7 +49,8 @@ function Alto({ tela }: { tela: string }) {
   if (tela === 'inicio')
     return (
       <AltoDaPagina
-        titulo="Olá, Debinha!"
+        titulo={faixa === 'faisca' ? 'Oi, Debinha!' : 'Olá, Debinha!'}
+        saudacao={null}
         frase="Continue seu projeto."
         fala={['Olá!']}
         numeros={numeros}

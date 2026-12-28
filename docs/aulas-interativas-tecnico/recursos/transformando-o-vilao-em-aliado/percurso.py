@@ -1,0 +1,61 @@
+"""Índice da preparação e material para revisão no navegador."""
+from html import escape
+from ilustracoes import icone
+
+def montar(prod,aulas,clips,font,logo,portrait,put):
+    css=font+"""
+*{box-sizing:border-box}body{margin:0;background:#f1f5fc;color:#142746;font:600 1.05rem/1.48 Nunito,sans-serif;overflow-wrap:anywhere}
+main{max-width:1090px;margin:auto;padding:clamp(12px,3vw,38px)}header{border-radius:30px;background:#0a2453;color:white;position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,4vw,46px)}
+h1,h2,h3{font:800 1.58rem/1.08 'Baloo 2',sans-serif;margin:.5em 0;color:#072c6d;text-wrap:balance}
+h1{font-size:clamp(2rem,5.4vw,3.8rem);color:white;max-width:17ch}em{font-style:normal;color:#ffcf55}
+h2{font-size:1.96rem;margin-top:1.2em}p{margin:.7em 0}header p{max-width:min(45ch,65%)}@media(max-width:960px){header p{max-width:100%}}header .marca{width:155px;max-width:100%}
+header .rosto{background:#fff1c8;position:absolute;width:27%;right:4%;bottom:-7%;z-index:-1;aspect-ratio:1;border-radius:50%;border:7px solid #ffcb4a}
+header .rosto img{width:100%;height:100%;object-fit:contain}
+a{font-weight:800;text-underline-offset:.2em;color:#1042a2;display:inline-flex;align-items:center;justify-content:center;padding:.55rem .8rem;min-height:46px;border-radius:14px;line-height:1.26;background:#eaf1ff;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}header a:first-child{background:#ffcf55;color:#162747}
+a:hover{text-decoration:underline}a:focus-visible{outline:4px solid #0a83c4;outline-offset:3px}
+ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+ol a{background:white;color:#0a306c;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:15px;gap:10px;border-bottom:4px solid #a6c5fb}
+ol span{color:#365276;font-size:.91rem}
+section{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+article{display:flex;flex-direction:column;position:relative;background:white;border:1px solid #d8e3f2;border-radius:24px;padding:clamp(16px,2.5vw,27px)}
+.k{font-size:.85rem;color:#304c76;letter-spacing:.035em;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+svg{width:68px;flex:none;border-radius:18px;background:#fff3d4;padding:5px}article:nth-child(even) svg{background:#dcf5ed}
+article p{margin:0 0 .85em}article nav{margin-top:auto}article a:first-child{background:#104bbd;color:white}
+footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a{background:white}
+@media(max-width:960px){ol{grid-template-columns:repeat(2,1fr)}ol li:last-child{grid-column:1/-1}header .rosto{display:none}}
+@media(max-width:680px){section,ol{grid-template-columns:1fr}ol a{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:11px 15px}article nav a{flex:1 1 82px}nav a{flex:auto}}
+"""
+    topo='''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformando o vilão em aliado • Percurso</title>'''
+    h=[topo+'<style>'+css+'</style><main id="inicio"><header><img class="marca" src="'+logo+'" alt="Sistema Zero Família"><div class="rosto"><img src="'+portrait+'" alt=""></div>',
+       '''<h1>Transformando <em>o vilão em aliado</em></h1><p>Como aproveitar o tempo de tela que seu filho já tem pra ajudar ele a pensar, tomar decisões e mostrar as próprias ideias?</p>
+       <nav><a href="ensaio.html#1">Começar pela aula 1</a><a href="../leitura.html">Ler o curso</a><a href="../index.html">Praticar</a></nav></header>
+       <h2>Como uma ideia leva à outra</h2><p>Abra cada passo na fala da Helena. Se precisar parar, salve a página da cena nos favoritos. Nas práticas, experimente “E se a situação mudar?” para testar outra decisão.</p><ol>''']
+    for i,(label,alvo,t) in enumerate([('O que preocupa?','1','O passeio ficou pra depois'),('Riscos e limites','1-4','O que proteger na rotina'),('A tela é uma ferramenta','1-5','Duas tardes de mesma duração'),('Como a criança aprende?','2','O que ela precisa decidir'),('Cada uso na família','3','Assistir, jogar e criar')],1):
+        h.append(f'<li><a href="ensaio.html#{alvo}">{i}. {label}<span>{t}</span></a></li>')
+    h.append('</ol><h2>Oito aulas pra experimentar em casa</h2><section>')
+    casos=[
+     ('gato','O vídeo do gato terminou. Outro começou e escureceu antes do passeio. Compare essa tarde com a chamada em que Dedé ensina a avó a dobrar um avião.','Na dúvida, use as cinco perguntas pra escolher entre acompanhar, esperar ou guardar a tela.'),
+     ('mochila','A toalha já está na mochila. O pai dá uma pista e ouve “não sei”. O que ele pode mudar na ajuda?','Experimente outra pista e veja quando esperar, mostrar ou deixar que a criança tente sem ajuda.'),
+     ('volta','Na mesma curva, quem assiste pode prever o que vai acontecer. Quem dirige escolhe quando desacelerar. E quem desenha a pista?','Encaixe a peça indicada. Depois tente sem a marca. Em que momento você precisou planejar o caminho?'),
+     ('aviao','Pra Júlio, os dois aviões parecem iguais. Dedé mostra onde olhar. Outra hora, Debinha quer ouvir a história em paz.','Se ele nunca chama pra assistir, experimente uma aproximação. Confira também uma promessa de um anúncio.'),
+     ('jogar','Num dia, Dedé fica bravo depois de perder. No outro, ele já chega triste e pede pra jogar.','Compare duas tentativas na curva. Escolha quando conversar e quando proteger seu filho.'),
+     ('desenho','O dinossauro ganhou asas. Uma seta ficou entre dois portões. Um gato de pelúcia precisa sumir.','Teste uma ideia no mapa. Veja qual portão alguém escolheria só de olhar a seta.'),
+     ('dino','Debinha sabe o esconderijo, mas duas cartas servem. Dá pra acertar por sorte mesmo com uma pista ruim.','Invente duas pistas. Quantas cartas vão sobrar? Veja em que passo cada carta saiu e mude uma pista.'),
+     ('coracao','A bicicleta volta e o vídeo do gato também. Na próxima vez, pode ser que a criança não queira companhia.','Monte um cartão com a sua frase. Veja como ajustar o plano se o dia apertar ou seu filho mudar de ideia.')]
+    for n,(a,(fig,hist,acao)) in enumerate(zip(aulas,casos,strict=True),1):
+        s=sum(x['duracaoEstimadaS'] for x in clips if x['aula']==n)
+        h.append(f'''<article id="a{n}"><div class="k">{icone(fig)} Aula {n} · cerca de {round(s/60)} min</div>
+        <h3>{escape(a['titulo'])}</h3><p>{hist}</p><p><strong>{escape(a['pratica'])}</strong><br>{acao}</p>
+        <nav><a href="ensaio.html#{n}">Ver cenas</a><a href="../leitura.html#a{n}">Ler aula</a><a href="../index.html#{n}">Praticar</a></nav></article>''')
+    h.append('''</section><footer><h3>Na hora em que você precisar</h3><p>O guia ajuda a escolher uma fala. A apostila serve pra anotar o que funcionou. Se a criança só quer descansar, o convite pode ficar pra depois.</p>
+    <nav><a href="../guia.html">Guia por idade</a><a href="../apostila.html">Apostila digital</a><a href="../apostila.pdf">PDF preenchível</a><a href="../certificado-modelo.pdf">Certificado modelo</a><a href="../pesquisa.html">Pesquisa</a><a href="#inicio">Início</a></nav></footer></main></html>''')
+    put(prod/'percurso.html',''.join(h))
+    put(prod/'aberturas.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Aberturas</title><a href="percurso.html">Escolher uma aula</a><script>location.replace("percurso.html")</script></html>')
+    fonte=prod.parent/'pesquisa.md'
+    if fonte.exists():
+        import markdown
+        body=markdown.markdown(fonte.read_text(encoding='utf8'))
+        for n in range(1,8):
+            body=body.replace(f'<h3>Aula {n}.',f'<h3 id="fonte{n}">Aula {n}.')
+        put(prod.parent/'pesquisa.html',topo.replace('Percurso','Pesquisa')+'<style>'+css+'main{max-width:820px}h1{color:#092c66}main ol{display:block;list-style:decimal;padding-left:1.4em}main ol li{margin:0 0 1em}main h3{scroll-margin-top:1em}main p a,main li a{display:inline;padding:0;background:none;text-decoration:underline}</style><main><a href="producao-flat2d/percurso.html">Voltar ao curso</a>'+body+'</main></html>')

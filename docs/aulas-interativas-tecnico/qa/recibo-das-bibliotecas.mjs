@@ -5,7 +5,8 @@
  *   node docs/aulas-interativas-tecnico/qa/recibo-das-bibliotecas.mjs lista.json
  *
  * Grava `bibliotecas-na-staging.json`, aqui ao lado, e os `cadastro-staging.json` da Matemática de
- * cada faixa. Termina com erro se faltar alguma atividade publicada ou sobrar alguma que saiu dos arquivos.
+ * cada faixa. Com uma lista parcial, só as bibliotecas dela mudam no recibo. Termina com erro se faltar
+ * alguma atividade publicada ou sobrar alguma que saiu dos arquivos.
  */
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -88,20 +89,20 @@ try {
   await fechar()
 }
 
+const conferidas = [...recibos].map(([slug, { remota, itens }]) => ({
+  id: remota.id,
+  slug,
+  title: remota.title,
+  state: remota.state,
+  version: remota.version,
+  activities: itens.length,
+  published: itens.filter((i) => i.revisionId).length,
+}))
+const deAntes = existsSync(SAIDA) ? ler(SAIDA).libraries.filter((l) => !recibos.has(l.slug)) : []
 gravar(SAIDA, {
   environment: 'staging',
   checkedAt: agora,
-  libraries: [...recibos]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([slug, { remota, itens }]) => ({
-      id: remota.id,
-      slug,
-      title: remota.title,
-      state: remota.state,
-      version: remota.version,
-      activities: itens.length,
-      published: itens.filter((i) => i.revisionId).length,
-    })),
+  libraries: [...deAntes, ...conferidas].sort((a, b) => a.slug.localeCompare(b.slug)),
 })
 const porFaixa = Map.groupBy(ler(MATEMATICA).libraries, (l) => l.profile)
 for (const [faixa, bibliotecas] of porFaixa) {

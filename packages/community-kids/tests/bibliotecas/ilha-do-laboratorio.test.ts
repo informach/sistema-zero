@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
 import { AGE_BANDS } from '@sistemazero/core/age-bands/vocabulary'
 import { type Materia, marcoDoLugar } from '@sistemazero/ui/kids/mapa'
 import { parteDoLugar } from '../../src/components/kids/bibliotecas/dados'
@@ -73,7 +74,7 @@ test('depois do último jogo vem a primeira missão, e depois da última, o mapa
   if (!ultima) throw new Error('sem jogos')
   const missoes = ['Horta quadriculada', 'Diário do clima'].map((nome, i) => ({
     activityId: `m${i}`,
-    title: `Laboratório · ${nome}`,
+    title: `Laboratório ${i + 1} · ${nome}`,
     revisionId: `rm${i}`,
   }))
   const depois = (titulo: string, mecanica = ultima.mechanic, lista = missoes) =>
@@ -82,4 +83,44 @@ test('depois do último jogo vem a primeira missão, e depois da última, o mapa
   expect(depois(ultima.title, ultima.mechanic, [])).toBe('fim')
   expect(depois(missoes[0]?.title ?? '', 'simulador')).toMatchObject({ item: missoes[1] })
   expect(depois(missoes[1]?.title ?? '', 'simulador')).toBe('mapa')
+})
+
+test('na Faísca, as missões ficam entre o último jogo e o baú, que só abre no fim', () => {
+  const missoes = ['A lojinha', 'O cofrinho'].map((nome, i) => ({
+    activityId: `m${i}`,
+    title: `Laboratório ${i + 1} · ${nome}`,
+    revisionId: `rm${i}`,
+  }))
+  for (const nivel of ['financas-basico', 'financas-intermediario', 'financas-avancado']) {
+    const trilha = FAISCA_TRAILS.find((t) => t.perfil === 'faisca' && t.level === nivel)
+    const paradas = paradasDaBiblioteca(
+      (trilha?.stops ?? []).map(({ title }, i) => ({
+        activityId: `j${i}`,
+        title,
+        revisionId: `r${i}`,
+      })) as never,
+    )
+    const [antes, bau] = paradas.slice(-2)
+    if (!antes || !bau) throw new Error('sem jogos')
+    expect(bau.desafio).toBe(true)
+    const tudo = paradas.map(({ item }) => ({
+      activityId: item.activityId,
+      state: 'completed' as const,
+      sharedSessionId: null,
+    }))
+    const depois = (
+      titulo: string,
+      mecanica: typeof bau.mechanic,
+      feitas = tudo,
+      lista = missoes,
+    ) => paradaDepois(paradas, feitas, { titulo, mecanica }, lista)
+    expect(depois(antes.title, antes.mechanic)).toMatchObject({ item: missoes[0] })
+    expect(depois(missoes[0]?.title ?? '', 'simulador')).toMatchObject({ item: missoes[1] })
+    expect(depois(missoes[1]?.title ?? '', 'simulador')).toMatchObject({ item: bau.item })
+    expect(depois(missoes[1]?.title ?? '', 'simulador', [])).toEqual(
+      nivel === 'financas-basico' ? { nome: bau.title, item: bau.item } : 'mapa',
+    )
+    expect(depois(bau.title, bau.mechanic)).toBe('fim')
+    expect(depois(antes.title, antes.mechanic, tudo, [])).toMatchObject({ item: bau.item })
+  }
 })

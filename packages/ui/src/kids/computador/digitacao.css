@@ -1,0 +1,1081 @@
+/* Peças do treino de digitação, medidas na janela do programa, inclusive no modo ampliado. */
+@layer components {
+  @keyframes kz-dt-voo {
+    50% {
+      transform: translateY(-5px) rotate(-3deg);
+    }
+  }
+  .kz-digitacao {
+    line-height: 1.3;
+    font-weight: 800;
+    :where(button:not(.kz-botao, .kz-programa__botoes button, .kz-ouvir)) {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    button:disabled {
+      cursor: default;
+    }
+    button:focus-visible {
+      outline: 3px solid var(--kz-azul);
+      outline-offset: 3px;
+    }
+    :where(svg.lucide) {
+      width: 1.3em;
+      height: 1.3em;
+      stroke-width: 2.6;
+      flex: none;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    .kz-dt-title,
+    .kz-dt-phrase,
+    kbd {
+      font: 800 1.8rem / 1.1 var(--font-display, "Baloo 2", sans-serif);
+    }
+    .kz-programa__dentro {
+      padding: 0;
+      gap: 0;
+    }
+    & > header {
+      background: var(--sz-over-action);
+      padding: 6px 10px 6px 18px;
+      position: relative;
+      border-bottom: 2px solid color-mix(in srgb, var(--sz-action) 20%, white);
+    }
+    .kz-programa__nome {
+      display: flex;
+      align-items: center;
+    }
+    .kz-dt-title {
+      font-size: calc(var(--fx-apoio) * 1.48);
+    }
+    & > header > .kz-ladrilho {
+      --kz-lado: 34px;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    header nav {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      transform: translateX(-50%);
+    }
+    nav button,
+    .kz-dt-square,
+    .kz-dt-subbtn,
+    .kz-dt-mission,
+    .kz-dt-stats,
+    .kz-dt-stats > div,
+    .kz-dt-settings,
+    .kz-dt-coach,
+    .kz-dt-top,
+    .kz-dt-bottom,
+    .kz-dt-guide,
+    .kz-dt-sub,
+    .kz-dt-stars,
+    .kz-dt-actions,
+    .kz-dt-summary,
+    .kz-dt-results > div,
+    .kz-dt-choices button {
+      display: flex;
+      align-items: center;
+    }
+    nav button,
+    .kz-dt-square,
+    .kz-dt-subbtn {
+      justify-content: center;
+      font: 900 var(--fx-apoio) / 1 var(--font-nunito, Nunito, sans-serif);
+      gap: 8px;
+      border-radius: 13px;
+      min-height: 40px;
+      padding: 0 16px;
+      color: var(--sz-ink-muted);
+    }
+    nav button[aria-current] {
+      color: var(--sz-action);
+      background: white;
+      box-shadow: 0 2px 0 color-mix(in srgb, var(--sz-action) 25%, white);
+    }
+    nav button:hover,
+    .kz-programa__botoes button:hover {
+      background: #ffffffb8;
+    }
+    .kz-dt-mobileNav {
+      display: none;
+    }
+    .kz-dt-train {
+      display: flex;
+      flex: 1;
+      min-height: min-content;
+      width: min(100%, 1160px);
+      margin: 0 auto;
+      padding: clamp(12px, 2.3vh, 24px) 3.6% 1.4%;
+      justify-content: space-evenly;
+      gap: clamp(12px, 2vh, 23px);
+      --keyH: clamp(37px, 5.85vh, 61px);
+    }
+    .kz-dt-train,
+    .kz-dt-guide,
+    .kz-dt-stats span,
+    .kz-dt-panel,
+    dialog[open] {
+      flex-direction: column;
+    }
+    .kz-dt-top,
+    .kz-dt-bottom {
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kz-dt-mission {
+      gap: 14px;
+      flex: 1;
+    }
+    .kz-dt-mission .kz-ladrilho,
+    .kz-dt-choices .kz-ladrilho {
+      --kz-lado: 50px;
+    }
+    .kz-dt-mission h1 {
+      font-size: clamp(1.4rem, 2.6cqw, 2rem);
+    }
+    .kz-dt-sub {
+      font-size: var(--fx-apoio);
+      color: var(--sz-ink-muted);
+      gap: 8px;
+      font-weight: 800;
+    }
+    .kz-dt-sub b {
+      color: var(--sz-field);
+    }
+    .kz-dt-stats {
+      gap: 24px;
+    }
+    .kz-dt-stats > div {
+      gap: 8px;
+    }
+    .kz-dt-stats span {
+      font-size: calc(var(--fx-apoio) * 0.85);
+      line-height: 1.1;
+      display: flex;
+      color: var(--sz-ink-muted);
+      font-weight: 800;
+    }
+    .kz-dt-stats strong {
+      font-size: calc(var(--fx-apoio) * 1.19);
+      font-weight: 1000;
+      line-height: 1.35;
+      color: var(--sz-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .kz-dt-stats small {
+      font-size: 0.75em;
+    }
+    .kz-dt-stats svg {
+      color: var(--sz-action);
+      width: 1.55em;
+      height: 1.55em;
+    }
+    .kz-dt-stats > div:last-child svg {
+      color: var(--kz-amarelo-degrau);
+      fill: var(--kz-amarelo);
+    }
+    .kz-dt-settings {
+      gap: 12px;
+      padding-left: 22px;
+      border-left: 2px solid var(--sz-line);
+      margin-left: 5px;
+    }
+    .kz-dt-square,
+    .kz-dt-subbtn {
+      min-height: 44px;
+      background: white;
+      border: 2px solid var(--sz-line);
+      box-shadow: 0 3px var(--sz-card-step);
+      color: var(--sz-ink);
+    }
+    .kz-dt-square {
+      width: 46px;
+      padding: 0;
+    }
+    .kz-dt-square:hover,
+    .kz-dt-subbtn:hover,
+    .kz-dt-choices button:hover {
+      background: var(--sz-surface-2);
+      border-color: var(--sz-card-step);
+    }
+    .kz-dt-square:active,
+    .kz-dt-subbtn:active,
+    .kz-dt-choices button:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+    .kz-dt-scene {
+      position: relative;
+      isolation: isolate;
+      background: color-mix(in srgb, var(--sz-action-light) 13%, var(--sz-card));
+      height: clamp(125px, 20dvh, 198px);
+      flex: none;
+      border-radius: var(--fx-raio-carta);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 1.5%;
+      margin-bottom: 4px;
+      box-shadow: 0 3px var(--kz-verde);
+    }
+    .kz-dt-garden {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      z-index: -2;
+    }
+    .kz-dt-zappy {
+      position: absolute;
+      height: 83%;
+      max-width: 17%;
+      object-fit: contain;
+      left: 5%;
+      top: 7%;
+      filter: drop-shadow(0 5px 0 #10356914);
+      animation: kz-dt-voo 4s ease-in-out infinite;
+    }
+
+    .kz-dt-prompt {
+      font-size: clamp(1rem, 1.65cqw, 1.2rem);
+      font-weight: 900;
+      color: var(--sz-ink-muted);
+    }
+    .kz-dt-phrase {
+      font-size: min(4.4cqw, 3.2rem);
+      letter-spacing: 0.025em;
+      line-height: 1.2;
+      white-space: pre;
+      display: flex;
+      align-items: center;
+      gap: 0.025em;
+      margin-top: 7px;
+    }
+    .kz-dt-phrase.kz-dt-long {
+      font-size: min(3.8cqw, 2.8rem);
+    }
+    .kz-dt-phrase span {
+      min-width: 0.33em;
+      text-align: center;
+    }
+    .kz-dt-typed {
+      color: var(--kz-verde);
+    }
+    .kz-dt-phrase .kz-dt-cursor {
+      background: var(--sz-action);
+      color: white;
+      min-width: 0.78em;
+      padding: 0 0.06em;
+      border-radius: 0.22em;
+      box-shadow: 0 0.075em 0 var(--sz-action-step);
+    }
+    .kz-dt-wrong .kz-dt-cursor {
+      background: var(--kz-vermelho);
+      box-shadow: 0 0.075em var(--kz-vermelho-degrau);
+    }
+    .kz-dt-wrong .kz-dt-prompt {
+      color: var(--kz-vermelho-degrau);
+    }
+    .kz-dt-progress {
+      position: absolute;
+      bottom: -5px;
+      left: 1%;
+      width: 98%;
+      height: 13px;
+      border-radius: 16px;
+      background: white;
+      border: 2px solid #b5d4be;
+      overflow: hidden;
+    }
+    .kz-dt-progress div {
+      height: 100%;
+      background: var(--kz-verde);
+      transition: width 0.18s;
+      border-radius: inherit;
+    }
+    .kz-dt-goalstar.lucide {
+      position: absolute;
+      right: -0.6%;
+      bottom: -12px;
+      color: var(--kz-amarelo-degrau);
+      fill: var(--kz-amarelo);
+      width: 34px;
+      height: 34px;
+      stroke-width: 1.8;
+      filter: drop-shadow(0 2px white) drop-shadow(0 -2px white);
+    }
+    .kz-dt-keyboard {
+      margin: 4px auto 0;
+      background: var(--sz-ground);
+      border-radius: var(--fx-raio-carta);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      --g: clamp(4px, 0.64cqw, 9px);
+      padding: clamp(8px, 1.25cqw, 16px);
+      padding-bottom: calc(clamp(8px, 1.25cqw, 16px) + 3px);
+      gap: calc(var(--g) + 3px);
+      box-shadow: 0 4px 0 var(--sz-card-step);
+      border: 2px solid var(--sz-line);
+      user-select: none;
+    }
+    .kz-dt-row {
+      display: flex;
+      gap: var(--g);
+    }
+    .kz-dt-key {
+      background: color-mix(in srgb, var(--finger) 22%, white);
+      border-radius: clamp(7px, 1cqw, 12px);
+      box-shadow:
+        0 4px 0 color-mix(in srgb, var(--finger) 59%, var(--sz-line)),
+        inset 0 0 0 1.5px color-mix(in srgb, var(--finger) 43%, white);
+      height: var(--keyH);
+      min-width: 0;
+      display: grid;
+      place-items: center;
+      font: 950 clamp(16px, 2cqw, 25px) / 1 var(--font-nunito, Nunito, sans-serif);
+      position: relative;
+      color: var(--sz-ink);
+    }
+    .kz-dt-key.kz-dt-special,
+    .kz-dt-r4 .kz-dt-key {
+      background: var(--sz-card);
+      box-shadow:
+        0 4px 0 var(--sz-card-step),
+        inset 0 0 0 1.5px var(--sz-line);
+      font-size: clamp(13px, 1.48cqw, 18px);
+      color: var(--sz-ink-muted);
+    }
+    .kz-dt-key i {
+      position: absolute;
+      bottom: 10%;
+      width: 33%;
+      height: 3px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.58;
+    }
+    .kz-dt-key.kz-dt-held {
+      background: var(--kz-quase-suave);
+      box-shadow: 0 4px 0 var(--kz-amarelo-degrau);
+    }
+    .kz-dt-key.kz-dt-next {
+      color: white;
+      background: var(--sz-action);
+      box-shadow:
+        0 4px 0 var(--sz-action-step),
+        0 0 0 2px white,
+        0 1px 0 4px var(--sz-action);
+      z-index: 1;
+    }
+    .kz-dt-key:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+    .kz-dt-key:active:not(:disabled),
+    .kz-dt-key.kz-dt-flash:not(.kz-dt-next) {
+      transform: translateY(3px);
+      box-shadow: inset 0 0 0 2px var(--sz-field);
+    }
+    .kz-dt-bottom {
+      min-height: 70px;
+      margin-top: 3px;
+    }
+    .kz-dt-subbtn {
+      padding: 0 14px;
+    }
+    .kz-dt-tips i {
+      border-radius: 18px;
+      background: var(--sz-field);
+      width: 36px;
+      height: 22px;
+      padding: 3px;
+    }
+    .kz-dt-tips i:after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background: white;
+      display: block;
+      border-radius: 100%;
+      transition: translate 0.15s;
+    }
+    .kz-dt-tips[aria-pressed="true"] i {
+      background: var(--kz-verde);
+    }
+    .kz-dt-tips[aria-pressed="true"] i:after {
+      translate: 14px;
+    }
+    .kz-dt-tips[aria-pressed="true"] svg {
+      color: var(--kz-amarelo-degrau);
+      fill: var(--kz-amarelo);
+    }
+    .kz-dt-coach {
+      justify-content: center;
+      gap: 1.4cqw;
+      flex: 1;
+    }
+    .kz-dt-hand {
+      width: min(10.5cqw, 13vh, 127px);
+      overflow: visible;
+    }
+    .kz-dt-guide {
+      gap: 6px;
+      text-align: center;
+      font-size: clamp(14px, 1.6cqw, 19px);
+      min-width: 19cqw;
+    }
+    .kz-dt-guide strong {
+      font-weight: 900;
+    }
+    .kz-dt-guide kbd {
+      font-size: calc(var(--fx-apoio) * 1.4);
+      padding: 3px 11px;
+      border-radius: 10px;
+      min-width: 40px;
+      background: var(--sz-over-action);
+      border: 2px solid var(--sz-action);
+      color: var(--sz-action-step);
+      box-shadow: 0 2px 0 var(--sz-action-step);
+    }
+    .kz-dt-panel {
+      display: flex;
+      align-items: center;
+      width: min(90%, 780px);
+      margin: auto;
+      text-align: center;
+      padding: 30px 0;
+      gap: 18px;
+    }
+    .kz-dt-panel h1 {
+      font-size: calc(var(--fx-apoio) * 2.3);
+    }
+    .kz-dt-panel p,
+    dialog p {
+      color: var(--sz-ink-muted);
+    }
+    .kz-dt-choices,
+    .kz-dt-results {
+      width: 100%;
+      display: grid;
+      gap: 14px;
+    }
+    .kz-dt-choices button,
+    .kz-dt-results > div {
+      text-align: left;
+      border: 2px solid var(--sz-line);
+      border-radius: var(--fx-raio);
+      gap: 18px;
+      padding: 16px 22px;
+      width: 100%;
+    }
+    .kz-dt-choices button {
+      box-shadow: 0 4px 0 var(--sz-card-step);
+    }
+    .kz-dt-choices small,
+    .kz-dt-choices button div .kz-dt-skill {
+      font-size: var(--fx-apoio);
+      color: var(--sz-ink-muted);
+    }
+    .kz-dt-choices h2 {
+      font-size: calc(var(--fx-apoio) * 1.4);
+    }
+    .kz-dt-stars {
+      gap: 4px;
+      margin-left: auto;
+      color: var(--sz-card-step);
+    }
+    .kz-dt-stars .kz-dt-lit {
+      fill: var(--kz-amarelo);
+      stroke: var(--kz-amarelo-degrau);
+    }
+    .kz-dt-summary {
+      gap: 24px;
+    }
+    .kz-dt-summary img {
+      width: 110px;
+    }
+    .kz-dt-summary h2 {
+      margin-bottom: 12px;
+    }
+    .kz-dt-results > div {
+      padding: 8px 14px;
+      font-weight: 900;
+    }
+    .kz-dt-results {
+      gap: 8px;
+    }
+    dialog {
+      border: none;
+      background: white;
+      border-radius: var(--fx-raio-janela);
+      color: inherit;
+      padding: 28px;
+      width: min(92%, 490px);
+      box-shadow: 0 6px var(--sz-card-step);
+    }
+    dialog[open] {
+      display: flex;
+      text-align: center;
+      align-items: center;
+      gap: 16px;
+    }
+    dialog[open] img {
+      width: 118px;
+    }
+    dialog::backdrop {
+      background: rgb(15 26 51 / 0.53);
+      backdrop-filter: blur(3px);
+    }
+    dialog h2 {
+      font-size: calc(var(--fx-apoio) * 2);
+    }
+    dialog .kz-dt-stars {
+      margin: 0;
+      font-size: calc(var(--fx-apoio) * 1.55);
+    }
+    .kz-dt-actions {
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-block: 6px;
+    }
+    .kz-botao {
+      cursor: pointer;
+    }
+    @container kz-janela (max-width: 800px) {
+      header nav {
+        display: none;
+      }
+      .kz-dt-mobileNav {
+        display: block;
+        border-bottom: 2px solid var(--sz-line);
+        padding: 7px 0;
+      }
+      .kz-dt-mobileNav button[aria-current] {
+        background: var(--sz-over-action);
+        box-shadow: none;
+      }
+      .kz-dt-train {
+        padding-inline: 2.5%;
+      }
+      .kz-dt-top {
+        gap: 10px;
+      }
+      .kz-dt-stats {
+        gap: 13px;
+      }
+      .kz-dt-mission {
+        gap: 10px;
+      }
+      .kz-dt-mission .kz-ladrilho {
+        --kz-lado: 38px;
+      }
+      .kz-dt-settings {
+        gap: 8px;
+        padding: 0;
+        border: 0;
+        margin: 0;
+      }
+      .kz-dt-subbtn {
+        padding: 0 10px;
+      }
+      .kz-dt-subbtn span {
+        display: none;
+      }
+      .kz-dt-coach {
+        gap: 10px;
+      }
+      .kz-dt-guide {
+        min-width: 165px;
+      }
+      .kz-dt-keyboard {
+        --g: 4px;
+        padding-inline: 7px;
+      }
+      .kz-dt-key.kz-dt-special {
+        font-size: calc(var(--fx-apoio) * 0.75);
+      }
+      .kz-dt-hand {
+        width: 11cqw;
+      }
+    }
+    @container kz-janela (max-width: 610px) {
+      .kz-dt-top {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+      .kz-dt-mission {
+        flex: auto;
+      }
+      .kz-dt-settings {
+        order: 1;
+      }
+      .kz-dt-stats {
+        order: 2;
+      }
+      .kz-dt-top .kz-dt-stats {
+        width: 100%;
+        justify-content: center;
+        gap: 24px;
+      }
+      .kz-dt-top .kz-dt-stats span {
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 6px;
+        font-size: calc(var(--fx-apoio) * 0.85);
+      }
+      .kz-dt-top .kz-dt-stats strong {
+        font-size: calc(var(--fx-apoio) * 0.9);
+      }
+      .kz-dt-stats svg {
+        width: 20px;
+        height: 20px;
+      }
+      .kz-dt-top .kz-dt-stats > div {
+        gap: 4px;
+      }
+      .kz-dt-title {
+        font-size: calc(var(--fx-apoio) * 1.25);
+      }
+      .kz-dt-mission h1 {
+        font-size: calc(var(--fx-apoio) * 1.17);
+      }
+      .kz-dt-sub {
+        font-size: calc(var(--fx-apoio) * 0.83);
+        gap: 5px;
+      }
+      .kz-dt-mission .kz-ladrilho {
+        display: none;
+      }
+      .kz-dt-square {
+        width: 39px;
+        min-height: 38px;
+      }
+      .kz-dt-mobileNav button {
+        padding: 0 8px;
+        font-size: calc(var(--fx-apoio) * 0.86);
+        gap: 4px;
+        min-height: 36px;
+      }
+      .kz-dt-mobileNav nav {
+        gap: 2px;
+      }
+      .kz-dt-train {
+        padding: 14px 3%;
+        gap: 14px;
+        --keyH: clamp(36px, 5.2vh, 48px);
+      }
+      .kz-dt-scene {
+        height: clamp(120px, 18vh, 155px);
+      }
+      .kz-dt-garden {
+        height: 62%;
+        top: auto;
+      }
+      .kz-dt-zappy {
+        max-width: 19%;
+        top: auto;
+        bottom: 9%;
+        left: 1%;
+      }
+      .kz-dt-prompt {
+        font-size: calc(var(--fx-apoio) * 0.95);
+        max-width: 92%;
+        text-align: center;
+        position: relative;
+        top: -8%;
+      }
+      .kz-dt-phrase {
+        font-size: 6.6cqw;
+        letter-spacing: 0;
+        margin-left: 3%;
+      }
+      .kz-dt-phrase.kz-dt-long {
+        font-size: 5.65cqw;
+      }
+      .kz-dt-goalstar.lucide {
+        width: 26px;
+        height: 26px;
+      }
+      .kz-dt-progress {
+        height: 10px;
+      }
+      .kz-dt-keyboard {
+        --g: 3px;
+        padding: 6px 5px 9px;
+        border-radius: 14px;
+      }
+      .kz-dt-key {
+        border-radius: 5px;
+        font-size: clamp(12px, 3.8cqw, 18px);
+      }
+      .kz-dt-key.kz-dt-special,
+      .kz-dt-r4 .kz-dt-key {
+        font-size: clamp(10px, 2.95cqw, 14px);
+      }
+      .kz-dt-key.kz-dt-next {
+        box-shadow:
+          0 3px 0 var(--sz-action-step),
+          0 0 0 1px white,
+          0 0 0 2px var(--sz-action);
+      }
+      .kz-dt-key:disabled {
+        display: none;
+      }
+      .kz-dt-keyboard:not([data-reduzido]) .kz-dt-r0 .kz-dt-key[data-key="-"],
+      .kz-dt-r1 .kz-dt-key:last-of-type,
+      .kz-dt-r1 .kz-dt-key:nth-last-of-type(2),
+      .kz-dt-r2 .kz-dt-key:nth-last-of-type(2),
+      .kz-dt-r3 .kz-dt-key:nth-of-type(2) {
+        display: none;
+      }
+      .kz-dt-bottom {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .kz-dt-coach {
+        flex-basis: 100%;
+        order: -1;
+      }
+      .kz-dt-hand {
+        width: 18cqw;
+      }
+      .kz-dt-guide {
+        font-size: calc(var(--fx-apoio) * 0.812);
+        min-width: 0;
+        flex: 1;
+      }
+      .kz-dt-guide kbd {
+        font-size: var(--fx-apoio);
+        min-width: 32px;
+      }
+      .kz-dt-subbtn {
+        min-height: 39px;
+        font-size: calc(var(--fx-apoio) * 0.875);
+      }
+      .kz-dt-subbtn span {
+        display: inline;
+      }
+      .kz-dt-panel {
+        padding: 20px 0;
+        gap: 14px;
+      }
+      .kz-dt-panel h1 {
+        font-size: calc(var(--fx-apoio) * 1.6);
+      }
+      .kz-dt-panel p,
+      .kz-dt-choices button div .kz-dt-skill,
+      .kz-dt-choices small,
+      .kz-dt-results > div {
+        font-size: calc(var(--fx-apoio) * 0.85);
+      }
+      .kz-dt-choices button,
+      .kz-dt-results > div {
+        gap: 8px;
+        padding: 12px 9px;
+      }
+      .kz-dt-choices h2,
+      .kz-dt-summary h2 {
+        font-size: calc(var(--fx-apoio) * 1.1);
+      }
+      .kz-dt-choices .kz-ladrilho,
+      .kz-dt-results .kz-ladrilho {
+        --kz-lado: 30px;
+      }
+      .kz-dt-choices .kz-dt-stars,
+      .kz-dt-results .kz-dt-stars {
+        font-size: calc(var(--fx-apoio) * 0.66);
+        gap: 1px;
+      }
+      .kz-dt-choices button > svg {
+        display: none;
+      }
+      .kz-dt-summary img {
+        width: 65px;
+      }
+      .kz-dt-summary {
+        gap: 8px;
+      }
+      .kz-dt-stats strong {
+        font-size: var(--fx-apoio);
+      }
+      & > header {
+        padding: 2px 5px 2px 12px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none;
+        transition: none;
+      }
+    }
+    /* A altura disponível depende da barra, do modo ampliado e da navegação compacta. */
+    .kz-programa__dentro {
+      container: treino / size;
+    }
+    @container treino (min-width: 611px) {
+      .kz-dt-train {
+        padding-block: clamp(9px, 2cqh, 21px);
+        gap: clamp(10px, 2cqh, 21px);
+        --keyH: clamp(32px, 6.93cqh, 62px);
+      }
+      .kz-dt-keyboard {
+        --g: clamp(4px, 1cqh, 8px);
+        padding: clamp(6px, 1.6cqh, 16px) 1.15% clamp(9px, 2.1cqh, 19px);
+      }
+      .kz-dt-scene {
+        height: clamp(100px, 23cqh, 198px);
+      }
+      .kz-dt-hand {
+        width: min(11cqw, 13.6cqh, 117px);
+      }
+      .kz-dt-guide {
+        min-width: 19cqw;
+      }
+    }
+    @container treino (max-height: 610px) and (min-width: 611px) {
+      .kz-dt-train {
+        --keyH: clamp(31px, 6.88cqh, 42px);
+        padding-block: 9px;
+        gap: 11px;
+      }
+      .kz-dt-scene {
+        height: clamp(96px, 22cqh, 137px);
+      }
+      .kz-dt-mission .kz-ladrilho {
+        --kz-lado: 41px;
+      }
+      .kz-dt-mission h1 {
+        font-size: calc(var(--fx-apoio) * 1.45);
+      }
+      .kz-dt-bottom {
+        min-height: 0;
+      }
+      .kz-dt-guide kbd {
+        font-size: var(--fx-apoio);
+      }
+      .kz-dt-guide {
+        gap: 4px;
+      }
+      .kz-dt-phrase,
+      .kz-dt-phrase.kz-dt-long {
+        font-size: min(4cqw, 7cqh);
+      }
+      .kz-dt-keyboard {
+        --g: 5px;
+      }
+    }
+    @container treino (max-width: 800px) and (min-width: 611px) {
+      .kz-dt-train {
+        --keyH: clamp(30px, calc(7cqh - 4px), 55px);
+      }
+      .kz-dt-scene {
+        height: clamp(85px, calc(23cqh - 18px), 155px);
+      }
+      .kz-dt-stats span {
+        font-size: calc(var(--fx-apoio) * 0.8);
+      }
+      .kz-dt-stats strong {
+        font-size: var(--fx-apoio);
+      }
+      .kz-dt-mission h1 {
+        font-size: calc(var(--fx-apoio) * 1.22);
+      }
+      .kz-dt-sub {
+        font-size: calc(var(--fx-apoio) * 0.86);
+      }
+      .kz-dt-hand {
+        width: min(11cqw, 11cqh);
+      }
+      .kz-dt-bottom {
+        min-height: 0;
+      }
+      .kz-dt-guide kbd {
+        font-size: var(--fx-apoio);
+      }
+      .kz-dt-keyboard {
+        --g: 4px;
+      }
+    }
+    @container treino (max-width: 610px) {
+      .kz-dt-train {
+        --keyH: clamp(30px, 6.05cqh, 48px);
+        gap: clamp(9px, 1.85cqh, 16px);
+        padding-block: clamp(7px, 1.85cqh, 17px);
+      }
+      .kz-dt-scene {
+        height: clamp(90px, 20cqh, 154px);
+      }
+      .kz-dt-bottom {
+        row-gap: 12px;
+      }
+    }
+    @container treino (max-width: 610px) and (max-height: 665px) {
+      .kz-dt-mobileNav {
+        padding: 3px 0;
+      }
+      .kz-dt-mobileNav button {
+        min-height: 32px;
+      }
+      .kz-dt-train {
+        --keyH: clamp(27px, 5.85cqh, 42px);
+        gap: 10px;
+        padding-block: 7px 10px;
+      }
+      .kz-dt-scene {
+        height: clamp(83px, 17.8cqh, 115px);
+      }
+      .kz-dt-top {
+        row-gap: 6px;
+      }
+      .kz-dt-keyboard {
+        padding-block: 4px 7px;
+        --g: 2.7px;
+      }
+      .kz-dt-hand {
+        width: min(17cqw, 10.6cqh);
+      }
+      .kz-dt-bottom {
+        row-gap: 7px;
+      }
+      .kz-dt-guide {
+        gap: 3px;
+      }
+      .kz-dt-guide kbd {
+        font-size: calc(var(--fx-apoio) * 0.93);
+        padding-block: 1px;
+      }
+      .kz-dt-subbtn {
+        min-height: 33px;
+        font-size: calc(var(--fx-apoio) * 0.8);
+      }
+      .kz-dt-prompt {
+        font-size: calc(var(--fx-apoio) * 0.83);
+      }
+    }
+    @container treino (max-width: 335px) {
+      .kz-dt-top {
+        gap: 4px;
+      }
+      .kz-dt-settings {
+        gap: 4px;
+      }
+      .kz-dt-mission h1 {
+        font-size: calc(var(--fx-apoio) * 1.03);
+      }
+      .kz-dt-square {
+        width: 34px;
+        min-height: 33px;
+      }
+      nav button {
+        font-size: 0.77rem;
+        padding-inline: 6px;
+      }
+    }
+
+    dialog:focus {
+      outline: none;
+    }
+    .kz-dt-keyboard .kz-dt-key svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+    .kz-dt-stats strong {
+      min-width: 3.25em;
+    }
+    .kz-dt-stats > div:last-child strong {
+      min-width: 4.75em;
+    }
+    .kz-dt-hand {
+      pointer-events: none;
+    }
+    @container treino (max-width: 610px) {
+      .kz-dt-stats strong,
+      .kz-dt-stats > div:last-child strong {
+        min-width: auto;
+      }
+      .kz-dt-scene.kz-dt-wrong .kz-dt-prompt {
+        font-size: calc(var(--fx-apoio) * 0.812);
+      }
+      .kz-dt-guide strong {
+        line-height: 1.14;
+      }
+    }
+    @container treino (max-width: 800px) and (min-width: 611px) {
+      .kz-dt-stats {
+        gap: 8px;
+      }
+      .kz-dt-top .kz-dt-stats > div {
+        gap: 4px;
+      }
+      .kz-dt-stats strong,
+      .kz-dt-stats > div:last-child strong {
+        min-width: auto;
+      }
+      .kz-dt-top .kz-dt-stats svg {
+        width: 20px;
+        height: 20px;
+      }
+      .kz-dt-settings {
+        gap: 6px;
+      }
+    }
+    @media (max-width: 480px) {
+      dialog[open] {
+        padding: 22px 14px;
+      }
+      .kz-dt-actions {
+        flex-direction: column-reverse;
+      }
+      .kz-dt-actions button {
+        width: 100%;
+      }
+    }
+
+    .kz-dt-train:focus {
+      outline: none;
+    }
+    .kz-dt-keyboard[data-reduzido] {
+      width: min(90%, 36rem);
+      padding: var(--fx-raio);
+      & .kz-dt-key {
+        display: grid;
+        height: var(--fx-toque-g);
+        font-size: var(--fx-secao);
+      }
+    }
+  }
+  .kz-computador[data-band="faisca"] .kz-dt-phrase {
+    font-size: var(--fx-titulo);
+  }
+  .kz-computador:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-dt-scene {
+    background: var(--sz-surface-2);
+    box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
+  }
+  [data-sz-reduced-motion="true"] .kz-digitacao .kz-dt-zappy {
+    animation: none;
+  }
+}

@@ -246,6 +246,11 @@
     background: var(--kz-acao-suave);
     box-shadow: inset 0 -4px 0 var(--sz-action);
   }
+  .kz-barra-do-pc button[data-destaque] {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 3px var(--sz-action);
+    animation: kz-chama 1.6s ease-in-out infinite;
+  }
   .kz-barra-do-pc > i {
     width: 2px;
     height: 1.75rem;
@@ -1391,6 +1396,7 @@
   @container kz-pc (width < 34rem) {
     /* No celular, o título comprido continua inteiro, em duas linhas. */
     .kz-programa__nome {
+      overflow: visible;
       line-height: 1.4;
       white-space: normal;
     }

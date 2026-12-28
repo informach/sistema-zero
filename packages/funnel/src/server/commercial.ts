@@ -3,10 +3,15 @@ import { assinarHref } from '../content/familia-portas'
 import { DEFAULT_FUNNEL, getFunnel, getFunnelByKey } from '../funnels/registry'
 import { getEnv } from '../lib/env'
 import { funnelLinkWithAttribution } from '../lib/lead-attribution'
+import { originFromRequest } from '../lib/lead-origin'
 
 // Não usar o Host da requisição para habilitar a revisão.
 export function commercialEnabled() {
-  return process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' && getEnv().FAMILY_COMMERCE_ENABLED
+  return (
+    (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+      process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
+    getEnv().FAMILY_COMMERCE_ENABLED
+  )
 }
 
 export const courses = {
@@ -25,10 +30,13 @@ export const commercialPaths = {
 // a pessoa copiar a página do curso ou o checkout para outro dispositivo.
 export function commercialLink(path: string, url: URL) {
   const link = funnelLinkWithAttribution(path, url)
-  const code = sanitizeReferralCode(url.searchParams.get('indicacao'))
+  const code = referral(url)
   if (!code) return link
   const target = new URL(link, url)
   if (
+    target.pathname !== commercialPaths.index &&
+    target.pathname !== commercialPaths.familia &&
+    target.pathname !== commercialPaths.kids &&
     !Object.values(courses).some(
       (slug) =>
         target.pathname === '/familia/cursos/' + slug ||
@@ -39,7 +47,31 @@ export function commercialLink(path: string, url: URL) {
   target.searchParams.set('indicacao', code)
   return target.pathname + target.search + target.hash
 }
-export function commercialLinks(url: URL, page: keyof typeof commercialPaths | 'links') {
+function referral(url: URL) {
+  const codes = url.searchParams.getAll('indicacao')
+  return codes.length === 1 ? sanitizeReferralCode(codes[0]) : null
+}
+
+export function commercialLinks(
+  url: URL,
+  page: keyof typeof commercialPaths | 'links',
+  request?: Request,
+) {
+  if (request && !url.searchParams.has('indicacao') && !url.searchParams.has('lugar')) {
+    const saved = originFromRequest(request)?.code
+    if (saved) {
+      url = new URL(url)
+      url.searchParams.set('indicacao', saved)
+    }
+  }
+  const code = referral(url)
+  const subscribe = (plano: 'mensal' | 'anual') => {
+    const href = assinarHref({ communityUrl, porta, plano })
+    if (!code) return href
+    const target = new URL(href)
+    target.searchParams.set('indicacao', code)
+    return target.href
+  }
   const communityUrl = getEnv().COMMUNITY_URL
   const porta = page === 'kids' ? 'kids' : 'pais'
   const link = (path: string) => commercialLink(path, url)
@@ -50,8 +82,8 @@ export function commercialLinks(url: URL, page: keyof typeof commercialPaths | '
     helena: link(commercialPaths.helena),
     vivi: link(commercialPaths.vivi),
     entrar: '/entrar',
-    mensal: assinarHref({ communityUrl, porta, plano: 'mensal' }),
-    anual: assinarHref({ communityUrl, porta, plano: 'anual' }),
+    mensal: subscribe('mensal'),
+    anual: subscribe('anual'),
     checkout:
       page === 'helena' || page === 'vivi'
         ? link('/kids/' + courses[page] + '/checkout')
@@ -62,7 +94,7 @@ export function commercialLinks(url: URL, page: keyof typeof commercialPaths | '
 const aliases = new Map([
   ['/kids', commercialPaths.kids],
   ['/pro', '/entrar#alunos-pro'],
-  ['/kids/embaixadores', '/entrar#indicacoes'],
+  ['/kids/embaixadores', '/embaixadores'],
   ['/familia/cursos', '/familia#cursos'],
   ['/checkout', '/entrar#compras'],
   ['/quiz', '/'],

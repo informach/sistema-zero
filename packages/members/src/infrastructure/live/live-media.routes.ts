@@ -42,6 +42,7 @@ export function liveMediaRoutes(deps: {
         accountId: resolveAccountId(headers),
         name: resolveStudentName(headers),
         staff: isPrivilegedActor(headers),
+        educator: !isPrivilegedActor(headers) && headers['x-auth-user-role'] === 'professor',
       },
     }
   }

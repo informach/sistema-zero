@@ -1,119 +1,104 @@
 # Roteiro de produção · transformando-o-vilao-em-aliado-aula-5
 
-A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção, e a apresentadora é o avatar da Helena (HeyGen) durante toda a aula. A fala copiável da aula inteira está no arquivo `.elevenlabs.txt` ao lado. Os depoimentos são cortes já existentes e entram em edição no ponto indicado; o texto deles não vai para a voz.
+<!-- vozes: elenco-flat2d -->
 
-## Parte 1. "Será que ele vai ter foco?"
+Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-5.storyboard.md).
 
-**Clipe:** `video-a5-foco`
+## Parte 1. Antes de entrar na partida
 
-**Na tela:** No "Será que o meu filho vai conseguir ter foco para isso?", mostrar a dúvida [na edição: pergunta em destaque]. No "já que vai focar, que foque aprendendo", destacar a frase [na edição: frase em destaque].
+**Clipe:** `video-a5-antes`
 
-**Depoimento (inserir na edição, não gravar):** Corte dos pais sobre o foco, o mesmo exibido no encontro de 13/11. Inserir depois de "prefiro que você escute estes pais." Identificar nome e vínculo. Transcrição do corte: "Achava muito que não funcionaria, por ser criança, por não ter uma disciplina de ficar concentrado, muitas coisas distraírem. Muito receio." "Ele é uma criança ativa, que gosta de desafios. Eu vi ele superando os desafios, e isso conseguiu concentrar ele." "Eu achei que ele não ia ter foco. Quando ele começou a fazer, eu incentivei, e ele começou a gostar de mexer no computador." "Está levando a sério, sempre levou a sério os trabalhos, e está desempenhando bem." "Ele está indo muito bem. Ele tem foco, consegue desenvolver as atividades, está bastante focado nisso aí."
+**Na tela:** No "Pai, posso jogar com o Léo antes da gente sair?", [na edição: Transição “Só uma partida?” (1.8 s). Dedé espera a resposta no menu. Relógio marca quatro e quarenta.] No "A gente sai às cinco. Dá tempo de terminar uma partida?", [na edição: Pai olha o relógio e a mochila junto à porta.] No "Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.", [na edição: Mostrar duas modalidades fictícias com duração aproximada.] No "São quatro e quarenta.", [na edição: No relógio, mostrar o intervalo das 16h40 às 17h. Os cuidados aparecem um de cada vez.] No "Basta saber quanto dura uma partida pra decidir se dá tempo?", [na edição: Relógio e mochila. Não indicar a opção mais curta. Pausa de 4 s após a fala.] No "Se a gente tiver que sair, dá pra parar?", [na edição: Faixa “Dá pra sair no meio?” (2.2 s). Júlio olha o menu com o filho.] No "Sozinho dá. Com o Léo não. Vou chamar ele depois.", [na edição: Dedé escolhe uma corrida curta individual.] No "Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.", [na edição: Pai combina a saída antes da largada.] No "Aqui eles já conheciam o jogo.", [na edição: Mostrar o controle das compras no aparelho do adulto. Não simular menus de marcas.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[upbeat, welcoming voice] Oi! Hoje a gente vai conversar sobre as dúvidas que eu mais escuto dos pais. [curious] E a primeira é esta: "Será que o meu filho vai conseguir ter foco para isso? Será que ele vai conseguir prestar atenção, parar para fazer?" [warmly] Eu podia te responder, mas prefiro que você escute estes pais. [short pause]
+[curious] Pai, posso jogar com o Léo antes da gente sair?
 
-[pleased, lively voice] Viu só? [engaging, energetic, conversational voice] Quando a atividade é criar, a criança consegue ter foco, por tudo aquilo que a gente já conversou.
+[curious] A gente sai às cinco. Dá tempo de terminar uma partida?
 
-[engaging, energetic, conversational voice] E, vamos combinar: foco na tela e nos jogos, eles têm, né? [thoughtful] O que a gente queria era que eles tivessem foco para as outras coisas, que não fossem a tela. [upbeat, encouraging voice] E é aí que entra o aliado: usar o interesse, o personagem, a própria criação, a nosso favor.
+[thoughtful] Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.
 
-[engaging, energetic, conversational voice] Porque aí eles ficam muito mais focados. [pleased, lively voice] E ainda trabalham isso na convivência, porque vão querer contar para os amigos, vão querer mostrar o que fizeram.
+[thoughtful] São quatro e quarenta. O Júlio já conhece o jogo e já conferiu a idade indicada, os contatos e as compras. Faltam vinte minutos pra sair.
 
-[engaging, energetic, conversational voice] Então o foco é uma coisa que eles já trazem quando a gente entrega uma tela. Só que agora, de novo, a gente vai tornar esse foco menos prejudicial. [upbeat, encouraging voice] Ou seja: já que vai focar, que foque aprendendo. Clique em Próxima parte.
+[curious] Basta saber quanto dura uma partida pra decidir se dá tempo? [short pause]
+
+[curious] Se a gente tiver que sair, dá pra parar?
+
+[thoughtful] Sozinho dá. Com o Léo não. Vou chamar ele depois.
+
+[warmly] Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.
+
+[confident, clear, unhurried voice] Aqui eles já conheciam o jogo. Se você não conhece, veja primeiro com quem seu filho joga, feche o contato com desconhecidos e proteja as compras com autorização de adulto. Se não dá pra conferir agora, deixe o jogo novo pra outra hora.
 ```
 
-## Parte 2. "Será que não vai ser difícil?"
+## Parte 2. O que mudou de uma tentativa pra outra?
 
-**Clipe:** `video-a5-dificil`
+**Clipe:** `video-a5-rodada`
 
-**Na tela:** No "Será que não vai ser difícil?", mostrar a dúvida [na edição: pergunta em destaque]. No "Quando eu consegui, eu fiquei feliz", destacar a frase da Isabela [na edição: Quando eu consegui, eu fiquei feliz]. No "níveis de suporte", mostrar a progressão [na edição: faço por ele, faço junto com ele, ele faz sozinho]. No "Não fala, deixa eu pensar", destacar a frase [na edição: Não fala, deixa eu pensar].
-
-**Depoimento (inserir na edição, não gravar):** Corte da Isabela, o mesmo exibido no encontro de 13/11. Inserir depois de "Escuta a Isabela." Confirmar com a família a autorização de nome e imagem para o curso antes de publicar. Transcrição do corte: "Eu achei super legal e achei também um pouco difícil, mas cada vez eu vou achando mais fácil. Eu tenho muita vontade de continuar criando jogos. Quando estava difícil e eu consegui fazer, eu fiquei um pouco pensativa e, depois que eu consegui, eu fiquei feliz."
+**Na tela:** No "O Dedé escolheu jogar sozinho.", [na edição: Transição “De novo nessa curva” (2.1 s). Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca.] No "Ah, não! Pai, agora não fala!", [na edição: Dedé tenta outra vez. O pai respeita e espera o carro parar.] No "O Júlio espera o carro parar.", [na edição: Aguardar a tela de fim da tentativa. Nenhum conselho durante a corrida.] No "Quer que eu fique aqui quietinho ou quer uma dica?", [na edição: Júlio se senta ao lado. As mãos dele estão livres.] No "Fica aí. Quero te mostrar uma coisa.", [na edição: Dedé espera a bandeira.] No "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.", [na edição: Retomar a primeira saída e mostrar a segunda. Usar a mesma placa azul. Não realçar o dedo ainda.] No "O que você vai olhar pra descobrir se ele tentou de outro jeito?", [na edição: Congelar na largada. Não apontar os dedos. Pausa de 4 s após a fala.] No "Antes ele soltava o acelerador depois da placa.", [na edição: Faixa “Dessa vez foi antes” (2.1 s). Mesma pista e mesmo carro em dois quadros. Dedo solta em pontos diferentes. Marcar os dois locais de saída.] No "Ó, dessa vez você passou daquele pedaço!", [na edição: Pai comenta o que percebeu.] No "É! Se eu soltar um pouquinho antes ainda, acho que dá.", [na edição: Dedé volta à largada.] No "Se você pensa Eu nem sei jogar isso aí, olha o que o Júlio conseguiu fazer só de assistir.", [na edição: Rever as duas tentativas, sem terceira vitória. Destacar só a mudança no instante de soltar.] No "E se ele já estiver chorando de raiva?", [na edição: Faixa “Foi antes ou depois do jogo?” (2.8 s). Helena fala com o responsável, em hipótese. A corrida está pausada. Evitar atribuir choro à tentativa anterior.] No "Agora lembra daquele filho que largou a mochila e pediu o celular?", [na edição: Retomar a mochila da aula 1. Tela desligada. Mostrar uma tarde diferente antes da fala do filho.] No "Pai, posso jogar? Hoje nem me escolheram pro time.", [na edição: Dedé encosta a mochila no sofá e senta sem o controle.] No "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.", [na edição: Júlio se senta ao lado. Aceitar o silêncio. Sem aparelho na mão.] No "Pode ser que ele prefira ficar quieto.", [na edição: Manter a mesma mochila. Pai e filho juntos sem tela. Deixar a expressão do menino natural.] No "Na prática Uma rodada do seu lado, compare as duas tentativas e faça a sua.", [na edição: Apoio 8. Mostrar A curva e A mochila em sequência. Depois a ficha do caderno.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[curious] E aí vem a outra pergunta que eu sempre recebo: "Será que não vai ser difícil? Será que o meu filho vai dar conta?"
+[engaging, energetic, conversational voice] O Dedé escolheu jogar sozinho. A pista é outra. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
-[reassuring, encouraging voice] Você já ouviu, lá atrás, um pai contando que achava que o filho não ia dar conta, e que o filho superou as expectativas. [warmly] Agora eu quero te mostrar uma menina. Escuta a Isabela. [short pause]
+[thoughtful] Ah, não! Pai, agora não fala!
 
-[reassuring, encouraging voice] Olha, toda atividade nova pode ter uma resistênciazinha no começo, naquele primeiro momento. Isso é normal. [upbeat, encouraging voice] Mas é uma resistência que passa muito rápido. [pleased, lively voice] No caso da Isabela, foram dez minutos para ela sair do "está muito difícil" e chegar no "consegui fazer".
+[interested, animated voice] O Júlio espera o carro parar. Só depois é que ele pergunta.
 
-[warmly] E aí conta muito o incentivo dos pais. "Vamos sentar aqui, todo mundo junto, para ver como é." "Ah, não entendi." "Então vamos ver de novo." [reassuring, encouraging voice] É só no comecinho, até quebrar essa barreira da atividade nova. Depois, eles deslancham.
+[curious] Quer que eu fique aqui quietinho ou quer uma dica?
 
-[engaging, energetic, conversational voice] E tem um detalhe importante: a Isabela não é uma menina muito de telas. Ela não tem muito contato com jogos. [pleased, lively voice] E, mesmo assim, em menos de dez minutos ela conseguiu entrar naquilo e aprender.
+[thoughtful] Fica aí. Quero te mostrar uma coisa.
 
-[warmly] Mas o que mais pesa, para mim, é a frase final dela: [pleased, lively voice] "Quando eu consegui, eu fiquei feliz." [warmly] É isso. Quando ela conseguiu, ela ficou muito feliz. Ela se sentiu orgulhosa de ter terminado. [upbeat, encouraging voice] Por isso eu tenho certeza de que ela vai querer continuar, vai querer criar outros jogos. É esse orgulho que faz a criança seguir em frente.
+[interested, animated voice] Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora. Repara na placa azul, antes da curva.
 
-[engaging, energetic, conversational voice] E, a partir desse momento, dá para ir aumentando um pouquinho a dificuldade. Quer dizer, pedir um pouco mais dessa criança em concentração, em interpretação, em pensar hipóteses. [upbeat, encouraging voice] E ela vai dando conta de ampliar essas estratégias cada vez mais. A gente volta, de novo, para as habilidades que são importantes para a vida.
+[curious] O que você vai olhar pra descobrir se ele tentou de outro jeito? [short pause]
 
-[curious] Pensa num adulto com um problema na mão. Como é que ele resolve? [thoughtful] Se ele souber só um caminho, e esse caminho não servir naquela hora, acabou, ele não resolve. [engaging, energetic, conversational voice] A gente consegue muito mais porque já tem essa caixinha de repertório bem cheia. A maioria dos adultos tem.
+[pleased, lively voice] Antes ele soltava o acelerador depois da placa. Agora soltou um pouquinho antes. O carro ainda saiu da pista, só que bem mais adiante.
 
-[confident, clear, unhurried voice] E esse jeito de ir pedindo um pouco mais a cada vez tem tudo a ver com o que, na terapia, se chama de níveis de suporte. [reassuring, encouraging voice] E isso vale para você, aí em casa. Talvez, no começo, você pense: "Ah, mas eu fiz pelo meu filho." Fez mesmo, para ele ver que é legal. [engaging, energetic, conversational voice] Daqui a pouco você faz junto com ele. Aí você já está tirando um pouquinho do apoio e pedindo um pouquinho mais. [pleased, lively voice] E, daqui a pouco, chega o momento mais bonitinho, que é quando eles falam: "Não fala, deixa eu pensar." [upbeat, encouraging voice] Porque aí eles já estão com vontade de tentar, de conseguir.
+[warmly] Ó, dessa vez você passou daquele pedaço!
 
-[engaging, energetic, conversational voice] E a essa altura eles já têm um saquinho de ideias. É como se fala: com mais fichinhas, eu tenho mais respostas, eu tenho mais hipóteses. [reassuring, encouraging voice] Então eu consigo testar mais, sabendo que, se eu errar, tem alguém ali comigo. [engaging, energetic, conversational voice] E assim vai, até chegar na vida adulta, quando a gente já consegue elaborar melhor para lidar com o que a vida traz. [upbeat, encouraging voice] Clique em Próxima parte.
+[thoughtful] É! Se eu soltar um pouquinho antes ainda, acho que dá.
+
+[warmly] Se você pensa Eu nem sei jogar isso aí, olha o que o Júlio conseguiu fazer só de assistir. Percebeu que o filho mudou de estratégia e contou o que viu. Lembra da flexibilidade? O Dedé tentou de outro jeito. E já teve uma ideia pra próxima.
+
+[thoughtful] E se ele já estiver chorando de raiva? Eu guardaria a dica da curva pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Se acabou o tempo, dá pra acolher e encerrar. Ele pode parar sem vencer.
+
+[warmly] Agora lembra daquele filho que largou a mochila e pediu o celular? E se ele já chegou chateado? Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
+
+[thoughtful] Pai, posso jogar? Hoje nem me escolheram pro time.
+
+[warmly] Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.
+
+[confident, clear, unhurried voice] Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. Viu como mudou a nossa ajuda? Na pista, a dica podia esperar. Aqui, antes de decidir sobre o jogo, eu queria que ele soubesse que pode contar comigo.
+
+[interested, animated voice] Na prática Uma rodada do seu lado, compare as duas tentativas e faça a sua. Depois abra a cena da mochila. Na página oito, escolha uma hora boa pra participar.
 ```
 
-## Parte 3. Também ajuda na escola
+## Parte 3. Quando o jogo vira assunto
 
-**Clipe:** `video-a5-escola`
+**Clipe:** `video-a5-vinculo`
 
-**Na tela:** No "dois mais cinco", mostrar a conta solta [na edição: 2 + 5 = ?]. No "eu estou na casinha dois", mostrar a mesma conta com função [na edição: personagem na casa 2 e a estrela cinco casas à frente]. No "não é só na matemática", listar as áreas, uma por vez [na edição: matemática, português, ciências, artes, planejamento]. No "muitos estudos", mostrar a apresentadora [na edição: avatar da Helena].
-
-**Fala para ElevenLabs:**
-
-```text
-[pleased, lively voice] E tem mais um benefício que vem junto com isso tudo: ajuda muito na escola.
-
-[thoughtful] Porque a escola costuma explicar a matéria de um jeito muito abstrato para a criança, sem responder aquele "mas para que serve isso? O que eu vou fazer com isso?".
-
-[engaging, energetic, conversational voice] Vou te dar um exemplo bem simples: dois mais cinco. [thoughtful] A escola ensina assim: dois mais cinco, dois mais quatro, cinco mais seis. Vai ensinando a fazer conta, vai decorando a tabuada, e faz conta, e faz muita conta, para ir decorando e conseguir resolver os problemas.
-
-[upbeat, encouraging voice] Já na criação do jogo, a criança acaba aprendendo várias coisas da escola de um jeito natural, que faz sentido para ela. [curious] Olha o mesmo exemplo: eu quero levar o meu personagem até a estrela, e eu estou na casinha dois. Quantos passos eu preciso andar com ele para chegar na estrela? [pleased, lively voice] É a mesma conta. Só que agora ela serve para alguma coisa.
-
-[engaging, energetic, conversational voice] É um exemplo simples, eu sei. Mas, quando eu dou uma função, um objetivo que interessa à criança, para ela fazer aquela conta, o aprendizado vem mais natural e fica melhor.
-
-[engaging, energetic, conversational voice] E a criação ajuda em várias partes da matemática. [upbeat, encouraging voice] E não é só na matemática, não. Ajuda no português, porque a criança escreve diálogos, cria escolhas. Ajuda nas ciências, porque tem muito de movimento, de gravidade. E ela vai aprendendo naturalmente, sem parecer difícil.
-
-[warmly] Eu tenho uma amiga que é professora, doutora em matemática e física, e que dá muita aula particular. O filho dela também cria jogos. E um dia ela me disse assim: [pleased, lively voice] "Nossa, se todos os meus alunos tivessem esse hábito de criar jogos desde o começo, eu acho que eu estava sem aluno agora." [engaging, energetic, conversational voice] Porque ela dá aula para quem fica de recuperação, sabe? Faz muita diferença aprender quando aquilo faz sentido para eles.
-
-[engaging, energetic, conversational voice] E nas artes também. Criando jogos, a criança pode inventar personagens e cenários, imaginar um personagem, imaginar um lugar, e dar vida a isso. Ela cria o próprio mundo.
-
-[confident, clear, unhurried voice] E ainda tem o planejamento: organizar o começo, o desafio e o final. [engaging, energetic, conversational voice] Porque criar um jogo não é fazer qualquer coisa. Tem que planejar direitinho como vai funcionar. Tem que ter coerência, tem que fazer sentido, tem que ter um objetivo. Eu preciso planejar o caminho inteiro. [upbeat, encouraging voice] Nesse processo, a criança trabalha muita coisa para a vida, e para a escola também.
-
-[engaging, energetic, conversational voice] E, só para você saber, caso tenha curiosidade de pesquisar depois: hoje existem muitos estudos mostrando como a programação e a criação de jogos desenvolvem essas habilidades. [confident, clear, unhurried voice] Não é falar por falar. Está comprovado com inúmeras crianças e adolescentes. [upbeat, encouraging voice] Clique em Próxima parte.
-```
-
-## Parte 4. O que a gente mais deseja: que eles sejam felizes
-
-**Clipe:** `video-a5-feliz`
-
-**Na tela:** No "o que você deseja para os seus filhos", retomar a reflexão da primeira aula [na edição: a mesma pergunta em destaque]. No "o que é ser feliz na vida adulta", mostrar a apresentadora [na edição: avatar da Helena]. No "o que ele precisa para entrar numa faculdade", listar [na edição: memória de trabalho, lidar com a frustração, controlar a ansiedade, controle emocional, controle inibitório].
-
-**Depoimento (inserir na edição, não gravar):** Corte das crianças contando como se sentem ao criar, o mesmo exibido no encontro de 13/11. Inserir depois de "Olha só como eles se sentem." Identificar nome. Transcrição do corte: "Eu me sinto, criando meus próprios jogos, feliz. Poder mostrar para a minha família, ver que eu consigo criar meus próprios jogos." "Esse jogo, eu mesmo que criei. O problema é que é bem difícil pensar nas ideias, mas quando sai uma ideia fica muito legal o jogo." "Eu gosto bastante de produzir os meus jogos porque é uma forma de eu expressar as minhas ideias, de eu poder mostrar o que eu penso." "Eu me sinto, criando meus próprios jogos, muito feliz, animado para ver depois o que vai dar."
+**Na tela:** No "Agora imagina outro dia.", [na edição: Transição “Uma mensagem no jogo” (2.2 s). Transição explícita. Não associar a mensagem à partida individual. Mostrar um balão fictício sem identificação.] No "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.", [na edição: Dedé chama Júlio fora da partida. Nenhum contato real.] No "Imagina que o seu filho teve coragem de te contar isso.", [na edição: Júlio abaixa o celular que estava usando e olha o filho.] No "Qual seria a primeira coisa que você diria?", [na edição: Sem resposta na imagem. Pausa de 5 s após a fala.] No "Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.", [na edição: Faixa “Obrigado por me contar” (2.3 s). Pai se aproxima, sem repreender. Nenhuma resposta ao estranho.] No "Interrompa o contato. Sem enviar dados, abrir links ou migrar pra outra conversa.", [na edição: Apontar sequência segura. O adulto conduz o encaminhamento.] No "Na página nove da apostila eu deixei um roteiro de segurança e canais de ajuda.", [na edição: Apoio 9. Exibir apenas os contatos conferidos no guia.] No "E como é que a gente vira alguém que o filho procura quando acontece uma coisa dessas?", [na edição: Faixa “Um assunto nosso” (1.9 s). Helena volta ao quadro, sem mostrar o contato suspeito outra vez.] No "Tem uma coisa que eu vivi com o meu filho, o André, o nosso Dedé.", [na edição: Relato pessoal da Helena em quadro. Não sugerir resultado universal.] No "Se você só lembrar de uma coisa que ele contou e perguntar como ficou, já tem um começo.", [na edição: Três opções equivalentes. Nenhuma precisa virar jogo.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[warmly] E, além de desenvolver isso tudo, ainda tem o prazer de criar.
+[interested, animated voice] Agora imagina outro dia. É outro jogo, com uma conversa aberta. O Dedé vem procurar o pai.
 
-[warmly] E agora chegou a hora de voltar naquela pergunta da primeira aula, que eu te pedi para guardar: o que você deseja para os seus filhos. [engaging, energetic, conversational voice] "Ah, que ele seja feliz." "Ah, que ele tenha autonomia." Eu te contei que, para mim, a autonomia sempre pesou muito. [warmly] Mas, se eu pensar, pensar mesmo, o que eu mais desejo para o meu filho é que ele seja feliz. [upbeat, encouraging voice] E você vai ver que as duas coisas andam juntas.
+[thoughtful] Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.
 
-[pleased, lively voice] E o mais legal é que criar jogos traz muita empolgação e muita alegria para as crianças e para os adolescentes. Olha só como eles se sentem. [short pause]
+[thoughtful] Imagina que o seu filho teve coragem de te contar isso. Ele tá olhando pra você pra ver como é que você vai reagir.
 
-[pleased, lively voice] Deu para ver, né? Como eles ficam felizes e animados quando podem dizer que criaram alguma coisa, que foram eles que fizeram. [warmly] E você reparou no menino que disse que criar é um jeito de expressar as ideias dele, de mostrar o que ele pensa? É aquele de quem eu te falei, que mostra mais do que fala.
+[curious] Qual seria a primeira coisa que você diria? [short pause]
 
-[thoughtful] Agora eu quero parar um pouquinho aqui, porque isso é importante. Toda mãe, quando perguntam o que ela espera para o filho, responde: que ele seja feliz. [curious] Mas o que é a felicidade para mim? E o que é a felicidade para ele?
+[warmly] Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.
 
-[thoughtful] E tem mais: se eu penso em desenvolvimento, em viver bem com os outros, para ele ser feliz ele precisa dar conta de fazer as coisas no meio das pessoas. Senão, ele vai ficar sempre dependente. [engaging, energetic, conversational voice] Então o que é ser feliz? É ele conseguir pegar uma tarefa, um projeto, seguir um passo a passo e realizar aquilo.
+[confident, clear, unhurried voice] Interrompa o contato. Sem enviar dados, abrir links ou migrar pra outra conversa. Com a criança, use as opções de denúncia e bloqueio e reveja a privacidade. Se ela já respondeu, acolha e procure ajuda de proteção quando houver ameaça ou exploração. A responsabilidade de proteger é do adulto.
 
-[engaging, energetic, conversational voice] Porque a gente pensa muito na criança de agora. Mas pensa lá na frente. [curious] Se eu pego um menino hoje, de sete anos: o que é ser feliz na vida adulta? [warmly] "Ah, eu espero que ele esteja trabalhando, que ele faça uma faculdade."
+[interested, animated voice] Na página nove da apostila eu deixei um roteiro de segurança e canais de ajuda. Dá uma olhada antes de precisar usar.
 
-[curious] Tá bom. E o que ele precisa para entrar numa faculdade? [confident, clear, unhurried voice] Ele precisa de memória de trabalho. Precisa dar conta da frustração. Precisa controlar a ansiedade. Precisa de controle emocional, de controle inibitório. [thoughtful] E precisa dar conta das tarefas chatas, porque elas existem até dentro do curso que ele escolheu. [warmly] A própria psicóloga do André conta que foi fazer psicologia fugindo da matemática, e chegou lá e tinha estatística. [curious] E aí, como é que eu arrumo estratégias para lidar com a aula de matemática, que não é o meu forte? [confident, clear, unhurried voice] Tudo isso é pré-requisito.
+[interested, animated voice] E como é que a gente vira alguém que o filho procura quando acontece uma coisa dessas? Uma oportunidade aparece nos dias comuns, quando ele só quer contar como foi a partida.
 
-[engaging, energetic, conversational voice] Então, quando a gente fala de felicidade, eu preciso pensar no desenvolvimento, e em quais habilidades ele precisa para estar dentro da sociedade, com autonomia e com independência.
+[warmly] Tem uma coisa que eu vivi com o meu filho, o André, o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber e aí, você conseguiu passar daquela parte? Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
 
-[pleased, lively voice] Percebe como uma coisa fecha com a outra? [warmly] A felicidade que a gente deseja para eles passa pela autonomia. [upbeat, encouraging voice] E a autonomia se constrói com essas habilidades, que eles podem treinar desde agora, no tempo de tela que já têm. Clique em Concluir aula para continuar.
+[engaging, energetic, conversational voice] Se você só lembrar de uma coisa que ele contou e perguntar como ficou, já tem um começo. E se o assunto favorito dele for desenhar, filmar ou montar coisas? Na próxima aula a escolha vai ser dele.
 ```

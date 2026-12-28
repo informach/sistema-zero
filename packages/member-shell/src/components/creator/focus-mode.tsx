@@ -103,13 +103,15 @@ const LessonChromeContext = createContext<LessonChromeContextValue>(INERT)
  */
 export function FocusModeProvider({
   viewerId,
+  collapseGallery = false,
   children,
 }: {
   viewerId: string | null
+  /** Galerias da Faísca no desktop também têm alça. O editor continua sem menu. */
+  collapseGallery?: boolean
   children: ReactNode
 }) {
   const pathname = usePathname()
-  const isTablet = useMinWidth(768) // md — barra esquerda (menu)
   const onLesson = isLessonPath(pathname)
   // A régua do foco é UMA (`isFocusRoutePath`): aula + apps embarcados + telas de foco de
   // altura livre (o Quarto). Somar as listas aqui foi o que fez a distinção entre "recolhe o
@@ -132,6 +134,8 @@ export function FocusModeProvider({
     inCreationTool &&
     (studioProOpen || (workspace?.path === pathname && workspace.viewerId === viewerId))
   const galleryNav = inCreationTool && !workspaceActive
+  const collapsibleGallery = galleryNav && collapseGallery
+  const hasSideMenu = useMinWidth(galleryNav ? 1024 : 768)
   const [overviewPath, setOverviewPath] = useState<string | null>(null)
   const setLiveOverview = useCallback(
     (active: boolean) => {
@@ -143,7 +147,7 @@ export function FocusModeProvider({
   const navHidden =
     onFocus &&
     !liveOverview &&
-    !galleryNav &&
+    (!galleryNav || collapsibleGallery) &&
     (workspaceActive || !(focusChrome?.path === pathname && focusChrome.navOpen))
   const outlineHidden = onLesson
     ? !(focusChrome?.path === pathname && focusChrome.outlineOpen)
@@ -190,7 +194,12 @@ export function FocusModeProvider({
   )
 
   const value = useMemo<LessonChromeContextValue>(() => {
-    const navAvailable = onFocus && isTablet && !workspaceActive && !galleryNav && !liveOverview
+    const navAvailable =
+      onFocus &&
+      hasSideMenu &&
+      !workspaceActive &&
+      (!galleryNav || collapsibleGallery) &&
+      !liveOverview
     // A lista de aulas é EXCLUSIVA da aula: nos apps embarcados ela nem existe.
     const outlineAvailable = onLesson
     const galeriaNoHtml = inCreationTool && !studioProOpen
@@ -208,13 +217,17 @@ export function FocusModeProvider({
       setWorkspaceActive,
       setLiveOverview,
       galleryNav,
-      noHtml: { galleryNav: galeriaNoHtml, navCollapsed: onFocus && !galeriaNoHtml },
+      noHtml: {
+        galleryNav: galeriaNoHtml,
+        navCollapsed: onFocus && !galeriaNoHtml,
+      },
     }
   }, [
     galleryNav,
     inCreationTool,
     studioProOpen,
-    isTablet,
+    hasSideMenu,
+    collapsibleGallery,
     onFocus,
     onLesson,
     navHidden,

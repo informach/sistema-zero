@@ -21,10 +21,13 @@ export const carrinhos = (m: {
 }): Missao => {
   const nomes = m.lojas.map((_, i) => 'ABC'[i] ?? '')
   const totais = m.lojas.map((_, i) => `somou:${i}`)
+  const dica = m.lojas.some((loja) => loja.some(([, valor]) => valor < 0))
+    ? 'Some o frete ao preço e tire o desconto onde houver cupom.'
+    : 'Some o frete ao preço de cada carrinho. Compare os totais.'
   return {
     nome: m.nome,
     fala: m.fala,
-    dica: 'O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.',
+    dica,
     apps: 'Mercado, Calculadora',
     painel: {
       tipo: 'carrinhos',
@@ -64,7 +67,7 @@ export const carrinhos = (m: {
                 i
                   ? `Agora toque no carrinho ${nomes[i]} e compare os dois totais.`
                   : 'Toque no carrinho A para ver o total.',
-                'Leia as linhas uma por uma: a caixa, o frete e o desconto.',
+                dica,
                 totais.slice(0, i + 1).join(' + '),
               ] as [string, 'Mercado', string, string, string],
           ),
@@ -155,7 +158,7 @@ export const pix = (m: {
 
 const doisCarrinhos = carrinhos({
   nome: 'Dois carrinhos',
-  fala: 'Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.',
+  fala: 'Compare o preço da caixa de lápis nos dois carrinhos. Inclua o frete antes de decidir.',
   lojas: [
     [
       ['Caixa de lápis', 10],

@@ -256,7 +256,18 @@
       "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
       "hashFala": "6ce961d1e4dedc8723ed632a6e1eed33a2a99e3aad09bd9663a5d69acbbd8ab4",
       "locutor": "helena",
-      "direcao": "a folha única no centro da mesa e as três etiquetas Ler, Entender e Calcular, nenhuma marcada, enquanto quem assiste pensa em qual trava primeiro na sua casa"
+      "direcao": "a folha única no centro da mesa e as três etiquetas Ler, Entender e Calcular, nenhuma marcada, enquanto quem assiste pensa em qual trava primeiro na sua casa",
+      "identificacaoVisual": {
+        "nome": "Helena Oliveira",
+        "formacao": "Educadora e engenheira de software",
+        "arte": "identificacao-pais-helena.svg",
+        "duracaoS": 5,
+        "x": 616,
+        "y": 640,
+        "largura": 1220,
+        "altura": 230,
+        "ancora": "Oi, eu sou a Helena."
+      }
     },
     {
       "clipe": "video-1-caso",

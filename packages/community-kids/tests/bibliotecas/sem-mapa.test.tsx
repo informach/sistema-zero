@@ -2,8 +2,11 @@ import { afterAll, afterEach, describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
+import { adiantar, oQueJaFez, pedir } from '../../src/components/kids/bibliotecas/adiantado'
+import { BibliotecaComMapa } from '../../src/components/kids/bibliotecas/biblioteca-com-mapa'
 import { useEdicaoDoMapa } from '../../src/components/kids/bibliotecas/edicao-do-mapa'
 import { useEstrelas } from '../../src/components/kids/bibliotecas/estrelas'
+import { Laboratorios } from '../../src/components/kids/bibliotecas/ilha-do-laboratorio'
 import {
   fraseDaNovidade,
   ListaDeAvaliacoes,
@@ -61,7 +64,73 @@ const prova = {
   novelty: 'practice',
 }
 
+test('a espera do quadro não gasta a leitura da ilha antes de receber os jogos', async () => {
+  const missoes = [1, 2, 3].map((n) => ({
+    activityId: id(n),
+    title: `Laboratório ${n} · Arquivos`,
+    href: '/bibliotecas/' + id(n),
+  }))
+  const chamadas: string[] = []
+  responder((url) => {
+    chamadas.push(url)
+    // Não deixar uma resposta de histórico no cache compartilhado da arte pública.
+    if (url.startsWith('/mapas/')) return new Response(null, { status: 503 })
+    return Response.json([])
+  })
+  const sair = adiantar(LIB, Promise.resolve(Response.json([])))
+  try {
+    const espera = render(
+      <Laboratorios.Provider value={missoes}>
+        <BibliotecaComMapa
+          libraryId={LIB}
+          faixa="faisca"
+          materia="computacao"
+          nivel="intermediario"
+          jogos={null}
+          voltar={{ href: '/bibliotecas', label: 'Voltar' }}
+          abrir={() => ({ onClick() {} })}
+        />
+      </Laboratorios.Provider>,
+      { wrapper: naFaixa('faisca') },
+    )
+    espera.unmount()
+    await pedir(oQueJaFez.daIlha(LIB))
+    expect(chamadas.filter((url) => url.includes('/tentativas'))).toHaveLength(0)
+  } finally {
+    sair()
+  }
+})
+
 describe('a biblioteca sem mapa', () => {
+  test('um documento descartado renova acervo e progresso juntos até no link avulso', async () => {
+    const chamadas: string[] = []
+    responder((url) => {
+      chamadas.push(url)
+      return Response.json({
+        page: { items: [atividade(2, 'Acervo atual')], hasMore: false, nextCursor: null },
+        progress: [],
+      })
+    })
+    render(
+      <LibraryActivities
+        libraryId={LIB}
+        subjectKey="ana"
+        primeiraLeitura={{
+          libraryId: LIB,
+          subjectKey: 'ana',
+          sessionId: 'sessao-anterior',
+          dados: Promise.resolve(null),
+        }}
+      />,
+      { wrapper: naFaixa('construtor') },
+    )
+    await waitFor(() => expect(chamadas.length).toBeGreaterThan(0))
+    expect(chamadas).toHaveLength(1)
+    expect(chamadas[0]).toContain(`/acervo/${LIB}?`)
+    expect(chamadas[0]).toContain('withProgress=true')
+    await screen.findByRole('heading', { level: 2, name: 'Acervo atual' })
+  })
+
   test('os cartões têm o nome da matéria no alto e botões brancos; a prova ganha a página dela', async () => {
     responder((url) =>
       url.includes('/acervo/')

@@ -5,6 +5,7 @@ import {
   painelDoTipo,
   papelEmBranco,
   quantosSlides,
+  soParaLer,
 } from '@sistemazero/core/activity-games/simulador'
 import {
   Comando,
@@ -56,14 +57,14 @@ function useSalvar(tela: Tela, editor: NomeDoEditor, body: string, sugerido = ''
     lugares.find((l) => l.id === (escolhido || aberto?.folder)) ??
     (lugares[0] as (typeof lugares)[number])
   const nome = s.values[`nomeEditor:${editor}`] ?? sugerido
-  const salvar = (tipo: string = TIPO[editor], como = nome) => {
+  const salvar = (tipo: string = TIPO[editor], como = nome, corpo = body) => {
     if (!como.trim()) {
       tela.dizer('Dê um nome ao arquivo antes de salvar.')
       return false
     }
     // O projeto e a imagem dele têm nomes diferentes: um continua editável, a outra vai para fora.
     const arquivo = tipo === 'imagem' ? `${como.trim().slice(0, 40)}.png` : como.trim()
-    return act(`salvar:${lugar.id}`, [tipo, arquivo, body].join('|'), `Salvo em ${lugar.nome}.`)
+    return act(`salvar:${lugar.id}`, [tipo, arquivo, corpo].join('|'), `Salvo em ${lugar.nome}.`)
   }
   useAtalhos(!!tela.janela.emUso && desde(tela.faixa, 'construtor'), (tecla) => {
     if (tecla !== 'Ctrl S') return false
@@ -191,7 +192,8 @@ export function Texto(tela: Tela) {
           <GuardarComNome
             tela={tela}
             aoGuardar={(nome) => {
-              if (act('rascunho:Texto', frase)) salvar('texto', nome)
+              // A frase vai junto: o rascunho desta tela só chega no próximo desenho dela.
+              if (act('rascunho:Texto', frase)) salvar('texto', nome, frase)
             }}
           />
         ) : null}
@@ -199,6 +201,7 @@ export function Texto(tela: Tela) {
     )
   }
 
+  const lendo = s.files.find((f) => f.id === s.values.aberto && soParaLer(c, f))
   // Um arquivo de outra pessoa pode não ter os começos: aí a folha é uma só.
   const linhas = body.split('\n')
   const emLinhas =
@@ -218,6 +221,12 @@ export function Texto(tela: Tela) {
         </Comando>
       }
     >
+      {lendo ? (
+        <section className="kz-carta" aria-label={lendo.name}>
+          <b className="kz-nome">{lendo.name}</b>
+          <p>{lendo.body}</p>
+        </section>
+      ) : null}
       <FolhaDoPc titulo={c.write?.title} forte={forte}>
         {emLinhas ? (
           emLinhas.map((comeco, i) => (
@@ -288,7 +297,7 @@ export function Desenho(tela: Tela) {
               lado={lado}
               pequeno
             />
-            <figcaption className="kz-nome">Igual a este</figcaption>
+            <figcaption className="kz-nome">Faça igual</figcaption>
           </figure>
         ) : null}
         <Quadradinhos

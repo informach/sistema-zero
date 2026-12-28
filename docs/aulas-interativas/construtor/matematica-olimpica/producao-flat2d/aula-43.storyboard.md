@@ -24,7 +24,7 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-43-ideia-1 · Gráficos de figuras e de colunas
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-com-mudas` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `rua-com-mudas` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,12 +34,13 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Sete desenhos de dez são setenta árvores.” | detalhe | As sete arvorezinhas de julho acendem uma a uma, de 10 até 70. | só a voz da Helena | outros meses | contar junto |
 | 5 | “Os mesmos números cabem num gráfico de colunas.” | comparacao | Ao lado, um gráfico de colunas com 30, 70 e 50; uma linha tracejada vai do alto da coluna de julho até o 70. | só a voz da Helena | gráfico de figuras | mostrar as colunas |
 | 6 | “Dá para dizer que julho teve mais árvores.” | conjunto | Um visto ao lado de “Julho teve mais”; um ponto de interrogação ao lado de “Por quê?”. | Helena `apresentar` (satisfeita); Debinha `repouso` | gráficos | dizer só o que os dados mostram |
-| 7 | “Agora é a sua vez, com uma tabela.” | medio (fusao) | Fusão para o palco do jogo da aula 43; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar o número”, “Comparar os meses”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos livros a turma leu nesse mês?” | conjunto | Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “Na Planilha, passe cada número para a linha certa.” | detalhe | Com as árvores do exemplo, mostre as fichas junto à coluna B. Preencha as linhas, destaque Gráfico de barras no lugar real e toque. Espere as três barras crescerem antes do corte. | só a voz da Helena | fichas | mostrar a ferramenta sem resolver o desafio dos clubes |
+| 8 | “Agora é a sua vez, com uma tabela.” | medio (fusao) | Fusão para o palco do jogo da aula 43; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar o número”, “Comparar os meses”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quantos livros a turma leu nesse mês?” | conjunto | Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a tabela de livros lidos do jogo, com nenhum número marcado, e o cartão do plano ao lado.
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `rua-com-mudas`, objetos `muda-de-arvore`, `grafico-de-figuras`, `legenda`, `grafico-de-colunas`, `cartao-do-plano`, `tabela-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `rua-com-mudas`, objetos `muda-de-arvore`, `grafico-de-figuras`, `legenda`, `grafico-de-colunas`, `cartao-do-plano`, `tabela-do-jogo`, `planilha`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-43-conferir · Olho no engano: a figura que vale mais de um
 
@@ -61,5 +62,3 @@ Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 **Último quadro:** o gráfico de gols com a legenda acesa e o 18 ao lado das seis bolinhas, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quadra-da-escola`, objetos `grafico-de-figuras`, `bolinha`, `legenda`, `numeral-grande`. O que falta desenhar está no [README](README.md).
-
-**Na passagem para o Faça você.** Na Planilha, mostre a ficha ao lado da coluna B. Em um exemplo com outros dados, digite uma linha e destaque o botão Gráfico de barras. Deixe as barras aparecerem antes do corte.

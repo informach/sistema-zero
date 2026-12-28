@@ -141,6 +141,7 @@ export function createLearningEntry(viewerId: string) {
   }
 
   return {
+    viewerId,
     cancel,
     navigate,
     startLibrary(id: string, request: (signal: AbortSignal) => LibraryReading) {
