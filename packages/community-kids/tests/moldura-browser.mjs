@@ -47,7 +47,18 @@ await runKidsComponentBrowser(
           false,
           `${faixa} ${largura}: a página rola de lado`,
         )
-        assert.equal(await navegacao.count(), 1, `${faixa} ${largura}: um menu só`)
+        const recolhido = rota === '/quarto' || (rota === '/pinta' && faixa === 'faisca')
+        if (recolhido) await page.getByRole('button', { name: 'Mostrar menu' }).waitFor()
+        assert.equal(
+          await navegacao.count(),
+          recolhido ? 0 : 1,
+          `${faixa} ${largura} ${rota}: navegação visível`,
+        )
+      }
+      const mostrarMenu = async () => {
+        await page.getByRole('button', { name: 'Mostrar menu' }).click()
+        await navegacao.waitFor()
+        assert.equal(await navegacao.count(), 1, `${faixa}: um menu após abrir pela alça`)
       }
       const dedo = async (nome) => {
         const pequenos = await visivel(
@@ -136,16 +147,14 @@ await runKidsComponentBrowser(
         assert.deepEqual(grupo.passos, Array(4).fill(altura + 2), faixa)
         await foto('grupo')
       }
-      await abrir('/quarto', 1440, 900).catch((causa) => {
-        // Recolhido, o menu do lado não conta como navegação à vista.
-        if (!String(causa).includes('um menu só')) throw causa
-      })
+      await abrir('/quarto', 1440, 900)
       await foto('recolhido')
-      await page.getByRole('button', { name: 'Mostrar menu' }).click()
+      await mostrarMenu()
       await foto('alca')
 
-      // ── Na galeria o menu fica; na criação aberta, sai ──
+      // A galeria da Faísca começa recolhida. A criação ocupa a tela em todas as faixas.
       await abrir('/pinta', 1440, 900)
+      if (faixa === 'faisca') await mostrarMenu()
       await page.getByRole('button', { name: 'Abrir criação' }).click()
       await page.waitForFunction(
         () => document.getElementById('kids-app-sidebar').offsetWidth === 0,
