@@ -19,7 +19,7 @@ import {
   JourneyExecutionSchema,
   LearningContextSchema,
 } from '../learning-context'
-import { type ActivityAttemptState, ActivityAttemptStateSchema } from './card'
+import { ActivityAttemptStateSchema } from './card'
 import { ACTIVITY_CATALOGUE_PAGE_LIMIT, ActivityCatalogueQuerySchema } from './catalogue-page'
 
 /**
@@ -38,11 +38,6 @@ export const FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v3'
 export const RECENT_ACTIVITY_ATTEMPTS_LIMIT = 50
 
 export * from './card'
-/** Estados em que a criança ainda trabalha (retomar, salvar, conferir, declarar). */
-export const OPEN_ATTEMPT_STATES = ['created', 'in_progress', 'paused', 'ready_for_review'] as const
-export const isOpenAttemptState = (state: ActivityAttemptState) =>
-  (OPEN_ATTEMPT_STATES as readonly string[]).includes(state)
-
 export const ActivityStageSchema = z.enum(['explore', 'create', 'test', 'play', 'close'])
 export type ActivityStage = z.infer<typeof ActivityStageSchema>
 export const CompletionModeSchema = z.enum(['independent', 'with_support'])

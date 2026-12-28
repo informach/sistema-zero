@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O placar do começo\n\nOi! O nosso placar já sobe e já desce. Toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo! O gato vai cuidar do placar. Eu toco nele, embaixo do palco. Isso precisa acontecer logo no começo do jogo. Então eu abro a gaveta amarela, a da bandeira. E toco no Começar, o da bandeirinha verde. Agora, a gaveta verde, a da estrela. Este bloco, com uma bandeira e uma estrela, é o Começar com. Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma. Eu toco no bloco, e ele encaixa embaixo do Começar. Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três. Eu escolho o um: uma estrela de presente. Vou apertar Rodar. Olhe o placar! O jogo já começou com uma estrela! Com esse presente, fica mais fácil ou mais difícil encher o placar? Mais fácil: agora só faltam duas! Agora é a sua vez! Escolha o gato, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta verde, a da estrela. Toque no Começar com, o da bandeira com a estrela. Toque no número do bloco. Escolha o um. Aperte Rodar, o botão verde. O placar já começou com uma? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O placar do começo\n\nOi! Vamos voltar ao nosso jogo na praia! Um toque na estrela enche um lugar do placar. O pássaro tira uma estrela. Até agora, toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo! O gato vai cuidar do placar. Eu toco nele, embaixo do palco. Isso precisa acontecer logo no começo do jogo. Então eu abro a gaveta amarela, a da bandeira. E toco no Começar, o da bandeirinha verde. Agora, a gaveta verde, a da estrela. Este bloco, com uma bandeira e uma estrela, é o Começar com. Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma. Eu toco no bloco, e ele encaixa embaixo do Começar. Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três. Eu escolho o um: uma estrela de presente. Vou apertar Rodar. Olhe o placar! O jogo já começou com uma estrela! Com esse presente, fica mais fácil ou mais difícil encher o placar? Mais fácil: agora só faltam duas! Agora é a sua vez! Escolha o gato, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta verde, a da estrela. Toque no Começar com, o da bandeira com a estrela. Toque no número do bloco. Escolha o um. Aperte Rodar, o botão verde. O placar já começou com uma? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
@@ -72,7 +72,7 @@
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: A festa das três\n\nO nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é aonde a gente quer chegar. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa! O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três. Agora, a festa! Eu abro a gaveta rosa, a da música. E toco no Som, o do alto-falante. Ele encaixa embaixo do Juntar, com a palma. Vou apertar Rodar. O placar começou com uma. Quantas faltam para a festa? Duas! Então eu toco duas vezes na estrela. Um toque... dois toques... três estrelas, e as palmas tocam! Agora é a sua vez! Escolha o gato, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Juntar, o da estrela. Toque no número do Juntar. Escolha o três. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Aperte Rodar, o botão verde. Toque na estrela do palco até encher o placar. A festa começou com três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: A festa das três\n\nO nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é o que a gente quer conseguir. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa! O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número que você escolheu, o jogo faz o que estiver embaixo do Juntar. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três. Agora, a festa! Eu abro a gaveta rosa, a da música. E toco no Som, o do alto-falante. Ele encaixa embaixo do Juntar, com a palma. Vou apertar Rodar. O placar começou com uma. Quantas faltam para a festa? Duas! Então eu toco duas vezes na estrela. Um toque... dois toques... três estrelas, e as palmas tocam! Agora é a sua vez! Escolha o gato, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Juntar, o da estrela. Toque no número do Juntar. Escolha o três. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Aperte Rodar, o botão verde. Toque na estrela do palco até encher o placar. A festa começou com três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
@@ -84,7 +84,7 @@
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: Três e acabou\n\nTrês estrelas, e a festa começa! Só que olha: eu toco no pássaro, e o placar desce. O jogo continuou! O que falta para a partida terminar na festa? Falta o fim! O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Depois dele, nada mais acontece. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar. Três estrelas, palmas... acabou! Agora eu toco no pássaro, e nada muda. Para jogar outra vez, é só apertar Rodar. Agora é a sua vez! Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: Três e acabou\n\nOlhe o placar. Já tenho duas. Mais um toque na estrela... Pronto! Juntei três estrelas, e a festa começa! Só que olha: eu toco no pássaro, e o placar desce. O jogo continuou! O que falta para a partida terminar na festa? Falta o fim! Procure o grupo do Juntar. Ele fica mais embaixo, depois do Começar. O bloco rosa, logo embaixo do Juntar, é o Som. O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Quando ela acaba, tocar nos personagens não muda mais o placar. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar. Três estrelas, palmas... acabou! Agora eu toco no pássaro, e nada muda. Para jogar outra vez, é só apertar Rodar. Agora é a sua vez! Procure o Juntar. Logo embaixo dele está o bloco rosa, o Som. Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
@@ -96,7 +96,7 @@
     },
     {
       "key": "video-parte-7",
-      "plannedVideo": "Título: As suas regras\n\nO seu jogo tem começo, regras e fim! Quem faz o jogo decide se ele é fácil ou difícil. Olhe primeiro como eu faço. Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar e junto duas estrelas. E se eu tocar no pássaro, como o placar vai ficar? Vazio! Ele tirou as duas. Ficou mais difícil. Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! Se quiser um desafio extra, faça o gato devolver o placar do começo. O bloco Estrelas do começo mora na gaveta verde, a da estrela. Agora é a sua vez! Escolha uma regra para mudar. Mude o número dela: pode ser igual ao meu ou outro. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Estas regras quem inventou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: As suas regras\n\nO seu jogo tem começo, regras e fim! Quem faz o jogo decide se ele é fácil ou difícil. Olhe primeiro como eu faço. Eu quero um jogo mais difícil. Procure o grupo do pássaro. Ele fica mais acima, depois do grupo da estrela. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas. E se eu tocar no pássaro, como o placar vai ficar? Vazio! Ele tirou as duas. Ficou mais difícil. Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! E olha este desafio extra! Eu quero tocar no gato e voltar ao placar do começo. Eu escolho o gato, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Abro a gaveta verde, a da estrela. Este bloco, com uma seta que dá a volta, é o Estrelas do começo. Ele devolve a quantidade de estrelas que eu tinha no início. Eu toco nele, e ele encaixa embaixo do Ao tocar do gato. Aperto Rodar. Comecei com uma. Toco na estrela. Agora são duas. Toco no gato. Voltei a ter uma! Agora é a sua vez! Escolha uma regra para mudar. Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Estas regras quem inventou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-7",
@@ -1356,30 +1356,38 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-4",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
             "id": "passaro-diminui-parte-4",
             "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
             }
           },
           {
@@ -1388,10 +1396,15 @@
             "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_iniciar_estrelas",
-              "withinBlock": "sz_frame_cv_comecar",
-              "fieldOptions": {
-                "N": ["1", "2"]
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           }
@@ -1427,30 +1440,56 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-5",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
             "id": "passaro-diminui-parte-5",
             "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "placar-comeca-com-parte-5",
+            "label": "O placar já começa com estrela.",
+            "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
             }
           },
           {
@@ -1461,6 +1500,7 @@
               "type": "usesBlock",
               "blockType": "sz_frame_cv_juntar",
               "fields": {
+                "QUEM": "pronta:gato",
                 "N": "3"
               }
             }
@@ -1471,8 +1511,12 @@
             "hint": "O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforeBlock": "sz_cv_som"
             }
           }
         ]
@@ -1492,6 +1536,60 @@
         "blockIds": ["video-parte-6"],
         "projectChecks": [
           {
+            "id": "estrela-aumenta-parte-6",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "passaro-diminui-parte-6",
+            "label": "O toque no pássaro diminui o placar.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "placar-comeca-com-parte-6",
+            "label": "O placar já começa com estrela.",
+            "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
             "id": "meta-de-tres-parte-6",
             "label": "A meta do jogo é três.",
             "hint": "Toque no número do Juntar e escolha três.",
@@ -1499,6 +1597,7 @@
               "type": "usesBlock",
               "blockType": "sz_frame_cv_juntar",
               "fields": {
+                "QUEM": "pronta:gato",
                 "N": "3"
               }
             }
@@ -1509,8 +1608,12 @@
             "hint": "O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforeBlock": "sz_cv_som"
             }
           },
           {
@@ -1519,8 +1622,15 @@
             "hint": "O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_fim",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforeBlock": "sz_cv_fim"
+              }
             }
           }
         ]
@@ -1541,30 +1651,51 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-7",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
-            "id": "passaro-diminui-parte-7",
-            "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "id": "perda-escolhida",
+            "label": "O pássaro tira estrelas.",
+            "hint": "Confira se o Menos estrelas está no Ao tocar do pássaro.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforeBlock": "sz_cv_retirar_estrelas"
+            }
+          },
+          {
+            "id": "inicio-escolhido",
+            "label": "O gato dá uma ou duas estrelas no começo.",
+            "hint": "No Começar com do gato, escolha 1 ou 2. Com 3 o placar já estaria cheio.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fieldOptions": {
+                  "N": ["1", "2"]
+                }
+              }
             }
           },
           {
@@ -1575,6 +1706,7 @@
               "type": "usesBlock",
               "blockType": "sz_frame_cv_juntar",
               "fields": {
+                "QUEM": "pronta:gato",
                 "N": "3"
               }
             }
@@ -1585,8 +1717,15 @@
             "hint": "O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_fim",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforeBlock": "sz_cv_fim"
+              }
             }
           },
           {
@@ -1595,8 +1734,11 @@
             "hint": "Escolha o gato. O bloco Estrelas do começo fica embaixo do Ao tocar dele.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_reiniciar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforeBlock": "sz_cv_reiniciar_estrelas"
             },
             "optional": true
           }

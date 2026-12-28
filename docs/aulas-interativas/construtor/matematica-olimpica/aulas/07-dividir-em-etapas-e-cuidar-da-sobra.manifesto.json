@@ -62,7 +62,7 @@
                       "erros": [
                         {
                           "valor": 1120,
-                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                          "fala": "1.120 é o que os grupos usaram. Aqui vai quantos grupos."
                         },
                         {
                           "valor": 106,
@@ -88,7 +88,7 @@
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5."
+                  "explanation": "Isso! 1.125 = 7 × 160 + 5. Sobram 5: o resto é 5."
                 }
               }
             },

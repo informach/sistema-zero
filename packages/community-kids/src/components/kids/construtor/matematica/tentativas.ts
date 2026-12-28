@@ -1,10 +1,10 @@
-import {
-  ActivityAttemptCardSchema,
-  type ActivityCataloguePage,
-  type ActivityPlayerView,
-  LearnerLibraryAccessSchema,
-  type RecordActivityInteractionCommand,
+import type {
+  ActivityCataloguePage,
+  ActivityPlayerView,
+  RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
+import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
+import { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import {
   ActivityRequestError,
@@ -548,5 +548,11 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const id = item && opened.get(item.activityId)
     if (id) labs.set(index, id)
   })
-  return { completed: [...completed], labs, submit }
+  return {
+    completed: [...completed],
+    labs,
+    submit,
+    /** As tentativas da pessoa nesta biblioteca, para os jogos que não rodam no quadro. */
+    partidas: cards.filter((card) => card.libraryId === library && !card.sharedSessionId),
+  }
 }

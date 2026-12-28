@@ -121,7 +121,7 @@ test('a atividade de jogo abre com a brincadeira, o Vamos! e a gaveta do adulto'
   expect(screen.queryByRole('button', { name: 'Começar' })).toBeNull()
   // A placa com o número da parada, e o próprio jogo na telinha.
   expect(document.querySelector('.kz-placa__numero')?.textContent).toBe('10')
-  expect(screen.getByRole('figure', { name: 'Veja como joga' })).toBeTruthy()
+  expect(await screen.findByRole('figure', { name: 'Veja como joga' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Voltar ao mapa' }).getAttribute('href')).toBe(
     `/bibliotecas/${PLAYER_IDS.library}`,
   )

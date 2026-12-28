@@ -1,10 +1,10 @@
 import type { ProvaDoConstrutor } from './tipos'
 
 /**
- * Canguru E adaptado do Construtor (versão 2), no padrão do canvas do simulado do Construtor: 24
+ * Canguru E adaptado do Construtor (versão 3), no padrão do canvas do simulado do Construtor: 24
  * questões autorais em 3 blocos de 8 (3, 4 e 5 pontos), para o 5º ano, na linguagem da faixa (sem
- * álgebra; decimais com dinheiro; porcentagens de 25 em 25; plano só no 1º quadrante; média como
- * repartir igualmente; chance como fração). A criança não vê pontos nem desconto. A certa aparece
+ * álgebra; decimais com dinheiro; porcentagens de 25 em 25; plano só no 1º quadrante; chance como
+ * fração; média fica para o Inventor). A criança não vê pontos nem desconto. A certa aparece
  * 5 vezes em A, B, C e D e 4 vezes em E.
  */
 export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
@@ -44,8 +44,8 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Frações equivalentes com o mesmo inteiro',
-      aula: 4,
-      treino: { nivel: 'intermediario', jogo: 25, caso: 'mo.construtor.fracoes.intermediate.3' },
+      aula: 18,
+      treino: { nivel: 'basico', jogo: 29, caso: 'mo.construtor.jogo.basic.29#1' },
       pontos: 3,
       enunciado:
         'Os murais são iguais. Debinha dividiu o seu em 10 partes iguais e pintou 4. Dedé dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?',
@@ -76,7 +76,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Porcentagem que falta',
-      aula: 13,
+      aula: 23,
       treino: { nivel: 'basico', jogo: 13, caso: 'mo.construtor.porcentagem.basic.3' },
       pontos: 3,
       enunciado:
@@ -101,7 +101,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Andar no plano com coordenadas',
-      aula: 10,
+      aula: 28,
       treino: { nivel: 'basico', jogo: 10, caso: 'mo.construtor.caminhos.basic.2' },
       pontos: 3,
       enunciado:
@@ -126,7 +126,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Ângulos retos nos polígonos',
-      aula: 25,
+      aula: 31,
       treino: { nivel: 'intermediario', jogo: 14, caso: 'mo.construtor.poligonos.intermediate.2' },
       pontos: 3,
       enunciado:
@@ -150,38 +150,44 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
         'Canto reto é igual ao canto de um quadrado. Aqui, ele tem um lado deitado e um lado em pé. Quadrado: 4. Retângulo: 4. Triângulo: 1. Trapézio: 2. Losango: nenhum. 4 + 4 + 1 + 2 = 11.',
     },
     {
-      tema: 'Média é repartir igualmente',
-      aula: 11,
-      treino: { nivel: 'avancado', jogo: 20, caso: 'mo.construtor.dados.advanced.1' },
+      tema: 'O que a pesquisa permite concluir',
+      aula: 45,
+      treino: { nivel: 'avancado', jogo: 20, caso: 'laboratorio.l14.cruzar-e-julgar' },
       pontos: 3,
       enunciado:
-        'A tabela mostra quantas maçãs cada um colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada um fica?',
+        'Debinha perguntou a cada colega da turma qual fruta prefere. Cada um respondeu uma vez. O que a pesquisa dela mostra?',
       figura: {
-        desenho: 'tabela-dupla',
-        titulo: 'As maçãs colhidas',
+        desenho: 'cano-tracinhos',
+        titulo: 'A pesquisa de Debinha',
         descricao:
-          'Uma tabela de uma linha: Dedé colheu 9 maçãs, Helena colheu 1, Júlio colheu 7 e Zappy colheu 7.',
+          'Uma folha com a pergunta: que fruta você prefere? Tracinhos ao lado de cada fruta. Manga: 9. Uva: 6. Banana: 8. Maçã: 3. Embaixo: um tracinho para cada colega.',
         valores: {
-          colunas: ['Dedé', 'Helena', 'Júlio', 'Zappy'],
-          linhas: ['maçãs'],
-          numeros: [[9, 1, 7, 7]],
-          titulo: 'maçãs colhidas',
+          titulo: 'Que fruta você prefere?',
+          nomes: ['manga', 'uva', 'banana', 'maçã'],
+          votos: [9, 6, 8, 3],
+          legenda: 'um tracinho para cada colega',
         },
       },
-      alternativas: ['9', '6', '24', '5', '7'],
+      alternativas: [
+        'As crianças do Brasil preferem manga',
+        'Na turma, a manga foi a mais escolhida',
+        'Metade da turma escolheu manga',
+        'Quem escolheu uva não gosta de banana',
+        'Na turma, 4 colegas responderam',
+      ],
       certa: 1,
       porques: {
-        0: '9 é quem colheu mais.',
-        2: '24 é o total. Falta repartir entre os 4.',
-        3: 'Achou o meio entre 9 e 1. Os dois 7 também entram na conta.',
-        4: '7 é o número que mais aparece, não a parte de cada um.',
+        0: 'Só a turma respondeu. A pesquisa não fala das outras crianças do Brasil.',
+        2: 'Responderam 26 colegas, e a metade é 13. A manga teve 9 votos.',
+        3: 'A pergunta foi só a fruta preferida. Quem escolheu uva também pode gostar de banana.',
+        4: '4 são as frutas da lista. Os colegas são os tracinhos: 26.',
       },
       comoPensar:
-        'Juntas: 9 + 1 + 7 + 7 = 24 maçãs. Repartindo entre os 4, cada um fica com 6. Confira: 6 + 6 + 6 + 6 = 24.',
+        'Conte os tracinhos: manga 9, uva 6, banana 8 e maçã 3. A manga teve mais votos. E a conclusão só vale para quem respondeu: a turma dela.',
     },
     {
       tema: 'Ampliar multiplica, não soma',
-      aula: 2,
+      aula: 30,
       treino: { nivel: 'avancado', jogo: 22, caso: 'mo.construtor.perimetro.advanced.2' },
       pontos: 3,
       enunciado:
@@ -206,8 +212,8 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Troco com centavos',
-      aula: 18,
-      treino: { nivel: 'basico', jogo: 19, caso: 'mo.construtor.trocas-posicionais.basic.3' },
+      aula: 21,
+      treino: { nivel: 'intermediario', jogo: 32, caso: 'mo.construtor.jogo.intermediate.32#1' },
       pontos: 3,
       enunciado:
         'Debinha comprou um caderno de R$ 12,50 e uma caneta de R$ 2,85. Pagou com uma nota de R$ 20,00. Quanto recebeu de troco?',
@@ -236,7 +242,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     // 9–16 · 4 pontos
     {
       tema: 'Volume contado em cubinhos',
-      aula: 6,
+      aula: 35,
       treino: { nivel: 'basico', jogo: 6, caso: 'mo.construtor.cubos.basic.4' },
       pontos: 4,
       enunciado:
@@ -267,7 +273,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Proporção com duas grandezas',
-      aula: 14,
+      aula: 25,
       treino: { nivel: 'intermediario', jogo: 24, caso: 'tempo-e-medidas-5#3' },
       pontos: 4,
       enunciado:
@@ -297,7 +303,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Três regiões: só um, os dois e nenhum',
-      aula: 16,
+      aula: 15,
       treino: { nivel: 'avancado', jogo: 21, caso: 'mo.construtor.conjuntos.advanced.4' },
       pontos: 4,
       enunciado:
@@ -329,7 +335,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'O resto mostra a posição no ciclo',
-      aula: 21,
+      aula: 11,
       treino: { nivel: 'intermediario', jogo: 16, caso: 'padroes-iniciais-3#10' },
       pontos: 4,
       enunciado:
@@ -354,7 +360,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Contar placares com uma tabela',
-      aula: 9,
+      aula: 5,
       treino: { nivel: 'intermediario', jogo: 4, caso: 'mo.construtor.contagem.intermediate.2' },
       pontos: 4,
       enunciado:
@@ -384,7 +390,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Somar intervalos iguais de tempo',
-      aula: 23,
+      aula: 41,
       treino: { nivel: 'intermediario', jogo: 21, caso: 'tempo-e-medidas-5#2' },
       pontos: 4,
       enunciado:
@@ -409,7 +415,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Mesmo contorno, áreas diferentes',
-      aula: 8,
+      aula: 39,
       treino: { nivel: 'avancado', jogo: 22, caso: 'mo.construtor.perimetro.advanced.3' },
       pontos: 4,
       enunciado:
@@ -434,8 +440,8 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Chance como fração',
-      aula: 4,
-      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.2' },
+      aula: 20,
+      treino: { nivel: 'intermediario', jogo: 31, caso: 'mo.construtor.jogo.intermediate.31#1' },
       pontos: 4,
       enunciado:
         'A roleta tem 8 partes iguais. Girando uma vez, qual é a chance de a seta parar numa parte azul ou verde?',
@@ -461,36 +467,39 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     // 17–24 · 5 pontos
     {
-      tema: 'Um contraexemplo derruba a regra',
-      aula: 12,
-      treino: { nivel: 'avancado', jogo: 25, caso: 'mo.construtor.area.advanced.1' },
+      tema: 'A escala do mapa',
+      aula: 26,
+      treino: { nivel: 'avancado', jogo: 35, caso: 'mo.construtor.jogo.advanced.35#1' },
       pontos: 5,
       enunciado:
-        'Debinha disse: “Quando multiplico dois números, o resultado sempre fica maior que cada um deles.” Qual conta mostra que ela está errada?',
+        'No mapa, cada 2 centímetros valem 5 quilômetros de verdade. Quantos quilômetros tem a estrada inteira, da cidade até a praia?',
       figura: {
-        desenho: 'coe-balao',
-        titulo: 'O que Debinha disse',
+        desenho: 'cano-escala',
+        titulo: 'A estrada no mapa',
         descricao:
-          'Uma menina, Debinha, com um balão de fala: multiplicando dois números, o resultado sempre fica maior que cada um deles!',
+          'Um mapa com uma estrada em três pedaços retos, da cidade até a praia: 4 centímetros, 3 centímetros e 5 centímetros. Embaixo, a escala: 2 centímetros no mapa valem 5 quilômetros.',
         valores: {
-          nome: 'Debinha',
-          linhas: ['Multiplicando,', 'o resultado sempre', 'fica maior que', 'os dois números!'],
+          pedacos: [4, 3, 5],
+          barra: 2,
+          escala: '2 cm no mapa valem 5 km',
+          inicio: 'cidade',
+          fim: 'praia',
         },
       },
-      alternativas: ['3 vezes 4', '6 vezes 6', '10 vezes 2', '7 vezes 1', '2 vezes 9'],
+      alternativas: ['12 km', '60 km', '15 km', '30 km', '24 km'],
       certa: 3,
       porques: {
-        0: '3 vezes 4 dá 12, maior que 3 e que 4: concorda com ela.',
-        1: '6 vezes 6 dá 36. Números iguais não derrubam a regra.',
-        2: '10 vezes 2 dá 20, maior que 10 e que 2: concorda com ela.',
-        4: '2 vezes 9 dá 18, maior que 2 e que 9: concorda com ela.',
+        0: '12 são os centímetros da estrada no mapa. Falta passar para quilômetros.',
+        1: 'Contou 5 quilômetros para cada centímetro. São 5 para cada 2 centímetros.',
+        2: 'Contou 5 quilômetros para cada pedaço da estrada. Os pedaços têm tamanhos diferentes.',
+        4: 'Contou 2 quilômetros para cada centímetro. A escala diz 5 quilômetros para cada 2 centímetros.',
       },
       comoPensar:
-        'Um contraexemplo é um caso em que a regra falha. 7 vezes 1 dá 7, que não é maior que 7. Um caso só basta para mostrar que o “sempre” está errado.',
+        'A estrada tem 4 + 3 + 5 = 12 centímetros no mapa. Em 12 centímetros cabem 6 grupos de 2, e cada grupo vale 5 quilômetros: 6 vezes 5 = 30 quilômetros.',
     },
     {
       tema: 'Pior caso com as gavetas',
-      aula: 15,
+      aula: 10,
       treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.3' },
       pontos: 5,
       enunciado:
@@ -515,7 +524,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'O que não muda na troca',
-      aula: 7,
+      aula: 9,
       treino: { nivel: 'avancado', jogo: 23, caso: 'mo.construtor.porcentagem.advanced.1' },
       pontos: 5,
       enunciado:
@@ -540,7 +549,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Código com pistas',
-      aula: 17,
+      aula: 40,
       treino: { nivel: 'avancado', jogo: 18, caso: 'mo.construtor.decimal.advanced.2' },
       pontos: 5,
       enunciado:
@@ -578,8 +587,8 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Da planificação ao sólido',
-      aula: 25,
-      treino: { nivel: 'avancado', jogo: 10, caso: 'mo.construtor.oficina-pecas.advanced#3' },
+      aula: 34,
+      treino: { nivel: 'basico', jogo: 38, caso: 'mo.construtor.jogo.basic.38#2' },
       pontos: 5,
       enunciado:
         'Recortando e dobrando esta planificação, de um quadrado e 4 triângulos iguais, monta-se uma pirâmide. Quantas arestas tem a pirâmide?',
@@ -603,7 +612,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'Padrão que cresce, de trás para frente',
-      aula: 3,
+      aula: 12,
       treino: { nivel: 'intermediario', jogo: 16, caso: 'mo.construtor.ciclo.intermediate.2' },
       pontos: 5,
       enunciado:
@@ -628,7 +637,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     },
     {
       tema: 'O menor caminho com obstáculos',
-      aula: 10,
+      aula: 29,
       treino: { nivel: 'avancado', jogo: 11, caso: 'laboratorio.l07.restricoes' },
       pontos: 5,
       enunciado:
@@ -668,28 +677,40 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
         'A parede ao lado da chegada só se abre em cima. Até essa abertura são pelo menos 9 passos; de lá, 1 para o lado e 4 para baixo. Total: 14, e não dá para fazer com menos.',
     },
     {
-      tema: 'Provar que menos cores não bastam',
-      aula: 24,
+      tema: 'O contrário de “todas”',
+      aula: 40,
+      treino: { nivel: 'avancado', jogo: 25, caso: 'mo.construtor.logica.advanced.1' },
       pontos: 5,
       enunciado:
-        'Dedé vai pintar o mapa: regiões que têm fronteira não podem ter a mesma cor. Qual é o menor número de cores de que ele precisa?',
+        'Na loja, a placa diz: “Todas as caixas azuis têm um brinquedo.” Zappy descobriu que a placa está errada. O que dá para ter certeza?',
       figura: {
-        desenho: 'coe-mapa',
-        titulo: 'O mapa para pintar',
+        desenho: 'cano-placa',
+        titulo: 'A placa da loja',
         descricao:
-          'Um mapa redondo em branco: uma região no centro e, em volta dela, um anel dividido em 5 regiões. Cada região do anel faz fronteira com o centro e com as duas vizinhas.',
-        valores: { regioes: 5 },
+          'Uma placa: todas as caixas azuis têm um brinquedo. Embaixo, seis caixas fechadas: quatro azuis e duas vermelhas. A legenda diz: a placa está errada.',
+        valores: {
+          linhas: ['Todas as caixas azuis', 'têm um brinquedo.'],
+          azuis: 4,
+          vermelhas: 2,
+          legenda: 'a placa está errada',
+        },
       },
-      alternativas: ['2', '3', '4', '5', '6'],
+      alternativas: [
+        'Nenhuma caixa azul tem brinquedo',
+        'Só uma caixa azul está sem brinquedo',
+        'Pelo menos uma caixa azul está sem brinquedo',
+        'As caixas vermelhas têm brinquedo',
+        'Toda caixa com brinquedo é azul',
+      ],
       certa: 2,
       porques: {
-        0: 'Com 2 cores, o centro e duas vizinhas do anel ficariam com cores repetidas.',
-        1: 'O centro usa uma cor, e o anel de 5 regiões não se pinta alternando só duas cores.',
-        3: 'Dá com menos: regiões do anel que não têm fronteira podem repetir a cor.',
-        4: '6 são as regiões. Dá para repetir cores.',
+        0: 'Para a placa errar, basta uma caixa azul sem brinquedo. As outras podem ter.',
+        1: 'Pode ser uma, duas ou mais. Só dá para garantir que existe alguma.',
+        3: 'A placa só fala das azuis. Sobre as vermelhas, não dá para saber.',
+        4: 'Essa frase é a da placa virada ao contrário. Ela diz outra coisa.',
       },
       comoPensar:
-        'O centro faz fronteira com todas: precisa de uma cor só para ele. No anel de 5, alternando duas cores, a 5ª encosta na 1ª com a mesma cor: são 3 cores no anel. Com o centro, 4. E com 4 dá certo.',
+        'A placa promete um brinquedo em todas as azuis. Ela só erra se alguma azul não tiver. Pode ser uma ou mais: “pelo menos uma está sem brinquedo” é a única frase garantida.',
     },
   ],
 }

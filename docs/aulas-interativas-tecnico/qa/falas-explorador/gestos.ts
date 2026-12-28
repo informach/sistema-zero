@@ -88,6 +88,7 @@ export const BLOCOS = {
   'Ganhar estrela': { gaveta: 'cena', figura: 'estrela' },
   'Começar com': { gaveta: 'cena', figura: 'estrela' },
   'Mais estrelas': { gaveta: 'cena', figura: 'sinal de mais' },
+  'Estrelas do começo': { gaveta: 'cena', figura: 'seta que dá a volta' },
   'Menos estrelas': { gaveta: 'cena', figura: 'sinal de menos' },
   Enviar: { gaveta: 'cena', figura: 'caixinha' },
   'Mudar cena': { gaveta: 'cena', figura: 'plaquinha de cinema' },

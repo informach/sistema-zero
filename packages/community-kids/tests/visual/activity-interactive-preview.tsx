@@ -321,7 +321,13 @@ function Preview() {
   if (tela === 'sondagem') return <SondagemPreview />
   if (tela === 'avaliacoes') return <AvaliacoesPreview />
   if (tela === 'resumo') return <ResumoPreview />
-  if (tela === 'abertura' || tela === 'trilha') return <FaiscaTela tela={tela} />
+  if (tela === 'abertura' || tela === 'trilha') {
+    // A página publicada recebe a faixa no <html> pelo PlatformSupports.
+    const perfil = new URLSearchParams(location.search).get('perfil')
+    document.documentElement.dataset.band =
+      perfil === 'explorador' || perfil === 'construtor' ? perfil : 'faisca'
+    return <FaiscaTela tela={tela} />
+  }
   if (tela)
     return (
       <Frame>

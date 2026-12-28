@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé montou um foguete de peças e tirou uma foto dele, de dez de altura por quatro de largura. Agora ele quer reduzir a foto para caber num chaveiro. [engaging, energetic, conversational voice] Reduzir é deixar menor sem entortar. Ele escolheu a metade: a altura vai de dez para cinco. [curious] E a largura, que era quatro? [short pause] [pleased, lively voice] Vai para dois. É a mesma regra nas duas medidas: cada lado virou a metade. [engaging, energetic, conversational voice] Agora veja o que acontece quando a altura diminui e a largura fica em quatro. O foguete vira um barril! Se só um lado muda, a foto estica. [upbeat, encouraging voice] Agora é a sua vez de desenhar. O plano tem três passos: desenhar o dobro, conferir a medida e olhar os cantos. [curious] Esta casinha tem dois de largura. Como ela fica duas vezes maior? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé montou um foguete de peças e tirou uma foto dele, de dez de altura por quatro de largura. Agora ele quer reduzir a foto para caber num chaveiro. [engaging, energetic, conversational voice] Reduzir é deixar menor sem entortar. Ele escolheu a metade: a altura vai de dez para cinco. [curious] E a largura, que era quatro? [short pause] [pleased, lively voice] Vai para dois. É a mesma regra nas duas medidas: cada lado virou a metade. [engaging, energetic, conversational voice] Agora veja o que acontece quando a altura diminui e a largura fica em quatro. O foguete vira um barril! Se só um lado muda, a foto deforma. [upbeat, encouraging voice] Agora é a sua vez de desenhar. O plano tem três passos: desenhar o dobro, conferir a medida e olhar os cantos. [curious] Esta casinha tem dois de largura. Como ela fica duas vezes maior? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
 ## Faça você
@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; os outros são casos novos. O vídeo não mostra a resposta de nenhum deles. Todos seguem o plano que o vídeo 2 apresenta, com menos apoio a cada momento. Depois do jogo, o vídeo 3 (“Olho no engano”) mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Desenhe a casinha duas vezes maior. Ligue os pontos e feche a figura. Rever: “No vídeo: a mesma regra vale para todos os lados.”
-2. **Agora outro caso:** Uma destas fotos diminuiu sem esticar. Toque nela para medir. Rever: “No vídeo: se só um lado muda, a foto estica.”
+2. **Agora outro caso:** Uma destas fotos diminuiu sem deformar. Toque nela para medir. Rever: “No vídeo: se só um lado muda, a foto deforma.”
 
 **Verificação da apostila:** Um cartaz tem 4 de largura e 7 de altura. Ele foi ampliado sem deformar, e a largura passou a 12. Qual é a altura nova? Referência para quem acompanha: De 4 para 12, a largura foi multiplicada por 3. A altura usa a mesma regra: 7 × 3 = 21.
 

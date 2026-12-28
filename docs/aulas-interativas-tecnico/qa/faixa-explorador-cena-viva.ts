@@ -307,9 +307,13 @@ const PEIXE = {
   ),
   musica: bloco(
     'musica-do-fim',
-    'A música toca depois do Repetir.',
-    'As notas moram na gaveta rosa, a da música. O bloco é o Tocar. Elas ficam embaixo do Repetir, do lado de fora.',
-    { blockType: REPETIR, withinBlock: COMECAR, beforeBlock: 'sz_cv_nota' },
+    'Os dois sinos tocam depois do Repetir.',
+    'Deixe os dois Tocar embaixo do Repetir, do lado de fora. Se faltar um, abra a gaveta rosa e toque no Tocar.',
+    {
+      blockType: REPETIR,
+      withinBlock: COMECAR,
+      beforePattern: { blockType: 'sz_cv_nota', beforeBlock: 'sz_cv_nota' },
+    },
   ),
   duasNotas: naBandeira(
     'duas-notas',
@@ -346,20 +350,30 @@ const comecaComUma = comecar('gato', 'eu.iniciarEstrelas(1);')
 const festaDasTres = juntar3('gato', 'eu.som("palma");')
 const tresEAcabou = juntar3('gato', 'eu.som("palma");', 'eu.fim();')
 const PLACAR = {
-  mais: noToque(
+  mais: bloco(
     'estrela-aumenta',
-    'estrela',
-    'O toque na estrela aumenta o placar.',
-    'Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.',
-    { does: 'star', who: 'pronta:estrela', when: 'tocar' },
+    'O toque na estrela dá uma estrela.',
+    'Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.',
+    {
+      blockType: TOCAR,
+      fields: { QUEM: nome('estrela') },
+      beforePattern: {
+        blockType: 'sz_cv_acrescentar_estrelas',
+        fields: { N: '1' },
+      },
+    },
   ),
   menos: bloco(
     'passaro-diminui',
     'O toque no pássaro diminui o placar.',
-    'Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.',
+    'Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.',
     {
-      blockType: 'sz_cv_retirar_estrelas',
-      withinBlock: TOCAR,
+      blockType: TOCAR,
+      fields: { QUEM: nome('passaro') },
+      beforePattern: {
+        blockType: 'sz_cv_retirar_estrelas',
+        fields: { N: '1' },
+      },
     },
   ),
   comeco: bloco(
@@ -367,35 +381,73 @@ const PLACAR = {
     'O placar já começa com estrela.',
     'Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.',
     {
-      blockType: 'sz_cv_iniciar_estrelas',
-      withinBlock: COMECAR,
-      fieldOptions: { N: ['1', '2'] },
+      blockType: COMECAR,
+      fields: { QUEM: nome('gato') },
+      beforePattern: {
+        blockType: 'sz_cv_iniciar_estrelas',
+        fields: { N: '1' },
+      },
     },
   ),
   festa: bloco(
     'festa-das-tres',
     'Com três estrelas, a festa começa.',
     'O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.',
-    { blockType: 'sz_cv_som', withinBlock: JUNTAR },
+    {
+      blockType: JUNTAR,
+      fields: { QUEM: nome('gato'), N: '3' },
+      beforeBlock: 'sz_cv_som',
+    },
   ),
   fim: bloco(
     'tres-e-acabou',
     'Com três estrelas, o jogo acaba.',
     'O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.',
-    { blockType: 'sz_cv_fim', withinBlock: JUNTAR },
+    {
+      blockType: JUNTAR,
+      fields: { QUEM: nome('gato'), N: '3' },
+      beforePattern: { blockType: 'sz_cv_som', beforeBlock: 'sz_cv_fim' },
+    },
   ),
   meta: bloco(
     'meta-de-tres',
     'A meta do jogo é três.',
     'Toque no número do Juntar e escolha três.',
-    { blockType: JUNTAR, fields: { N: '3' } },
+    { blockType: JUNTAR, fields: { QUEM: nome('gato'), N: '3' } },
+  ),
+  perdaLivre: bloco(
+    'perda-escolhida',
+    'O pássaro tira estrelas.',
+    'Confira se o Menos estrelas está no Ao tocar do pássaro.',
+    {
+      blockType: TOCAR,
+      fields: { QUEM: nome('passaro') },
+      beforeBlock: 'sz_cv_retirar_estrelas',
+    },
+  ),
+  inicioLivre: bloco(
+    'inicio-escolhido',
+    'O gato dá uma ou duas estrelas no começo.',
+    'No Começar com do gato, escolha 1 ou 2. Com 3 o placar já estaria cheio.',
+    {
+      blockType: COMECAR,
+      fields: { QUEM: nome('gato') },
+      beforePattern: {
+        blockType: 'sz_cv_iniciar_estrelas',
+        fieldOptions: { N: ['1', '2'] },
+      },
+    },
   ),
   recomeca: extra(
     bloco(
       'gato-recomeca',
       'O toque no gato devolve o placar do começo.',
       'Escolha o gato. O bloco Estrelas do começo fica embaixo do Ao tocar dele.',
-      { blockType: 'sz_cv_reiniciar_estrelas', withinBlock: TOCAR },
+      {
+        blockType: TOCAR,
+        fields: { QUEM: nome('gato') },
+        beforeBlock: 'sz_cv_reiniciar_estrelas',
+      },
     ),
   ),
 }
@@ -1046,14 +1098,21 @@ export const CURSOS: readonly CursoExplorador[] = [
         objetivo: 'Fazer a festa começar quando o placar chega a três.',
         ponte: `Escolha o gato, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Juntar. Toque no número dele e escolha o 3. Na gaveta rosa, a da música, toque no Som. Aperte Rodar. Toque na estrela do palco até encher o placar. A festa começou? ${VERIFICAR}`,
         depois: placar(maisUma, menosUma, comecaComUma, festaDasTres),
-        objetivos: [PLACAR.mais, PLACAR.menos, PLACAR.meta, PLACAR.festa],
+        objetivos: [PLACAR.mais, PLACAR.menos, PLACAR.comeco, PLACAR.meta, PLACAR.festa],
       },
       {
         titulo: 'Três e acabou',
         objetivo: 'Terminar o jogo depois da festa.',
         ponte: `Toque no Som do gato, lá na mesa. Na gaveta verde, a da estrela, toque no Fim. Aperte Rodar. Toque na estrela do palco até encher o placar. O jogo acabou depois da festa? ${VERIFICAR}`,
         depois: placar(maisUma, menosUma, comecaComUma, tresEAcabou),
-        objetivos: [PLACAR.meta, PLACAR.festa, PLACAR.fim],
+        objetivos: [
+          PLACAR.mais,
+          PLACAR.menos,
+          PLACAR.comeco,
+          PLACAR.meta,
+          PLACAR.festa,
+          PLACAR.fim,
+        ],
       },
       {
         titulo: 'As suas regras',
@@ -1067,7 +1126,14 @@ export const CURSOS: readonly CursoExplorador[] = [
           tresEAcabou,
           tocar('gato', 'eu.reiniciarEstrelas();'),
         ),
-        objetivos: [PLACAR.mais, PLACAR.menos, PLACAR.meta, PLACAR.fim, PLACAR.recomeca],
+        objetivos: [
+          PLACAR.mais,
+          PLACAR.perdaLivre,
+          PLACAR.inicioLivre,
+          PLACAR.meta,
+          PLACAR.fim,
+          PLACAR.recomeca,
+        ],
       },
     ],
   },

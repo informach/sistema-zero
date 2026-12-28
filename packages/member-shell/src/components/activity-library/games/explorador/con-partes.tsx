@@ -6,8 +6,9 @@ import {
   reaisDoCon,
   totalDoDinheiro,
 } from '@sistemazero/core/activity-games'
-import { Fragment, useState } from 'react'
+import { Fragment, useContext, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { FormatoDoPalco } from '../formato-do-palco'
 import { BarraDaFracao } from './con-numeros'
 import {
   BotaoCon,
@@ -26,11 +27,16 @@ import {
 } from './con-pecas'
 import { BALOO, COR } from './m1-pecas'
 
+/** Três fileiras no palco baixo da biblioteca: os botões de cada uma ficam ao lado do desenho. */
+const useFileirasBaixas = (fileiras: number, parado: boolean) =>
+  useContext(FormatoDoPalco) !== 'aula' && fileiras > 2 && !parado
+
 /** Frações, vírgula e por cento: escolher o corte e levar a bandeira (ou a tinta) ao lugar. */
 export function QuadroPosicoes({ q, v, travado, parado, marks, mudar }: PropsDoCon<'posicoes'>) {
   const fixo = travado || parado
   const inteiros = q.ate - q.de
-  const largura = 500
+  const baixo = useFileirasBaixas(q.linhas.length, parado) && q.desenho === 'reta'
+  const largura = baixo ? 330 : 500
   const muda = (linha: number, corte: number, onde: number) =>
     mudar(v.map((x, k) => (k === linha * 2 ? corte : k === linha * 2 + 1 ? onde : x)))
   return (
@@ -48,17 +54,28 @@ export function QuadroPosicoes({ q, v, travado, parado, marks, mudar }: PropsDoC
             key={l.rotulo}
             role="group"
             aria-label={l.rotulo}
-            className={cn('flex items-center gap-4 px-4 py-2.5', errado && 'fg-wrong')}
+            className={cn(
+              'flex items-center',
+              baixo ? 'gap-3 px-3 py-2' : 'gap-4 px-4 py-2.5',
+              errado && 'fg-wrong',
+            )}
             style={{ ...CAIXA, ...(errado ? { boxShadow: ERRO } : {}) }}
           >
-            <span className="grid shrink-0 place-items-center" style={{ width: 84 }}>
+            <span className="grid shrink-0 place-items-center" style={{ width: baixo ? 56 : 84 }}>
               <Fracao texto={l.rotulo} tamanho={34} cor={COR.ilhaEscura} />
             </span>
-            <div className="flex flex-1 flex-col items-center gap-2">
+            <div className={cn('flex flex-1 items-center', baixo ? 'gap-6' : 'flex-col gap-2')}>
               {parado || l.cortes.length < 2 ? null : (
-                <span className="flex items-center gap-2">
-                  <Rotulo tamanho={18}>
-                    {q.desenho === 'reta' ? 'Cortar cada inteiro em' : 'Cortar a barra em'}
+                <span
+                  className={cn('flex items-center', baixo ? 'flex-wrap gap-1.5' : 'gap-2')}
+                  style={baixo ? { width: 162 } : undefined}
+                >
+                  <Rotulo tamanho={18} style={baixo ? { width: '100%' } : undefined}>
+                    {baixo
+                      ? 'Cortar em'
+                      : q.desenho === 'reta'
+                        ? 'Cortar cada inteiro em'
+                        : 'Cortar a barra em'}
                   </Rotulo>
                   {l.cortes.map((c, k) => (
                     <BotaoCon
@@ -67,7 +84,12 @@ export function QuadroPosicoes({ q, v, travado, parado, marks, mudar }: PropsDoC
                       aceso={corte === k}
                       disabled={fixo}
                       onClick={() => muda(i, k, 0)}
-                      style={{ minWidth: 54, minHeight: 46, fontSize: 22, padding: '2px 10px' }}
+                      style={{
+                        minWidth: baixo ? 50 : 54,
+                        minHeight: 46,
+                        fontSize: 22,
+                        padding: baixo ? 0 : '2px 10px',
+                      }}
                     >
                       {c}
                     </BotaoCon>
@@ -338,30 +360,32 @@ export function QuadroPizzas({ q, v, travado, parado, marks, mudar }: PropsDoCon
 
 /** Cortar as barras até os pedaços terem o mesmo tamanho. */
 export function QuadroCortar({ q, v, parado, mudar }: PropsDoCon<'cortar'>) {
+  const baixo = useFileirasBaixas(q.barras.length, parado)
+  const largura = baixo ? 330 : 540
   return (
-    <div className="flex flex-col gap-6">
+    <div className={cn('flex flex-col', baixo ? 'gap-3' : 'gap-6')}>
       {q.barras.map((b, i) => {
         const vezes = v[i] ?? 1
         return (
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: as barras são fixas
             key={i}
-            className="flex items-center gap-4 p-4"
+            className={cn('flex items-center', baixo ? 'gap-3 p-3' : 'gap-4 p-4')}
             style={CAIXA}
           >
-            <span className="grid place-items-center" style={{ width: 60 }}>
+            <span className="grid shrink-0 place-items-center" style={{ width: 60 }}>
               <Fracao texto={`${b.n}/${b.d}`} tamanho={36} cor={COR.ilhaEscura} />
             </span>
-            <div className="flex flex-1 flex-col items-center gap-3">
-              <span className="relative">
-                <BarraDaFracao n={b.n * vezes} d={b.d * vezes} largura={540} altura={76} />
+            <div className={cn('flex flex-1 items-center gap-3', !baixo && 'flex-col')}>
+              <span className="relative shrink-0">
+                <BarraDaFracao n={b.n * vezes} d={b.d * vezes} largura={largura} altura={76} />
                 {contar(b.d - 1).map((k) => (
                   <span
                     key={k}
                     aria-hidden="true"
                     className="absolute"
                     style={{
-                      left: ((k + 1) * 540) / b.d - 3,
+                      left: ((k + 1) * largura) / b.d - 3,
                       top: -7,
                       width: 6,
                       height: 90,
@@ -378,7 +402,10 @@ export function QuadroCortar({ q, v, parado, mudar }: PropsDoCon<'cortar'>) {
                   menos={vezes > 1 ? () => mudar(troca(v, i, vezes - 1)) : null}
                   mais={vezes < q.ate ? () => mudar(troca(v, i, vezes + 1)) : null}
                 >
-                  <Rotulo tamanho={20} style={{ width: 260, textAlign: 'center' }}>
+                  <Rotulo
+                    tamanho={baixo ? 18 : 20}
+                    style={{ width: baixo ? 104 : 260, textAlign: 'center', lineHeight: 1.15 }}
+                  >
                     {vezes === 1 ? 'cada parte está inteira' : `cada parte cortada em ${vezes}`}
                   </Rotulo>
                 </Contador>
@@ -526,9 +553,14 @@ export function QuadroDinheiro({ q, v, travado, parado, mudar }: PropsDoCon<'din
   )
 }
 
+/** "copos" vira "copo", e "metros na rua", "metro na rua": para a coluna de 1. */
+const noSingular = (coisa: string) => coisa.replace(/^(\S+?)s(?=\s|$)/, '$1')
+
 /** Juntar a mesma quantia várias vezes e comparar com o outro preço, sem escrever o total. */
 export function QuadroVezes({ q, v, parado, mudar }: PropsDoCon<'vezes'>) {
   const n = v[0] ?? 0
+  // "Mais um suco", "mais uma parcela".
+  const um = q.nome.endsWith('o') ? 'um' : 'uma'
   const maior = Math.max(q.contra?.valor ?? 0, q.valor * q.vezes)
   const escala = 600 / (maior * 1.12)
   const barra = (valor: number, cor: string, partes = 1) => (
@@ -567,7 +599,7 @@ export function QuadroVezes({ q, v, parado, mudar }: PropsDoCon<'vezes'>) {
         <div className="flex flex-col gap-1.5">
           <Rotulo tamanho={20}>
             {n === 0
-              ? `Nenhuma ${q.nome} ainda`
+              ? `Nenh${um} ${q.nome} ainda`
               : `${n} ${q.nome}${n > 1 ? 's' : ''} de ${reaisDoCon(q.valor)}`}
           </Rotulo>
           <span className="flex" style={{ minHeight: 62 }}>
@@ -579,18 +611,18 @@ export function QuadroVezes({ q, v, parado, mudar }: PropsDoCon<'vezes'>) {
         <div className="flex gap-3">
           <BotaoCon
             claro
-            rotulo={`Tirar uma ${q.nome}`}
+            rotulo={`Tirar ${um} ${q.nome}`}
             disabled={n < 1}
             onClick={() => mudar([n - 1])}
           >
-            Tirar uma
+            Tirar {um}
           </BotaoCon>
           <BotaoCon
-            rotulo={`Juntar mais uma ${q.nome}`}
+            rotulo={`Juntar mais ${um} ${q.nome}`}
             disabled={n >= q.vezes + 3}
             onClick={() => mudar([n + 1])}
           >
-            Juntar mais uma {q.nome}
+            Juntar mais {um} {q.nome}
           </BotaoCon>
         </div>
       )}
@@ -725,7 +757,7 @@ export function QuadroProporcao({ q, v, parado, marks, mudar }: PropsDoCon<'prop
                 color: '#fff',
               }}
             >
-              {n} {q.coisa}
+              {n} {n === 1 ? noSingular(q.coisa) : q.coisa}
             </th>
           ))}
         </tr>

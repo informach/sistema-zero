@@ -9,8 +9,8 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 19 entregues para validação |
 | O robô explorador | 1 | [Ritmo e fala revistos em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
 | Cadê o pássaro? | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PASSARO.md) em 27/12 e entregues para validação |
-| O peixe vai e volta | 2 | [Aula 1 conferida](criacao-de-jogos/producao-flat2d/REVISAO-PEIXE.md) em 27/12 e entregue para validação. Falta a aula 2 |
-| Guarda estrelas | 2 | A produzir |
+| O peixe vai e volta | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PEIXE.md) em 27/12 e entregues para validação |
+| Guarda-estrelas | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-GUARDA-ESTRELAS.md) em 27/12 e entregues para validação |
 | Decola foguete | 2 | A produzir |
 | O resgate do sapo | 2 | A produzir |
 | O foguete na mesa 3D | 2 | A produzir |

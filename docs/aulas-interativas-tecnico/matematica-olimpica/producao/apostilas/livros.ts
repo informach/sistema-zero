@@ -384,16 +384,19 @@ export const livros: Record<Nome, Livro> = {
     rodape: 'Apostila · Matemática · Construtor',
     pasta: pastaDa('construtor'),
     cor: VERDE,
-    total: 25,
+    total: 45,
     modulos: modulos(
       [VERDE, AZUL, ROXO, MAR],
       [
-        ['Contar, medir e repartir', 4],
-        ['Equilíbrio e figuras', 8],
-        ['Contar jeitos e ler dados', 12],
-        ['Porcentagem, proporção e garantia', 16],
-        ['Números e as quatro operações', 21],
-        ['Medidas, tempo e formas', 25],
+        ['Números e as primeiras contas', 5],
+        ['Multiplicar e dividir', 10],
+        ['Padrões e números escondidos', 15],
+        ['Frações, números com vírgula e chance', 20],
+        ['Preços, por cento e proporção', 25],
+        ['Mapas, caminhos e tamanhos', 30],
+        ['Figuras e movimentos', 35],
+        ['Medir e ter certeza', 40],
+        ['Tempo, tabelas e pesquisas', 45],
       ],
     ),
     bibliotecas: {
@@ -404,7 +407,7 @@ export const livros: Record<Nome, Livro> = {
     capa: capa(
       'Apostila do Construtor',
       'Construindo soluções matemáticas',
-      '25 aulas para ler, desenhar e resolver',
+      '45 aulas para ler, desenhar e resolver',
       [
         tres(desenhos.fracao, desenhos.mapa, desenhos.formas),
         foto('dede-crianca', 26, 128),

@@ -89,6 +89,18 @@ const botao = (name: string | RegExp) => screen.getByRole('button', { name })
 const temBotao = (name: string | RegExp) => screen.queryAllByRole('button', { name }).length > 0
 const desde = (faixa: AgeBand, primeira: AgeBand) => ageBandIndex(faixa) >= ageBandIndex(primeira)
 
+// Em telas largas a conversa já vem aberta. Provar a abertura pelo botão nas
+// duas disposições, sem fechar por engano o painel que o teste vai consultar.
+function abrirConversa(controle: HTMLElement) {
+  if (controle.getAttribute('aria-expanded') === 'true') {
+    fireEvent.click(controle)
+    expect(screen.queryByRole('complementary', { name: 'Conversa da turma' })).toBeNull()
+  }
+  expect(controle.getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(controle)
+  expect(controle.getAttribute('aria-expanded')).toBe('true')
+}
+
 for (const faixa of AGE_BANDS) {
   describe(faixa, () => {
     const crianca = !desde(faixa, 'construtor')
@@ -125,7 +137,7 @@ for (const faixa of AGE_BANDS) {
       expect(ha('Ao vivo')).toBe(true)
       fireEvent.click(controles.getByRole('button', { name: 'Pedir ajuda' }))
       expect(pedidos).toEqual([['requests', { deviceId: 'aparelho', kind: 'help', raised: true }]])
-      fireEvent.click(controles.getByRole('button', { name: /^Conversa da turma/ }))
+      abrirConversa(controles.getByRole('button', { name: /^Conversa da turma/ }))
       const conversa = within(screen.getByRole('complementary', { name: 'Conversa da turma' }))
       expect(conversa.queryAllByText('O meu robô já anda!').length).toBe(1)
       // Só o Inventor pergunta sem a turma ver.
@@ -138,7 +150,7 @@ for (const faixa of AGE_BANDS) {
       naSala(faixa, { stale: true, connectionError: 'A conexão caiu.' })
       expect(ha('Reconectando')).toBe(true)
       expect(ha('A internet oscilou')).toBe(true)
-      fireEvent.click(botao(/^Conversa da turma/))
+      abrirConversa(botao(/^Conversa da turma/))
       expect(ha(/A conversa volta em instantes/)).toBe(true)
       expect(temBotao('Enviar')).toBe(false)
       expect(ha('O meu robô já anda!')).toBe(true)

@@ -1,8 +1,9 @@
 'use client'
 
-import { dataNoCalendario } from '@sistemazero/core/activity-games'
-import { type MouseEvent, useState } from 'react'
+import { colunaDoGrafico, dataNoCalendario } from '@sistemazero/core/activity-games'
+import { type MouseEvent, useContext, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { FormatoDoPalco } from '../formato-do-palco'
 import {
   BotaoCon,
   CAIXA,
@@ -24,16 +25,21 @@ export function QuadroGrafico(props: PropsDoCon<'grafico'>) {
   const { q, v, travado, parado, marks, mudar } = props
   const [ativa, escolher] = useState(0)
   const fixo = travado || parado
-  const n = q.categorias.length
+  // No palco da biblioteca, os botões ficam ao lado da tabela, e o gráfico é mais baixo.
+  const naBiblioteca = useContext(FormatoDoPalco) !== 'aula'
   const marcas = q.max / q.passo
   const poe = (i: number, valor: number) => {
     escolher(i)
     mudar(troca(v, i, Math.max(0, Math.min(marcas, valor))))
   }
-  const nome = (i: number) =>
-    `${q.categorias[i % n]}${q.series.length > 1 ? `, ${q.series[Math.floor(i / n)]?.nome}` : ''}`
+  const nome = (i: number) => colunaDoGrafico(q, i)
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div
+      className={cn(
+        'flex items-center gap-3',
+        naBiblioteca ? 'flex-wrap justify-center' : 'flex-col',
+      )}
+    >
       <TabelaDoGrafico {...props} />
       {q.desenho === 'figuras' ? (
         <div className="flex w-full flex-col gap-2 px-4 py-3" style={CAIXA}>
@@ -86,10 +92,13 @@ export function QuadroGrafico(props: PropsDoCon<'grafico'>) {
           </span>
         </div>
       ) : (
-        <Eixos {...props} ativa={ativa} poe={poe} nome={nome} />
+        <Eixos {...props} ativa={ativa} poe={poe} nome={nome} baixo={naBiblioteca} />
       )}
       {parado || q.desenho === 'figuras' ? null : (
-        <div className="flex items-center gap-4 px-4 py-1.5" style={CAIXA}>
+        <div
+          className={cn('flex items-center px-4 py-1.5', naBiblioteca ? 'flex-col gap-1' : 'gap-4')}
+          style={CAIXA}
+        >
           <Numero tamanho={22}>{nome(ativa)}</Numero>
           <Contador
             nome={`altura de ${nome(ativa)}`}
@@ -175,24 +184,29 @@ function Eixos({
   ativa,
   poe,
   nome,
+  baixo,
 }: PropsDoCon<'grafico'> &
   Readonly<{
     ativa: number
     poe: (i: number, valor: number) => void
     nome: (i: number) => string
+    baixo: boolean
   }>) {
   const fixo = travado || parado
   const n = q.categorias.length
   const marcas = q.max / q.passo
   const largura = CON_LARGURA - 74
-  const altura = parado ? 300 : 244
+  const altura = (parado ? 300 : 244) - (baixo ? 50 : 0)
   const vao = largura / n
   const cada = Math.min(74, (vao - 18) / q.series.length)
   const y = (x: number) => altura - (x / marcas) * altura
   const centro = (i: number) =>
     (i % n) * vao + vao / 2 + (Math.floor(i / n) - (q.series.length - 1) / 2) * cada
   return (
-    <div className="relative" style={{ ...CAIXA, width: CON_LARGURA, height: altura + 84 }}>
+    <div
+      className={cn('relative', baixo && 'order-1')}
+      style={{ ...CAIXA, width: CON_LARGURA, height: altura + 84 }}
+    >
       <svg
         width={CON_LARGURA}
         height={altura + 84}

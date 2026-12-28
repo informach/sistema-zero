@@ -270,7 +270,7 @@
 
 [long pause]
 
-[pleased, lively voice] Oi! O nosso peixe já vai e volta.
+[pleased, lively voice] Oi! Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando!
 
 [curious] Olhe bem para a volta. O que está engraçado?
 
@@ -278,11 +278,11 @@
 
 [confident, clear, unhurried voice] Eu abro a gaveta roxa, a da carinha. Este bloco, com duas setas, uma para cada lado, é o Virar. Quando o peixe chega nele, ele se vira para o outro lado. Eu toco no bloco, e ele vai para o fim da fila, do lado de fora. O lugar dele é entre a ida e a volta. Eu levo com o dedo e solto embaixo do primeiro Andar. Agora está assim: vai, vira e volta.
 
-[thoughtful] Só que, no fim, ele está virado para a esquerda. Para ir de novo, ele precisa virar mais uma vez.
+[thoughtful] Vou testar. Repare no focinho do peixe quando ele voltar. Ele voltou de frente! Mas olhe só, ainda está olhando para a esquerda. Para ir de novo, ele precisa virar mais uma vez.
 
-[confident, clear, unhurried voice] Eu volto à gaveta roxa e toco em outro Virar. Levo este para dentro também, embaixo do segundo Andar. Vou apertar Rodar.
+[confident, clear, unhurried voice] Eu volto à gaveta roxa e toco em outro Virar. Levo este para dentro também, embaixo do segundo Andar. Vou apertar Rodar de novo.
 
-[pleased, lively voice] Vai... vira... volta... e vira!
+[pleased, lively voice] Vai, vira, volta e vira!
 
 [upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta roxa, a da carinha. Toque no Virar, o das duas setas. Leve o Virar com o dedo para baixo do primeiro Andar. Abra a gaveta roxa outra vez. Toque em mais um Virar. Leve este para baixo do segundo Andar. Aperte Rodar, o botão verde. O peixe se vira antes de voltar? Toque em Verificar projeto.
 
@@ -290,19 +290,19 @@
 
 [pleased, lively voice] O nosso peixe já sabe nadar. Falta a música do final!
 
-[confident, clear, unhurried voice] Para tocar uma música, eu abro a gaveta rosa, a da música. Este bloco, com a notinha e um sino, é o Tocar. Ele toca uma nota. Cada cor de sino tem uma nota diferente. Eu toco no bloco, e ele encaixa embaixo do Repetir, do lado de fora. Eu abro a gaveta rosa outra vez e toco em mais um. Agora são dois sinos. Os dois estão vermelhos: é a mesma nota duas vezes. Eu toco no segundo sino, e aparecem três: o vermelho, o amarelo e o azul. Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita!
+[confident, clear, unhurried voice] Para tocar uma música, eu abro a gaveta rosa, a da música. Este bloco, com a notinha e um sino, é o Tocar. Ele toca uma nota. Cada cor de sino tem uma nota diferente. Eu toco no bloco, e ele encaixa embaixo do Repetir, do lado de fora. Eu abro a gaveta rosa outra vez e toco em mais um. Agora são dois sinos. Os dois estão vermelhos: é a mesma nota duas vezes. Eu toco no segundo sino, e aparecem três: o vermelho, o amarelo e o azul. Vou escolher o azul. Ouça como os dois sons ficam diferentes!
 
 [curious] Os sinos ficaram do lado de fora do Repetir. Quantas vezes a música vai tocar?
 
 [confident, clear, unhurried voice] Vou apertar Rodar. Escute até o fim!
 
-[pleased, lively voice] Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.
+[pleased, lively voice] Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.
 
 [upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta rosa, a da música. Toque no Tocar, o da notinha com o sino. Agora, abra a gaveta rosa de novo. Toque em mais um Tocar. Toque no segundo sino. Escolha outra cor: pode ser o azul, como o meu, ou o amarelo. Aperte Rodar, o botão verde, e escute. A música tocou só no final? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] O seu peixe vai, vira, volta e toca uma música! Agora você vai mudar o nado. Olhe primeiro como eu faço.
+[pleased, lively voice] O seu peixe vai, vira, volta e vira de novo. E a música só toca no fim! Agora você vai mudar o nado. Olhe primeiro como eu faço.
 
 [confident, clear, unhurried voice] Este é o número do Repetir. Ele está no dois. Eu toco nele e escolho o três.
 
@@ -314,9 +314,9 @@
 
 [reassuring, encouraging voice] Eu mudei uma coisa só. Assim, dá para ver o que cada mudança faz.
 
-[interested, animated voice] No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.
+[interested, animated voice] No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça o peixe mudar de desenho enquanto nada. O bloco Trocar pose mora na gaveta roxa, a da carinha.
+[reassuring, encouraging voice] E tem um desafio extra. Dá pra fazer o peixe mexer a cauda a cada volta! Na gaveta roxa, a da carinha, eu toco no Trocar pose. Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda! Levo esse bloco para baixo do primeiro Andar. Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar. Olhe a cauda quando o peixe vira!
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
@@ -330,17 +330,17 @@
 
 [upbeat, encouraging voice] Vamos começar?
 
-[interested, animated voice] O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Acertou a primeira: uma estrela! Acertou outra: agora são duas.
+[interested, animated voice] O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma. Acertou a primeira: uma estrela! Acertou outra: agora são duas.
 
-[thoughtful] Errou a terceira. Quando erra, ele devolve uma estrela.
+[thoughtful] A terceira passou do lado! Agora ele precisa devolver uma.
 
-[curious] Com quantas ele ficou?
+[curious] Com quantas estrelas ele vai ficar?
 
 [pleased, lively voice] Com uma! Ele tinha duas e devolveu uma.
 
 [interested, animated voice] O placar do jogo faz a mesma conta.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.
+[upbeat, encouraging voice] Toque na bandeira verde. Toque na estrela. Olha o placar subindo! Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!
 
 [long pause]
 
@@ -356,11 +356,11 @@
 
 [long pause]
 
-[pleased, lively voice] O nosso placar só sobe. Assim, ganhar fica fácil demais!
+[pleased, lively voice] Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!
 
 [interested, animated voice] O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela.
 
-[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma, duas vezes. Tenho duas estrelas.
+[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.
 
 [curious] Se eu tocar no pássaro agora, com quantas eu fico?
 
@@ -370,7 +370,7 @@
 
 [long pause]
 
-[pleased, lively voice] Oi! O nosso placar já sobe e já desce. Toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo!
+[pleased, lively voice] Oi! Vamos voltar ao nosso jogo na praia! Um toque na estrela enche um lugar do placar. O pássaro tira uma estrela. Até agora, toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo!
 
 [confident, clear, unhurried voice] O gato vai cuidar do placar. Eu toco nele, embaixo do palco. Isso precisa acontecer logo no começo do jogo. Então eu abro a gaveta amarela, a da bandeira. E toco no Começar, o da bandeirinha verde. Agora, a gaveta verde, a da estrela. Este bloco, com uma bandeira e uma estrela, é o Começar com. Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma. Eu toco no bloco, e ele encaixa embaixo do Começar. Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três. Eu escolho o um: uma estrela de presente. Vou apertar Rodar. Olhe o placar!
 
@@ -384,9 +384,9 @@
 
 [long pause]
 
-[pleased, lively voice] O nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é aonde a gente quer chegar. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa!
+[pleased, lively voice] O nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é o que a gente quer conseguir. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa!
 
-[confident, clear, unhurried voice] O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três.
+[confident, clear, unhurried voice] O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número que você escolheu, o jogo faz o que estiver embaixo do Juntar. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três.
 
 [interested, animated voice] Agora, a festa!
 
@@ -400,35 +400,35 @@
 
 [long pause]
 
-[pleased, lively voice] Três estrelas, e a festa começa!
+[pleased, lively voice] Olhe o placar. Já tenho duas. Mais um toque na estrela... Pronto! Juntei três estrelas, e a festa começa!
 
 [thoughtful] Só que olha: eu toco no pássaro, e o placar desce. O jogo continuou!
 
 [curious] O que falta para a partida terminar na festa?
 
-[pleased, lively voice] Falta o fim!
+[pleased, lively voice] Falta o fim! Procure o grupo do Juntar. Ele fica mais embaixo, depois do Começar. O bloco rosa, logo embaixo do Juntar, é o Som.
 
-[confident, clear, unhurried voice] O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Depois dele, nada mais acontece. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar.
+[confident, clear, unhurried voice] O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Quando ela acaba, tocar nos personagens não muda mais o placar. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar.
 
 [pleased, lively voice] Três estrelas, palmas... acabou! Agora eu toco no pássaro, e nada muda.
 
 [reassuring, encouraging voice] Para jogar outra vez, é só apertar Rodar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Procure o Juntar. Logo embaixo dele está o bloco rosa, o Som. Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.
 
 [long pause]
 
 [pleased, lively voice] O seu jogo tem começo, regras e fim! Quem faz o jogo decide se ele é fácil ou difícil. Olhe primeiro como eu faço.
 
-[confident, clear, unhurried voice] Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar e junto duas estrelas.
+[confident, clear, unhurried voice] Eu quero um jogo mais difícil. Procure o grupo do pássaro. Ele fica mais acima, depois do grupo da estrela. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas.
 
 [curious] E se eu tocar no pássaro, como o placar vai ficar?
 
 [pleased, lively voice] Vazio! Ele tirou as duas. Ficou mais difícil.
 
-[reassuring, encouraging voice] Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! Se quiser um desafio extra, faça o gato devolver o placar do começo. O bloco Estrelas do começo mora na gaveta verde, a da estrela.
+[reassuring, encouraging voice] Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! E olha este desafio extra! Eu quero tocar no gato e voltar ao placar do começo. Eu escolho o gato, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Abro a gaveta verde, a da estrela. Este bloco, com uma seta que dá a volta, é o Estrelas do começo. Ele devolve a quantidade de estrelas que eu tinha no início. Eu toco nele, e ele encaixa embaixo do Ao tocar do gato. Aperto Rodar. Comecei com uma. Toco na estrela. Agora são duas. Toco no gato. Voltei a ter uma!
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha uma regra para mudar. Mude o número dela: pode ser igual ao meu ou outro. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha uma regra para mudar. Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [pleased, lively voice] Estas regras quem inventou foi você!
 

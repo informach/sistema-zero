@@ -129,6 +129,8 @@ type ItemDoAcervo = Readonly<{ activityId: string; title: string }>
 type AcervoDoMapa = Readonly<{
   ehItem: (item: ItemDoAcervo) => boolean
   ehAcervo: (itens: readonly ItemDoAcervo[]) => boolean
+  /** Quantos jogos este acervo tem; sem isto, todos os da faixa. */
+  quantosJogos?: (itens: readonly ItemDoAcervo[]) => number
 }>
 type Catalogo = readonly { id: string }[]
 
@@ -148,6 +150,27 @@ function acervoDoCatalogo(catalogo: Catalogo): AcervoDoMapa {
   }
 }
 
+/**
+ * O acervo do Construtor: as atividades do quadro e, quando já foram publicadas, as dos 14 jogos do
+ * conteúdo do ano. Sem elas, o "Treinar" oferece só os 25 do quadro.
+ */
+async function acervoDoConstrutor(
+  nivel: NivelDeMatematica,
+  quadro: AcervoDoMapa,
+): Promise<AcervoDoMapa> {
+  const { ehJogoDoAno, jogosDoAno, PRIMEIRO_JOGO_DO_ANO, semOsJogosDoAno } = await import(
+    '@/components/kids/construtor/matematica/jogos-do-ano'
+  )
+  return {
+    ehItem: (item) => quadro.ehItem(item) || ehJogoDoAno(nivel, item),
+    ehAcervo: (itens) => {
+      const doQuadro = semOsJogosDoAno(nivel, itens)
+      return !!doQuadro && quadro.ehAcervo(doQuadro)
+    },
+    quantosJogos: (itens) => PRIMEIRO_JOGO_DO_ANO - 1 + jogosDoAno(nivel, itens).length,
+  }
+}
+
 /** As faixas cujo nível é um mapa só (`?jogo=NN`); no Explorador cada jogo tem a sua ficha. */
 type FaixaComCatalogo = Exclude<FaixaComTreino, 'explorador'>
 
@@ -160,18 +183,24 @@ const CATALOGOS: Readonly<
       const { isConstructorBasicItem, isConstructorBasicLibrary } = await import(
         '@/components/kids/construtor/matematica/catalogo-basico'
       )
-      return {
+      return acervoDoConstrutor('basico', {
         ehItem: isConstructorBasicItem,
         ehAcervo: isConstructorBasicLibrary,
-      }
+      })
     },
     intermediario: async () =>
-      acervoDoCatalogo(
-        (await import('@/components/kids/construtor/matematica/intermediario.json')).default,
+      acervoDoConstrutor(
+        'intermediario',
+        acervoDoCatalogo(
+          (await import('@/components/kids/construtor/matematica/intermediario.json')).default,
+        ),
       ),
     avancado: async () =>
-      acervoDoCatalogo(
-        (await import('@/components/kids/construtor/matematica/avancado.json')).default,
+      acervoDoConstrutor(
+        'avancado',
+        acervoDoCatalogo(
+          (await import('@/components/kids/construtor/matematica/avancado.json')).default,
+        ),
       ),
   },
   inventor: {
@@ -277,8 +306,10 @@ export async function jogosDeMatematica(
         { ...acervo, paginas: PAGINAS_DE_MATEMATICA },
       )
       if (!biblioteca) return []
-      return JOGOS_DE_MATEMATICA[faixa][nivel].flatMap((_, i) => {
-        const endereco = `/bibliotecas/${biblioteca}?jogo=${i + 1}`
+      const titulos = JOGOS_DE_MATEMATICA[faixa][nivel]
+      const total = acervo.quantosJogos?.(biblioteca.itens) ?? titulos.length
+      return titulos.slice(0, total).flatMap((_, i) => {
+        const endereco = `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`
         const doNivel = [chaveDoJogo(nivel, i + 1), endereco] as const
         return nivel === 'basico' ? [[i + 1, endereco] as const, doNivel] : [doNivel]
       })
@@ -413,7 +444,7 @@ async function jogosDoBasicoPorJogo(
   return Object.fromEntries(
     Array.from({ length: faixa.jogos }, (_, i) => [
       i + 1,
-      `/bibliotecas/${biblioteca}?jogo=${i + 1}`,
+      `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
     ]),
   )
 }
@@ -426,7 +457,7 @@ async function bibliotecaDoMapa(
   buscar: Buscar,
   bibliotecas: readonly { libraryId: string }[],
   mapa: AcervoDoMapa & Readonly<{ paginas: number }>,
-): Promise<string | null> {
+): Promise<{ libraryId: string; itens: readonly ItemDoAcervo[] } | null> {
   for (const { libraryId } of bibliotecas) {
     const itens: ActivityCataloguePage['items'] = []
     let acervo: ActivityCatalogueCursor | null = null
@@ -447,7 +478,7 @@ async function bibliotecaDoMapa(
       // Já não é o acervo do mapa: nem lê o resto.
       if (!body.items.every(mapa.ehItem)) break
     }
-    if (completo && mapa.ehAcervo(itens)) return libraryId
+    if (completo && mapa.ehAcervo(itens)) return { libraryId, itens }
   }
   return null
 }

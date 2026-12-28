@@ -4,7 +4,7 @@
     "faixa": "construtor",
     "dificuldade": "basic",
     "existentes": 18,
-    "novas": 101,
+    "novas": 115,
     "atividades": [
       {
         "namespace": "informach.missao-saber.acervo",
@@ -485,22 +485,80 @@
       {
         "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.construtor.oficina-pecas.basic"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.26"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.27"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.28"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.29"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.30"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.31"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.32"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.33"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.34"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.35"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.36"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.37"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.38"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.basic.39"
       }
     ],
     "arquivos": [
       "matematica-construtor-basico-01.json",
       "matematica-construtor-basico-02.json",
       "matematica-construtor-basico-03.json",
-      "matematica-construtor-basico-04.json"
+      "matematica-construtor-basico-04.json",
+      "matematica-construtor-basico-05.json"
     ],
-    "experienciasNovas": 1
+    "experienciasNovas": 1,
+    "versaoDoConteudo": 2
   },
   {
     "id": "matematica-construtor-intermediario",
     "faixa": "construtor",
     "dificuldade": "intermediate",
     "existentes": 60,
-    "novas": 101,
+    "novas": 115,
     "atividades": [
       {
         "namespace": "informach.missao-saber.acervo",
@@ -1149,6 +1207,62 @@
       {
         "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.construtor.oficina-pecas.intermediate"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.26"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.27"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.28"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.29"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.30"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.31"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.32"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.33"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.34"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.35"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.36"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.37"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.38"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.intermediate.39"
       }
     ],
     "arquivos": [
@@ -1156,16 +1270,18 @@
       "matematica-construtor-intermediario-02.json",
       "matematica-construtor-intermediario-03.json",
       "matematica-construtor-intermediario-04.json",
-      "matematica-construtor-intermediario-05.json"
+      "matematica-construtor-intermediario-05.json",
+      "matematica-construtor-intermediario-06.json"
     ],
-    "experienciasNovas": 1
+    "experienciasNovas": 1,
+    "versaoDoConteudo": 2
   },
   {
     "id": "matematica-construtor-avancado",
     "faixa": "construtor",
     "dificuldade": "advanced",
     "existentes": 14,
-    "novas": 62,
+    "novas": 76,
     "atividades": [
       {
         "namespace": "informach.missao-saber.acervo",
@@ -1474,13 +1590,71 @@
       {
         "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.construtor.oficina-pecas.advanced"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.26"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.27"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.28"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.29"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.30"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.31"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.32"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.33"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.34"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.35"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.36"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.37"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.38"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.construtor.jogo.advanced.39"
       }
     ],
     "arquivos": [
       "matematica-construtor-avancado-01.json",
       "matematica-construtor-avancado-02.json",
-      "matematica-construtor-avancado-03.json"
+      "matematica-construtor-avancado-03.json",
+      "matematica-construtor-avancado-04.json"
     ],
-    "experienciasNovas": 1
+    "experienciasNovas": 1,
+    "versaoDoConteudo": 2
   }
 ]

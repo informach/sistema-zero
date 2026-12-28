@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react'
 import { FaiscaEscala } from './faisca-game-kit'
+import { FormatoDoPalco } from './formato-do-palco'
 
 /** Até quanto o desenho do jogo cresce, e a largura em que ele é montado antes de mudar. */
 const ESCALA_MAX = 1.8
@@ -56,6 +57,7 @@ function usePreencher(
   dentro: RefObject<HTMLDivElement | null>,
 ) {
   const [medida, setMedida] = useState({ escala: 1, largura: 0, montagem: 0, altura: 0 })
+  const [emPe, setEmPe] = useState(false)
   /** O que fica abaixo do jogo na página, medido quando ela rola (zera quando a janela muda). */
   const extra = useRef({ janela: '', px: 0 })
   useLayoutEffect(() => {
@@ -67,10 +69,12 @@ function usePreencher(
       if (!tela || !palco || !box || !inner) return
       const largura = box.clientWidth
       if (largura <= 0 || !inner.offsetHeight) return
-      const janela = `${window.innerWidth}x${window.innerHeight}`
+      // O formato do palco muda o desenho: a medida feita com o de antes não vale para ele.
+      const janela = `${window.innerWidth}x${window.innerHeight}${emPe ? ' em pé' : ''}`
       // Ganhar não muda a escala. Girar o aparelho ainda precisa recalcular o tabuleiro.
       if (congelado && extra.current.janela === janela) return
       if (extra.current.janela !== janela) extra.current = { janela, px: 0 }
+      setEmPe(window.innerHeight > window.innerWidth)
       const caixa = box.getBoundingClientRect()
       const fundo = tela.getBoundingClientRect().bottom
       // Quando a página rola, a altura dela é a do conteúdo: o que passa do fim do jogo é o que fica
@@ -175,8 +179,8 @@ function usePreencher(
       window.removeEventListener('resize', medir)
       observador?.disconnect()
     }
-  }, [congelado, painel, dentro])
-  return medida.largura ? medida : null
+  }, [congelado, emPe, painel, dentro])
+  return { area: medida.largura ? medida : null, emPe }
 }
 
 /** As peças do jogo no palco da biblioteca, no maior tamanho que cabe. */
@@ -190,7 +194,7 @@ export function AreaDoJogo({
 }>) {
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
-  const area = usePreencher(congelada, painel, dentro)
+  const { area, emPe } = usePreencher(congelada, painel, dentro)
   // "Menos movimento" põe uma transição curtinha em tudo: aqui ela atrasaria a medida.
   const parado = { transitionProperty: 'none' }
   return (
@@ -219,7 +223,9 @@ export function AreaDoJogo({
               : parado
           }
         >
-          <FaiscaEscala.Provider value={area?.escala ?? 1}>{children}</FaiscaEscala.Provider>
+          <FormatoDoPalco.Provider value={emPe ? 'emPe' : 'deitado'}>
+            <FaiscaEscala.Provider value={area?.escala ?? 1}>{children}</FaiscaEscala.Provider>
+          </FormatoDoPalco.Provider>
         </div>
       </div>
     </div>

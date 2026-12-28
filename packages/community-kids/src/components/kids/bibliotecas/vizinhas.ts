@@ -1,11 +1,8 @@
 'use client'
-
 import {
-  type ActivityCatalogueCursor,
-  LearnerLibraryPageSchema,
-} from '@sistemazero/core/activity-attempts'
-import { LIBRARY_LEVELS } from '@sistemazero/core/activity-library/learner-names'
-import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+  LIBRARY_LEVELS,
+  relatedLearnerLibraries,
+} from '@sistemazero/core/activity-library/learner-names'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
@@ -26,65 +23,47 @@ export interface Vizinhas {
 type Biblioteca = { libraryId: string; slug?: string }
 
 const NENHUMA: Vizinhas = { niveis: [], final: null }
-/** A pessoa tem poucas bibliotecas; o teto só evita um laço sem fim. */
-const PAGINAS = 5
-const daBiblioteca = (libraryId: string) => `/bibliotecas/${libraryId}`
+const Resposta = z.strictObject({
+  niveis: z.array(z.strictObject({ id: z.enum(LIBRARY_LEVELS), libraryId: z.uuid() })).max(3),
+  final: z.strictObject({ libraryId: z.uuid(), revisao: z.boolean() }).nullable(),
+})
 
-/** Quem é irmã de quem está escrito no endereço fixo: `matematica-construtor-basico`. */
-export function vizinhasDaBiblioteca(
-  bibliotecas: readonly Biblioteca[],
-  libraryId: string,
-): Vizinhas {
-  const atual = bibliotecas.find((b) => b.libraryId === libraryId)
-  const [, familia, materia, faixa] =
-    /^(([a-z-]+)-([a-z]+))-(?:basico|intermediario|avancado)$/.exec(atual?.slug ?? '') ?? []
-  if (!familia) return NENHUMA
-  const comSlug = (slug: string) => bibliotecas.find((b) => b.slug === slug)
-  const niveis = LIBRARY_LEVELS.flatMap((id) => {
-    const irma = comSlug(`${familia}-${id}`)
-    return irma ? [{ id, nome: NOME_DO_NIVEL[id], href: daBiblioteca(irma.libraryId) }] : []
-  })
-  const prova =
-    materia === 'computacao'
-      ? comSlug(`${familia}-simulado-final`)
-      : materia === 'educacao-financeira'
-        ? comSlug(`${familia}-avaliacao`)
-        : bibliotecas.find((b) => b.slug?.startsWith('avaliacao-') && b.slug.endsWith(`-${faixa}`))
+function paraMapa({ niveis, final }: z.infer<typeof Resposta>): Vizinhas {
   return {
-    niveis: niveis.length > 1 ? niveis : [],
-    final: prova
+    niveis: niveis.map(({ id, libraryId }) => ({
+      id,
+      nome: NOME_DO_NIVEL[id],
+      href: '/bibliotecas/' + libraryId,
+    })),
+    final: final
       ? {
-          nome: materia === 'educacao-financeira' ? 'Revisão final' : 'Simulado final',
-          href: daBiblioteca(prova.libraryId),
+          nome: final.revisao ? 'Revisão final' : 'Simulado final',
+          href: '/bibliotecas/' + final.libraryId,
         }
       : null,
   }
 }
+export function vizinhasDaBiblioteca(bibliotecas: readonly Biblioteca[], libraryId: string) {
+  return paraMapa(relatedLearnerLibraries(bibliotecas, libraryId))
+}
 
-const PaginaSchema = z.object({ libraries: LearnerLibraryPageSchema })
-
-/** Enquanto não vem, ou se não vier, o mapa abre sem a troca de nível e sem a última ilha. */
-export function useVizinhas(libraryId: string): Vizinhas {
-  const [vizinhas, setVizinhas] = useState(NENHUMA)
+/** Só os atalhos deste mapa. A falha opcional não impede jogar. */
+export function useVizinhas(libraryId: string | null): Vizinhas {
+  const [lidas, guardar] = useState<{ libraryId: string; dados: Vizinhas } | null>(null)
   useEffect(() => {
+    if (!libraryId) return
     const pedido = new AbortController()
-    void (async () => {
-      const todas: Biblioteca[] = []
-      let cursor: ActivityCatalogueCursor | null = null
-      for (let i = 0; i < PAGINAS; i++) {
-        const resposta = await sessionFetch(
-          `/api/bibliotecas${cursor ? `?${cataloguePageQuery(cursor)}` : ''}`,
-          { cache: 'no-store', signal: pedido.signal },
-        )
-        if (!resposta.ok) break
-        const { libraries } = PaginaSchema.parse(await resposta.json())
-        todas.push(...libraries.items)
-        cursor = libraries.nextCursor
-        if (!cursor) break
-      }
-      if (!pedido.signal.aborted) setVizinhas(vizinhasDaBiblioteca(todas, libraryId))
-    })().catch(() => undefined)
+    void sessionFetch('/api/bibliotecas/vizinhas/' + libraryId, {
+      cache: 'no-store',
+      signal: pedido.signal,
+    })
+      .then(async (resposta) => {
+        if (!resposta.ok) return
+        const dados = paraMapa(Resposta.parse(await resposta.json()))
+        if (!pedido.signal.aborted) guardar({ libraryId, dados })
+      })
+      .catch(() => undefined)
     return () => pedido.abort()
   }, [libraryId])
-  return vizinhas
+  return lidas?.libraryId === libraryId ? lidas.dados : NENHUMA
 }

@@ -255,6 +255,20 @@ describe('Cena Viva: início e mudanças da contagem', () => {
     expect(h.api.estado().estrelasIniciais).toBe(0)
   })
 
+  test('somar e tirar sem Começar com mantém o palco no mesmo lugar no primeiro toque', () => {
+    const h = harness([
+      on('comecar', (eu) => {
+        eu.acrescentarEstrelas(1)
+        eu.retirarEstrelas(1)
+      }),
+    ])
+    h.advance(0)
+    expect(h.calls.filter((call) => call.method === 'stars').map((call) => call.args)).toEqual([
+      [1],
+      [0],
+    ])
+  })
+
   test('estrela antigo mantém soma de uma e não pede o painel novo', () => {
     const h = harness([
       on('comecar', (eu) => {

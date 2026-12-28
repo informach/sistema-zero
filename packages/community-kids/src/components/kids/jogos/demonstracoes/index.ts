@@ -1,11 +1,16 @@
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
+import { DEMONSTRACOES_DO_CONSTRUTOR } from './construtor'
 import { DEMONSTRACOES_DO_EXPLORADOR } from './explorador'
 import { DEMONSTRACOES_DA_FAISCA } from './faisca'
 import { type RoteiroDaDemonstracao, type RoteirosPorMecanica, toca } from './tipos'
 
 export type { PassoDaDemonstracao, RoteiroDaDemonstracao } from './tipos'
 
-const TODAS: RoteirosPorMecanica = { ...DEMONSTRACOES_DA_FAISCA, ...DEMONSTRACOES_DO_EXPLORADOR }
+const TODAS: RoteirosPorMecanica = {
+  ...DEMONSTRACOES_DA_FAISCA,
+  ...DEMONSTRACOES_DO_EXPLORADOR,
+  ...DEMONSTRACOES_DO_CONSTRUTOR,
+}
 
 /** O roteiro da mãozinha para a primeira rodada de um jogo (`null`: o jogo tem demonstração própria). */
 export function roteiroDaDemonstracao(config: FaiscaGameConfig): RoteiroDaDemonstracao | null {

@@ -1,12 +1,8 @@
 'use client'
 
-import {
-  type ActivityPlayerView,
-  ActivityPlayerViewSchema,
-} from '@sistemazero/core/activity-attempts'
 import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+
 import { AdultoDoJogo as JanelaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
 import {
@@ -81,13 +77,16 @@ function useRodadasFeitas(tentativa: string | null) {
   useEffect(() => {
     if (!tentativa) return
     const pedido = new AbortController()
-    void sessionFetch(`/api/bibliotecas/tentativas/${tentativa}`, {
-      cache: 'no-store',
-      signal: pedido.signal,
-    })
-      .then(async (resposta) => {
+    void Promise.all([
+      import('@sistemazero/core/activity-attempts'),
+      sessionFetch(`/api/bibliotecas/tentativas/${tentativa}`, {
+        cache: 'no-store',
+        signal: pedido.signal,
+      }),
+    ])
+      .then(async ([{ ActivityPlayerViewSchema }, resposta]) => {
         if (!resposta.ok) return
-        const view: ActivityPlayerView = ActivityPlayerViewSchema.parse(await resposta.json())
+        const view = ActivityPlayerViewSchema.parse(await resposta.json())
         if (pedido.signal.aborted) return
         setRegistro({
           id: tentativa,
@@ -103,8 +102,6 @@ function useRodadasFeitas(tentativa: string | null) {
   }, [tentativa])
   return registro?.id === tentativa ? registro : null
 }
-
-const api = createActivityPlayerApi('/api/bibliotecas')
 
 function VoltaDoDesafio({
   feitas,
@@ -239,7 +236,7 @@ export function AberturaDoJogoDaTrilha({
 }) {
   const [adulto, setAdulto] = useState(false)
   const jogo = jogoNaTrilha(content.title, mecanica)
-  const faisca = jogo.parada?.trail.perfil !== 'explorador'
+  const faisca = jogo.faixa === 'faisca'
   const total = content.steps.length
   const [dispensada, dispensar] = useState<string | null>(null)
   const registro = useRodadasFeitas(acao.tipo === 'continuar' ? acao.tentativa : null)
@@ -374,7 +371,13 @@ export function AberturaDoJogoDaTrilha({
           continuar={acao.onClick}
           fechar={() => dispensar(registro.id)}
           recomecar={async () => {
-            const outra = await api.restart(registro.id, registro.versao)
+            const { createActivityPlayerApi } = await import(
+              '@sistemazero/member-shell/components/activity-library/activity-player-api'
+            )
+            const outra = await createActivityPlayerApi('/api/bibliotecas').restart(
+              registro.id,
+              registro.versao,
+            )
             acao.aoRecomecar?.(outra.attempt.id)
           }}
         />
@@ -383,10 +386,7 @@ export function AberturaDoJogoDaTrilha({
         <ZappyOuvirButton textos={[chama(acao.tipo)]} falarAoAbrir className="!hidden" />
       ) : null}
       {adulto ? (
-        <JanelaDoAdulto
-          faixa={jogo.parada?.trail.perfil === 'explorador' ? 'explorador' : 'faisca'}
-          onFechar={() => setAdulto(false)}
-        >
+        <JanelaDoAdulto faixa={jogo.faixa} onFechar={() => setAdulto(false)}>
           <AdultoDoJogo
             content={content}
             mecanica={mecanica}

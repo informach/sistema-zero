@@ -197,7 +197,7 @@ AULAS = {
    ]),
    C('A casa vazia, e a soma que confere', [H, D, B, Zp], 'sala-tapete', {D: 'dede-casa', B: 'debinha-jardineira'},
      ['ficha-azul', 'ficha-verde', 'ficha-amarela', 'quadro-de-ordens', 'conta-armada', 'cartao-do-plano', 'quadro-do-jogo'],
-     'o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado', [
+     'o quadro de ordens do jogo com 4.006 em fichas e a conta 4.006 menos 1.756 sem resultado, com o cartão do plano ao lado', [
     F('w', 'Na rodada seguinte, a Debinha tem trezentos e quatro pontos, sem nenhuma ficha de dez, e perde cento e dezesseis.', 'conjunto', 'O quadro de ordens com 3 azuis, a coluna das dezenas vazia e 4 amarelas; embaixo, o 116. Dedé e Debinha no tapete; Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:pensar', 'quadro', 'situar', 'aparecer', 'quadro-de-ordens'),
     F('e', 'Nas unidades, de quatro não dá para tirar seis.', 'detalhe', 'A coluna das unidades, com 4 amarelas, ganha contorno.', '', 'o resto do quadro', 'mostrar o problema', 'contorno', 'unidades'),
     Z('Então eu troco uma ficha da casa das dezenas!', 'detalhe', 'O Zappy aparece no canto do quadro, longe das colunas, e fala.', '', 'quadro', 'tentar o engano comum'),
@@ -206,7 +206,7 @@ AULAS = {
     F('n', 'Agora tire casa por casa: catorze menos seis, oito; nove menos um, oito; dois menos um, um. Ficam cento e oitenta e oito.', 'detalhe', 'As fichas perdidas saem coluna por coluna; ficam 1, 8 e 8, e o numeral 188 aparece.', '', 'colunas já feitas', 'contar junto', 'separar-juntar', 'quadro-de-ordens'),
     F('p', 'O Dedé confere de outro jeito: some o que sobrou com o que saiu. Se voltar ao começo, a conta está certa. E voltou: trezentos e quatro!', 'comparacao', 'Lado a lado: a conta de menos da Debinha, 304 − 116 = 188, e a de mais do Dedé, 188 + 116 = 304.', '', 'as duas contas', 'conferir', 'comparar', 'duas-contas'),
     F('u', 'Agora é a sua vez, com milhares. O plano tem três passos: trocar quando falta, tirar por ordem e conferir somando.', 'medio', 'Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?', 'conjunto', 'Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. Nenhuma ficha se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'quadro-do-jogo', pausa=3),
+    F('c', 'Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?', 'conjunto', 'Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'quadro-do-jogo', pausa=3),
     X('u', 'Para descobrir, clique em Próxima parte.'),
    ]),
    C('Olho no engano: virar a conta da casa', [H, D], 'quarto-do-dede', {D: 'dede-casa'},

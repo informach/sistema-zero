@@ -4,7 +4,16 @@ import { useState } from 'react'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { useTemporizadores } from './a1-pecas'
 import { arrastavel, pos } from './a3-comum'
-import { alvoDe, indiceDe, K5_COR, LacunaK5, PainelK5, TextoK5, useLacunaAberta } from './k5-comum'
+import {
+  alvoDe,
+  indiceDe,
+  K5_COR,
+  LacunaK5,
+  milhar,
+  PainelK5,
+  TextoK5,
+  useLacunaAberta,
+} from './k5-comum'
 import { QuadroAula, registroCom, TecladoAula, temaAula, useTeclado } from './kit-aulas'
 import { BALOO, NUNITO } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
@@ -76,6 +85,7 @@ export function UnidadeGame({
   const parado = disabled || mode === 'still'
   const tema = temaAula(config.tema)
   const limite = config.kg * 1000
+  const num = (n: number) => (config.ponto ? milhar(n) : String(n))
   const lo = config.escala
   const total = config.ja + play.pesos.reduce((a, b) => a + b, 0)
   const kgOk = play.registro[0] === limite
@@ -115,19 +125,19 @@ export function UnidadeGame({
     if (total + peso > limite) {
       setPassou(total + peso)
       timers.depois(() => setPassou(null), 1300)
-      onSay(`Passou de ${limite} g. O peso voltou.`)
+      onSay(`Passou de ${num(limite)} g. O peso voltou.`)
       return
     }
     const next = { ...play, pesos: [...play.pesos, peso] }
     if (total + peso === limite) return decide(next)
     onPlay(next)
-    onSay(`Agora são ${total + peso} g.`)
+    onSay(`Agora são ${num(total + peso)} g.`)
   }
   function tirar(i: number) {
     if (parado || fase !== 'pesos') return
     const pesos = play.pesos.filter((_, j) => j !== i)
     onPlay({ ...play, pesos })
-    onSay(`Tirou um peso. Agora são ${config.ja + pesos.reduce((a, b) => a + b, 0)} g.`)
+    onSay(`Tirou um peso. Agora são ${num(config.ja + pesos.reduce((a, b) => a + b, 0))} g.`)
   }
   const drag = useFaiscaDrag((item, alvo) => {
     if (alvo === 'caixa') por(Number(item.replace('peso-', '')))
@@ -138,7 +148,7 @@ export function UnidadeGame({
   const agCor = passou !== null ? K5_COR.vermelho : v === limite ? K5_COR.verde : K5_COR.tinta
   const caixasKg = Math.max(config.lacunas[0].caixas, String(play.registro[0] ?? '').length)
   const caixasFalta = Math.max(config.lacunas[1].caixas, String(play.registro[1] ?? '').length)
-  const l2 = config.conta ? `${kgOk ? limite : '____'} − ${config.ja} =` : 'cabem mais'
+  const l2 = config.conta ? `${kgOk ? num(limite) : '____'} − ${num(config.ja)} =` : 'cabem mais'
 
   return (
     <QuadroAula
@@ -209,7 +219,7 @@ export function UnidadeGame({
           }}
         >
           {/* O fim da régua é o limite em gramas: só aparece depois de trocar os quilos. */}
-          {i === 10 && fase === 'kg' ? '' : lo + i * 100}
+          {i === 10 && fase === 'kg' ? '' : num(lo + i * 100)}
         </span>
       ))}
       <div
@@ -219,7 +229,7 @@ export function UnidadeGame({
       {fase !== 'kg' ? (
         <span
           role="img"
-          aria-label={`Limite: ${limite} gramas`}
+          aria-label={`Limite: ${num(limite)} gramas`}
           className="fg-pop"
           style={{
             ...pos(px(limite) - 3, 196, 6, 134),
@@ -231,7 +241,7 @@ export function UnidadeGame({
       ) : null}
       <span
         role="status"
-        aria-label={`O ponteiro marca ${v} gramas`}
+        aria-label={`O ponteiro marca ${num(v)} gramas`}
         className={passou !== null ? 'fg-wrong' : undefined}
         style={{
           ...pos(Math.max(48, Math.min(1132 - 120, px(v) - 60)), 192, 120, 38),
@@ -247,7 +257,7 @@ export function UnidadeGame({
           transition: 'left .4s ease',
         }}
       >
-        {v} g
+        {num(v)} g
       </span>
       <div
         aria-hidden="true"
@@ -302,7 +312,7 @@ export function UnidadeGame({
       </span>
       <div
         role="img"
-        aria-label={`Saco de ${config.ja} gramas, já na caixa`}
+        aria-label={`Saco de ${num(config.ja)} gramas, já na caixa`}
         style={{ ...pos(164, 438, 120, 120), zIndex: 4 }}
       >
         <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
@@ -319,7 +329,7 @@ export function UnidadeGame({
           className="absolute right-0 left-0 text-center"
           style={{ ...BALOO, top: 70, fontSize: 24, color: '#3d2610' }}
         >
-          {config.ja} g
+          {num(config.ja)} g
         </span>
       </div>
       <div

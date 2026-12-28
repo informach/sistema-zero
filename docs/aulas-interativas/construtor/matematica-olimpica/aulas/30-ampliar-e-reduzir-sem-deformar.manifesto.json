@@ -87,11 +87,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: se só um lado muda, a foto estica.",
+              "rever": "No vídeo: se só um lado muda, a foto deforma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Uma destas fotos diminuiu sem esticar. Toque nela para medir.",
+                "prompt": "Uma destas fotos diminuiu sem deformar. Toque nela para medir.",
                 "hints": ["Divida a largura e a altura pelo mesmo número."],
                 "config": {
                   "mechanic": "aula_con_ano",
@@ -115,7 +115,7 @@
                 },
                 "solution": {
                   "mechanic": "aula_con_ano",
-                  "acerto": "Essa não esticou.",
+                  "acerto": "Essa não deformou.",
                   "registro": [
                     {
                       "certo": 2,

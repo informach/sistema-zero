@@ -6,6 +6,7 @@ import { apiGet } from '../lib/api'
 import { pageLessonApiBase, pageSessionId, sessionFetch } from '../lib/session-fetch'
 import type { LessonDetailView } from '../lib/types'
 
+type LibraryReading = { data: Promise<Response>; history: Promise<Response> }
 type Lesson = { id: string; courseSlug: string }
 type Sheet = { activityId: string; revisionId: string; libraryId: string; variantId: string | null }
 
@@ -37,6 +38,7 @@ export function readSheet({ activityId, revisionId, variantId }: Sheet, signal: 
 const lessonKey = ({ courseSlug, id }: Lesson) => JSON.stringify(['lesson', courseSlug, id])
 const sheetKey = ({ activityId, revisionId, libraryId, variantId }: Sheet) =>
   JSON.stringify(['sheet', activityId, revisionId, libraryId, variantId])
+const libraryKey = (id: string) => JSON.stringify(['library', id])
 const attemptKey = (id: string) => JSON.stringify(['attempt', id])
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 
@@ -46,6 +48,7 @@ export function createLearningEntry(viewerId: string) {
   type Reading =
     | { kind: 'lesson'; data: ReturnType<typeof readLesson> }
     | { kind: 'sheet'; data: ReturnType<typeof readSheet> }
+    | ({ kind: 'library' } & LibraryReading)
     | { kind: 'attempt'; data: Promise<ActivityPlayerView> }
   let current: {
     key: string
@@ -70,6 +73,7 @@ export function createLearningEntry(viewerId: string) {
     const reading = request(controller.signal)
     // Uma navegação que não chegou ao destino pode ficar sem consumidor.
     reading.data.catch(() => undefined)
+    if (reading.kind === 'library') reading.history.catch(() => undefined)
     current = {
       key,
       controller,
@@ -134,6 +138,14 @@ export function createLearningEntry(viewerId: string) {
   return {
     cancel,
     navigate,
+    startLibrary(id: string, request: (signal: AbortSignal) => LibraryReading) {
+      if (uuid.test(id))
+        begin(libraryKey(id), (signal) => ({ kind: 'library', ...request(signal) }))
+    },
+    library(id: string, viewer: string, signal: AbortSignal) {
+      const pending = take(libraryKey(id), viewer, signal)
+      return pending?.kind === 'library' ? pending : undefined
+    },
     startAttempt(id: string, request: (signal: AbortSignal) => Promise<ActivityPlayerView>) {
       if (uuid.test(id))
         begin(attemptKey(id), (signal) => ({ kind: 'attempt', data: request(signal) }))

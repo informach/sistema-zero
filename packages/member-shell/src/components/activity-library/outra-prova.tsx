@@ -1,5 +1,5 @@
 import type { ActivityAttemptCard, ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import { isOpenAttemptState } from '@sistemazero/core/activity-attempts'
+import { isOpenAttemptState } from '@sistemazero/core/activity-attempts/card'
 import type { ActivityPlayerApi } from './activity-player-api'
 
 type Entrega = Pick<ActivityAttemptCard, 'attemptId' | 'state' | 'sharedSessionId' | 'variantId'>

@@ -3,6 +3,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { Botao, desde, Janela, Selo } from '@sistemazero/member-shell/components/kids'
+import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import {
   Check,
   GraduationCap,
@@ -20,6 +21,7 @@ import Link from 'next/link'
 import { type MouseEvent, type ReactNode, useState } from 'react'
 import { itemStatus } from '@/lib/band-tracks'
 import { type JanelaDaEtapa, janelaDaEtapa } from '@/lib/etapa'
+import { lerMapa } from '../bibliotecas/adiantado'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
@@ -140,6 +142,7 @@ function AbrirEtapa({
   nivelPara: AgeBand | null
   onFechar: () => void
 }) {
+  const entry = useLearningEntry()
   const faixa = useFaixa() ?? 'construtor'
   const { tipo, plaquinha, frase, conta, acao } = janelaDaEtapa(item, faixa, {
     abre: href !== null,
@@ -176,6 +179,13 @@ function AbrirEtapa({
             icone={iconeDaAcao(tipo, item)}
             href={href}
             prefetch={false}
+            onNavigate={() => {
+              // Só quando a criança confirma. Uma prova única pula o mapa.
+              if (item.kind === 'library' && item.library && item.library.total > 1) {
+                const { libraryId } = item.library
+                entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
+              }
+            }}
           >
             {acao}
           </Botao>

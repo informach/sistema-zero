@@ -1,6 +1,7 @@
 import {
   Apple,
   ArrowRightLeft,
+  Banknote,
   Bell,
   Binary,
   Blend,
@@ -13,40 +14,89 @@ import {
   ChartColumn,
   Clock,
   Coins,
+  Columns4,
   Compass,
+  Cuboid,
   CupSoda,
+  Dices,
+  Divide,
   Equal,
   Fence,
+  FlipHorizontal,
   FoldHorizontal,
   Footprints,
+  Gem,
   Grid2x2,
   Grid3x3,
   KeyRound,
   Layers,
   LockKeyhole,
   Map as Mapa,
+  MapPinned,
   Move,
   MoveHorizontal,
   Package,
   PackageOpen,
   PieChart,
+  PiggyBank,
+  Pizza,
   Puzzle,
   Repeat,
   RotateCw,
   Route,
   Ruler,
   Scale,
+  Scaling,
+  Search,
   Shapes,
   Shirt,
+  ShoppingCart,
   Signpost,
   Table,
+  Thermometer,
   Triangle,
   Truck,
   Users,
   Vault,
   Waypoints,
 } from 'lucide-react'
-import type { MapasDaMateria } from './tipos'
+import type { LugarDesenhado, MapasDaMateria } from './tipos'
+
+/** O conteúdo do 4º e do 5º ano que entrou depois dos 25 primeiros: os mesmos assuntos nos três níveis. */
+const DO_ANO: readonly LugarDesenhado[] = [
+  {
+    nome: 'Contas e partes',
+    marco: 'Contas e partes',
+    paradas: [
+      { jogo: 26, icone: Divide },
+      { jogo: 27, icone: Search },
+      { jogo: 28, icone: Pizza },
+      { jogo: 29, icone: Columns4 },
+      { jogo: 30, icone: PiggyBank },
+    ],
+  },
+  {
+    nome: 'Chance e dinheiro',
+    marco: 'Chance e dinheiro',
+    paradas: [
+      { jogo: 31, icone: Dices },
+      { jogo: 32, icone: Banknote },
+      { jogo: 33, icone: ShoppingCart },
+      { jogo: 34, icone: Gem },
+    ],
+  },
+  {
+    nome: 'Mapas, formas e tempo',
+    marco: 'Mapas, formas e tempo',
+    paradas: [
+      { jogo: 35, icone: MapPinned },
+      { jogo: 36, icone: Scaling },
+      { jogo: 37, icone: FlipHorizontal },
+      { jogo: 38, icone: Cuboid },
+      { jogo: 39, icone: Thermometer },
+    ],
+  },
+]
 
 export default {
   basico: {
@@ -106,6 +156,7 @@ export default {
           { jogo: 25, icone: Triangle },
         ],
       },
+      ...DO_ANO,
     ],
   },
   intermediario: {
@@ -165,6 +216,7 @@ export default {
           { jogo: 25, icone: PieChart },
         ],
       },
+      ...DO_ANO,
     ],
   },
   avancado: {
@@ -224,6 +276,7 @@ export default {
           { jogo: 25, icone: Triangle },
         ],
       },
+      ...DO_ANO,
     ],
   },
 } satisfies MapasDaMateria

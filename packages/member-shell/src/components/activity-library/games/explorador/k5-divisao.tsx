@@ -201,7 +201,7 @@ export function DivisaoGame({
               style={{ width: 78, gap: 6 }}
               data-ordem={lab}
             >
-              <span style={{ ...NUNITO, fontSize: 15, color: K5_COR.cinza }}>{lab}</span>
+              <span style={{ ...NUNITO, fontSize: 18, color: K5_COR.cinza }}>{lab}</span>
               <span style={{ ...BALOO, fontSize: 26, color: cores[i] }}>
                 {4 - i <= lead ? digitos[i] : ''}
               </span>
@@ -246,7 +246,7 @@ export function DivisaoGame({
               animation: ruim ? TREME_K5 : undefined,
             }}
           >
-            <span style={{ ...NUNITO, fontSize: 17, color: K5_COR.tinta }}>{nome}</span>
+            <span style={{ ...NUNITO, fontSize: 18, color: K5_COR.tinta }}>{nome}</span>
             <span style={{ ...BALOO, fontSize: 30, color: tema.main }}>({milhar(usa)})</span>
           </button>
         )
@@ -335,7 +335,7 @@ export function DivisaoGame({
                 borderRadius: 10,
                 background: tema.bg,
                 color: tema.deep,
-                fontSize: 15,
+                fontSize: 17,
               }}
             >
               +{e.g}

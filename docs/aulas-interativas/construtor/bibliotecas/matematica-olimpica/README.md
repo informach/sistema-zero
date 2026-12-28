@@ -6,9 +6,18 @@ As atividades existentes conservam origem e chave. Importar um pacote local não
 
 Os tópicos ausentes no banco novo continuam cobertos por atividades curadas e pelas experiências; a matriz geral mostra as referências.
 
+## Os jogos do conteúdo do ano · 26 a 39 (27/12/2026)
+
+Cada nível tem 39 jogos em oito lugares do mapa. Os 25 primeiros são os do quadro, descritos nas seções abaixo. Os 14 novos, de 26 a 39, cobrem o que faltava da BNCC do 4º e do 5º ano e das provas, um para cada assunto das aulas 8, 9, 17, 18, 19, 20, 21, 22, 24, 26, 30, 32, 34 e 44. Cada um tem três rodadas e rende três estrelas.
+
+- **De onde vêm:** os textos e as rodadas moram em `packages/core/src/activity-games/catalog-construtor-ano-{basico,intermediario,avancado}.ts`. As telas são as mesmas do Faça você das aulas (`aula_con_ano`, `aula_con_divisao` e `aula_con_escala`), com casos diferentes dos das aulas.
+- **Gerador:** `bun docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/gerar-jogos-do-ano.ts` escreve `importacao/matematica-construtor-{basico-05,intermediario-06,avancado-04}.json`, a `composicao.json`, a descrição das partes antigas e as identidades que o Kids usa para reconhecer cada jogo. Com `--check`, só confere. Mudou uma rodada no core, rode o gerador e publique no Admin.
+- **O mapa funciona antes e depois de publicar:** com a biblioteca ainda sem os jogos novos, o Kids mostra só os 25 do quadro.
+- **Provas:** `packages/core/tests/construtor-jogos-do-ano.test.ts` (conteúdo e gabarito), `packages/community-kids/tests/construtor-jogos-do-ano.test.ts` (o mapa) e `construtor-demonstracoes.test.ts` (o "Veja como joga" de cada rodada). No navegador, `tests/visual/varrer-aberturas.mjs --so=construtor` e `varrer-atividades.mjs`.
+
 ## Mapa do Básico · edição 2
 
-O Kids apresenta 25 jogos em cinco ilhas. Cada jogo tem duas rodadas de exploração e um cartão de desafio. O mapa soma uma estrela por rodada em que pelo menos um caso foi resolvido. Os demais casos ficam disponíveis em **Mais um caso** e **Para o adulto**.
+Os 25 jogos do quadro ficam nos cinco primeiros lugares. Cada jogo tem duas rodadas de exploração e um cartão de desafio. O mapa soma uma estrela por rodada em que pelo menos um caso foi resolvido. Os demais casos ficam disponíveis em **Mais um caso** e **Para o adulto**.
 
 O arquivo [mapa-basico.json](mapa-basico.json) associa cada caso à chave da atividade e à etapa na variante de casa. A etapa começa em 1 e o índice interno do caso começa em 0. Os quatro arquivos de importação mantêm as 120 identidades e as 137 etapas. A edição altera a descrição da biblioteca e as instruções das atividades próprias. As atividades compartilhadas do acervo mantêm suas versões.
 
@@ -20,7 +29,7 @@ Para conferir a correspondência, execute `bun test tests/construtor-matematica.
 
 ## Mapa do Intermediário · edição 2
 
-O [mapa do Intermediário](mapa-intermediario.json) distribui as 397 etapas das 162 atividades em cinco ilhas, com 25 jogos de três rodadas. A criança ganha uma estrela ao resolver um caso da rodada e pode abrir a lista de casos para continuar praticando. O mapa tem 75 estrelas.
+O [mapa do Intermediário](mapa-intermediario.json) distribui as 397 etapas das 162 atividades nos cinco primeiros lugares, com 25 jogos de três rodadas. A criança ganha uma estrela ao resolver um caso da rodada e pode abrir a lista de casos para continuar praticando. O mapa tem 75 estrelas.
 
 O campo `caso` começa em zero. O campo `etapa` começa em um e aponta para a primeira variante da atividade indicada por `chave`. A tela usa os identificadores estáveis de atividade do recibo de publicação para distinguir inclusive os quatro laboratórios intitulados “Posições, regras e termos”. A revisão e a licença vêm do catálogo da criança.
 
@@ -32,7 +41,7 @@ Para validar os dois mapas, execute `bun test tests/construtor-matematica.test.t
 
 ## Mapa do Avançado · edição 2
 
-O [mapa do Avançado](mapa-avancado.json) distribui as 143 etapas de 77 atividades em cinco ilhas. Cada jogo tem três rodadas. Resolver um caso da rodada rende uma estrela. Os outros casos permanecem disponíveis para praticar. O total é de 75 estrelas.
+O [mapa do Avançado](mapa-avancado.json) distribui as 143 etapas de 77 atividades nos cinco primeiros lugares. Cada jogo tem três rodadas. Resolver um caso da rodada rende uma estrela. Os outros casos permanecem disponíveis para praticar. O total é de 75 estrelas.
 
 Cada entrada associa a chave de uma atividade dos três manifestos de importação à etapa da primeira variante, contada a partir de 1. O campo `caso` começa em zero. O Kids reconhece o catálogo completo pelos identificadores de atividade do recibo de publicação e pelos títulos. A revisão e a licença vêm da sessão da criança.
 

@@ -1,4 +1,17 @@
+import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts/catalogue-page'
+import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+
+export function lerAcervo(
+  libraryId: string,
+  cursor: ActivityCatalogueCursor | null,
+  signal: AbortSignal,
+) {
+  return sessionFetch(`/api/bibliotecas/acervo/${libraryId}?${libraryItemsPageQuery(cursor)}`, {
+    cache: 'no-store',
+    signal,
+  })
+}
 
 const acesso = (libraryId: string) => `/api/bibliotecas/acesso/${libraryId}`
 /** As tentativas desta biblioteca: a conclusão continua contando depois do "Recomeçar". */
@@ -8,16 +21,28 @@ const tentativas = (libraryId: string) =>
 /** Os dois endereços do que a criança já fez numa biblioteca. */
 export const oQueJaFez = { acesso, tentativas }
 
+/** A confirmação do mapa dispara as duas leituras independentes da biblioteca escolhida. */
+export function lerMapa(libraryId: string, signal: AbortSignal) {
+  return {
+    data: lerAcervo(libraryId, null, signal),
+    history: sessionFetch(tentativas(libraryId), { cache: 'no-store', signal }),
+  }
+}
+
 const pedidos = new Map<string, Promise<Response>>()
 
 /**
  * O que a criança já fez sai junto com o acervo, e não depois dele: o mapa precisa dos dois. Quem
  * chama desfaz ao sair da página, para uma volta nunca ler o que foi pedido antes.
  */
-export function adiantar(libraryId: string): () => void {
+export function adiantar(libraryId: string, historico?: Promise<Response>): () => void {
   const saida = new AbortController()
-  const meus = [acesso(libraryId), tentativas(libraryId)].map((endereco) => {
-    const pedido = sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
+  const anteriores = tentativas(libraryId)
+  const meus = [acesso(libraryId), anteriores].map((endereco) => {
+    const pedido =
+      endereco === anteriores && historico
+        ? historico
+        : sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
     // Quem lê trata a falha; se ninguém ler, ela não vira erro solto na página.
     pedido.catch(() => undefined)
     pedidos.set(endereco, pedido)

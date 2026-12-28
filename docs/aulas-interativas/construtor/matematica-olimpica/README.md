@@ -4,6 +4,14 @@
 **Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/59497e28-667a-431b-b101-56876b25aba6) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/fb95f0d8-9f94-469f-afb3-a19f02a06900) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
 <!-- matematica-staging:end -->
 
+### As 45 aulas na staging (27/12/2026)
+
+O curso passou de 25 para 45 aulas, em nove módulos de cinco. As 25 aulas antigas foram reaproveitadas: cada
+uma recebeu o conteúdo novo do lugar dela, com o mesmo identificador, e as outras 20 foram criadas. Nada foi
+apagado. Os 138 vídeos ainda não foram gravados: no ar cada parte mostra o vídeo provisório de 2 segundos, e o
+rascunho guarda o vídeo planejado, com o roteiro. O recibo (`publicacao-staging.json`) lista módulos, aulas,
+partes e vídeos lidos do Admin. Produção não mudou.
+
 Construtor · 9–10 anos
 
 Mirim 2; Canguru P no 4º ano e E no 5º ano.

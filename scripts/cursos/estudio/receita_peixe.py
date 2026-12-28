@@ -72,7 +72,7 @@ class Mesa(P.Mesa):
         self.peca('cena-lagoa', 'cenario-lagoa', x, y, round(s, 5))
         self.agua = x, y, s
 
-    def nada(self, passos=(), inicio=1, de=None, ate=None, esquerda=False):
+    def nada(self, passos=(), inicio=1, de=None, ate=None, esquerda=False, alterna=False):
         x, y, s = self.agua
         canto = lambda casa: (x + s * (CASA[0] * (casa + 0.5) - 55), y + s * (CASA[1] * 2.5 - 54))
         fila = []
@@ -80,7 +80,7 @@ class Mesa(P.Mesa):
         def mostrar(fim):
             self.peca(
                 'ator-peixe' + str(len(self.ids)),
-                'peixe-esquerda' if esquerda else 'ator-peixe',
+                ('peixe-esquerda' if esquerda else 'ator-peixe') + ('-2' if esquerda and alterna else ''),
                 *canto(inicio),
                 round(s, 5),
                 de,
@@ -123,14 +123,71 @@ class Clipe(P.ClipePassaro):
     def fechar(self, nome):
         if int(nome[-1]) in AJUSTE:
             self.r['tratamentoVoz'] = AJUSTE[int(nome[-1])]
-        R.ClipeRobo.fechar(self, nome)
+        # Depois de encaixada, a primeira pose fica sob a gaveta que abre de novo.
+        if nome.endswith('6'):
+            R.ORDEM.insert(R.ORDEM.index('gaveta'), 'sai-pose-dois')
+        try:
+            R.ClipeRobo.fechar(self, nome)
+        finally:
+            if nome.endswith('6'):
+                R.ORDEM.remove('sai-pose-dois')
+        if nome.endswith('6'):
+
+            def conjunto(p, cena):
+                if p['id'].startswith(('sai-pose-um', 'sai-pose-dois', 'mao-pose')):
+                    return p['id']
+                return 'mesa' if p['id'].startswith(('menu-', 'halo-', 'contorno-', 'casa-conta', 'mao-')) else cena
+
+            self.emendar(
+                ('gaveta', 'contorno', 'mao', 'ator-peixe', 'bloco', 'sai', 'halo', 'menu', 'casa-conta'), conjunto
+            )
+            # As peças partilhadas só aparecem nas suas janelas de tempo.
+            partilhadas = {p['id'] for p in self.r['pecas'] if conjunto(p, '') == 'mesa' and p.get('bordaLivre')}
+            for plano in self.r['camera']:
+                for v in plano['compor']:
+                    if v.get('ocultar'):
+                        v['ids'] = [id for id in v['ids'] if id not in partilhadas]
+        elif nome.endswith('4'):
+            self.emendar(
+                ('gaveta', 'mao', 'contorno', 'ator-peixe'),
+                lambda p, cena: p['id'] if 'mao-virar' in p['id'] else cena,
+            )
+        if nome.endswith(('4', '6')):
+            # Um corte não precisa esconder uma peça que nem existe naquele intervalo.
+            por_id = {p['id']: p for p in self.r['pecas']}
+            for plano in self.r['camera']:
+                for v in plano['compor']:
+                    if v.get('ocultar'):
+                        v['ids'] = [
+                            id
+                            for id in v['ids']
+                            if id not in por_id
+                            or (
+                                por_id[id].get('de', -10) < plano.get('ate', 999) + 0.35
+                                and por_id[id].get('ate', 999) > plano.get('de', -10) - 0.35
+                            )
+                        ]
+                plano['compor'] = [v for v in plano['compor'] if v['ids']]
+
+            P.salvar_json(RAIZ / f'art/aulas/receitas/{self.pasta}/{nome}.json', self.r)
 
 
 def parte1():
     frase = 'Hoje tem música, e eu vou dançar!'
     # O fim de "música" e o início de "dançar" ficaram na região sem fonema.
-    marcas = [[0,0],[.33,.33],[.54,.39],[.59,.55],[1.14,1.34],[1.44,1.47],
-              [1.89,1.84],[2.09,2.12],[2.45,2.14],[2.71,2.84],[3.12,3.12]]
+    marcas = [
+        [0, 0],
+        [0.33, 0.33],
+        [0.54, 0.39],
+        [0.59, 0.55],
+        [1.14, 1.34],
+        [1.44, 1.47],
+        [1.89, 1.84],
+        [2.09, 2.12],
+        [2.45, 2.14],
+        [2.71, 2.84],
+        [3.12, 3.12],
+    ]
     t = Relogio('peixe-tempos.json', 1, R.CENAS[ID + '1'], frase, AJUSTE[1], 'zappy', marcas)
     entra, perto, promessa, chamada, sala = (
         t.i('o zappy', -0.09),
@@ -544,6 +601,555 @@ def parte3():
     k.fechar(ID + '3')
 
 
+AJUSTE[4] = dict(
+    sha256='8ead2c02cd6d9917772ff9c3f8d2fc23aae5bacd377ae0552a8672978950c084',
+    # A guia perdeu o "voltando" e atribuiu o começo de "Isso!" ao fim de "ré!".
+    tempos=[
+        [0, 0],
+        [0.28, 0.025],
+        [0.51, 0.47],
+        [0.89, 0.89],
+        [4.23, 4.23],
+        [4.78, 4.99],
+        [5.01, 5.45],
+        [5.89, 5.89],
+        [6.06, 6.25],
+        [7.41, 6.28],
+        [7.46, 6.36],
+        [7.55, 7.05],
+        [7.6, 7.6],
+        [8.16, 8.16],
+        [10.15, 10.15],
+        [10.58, 10.51],
+        # "ré" e "Isso" compartilham uma marca. Corte no centro do silêncio real.
+        [12.04, 12.24],
+        [12.12, 12.98],
+        [13.37, 13.37],
+        [86.44, 86.44],
+        [86.83, 86.97],
+        [87.49, 87.26],
+        [87.58, 87.55],
+        [87.72, 87.72],
+    ],
+)
+
+VIRA, OUTRO = 'bloco-tres-4-sz-cv-virar', 'bloco-tres-5-sz-cv-virar'
+VEZ = 'agora é a sua vez'
+VIRADA = (405, 436, 764)
+ROXA = (304, 310, 603)
+NADO = (405, 424, 869)
+
+
+def dupla(c, ate=None):
+    c.parte('bloco-inicio', COMECA)
+    c.parte('bloco-ida', IDA)
+    c.parte('bloco-laco', 'repetir-dupla', ate=ate)
+    c.parte('bloco-volta', VOLTA, ate=ate)
+    return c
+
+
+def ciclos(inicio, batida=0.4, n=2):
+    return [
+        (inicio + (4 * i + j) * batida, a, round(0.86 * batida, 3))
+        for i in range(n)
+        for j, a in enumerate((2, 'virar', 1, 'virar'))
+    ]
+
+
+def virar(c, t, sua):
+    if sua:
+        a, b, u, v = (
+            t.i('abra a gaveta roxa a'),
+            t.f('roxa a da carinha', -0.22, 2),
+            t.f('o das duas setas', -0.26),
+            t.f('para baixo do primeiro andar', -0.12),
+        )
+        d, e, f, g = (
+            t.i('abra a gaveta roxa outra'),
+            t.f('roxa outra vez', -0.25),
+            t.f('em mais um virar', -0.24),
+            t.f('para baixo do segundo andar', -0.12),
+        )
+        rodar = t.f('o botão verde', -0.26)
+    else:
+        a, b, u, v = (
+            t.i('eu abro a gaveta'),
+            t.f('roxa a da carinha', -0.14, 1),
+            t.f('eu toco no bloco', -0.09),
+            t.f('embaixo do primeiro andar', -0.08),
+        )
+        d, e, f, g = (
+            t.i('eu volto à gaveta'),
+            t.f('eu volto à gaveta roxa', -0.18),
+            t.f('toco em outro virar', -0.21),
+            t.f('embaixo do segundo andar', -0.12),
+        )
+        rodar = t.f('vou apertar rodar de novo', -0.23)
+    expande, fim = round(v - 1.04, 3), round(g - 0.92, 3)
+    dupla(c, expande)
+    c.parte('bloco-aberto', 'repetir-vira', de=expande, ate=fim)
+    c.parte('bloco-volta-baixo', VOLTA, dy=74.75, de=expande)
+    c.parte('bloco-maior', 'repetir-nado', de=fim)
+    for nome, arte, desde, abre, toque, solta in [('tres-4', VIRA, a, b, u, v), ('tres-5', OUTRO, d, e, f, g)]:
+        orig = xy('origem-' + nome)
+        c.abre('jeito', abre, desde, toque)
+        entrada = round(toque + 0.84, 3)
+        pega(c, nome, 'vira', arte, toque, abre + 0.08, entrada, orig)
+        sai = round(solta - 1.48, 3)
+        foco(c, 'vira', orig, entrada, sai)
+        arrastar(c, 'virar-' + nome, arte, orig, xy(arte), round(sai - 0.26, 3), sai, solta, entrada)
+    if sua:
+        c.roda(rodar, t.i('aperte rodar'))
+        inicio = t.f('o botão verde', 0.06)
+        repete = t.i('o peixe se vira', -0.07)
+        c.marca((2, 2), repete, t.i('toque em verificar'))
+        c.nada(
+            ciclos(inicio)
+            + [(repete, 2, 0.43), (repete + 0.67, 'virar', 0), (repete + 1.1, 1, 0.57), (repete + 1.84, 'virar', 0)]
+        )
+        c.corta(
+            (c.de, *ROXA),
+            (u + 0.38, *VIRADA),
+            (d, *ROXA),
+            (f + 0.39, *VIRADA),
+            (t.i('aperte rodar', -0.1), *PALCO),
+            (repete, 954, 407, 480),
+            c.verifica(t),
+        )
+    else:
+        i, j, l = t.i('vai vira e volta'), t.i('vira e volta'), t.i('volta vou testar')
+        foco(c, 'andar', IDA, i, j)
+        foco(c, 'vira', VIRA, j, l)
+        foco(c, 'andar', (221, 452), l, t.i('vou testar'))
+        ensaio = t.f('quando ele voltar', 0.02)
+        c.roda(t.f('vou testar', -0.04), t.i('vou testar', -0.23))
+        c.roda(rodar, t.i('vou apertar rodar'))
+        vai, vira, volta, outra = t.i('vai vira volta'), t.i('vira volta e'), t.i('volta e vira'), t.i('vira agora')
+        c.nada(
+            [
+                (ensaio, 2, 0.51),
+                (ensaio + 0.66, 'virar', 0),
+                (ensaio + 0.96, 1, 0.65),
+                (e, 'virar', 0),
+                (vai, 2, 0.49),
+                (vira, 'virar', 0),
+                (volta, 1, 0.61),
+                (outra, 'virar', 0),
+            ]
+            + ciclos(outra + 0.46, 0.39, 1)
+        )
+        c.marca((1, 2), t.i('ele voltou de frente', -0.05), d)
+        c.corta(
+            (c.de, *ROXA),
+            (t.i('este bloco'), 290, 244, 487, 0.49),
+            (u + 0.36, *VIRADA),
+            (t.i('agora está assim'), 388, 410, 527, 0.61),
+            (t.i('vou testar', -0.24), *PALCO),
+            (t.i('ele voltou de frente'), 950, 400, 480, 0.53),
+            (t.i('para ir de novo'), 'H'),
+            (d, *ROXA),
+            (f + 0.37, *VIRADA),
+            (t.i('vou apertar rodar', -0.14), *PALCO),
+        )
+
+
+def parte4():
+    fala = 'Ele está nadando de ré!'
+    t = relogio(4, fala, 'dede')
+    oi, ded, volta, aula, sua = (
+        t.i('a gente pôs', -0.08),
+        t.i(fala),
+        t.i('isso', -0.08),
+        t.i('eu abro', -0.12),
+        t.i(VEZ, -0.08),
+    )
+    k = Clipe(dict(id=DEDE, x=503, y=165, escala=1.1, de=t.i('o que está engraçado'), ate=round(volta + 0.32, 3)))
+    k.r['dialogos'] = [dict(ator=DEDE, fala=fala, tomada=TEMPOS['dede']['tomada'])]
+    k.oi(oi)
+    c = dupla(k.cena(oi, ded).montar('passo-3'))
+    foco(c, 'dupla', IDA, t.i('dois blocos'), t.i('olhe o peixe'))
+    c.nada([(5.31, 2, 0.69), (6.26, 1, 0.67), (7.14, 2, 0.55), (7.95, 1, 0.86)])
+    c.marca((1, 2), 6.95, round(ded + 0.35, 3))
+    c.corta((oi, *FILA), (t.i('olhe o peixe', -0.1), *PALCO), (t.i('olhe bem', -0.06), 952, 406, 480))
+    c = k.cena(ded, volta, antes=t.i('o que está engraçado'), elenco=(DEDE,))
+    c.lagoa(805, 213, 0.84)
+    c.nada([(t.i('nadando'), 1, 0.72)], inicio=2)
+    c.plano('conjunto', DEDE)
+    k.gesto(DEDE, t.i(fala, 0.38), 'cara-surpresa', 1.65, junto=True)
+    k.gesto(DEDE, t.i('nadando', -0.1), 'passo-e-volta', 1.62, junto=True)
+    c = k.cena(volta, aula)
+    c.lagoa(680, 207, 0.98)
+    c.nada([(t.i('olhar para'), 'virar', 0), (t.i('outro lado', -0.14, 1), 1, 0.64)], inicio=2)
+    c.plano('conjunto', 'helena')
+    k.gesto('helena', t.i('antes de voltar', 0.18, 1), 'apresentar', 1.55)
+    virar(k.cena(aula, sua).montar('passo-3'), t, False)
+    k.gesto('helena', t.i('para ir de novo', 0.14), 'apresentar', 1.46)
+    c = dupla(P.vez(k, t, 'passo-3'))
+    c.nada()
+    c.corta((None, 'H'))
+    virar(k.cena(t.proxima(VEZ, -0.04), None, antes=sua).montar('passo-3'), t, True)
+    k.r['situacoes'] = [dict(acao='virar o peixe depois de cada passo', ilustracao='sai-virar-tres-4-5')]
+    k.fechar(ID + '4')
+
+
+AJUSTE[5] = dict(
+    sha256='6ec3d5717bb1c7474c79f7319d38b6c61a012fe623f5b2b22d4b7a0ea476795c',
+    # "Uma vez só" começa já aos 50,10 s. A pausa para ouvir é antes de "Uma".
+    tempos=[
+        [36.28, 36.28],
+        [36.63, 36.69],
+        [36.71, 37.04],
+        [37.03, 37.21],
+        [37.69, 37.69],
+        [49.77, 49.77],
+        [50.81, 50.08],
+        [50.98, 50.4],
+        [51.06, 50.76],
+        [51.1, 51.07],
+        [51.35, 51.35],
+    ],
+)
+
+DO, SEGUNDO, SOL = 'bloco-quatro-6-sz-cv-nota', 'bloco-quatro-7-sz-cv-nota', 'bloco-azul-7-sz-cv-nota'
+ROSA = (315, 287, 722)
+SINO = (404, 705, 535)
+MUSICA = (400, 535, 951)
+
+
+def sinal(c, em):
+    sinos(c.k, em)
+    x, y = c.alvo(1, 2)
+    for j in range(2):
+        a = round(em + 0.42 * j, 3)
+        p = c.peca(
+            'halo-nota' + str(len(c.ids)),
+            'sinal-da-nota',
+            *c.p(x - 35, y - 60),
+            c.e,
+            a,
+            round(a + 0.39, 3),
+            seca=True,
+        )
+        p['arte'] = 'faisca-cv-sinal-da-nota'
+
+
+def nado(c):
+    for id, arte in [
+        ('inicio', COMECA),
+        ('nado', 'repetir-nado'),
+        ('ida', IDA),
+        ('primeiro', VIRA),
+        ('segundo', OUTRO),
+    ]:
+        c.parte('bloco-' + id, arte)
+    c.parte('bloco-volta', VOLTA, dy=74.75)
+    return c
+
+
+def tocar(c, t, sua):
+    nado(c)
+    if sua:
+        a, b, um = t.i('abra a gaveta rosa a'), t.f('rosa a da música', -0.15, 2), t.f('notinha com o sino', -0.24)
+        d, e, dois = t.i('agora abra'), t.f('rosa de novo', -0.34), t.f('em mais um tocar', -0.28)
+        dedo, azul = t.f('toque no segundo sino', -0.18), t.f('ou o amarelo', 0.16)
+        botao, roda, teste = t.i('aperte rodar'), t.f('o botão verde', -0.05), t.f('e escute', 0.12)
+        realces = [(2, t.i('pode ser o azul'), t.i('ou o amarelo')), (1, t.i('ou o amarelo'), azul - 0.18)]
+    else:
+        a, b, um = t.i('para tocar uma'), t.f('rosa a da música', -0.16, 1), t.f('eu toco no bloco', -0.18)
+        d, e, dois = t.i('eu abro a gaveta rosa outra'), t.f('rosa outra vez', -0.27), t.f('toco em mais um', -0.21)
+        dedo, azul = t.f('eu toco no segundo sino', -0.15), t.f('vou escolher o azul', -0.1)
+        botao, roda, teste = t.i('vou apertar rodar'), t.f('vou apertar rodar', -0.17), t.f('escute até o fim', 0.1)
+        realces = [
+            (0, t.i('o vermelho'), t.i('o amarelo', 0, 1)),
+            (1, t.i('o amarelo', 0, 1), t.i('e o azul')),
+            (2, t.i('e o azul'), azul),
+        ]
+    for nome, arte, desde, abre, em, ate in [
+        ('quatro-6', DO, a, b, um, None),
+        ('quatro-7', SEGUNDO, d, e, dois, azul),
+    ]:
+        c.abre('som', abre, desde, em)
+        pega(c, nome, 'nota', arte, em, abre + 0.1, ate)
+    foco(c, 'sino', 'campo-sino', t.i('toque no segundo sino') if sua else t.i('eu toco no segundo sino'), dedo)
+    c.toca(dedo, *c.centro('campo-sino'))
+    c.parte('menu-notas', 'menu-sino', de=dedo, ate=azul)
+    for i, x, y in realces:
+        c.foco('item', 'item-sino-' + str(i), x, y)
+    c.toca(azul, *c.centro('item-sino-2'))
+    c.parte('bloco-azul', SOL, de=azul)
+    c.roda(roda, botao)
+    c.nada(([] if sua else ciclos(0.12, 0.365)) + ciclos(teste, 0.435))
+    sinal(c, teste + 3.48)
+    if sua:
+        c.corta(
+            (c.de, *ROSA),
+            (um + 0.34, 321, 586, 702),
+            (d, *ROSA),
+            (dois + 0.32, *SINO),
+            (botao, *PALCO),
+            c.verifica(t),
+        )
+    else:
+        c.anel(373, 134, 0.48, t.i('ele toca uma nota'), t.i('eu toco no bloco'))
+        c.k.som(t.f('ele toca uma nota', 0.06), 'sino-do-jogo', 0.35)
+        foco(c, 'nota', DO, t.i('ele encaixa embaixo', 0.7), d)
+        for y in (658, 743):
+            foco(c, 'sino', (367, y), t.i('os dois estão'), t.i('eu toco no segundo'))
+        escuta = t.f('ficam diferentes', 0.07)
+        sinos(c.k, escuta)
+        for j, arte in enumerate((DO, SOL)):
+            foco(c, 'nota', arte, escuta + j * 0.42, escuta + j * 0.42 + 0.4)
+            foco(c, 'nota', arte, t.i('os sinos ficaram'), botao + 0.34)
+            foco(c, 'nota', arte, t.i('os sinos vêm'), t.i(VEZ, -0.1))
+        for arte, onde in [('andar', IDA), ('vira', VIRA), ('andar', (221, 452)), ('vira', OUTRO)]:
+            foco(c, arte, onde, t.i('o que está dentro'), t.i('os sinos vêm'))
+        c.corta(
+            (None, *PALCO),
+            (a, *ROSA),
+            (t.i('este bloco'), 311, 180, 480, 0.65),
+            (um + 0.36, *MUSICA),
+            (d, *ROSA),
+            (dois + 0.38, *SINO),
+            (t.i('os sinos ficaram'), *MUSICA, 0.58),
+            (botao, *PALCO),
+            (t.i('uma vez só'), 'H'),
+            (t.i('o que está dentro'), *NADO),
+            (t.i('os sinos vêm'), 402, 660, 626, 0.52),
+        )
+
+
+def parte5():
+    t, k = relogio(5), Clipe()
+    sua = t.i(VEZ, -0.08)
+    tocar(k.cena(None, sua).montar('passo-4'), t, False)
+    k.gesto('helena', t.i('uma vez só', 0.1), 'cara-feliz', 1.24, junto=True)
+    c = nado(P.vez(k, t, 'passo-4'))
+    c.nada()
+    c.corta((None, 'H'))
+    tocar(k.cena(t.proxima(VEZ, -0.04), None, antes=sua).montar('passo-4'), t, True)
+    k.r['situacoes'] = [dict(acao='ouvir duas notas no fim do programa', ilustracao='bloco-azul-1')]
+    k.fechar(ID + '5')
+
+
+AJUSTE[6] = dict(
+    sha256='d684dad1db193c4aa9d40bc8725d5d756a1767a7fbec5688202a0010abaf655c',
+    tempos=[
+        [62.34, 62.34],
+        [62.34001, 62.69],
+        [63.01, 63.01],
+        [83.14, 83.14],
+        [83.68, 83.79],
+        [83.74, 84.14],
+        [84.42, 84.15],
+        [84.55, 84.29],
+        [84.88, 84.97],
+        [85.42, 85.42],
+    ],
+)
+
+TRES = 'bloco-mais-1-sz-cv-repetir'
+POSE1, POSE2 = 'bloco-pose-8-sz-cv-desenho', 'bloco-cauda-8-sz-cv-desenho'
+LIVRE = 'do-seu-jeito'
+
+
+def programa(c, novo=None):
+    # A criança abre a etapa com o número 2 e as duas notas já montadas.
+    for id, arte in [
+        ('inicio', COMECA),
+        ('ida', IDA),
+        ('primeiro', VIRA),
+        ('segundo', OUTRO),
+        ('do', DO),
+        ('sol', SOL),
+    ]:
+        c.parte('bloco-' + id, arte)
+    c.parte('bloco-volta', VOLTA, dy=74.75)
+    c.parte('bloco-nado', 'repetir-nado', ate=novo)
+    if novo:
+        c.parte('bloco-tres', TRES, de=novo)
+    return c
+
+
+def escolha(c, t, sua):
+    if sua:
+        inicio = t.i('escolha o que')
+        de, abre, troca = t.i('mude uma'), t.f('mude uma coisa só', 0.01), t.f('eu mudei ou outra', 0.07)
+        botao, roda, teste = t.i('aperte rodar'), t.f('aperte rodar', -0.08), t.f('para ver a diferença', 0.05)
+        fim = t.i('quando gostar')
+        for tipo, onde in [('numero', 'campo-vezes'), ('numero', (501, 303)), ('sino', 'campo-sino')]:
+            foco(c, tipo, onde, inicio, de)
+    else:
+        de, abre, troca = t.i('este é o número'), t.f('eu toco nele', -0.05), t.f('escolho o três', -0.16)
+        botao, roda, teste = (
+            t.i('vamos contar'),
+            t.f('vamos contar as voltas', -0.32),
+            t.f('vamos contar as voltas', 0.05),
+        )
+        fim = t.i('eu mudei uma')
+    programa(c, troca)
+    P.menu(c, 'vezes', 1, abre, troca, de, abre + 0.21)
+    c.roda(roda, botao)
+    c.nada(ciclos(teste, 0.391, 3))
+    sinal(c, teste + 4.692)
+    x, y = c.alvo(1, 2)
+    for j in range(1, 4):
+        a = round(teste + 1.564 * j - 0.25, 3)
+        c.peca(
+            'casa-conta' + str(j),
+            'robo-numero-' + str(j),
+            *c.p(x - 92 + 67 * (j - 1), y - 105),
+            c.e,
+            a,
+            fim,
+            seca=True,
+        )
+    if sua:
+        c.corta((c.de, *MUSICA), (de, 397, 288, 498, 0.42), (botao, *PALCO), *P.enviar(c, t))
+    else:
+        foco(c, 'numero', 'campo-vezes', troca + 0.13, botao + 0.32)
+        a, b, d = t.i('quantas voltas'), t.i('quantas casas'), t.i('ou a cor')
+        foco(c, 'numero', 'campo-vezes', a, b)
+        foco(c, 'numero', (501, 303), b, d)
+        foco(c, 'sino', 'campo-sino', d, t.f('de um sino', 0.35))
+        c.corta(
+            (c.de, 397, 288, 498),
+            (botao, *PALCO),
+            (fim, 'H'),
+            (t.i('no seu jogo'), *MUSICA),
+            (a, 405, 290, 492, 0.4),
+            (d, *SINO, 0.52),
+        )
+
+
+def poses(c, t):
+    # Ao acrescentar um bloco no fim, o Estúdio rola a mesa para exibi-lo.
+    # Reproduzir as duas rolagens medidas, sem mover a gaveta ou o palco.
+    um, dois = t.f('eu toco no trocar pose', -0.21), t.f('na gaveta roxa', -0.17, 2)
+    abre1, abre2 = t.f('a da carinha', -0.37), t.i('pego outro', 0.6)
+    toca = t.f('peixinho do bloco', -0.04)
+    muda = t.f('o segundo desenho', -0.26)
+    solta1, solta2 = t.f('baixo do primeiro andar', -0.19), t.f('baixo do segundo andar', -0.22)
+    rola1, rola2 = round(um + 0.56, 3), round(dois + 0.52, 3)
+    entra1, entra2 = round(solta1 - 1.03, 3), round(solta2 - 1.01, 3)
+    y0 = xy(TRES)[1] + 1
+    y1 = xy('repetir-muda')[1] - y0
+    y2 = xy('repetir-alterna')[1] - y0
+    for j, (de, ate, dy) in enumerate([(None, rola1, 0), (rola1, rola2, y1), (rola2, None, y2)]):
+        nomes = [
+            ('ida', IDA, 0),
+            ('primeiro', VIRA, 85.1 if j == 2 else 0),
+            ('volta', VOLTA, 74.75 + (85.1 if j == 2 else 0)),
+        ]
+        if j != 2:
+            nomes.append(('inicio', COMECA, 0))
+        for nome, arte, delta in nomes:
+            if j == 1 and nome in ('primeiro', 'volta'):
+                c.parte('bloco-' + nome + 'antes', arte, dy=dy + delta, de=de, ate=entra1)
+                c.parte('bloco-' + nome + 'depois', arte, dy=dy + delta + 85.1, de=entra1, ate=ate)
+            else:
+                c.parte('bloco-' + nome + str(j), arte, dy=dy + delta, de=de, ate=ate)
+    c.parte('bloco-tres', TRES, ate=rola1)
+    c.parte('bloco-tres-rolado', TRES, dy=y1, de=rola1, ate=entra1)
+    c.parte('bloco-muda', 'repetir-muda', de=entra1, ate=rola2)
+    c.parte('bloco-desloca', 'repetir-muda', dy=y2 - y1, de=rola2, ate=entra2)
+    c.parte('bloco-alterna', 'repetir-alterna', de=entra2)
+    c.parte('bloco-segundo', OUTRO, ate=rola1)
+    c.parte('bloco-segundo-rolado', OUTRO, dy=y1, de=rola1, ate=entra1)
+    c.parte('bloco-segundo-muda', OUTRO, dy=y1 + 85.1, de=entra1, ate=rola2)
+    c.parte('bloco-segundo-desloca', OUTRO, dy=y2 + 85.1, de=rola2, ate=entra2)
+    c.parte('bloco-segundo-alterna', OUTRO, dy=y2 + 170.2, de=entra2)
+    for j, arte in enumerate((DO, SOL)):
+        for i, (de, ate, dy) in enumerate(
+            [
+                (None, rola1, 0),
+                (rola1, entra1, y1),
+                (entra1, rola2, y1 + 85.1),
+                (rola2, entra2, y1),
+                (entra2, None, y1 + 85.1),
+            ]
+        ):
+            c.parte('bloco-sino' + str(j) + str(i), arte, dy=dy, de=de, ate=ate)
+    c.abre('jeito', abre1, t.i('na gaveta roxa', 0, 1), um)
+    pega(c, 'pose-8', 'pose', POSE1, um, abre1 + 0.1, toca)
+    P.menu(c, 'pose', 1, toca, muda, um + 0.78, toca + 0.2)
+    orig = xy(POSE1)
+    foco(c, 'numero', 'campo-pose', muda + 0.13, t.i('levo esse'))
+    arrastar(c, 'pose-dois', POSE2, orig, xy(POSE2), t.i('levo esse'), solta1 - 1.53, solta1, muda, rola2)
+    c.parte('bloco-pose-dois', POSE2, dy=y2 - y1, de=rola2)
+    c.abre('jeito', abre2, t.i('pego outro', -0.14), dois)
+    pega(c, 'pose-9', 'pose', POSE1, dois, abre2 + 0.1, round(dois + 0.88, 3))
+    arrastar(
+        c,
+        'pose-um',
+        POSE1,
+        orig,
+        xy('bloco-pose-9-sz-cv-desenho'),
+        t.i('e levo o bloco'),
+        solta2 - 1.54,
+        solta2,
+        round(dois + 0.88, 3),
+    )
+    rodar = t.f('o peixe vira', -0.19)
+    c.roda(rodar, t.i('olhe a cauda'))
+    c.nada(ciclos(rodar + 0.24, 0.35, 3), alterna=True)
+    sinal(c, rodar + 4.44)
+    c.corta(
+        (c.de, *ROXA),
+        (um + 0.35, 403, 743, 505),
+        (t.i('levo esse', -0.12), 406, 557, 985),
+        (t.i('pego outro', -0.25), *ROXA),
+        (dois + 0.39, 403, 745, 514),
+        (t.i('e levo o bloco', -0.15), 395, 622, 841),
+        (t.i('olhe a cauda'), *PALCO),
+        (rodar + 0.14, 1045, 404, 583),
+    )
+
+
+def parte6():
+    t = relogio(6)
+    festa = t.i('este nado', -0.03)
+    k = Clipe()
+    intro, extra, sua, livre = (
+        t.i('este é o número', -0.05),
+        t.i('e tem um desafio'),
+        t.i(VEZ, -0.05),
+        t.i('escolha o que', -0.05),
+    )
+    c = programa(k.cena(None, intro).montar(LIVRE))
+    c.nada(ciclos(0.48, 0.455))
+    sinal(c, 4.12)
+    c.corta((None, *PALCO), (t.i('agora você vai'), 'H'))
+    k.gesto('helena', t.i('agora você vai', 0.13), 'apresentar', 1.85)
+    escolha(k.cena(intro, extra).montar(LIVRE), t, False)
+    k.gesto('helena', t.i('eu mudei uma', 0.24), 'bracos-abertos', 1.5)
+    c = k.cena(extra, t.i('na gaveta roxa', -0.12, 1))
+    c.plano('conjunto', 'helena')
+    for j in range(2):
+        c.peca(
+            'ator-cauda' + str(j),
+            'ator-peixe' if not j else 'ator-peixe-2',
+            889,
+            206,
+            4.6,
+            de=extra if not j else t.i('mexer a cauda'),
+            ate=t.i('mexer a cauda') if not j else None,
+            seca=True,
+        )
+    k.gesto('helena', round(extra + 0.26, 3), 'cara-curiosa', 1.22)
+    k.gesto('helena', round(extra + 1.76, 3), 'bracos-abertos', 1.72)
+    poses(k.cena(t.i('na gaveta roxa', -0.12, 1), sua).montar(LIVRE), t)
+    c = k.cena(sua, livre)
+    c.plano('medio-da-professora', 'helena', 1.8, 960, 350, atores=[('helena', 960, 65, 1.16)])
+    k.gesto('helena', t.i(VEZ, 0.28), 'apresentar', 1.14)
+    escolha(k.cena(livre, festa).montar(LIVRE), t, True)
+    c = k.cena(festa, None)
+    c.plano('medio-da-professora', 'helena', 1.6, 960, 390, atores=[('helena', 960, 86, 1.16)])
+    k.gesto('helena', round(festa + 0.32, 3), 'comemorar', 1.53)
+    k.gesto('helena', round(festa + 0.32, 3), 'cara-feliz', 1.61)
+    k.r['situacoes'] = [dict(acao='trocar o número de voltas', ilustracao='bloco-tres-2')]
+    k.fechar(ID + '6')
+
+
 if __name__ == '__main__':
-    for n in sys.argv[1] if len(sys.argv) > 1 else '123':
+    for n in sys.argv[1] if len(sys.argv) > 1 else '123456':
         globals()['parte' + n]()

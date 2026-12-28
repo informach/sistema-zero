@@ -21,6 +21,9 @@ const NIVEIS = {
   explorador: ['perfil=explorador', 32],
   'explorador-intermediario': ['perfil=explorador&nivel=intermediario', 32],
   'explorador-avancado': ['perfil=explorador&nivel=avancado', 32],
+  construtor: ['perfil=construtor', 39, 26],
+  'construtor-intermediario': ['perfil=construtor&nivel=intermediario', 39, 26],
+  'construtor-avancado': ['perfil=construtor&nivel=avancado', 39, 26],
 }
 const TELAS = [
   [1366, 768],
@@ -28,8 +31,8 @@ const TELAS = [
   [390, 844],
 ]
 const fila = []
-for (const [nivel, [query, total]] of Object.entries(NIVEIS))
-  for (let jogo = 1; jogo <= total; jogo++)
+for (const [nivel, [query, ultimo, primeiro = 1]] of Object.entries(NIVEIS))
+  for (let jogo = primeiro; jogo <= ultimo; jogo++)
     for (let rodada = 1; rodada <= 3; rodada++)
       if (!so || so === nivel || so === `${nivel}:${jogo}`)
         fila.push({ nivel, query, jogo, rodada })

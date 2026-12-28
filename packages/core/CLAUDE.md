@@ -47,6 +47,9 @@ MP-31, recibo `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`:
   painel) e `cartas` (a pergunta do fim). Quem abre cada uma é a conferência, pelas marcas (`MARCAS_DE_ETAPA`).
 - Quadro novo: esquema, regra e desenho (member-shell), mais um caso no
   `member-shell/tests/fixtures/aula-con-ano-dom.fixture.tsx`, que joga as rodadas só com toques.
+- **Os jogos 26 a 39 das três bibliotecas** (`catalog-construtor-ano-*.ts`, lidos por `construtor-biblioteca.ts`) usam as
+  mesmas mecânicas. O texto de cada jogo é escrito uma vez só, aqui. Mudou uma rodada? Rode
+  `docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/gerar-jogos-do-ano.ts` e publique no Admin.
 
 ## As bibliotecas e os simulados depois da revisão (25/12/2026)
 

@@ -10,6 +10,13 @@
 - Todo botão tem nome próprio, e arrastar sempre tem o caminho por toque. O teste
   `tests/aula-con-ano.test.ts` joga as rodadas inteiras só com toques, com um erro no registro e um nas cartas.
 - Ver no navegador: `/faca-voce?curso=construtor&aula=1…45&momento=1…3` (`community-kids/e2e-scenes/fixtures/serve.ts`).
+- **O mesmo quadro na biblioteca** (jogos 26 a 39 do Construtor): o palco de lá é baixo no notebook e alto no tablet em
+  pé. `games/formato-do-palco.ts` diz onde o jogo está (`aula`, `deitado` ou `emPe`), e quem responde é a
+  `AreaDoJogo`. O `ARRUMA` do `aula-con-ano.tsx` põe o material e o painel lado a lado ou um embaixo do outro, em vez de
+  encolher o desenho da aula. Quadro novo cabe nos três: confira com `serve-activity-interactive-preview.ts` do Kids,
+  em `/?perfil=construtor&nivel=avancado&jogo=28&rodada=2&etapa=cartas` (`etapa` abre já em `registro` ou `cartas`).
+- ⚠️ A `AreaDoJogo` refaz a medida quando o formato muda, também com a rodada ganha. Sem isso, o tablet que gira fica
+  com a altura do formato de antes e o palco corta o quadro.
 
 ## A arte dos jogos das bibliotecas e o Saquinho (24/12/2026)
 

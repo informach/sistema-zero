@@ -460,6 +460,52 @@ describe('a conferência olha o que acontece no jogo', () => {
       '\neu.nota("do");\neu.nota("sol");$1',
     )
     expect(falta(slug, 4, musicaDentro)).toBe('musica-do-fim')
+    const umDentro = trocar(
+      gabarito(slug, 4),
+      /(\s+\}\);)\s+eu\.nota\("do"\);/,
+      '\neu.nota("do");$1',
+    )
+    expect(falta(slug, 4, umDentro)).toBe('musica-do-fim')
+  })
+
+  test('o placar só perde no pássaro e termina depois do som no grupo de três do gato', () => {
+    const slug = 'guarda-estrelas'
+    const erro = (n: number, de: RegExp, por: string) =>
+      falta(slug, n, trocar(gabarito(slug, n), de, por))
+    expect(
+      erro(2, /quando: "tocar",\s+quem: "pronta:passaro"/, 'quando: "tocar", quem: "pronta:gato"'),
+    ).toBe('passaro-diminui')
+    expect(
+      erro(
+        3,
+        /quando: "comecar",\s+quem: "pronta:gato"/,
+        'quando: "comecar", quem: "pronta:estrela"',
+      ),
+    ).toBe('placar-comeca-com')
+    expect(
+      erro(
+        5,
+        /quando: "juntar",\s+quem: "pronta:gato"/,
+        'quando: "juntar", quem: "pronta:passaro"',
+      ),
+    ).toBe('meta-de-tres')
+    expect(erro(5, /eu\.fim\(\);/, '')).toBe('tres-e-acabou')
+    expect(erro(5, /eu\.retirarEstrelas\(1\);/, '')).toBe('passaro-diminui')
+    expect(erro(1, /eu\.acrescentarEstrelas\(1\);/, 'eu.acrescentarEstrelas(2);')).toBe(
+      'estrela-aumenta',
+    )
+    expect(erro(2, /eu\.retirarEstrelas\(1\);/, 'eu.retirarEstrelas(2);')).toBe('passaro-diminui')
+    expect(erro(3, /eu\.iniciarEstrelas\(1\);/, 'eu.iniciarEstrelas(2);')).toBe('placar-comeca-com')
+    const final = gabarito(slug, 6)
+    const extra = doCurso(slug).passos[5]!.objetivos.find((o) => o.optional)!
+    const errado = trocar(
+      final,
+      /quando: "tocar",\s+quem: "pronta:gato"/,
+      'quando: "tocar", quem: "pronta:estrela"',
+    )
+    expect(evaluateStudioProjectStructure(extra.rule, projetoCenaViva('prova', slug, errado))).toBe(
+      false,
+    )
   })
 
   test('foguete: o Andar fora do Se não vale, e a ordem dos programas é livre', () => {

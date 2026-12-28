@@ -2,6 +2,8 @@ import { afterEach, expect, test } from 'bun:test'
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { createLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 
+import { adiantar, lerMapa, oQueJaFez, pedir } from '../src/components/kids/bibliotecas/adiantado'
+
 const oldFetch = globalThis.fetch
 const id = '11111111-1111-4111-8111-111111111111'
 const revisionId = '22222222-2222-4222-8222-222222222222'
@@ -92,4 +94,62 @@ test('a tentativa recém-criada só é entregue uma vez ao mesmo perfil', async 
   expect(await entry.attempt(id, 'perfil', signal)).toBe(view)
   expect(entry.attempt(id, 'perfil', signal)).toBeUndefined()
   expect(calls).toHaveLength(0)
+})
+
+test('o mapa só aproveita uma leitura da biblioteca escolhida, para o mesmo perfil', async () => {
+  const entry = setup()
+  const { signal } = new AbortController()
+  const request = (signal: AbortSignal) => lerMapa(libraryId, signal)
+  entry.startLibrary('invalida', request)
+  expect(calls).toHaveLength(0)
+  entry.startLibrary(libraryId, request)
+  expect(calls).toHaveLength(2)
+  expect((await entry.library(libraryId, 'perfil', signal)?.data)?.ok).toBe(true)
+  expect(entry.library(libraryId, 'perfil', signal)).toBeUndefined()
+  entry.startLibrary(libraryId, request)
+  expect(entry.library(libraryId, 'outro', signal)).toBeUndefined()
+  expect(calls[2]?.signal?.aborted).toBe(true)
+  expect(calls[3]?.signal?.aborted).toBe(true)
+  entry.startLibrary(libraryId, request)
+  expect(entry.library(id, 'perfil', signal)).toBeUndefined()
+  expect(calls[4]?.signal?.aborted).toBe(true)
+  expect(calls[5]?.signal?.aborted).toBe(true)
+})
+
+test('a troca de destino cancela o acervo e uma recusa não vira nova leitura', async () => {
+  const entry = setup(403)
+  const request = (signal: AbortSignal) => lerMapa(libraryId, signal)
+  entry.startLibrary(libraryId, request)
+  entry.navigate('/trilhas')
+  expect(calls[0]?.signal?.aborted).toBe(true)
+  entry.startLibrary(libraryId, request)
+  const controller = new AbortController()
+  const inicial = entry.library(libraryId, 'perfil', controller.signal)
+  expect((await inicial?.data)?.status).toBe(403)
+  expect((await inicial?.history)?.status).toBe(403)
+  expect(calls).toHaveLength(4)
+  controller.abort()
+  expect(calls[2]?.signal?.aborted).toBe(true)
+  expect(calls[3]?.signal?.aborted).toBe(true)
+})
+
+test('o histórico começa no clique e chega ao mapa sem um segundo pedido', async () => {
+  const entry = setup()
+  const controller = new AbortController()
+  entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
+  expect(calls.map((call) => call.url.split('?')[0])).toEqual([
+    `/api/bibliotecas/acervo/${libraryId}`,
+    '/api/bibliotecas/tentativas',
+  ])
+  const inicial = entry.library(libraryId, 'perfil', controller.signal)
+  if (!inicial) throw new Error('A confirmação perdeu a leitura do mapa.')
+  const liberar = adiantar(libraryId, inicial.history)
+  try {
+    expect(await pedir(oQueJaFez.tentativas(libraryId))).toBe(await inicial.history)
+    expect(calls.filter(({ url }) => url.includes('/tentativas'))).toHaveLength(1)
+  } finally {
+    liberar()
+    controller.abort()
+  }
+  expect(calls.every(({ signal }) => signal?.aborted)).toBe(true)
 })

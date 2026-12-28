@@ -15,6 +15,7 @@ import {
   faiscaParadaDoJogo,
   faiscaTrilhaDaBiblioteca,
 } from '@/lib/faisca-biblioteca'
+import { jogosDoAno, NIVEIS_COM_JOGOS_DO_ANO } from '../construtor/matematica/jogos-do-ano'
 import { tentativas } from './estrelas'
 
 const FEITA = new Set<string>(['completed', 'closed_pending_validation'])
@@ -37,6 +38,19 @@ async function acervoInteiro(libraryId: string, sinal: AbortSignal) {
     cursor = pagina.items.length ? pagina.nextCursor : null
   } while (cursor)
   return itens
+}
+
+/** As paradas da trilha; no Construtor, só os jogos do ano (os do quadro abrem pelo mapa). */
+export function paradasDaBiblioteca(
+  itens: ActivityCataloguePage['items'],
+): readonly FaiscaParada[] {
+  const daTrilha = faiscaTrilhaDaBiblioteca(itens)
+  if (daTrilha) return daTrilha
+  for (const nivel of NIVEIS_COM_JOGOS_DO_ANO) {
+    const doAno = faiscaTrilhaDaBiblioteca(jogosDoAno(nivel, itens))
+    if (doAno) return doAno
+  }
+  return []
 }
 
 export type ProximaParada =
@@ -81,7 +95,7 @@ export function useProximaParada(
       tentativas(libraryId, pedido.signal).catch(() => []),
     ])
       .then(([itens, cartoes]) =>
-        paradaDepois(faiscaTrilhaDaBiblioteca(itens) ?? [], cartoes, { titulo, mecanica }),
+        paradaDepois(paradasDaBiblioteca(itens), cartoes, { titulo, mecanica }),
       )
       .catch(() => null)
       .then((achada) => {

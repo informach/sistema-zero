@@ -867,18 +867,18 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
             erros: [
               { valor: 16_000, fala: 'Isso está em centímetros. A pergunta pede metros.' },
               { valor: 1600, fala: '1 m tem 100 cm, não 10.' },
-              { valor: 16, fala: '1 m tem 100 cm, não 1000.' },
+              { valor: 16, fala: '1 m tem 100 cm, não 1.000.' },
             ],
             outro: 'Primeiro os centímetros de verdade. Depois, cada 100 cm é 1 m.',
           },
         ],
         falas: [
-          'Agora a escala é 1 : 4000. Meça o segmento com a régua.',
+          'Agora a escala é 1 : 4.000. Meça o segmento com a régua.',
           'O 0 está no começo. Quanto mede o segmento no mapa?',
-          'Isso: 4 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.',
+          'Isso: 4 cm. Cada cm do mapa vale 4.000 cm de verdade. Toque em cada cm.',
           'Agora passe para metros: 100 cm = 1 m. Quantos metros?',
         ],
-        explanation: 'Isso! 4 × 4000 cm = 16000 cm, que são 160 m.',
+        explanation: 'Isso! 4 × 4.000 cm = 16.000 cm, que são 160 m.',
       },
     }),
   ],
@@ -1162,9 +1162,9 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
       },
     }),
     novo6({
-      prompt: 'Uma destas fotos diminuiu sem esticar. Toque nela para medir.',
+      prompt: 'Uma destas fotos diminuiu sem deformar. Toque nela para medir.',
       hints: ['Divida a largura e a altura pelo mesmo número.'],
-      rever: 'No vídeo: se só um lado muda, a foto estica.',
+      rever: 'No vídeo: se só um lado muda, a foto deforma.',
       config: {
         quadro: {
           tipo: 'fotos',
@@ -1185,7 +1185,7 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
         plano: ['Achar a foto', 'Dizer a regra'],
       },
       solution: {
-        acerto: 'Essa não esticou.',
+        acerto: 'Essa não deformou.',
         registro: [
           {
             certo: 2,

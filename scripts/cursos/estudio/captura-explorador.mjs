@@ -83,6 +83,76 @@ const CURSOS = {
       },
     ],
   },
+  'guarda-estrelas': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
+    segunda: ['passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Som', 'Cena'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { quem: 'estrela' },
+        {
+          gaveta: 'Quando',
+          bloco: 'sz_frame_cv_tocar',
+          nome: 'um-0',
+          foto: 'Quando-estrela',
+        },
+        { gaveta: 'Cena', bloco: 'sz_cv_acrescentar_estrelas', nome: 'um-1' },
+        { quem: 'pássaro' },
+        {
+          gaveta: 'Quando',
+          bloco: 'sz_frame_cv_tocar',
+          nome: 'dois-2',
+          foto: 'Quando-passaro',
+        },
+        { gaveta: 'Cena', bloco: 'sz_cv_retirar_estrelas', nome: 'dois-3' },
+        {
+          menu: 'perda',
+          bloco: 'sz_cv_retirar_estrelas',
+          escolhe: 1,
+          nome: 'perde-3',
+        },
+        {
+          menu: 'volta',
+          bloco: 'sz_cv_retirar_estrelas',
+          escolhe: 0,
+          nome: 'volta-3',
+        },
+        { quem: 'gato' },
+        {
+          gaveta: 'Quando',
+          bloco: 'sz_frame_cv_comecar',
+          nome: 'tres-4',
+          foto: 'Quando-gato',
+        },
+        { gaveta: 'Cena', bloco: 'sz_cv_iniciar_estrelas', nome: 'tres-5' },
+        {
+          menu: 'inicio',
+          bloco: 'sz_cv_iniciar_estrelas',
+          escolhe: 1,
+          nome: 'uma-5',
+        },
+        { quem: 'gato' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_juntar', nome: 'quatro-6' },
+        {
+          menu: 'meta',
+          bloco: 'sz_frame_cv_juntar',
+          campo: 1,
+          escolhe: 2,
+          nome: 'tres-6',
+        },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'quatro-7' },
+        { selecionar: true, bloco: 'sz_cv_som' },
+        { gaveta: 'Cena', bloco: 'sz_cv_fim', nome: 'cinco-8' },
+        { quem: 'gato' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'extra-9' },
+        { gaveta: 'Cena', bloco: 'sz_cv_reiniciar_estrelas', nome: 'extra-10' },
+      ],
+    },
+  },
   'o-peixe-vai-e-volta': {
     pronto: 'conheca-o-jogo',
     partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
@@ -126,6 +196,24 @@ const CURSOS = {
         { gaveta: 'Som', bloco: 'sz_cv_nota', nome: 'quatro-7' },
         { menu: 'sino', bloco: 'sz_cv_nota', escolhe: 2, nome: 'azul-7' },
         { menu: 'vezes', bloco: 'sz_cv_repetir', escolhe: 1, nome: 'mais-1' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_desenho', nome: 'pose-8' },
+        {
+          menu: 'pose',
+          bloco: 'sz_cv_desenho',
+          escolhe: 1,
+          nome: 'cauda-8',
+          inserir: 'sz_cv_andar',
+          indice: 0,
+          medir: 'muda',
+        },
+        {
+          gaveta: 'Jeito',
+          bloco: 'sz_cv_desenho',
+          nome: 'pose-9',
+          inserir: 'sz_cv_andar',
+          indice: 1,
+          medir: 'alterna',
+        },
       ],
     },
   },
@@ -434,7 +522,10 @@ async function porToques(curso, { parte, passos }) {
       continue
     }
     if (passo.menu) {
-      const campo = naMesa.last().locator('.blocklyDropdownField').first()
+      const campo = naMesa
+        .last()
+        .locator('.blocklyDropdownField')
+        .nth(passo.campo ?? 0)
       pecas[`campo-${passo.menu}`] = await lugar(campo)
       await campo.tap()
       await p.waitForTimeout(450)
@@ -535,6 +626,18 @@ for (const [curso, c] of Object.entries(CURSOS)) {
   ])
   lidas.push(...(await Promise.all(c.programas.map((x) => doPrograma(curso, x)))))
   if (c.toques) lidas.push(await porToques(curso, c.toques))
+  if (curso === 'guarda-estrelas') {
+    // Quando há um valor inicial, o indicador ocupa uma linha e muda a escala do palco.
+    const p = await pagina({ curso, aula: 2, parte: 'do-seu-jeito', etapa: 5 })
+    await expandir(p)
+    await quadro(p).getByRole('button', { name: /Rodar/ }).first().tap()
+    await quadro(p).getByText('Começou com', { exact: false }).first().waitFor()
+    lidas.push({
+      'palco-inicial': await palco(p),
+      'cena-inicial': await lugar(quadro(p).locator('.sz-palco__cena')),
+    })
+    await p.close()
+  }
   tudo[curso] = Object.assign({}, ...lidas)
   for (const [n, v] of Object.entries(tudo[curso]))
     console.log(n, v ? `${v.d.length} [${[v.x, v.y, v.w, v.h].map(Math.round)}]` : 'nada')

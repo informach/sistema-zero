@@ -199,3 +199,81 @@ describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
     ).toBe(403)
   })
 })
+
+describe('atalhos da biblioteca', () => {
+  const get = (routes: ReturnType<typeof createActivityPlayerRoutes>, libraryId = library) =>
+    routes.neighbors.GET(new Request('http://fixture/api/bibliotecas/vizinhas/' + libraryId), {
+      params: Promise.resolve({ libraryId }),
+    })
+  test('a sessão só recebe níveis e prova da mesma matéria e faixa, sem histórico ou licenças', async () => {
+    const avancado = randomUUID(),
+      prova = randomUUID()
+    const calls: string[] = []
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async (path, options) => {
+        calls.push(path)
+        const more = options.query?.after
+        if (more) expect(JSON.parse(String(more))).toEqual(cursor)
+        return {
+          status: 200,
+          body: more
+            ? {
+                items: [
+                  { ...license, libraryId: avancado, slug: 'matematica-faisca-avancado' },
+                  { ...license, libraryId: prova, slug: 'avaliacao-obmep-faisca' },
+                ],
+                hasMore: false,
+                nextCursor: null,
+              }
+            : {
+                items: [
+                  { ...license, slug: 'matematica-faisca-basico' },
+                  {
+                    ...license,
+                    libraryId: randomUUID(),
+                    slug: 'matematica-explorador-intermediario',
+                  },
+                  { ...license, libraryId: randomUUID(), slug: 'computacao-faisca-intermediario' },
+                ],
+                hasMore: true,
+                nextCursor: cursor,
+              },
+        }
+      },
+    })
+    const resposta = await get(routes)
+    expect(resposta.status).toBe(200)
+    expect(resposta.headers.get('cache-control')).toContain('no-store')
+    expect(await resposta.json()).toEqual({
+      niveis: [
+        { id: 'basico', libraryId: library },
+        { id: 'avancado', libraryId: avancado },
+      ],
+      final: { libraryId: prova, revisao: false },
+    })
+    expect(calls).toEqual(['/members/activity-libraries', '/members/activity-libraries'])
+    expect(await (await get(routes, randomUUID())).json()).toEqual({ niveis: [], final: null })
+  })
+  test('não lê sem sessão e interrompe um cursor repetido', async () => {
+    let calls = 0
+    const deps = {
+      storage,
+      gateway: async () => {
+        calls++
+        return { status: 200, body: { items: [], hasMore: true, nextCursor: cursor } }
+      },
+    }
+    expect(
+      (
+        await get(
+          createActivityPlayerRoutes({ ...deps, session: { getSession: async () => null } }),
+        )
+      ).status,
+    ).toBe(401)
+    expect(calls).toBe(0)
+    expect((await get(createActivityPlayerRoutes({ ...deps, session }))).status).toBe(503)
+    expect(calls).toBe(2)
+  })
+})

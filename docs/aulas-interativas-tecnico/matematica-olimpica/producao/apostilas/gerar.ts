@@ -58,26 +58,38 @@ async function aulasDe(nome: Nome, de: number, ate: number) {
   return aulas
 }
 
-/** O convite do fim da aula, com o nome do jogo conferido no manifesto da biblioteca. */
+type Atividade = { key: string; content: { title: string } }
+type JogoDoMapa = { numero: number; titulo: string; rodadas: { chave: string }[][] }
+
+/** O jogo do mapa que traz a atividade: a criança vê o número e o nome dele, nunca o título da atividade. */
+function jogoDoMapa(nome: Nome, nivel: string, titulo: string, n: number) {
+  const pasta = resolve(RAIZ, `docs/aulas-interativas/${nome}/bibliotecas/matematica-olimpica`)
+  const ler = (f: string) => JSON.parse(readFileSync(resolve(pasta, f), 'utf8'))
+  const achados = readdirSync(resolve(pasta, 'importacao'))
+    .filter((f) => f.startsWith(`matematica-${nome}-${nivel}-`))
+    .flatMap((f) => ler(`importacao/${f}`).activities as Atividade[])
+    .filter((x) => x.content.title === titulo)
+  if (achados.length !== 1)
+    throw new Error(`Aula ${n}: ${achados.length} atividades com o nome "${titulo}" (${nivel}).`)
+  const { key } = achados[0]!
+  // Os jogos do conteúdo do ano (26 a 39 do Construtor) são uma atividade cada um, com o próprio nome.
+  const doAno = key.match(/^mo\.construtor\.jogo\.\w+\.(\d+)$/)
+  if (doAno) return { numero: Number(doAno[1]), titulo }
+  const jogos = ler(`mapa-${nivel}.json`).jogos as JogoDoMapa[]
+  const jogo = jogos.find((j) => j.rodadas.flat().some((c) => c.chave === key))
+  if (!jogo) throw new Error(`Aula ${n}: "${titulo}" (${nivel}) não está em nenhum jogo do mapa.`)
+  return jogo
+}
+
+/** O convite do fim da aula, com o número e o nome do jogo no mapa da biblioteca. */
 function convite(livro: Livro, nome: Nome, a: AulaDoAluno, n: number) {
-  const ponto = (s: string) => (/[?!]$/.test(s) ? '' : '.')
-  if (livro.jogos) {
-    const jogo = livro.jogos[n - 1]!
-    return `Quer mais? Na biblioteca ${livro.bibliotecas!.basico}, abra o jogo ${n}, **${jogo}**${ponto(jogo)}`
-  }
+  const escrito = (biblioteca: string, numero: number, titulo: string) =>
+    `Quer mais? Na biblioteca ${biblioteca}, abra o jogo ${numero}, **${titulo}**${/[?!]$/.test(titulo) ? '' : '.'}`
+  if (livro.jogos) return escrito(livro.bibliotecas!.basico, n, livro.jogos[n - 1]!)
   if (!a.jogo) throw new Error(`Aula ${n}: falta o jogo.`)
   const [nivel, titulo] = a.jogo
-  const pasta = resolve(
-    RAIZ,
-    `docs/aulas-interativas/${nome}/bibliotecas/matematica-olimpica/importacao`,
-  )
-  const achados = readdirSync(pasta)
-    .filter((f) => f.startsWith(`matematica-${nome}-${nivel}-`))
-    .flatMap((f) => JSON.parse(readFileSync(resolve(pasta, f), 'utf8')).activities)
-    .filter((x) => x.content.title === titulo).length
-  if (achados !== 1)
-    throw new Error(`Aula ${n}: ${achados} jogos com o nome "${titulo}" (${nivel}).`)
-  return `Quer mais? Na biblioteca ${livro.bibliotecas![nivel]}, abra **${titulo}**${ponto(titulo)}`
+  const jogo = jogoDoMapa(nome, nivel, titulo, n)
+  return escrito(livro.bibliotecas![nivel], jogo.numero, jogo.titulo)
 }
 
 /** A letra das respostas: menor nas faixas em que elas são mais compridas. */
