@@ -101,6 +101,28 @@ await runKidsComponentBrowser(
         }
         await conferir(`${tela}-${largura}`)
         if (tela === 'codigo') {
+          await page.getByRole('textbox', { name: 'Código de acesso' }).fill('K7M')
+          // A transição de cor pode continuar depois que o React já preencheu as casas.
+          await page.waitForFunction(
+            () => {
+              const cheias = document.querySelectorAll('.kz-entrada__casa[data-cheia]')
+              return (
+                cheias.length === 3 &&
+                [...cheias].every(
+                  (el) => getComputedStyle(el).backgroundColor === 'rgb(255, 255, 255)',
+                )
+              )
+            },
+            undefined,
+            { timeout: 3000 },
+          )
+          const casas = await page
+            .locator('.kz-entrada__casa')
+            .evaluateAll((itens) => itens.map((el) => getComputedStyle(el).backgroundColor))
+          assert.deepEqual(casas, [
+            ...Array(3).fill('rgb(255, 255, 255)'),
+            ...Array(7).fill('rgb(233, 238, 246)'),
+          ])
           await page.getByRole('button', { name: 'Chamar um adulto' }).click()
           const janela = page.getByRole('dialog')
           await janela.locator('.kz-ouvir__palavra').waitFor()
