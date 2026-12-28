@@ -3,10 +3,10 @@ use super::bindings_generated::limits;
 use super::{
     bindings_generated as b,
     error::{ensure, Error, Result},
-    model::{Data, Handle},
+    model::{Data, EventKind, Handle},
     program::Program,
     rules::Contacts,
-    tiles2d::{cell_of, Aabb, TileBody, TileWorld},
+    tiles2d::{cell_of, Aabb, ActorKind, Harm, TileActor, TileBody, TileWorld},
 };
 use rapier2d::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -27,7 +27,8 @@ pub struct World2D {
     /// a campanha lê a peça do herói. Valem no lugar dos contatos do Rapier com essas peças.
     pub tile_contacts: BTreeSet<(Handle, Handle)>,
     /// As entidades que são peças do mapa para os corpos de peças (as caixas sólidas paradas e as
-    /// zonas), refeitas a cada `sync`; guardadas para o `refresh_contacts` depois de um restore.
+    /// zonas) e os inimigos da campanha (MP-35, parte 2: o encostão é o do passo, não o do Rapier),
+    /// refeitas a cada `sync`; guardadas para o `refresh_contacts` depois de um restore.
     pub tile_pieces: BTreeSet<Handle>,
     /// As caixas sólidas paradas (corpos estáticos não-sensores), refeitas a cada `sync`, e a
     /// entidade de cada uma (na mesma ordem).
@@ -48,6 +49,16 @@ pub struct World2D {
     /// As caixas cinemáticas não-sensoras (a plataforma), relativas à pose do corpo no `sync`.
     #[serde(skip)]
     movers: Vec<(RigidBodyHandle, Aabb)>,
+    /// Os inimigos da campanha (MP-35, parte 2) neste avanço, na ordem das entidades: refeitos dos
+    /// campos a cada `sync` e escritos de volta no `read` (os campos são o estado deles).
+    #[serde(skip)]
+    actors: Vec<TileActor>,
+    /// O tick do `sync` (o pisca do dano conta em ticks) e os passos da fase antes dele (o relógio
+    /// dos inimigos de caminho, o `timer` da campanha, que começa com a fase).
+    #[serde(skip)]
+    tick: u32,
+    #[serde(skip)]
+    phase_steps: f64,
 }
 fn pair(a: Handle, b: Handle) -> (Handle, Handle) {
     if a < b {
@@ -79,6 +90,9 @@ impl World2D {
             water: Vec::new(),
             ladder: Vec::new(),
             movers: Vec::new(),
+            actors: Vec::new(),
+            tick: 0,
+            phase_steps: 0.0,
         }
     }
 
@@ -89,11 +103,11 @@ impl World2D {
     pub fn advance(&mut self) {
         // Os contatos das peças valem para os dois passos do tick (a campanha lê a cada passo).
         let mut touched = BTreeSet::new();
-        for _ in 0..limits::PHYSICS_SUBSTEPS {
-            // A ordem da campanha: o herói anda e bate nas peças, depois o cenário anda e leva
-            // quem está em cima dele.
+        for substep in 0..limits::PHYSICS_SUBSTEPS {
+            // A ordem da campanha: o herói anda e bate nas peças, depois os inimigos andam e
+            // encostam nele, depois o cenário anda e leva quem está em cima dele.
             let mut riders = Vec::new();
-            if !self.tiles.is_empty() {
+            if !self.tiles.is_empty() || !self.actors.is_empty() {
                 let movers = self
                     .movers
                     .iter()
@@ -124,6 +138,29 @@ impl World2D {
                             touched.insert(pair(tile.handle, *handle));
                         }
                     }
+                }
+                // Os inimigos andam e encostam nos heróis no MESMO passo (a pisada, o quique e o
+                // dano saem aqui, como na campanha). O relógio da fase deste passo é o `timer`.
+                let clock = (self.phase_steps + substep as f64 + 1.0) * super::tiles2d::DT;
+                let tick = self.tick as f64;
+                for actor in self.actors.iter_mut() {
+                    if actor.defeated {
+                        continue;
+                    }
+                    actor.step(&world, clock);
+                    if actor.defeated {
+                        continue;
+                    }
+                    for tile in self.tiles.values_mut() {
+                        if actor.touch(tile, tick) {
+                            touched.insert(pair(tile.handle, actor.handle));
+                            if actor.defeated {
+                                break;
+                            }
+                        }
+                    }
+                }
+                for (id, tile) in self.tiles.iter() {
                     if let Some(body) = self
                         .entities
                         .get(id)
@@ -131,6 +168,18 @@ impl World2D {
                     {
                         body.set_translation(
                             Vector::new(tile.position[0] as f32, tile.position[1] as f32),
+                            true,
+                        );
+                    }
+                }
+                for actor in self.actors.iter() {
+                    if let Some(body) = self
+                        .entities
+                        .get(&actor.handle.id)
+                        .and_then(|h| self.physics.bodies.get_mut(*h))
+                    {
+                        body.set_translation(
+                            Vector::new(actor.position[0] as f32, actor.position[1] as f32),
                             true,
                         );
                     }
@@ -256,6 +305,13 @@ impl World2D {
         self.ladder.clear();
         self.movers.clear();
         self.tile_pieces.clear();
+        self.actors.clear();
+        self.tick = data.tick;
+        self.phase_steps = data
+            .tick
+            .saturating_sub(data.phase_started)
+            .saturating_sub(1) as f64
+            * limits::PHYSICS_SUBSTEPS as f64;
         // Só as regras com corpo de peças pagam a conta das caixas.
         let tile_rules = program
             .rules
@@ -268,8 +324,12 @@ impl World2D {
                 continue;
             }
             let tile = d.controller == b::EntityDefinitionController::TilePlatformer;
+            // O inimigo da campanha também anda pelo passo do `tiles2d.rs`; o Rapier só o leva à
+            // pose de cada passo.
+            let actor = ActorKind::of(d.controller);
+            let posed = tile || actor.is_some();
             let position = Vector::new(e.position[0] as f32, e.position[1] as f32);
-            let velocity = if tile {
+            let velocity = if posed {
                 Vector::new(0.0, 0.0)
             } else {
                 Vector::new(e.velocity[0] as f32, e.velocity[1] as f32)
@@ -295,7 +355,7 @@ impl World2D {
                     b::EntityDefinitionBodyKind::Static => RigidBodyBuilder::fixed(),
                     // O corpo de peças anda pelo resolvedor (`tiles2d.rs`); o Rapier só o leva
                     // à pose de cada passo, para os sensores e os contatos.
-                    b::EntityDefinitionBodyKind::Kinematic if tile => {
+                    b::EntityDefinitionBodyKind::Kinematic if posed => {
                         RigidBodyBuilder::kinematic_position_based()
                     }
                     b::EntityDefinitionBodyKind::Kinematic => {
@@ -309,7 +369,7 @@ impl World2D {
                     .translation(position)
                     .rotation(angle)
                     .linvel(velocity)
-                    .gravity_scale(if tile {
+                    .gravity_scale(if posed {
                         0.0
                     } else {
                         d.physics.gravity_scale as f32
@@ -318,12 +378,14 @@ impl World2D {
                     .angular_damping(d.physics.angular_damping as f32)
                     .ccd_enabled(true)
                     .user_data(e.handle.id as u128 | ((e.handle.generation as u128) << 32));
-                let body = if matches!(
-                    d.controller,
-                    b::EntityDefinitionController::Platformer
-                        | b::EntityDefinitionController::TopDown
-                        | b::EntityDefinitionController::TilePlatformer
-                ) {
+                let body = if actor.is_some()
+                    || matches!(
+                        d.controller,
+                        b::EntityDefinitionController::Platformer
+                            | b::EntityDefinitionController::TopDown
+                            | b::EntityDefinitionController::TilePlatformer
+                    )
+                {
                     body.lock_rotations()
                 } else {
                     body
@@ -376,6 +438,7 @@ impl World2D {
                     buffer: 0.0,
                     held: false,
                     input: super::model::TileInput::default(),
+                    harm: None,
                 });
                 state.position = [e.position[0], e.position[1]];
                 state.velocity = [e.velocity[0], e.velocity[1]];
@@ -385,6 +448,17 @@ impl World2D {
                 state.walk = d.physics.move_speed;
                 state.jump = d.physics.jump_speed;
                 state.input = e.tile_input.unwrap_or_default();
+                state.harm = Harm::read(&e.fields);
+            } else if let Some(kind) = actor {
+                self.actors.push(TileActor::read(
+                    kind,
+                    e.handle,
+                    tile_half(program, d)?,
+                    e.position,
+                    e.velocity,
+                    &e.fields,
+                )?);
+                self.tile_pieces.insert(e.handle);
             } else if tile_rules
                 && matches!(
                     d.body_kind,
@@ -424,11 +498,31 @@ impl World2D {
         Ok(())
     }
     pub fn read(&mut self, program: &Program, data: &mut Data) -> Result<()> {
+        // O herói que voltou ao ponto de retorno no passo (teletransporte) e o inimigo que saiu do
+        // mundo (derrotado ou caído), avisados depois da leitura.
+        let mut teleported = Vec::new();
+        let mut defeated = Vec::new();
         for slot in &mut data.slots {
             if let Some(e) = &mut slot.entity {
                 if let Some(tile) = self.tiles.get(&e.handle.id) {
                     e.position = [tile.position[0], tile.position[1], 0.0];
                     e.velocity = [tile.velocity[0], tile.velocity[1], 0.0];
+                    if let Some(harm) = tile.harm {
+                        harm.write(&mut e.fields);
+                        if harm.respawned {
+                            e.transform_epoch =
+                                e.transform_epoch.checked_add(1).ok_or(Error::Runtime)?;
+                            teleported.push(e.handle);
+                        }
+                    }
+                } else if let Some(actor) = self.actors.iter().find(|a| a.handle == e.handle) {
+                    if actor.defeated {
+                        defeated.push(e.handle);
+                    } else {
+                        e.position = [actor.position[0], actor.position[1], 0.0];
+                        e.velocity = actor.velocity();
+                        actor.write(&mut e.fields);
+                    }
                 } else if let Some(handle) = self.entities.get(&e.handle.id) {
                     let body = self.physics.bodies.get_mut(*handle).ok_or(Error::Invalid)?;
                     let d = program.definition(&e.definition)?;
@@ -455,6 +549,25 @@ impl World2D {
                     }
                 }
             }
+        }
+        for handle in teleported {
+            data.emit(EventKind::Teleport, None, None, Some(handle), None)?;
+        }
+        // O inimigo derrotado sai do mundo como o `despawn` das regras (a vaga ganha geração nova).
+        for handle in defeated {
+            let slot = data
+                .slots
+                .iter_mut()
+                .find(|s| s.id == handle.id)
+                .ok_or(Error::Invalid)?;
+            ensure(slot.entity.as_ref().is_some_and(|e| e.handle == handle))?;
+            slot.entity = None;
+            if slot.generation == u32::MAX {
+                slot.exhausted = true;
+            } else {
+                slot.generation += 1;
+            }
+            data.emit(EventKind::Despawn, None, None, Some(handle), None)?;
         }
         program.validate_data(data)
     }

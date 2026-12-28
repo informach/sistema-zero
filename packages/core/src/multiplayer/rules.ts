@@ -35,6 +35,59 @@ export const TILE_ZONE_CONTROLLERS: ReadonlySet<string> = new Set([
   'tile-zone',
 ])
 
+/**
+ * Os inimigos da campanha (MP-35, parte 2, 28/12/2026): o terrestre, o com espinhos e o casco andam
+ * no chão; o voador e o guardião seguem o seno do relógio da fase (`tiles2d.rs`). 2D, cinemáticos,
+ * sensores, do mundo, uma caixa no centro sem giro e com os campos públicos do tipo (o estado deles,
+ * que o kernel lê e escreve a cada tick). A mesma régua do `Program::validate` do kernel.
+ */
+export const TILE_ACTOR_FIELDS: Readonly<
+  Record<string, readonly (readonly [string, 'number' | 'boolean'])[]>
+> = Object.freeze({
+  'tile-walker': [
+    ['velocidade', 'number'],
+    ['direcao', 'number'],
+    ['no-chao', 'boolean'],
+  ],
+  'tile-spiky': [
+    ['velocidade', 'number'],
+    ['direcao', 'number'],
+    ['no-chao', 'boolean'],
+  ],
+  'tile-shell': [
+    ['velocidade', 'number'],
+    ['direcao', 'number'],
+    ['no-chao', 'boolean'],
+    ['casco', 'number'],
+    ['graca', 'number'],
+  ],
+  'tile-flyer': [
+    ['velocidade', 'number'],
+    ['alcance', 'number'],
+    ['origem-x', 'number'],
+    ['origem-y', 'number'],
+  ],
+  'tile-boss': [
+    ['velocidade', 'number'],
+    ['alcance', 'number'],
+    ['origem-x', 'number'],
+    ['origem-y', 'number'],
+    ['vida', 'number'],
+    ['vida-inicial', 'number'],
+  ],
+})
+export const TILE_ACTOR_CONTROLLERS: ReadonlySet<string> = new Set(Object.keys(TILE_ACTOR_FIELDS))
+/**
+ * Onde há inimigos, o corpo de peças tem o ponto de retorno (o dano volta para ele) e, se tiver a
+ * forma (0 pequeno, 1 forte, 2 invencível), tem o tick do pisca junto.
+ */
+export const TILE_HERO_HARM_FIELDS = Object.freeze({
+  returnX: 'retorno-x',
+  returnY: 'retorno-y',
+  form: 'forma',
+  shield: 'protegido-ate',
+} as const)
+
 class InvalidRule extends Error {
   constructor(readonly path: string) {
     super('Regra inválida.')
@@ -527,6 +580,8 @@ function inspect(rules: RulesArtifact): void {
             if (node.kind === 'transform') vector(node.position)
             else {
               requireRule(entity.definition.controller !== 'none', at)
+              // O inimigo da campanha anda sozinho: não tem controle.
+              requireRule(!TILE_ACTOR_CONTROLLERS.has(entity.definition.controller), at)
               vector(node.axes, entity.definition.controller === 'tile-platformer')
               const jump = get(node.jump)
               requireRule(jump.type.kind === 'boolean', at)
@@ -586,6 +641,9 @@ function inspect(rules: RulesArtifact): void {
   fieldDefinitions(rules.globals, '$.globals', 'world')
   const tileBodies = rules.entities.some(
     (definition) => definition.controller === 'tile-platformer',
+  )
+  const tileActors = rules.entities.some((definition) =>
+    TILE_ACTOR_CONTROLLERS.has(definition.controller),
   )
   for (const definition of rules.entities) {
     const path = `$.entities.${definition.id}`
@@ -669,6 +727,45 @@ function inspect(rules: RulesArtifact): void {
     )
       for (const collider of definition.colliders)
         requireRule(assets.get(collider.assetId)?.kind === 'box', path)
+    const actorFields = TILE_ACTOR_FIELDS[definition.controller]
+    if (actorFields) {
+      const [attachment] = definition.colliders
+      const asset = attachment ? assets.get(attachment.assetId) : undefined
+      requireRule(
+        rules.dimension === '2d' &&
+          definition.bodyKind === 'kinematic' &&
+          definition.physics.sensor &&
+          definition.owner === 'world' &&
+          definition.colliders.length === 1 &&
+          attachment !== undefined &&
+          attachment.position[0] === 0 &&
+          attachment.position[1] === 0 &&
+          attachment.rotation[2] === 0 &&
+          attachment.rotation[3] === 1 &&
+          asset?.kind === 'box' &&
+          asset.halfExtents[0] <= TILE_BODY_MAX_HALF_EXTENT &&
+          asset.halfExtents[1] <= TILE_BODY_MAX_HALF_EXTENT,
+        path,
+      )
+      for (const [id, kind] of actorFields) {
+        const field = definition.fields.find((f) => f.id === id)
+        requireRule(field?.scope === 'public' && field.valueType.kind === kind, path)
+      }
+    }
+    if (definition.controller === 'tile-platformer' && tileActors) {
+      const number = (id: string) => {
+        const field = definition.fields.find((f) => f.id === id)
+        return field ? field.scope === 'public' && field.valueType.kind === 'number' : undefined
+      }
+      const form = number(TILE_HERO_HARM_FIELDS.form)
+      requireRule(
+        number(TILE_HERO_HARM_FIELDS.returnX) === true &&
+          number(TILE_HERO_HARM_FIELDS.returnY) === true &&
+          form === number(TILE_HERO_HARM_FIELDS.shield) &&
+          form !== false,
+        path,
+      )
+    }
     if (definition.controller === 'drawing')
       requireRule(rules.dimension === '2d' && definition.bodyKind === 'none', path)
     if (definition.controller === 'free-3d' || definition.controller === 'vehicle')

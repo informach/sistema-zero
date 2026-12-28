@@ -2,7 +2,9 @@
  * A aventura do Jogo 2D Avançado compilada para o kernel (MP-35, lote C do passo 3, e as peças de
  * 27/12/2026): o que entra, o que é recusado (com a fase, o lugar e o que fazer) e, no kernel
  * qualificado, as fases durante a partida, a moeda, os espinhos, a queda, o ponto de retorno, a
- * plataforma, o tempo da fase, o bloco de prêmio, o poder (forte e estrela) e o tijolo.
+ * plataforma, o tempo da fase, o bloco de prêmio, o poder (forte e estrela) e o tijolo; e os
+ * inimigos (MP-35, parte 2): só os da fase da partida existem, a fase nova os põe de volta, a
+ * pisada os tira e a saída que pede o guardião empurra enquanto ele vive.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
 import type { PlayerSlot } from '@sistemazero/core/multiplayer'
@@ -12,8 +14,10 @@ import { roomConfig } from '../simulator/__tests__/scenarios'
 import { createLocalRoom } from '../simulator/controller'
 import type { LocalRoomController } from '../simulator/types'
 import {
+  CAMPAIGN_BOSS_ALIVE_GLOBAL,
   CAMPAIGN_BRICK_DEFINITION,
   CAMPAIGN_COINS_GLOBAL,
+  CAMPAIGN_ENEMY_DEFINITIONS,
   CAMPAIGN_FORM_FIELD,
   CAMPAIGN_HERO_DEFINITION,
   CAMPAIGN_MOVE_ACTION,
@@ -221,34 +225,98 @@ describe('a aventura vira regras do kernel', () => {
     ).not.toContain(CAMPAIGN_FORM_FIELD)
   })
 
-  test('o que não cabe é recusado com a fase, o lugar e o que fazer', async () => {
-    const enemies = await withCampaignStages(
-      authorRules(),
-      declaration([
-        stage('campo-1', {
-          entities: [
-            { kind: 'hero', id: 'inicio', x: 6, y: 6 },
-            { kind: 'walker', id: 'bicho', x: 12, y: 6 },
-            { kind: 'boss', id: 'chefe', x: 20, y: 3 },
-            { kind: 'exit', id: 'saida', x: 32, y: 6, props: { requiresBoss: true } },
-          ],
-          triggers: [{ kind: 'aviso', x: 1, y: 1, w: 1, h: 1 }],
-        }),
-      ]),
-    )
-    expect(enemies.ok).toBe(false)
-    if (!enemies.ok) {
-      // A lista inteira, de uma vez: a criança vê tudo o que precisa trocar.
-      expect(enemies.issues.map((i) => [i.code, i.place])).toEqual([
-        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'bicho'],
-        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'chefe'],
-        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'saida'],
-      ])
-      for (const i of enemies.issues) {
-        expect(i.stageId).toBe('campo-1')
-        expect(i.suggestion.length).toBeGreaterThan(10)
-      }
+  test('os inimigos, o guardião e a saída que pede o guardião entram na partida', async () => {
+    // MP-35, parte 2: antes, cada um era recusado com CAMPAIGN_ENTITY_UNSUPPORTED.
+    const enemies = stage('campo-1', {
+      nextStage: 'campo-2',
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+        { kind: 'walker', id: 'bicho', x: 12, y: 6 },
+        { kind: 'walker', id: 'bicho-2', x: 14, y: 6, props: { direction: 1, speed: 20 } },
+        { kind: 'spiky', id: 'espinho', x: 16, y: 6, props: { speed: 50 } },
+        { kind: 'shell', id: 'casco', x: 18, y: 6 },
+        { kind: 'flyer', id: 'voa', x: 24, y: 2, props: { speed: 3 } },
+        { kind: 'boss', id: 'chefe', x: 28, y: 3, props: { health: 4 } },
+        { kind: 'exit', id: 'saida', x: 32, y: 6, props: { requiresBoss: true } },
+      ],
+    })
+    const second = stage('campo-2', {
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+        { kind: 'walker', id: 'a', x: 10, y: 6 },
+        { kind: 'walker', id: 'b', x: 12, y: 6 },
+        { kind: 'walker', id: 'c', x: 14, y: 6 },
+      ],
+    })
+    const { rules } = await compileOk([enemies, second])
+    const definition = (kind: keyof typeof CAMPAIGN_ENEMY_DEFINITIONS) =>
+      rules.entities.find((d) => d.id === CAMPAIGN_ENEMY_DEFINITIONS[kind])!
+    expect(
+      Object.fromEntries(
+        (
+          Object.keys(CAMPAIGN_ENEMY_DEFINITIONS) as (keyof typeof CAMPAIGN_ENEMY_DEFINITIONS)[]
+        ).map((kind) => [kind, [definition(kind).controller, definition(kind).maxInstances]]),
+      ),
+    ).toEqual({
+      // Cabe o maior número de um tipo numa fase (três terrestres na segunda).
+      walker: ['tile-walker', 3],
+      spiky: ['tile-spiky', 1],
+      shell: ['tile-shell', 1],
+      flyer: ['tile-flyer', 1],
+      boss: ['tile-boss', 1],
+    })
+    for (const kind of Object.keys(
+      CAMPAIGN_ENEMY_DEFINITIONS,
+    ) as (keyof typeof CAMPAIGN_ENEMY_DEFINITIONS)[]) {
+      expect(definition(kind).physics.sensor).toBe(true)
+      expect(definition(kind).bodyKind).toBe('kinematic')
     }
+    // Só os da fase de começo nascem, com o estado de começo da campanha (a velocidade e a direção
+    // do bloco, em células e rad/s; o alcance e a vida de fábrica).
+    const born = rules.initialState.entities.filter((e) =>
+      Object.values(CAMPAIGN_ENEMY_DEFINITIONS).includes(e.definitionId as never),
+    )
+    expect(
+      born.map((e) => [
+        e.definitionId,
+        Object.fromEntries(e.fields.map((f) => [f.fieldId, f.value])),
+      ]),
+    ).toEqual([
+      [CAMPAIGN_ENEMY_DEFINITIONS.walker, { velocidade: 30 / PX, direcao: -1, 'no-chao': false }],
+      [CAMPAIGN_ENEMY_DEFINITIONS.walker, { velocidade: 20 / PX, direcao: 1, 'no-chao': false }],
+      [CAMPAIGN_ENEMY_DEFINITIONS.spiky, { velocidade: 50 / PX, direcao: -1, 'no-chao': false }],
+      [
+        CAMPAIGN_ENEMY_DEFINITIONS.shell,
+        { velocidade: 30 / PX, direcao: -1, 'no-chao': false, casco: 1, graca: 0 },
+      ],
+      [
+        CAMPAIGN_ENEMY_DEFINITIONS.flyer,
+        {
+          velocidade: 3,
+          alcance: 48 / PX,
+          'origem-x': 24 + 7 / PX,
+          'origem-y': 8 - 2 - 7 / PX,
+        },
+      ],
+      [
+        CAMPAIGN_ENEMY_DEFINITIONS.boss,
+        {
+          velocidade: 1,
+          alcance: 30 / PX,
+          'origem-x': 28 + 12 / PX,
+          'origem-y': 8 - 3 - 11 / PX,
+          vida: 4,
+          'vida-inicial': 4,
+        },
+      ],
+    ])
+    // A saída que pede o guardião olha se há guardião vivo; a fase de começo tem um.
+    expect(rules.globals.find((g) => g.id === CAMPAIGN_BOSS_ALIVE_GLOBAL)).toMatchObject({
+      initialValue: true,
+    })
+  })
+
+  test('o que não cabe é recusado com a fase, o lugar e o que fazer', async () => {
     const many = Array.from({ length: 17 }, (_, index) =>
       stage(index === 0 ? 'campo-1' : `campo-${index + 1}`),
     )
@@ -508,6 +576,115 @@ describe('a aventura na partida, no kernel qualificado', () => {
     const elapsed = state(room).tick - state(room).phaseStartedTick
     await room.step(((89 - (elapsed % 90) + 90) % 90) + 1)
     expect(Math.abs(heroOf(room, 3).position[0] - home)).toBeLessThan(0.05)
+  }, 120_000)
+
+  test('só os inimigos da fase da partida existem; a fase nova os tira e põe os dela no começo', async () => {
+    // Os de chão ficam presos num patamar (colunas 34 a 39, linha 5), longe do caminho até a saída.
+    const tiles = [
+      row(40),
+      row(40),
+      row(40),
+      row(40),
+      row(40),
+      `${row(34)}${row(6, '#')}`,
+      row(40),
+      row(40, '#'),
+    ]
+    const { room, layout } = await openRoom([
+      stage('campo-1', {
+        tiles,
+        nextStage: 'campo-2',
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+          { kind: 'walker', id: 'bicho', x: 36, y: 4 },
+          { kind: 'exit', id: 'saida', x: 20, y: 6 },
+        ],
+      }),
+      stage('campo-2', {
+        tiles,
+        nextStage: 'campo-1',
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+          { kind: 'flyer', id: 'voa', x: 36, y: 1 },
+          { kind: 'exit', id: 'saida', x: 20, y: 6 },
+        ],
+      }),
+    ])
+    const of = (definitionId: string) =>
+      state(room).entities.filter((e) => e.definitionId === definitionId)
+    await room.step(40)
+    const [walker] = of(CAMPAIGN_ENEMY_DEFINITIONS.walker)
+    expect(walker).toBeDefined()
+    expect(of(CAMPAIGN_ENEMY_DEFINITIONS.flyer)).toHaveLength(0)
+    // Caiu no patamar e anda: "no chão", com o pé no topo do patamar (y = 3).
+    const field = (
+      entity: { fields: readonly { fieldId: string; value: unknown }[] },
+      id: string,
+    ) => entity.fields.find((f) => f.fieldId === id)!.value
+    expect(field(walker!, 'no-chao')).toBe(true)
+    expect(walker!.position[1] - 7 / PX).toBeCloseTo(3, 9)
+    const start = layout.stages[0]!.offsetX + 36 + 7 / PX
+    expect(walker!.position[0]).not.toBe(start)
+    // Na fase 2: o terrestre saiu e o voador nasceu na origem dele.
+    await walk(room, 1, 1, () => state(room).phaseId === campaignPhaseId(1))
+    expect(of(CAMPAIGN_ENEMY_DEFINITIONS.walker)).toHaveLength(0)
+    expect(of(CAMPAIGN_ENEMY_DEFINITIONS.flyer)).toHaveLength(1)
+    // De volta à fase 1: o terrestre nasce de novo no lugar de começo, com o estado de começo.
+    await walk(room, 1, 1, () => state(room).phaseId === campaignPhaseId(0))
+    const [again] = of(CAMPAIGN_ENEMY_DEFINITIONS.walker)
+    expect(of(CAMPAIGN_ENEMY_DEFINITIONS.flyer)).toHaveLength(0)
+    expect(again!.position[0]).toBe(start)
+    expect(field(again!, 'direcao')).toBe(-1)
+  }, 120_000)
+
+  test('a pisada tira o inimigo no passo; a saída que pede o guardião empurra enquanto ele vive', async () => {
+    const tiles = [row(40), row(40), row(40), row(40), row(40), row(40), row(40), row(40, '#')]
+    const { room, layout } = await openRoom([
+      // O guardião (vida 3) está debaixo de onde os heróis nascem, no ar: eles caem nele, quicam e,
+      // quando erram, voltam ao começo e caem de novo, até ele sair.
+      stage('campo-1', {
+        tiles,
+        nextStage: 'campo-2',
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 10.5, y: 0 },
+          { kind: 'boss', id: 'chefe', x: 10, y: 7 - 22 / PX, props: { health: 3 } },
+          { kind: 'exit', id: 'saida', x: 30, y: 6, props: { requiresBoss: true } },
+        ],
+      }),
+      stage('campo-2', { tiles }),
+    ])
+    const boss = () =>
+      state(room).entities.find((e) => e.definitionId === CAMPAIGN_ENEMY_DEFINITIONS.boss)
+    const alive = () =>
+      state(room).globals.find((g) => g.fieldId === CAMPAIGN_BOSS_ALIVE_GLOBAL)!.value
+    // Os heróis 3 e 4 vão para a saída com o guardião vivo: ela os empurra para antes dela.
+    const exitLeft = 30 - 6 / PX
+    for (let tick = 0; tick < 200; tick++) {
+      for (const slot of [3, 4] as const) room.view(slot).sendInput(move(1))
+      await room.step()
+      if (!boss()) break
+      for (const slot of [3, 4] as const)
+        expect(tileX(room, layout, slot)).toBeLessThanOrEqual(exitLeft + 0.5)
+    }
+    // Os heróis 1 e 2 seguram o pulo (o quique sobe inteiro) até o guardião sair.
+    let ticks = 0
+    while (boss() && ticks < 900) {
+      for (const slot of [1, 2] as const) room.view(slot).sendInput(move(0, true))
+      for (const slot of [3, 4] as const) room.view(slot).sendInput(move(1))
+      await room.step()
+      ticks++
+    }
+    expect(boss()).toBeUndefined()
+    // Sem guardião, a saída leva todos à fase seguinte.
+    for (const slot of [1, 2] as const) room.view(slot).sendInput(move(0))
+    let moved = false
+    for (let tick = 0; tick < 30 && !moved; tick++) {
+      for (const slot of [3, 4] as const) room.view(slot).sendInput(move(1))
+      await room.step()
+      moved = state(room).phaseId === campaignPhaseId(1)
+    }
+    expect(alive()).toBe(false)
+    expect(moved).toBe(true)
   }, 120_000)
 
   test('a cabeçada no bloco de prêmio dá a moeda; o poder deixa forte, quebra o tijolo e protege dos espinhos', async () => {

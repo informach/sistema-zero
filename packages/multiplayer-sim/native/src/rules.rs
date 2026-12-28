@@ -797,7 +797,11 @@ impl Evaluator<'_> {
                                 .clone();
                             let controller =
                                 self.program.definition(&entity.definition)?.controller;
-                            ensure(controller != b::EntityDefinitionController::None)?;
+                            // O inimigo da campanha anda sozinho (`tiles2d.rs`): não tem controle.
+                            ensure(
+                                controller != b::EntityDefinitionController::None
+                                    && super::tiles2d::ActorKind::of(controller).is_none(),
+                            )?;
                             let tile = controller == b::EntityDefinitionController::TilePlatformer;
                             let axes = if tile {
                                 self.vector_values(&v.axes, c)?
