@@ -21,7 +21,7 @@ const semAssinatura = () => () => {}
  * O menu na página de agora. O servidor manda o menu dentro de um `<Suspense>`, e uma criação pode
  * abrir antes de ele chegar: a primeira leitura repete a do HTML e só depois vale a de agora.
  */
-export function useMenuDaPagina() {
+export function useMenuDaPagina(recolherGaleriaNoHtml = false) {
   const pathname = usePathname() ?? ''
   const { galleryNav, navCollapsed, noHtml } = useFocusMode()
   const chegou = useSyncExternalStore(
@@ -32,7 +32,9 @@ export function useMenuDaPagina() {
   const agora = chegou ? { galleryNav, navCollapsed } : noHtml
   return {
     pathname,
-    recolhido: agora.navCollapsed,
+    // O menu pode chegar depois da faixa da página. O primeiro render usa a faixa
+    // da própria conta tanto no servidor quanto durante a hidratação do Suspense.
+    recolhido: !chegou && noHtml.galleryNav ? recolherGaleriaNoHtml : agora.navCollapsed,
     doLadoDesde: menuDoLadoDesde(pathname, agora.galleryNav),
   }
 }

@@ -6,6 +6,7 @@ import { resolveOfferFunnel } from './coupon-link'
 import { PageOfferUnavailableError } from './page-offer'
 
 export interface ReferralLinkDeps {
+  family?: (code: string) => Promise<boolean | null>
   gateway: Pick<
     GatewayClient,
     'resolveReferralLink' | 'resolveReferralLinkForProduct' | 'getOffer' | 'getProductBySku'
@@ -104,6 +105,19 @@ export async function referralLinkRedirect(
   }
   if (!code || (offer !== null && !SLUG.test(offer))) return text('Link não encontrado.', 404)
 
+  if (deps.family && offer && ['inicio', 'familia', 'kids'].includes(offer)) {
+    if (params.target || linkKind(url) === 'gift') return text('Link não encontrado.', 404)
+    const active = await deps.family(code)
+    if (active === null)
+      return text('Não foi possível verificar a indicação. Tente novamente em instantes.', 502)
+    if (!active) return text('Este link não existe ou não está mais ativo.', 404)
+    const target = new URL(
+      offer === 'inicio' ? '/' : offer === 'familia' ? '/familia' : '/kids/familia',
+      url,
+    )
+    target.searchParams.set('indicacao', code)
+    return redirectWithOrigin(url, target, code, deps.secureCookie)
+  }
   const { status, body } =
     pages.length > 0
       ? await deps.gateway.resolveReferralLinkForProduct(
@@ -163,6 +177,10 @@ export async function referralLinkRedirect(
     target.searchParams.set('indicacao', link.code)
     if (link.couponCode) target.searchParams.set('cupom', link.couponCode)
   }
+  return redirectWithOrigin(url, target, link.code, deps.secureCookie)
+}
+
+function redirectWithOrigin(url: URL, target: URL, code: string, secureCookie: boolean) {
   for (const key of UTM_KEYS) {
     const value = url.searchParams.get(key)
     if (value && TOKEN.test(value)) target.searchParams.set(key, value)
@@ -172,7 +190,7 @@ export async function referralLinkRedirect(
     headers: {
       ...HEADERS,
       location: `${target.pathname}${target.search}`,
-      'set-cookie': originCookie({ version: 1, code: link.code, place: null }, deps.secureCookie),
+      'set-cookie': originCookie({ version: 1, code, place: null }, secureCookie),
     },
   })
 }

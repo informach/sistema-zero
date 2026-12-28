@@ -1396,6 +1396,7 @@
   @container kz-pc (width < 34rem) {
     /* No celular, o título comprido continua inteiro, em duas linhas. */
     .kz-programa__nome {
+      overflow: visible;
       line-height: 1.4;
       white-space: normal;
     }

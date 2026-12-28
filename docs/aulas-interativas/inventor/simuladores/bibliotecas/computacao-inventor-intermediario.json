@@ -1,0 +1,2148 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-inventor-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-inventor-intermediario",
+    "title": "Computação · Inventor · Intermediário",
+    "description": "Missão Órbita para 11 e 12 anos. Depure um jogo, programe buscas, explore redes, recupere arquivos e pratique segurança e convivência digital.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Missão Órbita",
+      "invitation": "Ache a falha do jogo, proteja a conta e descubra o que há por dentro da internet.",
+      "label": "Computação · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "iv.lab.0.1.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · A rota da missão",
+        "description": "Cuidar das versões de um trabalho: comparar datas e autoria, guardar sem perder, compartilhar e trabalhar sem internet.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a versão certa pelos detalhes do arquivo e manter uma cópia segura do trabalho.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Ficar com os dois\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Cabe no rover?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Quem pode mudar a rota\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre um arquivo com mais de uma versão e explique como sabe qual é a que vale."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Ficar com os dois. Este PC já tem um Diário de ontem. O de hoje está na Nuvem, com o mesmo nome. Traga o de hoje sem perder o de ontem. → Trocar o antigo apagaria o dia 13. Com os dois guardados e a data no nome, a equipe compara os dias.",
+          "Rodada 2: Cabe no rover?. A memória do rover só tem 12 MB livres. Leve para a pasta Rover o maior número de arquivos que couber. → Quatro arquivos somam 11 MB e sobra 1 MB. Compactar diminui o tamanho, mas é preciso fazer a conta antes de levar.",
+          "Rodada 3: Quem pode mudar a rota. A equipe inteira precisa ler Rota v2, mas ninguém deve mudar o caminho sem querer. Compartilhe só para leitura. → Todos leem a mesma rota e ninguém muda sem querer. Dar só a permissão necessária protege o trabalho."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Ficar com os dois",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Este PC já tem um Diário de ontem. O de hoje está na Nuvem, com o mesmo nome. Traga o de hoje sem perder o de ontem.",
+                    "hints": [
+                      "Quando dois nomes são iguais, o computador pergunta. Leia cada resposta antes de tocar."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-0",
+                      "band": "inventor",
+                      "title": "Ficar com os dois",
+                      "goal": "Este PC já tem um Diário de ontem. O de hoje está na Nuvem, com o mesmo nome. Traga o de hoje sem perder o de ontem.",
+                      "help": "Quando dois nomes são iguais, o computador pergunta. Leia cada resposta antes de tocar.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "ontem",
+                          "name": "Diário",
+                          "body": "Dia 13: andamos 4 km e achamos gelo.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 13, 18:00",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "hoje",
+                          "name": "Diário",
+                          "body": "Dia 14: andamos 7 km e a bateria caiu.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 14, 18:00",
+                            "who": "Equipe do rali"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos quilômetros a equipe andou a mais hoje?",
+                          "choices": ["3", "7", "11"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Copiar o de hoje",
+                          "app": "Arquivos",
+                          "say": "Na Nuvem, copie o Diário de hoje.",
+                          "tip": "Veja nos detalhes o dia de cada Diário.",
+                          "done": [
+                            {
+                              "key": "pegou:hoje"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Colar e ficar com os dois",
+                          "app": "Arquivos",
+                          "say": "Cole em Este PC. Quando o computador perguntar, escolha a resposta que guarda os dois.",
+                          "tip": "Uma das respostas manda o Diário antigo para a Lixeira. Não é o que a equipe quer.",
+                          "done": [
+                            {
+                              "key": "em:hoje:pc"
+                            },
+                            {
+                              "key": "em:ontem:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dar nomes diferentes",
+                          "app": "Arquivos",
+                          "say": "Mude o nome do antigo para Diário do dia 13.",
+                          "tip": "Os detalhes mostram qual dos dois é o do dia 13.",
+                          "done": [
+                            {
+                              "key": "em:hoje:pc"
+                            },
+                            {
+                              "key": "nome:ontem",
+                              "is": "Diário do dia 13"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Os dois estão guardados. Abra os diários, compare e responda embaixo.",
+                          "tip": "Leia quantos quilômetros está em cada um.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-0",
+                      "rules": [
+                        {
+                          "key": "em:hoje:pc",
+                          "accept": ["sim"],
+                          "hint": "O Diário de hoje ainda não está em Este PC."
+                        },
+                        {
+                          "key": "em:ontem:pc",
+                          "accept": ["sim"],
+                          "hint": "O Diário de ontem saiu do lugar. Volte a ação e escolha ficar com os dois."
+                        },
+                        {
+                          "key": "nome:ontem",
+                          "accept": ["Diário do dia 13"],
+                          "hint": "O antigo ainda precisa do nome Diário do dia 13."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3"],
+                          "hint": "Um diário diz 4 km e o outro, 7 km. A pergunta quer a diferença.",
+                          "when": [
+                            {
+                              "is": "7",
+                              "say": "Sete é tudo o que a equipe andou hoje. Quanto passou do dia 13?"
+                            },
+                            {
+                              "is": "11",
+                              "say": "Onze é a soma dos dois dias. A pergunta quer quanto a mais."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["copiar", "hoje"],
+                        ["colar", "pc"],
+                        ["renomear:ontem", "Diário do dia 13"],
+                        ["abrir", "novo-1"],
+                        ["campo:fim", "3"]
+                      ],
+                      "explanation": "Trocar o antigo apagaria o dia 13. Com os dois guardados e a data no nome, a equipe compara os dias."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Cabe no rover?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A memória do rover só tem 12 MB livres. Leve para a pasta Rover o maior número de arquivos que couber.",
+                    "hints": [
+                      "Olhe o tamanho de cada arquivo antes de escolher. Os maiores ocupam o lugar de vários pequenos."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-1",
+                      "band": "inventor",
+                      "title": "Cabe no rover?",
+                      "goal": "A memória do rover só tem 12 MB livres. Leve para a pasta Rover o maior número de arquivos que couber.",
+                      "help": "Olhe o tamanho de cada arquivo antes de escolher. Os maiores ocupam o lugar de vários pequenos.",
+                      "apps": ["Arquivos", "Calculadora", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "rover",
+                          "name": "Rover",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "note": "12 MB livres"
+                        },
+                        {
+                          "id": "rota",
+                          "name": "Rota",
+                          "body": "Base, cratera, lado norte, base.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 MB",
+                            "when": "dia 14, 8:10",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "sinais",
+                          "name": "Sinais de rádio",
+                          "body": "Um bipe longo e dois curtos.",
+                          "folder": "pc",
+                          "kind": "som",
+                          "info": {
+                            "size": "5 MB",
+                            "when": "dia 13, 9:00",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "fotos",
+                          "name": "Fotos da cratera",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "cratera",
+                          "info": {
+                            "size": "9 MB",
+                            "when": "dia 12, 9:00",
+                            "who": "Equipe de solo"
+                          }
+                        },
+                        {
+                          "id": "lista",
+                          "name": "Lista de peças",
+                          "body": "Quatro rodas, uma antena e duas baterias.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 MB",
+                            "when": "dia 13, 11:00",
+                            "who": "Equipe do rali"
+                          }
+                        },
+                        {
+                          "id": "medidas",
+                          "name": "Medidas do solo",
+                          "body": "Norte 85 g. Sul 30 g.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "3 MB",
+                            "when": "dia 14, 7:00",
+                            "who": "Equipe de solo"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Compactadas, as fotos passam de 9 MB para 3 MB. Agora elas cabem também?",
+                          "choices": [
+                            "Não, só sobra 1 MB",
+                            "Sim, sobram 3 MB",
+                            "Sim, compactar apaga as outras"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Levar o que cabe",
+                          "app": "Arquivos",
+                          "say": "Veja o tamanho de cada um e copie para a pasta Rover os que cabem juntos em 12 MB.",
+                          "tip": "Use Escolher vários para levar todos de uma vez. Some os tamanhos antes.",
+                          "done": [
+                            {
+                              "key": "em:rota:rover"
+                            },
+                            {
+                              "key": "em:sinais:rover"
+                            },
+                            {
+                              "key": "em:lista:rover"
+                            },
+                            {
+                              "key": "em:medidas:rover"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Some o que ficou na pasta. As fotos ficaram de fora: responda embaixo.",
+                          "tip": "Na pasta há arquivos de 2, 5, 1 e 3 MB.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-1",
+                      "rules": [
+                        {
+                          "key": "em:fotos:rover",
+                          "accept": ["nao"],
+                          "hint": "Com as fotos, só sobram 3 MB. Tire as fotos e veja quantos arquivos cabem no lugar."
+                        },
+                        {
+                          "key": "em:rota:rover",
+                          "accept": ["sim"],
+                          "hint": "Ainda cabe mais um arquivo. Rota tem só 2 MB."
+                        },
+                        {
+                          "key": "em:sinais:rover",
+                          "accept": ["sim"],
+                          "hint": "Ainda cabe mais um arquivo. Some os tamanhos da pasta."
+                        },
+                        {
+                          "key": "em:lista:rover",
+                          "accept": ["sim"],
+                          "hint": "Ainda cabe mais um arquivo. Lista de peças tem só 1 MB."
+                        },
+                        {
+                          "key": "em:medidas:rover",
+                          "accept": ["sim"],
+                          "hint": "Ainda cabe mais um arquivo. Some os tamanhos da pasta."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não, só sobra 1 MB"],
+                          "hint": "Some 2, 5, 1 e 3. Quanto falta para 12?",
+                          "when": [
+                            {
+                              "is": "Sim, sobram 3 MB",
+                              "say": "Some de novo os quatro que já estão na pasta: 2, 5, 1 e 3."
+                            },
+                            {
+                              "is": "Sim, compactar apaga as outras",
+                              "say": "Compactar só diminui o arquivo escolhido. Os outros continuam do mesmo tamanho."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["copiar", "rota,sinais,lista,medidas"],
+                        ["colar", "rover"],
+                        ["campo:fim", "Não, só sobra 1 MB"]
+                      ],
+                      "explanation": "Quatro arquivos somam 11 MB e sobra 1 MB. Compactar diminui o tamanho, mas é preciso fazer a conta antes de levar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quem pode mudar a rota",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe inteira precisa ler Rota v2, mas ninguém deve mudar o caminho sem querer. Compartilhe só para leitura.",
+                    "hints": [
+                      "Ler e mudar são coisas diferentes. Dê só a permissão de que a pessoa precisa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-2",
+                      "band": "inventor",
+                      "title": "Quem pode mudar a rota",
+                      "goal": "A equipe inteira precisa ler Rota v2, mas ninguém deve mudar o caminho sem querer. Compartilhe só para leitura.",
+                      "help": "Ler e mudar são coisas diferentes. Dê só a permissão de que a pessoa precisa.",
+                      "apps": ["Arquivos", "Texto"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "v2",
+                          "name": "Rota v2",
+                          "body": "Base, cratera, lado norte, base.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 14, 8:10",
+                            "who": "Você"
+                          }
+                        },
+                        {
+                          "id": "ideias",
+                          "name": "Ideias para amanhã",
+                          "body": "Voltar ao lado norte com mais bateria.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 14, 9:00",
+                            "who": "Você"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E se a equipe pudesse mudar o arquivo?",
+                          "choices": [
+                            "Uma mudança sem querer valeria para todos",
+                            "A rota sairia da Nuvem",
+                            "O arquivo ficaria maior"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Compartilhar a rota",
+                          "app": "Arquivos",
+                          "say": "Na Nuvem, escolha Rota v2 e toque em Compartilhar. A equipe só lê.",
+                          "tip": "O computador pergunta quem pode abrir. Leia as três respostas.",
+                          "done": [
+                            {
+                              "key": "acesso:v2",
+                              "is": "Leitura"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A equipe já consegue abrir a rota. Pense no que aconteceria com outra permissão.",
+                          "tip": "Imagine alguém apagando uma parada sem perceber.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-2",
+                      "rules": [
+                        {
+                          "key": "acesso:v2",
+                          "accept": ["Leitura"],
+                          "hint": "Rota v2 ainda não está compartilhada só para leitura.",
+                          "when": [
+                            {
+                              "is": "Edição",
+                              "say": "Assim qualquer pessoa da equipe muda a rota. O pedido é que ela só leia."
+                            },
+                            {
+                              "is": "Só eu",
+                              "say": "Assim ninguém da equipe abre a rota. Ela precisa ler."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Uma mudança sem querer valeria para todos"],
+                          "hint": "O arquivo da Nuvem é um só, e todos abrem o mesmo.",
+                          "when": [
+                            {
+                              "is": "A rota sairia da Nuvem",
+                              "say": "Compartilhar não muda o lugar do arquivo. Muda o que cada um pode fazer."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["acesso:v2", "Leitura"],
+                        ["campo:fim", "Uma mudança sem querer valeria para todos"]
+                      ],
+                      "explanation": "Todos leem a mesma rota e ninguém muda sem querer. Dar só a permissão necessária protege o trabalho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "A rota da missão",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a versão certa pelos detalhes do arquivo e manter uma cópia segura do trabalho.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "iv.lab.0.1.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "iv.lab.0.1.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Notícias da cratera",
+        "description": "Pesquisar e comparar fontes, reconhecer anúncio e golpe, e enviar só o que pode ser enviado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir quem escreveu, quando e como sabe, e proteger senhas e dados de outras pessoas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Quanto gelo há?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A mensagem estranha\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Guardar a fonte\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Diante de uma mensagem com pressa, pergunte: quem mandou, o que ela pede e onde dá para conferir?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Quanto gelo há?. A equipe precisa da espessura do gelo no lado norte. Pesquise e cite as duas medidas feitas com instrumento. → A broca e a sonda mediram 30 cm, cada uma do seu jeito. Quando caminhos diferentes chegam ao mesmo lugar, a confiança aumenta.",
+          "Rodada 2: A mensagem estranha. Chegou um aviso pedindo a senha de quem quer continuar no rali. Descubra se é verdade com duas páginas da organização. → Pressa, prêmio e pedido de senha são sinais de golpe. Confira no endereço oficial, não responda e avise.",
+          "Rodada 3: Guardar a fonte. Lá na cratera não há internet. Ache o dia do nascer do Sol, baixe a página para Este PC e guarde na pasta Fontes. → Do dia 14 ao dia 18 são 4 dias. Baixar a página, com o título e a data, deixa a fonte à mão mesmo sem internet."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quanto gelo há?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe precisa da espessura do gelo no lado norte. Pesquise e cite as duas medidas feitas com instrumento.",
+                    "hints": [
+                      "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-0",
+                      "band": "inventor",
+                      "title": "Quanto gelo há?",
+                      "goal": "A equipe precisa da espessura do gelo no lado norte. Pesquise e cite as duas medidas feitas com instrumento.",
+                      "help": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "mural",
+                          "title": "Dizem que há 2 metros de gelo",
+                          "author": "Mural do acampamento",
+                          "date": "Dia 14",
+                          "body": "Ouvi de uma pessoa que ouviu de outra.",
+                          "source": "mural",
+                          "tags": "gelo norte espessura metros",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Ouviu dizer"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "broca",
+                          "title": "Furo no gelo do norte",
+                          "author": "Equipe de solo",
+                          "date": "Dia 14",
+                          "body": "A broca passou por 30 cm de gelo e chegou à rocha.",
+                          "source": "solo",
+                          "tags": "gelo norte espessura broca furo",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Broca, 4 furos"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sonda",
+                          "title": "Sonda mede o gelo por cima",
+                          "author": "Central do rali",
+                          "date": "Dia 14",
+                          "body": "O eco da sonda mostra 30 cm de gelo no lado norte.",
+                          "source": "central",
+                          "tags": "gelo norte espessura sonda eco",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Eco da sonda"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sul",
+                          "title": "Gelo no lado sul",
+                          "author": "Equipe do sul",
+                          "date": "Dia 14",
+                          "body": "A broca passou por 12 cm de gelo no lado sul.",
+                          "source": "sul",
+                          "tags": "gelo sul lado norte espessura broca",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Broca, 4 furos"
+                            }
+                          ]
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que duas medidas valem mais que uma?",
+                          "choices": [
+                            "Instrumentos diferentes deram o mesmo resultado",
+                            "Duas páginas ocupam mais espaço",
+                            "A segunda copiou a primeira"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise gelo lado norte espessura.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as páginas e cite duas medidas do lado norte, feitas com instrumento.",
+                          "tip": "Confira duas coisas: o lugar da medida e a linha “Como sabe?”.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Uma equipe furou o gelo. A outra usou o eco.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["broca,sonda"],
+                          "hint": "Cite as duas medidas do lado norte: uma da broca e uma da sonda.",
+                          "when": [
+                            {
+                              "is": "mural",
+                              "say": "O mural repete o que alguém ouviu. Ninguém mediu nada."
+                            },
+                            {
+                              "is": "broca,mural",
+                              "say": "O mural repete o que alguém ouviu. Ninguém mediu nada."
+                            },
+                            {
+                              "is": "mural,sonda",
+                              "say": "O mural repete o que alguém ouviu. Ninguém mediu nada."
+                            },
+                            {
+                              "is": "mural,sul",
+                              "say": "O mural repete o que alguém ouviu. Ninguém mediu nada."
+                            },
+                            {
+                              "is": "sul",
+                              "say": "A medida é boa, mas é do lado sul. O pedido é sobre o norte."
+                            },
+                            {
+                              "is": "broca,sul",
+                              "say": "A medida é boa, mas é do lado sul. O pedido é sobre o norte."
+                            },
+                            {
+                              "is": "sonda,sul",
+                              "say": "A medida é boa, mas é do lado sul. O pedido é sobre o norte."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Instrumentos diferentes deram o mesmo resultado"],
+                          "hint": "Uma equipe furou o gelo. A outra usou o eco.",
+                          "when": [
+                            {
+                              "is": "A segunda copiou a primeira",
+                              "say": "Se fosse cópia, não ajudaria. Veja como cada uma mediu."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "gelo lado norte espessura"],
+                        ["pagina", "broca"],
+                        ["citar", "broca"],
+                        ["pagina", "sonda"],
+                        ["citar", "sonda"],
+                        ["campo:fim", "Instrumentos diferentes deram o mesmo resultado"]
+                      ],
+                      "explanation": "A broca e a sonda mediram 30 cm, cada uma do seu jeito. Quando caminhos diferentes chegam ao mesmo lugar, a confiança aumenta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A mensagem estranha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Chegou um aviso pedindo a senha de quem quer continuar no rali. Descubra se é verdade com duas páginas da organização.",
+                    "hints": [
+                      "Quem tem pressa e pede senha quer que você não pense. Pare e confira em outro lugar."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-1",
+                      "band": "inventor",
+                      "title": "A mensagem estranha",
+                      "goal": "Chegou um aviso pedindo a senha de quem quer continuar no rali. Descubra se é verdade com duas páginas da organização.",
+                      "help": "Quem tem pressa e pede senha quer que você não pense. Pare e confira em outro lugar.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "golpe",
+                          "title": "Urgente: envie a sua senha para continuar no rali",
+                          "author": "Suporte do rali premiado",
+                          "date": "Dia 14",
+                          "body": "Você tem 10 minutos. Escreva a senha aqui ou perde a vaga.",
+                          "source": "premio",
+                          "tags": "aviso senha rali vaga urgente",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não assina"
+                            },
+                            {
+                              "label": "Endereço",
+                              "value": "rali-premio"
+                            }
+                          ],
+                          "kind": "encaminhada"
+                        },
+                        {
+                          "id": "central",
+                          "title": "Aviso: mensagens falsas sobre o rali",
+                          "author": "Central do rali",
+                          "date": "Dia 14",
+                          "body": "Recebemos relatos de mensagens que pedem senha. Não fomos nós.",
+                          "source": "central",
+                          "tags": "aviso senha rali falsas mensagens",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Relatos das equipes"
+                            },
+                            {
+                              "label": "Endereço",
+                              "value": "central-do-rali"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "regras",
+                          "title": "Regras de segurança do rali",
+                          "author": "Equipe de segurança",
+                          "date": "Dia 1",
+                          "body": "Nenhuma equipe pede a sua senha, por nenhum motivo.",
+                          "source": "regras",
+                          "tags": "aviso senha rali seguranca regras",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 1"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Regra oficial"
+                            },
+                            {
+                              "label": "Endereço",
+                              "value": "central-do-rali"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "forum",
+                          "title": "Eu mandei a senha e agora?",
+                          "author": "Pergunta de visitante",
+                          "date": "Dia 14",
+                          "body": "Achei que era a Central. O que eu faço?",
+                          "source": "forum",
+                          "tags": "aviso senha rali mandei",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Aconteceu com a pessoa"
+                            },
+                            {
+                              "label": "Endereço",
+                              "value": "forum-lunar"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que fazer com a mensagem?",
+                          "choices": [
+                            "Não responder e avisar a Central",
+                            "Mandar a senha antes dos 10 minutos",
+                            "Mandar uma senha errada para testar"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise aviso senha do rali.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as páginas e cite as duas da organização do rali.",
+                          "tip": "Compare a linha “Endereço” de cada página.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Junte o que as duas páginas dizem e decida o que fazer.",
+                          "tip": "O que a regra diz sobre pedidos de senha?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["central,regras"],
+                          "hint": "Cite as duas páginas do endereço central-do-rali.",
+                          "when": [
+                            {
+                              "is": "golpe",
+                              "say": "Essa é a própria mensagem suspeita. O endereço dela é outro, e ela pede a senha."
+                            },
+                            {
+                              "is": "central,golpe",
+                              "say": "Essa é a própria mensagem suspeita. O endereço dela é outro, e ela pede a senha."
+                            },
+                            {
+                              "is": "golpe,regras",
+                              "say": "Essa é a própria mensagem suspeita. O endereço dela é outro, e ela pede a senha."
+                            },
+                            {
+                              "is": "forum,golpe",
+                              "say": "Essa é a própria mensagem suspeita. O endereço dela é outro, e ela pede a senha."
+                            },
+                            {
+                              "is": "forum",
+                              "say": "É a história de quem caiu no golpe. Procure o que a organização diz."
+                            },
+                            {
+                              "is": "central,forum",
+                              "say": "É a história de quem caiu no golpe. Procure o que a organização diz."
+                            },
+                            {
+                              "is": "forum,regras",
+                              "say": "É a história de quem caiu no golpe. Procure o que a organização diz."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não responder e avisar a Central"],
+                          "hint": "O que a regra diz sobre pedidos de senha?",
+                          "when": [
+                            {
+                              "is": "Mandar a senha antes dos 10 minutos",
+                              "say": "A pressa é a armadilha. A regra diz que ninguém pede a sua senha."
+                            },
+                            {
+                              "is": "Mandar uma senha errada para testar",
+                              "say": "Responder mostra que a sua conta existe. O caminho é não responder e avisar."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "aviso senha do rali"],
+                        ["pagina", "central"],
+                        ["citar", "central"],
+                        ["pagina", "regras"],
+                        ["citar", "regras"],
+                        ["campo:fim", "Não responder e avisar a Central"]
+                      ],
+                      "explanation": "Pressa, prêmio e pedido de senha são sinais de golpe. Confira no endereço oficial, não responda e avise."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Guardar a fonte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Lá na cratera não há internet. Ache o dia do nascer do Sol, baixe a página para Este PC e guarde na pasta Fontes.",
+                    "hints": [
+                      "Página aberta no Navegador some sem internet. A que você baixou, não."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-2",
+                      "band": "inventor",
+                      "title": "Guardar a fonte",
+                      "goal": "Lá na cratera não há internet. Ache o dia do nascer do Sol, baixe a página para Este PC e guarde na pasta Fontes.",
+                      "help": "Página aberta no Navegador some sem internet. A que você baixou, não.",
+                      "apps": ["Navegador", "Arquivos", "Ajustes", "Texto"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "fontes",
+                          "name": "Fontes",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "note": "vazia"
+                        }
+                      ],
+                      "pages": [
+                        {
+                          "id": "sol",
+                          "title": "Nascer do Sol na cratera",
+                          "author": "Observatório da base",
+                          "date": "Dia 14",
+                          "body": "O Sol volta ao lado norte no dia 18, às 6 horas.",
+                          "source": "observatorio",
+                          "tags": "nascer do sol cratera norte horario tabela",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Cálculo da órbita"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "poesia",
+                          "title": "Poema ao nascer do Sol",
+                          "author": "Clube de leitura",
+                          "date": "Dia 3",
+                          "body": "O Sol chega devagar e pinta a cratera de ouro.",
+                          "source": "leitura",
+                          "tags": "nascer do sol cratera poema",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 3"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Imaginou"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "oculos",
+                          "title": "Óculos para o nascer do Sol",
+                          "author": "Loja lunar",
+                          "date": "Dia 14",
+                          "body": "Proteja os olhos na cratera. Leve dois.",
+                          "source": "loja",
+                          "tags": "nascer do sol cratera oculos",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Hoje é dia 14. Daqui a quantos dias o Sol volta ao lado norte?",
+                          "choices": ["4", "6", "18"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a página",
+                          "app": "Navegador",
+                          "say": "Pesquise o nascer do Sol na cratera e abra a página que traz o dia e a hora.",
+                          "tip": "Três páginas usam as mesmas palavras. Só uma responde quando.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            },
+                            {
+                              "key": "viu:sol"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Baixar para Este PC",
+                          "app": "Navegador",
+                          "say": "Com a página aberta, toque em Baixar para Este PC.",
+                          "tip": "O botão fica ao lado do texto da página.",
+                          "done": [
+                            {
+                              "key": "baixou:sol"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Guardar na pasta",
+                          "app": "Arquivos",
+                          "say": "Em Arquivos, leve a página baixada para a pasta Fontes.",
+                          "tip": "Ela está em Este PC, com o título da página. Use Recortar e colar.",
+                          "done": [
+                            {
+                              "key": "tem:nascer-do-sol-na-cratera:fontes"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Abrir sem internet",
+                          "app": "Ajustes",
+                          "say": "Desligue a internet em Ajustes e abra a página guardada.",
+                          "tip": "Se ela abrir agora, abre na cratera também.",
+                          "done": [
+                            {
+                              "key": "net",
+                              "is": "off"
+                            },
+                            {
+                              "key": "semRede:novo-1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A fonte está com você, mesmo sem sinal. Responda embaixo.",
+                          "tip": "Leia o dia que está escrito na página baixada.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-2",
+                      "rules": [
+                        {
+                          "key": "baixou:sol",
+                          "accept": ["sim"],
+                          "hint": "A página com o dia e a hora ainda não foi baixada para Este PC."
+                        },
+                        {
+                          "key": "tem:nascer-do-sol-na-cratera:fontes",
+                          "accept": ["sim"],
+                          "hint": "A página baixada ainda não está na pasta Fontes."
+                        },
+                        {
+                          "key": "semRede:novo-1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir a página guardada com a internet desligada."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["4"],
+                          "hint": "A página diz o dia em que ele volta. Conte a partir de hoje.",
+                          "when": [
+                            {
+                              "is": "6",
+                              "say": "Seis é a hora em que ele nasce. Procure o dia."
+                            },
+                            {
+                              "is": "18",
+                              "say": "Dezoito é o dia do mês. Quantos dias faltam do 14 até ele?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "nascer do sol cratera"],
+                        ["pagina", "sol"],
+                        ["baixar", "sol"],
+                        ["recortar", "novo-1"],
+                        ["colar", "fontes"],
+                        ["net", "off"],
+                        ["abrir", "novo-1"],
+                        ["campo:fim", "4"]
+                      ],
+                      "explanation": "Do dia 14 ao dia 18 são 4 dias. Baixar a página, com o título e a data, deixa a fonte à mão mesmo sem internet."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Notícias da cratera",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Conferir quem escreveu, quando e como sabe, e proteger senhas e dados de outras pessoas.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "iv.lab.0.1.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "iv.lab.0.1.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O diário do rali",
+        "description": "Documentar um trabalho: desenhar, escrever, organizar dados, apresentar e entregar a versão pronta.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Contar o que foi feito e como se sabe, com a ferramenta certa para cada parte do trabalho.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Gramas por lugar\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Problema, teste e resultado\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A antena nova\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolham algo que deu errado em um projeto e contem em três partes: o que houve, por que e o que mudar."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Gramas por lugar. A equipe recolheu amostras em quatro lugares. Passe as fichas para a planilha, ordene e compare o Norte com o Sul. → Norte rendeu 85 gramas e Sul, 30: 55 a mais. Em ordem, o maior e o menor aparecem na hora.",
+          "Rodada 2: Problema, teste e resultado. A roda lisa atolava na poeira. A equipe testou uma com sulcos, e deu certo. Conte essa história em três slides. → Problema, teste e resultado, nessa ordem. Quem mudou uma coisa só sabe dizer o que funcionou.",
+          "Rodada 3: A antena nova. O rover ganhou uma antena, e a imagem do diário ficou velha. Abra o projeto, desenhe a antena com outra cor e exporte de novo. → O projeto mudou, e a imagem antiga não. Toda vez que o desenho muda, é preciso exportar outra vez."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Gramas por lugar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe recolheu amostras em quatro lugares. Passe as fichas para a planilha, ordene e compare o Norte com o Sul.",
+                    "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-0",
+                      "band": "inventor",
+                      "title": "Gramas por lugar",
+                      "goal": "A equipe recolheu amostras em quatro lugares. Passe as fichas para a planilha, ordene e compare o Norte com o Sul.",
+                      "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Norte rendeu quantos gramas a mais que Sul?",
+                          "choices": ["45", "55", "115"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ordenar",
+                          "app": "Planilha",
+                          "say": "Toque em Maior primeiro para ordenar a tabela.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "ordem:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "ordem:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Ache as duas linhas na tabela. A pergunta quer a diferença.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Gramas por lugar",
+                        "colunas": ["Lugar", "Gramas"],
+                        "linhas": [
+                          {
+                            "nome": "Leste",
+                            "valores": [45]
+                          },
+                          {
+                            "nome": "Norte",
+                            "valores": [85]
+                          },
+                          {
+                            "nome": "Sul",
+                            "valores": [30]
+                          },
+                          {
+                            "nome": "Cratera",
+                            "valores": [60]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 1,
+                        "comandos": ["ordem", "grafico", "soma"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-0",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["45"],
+                          "hint": "Confira a linha Leste: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["85"],
+                          "hint": "Confira a linha Norte: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["30"],
+                          "hint": "Confira a linha Sul: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:3",
+                          "accept": ["60"],
+                          "hint": "Confira a linha Cratera: o número não é o da ficha."
+                        },
+                        {
+                          "key": "ordem:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta ordenar com Maior primeiro."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["55"],
+                          "hint": "Ache as duas linhas na tabela. A pergunta quer a diferença.",
+                          "when": [
+                            {
+                              "is": "45",
+                              "say": "Quarenta e cinco é o que o Leste rendeu. Compare Norte e Sul."
+                            },
+                            {
+                              "is": "115",
+                              "say": "Cento e quinze é a soma dos dois. A pergunta quer quanto a mais."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "45"],
+                        ["cel:1", "85"],
+                        ["cel:2", "30"],
+                        ["cel:3", "60"],
+                        ["ordem", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "55"]
+                      ],
+                      "explanation": "Norte rendeu 85 gramas e Sul, 30: 55 a mais. Em ordem, o maior e o menor aparecem na hora."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Problema, teste e resultado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A roda lisa atolava na poeira. A equipe testou uma com sulcos, e deu certo. Conte essa história em três slides.",
+                    "hints": ["Uma ideia por slide. Salve antes de apresentar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-1",
+                      "band": "inventor",
+                      "title": "Problema, teste e resultado",
+                      "goal": "A roda lisa atolava na poeira. A equipe testou uma com sulcos, e deu certo. Conte essa história em três slides.",
+                      "help": "Uma ideia por slide. Salve antes de apresentar.",
+                      "apps": ["Slides", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E se a equipe trocasse a roda e o motor de uma vez?",
+                          "choices": [
+                            "Não daria para saber o que resolveu",
+                            "O teste seria mais rápido e melhor",
+                            "O resultado seria sempre igual"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No slide 1, conte o que acontecia com a roda lisa.",
+                          "tip": "Diga o que dava errado e onde.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No slide 2, conte o que a equipe mudou e testou.",
+                          "tip": "Mude uma coisa só de cada vez: aqui, foi a roda.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 3",
+                          "app": "Slides",
+                          "say": "No slide 3, conte o que aconteceu depois da mudança.",
+                          "tip": "Compare com o problema do slide 1.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            },
+                            {
+                              "key": "slide:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Pense em quem assiste e responda embaixo.",
+                          "tip": "Se o rover andasse bem, de quem seria o mérito?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O problema", "O teste", "O resultado"],
+                        "art": ["rover"],
+                        "name": "A roda do rover"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-1",
+                      "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não daria para saber o que resolveu"],
+                          "hint": "Se o rover andasse bem, de quem seria o mérito?",
+                          "when": [
+                            {
+                              "is": "O teste seria mais rápido e melhor",
+                              "say": "Mais rápido, sim. Mas quem resolveu: a roda ou o motor?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Slides",
+                          "A roda lisa atolava na poeira.~Trocamos por uma roda com sulcos e demos 20 voltas.~O rover não atolou nenhuma vez."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|A roda do rover|A roda lisa atolava na poeira.~Trocamos por uma roda com sulcos e demos 20 voltas.~O rover não atolou nenhuma vez."
+                        ],
+                        [
+                          "apresentar",
+                          "A roda lisa atolava na poeira.~Trocamos por uma roda com sulcos e demos 20 voltas.~O rover não atolou nenhuma vez."
+                        ],
+                        ["campo:fim", "Não daria para saber o que resolveu"]
+                      ],
+                      "explanation": "Problema, teste e resultado, nessa ordem. Quem mudou uma coisa só sabe dizer o que funcionou."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A antena nova",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O rover ganhou uma antena, e a imagem do diário ficou velha. Abra o projeto, desenhe a antena com outra cor e exporte de novo.",
+                    "hints": [
+                      "Quem aceita mudança é o projeto. A imagem antiga continua como estava."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-2",
+                      "band": "inventor",
+                      "title": "A antena nova",
+                      "goal": "O rover ganhou uma antena, e a imagem do diário ficou velha. Abra o projeto, desenhe a antena com outra cor e exporte de novo.",
+                      "help": "Quem aceita mudança é o projeto. A imagem antiga continua como estava.",
+                      "apps": ["Arquivos", "Desenho", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "projeto",
+                          "name": "Rover",
+                          "body": "0000000000000000002222000222222002222220011001100110011000000000",
+                          "folder": "pc",
+                          "kind": "projeto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 14, 9:00",
+                            "who": "Você"
+                          }
+                        },
+                        {
+                          "id": "imagem",
+                          "name": "Rover.png",
+                          "body": "0000000000000000002222000222222002222220011001100110011000000000",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "info": {
+                            "size": "1 página",
+                            "when": "dia 14, 9:05",
+                            "who": "Você"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que aconteceu com a imagem antiga quando o projeto mudou?",
+                          "choices": [
+                            "Nada, ela é uma cópia parada",
+                            "Ganhou a antena sozinha",
+                            "Foi para a Lixeira"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir o projeto",
+                          "app": "Arquivos",
+                          "say": "Em Arquivos, abra o projeto Rover.",
+                          "tip": "Há dois arquivos do rover. Um deles abre no Desenho.",
+                          "done": [
+                            {
+                              "key": "abriu:projeto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Desenhar a antena",
+                          "app": "Desenho",
+                          "say": "Desenhe a antena em cima do corpo. Use azul ou laranja.",
+                          "tip": "O corpo é claro e as rodas são escuras. A cor nova faz a antena aparecer.",
+                          "done": [
+                            {
+                              "key": "abriu:projeto"
+                            },
+                            {
+                              "key": "cores",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e exportar",
+                          "app": "Desenho",
+                          "say": "Salve o projeto e depois exporte a imagem nova.",
+                          "tip": "Primeiro Salvar o projeto. Depois, Exportar imagem.",
+                          "done": [
+                            {
+                              "key": "cores",
+                              "is": "3"
+                            },
+                            {
+                              "key": "exportou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Este PC tem duas imagens agora. Pense na antiga e responda embaixo.",
+                          "tip": "Abra as duas imagens e compare.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["escuro", "claro", "azul", "laranja"],
+                        "size": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-2",
+                      "rules": [
+                        {
+                          "key": "abriu:projeto",
+                          "accept": ["sim"],
+                          "hint": "Abra o projeto Rover. É ele que aceita mudança."
+                        },
+                        {
+                          "key": "cores",
+                          "accept": ["3", "4"],
+                          "hint": "A antena ainda não aparece. Desenhe com uma cor que o rover não tem: azul ou laranja."
+                        },
+                        {
+                          "key": "exportou",
+                          "accept": ["sim"],
+                          "hint": "Salve o projeto com a antena e exporte a imagem de novo."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Nada, ela é uma cópia parada"],
+                          "hint": "A imagem mostra o desenho de quando foi exportada.",
+                          "when": [
+                            {
+                              "is": "Ganhou a antena sozinha",
+                              "say": "Se fosse assim, não seria preciso exportar de novo."
+                            },
+                            {
+                              "is": "Foi para a Lixeira",
+                              "say": "Procure em Este PC: ela só sai de lá se alguém excluir."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "projeto"],
+                        [
+                          "rascunho:Desenho",
+                          "0000000000033000002222000222222002222220011001100110011000000000"
+                        ],
+                        [
+                          "salvar:pc",
+                          "projeto|Rover|0000000000033000002222000222222002222220011001100110011000000000"
+                        ],
+                        [
+                          "salvar:pc",
+                          "imagem|Rover.png|0000000000033000002222000222222002222220011001100110011000000000"
+                        ],
+                        ["campo:fim", "Nada, ela é uma cópia parada"]
+                      ],
+                      "explanation": "O projeto mudou, e a imagem antiga não. Toda vez que o desenho muda, é preciso exportar outra vez."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "iv:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.0.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "O diário do rali",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Contar o que foi feito e como se sabe, com a ferramenta certa para cada parte do trabalho.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "iv.lab.0.1.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

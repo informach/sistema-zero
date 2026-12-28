@@ -9,7 +9,7 @@ interface Props {
   price: string
 }
 const { price } = Astro.props
-const links = commercialLinks(Astro.url, 'helena')
+const links = commercialLinks(Astro.url, 'helena', Astro.request)
 ---
 
 <CommercialLayout page="helena" title="Transformando o vilão em aliado | Sistema Zero Família" css={css}>

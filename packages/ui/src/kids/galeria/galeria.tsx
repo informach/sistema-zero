@@ -1,6 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { creatorToolIsOriginalForBand } from '@sistemazero/core/creator-tools/band-visual'
 import { clsx } from 'clsx'
 import {
   Archive,
@@ -15,13 +16,13 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import { type MouseEvent, type ReactNode, useEffect, useId, useRef } from 'react'
+import { type MouseEvent, type ReactNode, useContext, useEffect, useId, useRef } from 'react'
 import { AvisoCurto, AvisoDeFalha, Espera, Lembrete, Recado } from '../avisos'
 import { Placa } from '../biblioteca'
 import { Botao } from '../botao'
 import { CartaoDeCriacao, Grade } from '../cartao'
 import { Comeco, ContinuarCriacao } from '../comeco'
-import { ZappyDaCasa } from '../contexto'
+import { ApoiosDaGaleriaContexto, ZappyDaCasa } from '../contexto'
 import { Destaque } from '../destaque'
 import { Balao } from '../fala'
 import { FiguraDaFerramenta } from '../figura-da-ferramenta'
@@ -163,6 +164,11 @@ export function AltoDaGaleria({
   }, [focar])
   const { nome, cor, icone } = ASSUNTO[ferramenta]
   const dito = titulo ?? frasesDaGaleria(ferramenta).titulo
+  const apoiosDoPerfil = useContext(ApoiosDaGaleriaContexto)
+  const original = creatorToolIsOriginalForBand(
+    ferramenta === 'estudio' ? 'studio' : ferramenta,
+    faixa,
+  )
   return (
     <header ref={ref} tabIndex={focar ? -1 : undefined} className="kz-galeria__alto">
       <div className="kz-linha">
@@ -177,12 +183,12 @@ export function AltoDaGaleria({
             icone={icone}
           />
         )}
-        <Dizer frases={[!daCrianca && dito, ...frases]} />
+        <Dizer compacto={faixa !== 'faisca'} frases={[!daCrianca && dito, ...frases]} />
       </div>
       <div className="kz-galeria__lado">
         {acoes}
         {guardado}
-        {apoios}
+        {original ? (apoiosDoPerfil ?? apoios) : apoios}
       </div>
     </header>
   )

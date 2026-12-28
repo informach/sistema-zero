@@ -169,7 +169,11 @@ describe('a agenda das oficinas', () => {
       expect(linha('Encontro cancelado').queryAllByRole('link').length).toBe(0)
       expect(linha('Encontro gravado').getByRole('link').textContent).toContain('Ver de novo')
       expect(linha('Encontro gravado').getByText(/Dá para rever até /) !== null).toBe(true)
-      expect(linha('Encontro sem-video').getByText('A gravação está chegando') !== null).toBe(true)
+      const semVideo = linha('Encontro sem-video')
+      expect(semVideo.getByText('Sem gravação publicada')).toBeTruthy()
+      expect(semVideo.getByText(/Dá para continuar até/)).toBeTruthy()
+      expect(semVideo.queryByText(/para rever|está chegando/)).toBeNull()
+      expect(semVideo.getByRole('link').textContent).toContain('Continuar')
       cleanup()
     }
   })

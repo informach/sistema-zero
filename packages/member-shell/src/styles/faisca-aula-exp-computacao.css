@@ -75,10 +75,6 @@
   gap: 12px;
   width: 100%;
 }
-/* A palavra inteira cabe no botão: sem lugar na linha, a peça desce em vez de partir o nome. */
-.ix-clube .ix-pecas {
-  flex-wrap: wrap;
-}
 .ix-clube :is(.ix-pecas, .ix-lugares, .ix-par, .ix-regras > div > div) button {
   flex: 1;
   min-width: min-content;

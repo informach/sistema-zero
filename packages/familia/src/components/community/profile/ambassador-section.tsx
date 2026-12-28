@@ -41,7 +41,7 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
         )
       } else {
         toast.success(
-          'Sua página de embaixador já estava pronta. Abra o painel para escolher um curso.',
+          'Sua página de embaixador já estava pronta. Abra o painel para indicar a assinatura ou um curso.',
         )
       }
     } catch {
@@ -64,9 +64,7 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
   const needsPixKey = eligibleCount > 0 && ambassador?.pixKeySet === false
   const terms = (
     <p className="text-[0.9rem] leading-relaxed">
-      Se a pessoa comprar pelo seu link e fizer a primeira assinatura do Sistema Zero com o mesmo
-      e-mail{windowDays ? ' em até ' + windowDays + ' dias' : ' dentro do prazo da indicação'}, você
-      pode receber um bônus por Pix
+      Quando alguém faz a primeira assinatura pelo seu link, você pode receber um bônus por Pix
       {typeof amountCents === 'number' && typeof annualAmountCents === 'number' ? (
         <strong>
           {' '}
@@ -75,7 +73,8 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
         </strong>
       ) : null}
       . O valor depende do pagamento do plano base e passa por conferência após a garantia. O curso
-      avulso, sozinho, não gera bônus.
+      avulso, sozinho, não gera bônus. Se a pessoa começar por ele, precisa assinar com o mesmo
+      e-mail{windowDays ? ' em até ' + windowDays + ' dias' : ' dentro do prazo da indicação'}.
     </p>
   )
   return (
@@ -101,8 +100,8 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
       ) : ambassador ? (
         <>
           <p>
-            Escolha um curso no painel e compartilhe o link da indicação. Guarde o endereço do
-            painel só para você.
+            Escolha a assinatura ou um curso no painel e compartilhe o link da indicação. Guarde o
+            endereço do painel só para você.
           </p>
           {terms}
           <dl className="grid gap-3 sm:grid-cols-3">
@@ -135,9 +134,9 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
       ) : (
         <>
           <p>
-            Conhece uma família que poderia se beneficiar de um dos nossos cursos? Como embaixador,
-            você pode indicar uma formação para responsáveis e cuidadores, mesmo que os filhos ainda
-            não usem o Kids.
+            Conhece alguém que gostaria de aprender com o Sistema Zero? Indique a assinatura pela
+            página do Família, do Kids ou do Sistema Zero. Se a pessoa quer começar por um assunto
+            específico, indique um curso avulso.
           </p>
           {terms}
         </>

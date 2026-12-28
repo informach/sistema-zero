@@ -24,7 +24,7 @@ export function Portas({
 }) {
   return (
     <nav aria-label="As partes do meu espaço">
-      <Grade colunas={3}>
+      <Grade colunas={3} className="kz-portas">
         <li>
           <Porta
             como={Link}

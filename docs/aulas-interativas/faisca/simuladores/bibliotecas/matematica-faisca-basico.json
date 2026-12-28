@@ -1,0 +1,1351 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-faisca-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-faisca-basico",
+    "title": "Matemática · Faísca · Básico",
+    "description": "13 jogos para 5 e 6 anos, com três rodadas cada: contar, padrões, formas, caminhos, medidas, tempo, pistas e chance. Lógica, raciocínio e resolver problemas, com a voz do Zappy e sem precisar ler.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha dos Bichinhos",
+      "invitation": "Passarinhos, sapos e cobrinhas esperam por você. Vamos brincar?",
+      "label": "Matemática · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "fa.lab.1.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · O canteiro",
+        "description": "Plantar flores em um canteiro de quadrados e contar o que foi plantado ou ficou vazio.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Contar sem pular nem repetir, juntar duas partes e achar quantas faltam.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O canteiro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Os quadrados vazios\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Cinco em cima\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ponham botões ou tampinhas em fileiras iguais e contem juntos. Quantos cabem em cada uma?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O canteiro. Plante uma flor em cada quadrado. Quantas flores cabem? → São 3 flores em cima e 3 embaixo. O canteiro tem 6 flores!",
+          "Rodada 2: Os quadrados vazios. Plante 5 flores. Quantos quadrados ficam vazios? → O canteiro tem 8 quadrados. Com 5 flores, ficam 3 vazios.",
+          "Rodada 3: Cinco em cima. Encha a fileira de cima. Embaixo, plante só 2 flores. Quantas flores são? → São 5 em cima e mais 2 embaixo: 7 flores. Dá para começar a contar do 5!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O canteiro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Plante uma flor em cada quadrado. Quantas flores cabem?",
+                    "hints": ["Toque em um quadrado de cada vez, até não sobrar nenhum vazio."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-0",
+                      "band": "faisca",
+                      "title": "O canteiro",
+                      "goal": "Plante uma flor em cada quadrado. Quantas flores cabem?",
+                      "help": "Toque em um quadrado de cada vez, até não sobrar nenhum vazio.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Você plantou tudo! Quantas flores cabem?",
+                          "choices": ["5", "6", "7"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Plantar as flores",
+                          "app": "Laboratório",
+                          "say": "Plante uma flor em cada quadrado. Quantas flores cabem?",
+                          "tip": "Procure um quadrado que ainda está vazio e toque nele.",
+                          "done": [
+                            {
+                              "key": "plantou",
+                              "is": "6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Contar as flores",
+                          "say": "Você plantou tudo! Quantas flores cabem?",
+                          "tip": "Passe o dedo em cada flor e conte em voz alta.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "plantar",
+                        "colunas": 3,
+                        "linhas": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-0",
+                      "rules": [
+                        {
+                          "key": "plantou",
+                          "accept": ["6"],
+                          "hint": "Ainda tem quadrado vazio. Ponha uma flor em cada um."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["6"],
+                          "hint": "Passe o dedo em cada flor e conte em voz alta.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Uma flor ficou sem contar. Comece de novo pela de cima."
+                            },
+                            {
+                              "is": "7",
+                              "say": "Uma flor foi contada duas vezes. Conte cada flor uma vez só."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["planta", "0"],
+                        ["planta", "1"],
+                        ["planta", "2"],
+                        ["planta", "3"],
+                        ["planta", "4"],
+                        ["planta", "5"],
+                        ["campo:fim", "6"]
+                      ],
+                      "explanation": "São 3 flores em cima e 3 embaixo. O canteiro tem 6 flores!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "fa:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Os quadrados vazios",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Plante 5 flores. Quantos quadrados ficam vazios?",
+                    "hints": ["Conte cada flor que você planta. Quando chegar no 5, pare."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-1",
+                      "band": "faisca",
+                      "title": "Os quadrados vazios",
+                      "goal": "Plante 5 flores. Quantos quadrados ficam vazios?",
+                      "help": "Conte cada flor que você planta. Quando chegar no 5, pare.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "As 5 flores estão plantadas. Quantos quadrados ficaram vazios?",
+                          "choices": ["2", "3", "5"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Plantar 5 flores",
+                          "app": "Laboratório",
+                          "say": "Plante 5 flores. Quantos quadrados ficam vazios?",
+                          "tip": "Conte junto com cada toque: um, dois, três, quatro, cinco.",
+                          "done": [
+                            {
+                              "key": "plantou",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Contar as flores",
+                          "say": "As 5 flores estão plantadas. Quantos quadrados ficaram vazios?",
+                          "tip": "Agora conte só os quadrados sem flor.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "plantar",
+                        "colunas": 4,
+                        "linhas": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-1",
+                      "rules": [
+                        {
+                          "key": "plantou",
+                          "accept": ["5"],
+                          "hint": "Conte as flores do canteiro. Precisam ser 5."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3"],
+                          "hint": "Agora conte só os quadrados sem flor.",
+                          "when": [
+                            {
+                              "is": "2",
+                              "say": "Um quadrado vazio ficou sem contar. Olhe o canteiro inteiro."
+                            },
+                            {
+                              "is": "5",
+                              "say": "Cinco são as flores. Conte os quadrados que não têm flor."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["planta", "0"],
+                        ["planta", "1"],
+                        ["planta", "2"],
+                        ["planta", "3"],
+                        ["planta", "4"],
+                        ["campo:fim", "3"]
+                      ],
+                      "explanation": "O canteiro tem 8 quadrados. Com 5 flores, ficam 3 vazios."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "fa:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Cinco em cima",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Encha a fileira de cima. Embaixo, plante só 2 flores. Quantas flores são?",
+                    "hints": ["Primeiro encha a fileira de cima. Depois, plante 2 na de baixo."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-2",
+                      "band": "faisca",
+                      "title": "Cinco em cima",
+                      "goal": "Encha a fileira de cima. Embaixo, plante só 2 flores. Quantas flores são?",
+                      "help": "Primeiro encha a fileira de cima. Depois, plante 2 na de baixo.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em cima tem 5 flores. Embaixo tem 2. Quantas flores são?",
+                          "choices": ["5", "7", "8"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Plantar nas duas fileiras",
+                          "app": "Laboratório",
+                          "say": "Encha a fileira de cima. Embaixo, plante só 2 flores. Quantas flores são?",
+                          "tip": "Em cima cabem 5 flores. Embaixo, plante 2.",
+                          "done": [
+                            {
+                              "key": "plantou",
+                              "is": "7"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Contar as flores",
+                          "say": "Em cima tem 5 flores. Embaixo tem 2. Quantas flores são?",
+                          "tip": "Comece no 5 e conte as flores de baixo: seis…",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "plantar",
+                        "colunas": 5,
+                        "linhas": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-2",
+                      "rules": [
+                        {
+                          "key": "plantou",
+                          "accept": ["7"],
+                          "hint": "Em cima, a fileira fica cheia. Embaixo, ficam só 2 flores."
+                        },
+                        {
+                          "key": "flores",
+                          "accept": [
+                            "0,1,2,3,4,5,6",
+                            "0,1,2,3,4,5,7",
+                            "0,1,2,3,4,5,8",
+                            "0,1,2,3,4,5,9",
+                            "0,1,2,3,4,6,7",
+                            "0,1,2,3,4,6,8",
+                            "0,1,2,3,4,6,9",
+                            "0,1,2,3,4,7,8",
+                            "0,1,2,3,4,7,9",
+                            "0,1,2,3,4,8,9"
+                          ],
+                          "hint": "Falta flor na fileira de cima. Ela fica cheia."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["7"],
+                          "hint": "Comece no 5 e conte as flores de baixo: seis…",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Cinco são só as flores de cima. Conte as de baixo também."
+                            },
+                            {
+                              "is": "8",
+                              "say": "Passou um pouquinho. Comece no 5 e conte só as 2 de baixo."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["planta", "0"],
+                        ["planta", "1"],
+                        ["planta", "2"],
+                        ["planta", "3"],
+                        ["planta", "4"],
+                        ["planta", "5"],
+                        ["planta", "6"],
+                        ["campo:fim", "7"]
+                      ],
+                      "explanation": "São 5 em cima e mais 2 embaixo: 7 flores. Dá para começar a contar do 5!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "fa:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "O canteiro",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Contar sem pular nem repetir, juntar duas partes e achar quantas faltam.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "fa.lab.1.0.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "fa.lab.1.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Quente ou frio?",
+        "description": "Ler o tempo pelo desenho e pelo termômetro, e olhar os dias em ordem.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar pela altura do termômetro, pôr em ordem e dizer o que veio antes e depois.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Quente ou frio?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O dia mais frio\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O dia do guarda-chuva\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03ET01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Olhem o céu pela janela três dias seguidos. Qual foi o mais quente? E o mais frio?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Quente ou frio?. Os dois dias são diferentes. Toque no dia mais quente. → O dia de sol é o mais quente. O termômetro dele está bem alto!",
+          "Rodada 2: O dia mais frio. Agora são três dias. Toque no dia mais frio. → O dia de neve é o mais frio. O termômetro quase não subiu!",
+          "Rodada 3: O dia do guarda-chuva. Debinha abriu o guarda-chuva. Toque no dia em que ela saiu. → No dia de chuva, o guarda-chuva protege da água. O desenho do tempo ajudou você!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quente ou frio?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Os dois dias são diferentes. Toque no dia mais quente.",
+                    "hints": ["Olhe o vermelho do termômetro. Quanto mais alto, mais quente."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-0",
+                      "band": "faisca",
+                      "title": "Quente ou frio?",
+                      "goal": "Os dois dias são diferentes. Toque no dia mais quente.",
+                      "help": "Olhe o vermelho do termômetro. Quanto mais alto, mais quente.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar o dia mais quente",
+                          "choices": ["Dia de sol", "Dia de chuva"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o dia mais quente",
+                          "app": "Laboratório",
+                          "say": "Os dois dias são diferentes. Toque no dia mais quente.",
+                          "tip": "Olhe o vermelho do termômetro. Quanto mais alto, mais quente.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "figuras",
+                        "dias": [
+                          {
+                            "nome": "Dia de sol",
+                            "tempo": "sol",
+                            "max": 36
+                          },
+                          {
+                            "nome": "Dia de chuva",
+                            "tempo": "chuva",
+                            "max": 10
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-0",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Dia de sol"],
+                          "hint": "Olhe o vermelho do termômetro. Quanto mais alto, mais quente.",
+                          "when": [
+                            {
+                              "is": "Dia de chuva",
+                              "say": "Nesse dia o termômetro está baixinho. Ele mostra frio."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Dia de sol"]],
+                      "explanation": "O dia de sol é o mais quente. O termômetro dele está bem alto!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O dia mais frio",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Agora são três dias. Toque no dia mais frio.",
+                    "hints": ["Procure o termômetro mais baixinho de todos."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-1",
+                      "band": "faisca",
+                      "title": "O dia mais frio",
+                      "goal": "Agora são três dias. Toque no dia mais frio.",
+                      "help": "Procure o termômetro mais baixinho de todos.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar o dia mais frio",
+                          "choices": ["Dia de nuvem", "Dia de sol", "Dia de neve"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o dia mais frio",
+                          "app": "Laboratório",
+                          "say": "Agora são três dias. Toque no dia mais frio.",
+                          "tip": "Procure o termômetro mais baixinho de todos.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "figuras",
+                        "dias": [
+                          {
+                            "nome": "Dia de nuvem",
+                            "tempo": "nuvem",
+                            "max": 20
+                          },
+                          {
+                            "nome": "Dia de sol",
+                            "tempo": "sol",
+                            "max": 34
+                          },
+                          {
+                            "nome": "Dia de neve",
+                            "tempo": "neve",
+                            "max": 3
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-1",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Dia de neve"],
+                          "hint": "Procure o termômetro mais baixinho de todos.",
+                          "when": [
+                            {
+                              "is": "Dia de nuvem",
+                              "say": "Esse está no meio. Tem um dia ainda mais frio."
+                            },
+                            {
+                              "is": "Dia de sol",
+                              "say": "Esse é o mais quente. Procure o mais frio."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Dia de neve"]],
+                      "explanation": "O dia de neve é o mais frio. O termômetro quase não subiu!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O dia do guarda-chuva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.",
+                    "hints": ["Para que serve o guarda-chuva? Procure esse dia."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-2",
+                      "band": "faisca",
+                      "title": "O dia do guarda-chuva",
+                      "goal": "Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.",
+                      "help": "Para que serve o guarda-chuva? Procure esse dia.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar o dia do guarda-chuva",
+                          "choices": ["Dia de vento", "Dia de chuva", "Dia de sol"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o dia do guarda-chuva",
+                          "app": "Laboratório",
+                          "say": "Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.",
+                          "tip": "Para que serve o guarda-chuva? Procure esse dia.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "figuras",
+                        "dias": [
+                          {
+                            "nome": "Dia de vento",
+                            "tempo": "vento"
+                          },
+                          {
+                            "nome": "Dia de chuva",
+                            "tempo": "chuva"
+                          },
+                          {
+                            "nome": "Dia de sol",
+                            "tempo": "sol"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-2",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Dia de chuva"],
+                          "hint": "Para que serve o guarda-chuva? Procure esse dia.",
+                          "when": [
+                            {
+                              "is": "Dia de vento",
+                              "say": "O vento pode virar o guarda-chuva! Procure a água caindo."
+                            },
+                            {
+                              "is": "Dia de sol",
+                              "say": "Nesse dia não caiu água. Procure outro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Dia de chuva"]],
+                      "explanation": "No dia de chuva, o guarda-chuva protege da água. O desenho do tempo ajudou você!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Quente ou frio?",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Comparar pela altura do termômetro, pôr em ordem e dizer o que veio antes e depois.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "fa.lab.1.0.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "fa.lab.1.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · A fruta preferida",
+        "description": "Ver o que cada amigo escolheu, juntar as escolhas em filas e comparar as quantidades.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Dizer onde tem mais, menos ou igual, e contar quantos são ao todo e quantos faltam.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A fruta preferida\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quem tem menos?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A fila diferente\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ouça o Zappy e toque no que ele pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Perguntem a fruta preferida de cada um da casa e façam uma fila com objetos. Qual venceu?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A fruta preferida. Cada amigo escolheu uma fruta. Que fruta tem mais? → São 4 maçãs e 2 bananas. A maçã tem mais!",
+          "Rodada 2: Quem tem menos?. Os amigos escolheram um brinquedo. Que brinquedo tem menos? → São 5 bolas, 3 pipas e 2 carrinhos. O carrinho tem menos!",
+          "Rodada 3: A fila diferente. Duas filas têm a mesma quantidade. Toque na fila que é diferente. → O gato e o sapo têm 4 cada um. O peixe tem 5: é a fila diferente!"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A fruta preferida",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Cada amigo escolheu uma fruta. Que fruta tem mais?",
+                    "hints": ["Olhe as duas filas. Qual é a mais comprida?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-0",
+                      "band": "faisca",
+                      "title": "A fruta preferida",
+                      "goal": "Cada amigo escolheu uma fruta. Que fruta tem mais?",
+                      "help": "Olhe as duas filas. Qual é a mais comprida?",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar a fruta que tem mais",
+                          "choices": ["Maçã", "Banana"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a fruta que tem mais",
+                          "app": "Laboratório",
+                          "say": "Cada amigo escolheu uma fruta. Que fruta tem mais?",
+                          "tip": "Olhe as duas filas. Qual é a mais comprida?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "figuras",
+                        "opcoes": [
+                          {
+                            "nome": "Maçã",
+                            "art": "maca"
+                          },
+                          {
+                            "nome": "Banana",
+                            "art": "banana"
+                          }
+                        ],
+                        "ja": [4, 2],
+                        "fila": []
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-0",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Maçã"],
+                          "hint": "Olhe as duas filas. Qual é a mais comprida?",
+                          "when": [
+                            {
+                              "is": "Banana",
+                              "say": "A fila da banana é mais curta. Ela tem menos."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Maçã"]],
+                      "explanation": "São 4 maçãs e 2 bananas. A maçã tem mais!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quem tem menos?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Os amigos escolheram um brinquedo. Que brinquedo tem menos?",
+                    "hints": ["Procure a fila mais curtinha das três."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-1",
+                      "band": "faisca",
+                      "title": "Quem tem menos?",
+                      "goal": "Os amigos escolheram um brinquedo. Que brinquedo tem menos?",
+                      "help": "Procure a fila mais curtinha das três.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar o brinquedo que tem menos",
+                          "choices": ["Bola", "Pipa", "Carrinho"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o brinquedo que tem menos",
+                          "app": "Laboratório",
+                          "say": "Os amigos escolheram um brinquedo. Que brinquedo tem menos?",
+                          "tip": "Procure a fila mais curtinha das três.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "figuras",
+                        "opcoes": [
+                          {
+                            "nome": "Bola",
+                            "art": "bola"
+                          },
+                          {
+                            "nome": "Pipa",
+                            "art": "pipa"
+                          },
+                          {
+                            "nome": "Carrinho",
+                            "art": "carrinho"
+                          }
+                        ],
+                        "ja": [5, 3, 2],
+                        "fila": []
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-1",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Carrinho"],
+                          "hint": "Procure a fila mais curtinha das três.",
+                          "when": [
+                            {
+                              "is": "Bola",
+                              "say": "A fila da bola é a mais comprida. Procure a mais curta."
+                            },
+                            {
+                              "is": "Pipa",
+                              "say": "Quase! Tem uma fila ainda mais curta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Carrinho"]],
+                      "explanation": "São 5 bolas, 3 pipas e 2 carrinhos. O carrinho tem menos!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A fila diferente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Duas filas têm a mesma quantidade. Toque na fila que é diferente.",
+                    "hints": ["Conte cada fila. Duas dão o mesmo número."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-2",
+                      "band": "faisca",
+                      "title": "A fila diferente",
+                      "goal": "Duas filas têm a mesma quantidade. Toque na fila que é diferente.",
+                      "help": "Conte cada fila. Duas dão o mesmo número.",
+                      "apps": ["Laboratório"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Achar a fila diferente",
+                          "choices": ["Gato", "Peixe", "Sapo"],
+                          "inside": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a fila diferente",
+                          "app": "Laboratório",
+                          "say": "Duas filas têm a mesma quantidade. Toque na fila que é diferente.",
+                          "tip": "Conte cada fila. Duas dão o mesmo número.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "figuras",
+                        "opcoes": [
+                          {
+                            "nome": "Gato",
+                            "art": "gato"
+                          },
+                          {
+                            "nome": "Peixe",
+                            "art": "peixe"
+                          },
+                          {
+                            "nome": "Sapo",
+                            "art": "sapo"
+                          }
+                        ],
+                        "ja": [4, 5, 4],
+                        "fila": []
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-2",
+                      "rules": [
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Peixe"],
+                          "hint": "Conte cada fila. Duas dão o mesmo número.",
+                          "when": [
+                            {
+                              "is": "Gato",
+                              "say": "O gato tem 4, e outra fila também tem 4. Procure a que não é igual."
+                            },
+                            {
+                              "is": "Sapo",
+                              "say": "O sapo tem 4, e outra fila também tem 4. Procure a que não é igual."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["campo:fim", "Peixe"]],
+                      "explanation": "O gato e o sapo têm 4 cada um. O peixe tem 5: é a fila diferente!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.lab.1.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "A fruta preferida",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Dizer onde tem mais, menos ou igual, e contar quantos são ao todo e quantos faltam.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": ["Todas as falas têm voz. As respostas são figuras, sem precisar ler."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "fa.lab.1.0.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

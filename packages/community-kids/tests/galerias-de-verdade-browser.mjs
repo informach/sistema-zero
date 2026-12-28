@@ -95,6 +95,18 @@ const falharAoGuardarRosto = async (p) => {
 
 /** [ferramenta, cena, nome da foto, faixas, toques, larguras] */
 const TELAS = [
+  ...['estudio', 'pinta', 'molda'].map((ferramenta) => [
+    ferramenta,
+    'vazia',
+    'ApoiosOriginais' + ferramenta,
+    ['realizador'],
+    async (page) => {
+      // O seletor estrito também acusa se a galeria montar o botão duas vezes.
+      await page.locator('.kz-galeria__alto').getByRole('button', { name: 'Apoios' }).click()
+      await page.getByRole('dialog', { name: 'Apoios' }).waitFor()
+    },
+    [1440, 834, 390],
+  ]),
   ['pinta', 'vetor', 'CarinhaRostos', TODAS, abrir('Carinhas', 'Carinhas'), [1280, 834, 390, 320]],
   ...['Detalhes', 'Desenhar'].map((aba) => [
     'pinta',

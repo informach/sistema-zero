@@ -12,7 +12,7 @@ export function norm(s: string) {
 export function numero(s: string) {
   return /^\s*-?\d+([.,]\d+)?\s*$/.test(s) ? Number(s.replace(',', '.')) : null
 }
-function matches(word: string, term: string) {
+export function matches(word: string, term: string) {
   if (word.includes(term)) return true
   if (term.length < 4 || Math.abs(word.length - term.length) > 1) return false
   let i = 0,

@@ -46,11 +46,17 @@ export function BibliotecaComMapa({
   const { faixa, materia, nivel, voltar, final } = resto
   const [vez, tentar] = useState(0)
   const [desenho, setDesenho] = useState<Desenho | 'falhou' | null>(null)
-  // O quadro pode remontar a espera até receber as paradas. Os atalhos só
-  // aparecem com os jogos e não devem disputar a rede com o início da partida.
-  const vizinhas = useVizinhas(jogos ? libraryId : null)
+  // O quadro pode desmontar a espera antes de enviar os jogos. Só a montagem
+  // com paradas deve consumir a cópia do histórico reservada para a ilha.
+  const bibliotecaPronta = jogos ? libraryId : null
+  const vizinhas = useVizinhas(bibliotecaPronta)
   const missoes = useContext(Laboratorios)
-  const doLaboratorio = useEstrelas(missoes.length ? libraryId : null, missoes, undefined, 'daIlha')
+  const doLaboratorio = useEstrelas(
+    missoes.length ? bibliotecaPronta : null,
+    missoes,
+    undefined,
+    'daIlha',
+  )
   const laboratorio = missoes.length ? doLaboratorio : SEM_LABORATORIO
   const quantos = jogos?.length ?? 0
   const lugares = desenho && desenho !== 'falhou' ? desenho.desenho : null

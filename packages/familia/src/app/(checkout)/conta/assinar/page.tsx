@@ -1,3 +1,4 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
 import { headers } from 'next/headers'
 import { AssinarMoldura } from '@/components/familia/account/subscribe/assinar-moldura'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
@@ -52,6 +53,7 @@ export default async function SubscribePage({
                 viewerId={buyer.viewerId}
                 initialPlan={readSubscribePlan(params.plano)}
                 initialOrderId={null}
+                indicacao={sanitizeReferralCode(params.indicacao)}
                 initialPayer={buyer.initialPayer}
               />
             </ConferirPrimeiraCobranca>

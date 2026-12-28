@@ -7,7 +7,7 @@ import {
   isFamilyBaseDelivery,
   type PurchasedOfferSnapshotV2,
 } from '@sistemazero/core/family-commerce'
-import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
+import { familyBonusBasisMetadata, PAYMENT_ORIGIN_CODE_KEY } from '@sistemazero/core/referrals'
 
 /** Caixa da cobrança única, por componente do snapshot aceito; não é crédito nem preço de hoje. */
 export function familyCashAllocationMetadata(
@@ -54,6 +54,7 @@ export function familyCashAllocationMetadata(
 export function familyReferralBasisMetadata(
   snapshot: PurchasedOfferSnapshotV2,
   componentIds: readonly string[],
+  referral?: { code: string; accountId: string },
 ): Record<string, string> {
   const base = snapshot.components.find(
     (item) => componentIds.includes(item.id) && isFamilyBaseDelivery(item.delivery),
@@ -68,10 +69,13 @@ export function familyReferralBasisMetadata(
   if (cycleMonths !== 1 && cycleMonths !== 12) return {}
   const line = snapshot.pricingQuoteSnapshot.lines.find((item) => item.componentId === base.id)
   if (!line || line.newMoneyCents > base.grossCents) return {}
-  return familyBonusBasisMetadata({
+  const basis = familyBonusBasisMetadata({
     offerId: base.sourceOffer.offerId,
     listPriceCents: base.grossCents,
     eligiblePaidCents: line.newMoneyCents,
     cycleMonths,
   })
+  return referral
+    ? { ...basis, [PAYMENT_ORIGIN_CODE_KEY]: referral.code, accountUserId: referral.accountId }
+    : basis
 }
