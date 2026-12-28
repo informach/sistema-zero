@@ -1379,3 +1379,16 @@
     height: 19.4375rem;
   }
 }
+
+/* Ao abrir o personagem, o aviso ocupa a largura entre as margens do editor. */
+.kz-montar[data-montando="personagem"] .kz-montar__meio:has(> .kz-no-lugar) {
+  grid-template-columns: minmax(0, 1fr);
+  place-content: stretch;
+}
+.kz-montar[data-montando="personagem"] .kz-montar__meio > .kz-no-lugar {
+  min-height: 0;
+  padding-inline: 0;
+}
+.kz-montar[data-montando="personagem"] .kz-no-lugar > .kz-carta {
+  max-width: none;
+}

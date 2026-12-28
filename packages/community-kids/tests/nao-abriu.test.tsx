@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { NaoAbriuDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { fingirNavegacao } from './support/rota'
 
@@ -149,4 +149,32 @@ describe('o editor ou o bloco da aula que não abriu', () => {
     expect(screen.getByRole('heading', { name: 'O Molda não abriu agora' })).toBeTruthy()
     expect(link('Voltar para Criar')).toBe('/criar')
   })
+})
+
+test('a Faísca pode chamar um adulto e voltar ao aviso do personagem', async () => {
+  const sair = mock(() => {})
+  const tentar = mock(() => {})
+  naFaixa(
+    'faisca',
+    <EstadosDaFaixaKids>
+      <NaoAbriuDaFaixa
+        titulo="O personagem não abriu"
+        detalhe="Ele está guardado."
+        aoFecharJanela={sair}
+        tentarDeNovo={tentar}
+        padrao={null}
+      />
+    </EstadosDaFaixaKids>,
+  )
+  const aviso = screen.getByRole('dialog', { name: 'O personagem não abriu' })
+  fireEvent.click(screen.getByRole('button', { name: 'Chamar um adulto' }))
+  expect(screen.getByRole('dialog', { name: 'Chame um adulto' })).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+  await screen.findByRole('button', { name: 'Tentar de novo' })
+  expect(sair).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+  expect(tentar).toHaveBeenCalledTimes(1)
+  expect(sair).not.toHaveBeenCalled()
+  fireEvent.click(within(aviso).getByRole('button', { name: 'Fechar' }))
+  expect(sair).toHaveBeenCalledTimes(1)
 })

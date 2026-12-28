@@ -105,6 +105,7 @@ export function TelaDoPersonagem({
   const voltarPara = rotuloDaVolta(returnTo, Boolean(onReturn))
   const teclas = (evento: KeyboardEvent) => {
     if (evento.key !== 'Escape' || !onReturn || evento.defaultPrevented) return
+    if (evento.target instanceof Element && evento.target.closest('dialog[open]')) return
     evento.preventDefault()
     void sair()
   }
@@ -122,6 +123,7 @@ export function TelaDoPersonagem({
           <EsperaDaFaixa ferramenta="personagem" />
         ) : (
           <NaoAbriuDaFaixa
+            aoFecharJanela={() => ir(false)}
             titulo="O personagem não abriu"
             detalhe="Ele está guardado."
             tentarDeNovo={editor.retry}
