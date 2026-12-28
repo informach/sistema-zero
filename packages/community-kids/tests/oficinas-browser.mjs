@@ -110,10 +110,46 @@ async function videosNoLugar(page) {
     await page.setViewportSize(antes)
   }
 }
+// A barra fixa pode cobrir a borda de baixo mesmo com o centro do botão livre.
+async function acaoDaAgenda(page) {
+  const antes = page.viewportSize()
+  if (antes.width !== 390) return
+  await page.evaluate(() => document.fonts.ready)
+  try {
+    for (const tamanho of [antes, { width: 320, height: 640 }]) {
+      await page.setViewportSize(tamanho)
+      // O Chromium pode manter as caixas da largura anterior até pintar o novo quadro.
+      // Medir somente depois da troca, sem afrouxar o teste da borda do botão.
+      await page.waitForFunction(
+        ({ width, height }) => innerWidth === width && innerHeight === height,
+        tamanho,
+      )
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      )
+      const livre = await page.locator('.kz-oficinas-vazio a').evaluate((link) => {
+        const { left, width, bottom } = link.getBoundingClientRect()
+        const x = left + width / 2
+        return bottom <= innerHeight && link.contains(document.elementFromPoint(x, bottom - 2))
+      })
+      assert.ok(livre, `ação da agenda coberta em ${tamanho.width}px`)
+    }
+  } finally {
+    await page.setViewportSize(antes)
+  }
+}
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
-  ['agenda', 'vazia', 'OficinasVazio', esperar(/oficina (aparece|por|vai aparecer)/)],
+  [
+    'agenda',
+    'vazia',
+    'OficinasVazio',
+    depois(esperar(/oficina (aparece|por|vai aparecer)/), acaoDaAgenda),
+  ],
   ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
@@ -164,7 +200,24 @@ const ROTEIRO = [
     'sala',
     'caiu',
     'OficinaReconectando',
-    depois(entrar, (p) => p.getByText('A internet oscilou').waitFor({ timeout: 20_000 })),
+    depois(entrar, async (p) => {
+      await p.getByText('A internet oscilou').waitFor({ timeout: 20_000 })
+      await p.evaluate(() => document.fonts.ready)
+      const aviso = p.locator('.kz-sala__oscilou')
+      assert.ok(
+        await aviso.evaluate((el) => {
+          const palco = el.closest('.sz-live-stage').getBoundingClientRect()
+          const caixa = el.getBoundingClientRect()
+          return (
+            caixa.top >= palco.top &&
+            caixa.bottom <= palco.bottom &&
+            caixa.left >= palco.left &&
+            caixa.right <= palco.right
+          )
+        }),
+        'aviso de reconexão cortado pelo vídeo',
+      )
+    }),
   ],
   ['sala', 'terminou', 'OficinaFim', esperar('O encontro terminou. Que criação!')],
   ['sala', 'gravacao', 'OficinaGravacao', esperar('As partes')],

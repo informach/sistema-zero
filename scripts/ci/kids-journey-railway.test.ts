@@ -169,13 +169,13 @@ function transport(
 }
 
 describe('actual Railway boundary without remote I/O', () => {
-  const overlapping = () =>
+  const overlapping = (status = 'SUCCESS') =>
     Response.json({
       data: {
         serviceInstance: {
           activeDeployments: [
             { id: oldId, status: 'SUCCESS', meta: { commitHash: oldSha } },
-            { id: newId, status: 'SUCCESS', meta: { commitHash: sha } },
+            { id: newId, status, meta: { commitHash: sha } },
           ],
         },
       },
@@ -184,7 +184,7 @@ describe('actual Railway boundary without remote I/O', () => {
   test('o diagnóstico espera a troca no staging e só verifica a versão única', async () => {
     const f = transport({
       waitForStagingSwap: true,
-      reply: (_, call) => (call === 1 ? overlapping() : undefined),
+      reply: (_, call) => (call === 1 ? overlapping('BUILDING') : undefined),
     })
     await f.ports.preflight(60_000)
     expect(f.elapsed()).toBe(10_000)
@@ -193,11 +193,11 @@ describe('actual Railway boundary without remote I/O', () => {
   })
 
   test('duas versões persistentes bloqueiam a prova, sem escolher uma delas', async () => {
-    const f = transport({ waitForStagingSwap: true, reply: overlapping })
+    const f = transport({ waitForStagingSwap: true, reply: () => overlapping() })
     await expect(f.ports.preflight(600_000)).rejects.toThrow('versionado')
     expect(f.elapsed()).toBe(300_000)
     expect(f.commands.some((call) => call[1] === 'ssh')).toBe(false)
-    const normal = transport({ reply: overlapping })
+    const normal = transport({ reply: () => overlapping() })
     await expect(normal.ports.preflight(60_000)).rejects.toThrow('versionado')
     expect(normal.elapsed()).toBe(0)
   })

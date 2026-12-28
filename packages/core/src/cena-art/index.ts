@@ -175,7 +175,18 @@ export const CENA_READY_ART: readonly CenaReadyArt[] = [
     value: 'pronta:floresta',
     label: 'floresta',
     kind: 'scene',
-    svg: scene('#bde5a8', '#3f8f4a'),
+    svg: scene(
+      '#d1f2c5',
+      '#75b957',
+      '<path fill="#a3d9a2" d="M0 300Q115 151 265 276Q441 96 554 228Q735 102 888 261Q1039 125 1180 264V408H0Z"/>' +
+        '<path fill="#429468" d="M0 319Q60 207 163 327Q276 234 387 326Q505 252 620 316Q757 231 912 309Q980 174 1180 312V410H0Z"/>' +
+        '<path fill="#965a40" d="M45 455L63 50H131L151 387L189 444L104 425ZM993 427L1024 51H1098L1116 400L1155 444L1056 423Z"/>' +
+        '<path fill="#216c56" d="M0 225Q142 307 226 192Q370 217 407 83Q548 141 592 0H0ZM1180 214Q1062 272 989 177Q850 225 806 123Q694 160 655 0H1180Z"/>' +
+        '<path fill="#4dae61" d="M0 171Q119 236 174 123Q355 190 377 0H0ZM1180 112Q1111 187 1048 108Q867 168 830 0H1180Z"/>' +
+        '<path fill="#a9d96b" d="M0 441Q322 389 710 447T1180 451V600H0Z"/>' +
+        '<path fill="#489454" d="M0 551Q88 462 158 536Q219 500 266 600H0ZM850 600Q927 494 983 551Q1086 402 1180 536V600Z"/>' +
+        '<path stroke="#ffdb69" stroke-width="22" stroke-linecap="round" d="M77 550h1m64 18h1m899-35h1m65 13h1"/>',
+    ),
   },
   {
     id: 'noite',

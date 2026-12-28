@@ -4,6 +4,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { type Caso, JOGOS_DO_ANO } from './jogos-do-ano'
 import noPapel from './no-papel.json'
 
 export const RAIZ = resolve(import.meta.dir, '../../../../..')
@@ -39,6 +40,8 @@ export interface Rodada {
   principal: Questao
   outra: Questao | null
   foto: string | null
+  /** O desenho feito para o papel, em SVG: `imprimir.py` faz a `foto` a partir dele. */
+  figura?: string
 }
 export interface Jogo {
   nivel: Nivel
@@ -146,6 +149,37 @@ function questao(i: any, posicao: number): Questao {
   return { ...base, tipo: 'tela', opcoes: [], resposta: '' }
 }
 
+const doPapel = (
+  [pergunta, resposta, explicacao, opcoes = []]: Caso,
+  posicao: number,
+): Questao => ({
+  posicao,
+  tipo: opcoes.length ? 'escolha' : 'aberta',
+  pergunta,
+  opcoes,
+  dica: '',
+  resposta: opcoes.length ? `${resposta}) ${opcoes[LETRAS.indexOf(resposta)]}` : resposta,
+  explicacao,
+})
+/** Os jogos 26 a 39 do Construtor: escritos para o papel, com o nome que está na biblioteca. */
+const jogosDoAno = (nivel: Nivel, titulo: (numero: number) => string): Jogo[] =>
+  Object.entries(JOGOS_DO_ANO[nivel]).map(([n, rodadas]) => ({
+    nivel,
+    numero: Number(n),
+    titulo: titulo(Number(n)),
+    rodadas: rodadas.map(({ caso, outro, fig }, r) => ({
+      principal: doPapel(caso, 0),
+      outra: doPapel(outro, 1),
+      foto: fig ? resolve(CACHE, 'construtor', `${nivel}-${n}-${r + 1}.png`) : null,
+      figura: fig,
+    })),
+  }))
+const EM_INGLES: Record<Nivel, string> = {
+  basico: 'basic',
+  intermediario: 'intermediate',
+  avancado: 'advanced',
+}
+
 export function jogosDa(faixa: Faixa): Jogo[] {
   const pasta = resolve(RAIZ, `docs/aulas-interativas/${faixa}/bibliotecas/matematica-olimpica`)
   const ler = (arquivo: string) => JSON.parse(readFileSync(resolve(pasta, arquivo), 'utf8'))
@@ -155,7 +189,7 @@ export function jogosDa(faixa: Faixa): Jogo[] {
     const atividades = new Map<string, any>()
     for (const nome of manifestos.filter((m) => m.startsWith(`matematica-${faixa}-${nivel}-`)))
       for (const a of ler(`importacao/${nome}`).activities) atividades.set(a.key, a)
-    return ler(`mapa-${nivel}.json`).jogos.map(
+    const doMapa: Jogo[] = ler(`mapa-${nivel}.json`).jogos.map(
       (j: {
         numero: number
         titulo: string
@@ -197,6 +231,13 @@ export function jogosDa(faixa: Faixa): Jogo[] {
         }),
       }),
     )
+    if (faixa !== 'construtor') return doMapa
+    const nome = (n: number): string => {
+      const jogo = atividades.get(`mo.construtor.jogo.${EM_INGLES[nivel]}.${n}`)
+      if (!jogo) throw Error(`jogo sem atividade: ${nivel} ${n}`)
+      return jogo.content.title
+    }
+    return [...doMapa, ...jogosDoAno(nivel, nome)]
   })
 }
 

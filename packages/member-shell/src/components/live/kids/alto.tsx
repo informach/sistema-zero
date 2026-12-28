@@ -68,7 +68,7 @@ function BarraDaSala({ room, stale, outline, currentSection }: PropsDoAlto) {
       )}
       <span role="status">
         {stale ? (
-          <Selo tipo="lembrete" icone={RefreshCw}>
+          <Selo tipo="lembrete" className="kz-sala__reconectando" icone={RefreshCw}>
             Reconectando
           </Selo>
         ) : aoVivo ? (

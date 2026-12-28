@@ -188,6 +188,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     expect(step(free.id)?.trailBadge).toBe('rocket')
     // Na trilha livre, todas as que estão no ar.
     expect(step(free.id)?.library?.activities).toHaveLength(3)
+    const onlyFree = await reader.published('kids', { band: null })
+    expect(onlyFree.some((track) => track.id === free.id)).toBe(true)
+    expect(onlyFree.some((track) => track.id === banded.id)).toBe(false)
+    expect(await reader.published('kids', { band: 'faisca', trackId: banded.id })).toEqual([])
+    for (const band of ['construtor', 'realizador'] as const) {
+      const selected = await reader.published('kids', { band, trackId: banded.id })
+      expect(selected).toEqual(published.filter((track) => track.id === banded.id))
+    }
+    expect((await reader.byIds([banded.id], 'kids', 'construtor'))[0]?.items).toEqual([])
+    expect(await reader.byIds([banded.id], 'kids', 'inventor')).toEqual([])
     // O adulto não vê a etapa biblioteca.
     expect((await reader.byIds([free.id], 'adult'))[0]?.items ?? []).toEqual([])
 

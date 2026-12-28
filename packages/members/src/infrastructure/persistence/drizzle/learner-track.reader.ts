@@ -1,4 +1,4 @@
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { type AgeBand, earlierAgeBands } from '@sistemazero/core/age-bands'
 import type { BandTrackAudience, BandTrackItemKind } from '@sistemazero/core/band-tracks'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import { moduleAnimation } from '@sistemazero/core/course/module-animation'
@@ -105,7 +105,11 @@ function item(row: ItemRow): OpenableTrackItem {
 export class DrizzleLearnerTrackReader implements LearnerTrackReader {
   constructor(private readonly db: Database) {}
 
-  private async tracks(where: SQL, viewer: BandTrackAudience): Promise<PublishedBandTrack[]> {
+  private async tracks(
+    where: SQL,
+    viewer: BandTrackAudience,
+    options: { target?: string; challengesOnly?: boolean } = {},
+  ): Promise<PublishedBandTrack[]> {
     const tracks = await this.db.execute<{
       id: string
       name: string
@@ -120,10 +124,15 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       where t.status = 'published' and t.archived_at is null and ${where}
       order by t.featured desc, t.sort_order, t.name, t.id`)
     if (tracks.length === 0) return []
-    const ids = sql.join(
-      [...tracks].map((track) => sql`${track.id}::uuid`),
-      sql`, `,
-    )
+    // Uma trilha que só aponta para o desafio pedido fornece o vínculo, sem carregar seus itens.
+    const selected = [...tracks].filter((t) => !options.target || t.id === options.target)
+    const ids = selected.length
+      ? sql.join(
+          selected.map((track) => sql`${track.id}::uuid`),
+          sql`, `,
+        )
+      : sql`null`
+    const challenge = options.challengesOnly ? sql`i.challenge` : sql`true`
     const items = await this.db.execute<ItemRow>(sql`
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id, i.library_id) as id,
         c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, lib.learner->>'title', lib.title, '') as title, c.subtitle, c.cover_image_url,
@@ -140,7 +149,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       left join members.activity_revisions r on r.id = a.current_revision_id
       left join members.activity_revision_withdrawals w on w.revision_id = r.id
       left join members.activity_libraries lib on lib.id = i.library_id
-      where i.track_id in (${ids})
+      where i.track_id in (${ids}) and ${challenge}
         and ((i.kind = 'course' and ${courseOpenable(viewer)})
           or (i.kind = 'activity' and ${activityOpenable(viewer)})
           or (i.kind = 'library' and ${libraryOpenable(viewer)}))
@@ -148,6 +157,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     const libraries = await this.libraryActivities(
       [...items].filter((row) => row.kind === 'library').map((row) => row.track_id),
       viewer,
+      challenge,
     )
     // Marco B (B5): as unidades de cada trilha, em ordem.
     const units = await this.db.execute<{
@@ -207,6 +217,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
   private async libraryActivities(
     trackIds: readonly string[],
     viewer: BandTrackAudience,
+    challenge: SQL,
   ): Promise<Map<string, { id: string; title: string; revisionId: string }[]>> {
     const byItem = new Map<string, { id: string; title: string; revisionId: string }[]>()
     if (trackIds.length === 0 || viewer !== 'kids') return byItem
@@ -222,33 +233,57 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       join members.activities a on a.library_id = l.id
       join members.activity_revisions r on r.id = a.current_revision_id
       left join members.activity_revision_withdrawals w on w.revision_id = r.id
-      where i.track_id in (${ids}) and i.kind = 'library' and ${LIBRARY_COMPOSITION}
+      where i.track_id in (${ids}) and i.kind = 'library' and ${challenge} and ${LIBRARY_COMPOSITION}
         and ${activityOpenable(viewer)}
         and (t.age_band is null or r.content -> 'record' ->> 'ageBand' = t.age_band)
       order by i.track_id, i.position, a.created_at, a.id`)
     for (const row of rows) {
       const key = `${row.track_id}:${row.library_id}`
-      byItem.set(key, [
-        ...(byItem.get(key) ?? []),
-        { id: row.id, title: row.title, revisionId: row.revision_id },
-      ])
+      const activities = byItem.get(key) ?? []
+      activities.push({ id: row.id, title: row.title, revisionId: row.revision_id })
+      byItem.set(key, activities)
     }
     return byItem
   }
 
-  published(audience: BandTrackAudience): Promise<PublishedBandTrack[]> {
-    return this.tracks(sql`t.audience = ${audience}`, audience)
+  published(
+    audience: BandTrackAudience,
+    selection?: { band: AgeBand | null; trackId?: string },
+  ): Promise<PublishedBandTrack[]> {
+    const scope = sql`t.audience = ${audience}`
+    if (!selection) return this.tracks(scope, audience)
+    const { band, trackId } = selection
+    // As livres e as de revisão continuam visíveis. A faixa seguinte só entra pelo vínculo
+    // da oficial, com itens marcados como desafio, na leitura byIds.
+    const visible = band
+      ? sql`(t.age_band is null or t.age_band in (${sql.join(
+          [...earlierAgeBands(band), band].map((b) => sql`${b}`),
+          sql`, `,
+        )}))`
+      : sql`t.age_band is null`
+    if (!trackId) return this.tracks(sql`${scope} and ${visible}`, audience)
+    return this.tracks(
+      sql`${scope} and ${visible} and (t.id=${trackId}::uuid or (t.age_band=${band} and t.next_track_id=${trackId}::uuid))`,
+      audience,
+      { target: trackId },
+    )
   }
 
-  byIds(ids: readonly string[], viewer: BandTrackAudience): Promise<PublishedBandTrack[]> {
+  byIds(
+    ids: readonly string[],
+    viewer: BandTrackAudience,
+    challengeBand?: AgeBand,
+  ): Promise<PublishedBandTrack[]> {
     if (ids.length === 0) return Promise.resolve([])
-    return this.tracks(
-      sql`t.id in (${sql.join(
-        ids.map((id) => sql`${id}::uuid`),
-        sql`, `,
-      )})`,
-      viewer,
-    )
+    const requested = sql`t.id in (${sql.join(
+      ids.map((id) => sql`${id}::uuid`),
+      sql`, `,
+    )})`
+    return challengeBand
+      ? this.tracks(sql`${requested} and t.age_band=${challengeBand}`, viewer, {
+          challengesOnly: true,
+        })
+      : this.tracks(requested, viewer)
   }
 
   async allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]> {

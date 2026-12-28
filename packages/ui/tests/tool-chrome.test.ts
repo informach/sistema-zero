@@ -324,12 +324,16 @@ describe('a missão do Pensa é a mesma peça nas três oficinas', () => {
   it('a folha das ferramentas não tem mais a casca antiga', () => {
     expect(semComentarios).not.toMatch(/sz-tool-(mission|guide)/)
   })
-  it('o ponto de entrada Kids encaminha para o mesmo guia compartilhado', async () => {
-    const wrapper = await Bun.file(
-      join(HERE, '../../community-kids/src/components/kids/molda-mission-guide.tsx'),
+  it('o Molda usa o guia compartilhado sem uma cópia no Kids', async () => {
+    const cliente = await Bun.file(
+      join(HERE, '../../member-shell/src/components/creator/molda-client.tsx'),
     ).text()
-    expect(wrapper.trim()).toBe(
-      "export * from '@sistemazero/member-shell/components/creator/molda-mission-guide'",
-    )
+    expect(cliente).toContain("from './molda-mission-guide'")
+    expect(cliente).toContain('<MoldaMissionGuide')
+    expect(
+      await Bun.file(
+        join(HERE, '../../community-kids/src/components/kids/molda-mission-guide.tsx'),
+      ).exists(),
+    ).toBe(false)
   })
 })

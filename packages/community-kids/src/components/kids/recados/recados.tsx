@@ -95,7 +95,7 @@ export function Recados({
       {/* Sem os recados e sem os pedidos, uma falha só basta. */}
       {lista.itens === null && guardados.naoVieram ? null : <PedidosEsperando {...guardados} />}
       <Conversas {...lista} faisca={faixa === 'faisca'} />
-      {crianca ? null : <ComoFunciona />}
+      {!crianca && lista.itens?.length ? <ComoFunciona /> : null}
       {aberta === 'ajuda' ? (
         <JanelaPedirAjuda
           pedido={pedido}
@@ -291,6 +291,7 @@ function SemRecados({ faisca }: { faisca: boolean }) {
   return (
     <Recado
       titulo={titulo}
+      className="kz-recados-vazio"
       figura={<Familia arte="recado" faixa={useFaixa()} />}
       ouvir={[`${titulo}.`, frase]}
       acoes={

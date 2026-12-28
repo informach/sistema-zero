@@ -1,5 +1,6 @@
 import { afterAll, afterEach, expect, mock, spyOn, test } from 'bun:test'
 import { StudioFreeOptionsSchema } from '@sistemazero/core/studio/authoring-catalog'
+import { useKidsStudioTutor } from '@sistemazero/member-shell/components/creator/use-studio-tutor'
 import type { Project, StudioEditorProps, StudioPersistenceAdapter } from '@sistemazero/studio'
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { IDBFactory } from 'fake-indexeddb'
@@ -13,7 +14,6 @@ import {
   captureProjectStorageScope,
   setProjectStorageNamespace,
 } from '../../studio/src/state/projectStorageRuntime'
-import { useKidsStudioTutor } from '../src/components/kids/use-studio-tutor'
 import { fingirNavegacao } from './support/rota'
 
 const actualLoader = await import('../../member-shell/src/components/studio/studio-pro-loader')

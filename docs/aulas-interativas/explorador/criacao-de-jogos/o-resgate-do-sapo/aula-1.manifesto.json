@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O recado que chama\n\nOi! Eu sou a Helena. O Zappy está atento. Tem alguém precisando de ajuda! Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar. Vamos começar? A Debinha está de um lado do pátio, e o Dedé, do outro. Eles fizeram um combinado: quando o Dedé vir um coração, ele vai até ela. Olha: a Debinha levanta um coração de papel. O Dedé viu e foi! E se ela levantar um sol, ele vai? Não vai. O combinado era o coração. No jogo, um personagem também avisa o outro com uma figura. Toque na bandeira verde. Depois, toque só no sapo e veja o que o robô faz.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+      "plannedVideo": "Título: O recado que chama\n\nOi! Eu sou a Helena. O Zappy está atento. Tem alguém precisando de ajuda! Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta. Vamos começar? A Debinha está de um lado do pátio, e o Dedé, do outro. Eles fizeram um combinado: quando o Dedé vir um coração, ele vai até ela. Olha: a Debinha levanta um coração de papel. O Dedé viu e foi! O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela? Não vai. O combinado era o coração. No jogo, um personagem também avisa o outro com uma figura. Toque na bandeira verde. Depois, toque só no sapo e veja o que o robô faz.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -283,7 +283,7 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O sapo pede ajuda\n\nVamos montar a nossa história! De um lado está o sapo. Do outro, o robô. Uma história grande a gente monta em pedaços. O primeiro é este: eu toco no sapo, e ele pede ajuda. Eu toco no sapo, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Primeiro, ele chama com um som. Eu abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo. Agora, o bloco novo, que manda o recado! Ele mora na gaveta verde, a da estrela. Este bloco, com uma seta saindo da caixinha, é o Enviar. Ele manda uma figura para os outros personagens, igual à Debinha com o papel. Eu toco no bloco, e ele encaixa embaixo do Som. Ele veio com o sol. Eu toco no sol, e aparecem três figuras: sol, lua e coração. Eu escolho o coração. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Toco no sapo. O som saiu, e o coração também! Olhe para o robô. Ele fez alguma coisa? Ainda não. Ele não tem nenhum bloco para receber o coração. Este é o próximo pedaço! Agora é a sua vez! Escolha o sapo, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Toque na palma do bloco. Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro. Abra a gaveta verde, a da estrela. Toque no Enviar, o da caixinha. Agora, toque no sol do bloco. Escolha o coração. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O sapo fez o som e mandou o coração? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+      "plannedVideo": "Título: O sapo pede ajuda\n\nVamos montar a nossa história! De um lado está o sapo. Do outro, o robô. Uma história grande a gente monta em pedaços. O primeiro é este: eu toco no sapo, e ele pede ajuda. Eu toco no sapo, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Primeiro, ele chama com um som. Eu abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo. Agora, o bloco novo, que manda o recado! Ele mora na gaveta verde, a da estrela. Este bloco, com uma seta saindo da caixinha, é o Enviar. Ele manda uma figura para os outros personagens, igual à Debinha com o papel. Eu toco no bloco, e ele encaixa embaixo do Som. Ele veio com o sol. Eu toco no sol, e aparecem três figuras: sol, lua e coração. Eu escolho o coração. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco! Olhe para o robô. Ele fez alguma coisa? Ainda não. Ele não tem nenhum bloco para receber o coração. Este é o próximo pedaço! Agora é a sua vez! Escolha o sapo, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Toque na palma do bloco. Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro. Abra a gaveta verde, a da estrela. Toque no Enviar, o da caixinha. Agora, toque no sol do bloco. Escolha o coração. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O sapo fez o som e mandou o coração? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
@@ -360,7 +360,7 @@
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O robô vai até o sapo\n\nO nosso robô já sabe que o sapo chamou. Agora ele precisa ir até lá! Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar. Eu vou tocar no sapo. Quem vai sair do lugar? O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Agora é a sua vez! Toque no Som do robô, lá na mesa. Abra a gaveta azul, a da seta. Toque no Ir até, o do alvo. Toque na figura do Ir até. Escolha o sapo. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O robô foi até o sapo? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+      "plannedVideo": "Título: O robô vai até o sapo\n\nO nosso robô já sabe que o sapo chamou. Agora ele precisa ir até lá! Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar. Eu vou tocar no sapo. Quem vai sair do lugar? O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos! Agora é a sua vez! Toque no Som do robô, lá na mesa. Abra a gaveta azul, a da seta. Toque no Ir até, o do alvo. Toque na figura do Ir até. Escolha o sapo. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O robô foi até o sapo? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
@@ -1083,13 +1083,21 @@
           {
             "id": "sapo-envia-coracao",
             "label": "O sapo envia um coração.",
-            "hint": "O Enviar mora na gaveta verde, a da estrela. Toque na figura dele e escolha o coração.",
+            "hint": "No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_enviar_sinal",
-              "withinBlock": "sz_frame_cv_tocar",
+              "blockType": "sz_frame_cv_tocar",
               "fields": {
-                "SINAL": "coracao"
+                "QUEM": "pronta:sapo"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforePattern": {
+                  "blockType": "sz_cv_enviar_sinal",
+                  "fields": {
+                    "SINAL": "coracao"
+                  }
+                }
               }
             }
           }
@@ -1130,13 +1138,21 @@
           {
             "id": "sapo-envia-coracao-parte-3",
             "label": "O sapo envia um coração.",
-            "hint": "O Enviar mora na gaveta verde, a da estrela. Toque na figura dele e escolha o coração.",
+            "hint": "No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_enviar_sinal",
-              "withinBlock": "sz_frame_cv_tocar",
+              "blockType": "sz_frame_cv_tocar",
               "fields": {
-                "SINAL": "coracao"
+                "QUEM": "pronta:sapo"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforePattern": {
+                  "blockType": "sz_cv_enviar_sinal",
+                  "fields": {
+                    "SINAL": "coracao"
+                  }
+                }
               }
             }
           },
@@ -1191,13 +1207,21 @@
           {
             "id": "sapo-envia-coracao-parte-4",
             "label": "O sapo envia um coração.",
-            "hint": "O Enviar mora na gaveta verde, a da estrela. Toque na figura dele e escolha o coração.",
+            "hint": "No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_enviar_sinal",
-              "withinBlock": "sz_frame_cv_tocar",
+              "blockType": "sz_frame_cv_tocar",
               "fields": {
-                "SINAL": "coracao"
+                "QUEM": "pronta:sapo"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforePattern": {
+                  "blockType": "sz_cv_enviar_sinal",
+                  "fields": {
+                    "SINAL": "coracao"
+                  }
+                }
               }
             }
           },

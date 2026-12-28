@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
-import { etapaTemMapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
+import { mapaDaEtapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { bandTrackReadonly } from '@/server/members'
@@ -45,9 +45,11 @@ export default async function EtapaBibliotecaPage({
     </KidsBand>
   )
   // Se o acervo mudar entre a trilha e o mapa, a criança vê a lista da etapa, nunca uma página vazia.
-  return etapaTemMapa(activities) ? (
+  const mapa = mapaDaEtapa(activities)
+  return mapa ? (
     <LibraryActivities
       subjectKey={session.id}
+      adiantarAcesso={mapa.adiantarAcesso}
       libraryId={libraryId}
       trilhaId={track.id}
       final={provaDaEtapa(track, item)}

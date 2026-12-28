@@ -1,6 +1,6 @@
 # Matemática do Construtor: plano de 45 aulas
 
-> **Aprovado pela dona em 27/12/2026, em execução, só na staging.** Ordem: telas novas, aulas módulo por módulo, jogos novos das bibliotecas, trilha, simulados e apostila. Vídeos e vozes só depois de ela ver as aulas e autorizar. A produção não muda.
+> **Aprovado pela dona em 27/12/2026 e feito, só na staging:** telas novas, 45 aulas, 42 jogos novos, trilha, simulados, apostila e caderno de desafios. Vídeos e vozes só depois de ela ver as aulas e autorizar. A produção não muda.
 > Parte da comparação em [O que falta em Matemática](../../../aulas-interativas-tecnico/matematica-olimpica/O-QUE-FALTA-2026-12-27.md).
 
 O curso passa de 25 para 45 aulas e ensina as 53 habilidades da BNCC do 4º e do 5º ano e os 26 assuntos da OBMEP

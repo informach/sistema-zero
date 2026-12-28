@@ -24,7 +24,9 @@ await fingirNavegacao({
   useRouter: () => router,
 })
 
-const { StudioFullEditor } = await import('../src/components/kids/studio-full-editor')
+const { StudioFullEditor } = await import(
+  '@sistemazero/member-shell/components/creator/studio-full-editor'
+)
 const { FocusModeProvider, useFocusMode } = await import('../src/components/kids/focus-mode')
 
 type EditorProps = Parameters<typeof StudioFullEditor>[0]

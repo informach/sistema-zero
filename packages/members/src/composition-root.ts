@@ -3001,6 +3001,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
   })
 
+  let lagTimer: ReturnType<typeof setInterval> | null = null
   let cleanupTimer: ReturnType<typeof setInterval> | null = null
   let broadcastTimer: ReturnType<typeof setInterval> | null = null
   let broadcastCycle: Promise<unknown> | null = null
@@ -3122,6 +3123,15 @@ export async function createApplication(env: Env): Promise<Application> {
   return {
     logger,
     async start() {
+      // Distinguir pausas do processo de espera no banco ou em outros serviços.
+      let previous = performance.now()
+      lagTimer = setInterval(() => {
+        const now = performance.now()
+        const delayMs = Math.round(now - previous - 1_000)
+        previous = now
+        if (delayMs >= 500) logger.warn('members.runtime.lag', { delayMs })
+      }, 1_000)
+      lagTimer.unref?.()
       publicationWorker?.start()
       accessRights.start()
       scholarships.start()
@@ -3207,6 +3217,7 @@ export async function createApplication(env: Env): Promise<Application> {
       logger.info('http.listening', { port: env.PORT, host: env.HOST })
     },
     async stop() {
+      if (lagTimer) clearInterval(lagTimer)
       await publicationWorker?.stop()
       // Timers primeiro: nenhum ciclo novo começa enquanto o resto desliga.
       if (liveDeadlineTimer) clearInterval(liveDeadlineTimer)

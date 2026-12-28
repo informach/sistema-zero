@@ -451,7 +451,8 @@ export const PERGUNTAS_DESENHADAS: readonly PerguntaDesenhada[] = [
           cenario: 'noite',
           escuro: true,
           atores: [
-            { quem: 'lampada', coluna: 1, linha: 2 },
+            { quem: 'lampada', coluna: 1, linha: 1 },
+            { quem: 'passaro', coluna: 2, linha: 3 },
             {
               quem: 'foguete',
               coluna: 4,
@@ -473,7 +474,8 @@ export const PERGUNTAS_DESENHADAS: readonly PerguntaDesenhada[] = [
           cenario: 'noite',
           escuro: true,
           atores: [
-            { quem: 'lampada', coluna: 1, linha: 2 },
+            { quem: 'lampada', coluna: 1, linha: 1 },
+            { quem: 'passaro', coluna: 2, linha: 3 },
             { quem: 'foguete', coluna: 4, linha: 3, acao: 'parado' },
           ],
         },

@@ -3,7 +3,8 @@
  * o desenho e a pergunta de cada rodada, outro caso para praticar e espaço para resolver. Apoio
  * opcional: a prática continua sendo na tela.
  *
- *   1. bancada das bibliotecas no ar e `fotos.mjs` (as fotos ficam em `.cache/`)
+ *   1. bancada das bibliotecas no ar e `fotos.mjs` (as fotos ficam em `.cache/`). Os jogos 26 a 39 do
+ *      Construtor não têm foto: o texto e o desenho deles estão em `jogos-do-ano.ts` e `figuras.ts`
  *   2. bun gerar.ts construtor inventor ...     (escreve o HTML e o `.json` do Word em `.cache/`)
  *   3. python imprimir.py construtor ...        (escreve `materiais/atividades.*` e `resolucoes.*`)
  *
@@ -151,7 +152,7 @@ p{margin:0}
 .abre .cab p{font-size:12pt;font-weight:700;margin-top:1mm}
 .lista{margin-top:5mm;display:flex;flex-direction:column}
 .lista a{display:grid;grid-template-columns:9mm 1fr 9mm;gap:3mm;align-items:baseline;color:inherit;text-decoration:none;border-bottom:.25mm solid #dde4ef;min-height:var(--linha);line-height:var(--linha)}
-.lista .n{font:800 11pt 'Baloo 2';color:var(--forte);text-align:right}
+.lista .n{font:800 11pt/1 'Baloo 2';color:var(--forte);text-align:right}
 .lista .tt{font-weight:800;color:#0f1a33}
 .lista .p{text-align:right;font-weight:800;color:var(--forte)}
 .colunas{display:grid;grid-template-columns:1fr 1fr;gap:6mm;flex:1;min-height:0;align-items:start}
@@ -242,7 +243,7 @@ ${rodape()}</section>`)
     const lista = jogos.filter((j) => j.nivel === nivel)
     const primeira = paginas.length + 2
     paginas.push(`<section class="pagina abre" ${cor(nivel)}><div class="cab"><h2>${NOME_DO_NIVEL[nivel]}</h2><p>${lista.length} jogos, com três rodadas cada um</p></div>
-<div class="lista" style="--linha:${lista.length > 28 ? '6mm' : '8.6mm'}">${lista
+<div class="lista" style="--linha:${lista.length > 36 ? '5.7mm' : lista.length > 28 ? '6mm' : '8.6mm'}">${lista
       .map(
         (j, i) =>
           `<a href="#${j.nivel}-${j.numero}"><span class="n">${j.numero}</span><span class="tt">${t(j.titulo)}</span><span class="p">${primeira + i}</span></a>`,
@@ -303,12 +304,17 @@ if (args[0] === '--pedidos') {
     )
     if (ruins.length) console.log(faixa, 'pergunta que fala de um desenho sem foto:', ruins)
     mkdirSync(resolve(CACHE, faixa), { recursive: true })
+    for (const r of jogos.flatMap((j) => j.rodadas))
+      if (r.figura && r.foto) writeFileSync(r.foto.replace(/png$/, 'svg'), r.figura)
     writeFileSync(resolve(CACHE, `${faixa}-atividades.html`), caderno(faixa, jogos))
     writeFileSync(resolve(CACHE, `${faixa}-resolucoes.html`), resolucoes(faixa, jogos))
     const doWord = jogos.map((j) => ({
       ...j,
       nomeDoNivel: NOME_DO_NIVEL[j.nivel],
-      rodadas: j.rodadas.map((r, i) => ({ ...r, foto: r.foto ? fotoJpg(faixa, j, i + 1) : null })),
+      rodadas: j.rodadas.map(({ figura, ...r }, i) => ({
+        ...r,
+        foto: r.foto ? fotoJpg(faixa, j, i + 1) : null,
+      })),
     }))
     writeFileSync(resolve(CACHE, `${faixa}.json`), JSON.stringify(doWord))
     console.log(faixa, jogos.length, 'jogos')

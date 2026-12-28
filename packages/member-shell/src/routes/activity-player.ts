@@ -1,5 +1,6 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
+import { setTimeout as delay } from 'node:timers/promises'
 import {
   ActivityAttemptCardSchema,
   ActivityCataloguePageSchema,
@@ -75,7 +76,7 @@ export type ActivityGateway = (
     body?: unknown
     query?: Record<string, string | undefined>
   },
-) => Promise<{ status: number; body: unknown }>
+) => Promise<{ status: number; body: unknown; retryAfter?: string }>
 export type ActivitySession = { getSession(): Promise<SessionUser | null> }
 /** Bucket privado (servidor): os bytes nunca passam pelo Members. */
 export type ActivityStorage = {
@@ -83,6 +84,17 @@ export type ActivityStorage = {
   create(key: string, bytes: Uint8Array, contentType: string): Promise<void>
 }
 type Params<T> = { params: Promise<T> }
+
+const sheetSchema = z.object({
+  activityId: IdentityUuidSchema,
+  libraryId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  number: z.number(),
+  current: z.boolean(),
+  withdrawn: z.boolean(),
+  variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
+  content: LearnerActivityContentSchema,
+})
 
 const MATERIAL_MAX_BYTES = 20 * 1024 * 1024
 const PROJECT_CONTENT_TYPE = 'application/json'
@@ -471,10 +483,11 @@ export function createActivityPlayerRoutes(deps: {
             const disponiveis: { libraryId: string; slug?: string }[] = []
             const visitados = new Set<string>()
             let after: string | undefined
-            // O cursor é do Members, sempre vinculado à sessão. Limite de segurança
-            // acima das sete páginas de todo o catálogo publicado.
+            // Só níveis e provas da mesma faixa e matéria. Uma página pode ficar
+            // vazia após a conferência das licenças e ainda ter continuação.
             for (let i = 0; i < 10; i++) {
               const result = await call(request, '/members/activity-libraries', 'GET', undefined, {
+                relatedTo: libraryId,
                 limit: '20',
                 ...(after ? { after } : {}),
               })
@@ -555,41 +568,57 @@ export function createActivityPlayerRoutes(deps: {
         return guarded(
           request,
           async () => {
-            const result = await deps.gateway(
-              `/members/activities/${activityId}/revisions/${revisionId}`,
-              {
-                method: 'GET',
-                signal: request.signal,
-                timeoutMs: 8_000,
-                ...(variantId ? { query: { variantId } } : {}),
-              },
-            )
-            if (result.status >= 400) return upstreamError(result)
-            const parsed = z
-              .object({
-                activityId: IdentityUuidSchema,
-                libraryId: IdentityUuidSchema,
-                revisionId: IdentityUuidSchema,
-                number: z.number(),
-                current: z.boolean(),
-                withdrawn: z.boolean(),
-                variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
-                content: LearnerActivityContentSchema,
+            const deadline = performance.now() + 8000
+            // A leitura da revisão e a chave para iniciar têm decisões independentes.
+            // Se a auditoria atrasar, refazer o par do zero uma única vez, dentro
+            // do orçamento original. Nunca reaproveitar a autorização da tentativa anterior.
+            for (let attempt = 0; attempt < 2; attempt++) {
+              if (attempt) {
+                if (deadline - performance.now() < 1200) break
+                await delay(150, undefined, { signal: request.signal })
+              }
+              const remaining = () => Math.floor(deadline - performance.now())
+              request.signal.throwIfAborted()
+              const budget = remaining()
+              if (budget <= 0) break
+              const result = await deps.gateway(
+                `/members/activities/${activityId}/revisions/${revisionId}`,
+                {
+                  method: 'GET',
+                  signal: request.signal,
+                  timeoutMs: Math.min(5500, budget),
+                  ...(variantId ? { query: { variantId } } : {}),
+                },
+              )
+              if (result.status === 503 && !result.retryAfter && !attempt) continue
+              if (result.status >= 400) return upstreamError(result)
+              const parsed = sheetSchema.safeParse(result.body)
+              if (
+                !parsed.success ||
+                parsed.data.activityId !== activityId.toLowerCase() ||
+                parsed.data.revisionId !== revisionId.toLowerCase()
+              )
+                return UNAVAILABLE()
+              request.signal.throwIfAborted()
+              const accessBudget = remaining()
+              if (accessBudget <= 0) break
+              const access = await deps.gateway(
+                `/members/activity-libraries/${parsed.data.libraryId}/access`,
+                { method: 'GET', signal: request.signal, timeoutMs: Math.min(5500, accessBudget) },
+              )
+              if (access.status === 503 && !access.retryAfter && !attempt) continue
+              if (access.status !== 200 && ![403, 404].includes(access.status))
+                return upstreamError(access)
+              const license =
+                access.status === 200 ? LearnerLibraryAccessSchema.safeParse(access.body) : null
+              if (license && (!license.success || license.data.libraryId !== parsed.data.libraryId))
+                return UNAVAILABLE()
+              return reply({
+                ...parsed.data,
+                libraryAccess: license?.success ? license.data : null,
               })
-              .safeParse(result.body)
-            if (!parsed.success) return UNAVAILABLE()
-            const access = await call(
-              request,
-              `/members/activity-libraries/${parsed.data.libraryId}/access`,
-              'GET',
-            )
-            if (access.status !== 200 && ![403, 404].includes(access.status))
-              return upstreamError(access)
-            const license =
-              access.status === 200 ? LearnerLibraryAccessSchema.safeParse(access.body) : null
-            if (license && (!license.success || license.data.libraryId !== parsed.data.libraryId))
-              return UNAVAILABLE()
-            return reply({ ...parsed.data, libraryAccess: license?.success ? license.data : null })
+            }
+            return UNAVAILABLE()
           },
           'activity.sheet_failed',
         )

@@ -23,7 +23,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
           'Um quadro com quatro casas: milhar, centena, dezena e unidade. Embaixo de cada casa, quantas fichas ela tem: 3, 12, 0 e 5.',
         valores: { casas: ['milhar', 'centena', 'dezena', 'unidade'], fichas: [3, 12, 0, 5] },
       },
-      alternativas: ['31205', '3125', '4205', '4250', '3205'],
+      alternativas: ['31.205', '3.125', '4.205', '4.250', '3.205'],
       certa: 2,
       porques: {
         0: 'Você juntou os números sem fazer a troca. Dez das 12 centenas formam um milhar.',
@@ -32,7 +32,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
         4: 'Faltou a troca: 12 centenas são 1 milhar e 2 centenas.',
       },
       comoPensar:
-        '12 centenas são 1 milhar e 2 centenas. Com os 3 milhares, ficam 4 milhares, 2 centenas, 0 dezena e 5 unidades: 4205.',
+        '12 centenas são 1 milhar e 2 centenas. Com os 3 milhares, ficam 4 milhares, 2 centenas, 0 dezena e 5 unidades: 4.205.',
     },
     {
       tema: 'Fração de um inteiro',
@@ -189,7 +189,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
       certa: 0,
       porques: {
         1: 'Com 20 estojos, você guardou 240 lápis. Ainda sobram 48 na caixa.',
-        2: 'Pôs um zero no meio. 200 estojos guardariam 2400 lápis.',
+        2: 'Pôs um zero no meio. 200 estojos guardariam 2.400 lápis.',
         3: 'Tirou 12 de 288: guardou um estojo só.',
         4: 'Com 22 estojos, você guardou 264 lápis. Os 24 que sobram enchem mais 2.',
       },

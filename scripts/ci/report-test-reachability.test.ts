@@ -66,3 +66,22 @@ test('critical files that disappeared stay failures; dotted modules and director
   expect(result.missingCritical).toEqual(['missing.ts'])
   expect(result.reachedCount).toBe(3)
 })
+
+test('o módulo compartilhado exige import pelo aplicativo e um arquivo presente', () => {
+  const f = fixture()
+  const sharedCriticalFiles = ['components/creator/stage.tsx']
+  const kids = { ...f.kids, criticalFiles: [], sharedCriticalFiles }
+  const shared = { ...kids, packageRoot: join(kids.packageRoot, '../member-shell') }
+  f.file(shared, 'src/components/creator/stage.tsx', 'export const Stage = true')
+  const entry = "import '@sistemazero/member-shell/components/creator/stage'"
+  f.file(f.familia, 'tests/entry.test.ts', entry)
+  expect(analyzeReachability(kids, f.scopes).missingCritical).toHaveLength(1)
+  f.file(kids, 'tests/entry.test.ts', entry)
+  const result = analyzeReachability(kids, f.scopes)
+  expect(result.missingCritical).toEqual([])
+  expect(result.reachedCount).toBe(0)
+  expect(
+    analyzeReachability({ ...kids, sharedCriticalFiles: ['components/creator/gone.tsx'] }, f.scopes)
+      .missingCritical,
+  ).toHaveLength(1)
+})

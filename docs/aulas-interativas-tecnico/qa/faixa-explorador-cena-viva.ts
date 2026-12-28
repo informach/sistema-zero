@@ -469,6 +469,30 @@ const acende = tocar('lampada', 'eu.luz("acender");')
 const gostaDaLuz = quando('acender', 'passaro', [], ['eu.cara("feliz");'])
 const soComLuz = se('luz-acesa', andar('cima', 3))
 const chamaALuz = comecar('passaro', ...repetirAte('luz-acesa', 'eu.pular();'))
+const decolagem = (livre = false) =>
+  bloco(
+    livre ? 'altura-escolhida' : 'foguete-so-com-luz',
+    livre
+      ? 'O foguete só sobe se a luz está acesa.'
+      : 'Com a luz acesa, o foguete sobe três casas.',
+    livre
+      ? 'No Ao tocar do foguete, ponha o Andar para cima dentro do Se com a lâmpada acesa.'
+      : 'No Ao tocar do foguete, ponha o Se com a lâmpada acesa. Dentro dele, escolha a seta para cima e o 3 no Andar.',
+    {
+      blockType: TOCAR,
+      fields: { QUEM: nome('foguete') },
+      beforePattern: {
+        blockType: 'sz_cv_se',
+        fields: { COND: 'luz-acesa' },
+        inputBlocks: {
+          FAZER: {
+            blockType: 'sz_cv_andar',
+            fields: livre ? { SETA: 'cima' } : { SETA: 'cima', CASAS: '3' },
+          },
+        },
+      },
+    },
+  )
 const FOGUETE = {
   escuro: naBandeira(
     'comeca-no-escuro',
@@ -486,31 +510,25 @@ const FOGUETE = {
   feliz: noToque(
     'passaro-feliz-no-claro',
     'lampada',
-    'O pássaro fica feliz quando a luz acende.',
+    'O pássaro muda de carinha quando a luz acende.',
     'Escolha o pássaro. Ponha o Ao acender, da gaveta amarela, e a Carinha embaixo.',
     { does: 'light-on' },
     { does: 'face', who: 'pronta:passaro', when: 'acender' },
   ),
-  se: bloco(
-    'foguete-so-com-luz',
-    'O foguete só sobe se a luz está acesa.',
-    'O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.',
-    {
-      blockType: 'sz_cv_se',
-      withinBlock: TOCAR,
-      fields: { COND: 'luz-acesa' },
-      inputBlocks: { FAZER: { blockType: 'sz_cv_andar', fields: { SETA: 'cima' } } },
-    },
-  ),
+  se: decolagem(),
+  alturaLivre: decolagem(true),
   ate: bloco(
     'repete-ate-a-luz',
     'O pássaro pula até a luz acender.',
     'Escolha o pássaro. No Começar dele, ponha o Repetir até, com a lâmpada acesa e o Pular dentro.',
     {
-      blockType: 'sz_cv_repetir_ate',
-      withinBlock: COMECAR,
-      fields: { COND: 'luz-acesa' },
-      inputBlocks: { FAZER: { blockType: 'sz_cv_pular' } },
+      blockType: COMECAR,
+      fields: { QUEM: nome('passaro') },
+      beforePattern: {
+        blockType: 'sz_cv_repetir_ate',
+        fields: { COND: 'luz-acesa' },
+        inputBlocks: { FAZER: { blockType: 'sz_cv_pular' } },
+      },
     },
   ),
   pulando: naBandeira(
@@ -520,12 +538,19 @@ const FOGUETE = {
     { does: 'jump', who: 'pronta:passaro', when: 'comecar', times: 3 },
   ),
   avisa: extra(
-    noToque(
+    bloco(
       'foguete-avisa-no-escuro',
-      'foguete',
       'No escuro, o foguete avisa com um som.',
       'Ponha outro Se embaixo do primeiro. Escolha a lâmpada apagada e ponha um Som dentro.',
-      { does: 'sound', who: 'pronta:foguete', when: 'tocar' },
+      {
+        blockType: TOCAR,
+        fields: { QUEM: nome('foguete') },
+        beforePattern: {
+          blockType: 'sz_cv_se',
+          fields: { COND: 'luz-apagada' },
+          inputBlocks: { FAZER: { blockType: 'sz_cv_som' } },
+        },
+      },
     ),
   ),
 }
@@ -536,7 +561,7 @@ const resgate = (...roteiros: string[]) =>
     '2d',
     'lagoa',
     [
-      // No encontro os dois ficam na mesma casa: quem vem por último é desenhado na frente, e a festa é do sapo.
+      // O Ir até mostra os dois na mesma casa. O sapo pula sem ficar atrás do robô.
       ['robo', 5, 2],
       ['sapo', 1, 2],
     ],
@@ -570,8 +595,15 @@ const RESGATE = {
   envia: bloco(
     'sapo-envia-coracao',
     'O sapo envia um coração.',
-    'O Enviar mora na gaveta verde, a da estrela. Toque na figura dele e escolha o coração.',
-    { blockType: 'sz_cv_enviar_sinal', withinBlock: TOCAR, fields: { SINAL: 'coracao' } },
+    'No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.',
+    {
+      blockType: TOCAR,
+      fields: { QUEM: nome('sapo') },
+      beforePattern: {
+        blockType: 'sz_cv_som',
+        beforePattern: { blockType: 'sz_cv_enviar_sinal', fields: { SINAL: 'coracao' } },
+      },
+    },
   ),
   recebe: noToque(
     'robo-responde',
@@ -1144,7 +1176,7 @@ export const CURSOS: readonly CursoExplorador[] = [
     descricaoCurta: 'Ensine o foguete a olhar a luz antes de subir.',
     descricaoLonga:
       'Está escuro e o foguete não pode decolar. A criança acende a lâmpada, ensina o foguete a fazer uma pergunta antes de subir e faz o pássaro pular até a luz chegar.',
-    oQueFaz: 'Monta um foguete que só sobe com a luz acesa',
+    oQueFaz: 'Programa um foguete que só sobe com a luz acesa',
     ideia: 'O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro.',
     blocosNovos: 'Acender, Ao acender, Se, Repetir até',
     novidade: 'As duas primeiras decisões do programa: Se e Repetir até.',
@@ -1165,7 +1197,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         'Toque na bandeira verde. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.',
     },
     ponteAbertura:
-      'Toque na bandeira verde e toque no foguete. Ele subiu? O que será que ele está esperando?',
+      'Toque na bandeira verde e no foguete. Ele ficou parado? Toque na lâmpada e depois no foguete outra vez. O que mudou?',
     aulas: [
       { desde: 0, titulo: 'A luz acende' },
       { desde: 3, titulo: 'O foguete decide' },
@@ -1197,7 +1229,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         objetivo: 'Usar o Se para o foguete subir só com a luz acesa.',
         ponte: `Escolha o foguete, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta laranja, a das setas que dão a volta, toque no Se. Na gaveta azul, a da seta, toque no Andar. Toque na seta dele e escolha a que aponta para cima. Toque no número e escolha o 3. Aperte Rodar. Toque na lâmpada e, depois, no foguete. Ele subiu? ${VERIFICAR}`,
         depois: noite(apaga, acende, gostaDaLuz, tocar('foguete', ...soComLuz)),
-        objetivos: [FOGUETE.escuro, FOGUETE.luz, FOGUETE.se],
+        objetivos: [FOGUETE.escuro, FOGUETE.luz, FOGUETE.feliz, FOGUETE.se],
         quiz: {
           desenho: 'foguete',
           titulo: 'Antes de tocar: ele sobe?',
@@ -1208,8 +1240,9 @@ export const CURSOS: readonly CursoExplorador[] = [
           palco: {
             cenario: 'noite',
             elenco: [
-              { quem: 'lampada', coluna: 1, linha: 2 },
+              { quem: 'lampada', coluna: 1, linha: 1 },
               { quem: 'foguete', coluna: 4, linha: 3 },
+              { quem: 'passaro', coluna: 2, linha: 3 },
             ],
             escuro: true,
           },
@@ -1220,13 +1253,20 @@ export const CURSOS: readonly CursoExplorador[] = [
         objetivo: 'Usar o Repetir até para o pássaro pular enquanto está escuro.',
         ponte: `Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta laranja, a das setas que dão a volta, toque no Repetir até. Na gaveta azul, a da seta, toque no Pular. Aperte Rodar. Toque na lâmpada do palco. O pássaro parou de pular? ${VERIFICAR}`,
         depois: noite(apaga, acende, gostaDaLuz, tocar('foguete', ...soComLuz), chamaALuz),
-        objetivos: [FOGUETE.luz, FOGUETE.se, FOGUETE.ate, FOGUETE.pulando],
+        objetivos: [
+          FOGUETE.escuro,
+          FOGUETE.luz,
+          FOGUETE.feliz,
+          FOGUETE.se,
+          FOGUETE.ate,
+          FOGUETE.pulando,
+        ],
       },
       {
         titulo: 'A decolagem do seu jeito',
         livre: true,
         objetivo: 'Mudar uma coisa na decolagem e enviar.',
-        ponte: `Escolha uma coisa para mudar: a altura do foguete ou a carinha do pássaro. Mude só ela. Aperte Rodar. Toque na lâmpada e no foguete. O que ficou diferente? ${ENVIAR}`,
+        ponte: `Mude a altura do foguete ou a carinha do pássaro. Aperte Rodar. Toque na lâmpada e no foguete. O que ficou diferente? ${ENVIAR}`,
         depois: noite(
           apaga,
           acende,
@@ -1234,7 +1274,15 @@ export const CURSOS: readonly CursoExplorador[] = [
           tocar('foguete', ...soComLuz, ...se('luz-apagada', 'eu.som("sino");')),
           chamaALuz,
         ),
-        objetivos: [FOGUETE.escuro, FOGUETE.luz, FOGUETE.se, FOGUETE.ate, FOGUETE.avisa],
+        objetivos: [
+          FOGUETE.escuro,
+          FOGUETE.luz,
+          FOGUETE.feliz,
+          FOGUETE.alturaLivre,
+          FOGUETE.ate,
+          FOGUETE.pulando,
+          FOGUETE.avisa,
+        ],
       },
     ],
   },

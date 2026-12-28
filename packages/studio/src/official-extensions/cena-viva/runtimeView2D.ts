@@ -51,7 +51,13 @@ export const cenaView2DSource = `
   function actorPos(a, t) {
     if (P.drag && P.drag.quem === a.quem) return logical(P.drag);
     var at = actorCell(a, t);
-    return { x: cellX(at.col), y: cellY(at.row) - at.hop * 70 };
+    // O encontro ocupa uma única casa lógica, com uma metade para cada rosto.
+    var dx = 0;
+    if (a.pair && P.actors[a.pair].visible && a.visible && !P.parado) {
+      var other = actorCell(P.actors[a.pair],t);
+      dx = a.side * 47 * Math.max(0,1-Math.abs(at.col-other.col)-Math.abs(at.row-other.row));
+    }
+    return { x: cellX(at.col) + dx, y: cellY(at.row) - at.hop * 70, split: dx };
   }
 
   function drawScene(ctx) {
@@ -139,6 +145,7 @@ export const cenaView2DSource = `
     var img = handle && handle.loaded ? handle.img : null;
     ctx.save();
     if (!a.visible) ctx.globalAlpha = 0.35;
+    else if (!P.light && a.quem === 'pronta:lampada') ctx.globalAlpha = 0.6;
     // A2: a sombra no chão da casa.
     ctx.fillStyle = 'rgba(8,16,40,0.22)';
     ctx.beginPath();
@@ -198,13 +205,17 @@ export const cenaView2DSource = `
     ctx.setLineDash([]);
     drawScene(ctx);
     drawGrid(ctx);
+    // No escuro, preserve a luz de recorte dos personagens para a criança achar onde tocar.
+    if (!P.light) {
+      ctx.fillStyle = 'rgba(5,10,30,0.4)';
+      ctx.fillRect(0, 0, W, H);
+    }
     P.frente.forEach(function (name) {
       if (!P.drag || P.drag.quem !== name) drawActor(ctx, P.actors[name], t);
     });
     if (P.drag) drawActor(ctx, P.actors[P.drag.quem], t);
     if (!P.light) {
-      // Luz e sombra: apagada, a cena escurece (os personagens continuam à vista).
-      ctx.fillStyle = 'rgba(5,10,30,0.55)';
+      ctx.fillStyle = 'rgba(5,10,30,0.25)';
       ctx.fillRect(0, 0, W, H);
     }
     P.frente.forEach(function (name) {
@@ -220,6 +231,7 @@ export const cenaView2DSource = `
       var a = P.actors[P.frente[i]];
       if (!a.visible && !P.parado) continue;
       var p = actorPos(a, t);
+      if (p.split && (pt.x - cellX(a.col)) * p.split < 0) continue;
       if (Math.abs(pt.x - p.x) <= CELL_W / 2 && Math.abs(pt.y - p.y) <= CELL_H / 2) {
         // Parado, a miniatura permite pegar até uma figura inteiramente coberta.
         var chosen = P.parado && P.actors[P.escolhido];

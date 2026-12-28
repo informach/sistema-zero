@@ -63,6 +63,8 @@ export type EsperaDaFaixaProps = Readonly<{
 }>
 
 export type NaoAbriuDaFaixaProps = Readonly<{
+  /** Quando a falha da Faísca ocupa uma janela, fechar volta ao ponto de partida. */
+  aoFecharJanela?: () => void
   ferramenta?: FerramentaDoEstado
   /** A frase grande. Sem ela, a da ferramenta ("O Pinta não abriu"). */
   titulo?: string

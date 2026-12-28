@@ -10084,10 +10084,10 @@
       "clipe": "criacao-de-jogos-explorador-a05-p01",
       "aula": 5,
       "titulo": "Só se for sim",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "entrada-do-clube",
-      "objetos": ["palco-noite", "porta-do-clube", "ursinho", "botao-rodar", "foguete"],
+      "objetos": ["palco-noite", "porta-do-clube", "ursinho", "botao-rodar", "foguete", "lampada"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -10095,7 +10095,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Hoje o Zappy ilumina o caminho.",
+          "ancora": "E o Zappy veio ajudar a gente.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -10105,7 +10105,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Você vai montar um foguete que só sobe quando a luz está acesa.",
+          "ancora": "Você vai programar este foguete. Ele só decola se a luz estiver acesa!",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -10125,7 +10125,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé está! A resposta é sim, então a porta abre.",
+          "ancora": "Sim! Olha o crachá do Dedé. A porta abre e ele pode entrar.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -10135,7 +10135,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "A resposta é não. A porta fica fechada, e ele espera.",
+          "ancora": "Sem crachá, a porta fica fechada. Olha o Dedé voltando pra ajudar! Agora o ursinho tem um crachá e pode entrar também.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -10146,7 +10146,19 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Depois, toque no foguete e descubra o que ele está esperando.",
+          "ancora": "Toque no foguete.",
+          "plano": "detalhe",
+          "alvo": "foguete",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele ficou parado. Agora toque na lâmpada.",
+          "plano": "detalhe",
+          "alvo": "lampada",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Toque de novo no foguete e veja a diferença!",
           "plano": "detalhe",
           "alvo": "foguete",
           "transicao": "continuidade"
@@ -10159,17 +10171,17 @@
           "pose": "aceno"
         },
         {
-          "ancora": "Hoje o Zappy ilumina o caminho.",
+          "ancora": "E o Zappy veio ajudar a gente.",
           "alvo": "helena",
           "pose": "apontar-d"
         },
         {
-          "ancora": "Hoje o Zappy ilumina o caminho.",
+          "ancora": "E o Zappy veio ajudar a gente.",
           "alvo": "zappy",
           "pose": "saudacao"
         },
         {
-          "ancora": "Hoje o Zappy ilumina o caminho.",
+          "ancora": "E o Zappy veio ajudar a gente.",
           "alvo": "zappy",
           "mecanismo": "mover",
           "detalhe": "O Zappy entra voando, aceso, e para ao lado da Helena.",
@@ -10181,15 +10193,15 @@
           "pose": "falando"
         },
         {
-          "ancora": "Você vai montar um foguete que só sobe quando a luz está acesa.",
+          "ancora": "Você vai programar este foguete. Ele só decola se a luz estiver acesa!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Você vai montar um foguete que só sobe quando a luz está acesa.",
+          "ancora": "Você vai programar este foguete. Ele só decola se a luz estiver acesa!",
           "alvo": "palco-noite",
           "mecanismo": "aparecer",
-          "detalhe": "O palco da noite entra ao lado da Helena: a lâmpada, o foguete e o pássaro."
+          "detalhe": "O foguete fica parado no escuro. A mão toca na lâmpada e depois no foguete. Ele sobe três casas, ao lado da Helena."
         },
         {
           "ancora": "Vamos começar?",
@@ -10239,12 +10251,12 @@
           }
         },
         {
-          "ancora": "O Dedé está! A resposta é sim, então a porta abre.",
+          "ancora": "Sim! Olha o crachá do Dedé. A porta abre e ele pode entrar.",
           "alvo": "dede-crianca",
           "pose": "andar"
         },
         {
-          "ancora": "O Dedé está! A resposta é sim, então a porta abre.",
+          "ancora": "Sim! Olha o crachá do Dedé. A porta abre e ele pode entrar.",
           "alvo": "porta-do-clube",
           "mecanismo": "troca-de-estado",
           "detalhe": "O Dedé mostra o crachá no peito. A porta abre, e ele passa."
@@ -10263,15 +10275,15 @@
           }
         },
         {
-          "ancora": "A resposta é não. A porta fica fechada, e ele espera.",
+          "ancora": "Sem crachá, a porta fica fechada. Olha o Dedé voltando pra ajudar! Agora o ursinho tem um crachá e pode entrar também.",
           "alvo": "dede-crianca",
           "pose": "apresentar"
         },
         {
-          "ancora": "A resposta é não. A porta fica fechada, e ele espera.",
+          "ancora": "Sem crachá, a porta fica fechada. Olha o Dedé voltando pra ajudar! Agora o ursinho tem um crachá e pode entrar também.",
           "alvo": "ursinho",
           "mecanismo": "mover",
-          "detalhe": "A porta não se mexe. O Dedé traz um banquinho para o ursinho esperar.",
+          "detalhe": "A porta fica fechada. O Dedé volta, entrega um crachá ao urso e só então a porta se abre.",
           "manterOrigemVisivel": true
         },
         {
@@ -10295,10 +10307,50 @@
           "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Depois, toque no foguete e descubra o que ele está esperando.",
+          "ancora": "Toque no foguete.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Toque no foguete.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no foguete, no escuro, e ele não sai do lugar. O pássaro pula sem parar."
+          "detalhe": "O pássaro pula no escuro. A mão toca no foguete, que não sobe. Tempo de ver: 1 s sem fala."
+        },
+        {
+          "ancora": "Ele ficou parado. Agora toque na lâmpada.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Ele ficou parado. Agora toque na lâmpada.",
+          "alvo": "lampada",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na lâmpada e o pássaro para. Tempo de ver: 1 s sem fala."
+        },
+        {
+          "ancora": "Toque de novo no foguete e veja a diferença!",
+          "alvo": "foguete",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O foguete sobe até a última casa e fica lá."
         }
       ],
       "terminaEm": "o palco escuro e o contorno em Rodar",
@@ -10310,7 +10362,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p02",
       "aula": 5,
       "titulo": "Começa no escuro",
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -10328,7 +10380,7 @@
       ],
       "planos": [
         {
-          "ancora": "Este é o nosso palco. A lâmpada está acesa, e dá para ver tudo.",
+          "ancora": "Vamos montar o jogo do foguete! Olhe o palco. A lâmpada está acesa.",
           "plano": "detalhe",
           "alvo": "palco-noite",
           "transicao": "continuidade"
@@ -10370,7 +10422,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "A lâmpada do bloco está acesa: assim, ele acende a luz.",
+          "ancora": "Olha a lâmpada acesa aqui no bloco. Desse jeito, ele acende a luz.",
           "plano": "detalhe",
           "alvo": "bloco-acender",
           "transicao": "continuidade"
@@ -10403,7 +10455,7 @@
           "plano": "proximo",
           "alvo": "lampada",
           "transicao": "continuidade",
-          "ocorrencia": 2
+          "ocorrencia": 1
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -10474,7 +10526,7 @@
       ],
       "eventos": [
         {
-          "ancora": "Este é o nosso palco. A lâmpada está acesa, e dá para ver tudo.",
+          "ancora": "Vamos montar o jogo do foguete! Olhe o palco. A lâmpada está acesa.",
           "alvo": "palco-noite",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Estúdio com a mesa vazia. No palco claro, a lâmpada acesa ganha um contorno."
@@ -10530,7 +10582,7 @@
           "detalhe": "A mão toca no bloco Acender. O Acender encaixa embaixo do Começar. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 1,2 s sem fala."
         },
         {
-          "ancora": "A lâmpada do bloco está acesa: assim, ele acende a luz.",
+          "ancora": "Olha a lâmpada acesa aqui no bloco. Desse jeito, ele acende a luz.",
           "alvo": "bloco-acender",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A lâmpada acesa, dentro do bloco, ganha um contorno."
@@ -10545,7 +10597,7 @@
           "ancora": "Eu escolho a apagada. Olha: o nome do bloco mudou para Apagar!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.7,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -10559,7 +10611,7 @@
           "ancora": "Eu escolho a apagada. Olha: o nome do bloco mudou para Apagar!",
           "alvo": "bloco-acender",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na lâmpada apagada. O menu fecha. O bloco troca o nome para Apagar, que ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na lâmpada apagada. O menu fecha. O bloco troca o nome para Apagar, que ganha um contorno. Tempo de ver: 0,7 s sem fala."
         },
         {
           "ancora": "Quando o jogo começar, como o palco vai ficar?",
@@ -10600,7 +10652,7 @@
           "mecanismo": "mover",
           "detalhe": "O palco escuro, com a lâmpada apagada.",
           "manterOrigemVisivel": true,
-          "ocorrencia": 2
+          "ocorrencia": 1
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -10706,7 +10758,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p03",
       "aula": 5,
       "titulo": "O toque que acende",
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -10722,7 +10774,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso jogo começa no escuro. Agora a gente precisa de um jeito de acender a luz.",
+          "ancora": "O Começar já apaga a luz. Mas olha o que acontece se eu tocar na lâmpada.",
           "plano": "proximo",
           "alvo": "lampada",
           "transicao": "continuidade"
@@ -10769,7 +10821,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vou apertar Rodar. Ficou escuro.",
+          "ancora": "Aperto Rodar. Ficou escuro.",
           "plano": "detalhe",
           "alvo": "botao-rodar",
           "transicao": "continuidade"
@@ -10850,10 +10902,10 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso jogo começa no escuro. Agora a gente precisa de um jeito de acender a luz.",
+          "ancora": "O Começar já apaga a luz. Mas olha o que acontece se eu tocar na lâmpada.",
           "alvo": "lampada",
           "mecanismo": "mover",
-          "detalhe": "O Estúdio com o grupo do Começar. O jogo liga, e a luz apaga.",
+          "detalhe": "A mão toca em Rodar e depois na lâmpada. Ainda não existe o segundo grupo. A luz não acende.",
           "manterOrigemVisivel": true
         },
         {
@@ -10903,7 +10955,7 @@
           "ancora": "Agora são dois grupos. O de cima apaga a luz no começo. O outro acende quando alguém toca.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.6,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -10917,10 +10969,10 @@
           "ancora": "Agora são dois grupos. O de cima apaga a luz no começo. O outro acende quando alguém toca.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Os dois grupos ganham um contorno, um de cada vez, quando são falados. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Os dois grupos ganham um contorno, um de cada vez, quando são falados. Tempo de ver: 0,6 s sem fala."
         },
         {
-          "ancora": "Vou apertar Rodar. Ficou escuro.",
+          "ancora": "Aperto Rodar. Ficou escuro.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -10934,7 +10986,7 @@
           }
         },
         {
-          "ancora": "Vou apertar Rodar. Ficou escuro.",
+          "ancora": "Aperto Rodar. Ficou escuro.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, e a luz apaga. Tempo de ver: 2 s sem fala."
@@ -11066,7 +11118,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p04",
       "aula": 5,
       "titulo": "O pássaro percebe",
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -11083,7 +11135,7 @@
       ],
       "planos": [
         {
-          "ancora": "A nossa luz já acende com um toque.",
+          "ancora": "Vamos testar o que já está pronto. Aperto Rodar e toco na lâmpada. Acendeu!",
           "plano": "proximo",
           "alvo": "lampada",
           "transicao": "continuidade"
@@ -11107,7 +11159,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele não espera um toque. Ele espera a luz acender.",
+          "ancora": "Olha a diferença. O Ao tocar espera um toque no personagem. O Ao acender espera a luz acender.",
           "plano": "detalhe",
           "alvo": "gaveta-quando",
           "transicao": "continuidade"
@@ -11216,7 +11268,7 @@
       ],
       "eventos": [
         {
-          "ancora": "A nossa luz já acende com um toque.",
+          "ancora": "Vamos testar o que já está pronto. Aperto Rodar e toco na lâmpada. Acendeu!",
           "alvo": "lampada",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com os dois grupos da lâmpada. A mão toca na lâmpada, e a luz acende.",
@@ -11241,7 +11293,7 @@
           "detalhe": "Dentro da gaveta aberta, só o bloco Ao acender ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada."
         },
         {
-          "ancora": "Ele não espera um toque. Ele espera a luz acender.",
+          "ancora": "Olha a diferença. O Ao tocar espera um toque no personagem. O Ao acender espera a luz acender.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O bloco Ao acender continua em destaque na gaveta, ao lado do Ao tocar."
@@ -11358,7 +11410,7 @@
           "ancora": "Pode deixar o rosto feliz, como o meu, ou tocar nele e escolher outro.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.8,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -11372,7 +11424,7 @@
           "ancora": "Pode deixar o rosto feliz, como o meu, ou tocar nele e escolher outro.",
           "alvo": "campo-carinha",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O rostinho do bloco ganha um contorno. As outras carinhas aparecem por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O rostinho do bloco ganha um contorno. As outras carinhas aparecem por um instante, sem a mão. Tempo de ver: 0,8 s sem fala."
         },
         {
           "ancora": "Aperte Rodar, o botão verde.",
@@ -11436,7 +11488,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p05",
       "aula": 5,
       "titulo": "A pergunta do foguete",
-      "duracaoEstimadaS": 147,
+      "duracaoEstimadaS": 141,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -11733,7 +11785,7 @@
           "ancora": "A figura diz qual é a pergunta. Aqui tem uma lâmpada acesa: a luz está acesa?",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 1.2,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -11747,13 +11799,13 @@
           "ancora": "A figura diz qual é a pergunta. Aqui tem uma lâmpada acesa: a luz está acesa?",
           "alvo": "bloco-se",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A lâmpada acesa, dentro do Se, ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A lâmpada acesa, dentro do Se, ganha um contorno. Tempo de ver: 1,2 s sem fala."
         },
         {
           "ancora": "Se a resposta é sim, acontece o que está neste espaço de dentro. Se é não, nada acontece.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.85,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -11767,7 +11819,7 @@
           "ancora": "Se a resposta é sim, acontece o que está neste espaço de dentro. Se é não, nada acontece.",
           "alvo": "bloco-se",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O espaço vazio dentro do Se ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O espaço vazio dentro do Se ganha um contorno. Tempo de ver: 0,85 s sem fala."
         },
         {
           "ancora": "Eu abro a gaveta azul, a da seta.",
@@ -11785,7 +11837,7 @@
           "ancora": "Toco na seta do bloco e escolho a que aponta para cima.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.9,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -11799,13 +11851,13 @@
           "ancora": "Toco na seta do bloco e escolho a que aponta para cima.",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na seta do Andar. O menu abre, ela toca na seta para cima, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na seta do Andar. O menu abre, ela toca na seta para cima, e o bloco muda. Tempo de ver: 0,9 s sem fala."
         },
         {
           "ancora": "Toco no número e escolho o três, para ele subir bem alto.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.85,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -11819,7 +11871,7 @@
           "ancora": "Toco no número e escolho o três, para ele subir bem alto.",
           "alvo": "numero-do-andar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número do Andar. O menu abre, ela toca no 3, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número do Andar. O menu abre, ela toca no 3, e o bloco muda. Tempo de ver: 0,85 s sem fala."
         },
         {
           "ancora": "Vou apertar Rodar.",
@@ -12008,7 +12060,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p06",
       "aula": 5,
       "titulo": "Pula até a luz acender",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 114,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -12246,7 +12298,7 @@
           "ancora": "Ele não tem número. No lugar, tem uma lâmpada acesa: ele repete até a luz acender.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.85,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12260,7 +12312,7 @@
           "ancora": "Ele não tem número. No lugar, tem uma lâmpada acesa: ele repete até a luz acender.",
           "alvo": "bloco-repetir-ate",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A lâmpada acesa, dentro do bloco, ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A lâmpada acesa, dentro do bloco, ganha um contorno. Tempo de ver: 0,85 s sem fala."
         },
         {
           "ancora": "Eu abro a gaveta azul, a da seta.",
@@ -12278,7 +12330,7 @@
           "ancora": "Vou apertar Rodar. Está escuro, e ele pula sem parar!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 2,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12292,13 +12344,14 @@
           "ancora": "Vou apertar Rodar. Está escuro, e ele pula sem parar!",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, a luz apaga, e o pássaro pula sem parar. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, a luz apaga, e o pássaro pula sem parar. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Agora eu vou acender a luz. O que o pássaro vai fazer?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
+          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -12366,7 +12419,7 @@
           "ancora": "Aperte Rodar, o botão verde.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 2,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12380,7 +12433,7 @@
           "ancora": "Aperte Rodar, o botão verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. A luz apaga, e o pássaro pula sem parar. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. A luz apaga, e o pássaro pula sem parar. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Depois, toque na lâmpada, lá no palco.",
@@ -12424,7 +12477,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p07",
       "aula": 5,
       "titulo": "A decolagem do seu jeito",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -12433,6 +12486,9 @@
         "menu-de-casas",
         "botao-rodar",
         "mesa",
+        "bloco-se",
+        "gaveta-repetir",
+        "gaveta-som",
         "botao-enviar",
         "janela-do-envio",
         "pergunta-do-envio",
@@ -12464,7 +12520,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vamos ver. Eu acendo a luz e toco no foguete.",
+          "ancora": "Vamos ver. Aperto Rodar, acendo a luz e toco no foguete.",
           "plano": "detalhe",
           "alvo": "botao-rodar",
           "transicao": "continuidade"
@@ -12479,6 +12535,48 @@
           "ancora": "No seu jogo, você escolhe o que mudar: a altura do foguete ou a carinha do pássaro.",
           "plano": "detalhe",
           "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mais embaixo, no grupo do foguete, eu toco na beiradinha laranja do Se.",
+          "plano": "detalhe",
+          "alvo": "bloco-se",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Abro a gaveta laranja, a das setas que dão a volta.",
+          "plano": "detalhe",
+          "alvo": "gaveta-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Toco em outro Se, o do ponto de interrogação.",
+          "plano": "detalhe",
+          "alvo": "gaveta-repetir",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Nesse novo Se, toco na lâmpada e escolho a apagada.",
+          "plano": "detalhe",
+          "alvo": "bloco-se",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Abro a gaveta rosa, a da música.",
+          "plano": "detalhe",
+          "alvo": "gaveta-som",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Toco no Som, o do alto-falante.",
+          "plano": "detalhe",
+          "alvo": "gaveta-som",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aperto Rodar. No escuro, eu toco no foguete.",
+          "plano": "detalhe",
+          "alvo": "botao-rodar",
           "transicao": "continuidade"
         },
         {
@@ -12500,7 +12598,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aperte Rodar para ver a diferença.",
+          "ancora": "Aperte Rodar. Toque na lâmpada e depois no foguete. Veja a diferença!",
           "plano": "detalhe",
           "alvo": "botao-rodar",
           "transicao": "continuidade"
@@ -12547,7 +12645,7 @@
           "ancora": "Eu toco no número e escolho o dois.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.84,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12561,7 +12659,7 @@
           "ancora": "Eu toco no número e escolho o dois.",
           "alvo": "menu-de-casas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número. O menu abre, ela toca no 2, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número. O menu abre, ela toca no 2, e o bloco muda. Tempo de ver: 0,84 s sem fala."
         },
         {
           "ancora": "Com o dois, o foguete vai subir mais ou subir menos?",
@@ -12577,7 +12675,7 @@
           }
         },
         {
-          "ancora": "Vamos ver. Eu acendo a luz e toco no foguete.",
+          "ancora": "Vamos ver. Aperto Rodar, acendo a luz e toco no foguete.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -12591,7 +12689,7 @@
           }
         },
         {
-          "ancora": "Vamos ver. Eu acendo a luz e toco no foguete.",
+          "ancora": "Vamos ver. Aperto Rodar, acendo a luz e toco no foguete.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca na lâmpada e, depois, no foguete. Tempo de ver: 1 s sem fala."
@@ -12607,7 +12705,7 @@
           "ancora": "No seu jogo, você escolhe o que mudar: a altura do foguete ou a carinha do pássaro.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.96,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12621,7 +12719,77 @@
           "ancora": "No seu jogo, você escolhe o que mudar: a altura do foguete ou a carinha do pássaro.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O número do Andar e a Carinha do pássaro ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O número do Andar e a Carinha do pássaro ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 0,96 s sem fala."
+        },
+        {
+          "ancora": "Mais embaixo, no grupo do foguete, eu toco na beiradinha laranja do Se.",
+          "alvo": "bloco-se",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O toque seleciona o primeiro Se. A mão não toca no Andar nem na lâmpada."
+        },
+        {
+          "ancora": "Abro a gaveta laranja, a das setas que dão a volta.",
+          "alvo": "gaveta-repetir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta laranja, Repetir e decidir, na coluna da esquerda. A figura dela (setas que dão a volta) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Toco em outro Se, o do ponto de interrogação.",
+          "alvo": "gaveta-repetir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no bloco Se. Ele encaixa abaixo do primeiro Se. A câmera mostra a gaveta e a mesa juntas."
+        },
+        {
+          "ancora": "Nesse novo Se, toco na lâmpada e escolho a apagada.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 0.8,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Nesse novo Se, toco na lâmpada e escolho a apagada.",
+          "alvo": "bloco-se",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão escolhe a lâmpada apagada no segundo Se. Tempo de ver: 0,8 s sem fala."
+        },
+        {
+          "ancora": "Abro a gaveta rosa, a da música.",
+          "alvo": "gaveta-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta rosa, Som, na coluna da esquerda. A figura dela (música) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Toco no Som, o do alto-falante.",
+          "alvo": "gaveta-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no bloco Som. O Som entra no segundo Se. A câmera mostra a gaveta e a mesa juntas."
+        },
+        {
+          "ancora": "Aperto Rodar. No escuro, eu toco no foguete.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Aperto Rodar. No escuro, eu toco no foguete.",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O pássaro pula. A mão toca no foguete. Ouvimos uma palma. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -12639,7 +12807,7 @@
           "ancora": "Mude uma coisa só. Pode ser a mesma que eu mudei ou outra.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.85,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12653,13 +12821,13 @@
           "ancora": "Mude uma coisa só. Pode ser a mesma que eu mudei ou outra.",
           "alvo": "numero-do-andar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número do Andar, escolhe o 2, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número do Andar, escolhe o 2, e o bloco muda. Tempo de ver: 0,85 s sem fala."
         },
         {
-          "ancora": "Aperte Rodar para ver a diferença.",
+          "ancora": "Aperte Rodar. Toque na lâmpada e depois no foguete. Veja a diferença!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 4,
+          "pausaS": 2,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -12670,10 +12838,10 @@
           }
         },
         {
-          "ancora": "Aperte Rodar para ver a diferença.",
+          "ancora": "Aperte Rodar. Toque na lâmpada e depois no foguete. Veja a diferença!",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão acende a luz e toca no foguete, que sobe duas casas. Tempo de ver: 4 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão acende a luz e toca no foguete, que sobe duas casas. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.",
@@ -12732,7 +12900,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p01",
       "aula": 6,
       "titulo": "O recado que chama",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "patio-do-clube",
       "objetos": ["palco-lagoa", "coracao-desenhado", "coracao-de-papel", "botao-rodar", "sapo"],
@@ -12753,7 +12921,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.",
+          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -12783,7 +12951,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "E se ela levantar um sol, ele vai?",
+          "ancora": "O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -12834,12 +13002,12 @@
           "pose": "falando"
         },
         {
-          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.",
+          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.",
+          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.",
           "alvo": "palco-lagoa",
           "mecanismo": "aparecer",
           "detalhe": "O palco da lagoa entra ao lado da Helena: o sapo de um lado, o robô do outro."
@@ -12876,7 +13044,7 @@
           "ancora": "Eles fizeram um combinado: quando o Dedé vir um coração, ele vai até ela.",
           "alvo": "coracao-desenhado",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Dedé mostra um coração desenhado na mão dele."
+          "detalhe": "Mostre o coração de papel como o sinal combinado entre os dois."
         },
         {
           "ancora": "Olha: a Debinha levanta um coração de papel.",
@@ -12902,7 +13070,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "E se ela levantar um sol, ele vai?",
+          "ancora": "O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -12928,7 +13096,7 @@
           "ancora": "Não vai. O combinado era o coração.",
           "alvo": "coracao-de-papel",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O Dedé fica no lugar e mostra o coração desenhado na mão."
+          "detalhe": "O Dedé fica no lugar. Compare o sol com o coração combinado."
         },
         {
           "ancora": "Toque na bandeira verde.",
@@ -12954,19 +13122,19 @@
           "ancora": "Depois, toque só no sapo e veja o que o robô faz.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo. O robô toca o sino, anda até ele, e a floresta aparece."
+          "detalhe": "A mão toca no sapo. O robô responde e caminha. Na floresta, o sapo pula ao lado dele."
         }
       ],
-      "terminaEm": "o sapo e o robô parados e o contorno em Rodar",
+      "terminaEm": "o sapo e o robô lado a lado na floresta",
       "origem": "docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cenas.json",
-      "direcao": "o sapo e o robô parados e o contorno em Rodar",
+      "direcao": "o sapo e o robô lado a lado na floresta",
       "locutor": "helena"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a06-p02",
       "aula": 6,
       "titulo": "O sapo pede ajuda",
-      "duracaoEstimadaS": 147,
+      "duracaoEstimadaS": 144,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13071,7 +13239,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Toco no sapo. O som saiu, e o coração também!",
+          "ancora": "Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco!",
           "plano": "proximo",
           "alvo": "sapo",
           "transicao": "continuidade"
@@ -13217,23 +13385,9 @@
         },
         {
           "ancora": "Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no bichinho, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no bichinho, e o bloco muda."
         },
         {
           "ancora": "Ele mora na gaveta verde, a da estrela.",
@@ -13306,7 +13460,7 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Toco no sapo. O som saiu, e o coração também!",
+          "ancora": "Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco!",
           "alvo": "sapo",
           "mecanismo": "mover",
           "detalhe": "A mão toca no sapo, no palco. O som toca, e o coração do recado aparece em cima do palco.",
@@ -13369,23 +13523,9 @@
         },
         {
           "ancora": "Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no bichinho, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no bichinho, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão."
         },
         {
           "ancora": "Abra a gaveta verde, a da estrela.",
@@ -13473,7 +13613,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p03",
       "aula": 6,
       "titulo": "O robô recebe o coração",
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 107,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13721,23 +13861,9 @@
         },
         {
           "ancora": "Então eu toco no sol do robô e escolho o coração.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Então eu toco no sol do robô e escolho o coração.",
           "alvo": "bloco-receber",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sol do Receber. O menu abre, ela toca no coração, e o bloco muda. As duas figuras iguais ganham um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no sol do Receber. O menu abre, ela toca no coração, e o bloco muda. As duas figuras iguais ganham um contorno."
         },
         {
           "ancora": "Eu abro a gaveta rosa, a da música.",
@@ -13753,23 +13879,9 @@
         },
         {
           "ancora": "Toco na palma e escolho o sino.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Toco na palma e escolho o sino.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no sino, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no sino, e o bloco muda."
         },
         {
           "ancora": "Vou apertar Rodar e tocar só no sapo.",
@@ -13854,23 +13966,9 @@
         },
         {
           "ancora": "Escolha o som do robô: pode ser o sino, como o meu, ou outro.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Escolha o som do robô: pode ser o sino, como o meu, ou outro.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sino, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no sino, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão."
         },
         {
           "ancora": "Aperte Rodar, o botão verde.",
@@ -13934,7 +14032,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p04",
       "aula": 6,
       "titulo": "O robô vai até o sapo",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13956,7 +14054,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele.",
+          "ancora": "Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele.",
           "plano": "detalhe",
           "alvo": "bloco-som-do-robo",
           "transicao": "continuidade"
@@ -14003,7 +14101,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.",
+          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos!",
           "plano": "proximo",
           "alvo": "robo",
           "transicao": "continuidade"
@@ -14078,7 +14176,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele.",
+          "ancora": "Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele.",
           "alvo": "bloco-som-do-robo",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no Som do robô, e o grupo do Receber ganha um contorno."
@@ -14123,23 +14221,9 @@
         },
         {
           "ancora": "A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo.",
           "alvo": "menu-de-personagens",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na figura do Ir até. O menu abre com os personagens, ela toca no sapo, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na figura do Ir até. O menu abre com os personagens, ela toca no sapo, e o bloco muda."
         },
         {
           "ancora": "Vou apertar Rodar.",
@@ -14175,24 +14259,10 @@
           }
         },
         {
-          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.",
+          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos!",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "A mão toca no sapo. O sino toca, e o robô anda até ele. Tempo de ver: 2,5 s sem fala.",
+          "detalhe": "A mão toca no sapo. O sino toca, e o robô anda até ele.",
           "manterOrigemVisivel": true
         },
         {
@@ -14253,9 +14323,23 @@
         },
         {
           "ancora": "Depois, toque no sapo, lá no palco.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Depois, toque no sapo, lá no palco.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo do palco."
+          "detalhe": "A mão toca no sapo do palco. Tempo de ver: 2,2 s sem fala."
         },
         {
           "ancora": "O robô foi até o sapo?",

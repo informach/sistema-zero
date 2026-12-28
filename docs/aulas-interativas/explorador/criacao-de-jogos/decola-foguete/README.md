@@ -4,7 +4,7 @@ Trilha **Criação de Jogos · Explorador**, item 5 de 8. Serve a quem começa h
 
 | | |
 | --- | --- |
-| O que a criança faz | Monta um foguete que só sobe com a luz acesa |
+| O que a criança faz | Programa um foguete que só sobe com a luz acesa |
 | A ideia | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. |
 | Blocos novos | Acender, Ao acender, Se, Repetir até |
 | Novo para quem veio da Faísca | As duas primeiras decisões do programa: Se e Repetir até. |

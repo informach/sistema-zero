@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-26T06:06:44.431Z",
+  "checkedAt": "2026-12-28T00:59:21.256Z",
   "libraries": [
     {
       "id": "af5bd81d-6ea4-5855-8b07-3dced818450e",
@@ -349,7 +349,7 @@
       "slug": "computacao-arquiteto-avancado",
       "title": "Computação · Arquiteto · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 13,
       "published": 13
     },
@@ -358,7 +358,7 @@
       "slug": "computacao-arquiteto-basico",
       "title": "Computação · Arquiteto · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 6,
       "published": 6
     },
@@ -367,7 +367,7 @@
       "slug": "computacao-arquiteto-intermediario",
       "title": "Computação · Arquiteto · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 13,
       "published": 13
     },
@@ -385,7 +385,7 @@
       "slug": "computacao-construtor-avancado",
       "title": "Computação · Construtor · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 13,
       "published": 13
     },
@@ -394,7 +394,7 @@
       "slug": "computacao-construtor-basico",
       "title": "Computação · Construtor · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 6,
       "published": 6
     },
@@ -403,7 +403,7 @@
       "slug": "computacao-construtor-intermediario",
       "title": "Computação · Construtor · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 11,
       "published": 11
     },
@@ -421,7 +421,7 @@
       "slug": "computacao-explorador-avancado",
       "title": "Computação · Explorador · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 7,
       "published": 7
     },
@@ -430,7 +430,7 @@
       "slug": "computacao-explorador-basico",
       "title": "Computação · Explorador · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 6,
       "published": 6
     },
@@ -439,7 +439,7 @@
       "slug": "computacao-explorador-intermediario",
       "title": "Computação · Explorador · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 6,
       "published": 6
     },
@@ -457,7 +457,7 @@
       "slug": "computacao-faisca-avancado",
       "title": "Computação · Faísca · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 6,
       "published": 6
     },
@@ -466,7 +466,7 @@
       "slug": "computacao-faisca-basico",
       "title": "Computação · Faísca · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 6,
       "published": 6
     },
@@ -484,7 +484,7 @@
       "slug": "computacao-faisca-intermediario",
       "title": "Computação · Faísca · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 6,
       "published": 6
     },
@@ -493,7 +493,7 @@
       "slug": "computacao-inventor-avancado",
       "title": "Computação · Inventor · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 9,
       "published": 9
     },
@@ -502,7 +502,7 @@
       "slug": "computacao-inventor-basico",
       "title": "Computação · Inventor · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 6,
       "published": 6
     },
@@ -511,7 +511,7 @@
       "slug": "computacao-inventor-intermediario",
       "title": "Computação · Inventor · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 8,
       "published": 8
     },
@@ -529,7 +529,7 @@
       "slug": "computacao-realizador-avancado",
       "title": "Computação · Realizador · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 6,
       "published": 6
     },
@@ -538,7 +538,7 @@
       "slug": "computacao-realizador-basico",
       "title": "Computação · Realizador · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -547,7 +547,7 @@
       "slug": "computacao-realizador-intermediario",
       "title": "Computação · Realizador · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 9,
       "published": 9
     },
@@ -565,7 +565,7 @@
       "slug": "computacao-visionario-avancado",
       "title": "Computação · Visionário · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 7,
       "published": 7
     },
@@ -574,7 +574,7 @@
       "slug": "computacao-visionario-basico",
       "title": "Computação · Visionário · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 8,
       "published": 8
     },
@@ -583,7 +583,7 @@
       "slug": "computacao-visionario-intermediario",
       "title": "Computação · Visionário · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -601,7 +601,7 @@
       "slug": "educacao-financeira-arquiteto-avaliacao",
       "title": "Educação financeira · Arquiteto · Simulado final",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 1,
       "published": 1
     },
@@ -610,7 +610,7 @@
       "slug": "educacao-financeira-arquiteto-avancado",
       "title": "Educação financeira · Arquiteto · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -619,7 +619,7 @@
       "slug": "educacao-financeira-arquiteto-basico",
       "title": "Educação financeira · Arquiteto · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -628,7 +628,7 @@
       "slug": "educacao-financeira-arquiteto-intermediario",
       "title": "Educação financeira · Arquiteto · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -637,7 +637,7 @@
       "slug": "educacao-financeira-construtor-avaliacao",
       "title": "Educação financeira · Construtor · Simulado final",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 1,
       "published": 1
     },
@@ -646,7 +646,7 @@
       "slug": "educacao-financeira-construtor-avancado",
       "title": "Educação financeira · Construtor · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 44,
       "published": 44
     },
@@ -655,7 +655,7 @@
       "slug": "educacao-financeira-construtor-basico",
       "title": "Educação financeira · Construtor · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 44,
       "published": 44
     },
@@ -664,7 +664,7 @@
       "slug": "educacao-financeira-construtor-intermediario",
       "title": "Educação financeira · Construtor · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 44,
       "published": 44
     },
@@ -673,7 +673,7 @@
       "slug": "educacao-financeira-explorador-avaliacao",
       "title": "Educação financeira · Explorador · Simulado final",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 1,
       "published": 1
     },
@@ -682,7 +682,7 @@
       "slug": "educacao-financeira-explorador-avancado",
       "title": "Educação financeira · Explorador · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 44,
       "published": 44
     },
@@ -691,7 +691,7 @@
       "slug": "educacao-financeira-explorador-basico",
       "title": "Educação financeira · Explorador · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 44,
       "published": 44
     },
@@ -700,7 +700,7 @@
       "slug": "educacao-financeira-explorador-intermediario",
       "title": "Educação financeira · Explorador · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 44,
       "published": 44
     },
@@ -709,7 +709,7 @@
       "slug": "educacao-financeira-faisca-avancado",
       "title": "Educação financeira · Faísca · Avançado",
       "state": "published",
-      "version": 5,
+      "version": 6,
       "activities": 17,
       "published": 17
     },
@@ -718,7 +718,7 @@
       "slug": "educacao-financeira-faisca-basico",
       "title": "Educação financeira · Faísca · Básico",
       "state": "published",
-      "version": 5,
+      "version": 6,
       "activities": 9,
       "published": 9
     },
@@ -727,7 +727,7 @@
       "slug": "educacao-financeira-faisca-desafio",
       "title": "Educação financeira · Faísca · Desafio final",
       "state": "published",
-      "version": 6,
+      "version": 7,
       "activities": 1,
       "published": 1
     },
@@ -736,7 +736,7 @@
       "slug": "educacao-financeira-faisca-intermediario",
       "title": "Educação financeira · Faísca · Intermediário",
       "state": "published",
-      "version": 5,
+      "version": 6,
       "activities": 17,
       "published": 17
     },
@@ -745,7 +745,7 @@
       "slug": "educacao-financeira-inventor-avaliacao",
       "title": "Educação financeira · Inventor · Simulado final",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 1,
       "published": 1
     },
@@ -754,7 +754,7 @@
       "slug": "educacao-financeira-inventor-avancado",
       "title": "Educação financeira · Inventor · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 46,
       "published": 46
     },
@@ -763,7 +763,7 @@
       "slug": "educacao-financeira-inventor-basico",
       "title": "Educação financeira · Inventor · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 46,
       "published": 46
     },
@@ -772,7 +772,7 @@
       "slug": "educacao-financeira-inventor-intermediario",
       "title": "Educação financeira · Inventor · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 46,
       "published": 46
     },
@@ -781,7 +781,7 @@
       "slug": "educacao-financeira-realizador-avaliacao",
       "title": "Educação financeira · Realizador · Simulado final",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 1,
       "published": 1
     },
@@ -790,7 +790,7 @@
       "slug": "educacao-financeira-realizador-avancado",
       "title": "Educação financeira · Realizador · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -799,7 +799,7 @@
       "slug": "educacao-financeira-realizador-basico",
       "title": "Educação financeira · Realizador · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -808,7 +808,7 @@
       "slug": "educacao-financeira-realizador-educadores-avancado",
       "title": "Educação financeira · Educadores · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -817,7 +817,7 @@
       "slug": "educacao-financeira-realizador-educadores-basico",
       "title": "Educação financeira · Educadores · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -826,7 +826,7 @@
       "slug": "educacao-financeira-realizador-educadores-intermediario",
       "title": "Educação financeira · Educadores · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -835,7 +835,7 @@
       "slug": "educacao-financeira-realizador-intermediario",
       "title": "Educação financeira · Realizador · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -844,7 +844,7 @@
       "slug": "educacao-financeira-realizador-responsaveis-avancado",
       "title": "Educação financeira · Famílias · Avançado",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -853,7 +853,7 @@
       "slug": "educacao-financeira-realizador-responsaveis-basico",
       "title": "Educação financeira · Famílias · Básico",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -862,7 +862,7 @@
       "slug": "educacao-financeira-realizador-responsaveis-intermediario",
       "title": "Educação financeira · Famílias · Intermediário",
       "state": "published",
-      "version": 3,
+      "version": 4,
       "activities": 12,
       "published": 12
     },
@@ -871,7 +871,7 @@
       "slug": "educacao-financeira-visionario-avaliacao",
       "title": "Educação financeira · Visionário · Simulado final",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 1,
       "published": 1
     },
@@ -880,7 +880,7 @@
       "slug": "educacao-financeira-visionario-avancado",
       "title": "Educação financeira · Visionário · Avançado",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -889,7 +889,7 @@
       "slug": "educacao-financeira-visionario-basico",
       "title": "Educação financeira · Visionário · Básico",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -898,7 +898,7 @@
       "slug": "educacao-financeira-visionario-intermediario",
       "title": "Educação financeira · Visionário · Intermediário",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "activities": 48,
       "published": 48
     },
@@ -934,27 +934,27 @@
       "slug": "matematica-construtor-avancado",
       "title": "Matemática · Construtor · Avançado",
       "state": "published",
-      "version": 4,
-      "activities": 77,
-      "published": 77
+      "version": 5,
+      "activities": 91,
+      "published": 91
     },
     {
       "id": "8efe0433-740e-5203-9c9e-fbc142356268",
       "slug": "matematica-construtor-basico",
       "title": "Matemática · Construtor · Básico",
       "state": "published",
-      "version": 4,
-      "activities": 120,
-      "published": 120
+      "version": 5,
+      "activities": 134,
+      "published": 134
     },
     {
       "id": "7bcfd623-cb4d-5045-9eb7-005b7bc9f3dc",
       "slug": "matematica-construtor-intermediario",
       "title": "Matemática · Construtor · Intermediário",
       "state": "published",
-      "version": 4,
-      "activities": 162,
-      "published": 162
+      "version": 5,
+      "activities": 176,
+      "published": 176
     },
     {
       "id": "3367b0ab-7e6b-5439-98a4-166534fbb645",

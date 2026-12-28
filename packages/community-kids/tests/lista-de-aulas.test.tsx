@@ -64,6 +64,7 @@ function abrir(faixa: AgeBand, mudar: { curso?: Partial<CourseDetailView>; voz?:
             curso={{ ...curso, ...mudar.curso }}
             cursoHref="/cursos/corre-dino"
             aulaId="a2"
+            estrelasDaAtual={1}
             link="https://exemplo.test/corre-dino"
             quem={{ name: 'Debinha', age: 10, avatarUrl: null }}
             onFechar={() => {}}
@@ -111,6 +112,16 @@ describe.each([...AGE_BANDS])('a lista de aulas: %s', (faixa) => {
     abrir(faixa, { curso: { myRating: { rating: 5 } as never } })
     expect(screen.queryByRole('button', { name: 'Avalie este curso' }) === null).toBe(true)
   })
+})
+
+test('a Faísca reconhece as aulas na janela por imagem, estrelas e estado', () => {
+  abrir('faisca')
+  const janela = screen.getByRole('dialog', { name: 'Minhas aulas' })
+  expect(janela.querySelectorAll('nav img')).toHaveLength(3)
+  expect(screen.getByRole('img', { name: '3 de 3 estrelas' })).toBeTruthy()
+  expect(screen.getByRole('img', { name: '0 de 3 estrelas' })).toBeTruthy()
+  expect(screen.getByRole('img', { name: '1 de 3 estrelas' })).toBeTruthy()
+  expect(janela.querySelectorAll('nav [aria-disabled]')).toHaveLength(1)
 })
 
 describe('avaliar o curso', () => {

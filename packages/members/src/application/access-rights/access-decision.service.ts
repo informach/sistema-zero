@@ -43,6 +43,7 @@ export class AccessDecisionService {
   ): Promise<AccessDecision> {
     const actor = VerifiedActorSchema.parse(actorInput)
     const selection = AccessSelectionSchema.parse(selectionInput)
+    const started = performance.now()
     const window = createAuthorityWindow({
       clock: this.deps.clock,
       unavailable: () => new Error('Janela original da decisão encerrada.'),
@@ -97,6 +98,7 @@ export class AccessDecisionService {
         }
       }
     }
+    const checked = performance.now()
     const now = this.deps.clock()
     let decision = decideCurrentAccess(selection, facts, now)
     if (decision.status === 'allowed') {
@@ -120,6 +122,14 @@ export class AccessDecisionService {
         error: error instanceof Error ? error.name : 'unknown',
       })
       return runtimeUnavailable()
+    } finally {
+      // Medir a espera da gravação separada da conferência sem registrar dados do perfil.
+      const finished = performance.now()
+      if (finished - started >= 500)
+        this.deps.logger.warn('access.decision.slow', {
+          checksMs: Math.round(checked - started),
+          auditMs: Math.round(finished - checked),
+        })
     }
     if (decision.status === 'allowed') {
       // A auditoria pode esperar no SQL; a espera nunca renova a autoridade original.

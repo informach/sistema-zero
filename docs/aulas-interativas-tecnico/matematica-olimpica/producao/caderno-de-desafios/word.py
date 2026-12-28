@@ -215,7 +215,7 @@ def atividades(faixa, jogos, apertos, folgas):
         titulo(doc, nome, nivel, 'Heading 1')
         escreve(doc.add_paragraph(), f'{resumo} São {len(lista)} jogos, com três rodadas cada um.', 12, depois=8)
         for j in lista:
-            escreve(doc.add_paragraph(), f'{j["numero"]}. {j["titulo"]}', 11, depois=3)
+            escreve(doc.add_paragraph(), f'{j["numero"]}. {j["titulo"]}', 11, depois=1 if len(lista) > 36 else 3)
         for j in lista:
             titulo(doc, f'{j["numero"]}. {j["titulo"]}', nivel, 'Heading 2')
             for n, r in enumerate(j['rodadas'], 1):

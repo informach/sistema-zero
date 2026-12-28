@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
+import { backToSection } from '../src/components/kids/nav'
 import type { CloudSyncState, CreationsCloud } from '../src/lib/creations-cloud'
 import type { HostChrome } from '../src/lib/host-chrome'
 import { fingirNavegacao } from './support/rota'
@@ -32,7 +33,7 @@ await fingirNavegacao({
 
 const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
 const { HostChromeAnnouncer, useHostChrome } = await import(
-  '../src/components/kids/use-host-chrome'
+  '@sistemazero/member-shell/components/creator/use-host-chrome'
 )
 const { EMPTY_HOST_CHROME } = await import('../src/lib/host-chrome')
 
@@ -88,7 +89,7 @@ function fakeCloud(initial: Partial<CloudSyncState> = {}) {
 const seen: HostChrome[] = []
 
 function Probe({ cloud, syncing = false }: { cloud: CreationsCloud | null; syncing?: boolean }) {
-  const { chrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome, announcement } = useHostChrome({ cloud, syncing, resolveBack: backToSection })
   seen.push(chrome)
   return (
     <>

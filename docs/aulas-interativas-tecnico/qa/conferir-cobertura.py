@@ -198,7 +198,7 @@ def olitef():
 def math():
     matrix = table("matriz-de-cobertura.csv")
     program = table("programa-para-curso.csv")
-    require(len(matrix) == 235 and len(program) == 537, "matrizes")
+    require(len(matrix) == 255 and len(program) == 537, "matrizes")
     paths = {(m["faixa"], m["teoria"]) for m in matrix}
     require(len(paths) == len(matrix), "roteiros duplicados")
     for band, path in paths:
@@ -265,12 +265,17 @@ def math():
             if name == "mirim-2-fase-2":
                 previous = read(folder / "mirim-2-fase-2.v2.privado.json")["items"]
                 require(len(previous) == len(items), name)
-                # A versão 3 pode vir em outra ordem: compara questão com questão.
-                for before, after in zip(
-                    *(sorted(group, key=lambda q: q["prompt"]) for group in (previous, items))
-                ):
-                    for key in ("aula", "prompt", "answer"):
-                        require(before[key] == after[key], (name, key, after["numero"]))
+                # O enunciado que continua mantém a resposta. A versão 4 (as 45 aulas) trocou uma questão, a das
+                # diagonais do hexágono, por uma de temperatura, e pôs o ponto do milhar.
+                def sem_ponto(texto):
+                    return re.sub(r"(?<=\d)\.(?=\d{3})", "", str(texto))
+
+                before = {sem_ponto(q["prompt"]): sem_ponto(q["answer"]) for q in previous}
+                after = {sem_ponto(q["prompt"]): sem_ponto(q["answer"]) for q in items}
+                same = before.keys() & after.keys()
+                require(len(same) == len(items) - 1, (name, len(same)))
+                for prompt in same:
+                    require(before[prompt] == after[prompt], (name, prompt))
             for i, item in enumerate(items, 1):
                 require(
                     item["numero"] == i and item["aula"] in lessons,

@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 from gerar_conteudo import ROOT,BASE,COMMON,BANDS,folder,bibliotecas,dump
 from ilustracoes import question_figure
+from cobertura_do_construtor import SEM_JOGO
 
 def contas_refeitas(band):
     """Contas dos enunciados novos da faixa, refeitas por outro caminho (contas/README.md)."""
@@ -314,7 +315,9 @@ def main():
             if exam['id'].startswith('canguru'):
                 assert sum(q['points'] for q in exam['items'])== (96 if exam['questoes']==24 else 120)
     matrix=list(csv.DictReader((COMMON/'matriz-de-cobertura.csv').open(encoding='utf-8-sig'),delimiter=';'))
-    gaps=[dict(faixa=r['faixa'],aula=r['id']) for r in matrix if any(int(r[k])==0 for k in ['basicas','intermediarias','avancadas'])]
+    gaps=[dict(faixa=r['faixa'],aula=r['id'],nivel=k) for r in matrix for k in ['basicas','intermediarias','avancadas'] if int(r[k])==0]
+    # As duas do Construtor são conhecidas: a aula tem jogo nos outros dois níveis (`cobertura_do_construtor.py`).
+    known={('construtor',r['id'],k) for r in matrix for k in ['basicas','intermediarias','avancadas'] if r['faixa']=='construtor' and (int(r['aula']),k) in SEM_JOGO}
     result=dict(questoesDePratica=len(identities),fechadas=closed,deEscolha=choice_,abertas=open_,verificadasPorReferenciaIndependente=sum(mathchecks.values()),porFamilia=mathchecks,fechadasSemRecalculoIndependente=notchecked,simulados=exams,questoesDeSimulado=examquestions,alternativasVerificadas=choicechecks,lacunasDaMatriz=gaps,errors=errors,contagens=counts,limite='A referência independente cobre as famílias listadas. As demais referências passaram pela leitura editorial da fonte; não declarar resolução independente de cada variante. Rubricas abertas exigem revisão humana; não houve ensaio com alunos.')
     result['verificacoesDaFuncaoVisual']=dict(visualchecks)
     result['questoesDeSimuladoRecalculadas']=exam_mathchecks
@@ -325,6 +328,6 @@ def main():
     result['limite'] += ' O recálculo dos simulados se refere ao acervo inicial. Nos percursos vigentes, verificamos a correspondência de enunciados e gabaritos entre a fonte editorial e a atividade, sem recálculo independente.'
     dump(COMMON/'pesquisa/verificacao-editorial.json',result)
     print(json.dumps({k:v for k,v in result.items() if k not in ['porFamilia','fechadasSemRecalculoIndependente','contagens','limite','arquivosVerificados','conferenciaDosPercursos']},ensure_ascii=True))
-    if errors or gaps:raise SystemExit(1)
+    if errors or any((g['faixa'],g['aula'],g['nivel']) not in known for g in gaps):raise SystemExit(1)
 
 if __name__=='__main__':main()

@@ -51,24 +51,24 @@
     "faixa": "construtor",
     "dificuldade": "basic",
     "existentes": 18,
-    "novas": 102,
-    "total": 120,
+    "novas": 116,
+    "total": 134,
     "oficinas": 1
   },
   {
     "faixa": "construtor",
     "dificuldade": "intermediate",
     "existentes": 60,
-    "novas": 102,
-    "total": 162,
+    "novas": 116,
+    "total": 176,
     "oficinas": 1
   },
   {
     "faixa": "construtor",
     "dificuldade": "advanced",
     "existentes": 14,
-    "novas": 63,
-    "total": 77,
+    "novas": 77,
+    "total": 91,
     "oficinas": 1
   },
   {

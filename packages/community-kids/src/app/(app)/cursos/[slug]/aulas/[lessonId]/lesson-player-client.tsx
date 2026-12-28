@@ -523,6 +523,12 @@ function ResumedLessonPlayer({
       }
     : null
 
+  const estrelas = estrelasDestaAula({
+    progress: lesson.sectionProgress,
+    resposta: ultimaCumprida,
+    concluida: lesson.completed,
+  })
+
   return (
     <LessonPlayerProvider value={playerContext}>
       {/* A espera e a falha dos blocos de criar na faixa da aula (estados da Faísca, 16/12/2026). */}
@@ -541,11 +547,7 @@ function ResumedLessonPlayer({
               aula={lesson.title}
               partes={partesDaBarra}
               percentual={partesFeitas(lesson.sectionProgress, posicao, lesson.completed)}
-              estrelas={estrelasDestaAula({
-                progress: lesson.sectionProgress,
-                resposta: ultimaCumprida,
-                concluida: lesson.completed,
-              })}
+              estrelas={estrelas}
               moedas={saldo}
               aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
             />
@@ -619,6 +621,7 @@ function ResumedLessonPlayer({
           </div>
 
           <AulasAoLado
+            estrelasDaAtual={estrelas}
             aberta={!outlineCollapsed}
             curso={course}
             cursoHref={courseHref}

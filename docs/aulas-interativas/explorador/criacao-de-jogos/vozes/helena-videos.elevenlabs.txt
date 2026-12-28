@@ -434,29 +434,29 @@
 
 [long pause]
 
-[upbeat, welcoming voice] Oi! Eu sou a Helena. Hoje o Zappy ilumina o caminho. No escuro, pode contar comigo!
+[upbeat, welcoming voice] Oi! Eu sou a Helena. E o Zappy veio ajudar a gente. No escuro, pode contar comigo!
 
-[engaging, energetic, conversational voice] Você vai montar um foguete que só sobe quando a luz está acesa.
+[engaging, energetic, conversational voice] Você vai programar este foguete. Ele só decola se a luz estiver acesa!
 
 [upbeat, encouraging voice] Vamos começar?
 
 [interested, animated voice] Para entrar neste clube, a Debinha faz sempre a mesma pergunta. Você está com o crachá?
 
-[pleased, lively voice] O Dedé está! A resposta é sim, então a porta abre.
+[pleased, lively voice] Sim! Olha o crachá do Dedé. A porta abre e ele pode entrar.
 
 [curious] Agora chegou o ursinho, sem crachá. O que acontece?
 
-[thoughtful] A resposta é não. A porta fica fechada, e ele espera.
+[thoughtful] Sem crachá, a porta fica fechada. Olha o Dedé voltando pra ajudar! Agora o ursinho tem um crachá e pode entrar também.
 
-[interested, animated voice] O foguete do jogo também faz uma pergunta antes de subir.
+[interested, animated voice] O foguete também tem uma regra. Em vez de olhar o crachá, ele olha a luz.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque no foguete e descubra o que ele está esperando.
+[upbeat, encouraging voice] Toque na bandeira verde. Toque no foguete. Ele ficou parado. Agora toque na lâmpada. Toque de novo no foguete e veja a diferença!
 
 [long pause]
 
-[pleased, lively voice] Este é o nosso palco. A lâmpada está acesa, e dá para ver tudo. A gente quer o contrário: o jogo começa, e fica tudo escuro.
+[pleased, lively voice] Vamos montar o jogo do foguete! Olhe o palco. A lâmpada está acesa. Quando a gente apertar Rodar, o palco precisa ficar escuro. Vou mostrar como.
 
-[confident, clear, unhurried voice] Quem cuida da luz é a lâmpada. Eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O que fica embaixo dele acontece no começo do jogo. Agora vem um bloco novo, o da luz. Ele mora na gaveta roxa, a da carinha. Este bloco, com a lâmpada, é o Acender. Eu toco nele, e ele encaixa embaixo do Começar. A lâmpada do bloco está acesa: assim, ele acende a luz. Mas eu quero apagar. Eu toco na lâmpada do bloco, e aparecem duas: a acesa e a apagada. Eu escolho a apagada. Olha: o nome do bloco mudou para Apagar!
+[confident, clear, unhurried voice] Quem cuida da luz é a lâmpada. Eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O que fica embaixo dele acontece no começo do jogo. Agora vem um bloco novo, o da luz. Ele mora na gaveta roxa, a da carinha. Este bloco, com a lâmpada, é o Acender. Eu toco nele, e ele encaixa embaixo do Começar. Olha a lâmpada acesa aqui no bloco. Desse jeito, ele acende a luz. Mas eu quero apagar. Eu toco na lâmpada do bloco, e aparecem duas: a acesa e a apagada. Eu escolho a apagada. Olha: o nome do bloco mudou para Apagar!
 
 [curious] Quando o jogo começar, como o palco vai ficar?
 
@@ -468,13 +468,13 @@
 
 [long pause]
 
-[pleased, lively voice] O nosso jogo começa no escuro. Agora a gente precisa de um jeito de acender a luz. Vai ser assim: eu toco na lâmpada, e ela acende.
+[pleased, lively voice] O Começar já apaga a luz. Mas olha o que acontece se eu tocar na lâmpada. Nada! Ainda falta ensinar a lâmpada a acender quando eu tocar nela.
 
 [curious] Você já conhece o bloco que espera um toque. Qual é a figura dele?
 
 [pleased, lively voice] A mãozinha! É o Ao tocar.
 
-[confident, clear, unhurried voice] Quem vai receber o toque é a lâmpada. Eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, e começa outro grupo na mesa. Agora, a gaveta roxa, a da carinha. Toco no Acender, o da lâmpada. Este fica com a lâmpada acesa mesmo. Agora são dois grupos. O de cima apaga a luz no começo. O outro acende quando alguém toca. Vou apertar Rodar. Ficou escuro. E eu toco na lâmpada, aqui no palco.
+[confident, clear, unhurried voice] Quem vai receber o toque é a lâmpada. Eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, e começa outro grupo na mesa. Agora, a gaveta roxa, a da carinha. Toco no Acender, o da lâmpada. Este fica com a lâmpada acesa mesmo. Agora são dois grupos. O de cima apaga a luz no começo. O outro acende quando alguém toca. Aperto Rodar. Ficou escuro. E eu toco na lâmpada, aqui no palco.
 
 [pleased, lively voice] Acendeu!
 
@@ -482,13 +482,13 @@
 
 [long pause]
 
-[pleased, lively voice] A nossa luz já acende com um toque. Agora o pássaro vai perceber a luz e ficar feliz!
+[pleased, lively voice] Vamos testar o que já está pronto. Aperto Rodar e toco na lâmpada. Acendeu! Agora o pássaro vai perceber a luz e ficar feliz!
 
-[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Estes blocos são dele. Abro a gaveta amarela, a da bandeira. Este bloco, com a lâmpada, é o Ao acender. Ele não espera um toque. Ele espera a luz acender. Eu toco nele, e ele vai para a mesa, com o pássaro dentro. Para mudar o rosto dele, eu abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz. Ela encaixa embaixo do Ao acender. Eu vou deixar o rosto feliz. No seu jogo, você pode escolher outro! Vou apertar Rodar. Está escuro.
+[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Estes blocos são dele. Abro a gaveta amarela, a da bandeira. Este bloco, com a lâmpada, é o Ao acender. Olha a diferença. O Ao tocar espera um toque no personagem. O Ao acender espera a luz acender. Eu toco nele, e ele vai para a mesa, com o pássaro dentro. Para mudar o rosto dele, eu abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz. Ela encaixa embaixo do Ao acender. Eu vou deixar o rosto feliz. No seu jogo, você pode escolher outro! Vou apertar Rodar. Está escuro.
 
 [curious] Eu vou tocar só na lâmpada. O que o pássaro vai fazer?
 
-[pleased, lively voice] A luz acendeu, e ele ficou feliz! Ninguém tocou nele. Ele estava esperando a luz.
+[pleased, lively voice] A luz acendeu, e ele ficou feliz! Eu toquei na lâmpada, mas quem mudou de carinha foi o pássaro!
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao acender, o da lâmpada. Abra a gaveta roxa, a da carinha. Toque na Carinha, a do rostinho. Pode deixar o rosto feliz, como o meu, ou tocar nele e escolher outro. Aperte Rodar, o botão verde. Depois, toque na lâmpada, lá no palco. O rosto do pássaro mudou? Toque em Verificar projeto.
 
@@ -530,15 +530,21 @@
 
 [curious] Com o dois, o foguete vai subir mais ou subir menos?
 
-[confident, clear, unhurried voice] Vamos ver. Eu acendo a luz e toco no foguete.
+[confident, clear, unhurried voice] Vamos ver. Aperto Rodar, acendo a luz e toco no foguete.
 
 [pleased, lively voice] Subiu menos: só duas casas!
 
 [interested, animated voice] No seu jogo, você escolhe o que mudar: a altura do foguete ou a carinha do pássaro.
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro. Ele precisa de outro Se, com a lâmpada apagada.
+[reassuring, encouraging voice] Se quiser um desafio extra, faça o foguete dar um aviso se alguém tocar nele no escuro. Olha como eu faço.
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[confident, clear, unhurried voice] Mais embaixo, no grupo do foguete, eu toco na beiradinha laranja do Se. Abro a gaveta laranja, a das setas que dão a volta. Toco em outro Se, o do ponto de interrogação. Nesse novo Se, toco na lâmpada e escolho a apagada. Abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Aperto Rodar. No escuro, eu toco no foguete.
+
+[pleased, lively voice] Uma palma! No escuro ele avisa. Com a luz acesa, ele sobe!
+
+[reassuring, encouraging voice] Esse desafio é só se você quiser.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar. Toque na lâmpada e depois no foguete. Veja a diferença! Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [pleased, lively voice] Esta decolagem quem programou foi você!
 
@@ -546,7 +552,7 @@
 
 [upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy está atento. Tem alguém precisando de ajuda!
 
-[engaging, energetic, conversational voice] Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.
+[engaging, energetic, conversational voice] Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.
 
 [upbeat, encouraging voice] Vamos começar?
 
@@ -554,7 +560,7 @@
 
 [pleased, lively voice] O Dedé viu e foi!
 
-[curious] E se ela levantar um sol, ele vai?
+[curious] O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela?
 
 [thoughtful] Não vai. O combinado era o coração.
 
@@ -572,7 +578,7 @@
 
 [confident, clear, unhurried voice] Ele mora na gaveta verde, a da estrela. Este bloco, com uma seta saindo da caixinha, é o Enviar. Ele manda uma figura para os outros personagens, igual à Debinha com o papel. Eu toco no bloco, e ele encaixa embaixo do Som. Ele veio com o sol. Eu toco no sol, e aparecem três figuras: sol, lua e coração. Eu escolho o coração. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.
 
-[pleased, lively voice] Toco no sapo. O som saiu, e o coração também!
+[pleased, lively voice] Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco!
 
 [curious] Olhe para o robô. Ele fez alguma coisa?
 
@@ -600,11 +606,11 @@
 
 [pleased, lively voice] O nosso robô já sabe que o sapo chamou. Agora ele precisa ir até lá!
 
-[confident, clear, unhurried voice] Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar.
+[confident, clear, unhurried voice] Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar.
 
 [curious] Eu vou tocar no sapo. Quem vai sair do lugar?
 
-[pleased, lively voice] O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.
+[pleased, lively voice] O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Som do robô, lá na mesa. Abra a gaveta azul, a da seta. Toque no Ir até, o do alvo. Toque na figura do Ir até. Escolha o sapo. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O robô foi até o sapo? Toque em Verificar projeto.
 

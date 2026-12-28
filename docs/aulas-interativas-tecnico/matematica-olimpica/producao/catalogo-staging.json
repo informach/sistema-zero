@@ -945,9 +945,10 @@
       "files": [
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-01.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-02.json",
-        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-03.json"
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-04.json"
       ],
-      "items": 77
+      "items": 91
     },
     {
       "slug": "matematica-construtor-basico",
@@ -958,9 +959,10 @@
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-01.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-02.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-03.json",
-        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-04.json"
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-04.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-05.json"
       ],
-      "items": 120
+      "items": 134
     },
     {
       "slug": "matematica-construtor-intermediario",
@@ -972,9 +974,10 @@
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-02.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-03.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-04.json",
-        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-05.json"
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-05.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-06.json"
       ],
-      "items": 162
+      "items": 176
     },
     {
       "slug": "avaliacao-canguru-e-construtor",
@@ -982,7 +985,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v3.json"
       ],
       "items": 1
     },
@@ -992,7 +995,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v3.json"
       ],
       "items": 1
     },
@@ -1002,7 +1005,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v3.json"
       ],
       "items": 1
     },
@@ -1012,7 +1015,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v3.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v4.json"
       ],
       "items": 1
     },

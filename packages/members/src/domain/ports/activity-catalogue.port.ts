@@ -13,6 +13,7 @@ export interface ActivityCatalogueReader {
   libraries(
     current: ActivityCatalogueAuthority,
     query: ActivityCatalogueQuery,
+    relatedTo?: string,
   ): Promise<ActivityCatalogueLibraryPage>
   /**
    * As atividades de uma biblioteca; `band` filtra pela faixa da ficha (só o responsável pede). Ao

@@ -80,6 +80,37 @@ describe('a biblioteca sem mapa', () => {
     expect(screen.queryAllByRole('img', { name: /estrelas/ })).toHaveLength(0)
   })
 
+  test('o nível aparece na atividade de um assunto, e nunca no cartão de uma prova', async () => {
+    const classificada = (n: number, titulo: string, topic: string) => ({
+      ...atividade(n, titulo),
+      ageBand: 'construtor',
+      pedagogicalClassifications: [
+        {
+          ageBand: 'construtor',
+          topic,
+          difficulty: { from: 'basic', to: 'advanced' },
+          status: 'reviewed',
+          objective: 'Resolver e conferir a conta.',
+          prerequisites: ['Somar até cem.'],
+          supports: ['Desenho antes da conta.'],
+          rubricVersion: 1,
+        },
+      ],
+    })
+    responder((url) =>
+      url.includes('/acervo/')
+        ? pagina([
+            classificada(1, 'Mirim 2 · 1ª fase', 'Decimal'),
+            classificada(2, 'Contar pares', 'Contagem'),
+          ])
+        : new Response('', { status: 503 }),
+    )
+    biblioteca('construtor')
+    await screen.findByRole('heading', { level: 2, name: 'Contar pares' })
+    expect(screen.getAllByText(/^Contagem: /)).toHaveLength(1)
+    expect(screen.queryAllByText(/^Decimal: /)).toHaveLength(0)
+  })
+
   test('o que a criança já fez e os simulados saem junto com o acervo, uma vez cada', async () => {
     const pedidos: string[] = []
     let chegar = (_: Response) => {}
