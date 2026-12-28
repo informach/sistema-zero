@@ -99,6 +99,8 @@ export function acaoDoConvite(faixa: AgeBand, agora: ParadaNoMapa | null, comeco
 
 /** Educação financeira, do Construtor em diante, tem o mapa em duas partes. */
 export const LUGARES_POR_PARTE = 5
+/** A segunda parte fica com todos os outros lugares, mesmo quando são mais que cinco. */
+export const parteDoLugar = (indice: number) => (indice < LUGARES_POR_PARTE ? 0 : 1)
 export function partesDoMapa(faixa: AgeBand, materia: Materia): readonly [string, string] | null {
   if (materia !== 'financas' || !desde(faixa, 'construtor')) return null
   return desde(faixa, 'arquiteto') ? ['Fundamentos', 'Aplicações'] : ['Dia a dia', 'Investigações']

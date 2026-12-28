@@ -849,7 +849,9 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.activityManifests ? activityManifestRoutes(deps.activityManifests) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
-  app.use(deps.live ? liveRoutes(deps.live) : new Elysia())
+  app.use(
+    deps.live ? liveRoutes({ ...deps.live, publishedLessons: deps.learning.drafts }) : new Elysia(),
+  )
   app.use(deps.studentTestRuns ? studentTestRunsRoutes(deps.studentTestRuns) : new Elysia())
   app.use(deps.liveCourse ? liveCourseRoutes(deps.liveCourse) : new Elysia())
   app.use(

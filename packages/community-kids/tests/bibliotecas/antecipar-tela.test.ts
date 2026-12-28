@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { MAPAS } from '../../src/components/kids/bibliotecas/mapas'
-import { marDaTela } from '../../src/components/kids/computacao/arquivos'
+import { recursosDaEtapa } from '../../src/components/kids/bibliotecas/mapas/arte-da-etapa'
+import { pacotesDaTela } from '../../src/components/kids/computacao/arquivos'
 import { nivelDeComputacao } from '../../src/components/kids/computacao/catalogo'
 import { anteciparTela, carregarTela } from '../../src/components/kids/computacao/tela'
 
@@ -36,7 +39,11 @@ test('o clique e a montagem não duplicam arquivos, trocar de etapa e sair cance
     expect(pedidos).toHaveLength(total)
     anteciparTela('intermediario')
     expect(pedidos.slice(0, total).every((p) => p.signal.aborted)).toBe(true)
-    expect(pedidos.some((p) => p.url.includes('intermediario/roteiro.json'))).toBe(true)
+    const roteiro =
+      process.env.NODE_ENV === 'production'
+        ? pacotesDaTela('intermediario').jogo
+        : 'intermediario/roteiro.json'
+    expect(pedidos.some((p) => p.url.includes(roteiro))).toBe(true)
     expect(pedidos.some((p) => p.url.startsWith('/api/'))).toBe(false)
     const antes = pedidos.length
     const sair = new AbortController()
@@ -78,10 +85,22 @@ test('os retratos e a celebração são lidos uma vez por nível, com ou sem ant
         anteciparTela(chave)
         sair.abort()
         await expect(leitura).rejects.toThrow()
-        expect(caminhos.filter((c) => c.startsWith('/zappy/'))).toHaveLength(4)
-        expect(caminhos.filter((c) => c.includes('rosto-helena'))).toHaveLength(1)
+        if (process.env.NODE_ENV === 'production') {
+          expect(caminhos.filter((c) => c.startsWith('/computacao-mapas/'))).toEqual(
+            Object.values(pacotesDaTela(chave)),
+          )
+        } else {
+          expect(caminhos.filter((c) => c.startsWith('/zappy/'))).toHaveLength(4)
+          expect(caminhos.filter((c) => c.includes('rosto-helena'))).toHaveLength(1)
+        }
         expect(caminhos).toHaveLength(new Set(caminhos).size)
-        expect(marDaTela(chave)).toBe(cena ? `/mapas/${cena}.svg` : null)
+        const Recursos = recursosDaEtapa({ default: niveis })
+        const html = renderToStaticMarkup(createElement(Recursos, { nivel, tela: chave }))
+        const links = Array.from(html.matchAll(/href="([^"]+)"/g), (m) => m[1])
+        expect(links).toEqual([
+          ...(process.env.NODE_ENV === 'production' ? Object.values(pacotesDaTela(chave)) : []),
+          ...(cena ? [`/mapas/${cena}.svg`] : []),
+        ])
       }
     }
   } finally {

@@ -8,7 +8,7 @@ import {
   familyCourseSupplements,
   type GrantEvidence,
 } from '../../domain/access-rights/access-facts'
-import { type Course, isCourseAccessible } from '../../domain/course/course'
+import { archivedCreatorJourney, type Course, isCourseAccessible } from '../../domain/course/course'
 import { courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -279,7 +279,7 @@ export class LearnerLegacyRecordedAccessService {
             accountId,
             course.slug,
             new Date(assertCurrent()),
-            { masterType: 'all_kids_courses' },
+            { masterType: archivedCreatorJourney(course) ? null : 'all_kids_courses' },
           )
         : null
     assertCurrent()

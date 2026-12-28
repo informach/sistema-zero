@@ -190,7 +190,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
     expect(commands[0]).toMatchObject({
       revisionId: ids.revision,
       variantId: home.variantId,
-      origin: { kind: 'family_library', libraryLicenseId: ids.license },
+      origin: { kind: 'current_library', libraryId: ids.library },
     })
     expect(commands[2]).toMatchObject({ expectedVersion: 5, withSupport: true })
   } finally {

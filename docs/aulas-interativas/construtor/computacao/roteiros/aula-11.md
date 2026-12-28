@@ -12,9 +12,9 @@ computacao-construtor-a11-p01
 
 **Na tela.** No "Fiz uma ficha bem completa para a votação!", o Dedé na mesa da sala da estação, com uma pilha de fichas e o cartaz da festa, com uma casquinha de sorvete desenhada; ele fala e ergue uma ficha. No "nome completo, endereço, foto, data de aniversário e sabor preferido.", a ficha em close, com cinco campos vazios, cada um com um ícone: crachá, casinha, câmera, bolo e casquinha. Cada campo acende quando é dito. No "aponte o que a votação realmente precisa saber.", a ficha parada, nenhum campo marcado, e a cena espera. No "Só o sabor.", o campo da casquinha ganha um visto; os outros quatro ficam cinza. No "para que ele serve?", um cartão ao lado da Helena, com um ponto de interrogação e uma lupa. No "onde guardar e o que mostrar.", uma pasta com cadeado de um lado, um mural do outro. No "só quem cuida da votação abre.", as fichas entram na pasta, e o cadeado fecha. No "o que você colocaria: as fichas, ou outra coisa?", o mural vazio pulsa de leve ao lado da pasta fechada, e a cena espera. No "No mural, basta o total de votos de cada sabor", Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada. Plano a plano em [aula-11.storyboard.md](../producao-flat2d/aula-11.storyboard.md).
 
-**Faça você.** Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.
+**Faça você.** Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.
 
-**Pistas.** Veja os nomes dos arquivos. Não envie a lista particular.
+**Pistas.** Olhe o nome do arquivo antes de anexar.
 
 ## Pode usar?
 

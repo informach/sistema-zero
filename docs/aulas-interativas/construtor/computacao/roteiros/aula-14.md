@@ -24,9 +24,9 @@ computacao-construtor-a14-p02
 
 **Na tela.** No "a turma vai publicar no mural da escola", o mural do corredor da escola, com um espaço vazio; o Dedé e a Debinha seguram o rascunho da notícia. No "a manchete diz que a turma achou trinta pegadas", no rascunho, a manchete com o número 30 e pegadas desenhadas; algumas pegadas aparecem duas vezes, iguais. No "a foto mostra o rosto de um visitante", no rascunho, uma foto com um visitante de boné em primeiro plano, desenhado de forma simples. No "a ilustração do tatu não diz quem desenhou.", no rascunho, um tatu desenhado com uma faixa de crédito vazia embaixo. No "Ficou lindo, pode publicar!", o Zappy fala, voando em volta do rascunho com um percevejo na mão; o rascunho fica parado. No "o número passou pelo filtro?", ao lado da Helena aparecem três cartões, um por vez, quando cada pergunta é dita: um funil, um cadeado aberto com um rosto e uma assinatura. No "aponte um problema.", o rascunho inteiro, parado; nenhum problema marcado, e a cena espera. No "qual dos três problemas pode prejudicar uma pessoa de verdade?", os três cartões de conferência lado a lado, parados, e a cena espera. No "um boletim bom não é só bonito", os três cartões se alinham embaixo de uma folha de boletim em branco. No "Agora é a sua vez", Helena apresenta o painel. Passe da contagem para o seletor de anexo em Mensagens. Mostre a área do recado e a posição da manchete e do crédito. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
-**Faça você.** Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.
+**Faça você.** Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.
 
-**Pistas.** A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4.
+**Pistas.** Só vai ao boletim o que tem autorização. Repetição e ensaio não contam.
 
 ## Para observar
 

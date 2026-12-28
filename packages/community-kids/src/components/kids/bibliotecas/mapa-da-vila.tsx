@@ -123,7 +123,9 @@ function OrientacoesDaVila({
     }
   }, [tier, texto])
   if (texto && texto !== 'falhou')
-    return <AdultoDoMapa texto={texto} biblioteca={biblioteca} onFechar={onFechar} />
+    return (
+      <AdultoDoMapa materia="financas" texto={texto} biblioteca={biblioteca} onFechar={onFechar} />
+    )
   return (
     <Janela titulo="Para o adulto" ouvir={null} onFechar={onFechar}>
       {texto === 'falhou' ? (

@@ -22,6 +22,14 @@ saem conforme cada tela passa para as peças (`docs/implantacao/padrao-plataform
 `tests/design-system/trava.test.ts` não deixa aparecer mais nenhuma. O Ouvir do Arquiteto em diante só
 aparece com "Botão para ouvir" ligado; nos jogos das bibliotecas (`data-ouvir="sempre"`) fica sempre.
 
+## A ilha do computador no mapa das bibliotecas (28/12/2026)
+
+As três missões do computador de cada nível são paradas do mapa, numa ilha própria no fim (`bibliotecas/ilha-do-laboratorio.ts`:
+nome, marco e ícones de cada faixa e matéria). `comLaboratorio` acrescenta a ilha ao desenho do mapa e `paradasDoLaboratorio`
+vira os cartões; as estrelas, o caminho, "Continuar" e "Terminou" contam com elas, e o members as conta na etapa da trilha
+como qualquer parada. Mapa sem missões publicadas continua igual. Conferir sem servidor: `bun qa/mapa-do-computador.mjs` e
+`node qa/mapa-do-computador-fotos.mjs <pasta> 1280x800 "f=construtor&m=matematica&n=0"`. Teste: `tests/bibliotecas/ilha-do-laboratorio.test.ts`.
+
 ## O menu, o alto do celular e a conta: `components/kids/moldura/` (25/12/2026)
 
 Um menu só nas sete faixas: mudam os lugares (`platformNavItems` do `nav.ts`) e o tamanho (a régua).

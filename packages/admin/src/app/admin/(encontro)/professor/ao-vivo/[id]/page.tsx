@@ -14,8 +14,8 @@ export default async function TeacherLiveLessonPage({
 }) {
   // A sala não exige acesso às entregas. O layout do Admin verifica a sessão e cada
   // chamada a /api/live exige, no members, a atribuição e o escopo na turma deste encontro.
-  const user = await getSession()
+  const [user, { id }] = await Promise.all([getSession(), params])
   if (user?.status !== 'active' || !canAccessSection(user.role, `/admin/professor/ao-vivo/${id}`))
     notFound()
-  return <TeacherLiveRoom sessionId={(await params).id} />
+  return <TeacherLiveRoom sessionId={id} />
 }

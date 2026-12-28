@@ -7907,9 +7907,6 @@
   .kz-mapa__paradas > li[data-apagada] {
     opacity: 0.55;
   }
-  .kz-mapa__paradas > .kz-mapa__fim {
-    transform: translateX(-50%);
-  }
   .kz-mapa__placa {
     position: absolute;
     display: flex;

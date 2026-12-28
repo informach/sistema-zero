@@ -62,6 +62,11 @@ export function isCourseAccessible(status: CourseStatus): boolean {
   return (ACCESSIBLE_COURSE_STATUSES as readonly CourseStatus[]).includes(status)
 }
 
+// Só os cursos da antiga trilha comum recebem o vínculo no arquivamento.
+export function archivedCreatorJourney(course: Pick<Course, 'metadata' | 'status'>): boolean {
+  return course.status === 'archived' && typeof course.metadata?.archivedJourneyTrackId === 'string'
+}
+
 export interface Course {
   id: string
   /** Versão de concorrência otimista da autoria; incrementa a cada PATCH do curso. */

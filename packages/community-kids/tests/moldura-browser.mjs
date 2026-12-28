@@ -153,6 +153,14 @@ await runKidsComponentBrowser(
               return [parseFloat(css.paddingTop), parseFloat(css.paddingLeft)]
             })
           assert.equal(topo.height, faisca ? (tablet ? 76 : 68) : 64, faixa)
+          if (faisca) {
+            const apoios = await page
+              .getByRole('button', { name: 'Apoios', exact: true })
+              .boundingBox()
+            assert.equal(apoios.width, 56)
+            assert.equal(apoios.x, tablet ? 732 : 318)
+            assert.equal(apoios.y, tablet ? 108 : 90)
+          }
           const margem = faisca ? 32 : 28
           assert.deepEqual(miolo, tablet ? [margem, margem] : [faisca ? 22 : 20, 16], faixa)
         }
