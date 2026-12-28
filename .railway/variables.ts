@@ -670,7 +670,7 @@ const common: Record<string, string[]> = {
 }
 
 const platformVariables: Record<string, string[]> = {
-  institutions: ['ESCOLA_URL'],
+  institutions: ['ESCOLA_URL', 'HOST'],
   escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
   ai: [],
   multiplayer: [],
