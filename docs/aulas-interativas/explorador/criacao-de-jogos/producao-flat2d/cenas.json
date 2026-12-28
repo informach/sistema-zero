@@ -13043,6 +13043,7 @@
         {
           "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
           "alvo": "caixa",
+          "mecanismo": "contorno-progressivo",
           "detalhe": "A Debinha levanta o olhar e aponta para cima da caixa."
         },
         {
