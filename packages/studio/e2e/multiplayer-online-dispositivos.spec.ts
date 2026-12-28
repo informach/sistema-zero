@@ -893,3 +893,485 @@ test('MP-57: a criança abre a sala pelo app Kids; quatro jogam, a quinta ouve q
     `${JSON.stringify(medidasDaSala, null, 2)}\n`,
   )
 })
+
+/**
+ * MP-45: a rede de um aparelho no Chromium pelo protocolo do navegador
+ * (`Network.emulateNetworkConditions`), por cima da rota com atraso do contexto. Vale para o HTTP da
+ * página (a rota continua a requisição pela pilha de rede do navegador); o socket da sala passa
+ * pela rota do Playwright (`routeWebSocket`), que já tem o atraso, a perda e a queda da rede dele.
+ */
+interface CondicoesCdp {
+  readonly nome: string
+  readonly latency: number
+  readonly downloadThroughput: number
+  readonly uploadThroughput: number
+}
+const WIFI_CDP: CondicoesCdp = {
+  nome: 'Wi-Fi (CDP: 10 ms, 30 Mbit/s de descida, 15 de subida)',
+  latency: 10,
+  downloadThroughput: 3_750_000,
+  uploadThroughput: 1_875_000,
+}
+const MOVEL_3G_CDP: CondicoesCdp = {
+  nome: '3G fraco (CDP: 300 ms, 1,6 Mbit/s de descida, 750 kbit/s de subida)',
+  latency: 300,
+  downloadThroughput: 200_000,
+  uploadThroughput: 93_750,
+}
+
+async function redeCdp(page: Page, condicoes: CondicoesCdp, offline = false) {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Network.enable')
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline,
+    latency: condicoes.latency,
+    downloadThroughput: condicoes.downloadThroughput,
+    uploadThroughput: condicoes.uploadThroughput,
+  })
+  await cdp.detach()
+}
+
+/** A ida e volta do HTTP da página (a mediana de três pedidos sem cache), em ms. */
+async function idaEVolta(page: Page): Promise<number> {
+  const tempos: number[] = []
+  for (let vez = 0; vez < 3; vez++)
+    tempos.push(
+      await page.evaluate(async () => {
+        const inicio = performance.now()
+        await fetch(`${location.origin}/favicon.ico?ida=${Math.random()}`, {
+          cache: 'no-store',
+        }).catch(() => null)
+        return performance.now() - inicio
+      }),
+    )
+  tempos.sort((a, b) => a - b)
+  return Math.round(tempos[1] ?? 0)
+}
+
+/** Guarda na página tudo o que a região viva de chegadas e saídas disser (o leitor de tela ouve). */
+async function ouvirChegadas(page: Page) {
+  await page.evaluate(() => {
+    const janela = window as unknown as { __chegadas?: string[] }
+    janela.__chegadas = []
+    const regiao = document.querySelector('[data-sala-chegadas]')
+    if (!regiao) throw new Error('A sala não tem a região viva de chegadas e saídas.')
+    const anotar = () => {
+      const texto = (regiao.textContent ?? '').trim()
+      if (texto && janela.__chegadas?.at(-1) !== texto) janela.__chegadas?.push(texto)
+    }
+    anotar()
+    new MutationObserver(anotar).observe(regiao, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    })
+  })
+}
+const chegadasOuvidas = (page: Page) =>
+  page.evaluate(() => [...((window as unknown as { __chegadas?: string[] }).__chegadas ?? [])])
+const esquecerChegadas = (page: Page) =>
+  page.evaluate(() => {
+    const janela = window as unknown as { __chegadas?: string[] }
+    if (janela.__chegadas) janela.__chegadas.length = 0
+  })
+const semRegex = (texto: string) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** A árvore de acessibilidade da sala tem o controle com este papel e este nome. */
+function naArvore(arvore: string, papel: string, nome: string) {
+  expect(
+    new RegExp(`- ${papel} "${semRegex(nome)}"`).test(arvore),
+    `a árvore de acessibilidade tem ${papel} "${nome}":\n${arvore}`,
+  ).toBe(true)
+}
+
+/** O elemento com o foco agora: o nome que o leitor de tela lê e se o foco aparece na tela. */
+async function focoAgora(page: Page) {
+  return page.evaluate(() => {
+    const ativo = document.activeElement as HTMLElement | null
+    if (!ativo || ativo === document.body) return { nome: '', visivel: false, papel: '' }
+    const estilo = getComputedStyle(ativo)
+    const rotulado = ativo.getAttribute('aria-labelledby')
+    const nome = (
+      ativo.getAttribute('aria-label') ??
+      (rotulado ? document.getElementById(rotulado)?.textContent : null) ??
+      ativo.querySelector('.kz-botao__inteira')?.textContent ??
+      ativo.textContent ??
+      ''
+    )
+      .replace(/\s+/g, ' ')
+      .trim()
+    const contorno =
+      estilo.outlineStyle !== 'none' && Number.parseFloat(estilo.outlineWidth || '0') >= 2
+    return {
+      nome,
+      papel: ativo.getAttribute('role') ?? ativo.tagName.toLowerCase(),
+      visivel: ativo.matches(':focus-visible') && (contorno || estilo.boxShadow !== 'none'),
+    }
+  })
+}
+
+/** Anda com o teclado (Tab ou Shift+Tab) e devolve, na ordem, o nome de cada parada do foco. */
+async function percorrer(page: Page, tecla: string, vezes: number) {
+  const paradas: { nome: string; visivel: boolean; papel: string }[] = []
+  for (let vez = 0; vez < vezes; vez++) {
+    await page.keyboard.press(tecla)
+    paradas.push(await focoAgora(page))
+  }
+  return paradas
+}
+
+/** `esperados` aparecem em `nomes`, nesta ordem (outros podem estar no meio). */
+function naOrdem(nomes: readonly string[], esperados: readonly string[], label: string) {
+  let desde = 0
+  for (const esperado of esperados) {
+    const achado = nomes.indexOf(esperado, desde)
+    expect(achado, `${label}: "${esperado}" depois de ${JSON.stringify(nomes)}`).toBeGreaterThan(-1)
+    desde = achado + 1
+  }
+}
+
+/** A aba escondida ou de volta à frente (o que o navegador diz quando o aparelho apaga a tela). */
+async function visibilidade(page: Page, estado: 'hidden' | 'visible') {
+  await page.evaluate((agora) => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => agora })
+    Object.defineProperty(document, 'hidden', {
+      configurable: true,
+      get: () => agora === 'hidden',
+    })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, estado)
+}
+
+test('MP-45: a sala da criança no leitor de tela, no teclado e no toque; a aba suspensa e dois aparelhos em redes diferentes, com queda e volta', async ({
+  browser,
+  browserName,
+}, testInfo) => {
+  test.setTimeout(600_000)
+  const aparelhos = APARELHOS[testInfo.project.name]
+  if (!aparelhos) throw new Error(`Projeto sem aparelhos: ${testInfo.project.name}`)
+  const chromium = browserName === 'chromium'
+  const medidas45: Record<string, number | string | boolean | string[]> = {
+    navegador: testInfo.project.name,
+    tablet: aparelhos.tablet.nome,
+    celular: aparelhos.celular.nome,
+    rede_da_crianca: chromium ? `${REDE_BOA.nome} + ${WIFI_CDP.nome}` : REDE_BOA.nome,
+    rede_do_convidado: chromium ? `${REDE_RUIM.nome} + ${MOVEL_3G_CDP.nome}` : REDE_RUIM.nome,
+  }
+  // O Tab do WebKit no macOS não passa por botões (só com Alt); no Linux do CI, passa.
+  const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+
+  // A pessoa da equipe abre a sala no editor, no computador.
+  const host = await openEditor(browser, 'a')
+  await online(host.page).getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expectPhase(host, 'lobby', 90_000)
+  await online(host.page).getByRole('button', { name: 'Gerar o convite' }).click()
+  const invitation = online(host.page).locator('[data-online-invitation-code]')
+  await expect(invitation).toHaveText(/^[A-Za-z0-9_-]{43}$/, { timeout: 30_000 })
+  const code = ((await invitation.textContent()) ?? '').trim()
+
+  // A criança, no tablet e na Wi-Fi, entra pelo convite (como no primeiro caso).
+  const child = await ensaio<{ origin: string; nickname: string; code: string }>(
+    '/ensaio/kids/crianca',
+  )
+  const kid = await abrirAparelho(browser, aparelhos.tablet, REDE_BOA, 'criança', 45_001)
+  await kid.page.goto(`${child.origin}/sala#${code}`)
+  await expect(
+    kid.page.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
+  ).toBeVisible({ timeout: 30_000 })
+  await kid.page.getByRole('link', { name: 'Entrar com a minha conta' }).tap()
+  await enterKidsCode(kid.page, child.code, 'tap')
+  await kid.page.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })
+  const pedirCrianca = kid.page.getByRole('button', { name: 'Pedir para entrar' })
+  await expect(pedirCrianca).toBeEnabled({ timeout: 30_000 })
+  await pedirCrianca.tap()
+  await expect(kid.page.getByRole('heading', { name: 'Pedido enviado' })).toBeVisible({
+    timeout: 30_000,
+  })
+  await guardianApproves('crianca')
+  await hostApproves(host, child.nickname)
+  await naSala(kid, /\/sala\/[0-9a-f-]{36}\?g=\d+$/)
+  const salaDaCrianca = kid.page.locator('[data-sala-de-jogo]')
+
+  // 1. O leitor de tela na sala de espera: a árvore de acessibilidade com os nomes e os papéis.
+  // O jogo, escondido enquanto a partida não começa, fica fora da árvore.
+  const espera = await salaDaCrianca.ariaSnapshot()
+  naArvore(espera, 'heading', 'Você está na sala')
+  naArvore(espera, 'button', 'Ajuda')
+  naArvore(espera, 'button', 'Sair da sala')
+  naArvore(espera, 'list', 'Lugares')
+  naArvore(espera, 'button', 'Estou pronto')
+  expect(/- region "Jogo"/.test(espera), `o jogo escondido fica fora da árvore:\n${espera}`).toBe(
+    false,
+  )
+  // A região viva das chegadas e saídas existe desde a espera e é educada (não interrompe).
+  const chegadas = kid.page.locator('[data-sala-chegadas]')
+  await expect(chegadas).toHaveAttribute('aria-live', 'polite')
+  await expect(chegadas).toHaveAttribute('role', 'status')
+  await ouvirChegadas(kid.page)
+
+  // O teclado na espera: Tab passa por Ajuda, Sair da sala e Estou pronto, nessa ordem, com o foco
+  // à vista; Shift+Tab volta.
+  await kid.page.locator('body').evaluate((corpo) => {
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    corpo.focus()
+  })
+  const ida = await percorrer(kid.page, tab, 12)
+  naOrdem(
+    ida.map((parada) => parada.nome),
+    ['Ajuda', 'Sair da sala', 'Estou pronto'],
+    'o Tab na sala de espera',
+  )
+  for (const parada of ida.filter((p) =>
+    ['Ajuda', 'Sair da sala', 'Estou pronto'].includes(p.nome),
+  ))
+    expect(parada.visivel, `o foco aparece em "${parada.nome}"`).toBe(true)
+  await kid.page.getByRole('button', { name: 'Estou pronto' }).focus()
+  const volta = await percorrer(kid.page, `Shift+${tab}`, 1)
+  expect(volta[0]?.nome, 'Shift+Tab volta de "Estou pronto"').toBe('Sair da sala')
+  await semBarreiras(kid.page, '[data-sala-de-jogo]', 'a sala de espera depois do teclado')
+
+  // O convidado no celular, na rede móvel fraca. O mesmo convidado do responsável da criança com
+  // um código novo (o responsável tem no máximo três convidados no ensaio).
+  const guest = await ensaio<{ origin: string; nickname: string; code: string; id: string }>(
+    '/ensaio/kids/convidado?numero=14',
+  )
+  const visitor = await abrirAparelho(browser, aparelhos.celular, REDE_RUIM, 'convidado', 45_002)
+  await convidadoPede(visitor, guest, code)
+  await guardianApprovesSomeone(`convidado&id=${guest.id}`)
+  await hostApproves(host, guest.nickname)
+  await naSala(visitor, /\/convidado\/sala\/[0-9a-f-]{36}\?g=\d+$/)
+
+  // O leitor de tela da criança ouve que o convidado entrou (sem lugar, o número do lugar).
+  const entrou = new RegExp(`^(${semRegex(guest.nickname)}|Jogador [1-4]) entrou na sala\\.$`)
+  await expect
+    .poll(() => chegadasOuvidas(kid.page), {
+      timeout: 30_000,
+      message: 'a criança ouve que o convidado entrou',
+    })
+    .toEqual(expect.arrayContaining([expect.stringMatching(entrou)]))
+  for (const ouvido of await chegadasOuvidas(kid.page))
+    expect(ouvido, 'a pessoa nunca ouve a própria chegada').not.toMatch(/^Você /)
+  medidas45.chegadas_na_espera = await chegadasOuvidas(kid.page)
+
+  // 4. O toque: todo mundo pronto pelo toque; quem abriu começa a partida.
+  for (const pessoa of [kid, visitor]) {
+    await expect(pessoa.page.getByRole('status').filter({ hasText: 'Na sala:' })).toContainText(
+      'Na sala: 3 de 4.',
+      { timeout: 60_000 },
+    )
+    await pessoa.page.getByRole('button', { name: 'Estou pronto' }).tap()
+  }
+  await online(host.page).getByRole('button', { name: 'Estou pronto' }).click()
+  await expect(status(host.page)).toContainText('Prontos: 3', { timeout: 60_000 })
+  await online(host.page).getByRole('button', { name: 'Começar a partida' }).click()
+  await expectPhase(host, 'playing')
+  const kidScreen = await screenOf(kid.page, 60_000)
+  await screenOf(visitor.page, 60_000)
+  expect((await facts(kidScreen)).players).toBe(3)
+
+  // 1. O leitor de tela na partida: o jogo, a barra da partida, as reações, a chave e o Denunciar.
+  const partida = await salaDaCrianca.ariaSnapshot()
+  naArvore(partida, 'region', 'Jogo')
+  naArvore(partida, 'complementary', 'Partida')
+  naArvore(partida, 'button', 'Ajuda')
+  naArvore(partida, 'button', 'Sair da sala')
+  for (const reacao of ['Boa!', 'Haha!', 'Uau!', 'Valeu!', 'De novo?', 'Espera!'])
+    naArvore(partida, 'button', reacao)
+  naArvore(partida, 'switch', 'Mostrar as reações dos outros')
+  naArvore(partida, 'button', 'Denunciar')
+  const barra = kid.page.getByRole('complementary', { name: 'Partida' })
+  const naPartida = barra.getByRole('list').first().getByRole('listitem')
+  await expect(naPartida).toHaveCount(3)
+
+  // O teclado na partida: das reações à chave e ao Denunciar, com o foco à vista; a chave muda
+  // pelo Espaço e o leitor de tela lê o estado dela.
+  await barra.getByRole('button', { name: 'Boa!' }).focus()
+  const pelaBarra = await percorrer(kid.page, tab, 7)
+  naOrdem(
+    pelaBarra.map((parada) => parada.nome),
+    [
+      'Haha!',
+      'Uau!',
+      'Valeu!',
+      'De novo?',
+      'Espera!',
+      'Mostrar as reações dos outros',
+      'Denunciar',
+    ],
+    'o Tab na barra da partida',
+  )
+  for (const parada of pelaBarra)
+    expect(parada.visivel, `o foco aparece em "${parada.nome}"`).toBe(true)
+  const chave = barra.getByRole('switch', { name: 'Mostrar as reações dos outros' })
+  await chave.focus()
+  await expect(chave).toHaveAttribute('aria-checked', 'true')
+  await kid.page.keyboard.press('Space')
+  await expect(chave).toHaveAttribute('aria-checked', 'false')
+  await kid.page.keyboard.press('Space')
+  await expect(chave).toHaveAttribute('aria-checked', 'true')
+  const deVolta = await percorrer(kid.page, `Shift+${tab}`, 1)
+  expect(deVolta[0]?.nome, 'Shift+Tab volta da chave para a última reação').toBe('Espera!')
+  await semBarreiras(kid.page, '[data-sala-de-jogo]', 'a partida no tablet, depois do teclado')
+  await semBarreiras(visitor.page, '[data-sala-de-jogo]', 'a partida no celular')
+
+  // A reação pelo toque, do celular, chega ao tablet.
+  await visitor.page
+    .getByRole('complementary', { name: 'Partida' })
+    .getByRole('button', { name: 'Valeu!' })
+    .tap()
+  await expect(naPartida.filter({ hasText: guest.nickname })).toContainText('Valeu!', {
+    timeout: 10_000,
+  })
+
+  // 3. Dois aparelhos em redes diferentes. No Chromium, o protocolo do navegador põe a Wi-Fi no
+  // tablet e o 3G fraco no celular (por cima da rota com atraso); nos outros, a rota com atraso de
+  // cada contexto. A ida e volta do HTTP de cada aparelho mostra as duas redes.
+  if (chromium) {
+    const soRota = await idaEVolta(visitor.page)
+    await redeCdp(kid.page, WIFI_CDP)
+    await redeCdp(visitor.page, MOVEL_3G_CDP)
+    const comProtocolo = await idaEVolta(visitor.page)
+    medidas45.convidado_ida_e_volta_so_rota_ms = soRota
+    // A latência do protocolo soma à da rota em cada pedido (a mediana tira a variação).
+    expect(
+      comProtocolo - soRota,
+      `o 3G do protocolo vale no celular (${soRota} ms só com a rota, ${comProtocolo} ms com ele)`,
+    ).toBeGreaterThanOrEqual(MOVEL_3G_CDP.latency - 100)
+  }
+  const idaCrianca = await idaEVolta(kid.page)
+  const idaConvidado = await idaEVolta(visitor.page)
+  medidas45.crianca_ida_e_volta_http_ms = idaCrianca
+  medidas45.convidado_ida_e_volta_http_ms = idaConvidado
+  expect(idaConvidado, 'a rede do celular é a fraca').toBeGreaterThanOrEqual(2 * REDE_RUIM.atrasoMs)
+  expect(idaCrianca, 'a rede do tablet é a boa').toBeLessThan(idaConvidado)
+  await andar(kid, browserName, 'mp45_crianca_toque_wifi_ms')
+  await andar(visitor, browserName, 'mp45_convidado_toque_3g_ms')
+
+  // A rede do celular cai no meio da partida e fica 10 s fora: a sala segue com a criança, e o
+  // convidado volta ao MESMO lugar. No Chromium a queda também é a do protocolo (`offline`).
+  const vagaDoConvidado = (await facts(await screenOf(visitor.page))).slot
+  const socketsDoConvidado = visitor.rede.sockets()
+  let inicio = performance.now()
+  await visitor.rede.cair()
+  if (chromium) await redeCdp(visitor.page, MOVEL_3G_CDP, true)
+  const voltandoConvidado = visitor.page.getByRole('alertdialog', {
+    name: 'Voltando para a partida…',
+  })
+  await expect(voltandoConvidado).toBeVisible({ timeout: 15_000 })
+  await expect(online(host.page)).toHaveAttribute('data-phase', 'playing')
+  await andar(kid, browserName, 'mp45_crianca_toque_com_o_convidado_fora_ms')
+  const fora = performance.now() - inicio
+  if (fora < 10_000) await visitor.page.waitForTimeout(10_000 - fora)
+  inicio = performance.now()
+  await visitor.rede.voltar()
+  // O `setOffline` do Playwright desliga a emulação do protocolo; o 3G volta junto com a rede.
+  if (chromium) await redeCdp(visitor.page, MOVEL_3G_CDP)
+  await expect
+    .poll(() => visitor.rede.sockets(), { timeout: 60_000, intervals: [50] })
+    .toBeGreaterThan(socketsDoConvidado)
+  await expect(voltandoConvidado).toBeHidden({ timeout: 60_000 })
+  medidas45.convidado_rede_volta_ate_partida_ms = Math.round(performance.now() - inicio)
+  const depoisDaQueda = await screenOf(visitor.page, 60_000)
+  expect((await facts(depoisDaQueda)).slot, 'o convidado volta ao mesmo lugar').toBe(
+    vagaDoConvidado,
+  )
+  expect((await facts(depoisDaQueda)).players, 'ninguém a mais depois da volta').toBe(3)
+  await andar(visitor, browserName, 'mp45_convidado_toque_depois_da_volta_ms')
+
+  // 2. A aba suspensa (o tablet apaga a tela). Em todos: a aba fica escondida
+  // (`visibilitychange`). No Chromium, a aba é congelada pelo protocolo (`Page.setWebLifecycleState`
+  // frozen e depois active) por 5 s. No Firefox e no WebKit, sem como congelar, a página recebe os
+  // eventos do ciclo de vida que o navegador do aparelho manda (`freeze`, 5 s, `resume`). Na volta:
+  // o MESMO lugar, sem lugar repetido, ninguém a mais, e o convidado jogou durante a suspensão. As
+  // batidas de um relógio de 100 ms e os eventos que a página viu ficam nas medidas: o primeiro
+  // caso viu o congelamento do protocolo sem `freeze` nem `resume` na página (run 51871963957).
+  const vagaDaCrianca = (await facts(kidScreen)).slot
+  await kid.page.evaluate(() => {
+    const janela = window as unknown as { __batidas?: number; __ciclo?: string[] }
+    janela.__batidas = 0
+    janela.__ciclo = []
+    setInterval(() => {
+      janela.__batidas = (janela.__batidas ?? 0) + 1
+    }, 100)
+    for (const evento of ['freeze', 'resume', 'visibilitychange'])
+      document.addEventListener(evento, () =>
+        janela.__ciclo?.push(`${evento}:${document.visibilityState}`),
+      )
+  })
+  await visibilidade(kid.page, 'hidden')
+  const batidasAntes = await kid.page.evaluate(
+    () => (window as unknown as { __batidas: number }).__batidas,
+  )
+  const suspensa = performance.now()
+  if (chromium) {
+    const cdp = await kid.page.context().newCDPSession(kid.page)
+    await cdp.send('Page.enable')
+    await cdp.send('Page.setWebLifecycleState', { state: 'frozen' })
+    await andar(visitor, browserName, 'mp45_convidado_toque_com_a_aba_congelada_ms')
+    const resto = 5_000 - (performance.now() - suspensa)
+    if (resto > 0) await new Promise((pronto) => setTimeout(pronto, resto))
+    await cdp.send('Page.setWebLifecycleState', { state: 'active' })
+    await cdp.detach()
+  } else {
+    await kid.page.evaluate(() => document.dispatchEvent(new Event('freeze')))
+    await andar(visitor, browserName, 'mp45_convidado_toque_com_a_aba_suspensa_ms')
+    const resto = 5_000 - (performance.now() - suspensa)
+    if (resto > 0) await kid.page.waitForTimeout(resto)
+    await kid.page.evaluate(() => document.dispatchEvent(new Event('resume')))
+  }
+  const tempoSuspensa = performance.now() - suspensa
+  const batidasDepois = await kid.page.evaluate(
+    () => (window as unknown as { __batidas: number }).__batidas,
+  )
+  // Quantas batidas de 100 ms a página deu durante a suspensão (congelada de verdade: quase 0).
+  medidas45.crianca_batidas_na_suspensao = batidasDepois - batidasAntes
+  medidas45.crianca_suspensao_ms = Math.round(tempoSuspensa)
+  await visibilidade(kid.page, 'visible')
+  medidas45.crianca_ciclo_de_vida_visto = await kid.page.evaluate(() => [
+    ...((window as unknown as { __ciclo?: string[] }).__ciclo ?? []),
+  ])
+  inicio = performance.now()
+  const voltandoCrianca = kid.page.getByRole('alertdialog', { name: 'Voltando para a partida…' })
+  await expect(voltandoCrianca).toBeHidden({ timeout: 60_000 })
+  const depoisDaAba = await screenOf(kid.page, 60_000)
+  expect((await facts(depoisDaAba)).slot, 'a aba volta ao mesmo lugar').toBe(vagaDaCrianca)
+  expect((await facts(depoisDaAba)).players, 'sem lugar repetido nem quinto').toBe(3)
+  await expect(naPartida).toHaveCount(3)
+  await andar(kid, browserName, 'mp45_crianca_toque_depois_da_aba_ms')
+  medidas45.crianca_aba_volta_ate_mover_ms = Math.round(performance.now() - inicio)
+  await expect(online(host.page)).toHaveAttribute('data-phase', 'playing')
+
+  // 1. A saída anunciada: o convidado sai pelo toque, com a confirmação, e a criança ouve quem saiu.
+  await expect(naPartida.filter({ hasText: guest.nickname })).toHaveCount(1)
+  await esquecerChegadas(kid.page)
+  await visitor.page.getByRole('button', { name: 'Sair da sala' }).first().tap()
+  const sair = visitor.page.getByRole('dialog', { name: 'Sair da sala?' })
+  await expect(sair).toBeVisible()
+  await sair.getByRole('button', { name: 'Sair da sala' }).tap()
+  await visitor.page.waitForURL(/\/convidado$/, { timeout: 30_000 })
+  await expect
+    .poll(() => chegadasOuvidas(kid.page), {
+      timeout: 30_000,
+      message: 'a criança ouve que o convidado saiu',
+    })
+    .toContain(`${guest.nickname} saiu da sala.`)
+  await expect(naPartida).toHaveCount(2, { timeout: 30_000 })
+  await semBarreiras(kid.page, '[data-sala-de-jogo]', 'a partida depois da saída anunciada')
+
+  // Quem abriu encerra: a sala fecha no tablet.
+  await online(host.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+  await expectPhase(host, 'closed')
+  await expect(kid.page.getByRole('heading', { name: 'A sala fechou' })).toBeVisible({
+    timeout: 60_000,
+  })
+  await semBarreiras(kid.page, 'body', 'a sala fechou, no tablet')
+  const resultado = {
+    medidas: { ...medidas45, ...medidas },
+    trafego: {
+      crianca: { ...kid.rede.contagem(), fechamentos: kid.rede.fechamentos() },
+      convidado: { ...visitor.rede.contagem(), fechamentos: visitor.rede.fechamentos() },
+    },
+  }
+  console.log(`[MP-45 aparelhos] ${JSON.stringify(resultado)}`)
+  writeFileSync(testInfo.outputPath('medidas-mp45.json'), `${JSON.stringify(resultado, null, 2)}\n`)
+})

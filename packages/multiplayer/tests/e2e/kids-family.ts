@@ -763,6 +763,25 @@ export async function guestCode(
 }
 
 /**
+ * MP-45: um código de entrada novo para um convidado que já existe (o novo cancela o anterior), para
+ * o caso seguinte do mesmo ensaio não passar do limite de três convidados por responsável.
+ */
+export async function guestNewCode(
+  gatewayUrl: string,
+  guardianAccess: string,
+  guestId: string,
+): Promise<string> {
+  const issued = await viaGateway<{ code?: string }>(
+    gatewayUrl,
+    `/auth/family/guests/${guestId}/code`,
+    { bearer: guardianAccess, body: {} },
+  )
+  if ((issued.status !== 200 && issued.status !== 201) || !issued.body?.code)
+    throw new Error(`código recusado (${issued.status}): ${JSON.stringify(issued.body)}`)
+  return issued.body.code
+}
+
+/**
  * O responsável aprova, com a sessão regular dele, os pedidos que esperam por ele (a rota da borda
  * `/multiplayer/v1/guardian/*`). Devolve quantos aprovou.
  */
