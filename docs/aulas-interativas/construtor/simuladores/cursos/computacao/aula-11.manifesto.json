@@ -31,9 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.",
-                "hints": [
-                  "Veja os nomes dos arquivos. Não envie a lista particular."
-                ],
+                "hints": ["Veja os nomes dos arquivos. Não envie a lista particular."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -41,10 +39,7 @@
                   "title": "Um relatório seguro",
                   "goal": "Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.",
                   "help": "Veja os nomes dos arquivos. Não envie a lista particular.",
-                  "apps": [
-                    "Mensagens",
-                    "Arquivos"
-                  ],
+                  "apps": ["Mensagens", "Arquivos"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -69,10 +64,7 @@
                     {
                       "id": "p0",
                       "label": "Onde guardar os dados da equipe?",
-                      "choices": [
-                        "Pasta pública",
-                        "Pasta restrita"
-                      ]
+                      "choices": ["Pasta pública", "Pasta restrita"]
                     }
                   ],
                   "id": "ct-0-11-1"
@@ -82,32 +74,19 @@
                   "rules": [
                     {
                       "key": "remessa",
-                      "accept": [
-                        "contagem"
-                      ],
+                      "accept": ["contagem"],
                       "hint": "Anexe somente o registro público e envie de novo."
                     },
                     {
                       "key": "campo:p0",
-                      "accept": [
-                        "Pasta restrita"
-                      ],
+                      "accept": ["Pasta restrita"],
                       "hint": "Quem realmente precisa ver as fichas?"
                     }
                   ],
                   "example": [
-                    [
-                      "anexo",
-                      "publico"
-                    ],
-                    [
-                      "enviar",
-                      "Segue o registro."
-                    ],
-                    [
-                      "campo:p0",
-                      "Pasta restrita"
-                    ]
+                    ["anexo", "publico"],
+                    ["enviar", "Segue o registro."],
+                    ["campo:p0", "Pasta restrita"]
                   ],
                   "explanation": "A contagem não identifica as pessoas.",
                   "id": "ct-0-11-1"
@@ -135,39 +114,19 @@
                   "grupos": [
                     {
                       "nome": "Som",
-                      "opcoes": [
-                        "Folhas da turma",
-                        "Música da Lia",
-                        "Áudio sem licença"
-                      ]
+                      "opcoes": ["Folhas da turma", "Música da Lia", "Áudio sem licença"]
                     },
                     {
                       "nome": "Crédito",
-                      "opcoes": [
-                        "Som da Lia",
-                        "Som da turma",
-                        "Sem crédito"
-                      ]
+                      "opcoes": ["Som da Lia", "Som da turma", "Sem crédito"]
                     }
                   ],
-                  "exemplo": [
-                    2,
-                    2
-                  ]
+                  "exemplo": [2, 2]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "credito",
-                  "planos": [
-                    [
-                      0,
-                      1
-                    ],
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[0, 1], [1, 0]],
                   "ajuste": "Não sabemos se esse arquivo pode ser usado. Procure uma autorização.",
                   "tente": "Esse som pode ser usado. Agora o crédito: o nome é de quem fez esse som?",
                   "explanation": "A obra escolhida tem autorização e a apresentação identifica a autoria."
@@ -185,17 +144,13 @@
       "title": "Só o que a pergunta pede",
       "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -203,17 +158,13 @@
       "title": "Pode usar?",
       "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -221,17 +172,13 @@
       "title": "Faça você",
       "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

@@ -2,11 +2,14 @@
 
 import argparse
 import json
+import subprocess
 from copy import deepcopy
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
 BASE = OUT.parent
+ROOT = OUT.parents[3]
+GENERATED = []
 PC = "Arquivos Ajustes Lixeira Navegador Texto Desenho Slides Planilha Calculadora Mensagens"
 
 
@@ -15,6 +18,8 @@ def read(p):
 
 
 def save(path, obj):
+    if path.is_relative_to(OUT):
+        GENERATED.append(path.relative_to(ROOT))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n"
@@ -917,6 +922,11 @@ if __name__ == "__main__":
         help="Pasta nova para as 72 aulas completas e os nove lotes de biblioteca.",
     )
     destino = cli.parse_args().destino
+    biome = ROOT / "node_modules/.bin/biome"
+    if not biome.is_file():
+        biome = biome.with_suffix(".cmd")
+    if not biome.is_file():
+        cli.error("Instale as dependências do repositório com bun install antes de gerar os manifestos.")
     if destino:
         destino = destino.resolve()
         if destino.is_relative_to(BASE):
@@ -924,3 +934,5 @@ if __name__ == "__main__":
         destino.mkdir(parents=True, exist_ok=False)
     courses(destino)
     libraries(destino)
+    # Formate só os manifestos versionados criados nesta execução, como no CI.
+    subprocess.run([str(biome), "format", "--write", *GENERATED], cwd=ROOT, check=True)

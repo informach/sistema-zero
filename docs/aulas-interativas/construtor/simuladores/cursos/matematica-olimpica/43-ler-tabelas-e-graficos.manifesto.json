@@ -31,9 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Quantos livros o 4º ano leu em maio? Toque no número certo da tabela.",
-                "hints": [
-                  "Siga a linha do 4º ano até encontrar a coluna de maio."
-                ],
+                "hints": ["Siga a linha do 4º ano até encontrar a coluna de maio."],
                 "config": {
                   "mechanic": "aula_con_ano",
                   "tema": "#b5470a",
@@ -52,36 +50,13 @@
                           "texto": "5º ano"
                         }
                       ],
-                      "colunas": [
-                        "março",
-                        "abril",
-                        "maio"
-                      ],
-                      "valores": [
-                        [
-                          12,
-                          18,
-                          15
-                        ],
-                        [
-                          20,
-                          14,
-                          26
-                        ],
-                        [
-                          16,
-                          22,
-                          19
-                        ]
-                      ]
+                      "colunas": ["março", "abril", "maio"],
+                      "valores": [[12, 18, 15], [20, 14, 26], [16, 22, 19]]
                     }
                   },
                   "painel": {
                     "titulo": "Livros lidos",
-                    "linhas": [
-                      "De abril a maio, o 4º ano",
-                      "leu [] livros a mais."
-                    ]
+                    "linhas": ["De abril a maio, o 4º ano", "leu [] livros a mais."]
                   },
                   "lacunas": [
                     {
@@ -89,17 +64,11 @@
                     }
                   ],
                   "pede": "Compare abril e maio no 4º ano. Quantos livros a mais?",
-                  "plano": [
-                    "Achar o número",
-                    "Comparar os meses"
-                  ]
+                  "plano": ["Achar o número", "Comparar os meses"]
                 },
                 "solution": {
                   "mechanic": "aula_con_ano",
-                  "certo": [
-                    1,
-                    2
-                  ],
+                  "certo": [1, 2],
                   "acerto": "É aí que a linha encontra a coluna.",
                   "registro": [
                     {
@@ -133,9 +102,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o gráfico de figuras com os votos da tabela. Cada figura vale 5 votos.",
-                "hints": [
-                  "Conte de 5 em 5 até chegar ao número da tabela."
-                ],
+                "hints": ["Conte de 5 em 5 até chegar ao número da tabela."],
                 "config": {
                   "mechanic": "aula_con_ano",
                   "tema": "#b5470a",
@@ -143,21 +110,11 @@
                     "tipo": "grafico",
                     "desenho": "figuras",
                     "titulo": "A fruta preferida",
-                    "categorias": [
-                      "maçã",
-                      "banana",
-                      "uva",
-                      "pera"
-                    ],
+                    "categorias": ["maçã", "banana", "uva", "pera"],
                     "series": [
                       {
                         "nome": "votos",
-                        "valores": [
-                          20,
-                          40,
-                          15,
-                          25
-                        ]
+                        "valores": [20, 40, 15, 25]
                       }
                     ],
                     "passo": 5,
@@ -166,9 +123,7 @@
                   },
                   "painel": {
                     "titulo": "Os votos",
-                    "linhas": [
-                      "Votos ao todo: []"
-                    ]
+                    "linhas": ["Votos ao todo: []"]
                   },
                   "lacunas": [
                     {
@@ -176,10 +131,7 @@
                     }
                   ],
                   "pede": "Quantos votos foram ao todo?",
-                  "plano": [
-                    "Montar o gráfico",
-                    "Somar os votos"
-                  ]
+                  "plano": ["Montar o gráfico", "Somar os votos"]
                 },
                 "solution": {
                   "mechanic": "aula_con_ano",
@@ -218,36 +170,17 @@
                   "title": "Oficina de dados",
                   "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
                   "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
-                  "apps": [
-                    "Planilha",
-                    "Calculadora",
-                    "Arquivos"
-                  ],
+                  "apps": ["Planilha", "Calculadora", "Arquivos"],
                   "model": "tabela",
-                  "data": [
-                    30,
-                    20,
-                    60,
-                    40
-                  ],
-                  "labels": [
-                    "Teatro",
-                    "Xadrez",
-                    "Robótica",
-                    "Coral"
-                  ],
+                  "data": [30, 20, 60, 40],
+                  "labels": ["Teatro", "Xadrez", "Robótica", "Coral"],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
                       "label": "Qual tem o maior valor?",
-                      "choices": [
-                        "Teatro",
-                        "Xadrez",
-                        "Robótica",
-                        "Coral"
-                      ]
+                      "choices": ["Teatro", "Xadrez", "Robótica", "Coral"]
                     }
                   ],
                   "id": "ct-2-43-3"
@@ -257,72 +190,42 @@
                   "rules": [
                     {
                       "key": "cel:0",
-                      "accept": [
-                        "30"
-                      ],
+                      "accept": ["30"],
                       "hint": "Confira a linha de Teatro."
                     },
                     {
                       "key": "cel:1",
-                      "accept": [
-                        "20"
-                      ],
+                      "accept": ["20"],
                       "hint": "Confira a linha de Xadrez."
                     },
                     {
                       "key": "cel:2",
-                      "accept": [
-                        "60"
-                      ],
+                      "accept": ["60"],
                       "hint": "Confira a linha de Robótica."
                     },
                     {
                       "key": "cel:3",
-                      "accept": [
-                        "40"
-                      ],
+                      "accept": ["40"],
                       "hint": "Confira a linha de Coral."
                     },
                     {
                       "key": "grafico",
-                      "accept": [
-                        "2"
-                      ],
+                      "accept": ["2"],
                       "hint": "Agora escolha o gráfico de barras."
                     },
                     {
                       "key": "campo:fim",
-                      "accept": [
-                        "Robótica"
-                      ],
+                      "accept": ["Robótica"],
                       "hint": "Compare as barras a partir da mesma linha de início."
                     }
                   ],
                   "example": [
-                    [
-                      "cel:0",
-                      "30"
-                    ],
-                    [
-                      "cel:1",
-                      "20"
-                    ],
-                    [
-                      "cel:2",
-                      "60"
-                    ],
-                    [
-                      "cel:3",
-                      "40"
-                    ],
-                    [
-                      "grafico",
-                      "2"
-                    ],
-                    [
-                      "campo:fim",
-                      "Robótica"
-                    ]
+                    ["cel:0", "30"],
+                    ["cel:1", "20"],
+                    ["cel:2", "60"],
+                    ["cel:3", "40"],
+                    ["grafico", "2"],
+                    ["campo:fim", "Robótica"]
                   ],
                   "explanation": "A barra mais comprida corresponde ao maior número.",
                   "id": "ct-2-43-3"
@@ -344,17 +247,13 @@
       "title": "Título, linha e coluna",
       "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-43-ideia"
-      ],
+      "blockKeys": ["video-43-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-43-ideia"
-        ]
+        "blockIds": ["video-43-ideia"]
       }
     },
     {
@@ -362,17 +261,13 @@
       "title": "Gráficos de figuras e de colunas",
       "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-43-ideia-1"
-      ],
+      "blockKeys": ["video-43-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-43-ideia-1"
-        ]
+        "blockIds": ["video-43-ideia-1"]
       }
     },
     {
@@ -380,17 +275,13 @@
       "title": "Faça você",
       "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -398,17 +289,13 @@
       "title": "Olho no engano: a figura que vale mais de um",
       "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-43-conferir"
-      ],
+      "blockKeys": ["video-43-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-43-conferir"
-        ]
+        "blockIds": ["video-43-conferir"]
       }
     }
   ]

@@ -341,12 +341,52 @@ const ROTEIRO = [
   ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
+  [
+    'sala',
+    'aguardando',
+    'OficinaAguardandoProfessor',
+    depois(tocar('Entrar na oficina'), async (page) => {
+      const aviso = page.getByText(/Você está na recepção/).first()
+      await aviso.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      assert.ok(
+        await aviso.evaluate((texto) => {
+          const palco = texto.closest('.sz-live-stage').getBoundingClientRect()
+          const frase = texto.getBoundingClientRect()
+          return (
+            frase.top >= palco.top &&
+            frase.bottom <= palco.bottom &&
+            frase.left >= palco.left &&
+            frase.right <= palco.right
+          )
+        }),
+        'o quadro cortou o aviso de recepção',
+      )
+    }),
+  ],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
   [
     'sala',
     'aberta',
     'OficinaPreparar',
     depois(esperar('Tudo pronto para entrar?'), conferirPreparacao),
+  ],
+  [
+    'sala',
+    'encerrou-na-chamada',
+    'OficinaProfessorEncerrou',
+    async (page) => {
+      await page.evaluate(() => {
+        const raiz = document.querySelector('[data-tela]') ?? document.body
+        new MutationObserver(() => {
+          if (raiz.querySelector('.kz-sala__oscilou, .kz-sala__reconectando'))
+            raiz.setAttribute('data-avisou-queda', '')
+        }).observe(raiz, { childList: true, subtree: true })
+      })
+      await tocar('Entrar na oficina')(page)
+      await esperar('O encontro terminou. Que criação!')(page)
+      assert.equal(await page.locator('[data-avisou-queda]').count(), 0, 'falso aviso de queda')
+    },
   ],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],

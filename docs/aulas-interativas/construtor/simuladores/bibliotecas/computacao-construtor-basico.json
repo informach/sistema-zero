@@ -27,11 +27,7 @@
           {
             "key": "jogar",
             "observableResult": "Completar as três experiências de A mochila digital.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -60,10 +56,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "raciocinar",
-          "testar"
-        ],
+        "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -76,9 +69,7 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Use os controles da tela e compare o resultado com o pedido."
-        ],
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
         "professionalGuidance": [
           "Selecione o arquivo, use Renomear e confirme o nome antes de abrir.",
           "Use + Pasta. Selecione o arquivo e use copiar. Abra a pasta nova e cole.",
@@ -93,11 +84,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
             "requiredChanges": [],
@@ -105,12 +92,8 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": [
-              "Dica e controle para desfazer."
-            ],
-            "alternatives": [
-              "Rever a pergunta e usar as pistas do jogo antes de tentar de novo."
-            ],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -132,11 +115,7 @@
                       "title": "Nomes que ajudam",
                       "goal": "Em Arquivos, mude o nome de Dados para Pegadas. Abra para conferir.",
                       "help": "Selecione o arquivo, use Renomear e confirme o nome antes de abrir.",
-                      "apps": [
-                        "Arquivos",
-                        "Texto",
-                        "Lixeira"
-                      ],
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
@@ -165,29 +144,16 @@
                       "rules": [
                         {
                           "key": "nome:alvo",
-                          "accept": [
-                            "Pegadas"
-                          ],
+                          "accept": ["Pegadas"],
                           "hint": "Confira o novo nome."
                         },
                         {
                           "key": "aberto",
-                          "accept": [
-                            "alvo"
-                          ],
+                          "accept": ["alvo"],
                           "hint": "Selecione o arquivo e toque em Abrir."
                         }
                       ],
-                      "example": [
-                        [
-                          "renomear:alvo",
-                          "Pegadas"
-                        ],
-                        [
-                          "abrir",
-                          "alvo"
-                        ]
-                      ],
+                      "example": [["renomear:alvo", "Pegadas"], ["abrir", "alvo"]],
                       "explanation": "Renomear muda o nome e conserva o conteúdo.",
                       "id": "lab-0-0-0-0"
                     }
@@ -200,9 +166,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.0:1"
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -238,16 +202,8 @@
                         "Mensagens"
                       ],
                       "model": "desktop",
-                      "data": [
-                        12,
-                        4,
-                        8
-                      ],
-                      "labels": [
-                        "Aves",
-                        "Répteis",
-                        "Insetos"
-                      ],
+                      "data": [12, 4, 8],
+                      "labels": ["Aves", "Répteis", "Insetos"],
                       "files": [
                         {
                           "id": "item",
@@ -324,40 +280,21 @@
                       "rules": [
                         {
                           "key": "copiou",
-                          "accept": [
-                            "item"
-                          ],
+                          "accept": ["item"],
                           "hint": "Use Copiar antes de colar."
                         },
                         {
                           "key": "local:item",
-                          "accept": [
-                            "pc"
-                          ],
+                          "accept": ["pc"],
                           "hint": "Confira onde ficou o original."
                         },
                         {
                           "key": "destino:registro",
-                          "accept": [
-                            "Dia"
-                          ],
+                          "accept": ["Dia"],
                           "hint": "Abra a pasta com o nome pedido e cole dentro dela."
                         }
                       ],
-                      "example": [
-                        [
-                          "nova:pc",
-                          "Dia"
-                        ],
-                        [
-                          "copiar",
-                          "item"
-                        ],
-                        [
-                          "colar",
-                          "novo-1"
-                        ]
-                      ],
+                      "example": [["nova:pc", "Dia"], ["copiar", "item"], ["colar", "novo-1"]],
                       "explanation": "A cópia fica na pasta e o original continua disponível.",
                       "id": "lab-0-0-0-1"
                     }
@@ -370,9 +307,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.0:2"
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -395,10 +330,7 @@
                       "title": "De volta à pasta",
                       "goal": "Em Arquivos, exclua Diário. Abra a Lixeira e restaure o arquivo. Volte para conferir.",
                       "help": "Selecione pelo nome. Depois de excluir, minimize a janela e procure a Lixeira.",
-                      "apps": [
-                        "Arquivos",
-                        "Lixeira"
-                      ],
+                      "apps": ["Arquivos", "Lixeira"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
@@ -427,29 +359,16 @@
                       "rules": [
                         {
                           "key": "restaurou",
-                          "accept": [
-                            "alvo"
-                          ],
+                          "accept": ["alvo"],
                           "hint": "Você já procurou o arquivo na Lixeira?"
                         },
                         {
                           "key": "local:alvo",
-                          "accept": [
-                            "pc"
-                          ],
+                          "accept": ["pc"],
                           "hint": "Restaure o arquivo em Este PC."
                         }
                       ],
-                      "example": [
-                        [
-                          "excluir",
-                          "alvo"
-                        ],
-                        [
-                          "restaurar",
-                          "alvo"
-                        ]
-                      ],
+                      "example": [["excluir", "alvo"], ["restaurar", "alvo"]],
                       "explanation": "Restaurar devolve o arquivo ao lugar de onde saiu.",
                       "id": "lab-0-0-0-2"
                     }
@@ -462,9 +381,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.0:3"
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -493,12 +410,8 @@
               "status": "reviewed",
               "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
               "objective": "Completar as três experiências de A mochila digital.",
-              "prerequisites": [
-                "Usar os ícones da área de trabalho."
-              ],
-              "supports": [
-                "Dicas na tela e opção de desfazer."
-              ],
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
               "rubricVersion": 1
             }
           ],
@@ -507,9 +420,7 @@
         "learning": {
           "sourceNamespace": "informach.computacao",
           "sourceKey": "ct.lab.0.0.0",
-          "skillKeys": [
-            "pc-dados-organizados"
-          ],
+          "skillKeys": ["pc-dados-organizados"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",
@@ -531,11 +442,7 @@
           {
             "key": "jogar",
             "observableResult": "Completar as três experiências de Notícias da mata.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -564,10 +471,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "raciocinar",
-          "testar"
-        ],
+        "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -580,9 +484,7 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Use os controles da tela e compare o resultado com o pedido."
-        ],
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
         "professionalGuidance": [
           "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
           "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
@@ -597,11 +499,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
             "requiredChanges": [],
@@ -609,12 +507,8 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": [
-              "Dica e controle para desfazer."
-            ],
-            "alternatives": [
-              "Rever a pergunta e usar as pistas do jogo antes de tentar de novo."
-            ],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -636,10 +530,7 @@
                       "title": "Uma notícia sobre a trilha",
                       "goal": "Hoje é dia 15. No Navegador, pesquise a trilha da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
                       "help": "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
-                      "apps": [
-                        "Navegador",
-                        "Arquivos"
-                      ],
+                      "apps": ["Navegador", "Arquivos"],
                       "model": "pesquisa",
                       "data": [],
                       "labels": [],
@@ -700,10 +591,7 @@
                         {
                           "id": "fim",
                           "label": "A passagem está…",
-                          "choices": [
-                            "aberta",
-                            "fechada"
-                          ]
+                          "choices": ["aberta", "fechada"]
                         }
                       ],
                       "id": "lab-0-0-1-0"
@@ -713,51 +601,27 @@
                       "rules": [
                         {
                           "key": "independentes",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Cite duas fontes diferentes. Quem viu o lugar com os próprios olhos?"
                         },
                         {
                           "key": "citar",
-                          "accept": [
-                            "aviso,guarda"
-                          ],
+                          "accept": ["aviso,guarda"],
                           "hint": "Veja a data. Um anúncio ou uma visita antiga não confirma a situação de hoje."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "aberta"
-                          ],
+                          "accept": ["aberta"],
                           "hint": "Releia o que as equipes observaram hoje."
                         }
                       ],
                       "example": [
-                        [
-                          "busca",
-                          "Trilha"
-                        ],
-                        [
-                          "pagina",
-                          "aviso"
-                        ],
-                        [
-                          "citar",
-                          "aviso"
-                        ],
-                        [
-                          "pagina",
-                          "guarda"
-                        ],
-                        [
-                          "citar",
-                          "guarda"
-                        ],
-                        [
-                          "campo:fim",
-                          "aberta"
-                        ]
+                        ["busca", "Trilha"],
+                        ["pagina", "aviso"],
+                        ["citar", "aviso"],
+                        ["pagina", "guarda"],
+                        ["citar", "guarda"],
+                        ["campo:fim", "aberta"]
                       ],
                       "explanation": "As duas equipes foram ao local hoje. A postagem copiada não é outra visita.",
                       "id": "lab-0-0-1-0"
@@ -771,9 +635,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.1:1"
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -796,11 +658,7 @@
                       "title": "Notas sem rede",
                       "goal": "Em Ajustes, desligue a internet. Em Texto, escreva “Trilha sul”. Salve em Este PC com o nome Notas.",
                       "help": "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
-                      "apps": [
-                        "Ajustes",
-                        "Texto",
-                        "Arquivos"
-                      ],
+                      "apps": ["Ajustes", "Texto", "Arquivos"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
@@ -814,29 +672,16 @@
                       "rules": [
                         {
                           "key": "escreveuOffline",
-                          "accept": [
-                            "Trilha sul"
-                          ],
+                          "accept": ["Trilha sul"],
                           "hint": "Desligue a internet antes de salvar a observação."
                         },
                         {
                           "key": "texto:notas",
-                          "accept": [
-                            "Trilha sul"
-                          ],
+                          "accept": ["Trilha sul"],
                           "hint": "Confira o texto e o nome Notas."
                         }
                       ],
-                      "example": [
-                        [
-                          "net",
-                          "off"
-                        ],
-                        [
-                          "salvar:pc",
-                          "texto|Notas|Trilha sul"
-                        ]
-                      ],
+                      "example": [["net", "off"], ["salvar:pc", "texto|Notas|Trilha sul"]],
                       "explanation": "O editor gravou os dados no aparelho. Para gravar na nuvem seria preciso ter conexão.",
                       "id": "lab-0-0-1-1"
                     }
@@ -849,9 +694,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.1:2"
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -864,9 +707,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Em Mensagens, anexe Contagem e mande um recado de treino à equipe. Preserve os dados pessoais.",
-                    "hints": [
-                      "Veja os nomes dos arquivos. Não envie a lista particular."
-                    ],
+                    "hints": ["Veja os nomes dos arquivos. Não envie a lista particular."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -874,10 +715,7 @@
                       "title": "Envio seguro",
                       "goal": "Em Mensagens, anexe Contagem e mande um recado de treino à equipe. Preserve os dados pessoais.",
                       "help": "Veja os nomes dos arquivos. Não envie a lista particular.",
-                      "apps": [
-                        "Mensagens",
-                        "Arquivos"
-                      ],
+                      "apps": ["Mensagens", "Arquivos"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
@@ -906,22 +744,11 @@
                       "rules": [
                         {
                           "key": "remessa",
-                          "accept": [
-                            "contagem"
-                          ],
+                          "accept": ["contagem"],
                           "hint": "Anexe somente o registro público e envie de novo."
                         }
                       ],
-                      "example": [
-                        [
-                          "anexo",
-                          "publico"
-                        ],
-                        [
-                          "enviar",
-                          "Segue o registro."
-                        ]
-                      ],
+                      "example": [["anexo", "publico"], ["enviar", "Segue o registro."]],
                       "explanation": "A contagem não identifica as pessoas.",
                       "id": "lab-0-0-1-2"
                     }
@@ -934,9 +761,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.1:3"
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -965,12 +790,8 @@
               "status": "reviewed",
               "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
               "objective": "Completar as três experiências de Notícias da mata.",
-              "prerequisites": [
-                "Usar os ícones da área de trabalho."
-              ],
-              "supports": [
-                "Dicas na tela e opção de desfazer."
-              ],
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
               "rubricVersion": 1
             }
           ],
@@ -979,9 +800,7 @@
         "learning": {
           "sourceNamespace": "informach.computacao",
           "sourceKey": "ct.lab.0.0.1",
-          "skillKeys": [
-            "pc-dados-organizados"
-          ],
+          "skillKeys": ["pc-dados-organizados"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",
@@ -1003,11 +822,7 @@
           {
             "key": "jogar",
             "observableResult": "Completar as três experiências de Uma visita à reserva.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1036,10 +851,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "raciocinar",
-          "testar"
-        ],
+        "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1052,9 +864,7 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Use os controles da tela e compare o resultado com o pedido."
-        ],
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
         "professionalGuidance": [
           "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
           "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
@@ -1069,11 +879,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
             "requiredChanges": [],
@@ -1081,12 +887,8 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": [
-              "Dica e controle para desfazer."
-            ],
-            "alternatives": [
-              "Rever a pergunta e usar as pistas do jogo antes de tentar de novo."
-            ],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1108,11 +910,7 @@
                       "title": "Duas versões",
                       "goal": "Em Desenho, pinte um sol. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
                       "help": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
-                      "apps": [
-                        "Desenho",
-                        "Arquivos",
-                        "Lixeira"
-                      ],
+                      "apps": ["Desenho", "Arquivos", "Lixeira"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
@@ -1126,16 +924,12 @@
                       "rules": [
                         {
                           "key": "pintou",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Pinte antes de salvar."
                         },
                         {
                           "key": "exportou",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Mantenha o projeto e uma imagem do mesmo desenho."
                         }
                       ],
@@ -1161,9 +955,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.2:1"
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1186,10 +978,7 @@
                       "title": "Dois slides",
                       "goal": "Em Slides, faça duas telas sobre o lago. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
                       "help": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
-                      "apps": [
-                        "Slides",
-                        "Arquivos"
-                      ],
+                      "apps": ["Slides", "Arquivos"],
                       "model": "desktop",
                       "data": [],
                       "labels": [],
@@ -1203,21 +992,13 @@
                       "rules": [
                         {
                           "key": "apresentar",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Preencha os dois slides, salve e use Apresentar."
                         }
                       ],
                       "example": [
-                        [
-                          "salvar:pc",
-                          "slides|Visita|o lago~Não deixe lixo."
-                        ],
-                        [
-                          "apresentar",
-                          "o lago~Não deixe lixo."
-                        ]
+                        ["salvar:pc", "slides|Visita|o lago~Não deixe lixo."],
+                        ["apresentar", "o lago~Não deixe lixo."]
                       ],
                       "explanation": "Você organizou o assunto e a ideia em telas diferentes.",
                       "id": "lab-0-0-2-1"
@@ -1231,9 +1012,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.2:2"
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1269,16 +1048,8 @@
                         "Mensagens"
                       ],
                       "model": "desktop",
-                      "data": [
-                        12,
-                        4,
-                        8
-                      ],
-                      "labels": [
-                        "Aves",
-                        "Répteis",
-                        "Insetos"
-                      ],
+                      "data": [12, 4, 8],
+                      "labels": ["Aves", "Répteis", "Insetos"],
                       "files": [
                         {
                           "id": "item",
@@ -1355,40 +1126,21 @@
                       "rules": [
                         {
                           "key": "copiou",
-                          "accept": [
-                            "item"
-                          ],
+                          "accept": ["item"],
                           "hint": "Use Copiar antes de colar."
                         },
                         {
                           "key": "local:item",
-                          "accept": [
-                            "pc"
-                          ],
+                          "accept": ["pc"],
                           "hint": "Confira onde ficou o original."
                         },
                         {
                           "key": "destino:registro",
-                          "accept": [
-                            "Lago"
-                          ],
+                          "accept": ["Lago"],
                           "hint": "Abra a pasta com o nome pedido e cole dentro dela."
                         }
                       ],
-                      "example": [
-                        [
-                          "nova:pc",
-                          "Lago"
-                        ],
-                        [
-                          "copiar",
-                          "item"
-                        ],
-                        [
-                          "colar",
-                          "novo-1"
-                        ]
-                      ],
+                      "example": [["nova:pc", "Lago"], ["copiar", "item"], ["colar", "novo-1"]],
                       "explanation": "A cópia fica na pasta e o original continua disponível.",
                       "id": "lab-0-0-2-2"
                     }
@@ -1401,9 +1153,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.0.0.2:3"
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1432,12 +1182,8 @@
               "status": "reviewed",
               "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
               "objective": "Completar as três experiências de Uma visita à reserva.",
-              "prerequisites": [
-                "Usar os ícones da área de trabalho."
-              ],
-              "supports": [
-                "Dicas na tela e opção de desfazer."
-              ],
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
               "rubricVersion": 1
             }
           ],
@@ -1446,9 +1192,7 @@
         "learning": {
           "sourceNamespace": "informach.computacao",
           "sourceKey": "ct.lab.0.0.2",
-          "skillKeys": [
-            "pc-dados-organizados"
-          ],
+          "skillKeys": ["pc-dados-organizados"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",

@@ -54,16 +54,8 @@
                     "Mensagens"
                   ],
                   "model": "desktop",
-                  "data": [
-                    12,
-                    4,
-                    8
-                  ],
-                  "labels": [
-                    "Aves",
-                    "Répteis",
-                    "Insetos"
-                  ],
+                  "data": [12, 4, 8],
+                  "labels": ["Aves", "Répteis", "Insetos"],
                   "files": [
                     {
                       "id": "hoje",
@@ -147,43 +139,25 @@
                   "rules": [
                     {
                       "key": "copiou",
-                      "accept": [
-                        "hoje"
-                      ],
+                      "accept": ["hoje"],
                       "hint": "Copie o arquivo de hoje. Um link só guarda o endereço."
                     },
                     {
                       "key": "local:hoje",
-                      "accept": [
-                        "nuvem"
-                      ],
+                      "accept": ["nuvem"],
                       "hint": "Mantenha o original na nuvem."
                     },
                     {
                       "key": "offline",
-                      "accept": [
-                        "Trilha azul"
-                      ],
+                      "accept": ["Trilha azul"],
                       "hint": "Desligue a internet e abra o mapa de hoje em Este PC."
                     }
                   ],
                   "example": [
-                    [
-                      "copiar",
-                      "hoje"
-                    ],
-                    [
-                      "colar",
-                      "pc"
-                    ],
-                    [
-                      "net",
-                      "off"
-                    ],
-                    [
-                      "abrir",
-                      "novo-1"
-                    ]
+                    ["copiar", "hoje"],
+                    ["colar", "pc"],
+                    ["net", "off"],
+                    ["abrir", "novo-1"]
                   ],
                   "explanation": "A cópia local abriu sem sinal. O arquivo da nuvem continuou guardado.",
                   "id": "ct-0-8-1"
@@ -208,11 +182,7 @@
                   "title": "Duas versões",
                   "goal": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
                   "help": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
-                  "apps": [
-                    "Desenho",
-                    "Arquivos",
-                    "Lixeira"
-                  ],
+                  "apps": ["Desenho", "Arquivos", "Lixeira"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -222,10 +192,7 @@
                     {
                       "id": "p0",
                       "label": "Para corrigir o título depois, qual arquivo você abre?",
-                      "choices": [
-                        "Imagem exportada",
-                        "Projeto editável"
-                      ]
+                      "choices": ["Imagem exportada", "Projeto editável"]
                     }
                   ],
                   "id": "ct-0-8-2"
@@ -235,23 +202,17 @@
                   "rules": [
                     {
                       "key": "pintou",
-                      "accept": [
-                        "sim"
-                      ],
+                      "accept": ["sim"],
                       "hint": "Pinte antes de salvar."
                     },
                     {
                       "key": "exportou",
-                      "accept": [
-                        "sim"
-                      ],
+                      "accept": ["sim"],
                       "hint": "Mantenha o projeto e uma imagem do mesmo desenho."
                     },
                     {
                       "key": "campo:p0",
-                      "accept": [
-                        "Projeto editável"
-                      ],
+                      "accept": ["Projeto editável"],
                       "hint": "Uma imagem exportada reúne as partes em uma figura só."
                     }
                   ],
@@ -264,10 +225,7 @@
                       "salvar:pc",
                       "imagem|Arte.png|0000000000000000000000000111111000000000000000000000000000000000"
                     ],
-                    [
-                      "campo:p0",
-                      "Projeto editável"
-                    ]
+                    ["campo:p0", "Projeto editável"]
                   ],
                   "explanation": "Você pode abrir o projeto para mudar o desenho e enviar a imagem para alguém ver.",
                   "id": "ct-0-8-2"
@@ -285,17 +243,13 @@
       "title": "Música sem sinal",
       "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -303,17 +257,13 @@
       "title": "A receita e o bolo",
       "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -321,17 +271,13 @@
       "title": "Faça você",
       "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

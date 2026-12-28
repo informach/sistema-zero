@@ -49,7 +49,7 @@ test.each(
   const source: unknown = await Bun.file(
     resolve(
       import.meta.dir,
-      `../../../../docs/aulas-interativas/construtor/${lesson.folder}/${lesson.prefix}-${lesson.slug}.manifesto.json`,
+      `../../../../docs/aulas-interativas/arquivados/${lesson.folder}/${lesson.prefix}-${lesson.slug}.manifesto.json`,
     ),
   ).json()
   if (!isLearningManifest(source)) throw new Error('Invalid manifest')

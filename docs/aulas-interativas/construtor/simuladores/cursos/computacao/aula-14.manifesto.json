@@ -44,51 +44,27 @@
                   "grupos": [
                     {
                       "nome": "1 · Ave real, primeira vez",
-                      "opcoes": [
-                        "Deixar fora",
-                        "Incluir"
-                      ]
+                      "opcoes": ["Deixar fora", "Incluir"]
                     },
                     {
                       "nome": "2 · Ensaio, primeira vez",
-                      "opcoes": [
-                        "Deixar fora",
-                        "Incluir"
-                      ]
+                      "opcoes": ["Deixar fora", "Incluir"]
                     },
                     {
                       "nome": "3 · Ave real, repetida",
-                      "opcoes": [
-                        "Deixar fora",
-                        "Incluir"
-                      ]
+                      "opcoes": ["Deixar fora", "Incluir"]
                     },
                     {
                       "nome": "4 · Ave real, primeira vez",
-                      "opcoes": [
-                        "Deixar fora",
-                        "Incluir"
-                      ]
+                      "opcoes": ["Deixar fora", "Incluir"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1,
-                    1,
-                    0
-                  ]
+                  "exemplo": [0, 1, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "filtro",
-                  "planos": [
-                    [
-                      1,
-                      0,
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 0, 0, 1]],
                   "ajuste": "Faça as duas perguntas do filtro com o registro 1.",
                   "tente": "O primeiro registro está certo. Na ficha marcada, pergunte: é ave real? Já apareceu antes?",
                   "explanation": "O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas."
@@ -113,10 +89,7 @@
                   "title": "A edição de hoje",
                   "goal": "Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.",
                   "help": "A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4.",
-                  "apps": [
-                    "Arquivos",
-                    "Mensagens"
-                  ],
+                  "apps": ["Arquivos", "Mensagens"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -141,18 +114,12 @@
                     {
                       "id": "p0",
                       "label": "Manchete",
-                      "choices": [
-                        "4 observações",
-                        "2 observações"
-                      ]
+                      "choices": ["4 observações", "2 observações"]
                     },
                     {
                       "id": "p1",
                       "label": "Crédito",
-                      "choices": [
-                        "Arte da turma",
-                        "Sem crédito"
-                      ]
+                      "choices": ["Arte da turma", "Sem crédito"]
                     }
                   ],
                   "id": "ct-0-14-2"
@@ -162,43 +129,25 @@
                   "rules": [
                     {
                       "key": "remessa",
-                      "accept": [
-                        "arte da turma"
-                      ],
+                      "accept": ["arte da turma"],
                       "hint": "Veja qual imagem tem autorização antes de enviar."
                     },
                     {
                       "key": "campo:p0",
-                      "accept": [
-                        "2 observações"
-                      ],
+                      "accept": ["2 observações"],
                       "hint": "Exclua o ensaio e a repetição."
                     },
                     {
                       "key": "campo:p1",
-                      "accept": [
-                        "Arte da turma"
-                      ],
+                      "accept": ["Arte da turma"],
                       "hint": "Indique quem fez o desenho."
                     }
                   ],
                   "example": [
-                    [
-                      "anexo",
-                      "arte"
-                    ],
-                    [
-                      "enviar",
-                      "Segue a arte da turma."
-                    ],
-                    [
-                      "campo:p0",
-                      "2 observações"
-                    ],
-                    [
-                      "campo:p1",
-                      "Arte da turma"
-                    ]
+                    ["anexo", "arte"],
+                    ["enviar", "Segue a arte da turma."],
+                    ["campo:p0", "2 observações"],
+                    ["campo:p1", "Arte da turma"]
                   ],
                   "explanation": "O boletim traz duas observações verdadeiras e o crédito da turma.",
                   "id": "ct-0-14-2"
@@ -216,17 +165,13 @@
       "title": "As figurinhas do álbum",
       "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -234,17 +179,13 @@
       "title": "Antes de publicar",
       "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -252,17 +193,13 @@
       "title": "Faça você",
       "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]
