@@ -12,7 +12,10 @@
  *   e montadas numa página simples (sem o Next em volta).
  *
  * Só o que vem de fora fica de mentira: as sessões dos apps (o responsável e a equipe), o Members
- * (a guarda e o apelido público) e o Auth do Admin (os nomes reais e a busca por nome).
+ * (a guarda, o apelido público e o direito de abrir salas resolvido, MP-47/48 de 28/12), o Auth do
+ * Admin (os nomes reais e a busca por nome) e o Hub da fila das publicações (o estado de revisão
+ * de cada post e as ações aprovar e retirar; retirar avisa o serviço de salas pela rota real do
+ * MP-25, como o Hub de verdade).
  *
  * Uso: `bun --no-env-file packages/multiplayer/tests/e2e/supervision-stack.ts`, com
  * `MP_SUPERVISION_STACK_PORT`. Sem `MP_TEST_DATABASE_URL`, sobe Postgres e Redis descartáveis
@@ -20,15 +23,20 @@
  */
 
 import { randomUUID } from 'node:crypto'
-import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import type { HostingRights } from '@sistemazero/core/multiplayer/hosting-rights'
+import { sendPublicationWithdrawal } from '@sistemazero/core/multiplayer/publication-withdrawal'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import type { CallOpts, GatewayResponse } from '../../../admin/src/server/gateway'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import type { HostingRightsReader } from '../../src/domain/ports/hosting-rights.port'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import { jwtFor, startGateway } from '../helpers/gateway-process'
 import { key, publicationRequest, teamActor } from '../helpers/room-service'
-import { manifestFor, Player, post, startRooms } from '../helpers/rooms-app'
+import { manifestFor, Player, post, REVOCATION_TOKEN, startRooms } from '../helpers/rooms-app'
 
 // As rotas dos BFFs são do servidor do Next (`server-only`); aqui o processo já é o servidor.
 Bun.plugin({
@@ -71,6 +79,10 @@ const guardianSession = randomUUID()
 const ana = teamActor()
 const leo = teamActor()
 const tigre = teamActor()
+/** MP-48 (28/12): Caio publica "Pulo do sapo"; a equipe retira a publicação pela fila. */
+const caio = teamActor()
+/** MP-48 (28/12): Duda abre "Labirinto" e encerra (a aba Encerradas começa com uma linha). */
+const duda = teamActor()
 const staff = teamActor('admin')
 
 /** O Members de mentira: a guarda do responsável sobre Ana e Leo e o apelido de Tigre. */
@@ -92,14 +104,48 @@ const directory = new Map<string, { name: string; first: string; last: string; a
   [leo.subjectId, { name: 'Leo', first: 'Leo', last: '', account: guardian.accountId }],
   [guardian.accountId, { name: '', first: 'Paula', last: 'Souza', account: guardian.accountId }],
   [tigre.subjectId, { name: '', first: 'Bia', last: 'Prado', account: tigre.accountId }],
+  [caio.subjectId, { name: '', first: 'Caio', last: 'Lima', account: caio.accountId }],
+  [duda.subjectId, { name: '', first: 'Duda', last: 'Reis', account: duda.accountId }],
 ])
 
-const harness = await startRooms({ people })
+/**
+ * MP-47/48 (28/12): o direito de abrir salas como o Members resolve. Ana tem o plano da família
+ * por mais 60 dias; o de Leo, pela escola, acabou há 5 dias (as carências de 30 e 90 dias contam
+ * desse fim). As datas são relativas a agora: o ensaio vale em qualquer dia.
+ */
+const DAY = 86_400_000
+const startedAt = Date.now()
+const leoEnd = new Date(startedAt - 5 * DAY)
+const rightsOf: Record<string, HostingRights> = {
+  [ana.subjectId]: {
+    state: 'covered',
+    accessEnd: new Date(startedAt + 60 * DAY).toISOString(),
+    sources: ['family-plan'],
+  },
+  [leo.subjectId]: {
+    state: 'ended',
+    endedAt: leoEnd.toISOString(),
+    saveUntil: new Date(leoEnd.getTime() + 30 * DAY).toISOString(),
+    openUntil: new Date(leoEnd.getTime() + 90 * DAY).toISOString(),
+    sources: ['school'],
+  },
+}
+const hostingRights: HostingRightsReader = {
+  async rightsOf(subject) {
+    return rightsOf[subject.profileId] ?? { state: 'none' }
+  },
+}
+
+const harness = await startRooms({ people, hostingRights })
 cleanups.push(() => harness.dispose())
 const gateway = await startGateway(harness.endpoint)
 cleanups.push(() => gateway.stop())
 
 /** Abre a sala com o nome do jogo (a fonte de teste o confere) e põe quem abriu no lugar dela. */
+/** O Hub de mentira da fila das publicações: o post de cada publicação e o estado de revisão. */
+const posts = new Map<string, { playId: string; status: 'pending' | 'visible' | 'hidden' }>()
+const hubDecisions: { action: string; threadId: string; reason: string | null }[] = []
+
 async function openRoom(author: MultiplayerActor, accountId: string, title: string) {
   const manifest = manifestFor(race2d, harness.kernelHash)
   harness.artifacts.register(manifest.rulesHash, race2d)
@@ -108,6 +154,7 @@ async function openRoom(author: MultiplayerActor, accountId: string, title: stri
     { profileId: author.subjectId, accountId },
     title,
   )
+  posts.set(randomUUID(), { playId: binding.publicationId.toLowerCase(), status: 'visible' })
   const created = await post<{ room: { roomId: string; generation: number } }>(
     harness,
     '/v1/rooms',
@@ -127,6 +174,12 @@ async function openRoom(author: MultiplayerActor, accountId: string, title: stri
 // Ana abre "Coleta na floresta"; Tigre Azul 12 abre "Corrida no espaço" e Leo joga nela.
 const anaRoom = await openRoom(ana, guardian.accountId, 'Coleta na floresta')
 const tigreRoom = await openRoom(tigre, tigre.accountId, 'Corrida no espaço')
+const caioRoom = await openRoom(caio, caio.accountId, 'Pulo do sapo')
+const dudaRoom = await openRoom(duda, duda.accountId, 'Labirinto')
+const dudaClosed = await post(harness, `/v1/rooms/${dudaRoom.roomId}/close`, duda, {
+  generation: dudaRoom.generation,
+})
+if (dudaClosed.status !== 200) throw new Error(`a sala de Duda não fechou: ${dudaClosed.status}`)
 const leoPlayer = new Player(harness, leo)
 await leoPlayer.join(tigreRoom.roomId, tigreRoom.generation)
 cleanups.push(async () => {
@@ -169,9 +222,53 @@ const familia = createMultiplayerGuardianRoomsRoutes({
   gateway: { gatewayFetch: edgeOf(jwtFor(guardian, { sid: guardianSession })) },
 })
 
+/**
+ * O Hub de mentira (MP-48, 28/12): o estado das publicações pelo `playId` e as duas ações. Retirar
+ * marca a publicação como saída do Mural e avisa o serviço de salas pela rota privada real do
+ * MP-25, como o Hub de verdade faz depois de gravar a decisão.
+ */
+async function hub(path: string, opts: CallOpts): Promise<GatewayResponse<unknown> | null> {
+  if (path === '/hub/admin/showcase-plays') {
+    const wanted = new Set(String(opts.query?.playIds ?? '').split(','))
+    return {
+      status: 200,
+      body: {
+        plays: [...posts.entries()]
+          .filter(([, post]) => wanted.has(post.playId))
+          .map(([threadId, post]) => ({
+            playId: post.playId,
+            threadId,
+            status: post.status,
+            audience: 'kids',
+            createdAt: new Date(startedAt).toISOString(),
+          })),
+      },
+    }
+  }
+  const action = /^\/hub\/admin\/threads\/([^/]+)\/(approve|hide)$/.exec(path)
+  if (!action) return null
+  const threadId = action[1] as string
+  const post = posts.get(threadId)
+  if (!post || opts.method !== 'POST')
+    return { status: 404, body: { error: { code: 'NOT_FOUND' } } }
+  const body = (opts.body ?? {}) as { reason?: string }
+  hubDecisions.push({ action: action[2] as string, threadId, reason: body.reason ?? null })
+  if (action[2] === 'approve') post.status = 'visible'
+  else {
+    post.status = 'hidden'
+    harness.publications.withdraw(post.playId)
+    await sendPublicationWithdrawal(
+      { url: harness.endpoint, token: REVOCATION_TOKEN },
+      { publicationId: post.playId, reason: 'hidden' },
+    )
+  }
+  return { status: 200, body: { ok: true } }
+}
+
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const admin = createMultiplayerAdminHandler({
-  gatewayFetch: (path, opts) => edgeOf(jwtFor(staff))(path, opts),
+  gatewayFetch: async (path, opts) =>
+    (await hub(path, opts)) ?? (await edgeOf(jwtFor(staff))(path, opts)),
   session: async () => ({ status: 'active', role: 'admin' }),
   profiles: async (ids) => ({
     status: 200,
@@ -238,12 +335,34 @@ const scripts = {
   admin: await bundle('../../../admin/e2e-multiplayer/entrada.tsx'),
 }
 
+/**
+ * MP-48 (28/12): a folha de estilos de verdade do Admin (`admin/src/app/globals.css`, pelo mesmo
+ * Tailwind do app), para o Axe medir o contraste e o foco das telas como a equipe as vê. O
+ * Tailwind vem das dependências do Admin. Falhou: o ensaio não sobe.
+ */
+async function adminCss(): Promise<string> {
+  const from = fileURLToPath(new URL('../../../admin/src/app/globals.css', import.meta.url))
+  const adminRequire = createRequire(new URL('../../../admin/package.json', import.meta.url))
+  const pluginPath = adminRequire.resolve('@tailwindcss/postcss')
+  // O PostCSS é o que o plugin do Admin usa (dependência dele, não do Admin).
+  const postcssPath = createRequire(pluginPath).resolve('postcss')
+  const load = async (path: string) => (await import(pathToFileURL(path).href)).default
+  const [postcss, tailwind] = await Promise.all([load(postcssPath), load(pluginPath)])
+  const result = await postcss([tailwind({ base: dirname(dirname(dirname(from))) })]).process(
+    await Bun.file(from).text(),
+    { from },
+  )
+  return String(result.css)
+}
+const styles = { admin: await adminCss() }
+
 const page = (script: 'familia' | 'admin', config: unknown) =>
   new Response(
     `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Ensaio</title>
 <meta name="sz-session" content="${guardianSession}">
+${script === 'admin' ? '<link rel="stylesheet" href="/ui/admin.css">' : ''}
 <script>window.process = { env: { NODE_ENV: 'production' } }</script></head>
-<body><div id="raiz"></div>
+<body><main><div id="raiz"></div></main>
 <script type="application/json" id="ensaio">${JSON.stringify(config)}</script>
 <script type="module" src="/ui/${script}.js"></script></body></html>`,
     { headers: { 'content-type': 'text/html; charset=utf-8' } },
@@ -300,19 +419,24 @@ const server = Bun.serve({
           leo: leo.subjectId,
           anaRoom: anaRoom.roomId,
           tigreRoom: tigreRoom.roomId,
+          caioRoom: caioRoom.roomId,
         },
         rooms,
         seats,
         reports,
+        rights: rightsOf,
+        hub: { posts: Object.fromEntries(posts), decisions: hubDecisions },
       })
     }
+    if (url.pathname === '/ui/admin.css')
+      return new Response(styles.admin, { headers: { 'content-type': 'text/css; charset=utf-8' } })
     if (url.pathname === '/ui/familia.js' || url.pathname === '/ui/admin.js')
       return new Response(url.pathname === '/ui/familia.js' ? scripts.familia : scripts.admin, {
         headers: { 'content-type': 'text/javascript; charset=utf-8' },
       })
     const child = /^\/familia\/(ana|leo)$/.exec(url.pathname)
     if (child) return page('familia', CHILDREN[child[1] as string])
-    const tab = /^\/admin\/(salas|denuncias|uso)$/.exec(url.pathname)
+    const tab = /^\/admin\/(salas|encerradas|publicacoes|denuncias|uso)$/.exec(url.pathname)
     if (tab) return page('admin', { tab: tab[1], role: 'admin' })
     // Os jogos do Estúdio da criança não existem no ensaio: o nome vem da sala.
     if (/^\/api\/familia\/children\/[^/]+\/studio-games$/.test(url.pathname))
