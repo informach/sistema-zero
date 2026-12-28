@@ -31,9 +31,11 @@ import { GetShowcaseDeliveryService } from '../src/application/showcase/get-show
 import { ShowcaseService } from '../src/application/showcase/showcase.service'
 import { ThreadService } from '../src/application/threads/thread.service'
 import type { AttachmentLimits } from '../src/domain/attachment/attachment'
+import { requireHubGeneralStaff } from '../src/domain/identity/hub-general-context'
 import type { FamilyShowcaseRosterV2Source } from '../src/domain/ports/family-showcase-roster-v2-source.port'
 import type { PublicationConsentSource } from '../src/domain/ports/publication-consent.port'
 import type { PublicationWithdrawalNotifier } from '../src/domain/ports/publication-withdrawal-notifier.port'
+import type { ShowcasePlayStatesReader } from '../src/domain/ports/showcase-play-states.port'
 import type { StudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { MicroCache } from '../src/infrastructure/cache/micro-cache'
@@ -100,6 +102,8 @@ export function buildApp(
     familyRoster?: FamilyShowcaseRosterV2Source
     /** MP-25: o aviso de publicação retirada ao Multiplayer (dublê para espiar). */
     publications?: PublicationWithdrawalNotifier
+    /** MP-48: o estado das publicações pelo `playId` (padrão: lido dos tópicos em memória). */
+    showcasePlays?: ShowcasePlayStatesReader
   } = {},
 ) {
   const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()
@@ -311,6 +315,29 @@ export function buildApp(
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken,
       moderation: moderationService,
+      // MP-48: espelho em memória de `DrizzleShowcasePlayStates` (a prova SQL fica em tests/db).
+      showcasePlays: opts.showcasePlays ?? {
+        async read(playIds, context) {
+          requireHubGeneralStaff(context)
+          const wanted = new Set(playIds.map((id) => id.toLowerCase()))
+          return threadRepo.threads.flatMap((thread) =>
+            thread.isShowcase &&
+            thread.playId &&
+            wanted.has(thread.playId.toLowerCase()) &&
+            !threadRepo.scopeForChannel?.(thread.channelId)?.institution
+              ? [
+                  {
+                    playId: thread.playId.toLowerCase(),
+                    threadId: thread.id,
+                    status: thread.status,
+                    audience: threadRepo.audienceForChannel?.(thread.channelId) ?? 'adult',
+                    createdAt: thread.createdAt,
+                  },
+                ]
+              : [],
+          )
+        },
+      },
     },
     internal: {
       showcase: showcaseService(),
