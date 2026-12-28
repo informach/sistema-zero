@@ -1,0 +1,257 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-explorador",
+  "lessonSlug": "digitacao-explorador-aula-2",
+  "title": "Olhe para cima",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."
+      }
+    },
+    {
+      "key": "exemplo",
+      "content": {
+        "kind": "dialogue",
+        "pose": "thinking",
+        "text": "Leia o primeiro modelo, “sol”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-2-1",
+                  "band": "explorador",
+                  "title": "Olhe para cima",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "sol"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-2-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "sol"]],
+                  "explanation": "Você digitou “sol” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-2-2",
+                  "band": "explorador",
+                  "title": "Olhe para cima",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "lua"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-2-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "lua"]],
+                  "explanation": "Você digitou “lua” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-2-3",
+                  "band": "explorador",
+                  "title": "Olhe para cima",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "pato"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-2-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "pato"]],
+                  "explanation": "Você digitou “pato” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "orientacao",
+      "title": "Olhe para cima",
+      "objective": "Alcançar a fileira de cima e voltar.",
+      "intent": "explanation",
+      "blockKeys": ["orientacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["orientacao"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Veja o exemplo",
+      "objective": "Alcançar a fileira de cima e voltar.",
+      "intent": "explanation",
+      "blockKeys": ["exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Alcançar a fileira de cima e voltar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

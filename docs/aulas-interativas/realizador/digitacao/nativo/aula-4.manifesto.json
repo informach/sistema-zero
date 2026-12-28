@@ -1,0 +1,263 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-realizador",
+  "lessonSlug": "digitacao-realizador-aula-4",
+  "title": "Agenda do mês",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+      }
+    },
+    {
+      "key": "exemplo",
+      "content": {
+        "kind": "dialogue",
+        "pose": "thinking",
+        "text": "Leia o primeiro modelo, “03/08”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-4-1",
+                  "band": "realizador",
+                  "title": "Agenda do mês",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "03/08"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-4-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "03/08"]],
+                  "explanation": "Você digitou “03/08” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-4-2",
+                  "band": "realizador",
+                  "title": "Agenda do mês",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "15/08/2027"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-4-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "15/08/2027"]],
+                  "explanation": "Você digitou “15/08/2027” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-4-3",
+                  "band": "realizador",
+                  "title": "Agenda do mês",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Prazo: 20/08/2027"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-4-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "Prazo: 20/08/2027"]],
+                  "explanation": "Você digitou “Prazo: 20/08/2027” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "orientacao",
+      "title": "Agenda do mês",
+      "objective": "Manter a ordem de dia, mês e ano.",
+      "intent": "explanation",
+      "blockKeys": ["orientacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["orientacao"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Veja o exemplo",
+      "objective": "Manter a ordem de dia, mês e ano.",
+      "intent": "explanation",
+      "blockKeys": ["exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Manter a ordem de dia, mês e ano.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

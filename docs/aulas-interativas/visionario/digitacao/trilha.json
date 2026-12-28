@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "visionario",
+  "area": "digitacao",
+  "nome": "Digitação",
+  "objetivo": "Prepare os registros da equipe e a agenda do evento. Registre valores, descontos e metas sem trocar os sinais. Digite indicadores e avisos para o público. Divulgue o público, a receita e a meta alcançada.",
+  "metas": [
+    "Digitar datas e horários com separadores diferentes.",
+    "Preservar porcentagens e comparações.",
+    "Combinar sinais e números em comunicados curtos.",
+    "Digitar um boletim com público, receita e percentual da meta."
+  ],
+  "cursos": [
+    {
+      "slug": "digitacao-visionario",
+      "titulo": "Digitação · Visionário",
+      "bncc": ["EM13LP18"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "digitacao-visionario-basico",
+    "digitacao-visionario-intermediario",
+    "digitacao-visionario-avancado",
+    "digitacao-visionario-desafio-final"
+  ]
+}

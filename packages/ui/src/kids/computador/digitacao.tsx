@@ -100,7 +100,7 @@ type Props = {
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
   faixa: AgeBand
   missions: readonly Missao[]
-  tarefa?: NonNullable<SimConfig['typing']> & { concluir: (frase: string) => void }
+  tarefa?: NonNullable<SimConfig['typing']> & { titulo?: string; concluir: (frase: string) => void }
   storage?: string
   ativo: boolean
   sound: (frequencia: number) => void
@@ -157,7 +157,7 @@ export function DigitacaoDoPc({
     dialog = useRef<HTMLDialogElement>(null),
     keyboardFocus = useRef(false)
   const lesson = missions[mission] as Missao,
-    phrase = lesson.lines[round] ?? lesson.lines[0],
+    phrase = tarefa?.phrase ?? lesson.lines[round] ?? lesson.lines[0],
     expected = phrase[s.pos] || ' '
   const target = nextKey(expected, accent, shift, caps),
     finger = target[1],
@@ -237,6 +237,8 @@ export function DigitacaoDoPc({
     } else show('')
   }
   function finish(v: ReturnType<typeof empty>) {
+    // O progresso da trilha pertence à atividade. As estrelas são do treino livre.
+    if (tarefa?.phrase) return show('finish')
     const record = {
       hits: v.hits,
       errors: v.errors,
@@ -413,7 +415,7 @@ export function DigitacaoDoPc({
             <div className="kz-dt-mission">
               <Ladrilho icone={icones[lesson.icon]} cor={coresDaMissao[mission]} />
               <div>
-                <h1>{lesson.name}</h1>
+                <h1>{tarefa?.titulo ?? lesson.name}</h1>
                 <div className="kz-dt-sub">
                   {niveis[mission]}
                   <b>•</b>Rodada {round + 1} de 3
@@ -607,7 +609,7 @@ export function DigitacaoDoPc({
           </h2>
           {result ? (
             <>
-              <Stars n={passed(mission)} />
+              {!tarefa?.phrase && <Stars n={passed(mission)} />}
               <p>{end ? lesson.name : 'Você conseguiu!'}</p>
               {!pequeno && <Stats acc={acc} ppm={ppm} />}
             </>

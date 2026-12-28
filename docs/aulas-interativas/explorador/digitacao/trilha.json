@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "explorador",
+  "area": "digitacao",
+  "nome": "Digitação",
+  "objetivo": "Encontre no teclado as letras das coisas do parque. Use o espaço para separar as palavras. Complete os nomes com acentos, til e cedilha. Escreva o convite para a turma brincar.",
+  "metas": [
+    "Usar as letras da fileira de baixo.",
+    "Digitar três palavras com dois espaços.",
+    "Combinar o acento agudo com a vogal.",
+    "Escrever um convite com acento, espaços e cedilha."
+  ],
+  "cursos": [
+    {
+      "slug": "digitacao-explorador",
+      "titulo": "Digitação · Explorador",
+      "bncc": ["EF15LP08"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "digitacao-explorador-basico",
+    "digitacao-explorador-intermediario",
+    "digitacao-explorador-avancado",
+    "digitacao-explorador-desafio-final"
+  ]
+}
