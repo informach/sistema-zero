@@ -458,6 +458,28 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   max-width: 80rem;
 }
 
+/* Na Faísca a figura da ajuda tem respiros diferentes dos da seta de avanço. */
+@media (width >= 40rem) {
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-nav-inner {
+    & :is(.sz-lesson-nav-help, .sz-lesson-nav-next) {
+      gap: calc(var(--fx-icone) * 12 / 28);
+    }
+    & .sz-lesson-nav-help {
+      padding-inline: calc(var(--fx-icone) / 2) calc(var(--fx-icone) * 24 / 28);
+    }
+    & .sz-lesson-nav-help > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-icone) * 44 / 28);
+    }
+    & .sz-lesson-nav-next {
+      padding-inline: var(--fx-icone);
+    }
+    & .sz-lesson-nav-next > .lucide-arrow-right {
+      width: calc(var(--fx-icone) * 27 / 28);
+      height: calc(var(--fx-icone) * 27 / 28);
+    }
+  }
+}
+
 .kids-aula:has(.kz-aula-alto) .sz-lesson-nav-inner > div:has(> .sz-lesson-nav-next) {
   gap: calc(var(--fx-vao) * 0.3);
 }

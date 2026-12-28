@@ -80,6 +80,7 @@ const ROTEIROS = [
   ['curso-nao-abre', 'cheia', 'CursoNaoAbre'],
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
+  ['aula', 'ajuda', 'AulaAjuda'],
   ['aula', 'video', 'AulaVideo'],
   ['aula', 'antes', 'AulaVideoAntes'],
   ['aula', 'faca', 'AulaFaca'],
@@ -321,8 +322,56 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'AulaAjuda') {
+              await page.locator('.sz-lesson-nav-help').first().click()
+              const janela = page.locator('.kz-ajuda--aula')
+              await janela.locator('[data-sz-voice-input]').waitFor()
+              if (faixa === 'faisca' || faixa === 'explorador') {
+                await janela.locator('.kz-escolha').nth(1).click()
+              } else {
+                await janela.locator('textarea').fill('Quero entender esta parte.')
+                await janela.locator('textarea').blur()
+              }
+              await page.evaluate(() => document.fonts.ready)
+              await page.waitForTimeout(400)
+              if (largura === 1440 && altura === 900) {
+                const acoes = janela.locator('.kz-acoes > button')
+                if (faixa === 'faisca') {
+                  assert.deepEqual(
+                    await janela
+                      .locator('.kz-escolha')
+                      .evaluateAll((itens) =>
+                        itens.map((i) => Math.round(i.getBoundingClientRect().height)),
+                      ),
+                    [182, 182, 182],
+                  )
+                  assert.deepEqual(
+                    await acoes.evaluateAll((itens) =>
+                      itens.map((i) => Math.round(i.getBoundingClientRect().x)),
+                    ),
+                    [381, 778],
+                  )
+                }
+                if (faixa === 'explorador')
+                  assert.equal(Math.round((await acoes.first().boundingBox()).x), 487)
+                if (faixa === 'construtor')
+                  assert.equal(Math.round((await janela.locator('.kz-ouvir').boundingBox()).y), 288)
+              }
+            }
             if (cena === 'antes') {
               if (faixa === 'faisca' && largura === 1440 && altura === 900) {
+                await page.evaluate(() => document.fonts.ready)
+                for (const [acao, x, larguraEsperada] of [
+                  ['help', 914, 190],
+                  ['next', 1113, 247],
+                ]) {
+                  const caixa = await page.locator(`.sz-lesson-nav-${acao}`).boundingBox()
+                  assert.deepEqual(
+                    [Math.round(caixa.x), Math.round(caixa.width)],
+                    [x, larguraEsperada],
+                    acao,
+                  )
+                }
                 const play = await page.locator('.kz-aula-reproduzir__icone').boundingBox()
                 assert.equal(Math.round(play.y), 286, 'posição da capa no cartão da Faísca')
               }

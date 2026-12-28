@@ -6087,6 +6087,11 @@
     .kz-montar[data-montando="quarto"] .kz-montar__palco {
       justify-content: center;
     }
+    /* No Construtor, a mesa alta deixa uma fração de pixel na grade. As barras
+       ficam centradas na altura inteira disponível para a cena 3D. */
+    [data-band="construtor"] .kz-montar[data-montando="quarto"] .kz-montar__palco {
+      height: round(down, 100%, 1px);
+    }
     .kz-montar[data-montando="quarto"] .kz-montar__palco::after {
       content: "";
       flex: 0 1 calc(29.5625rem + 2 * 0.875rem);
