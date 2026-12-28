@@ -3308,6 +3308,7 @@
                       "cm": 2,
                       "cartas": [1, 2, 3],
                       "lacunas": [4, 4],
+                      "ponto": true,
                       "plano": ["Medir no mapa", "Cada cm vale 1.000", "Passar a metros"],
                       "tema": "#b5470a"
                     },
@@ -3388,6 +3389,7 @@
                       "cm": 4,
                       "cartas": [3, 4, 5],
                       "lacunas": [5, 5],
+                      "ponto": true,
                       "plano": ["Medir no mapa", "Cada cm vale 3.000", "Passar a metros"],
                       "tema": "#b5470a"
                     },
@@ -3468,6 +3470,7 @@
                       "cm": 5,
                       "cartas": [3, 4, 5],
                       "lacunas": [5],
+                      "ponto": true,
                       "plano": [
                         "Medir no mapa",
                         "Cada cm vale 5.000",

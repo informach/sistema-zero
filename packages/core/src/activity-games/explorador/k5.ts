@@ -324,6 +324,8 @@ const unidadeConfig = z
     conta: z.boolean(),
     /** Os quilos em gramas e quanto falta. */
     lacunas: z.tuple([klacunaTela, klacunaTela]).readonly(),
+    /** Os números de mil em diante com o ponto (“5.650 g”), como as 45 aulas do Construtor escrevem. */
+    ponto: z.literal(true).optional(),
     ...KIT_CONFIG,
     /** As experiências das aulas não têm cartão A–E. */
     card: z.never().optional(),

@@ -946,6 +946,8 @@ const escalaConfig = z
     cartas: xoptions,
     /** As lacunas: 2 (os centímetros e os metros) ou 1 (só os metros). */
     lacunas: lacunasConfig,
+    /** Os números de mil em diante com o ponto (“2.000 cm”), como as 45 aulas do Construtor escrevem. */
+    ponto: z.literal(true).optional(),
     ...KIT_CONFIG,
     card: card.optional(),
   })

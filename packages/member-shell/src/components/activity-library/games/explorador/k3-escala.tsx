@@ -17,6 +17,7 @@ import {
   k3Limpo,
   useK3Teclado,
 } from './k3-comum'
+import { milhar } from './k5-comum'
 import { QuadroAula, registroCom, TecladoAula, temaAula } from './kit-aulas'
 import { BALOO, em } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
@@ -236,6 +237,7 @@ export function EscalaGame({
   const aberta = !parado && passoAtual?.tipo === 'lacuna' ? passoAtual.indice : null
   const nLacunas = config.lacunas.length
   const esc = config.escala
+  const num = (n: number) => (config.ponto ? milhar(n) : String(n))
   const n = base.tocados.length
   const teclado = useK3Teclado({
     aberta,
@@ -278,7 +280,7 @@ export function EscalaGame({
       return
     }
     onPlay(next)
-    onSay(`${tocados.length * esc} cm de verdade. Toque no próximo cm.`)
+    onSay(`${num(tocados.length * esc)} cm de verdade. Toque no próximo cm.`)
   }
 
   const verRegua = atual <= 1
@@ -290,8 +292,8 @@ export function EscalaGame({
   const linhas: { indice: number; txt: string; un: string }[] =
     nLacunas === 2
       ? [
-          { indice: 0, txt: `${config.cm} × ${esc} =`, un: 'cm' },
-          { indice: 1, txt: `${reg[0] ?? ''} cm =`, un: 'm' },
+          { indice: 0, txt: `${config.cm} × ${num(esc)} =`, un: 'cm' },
+          { indice: 1, txt: `${reg[0] == null ? '' : num(reg[0])} cm =`, un: 'm' },
         ]
       : [{ indice: 0, txt: `${config.cm} cm no mapa =`, un: 'm' }]
   const linhaVisivel = (indice: number) => atual >= 3 + indice
@@ -322,10 +324,10 @@ export function EscalaGame({
         }}
       >
         <span style={{ ...BALOO, fontSize: 34, color: tema.deep, whiteSpace: 'nowrap' }}>
-          1 : {esc}
+          1 : {num(esc)}
         </span>
         <span style={{ fontWeight: 800, fontSize: 19, lineHeight: 1.1, color: K3_COR.cinza }}>
-          1 cm no mapa = {esc} cm de verdade
+          1 cm no mapa = {num(esc)} cm de verdade
         </span>
       </div>
       <Mapa cm={config.cm} cor={tema.main} />
@@ -361,7 +363,7 @@ export function EscalaGame({
             // biome-ignore lint/suspicious/noArrayIndexKey: os cm do segmento são fixos
             key={k}
             type="button"
-            aria-label={on ? `${esc} centímetros de verdade` : '1 centímetro do mapa'}
+            aria-label={on ? `${num(esc)} centímetros de verdade` : '1 centímetro do mapa'}
             disabled={parado}
             onClick={() => tocarCm(k)}
             className="flex flex-col items-center justify-end border-0"
@@ -389,7 +391,7 @@ export function EscalaGame({
                   color: K3_COR.tinta,
                 }}
               >
-                <span style={{ fontSize: 26, lineHeight: 1 }}>{on ? esc : 1}</span>
+                <span style={{ fontSize: 26, lineHeight: 1 }}>{on ? num(esc) : 1}</span>
                 <span style={{ fontSize: 16, lineHeight: 1 }}>cm</span>
               </span>
             ) : null}
@@ -473,7 +475,7 @@ export function EscalaGame({
       {atual >= 2 && !cartaErrada ? (
         <div
           role="status"
-          aria-label={`De verdade: ${n * esc} cm`}
+          aria-label={`De verdade: ${num(n * esc)} cm`}
           className="flex flex-col items-center justify-center"
           style={{
             ...em(566, 74, 262, 112),
@@ -486,7 +488,7 @@ export function EscalaGame({
         >
           <span style={{ fontWeight: 900, fontSize: 18, color: K3_COR.cinza }}>de verdade</span>
           <span style={{ ...BALOO, fontSize: 46, lineHeight: 1, color: tema.main }}>
-            {n * esc} cm
+            {num(n * esc)} cm
           </span>
         </div>
       ) : null}

@@ -33,7 +33,7 @@
                 "prompt": "Leve a régua até o começo do segmento.",
                 "hints": [
                   "Ponha o 0 da régua no começo do segmento.",
-                  "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
+                  "Cada cm do mapa vale 2.000 cm de verdade. E 100 cm = 1 m."
                 ],
                 "config": {
                   "mechanic": "aula_con_escala",
@@ -42,8 +42,9 @@
                   "cm": 3,
                   "cartas": [2, 3, 4],
                   "lacunas": [4, 4],
-                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
-                  "tema": "#1b5cf3"
+                  "plano": ["Medir no mapa", "Cada cm vale 2.000", "Passar a metros"],
+                  "tema": "#1b5cf3",
+                  "ponto": true
                 },
                 "solution": {
                   "mechanic": "aula_con_escala",
@@ -63,7 +64,7 @@
                   "registro": [
                     {
                       "certo": 6000,
-                      "outro": "Olhe o contador: três cm de 2000 cm cada."
+                      "outro": "Olhe o contador: três cm de 2.000 cm cada."
                     },
                     {
                       "certo": 60,
@@ -78,20 +79,20 @@
                         },
                         {
                           "valor": 6,
-                          "fala": "1 m tem 100 cm, não 1000."
+                          "fala": "1 m tem 100 cm, não 1.000."
                         }
                       ],
-                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6000?"
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6.000?"
                     }
                   ],
                   "falas": [
                     "Leve a régua até o começo do segmento.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
-                    "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
+                    "Isso: 3 cm. Cada cm do mapa vale 2.000 cm de verdade. Toque em cada cm.",
                     "Três cm: complete o registro. Quantos cm de verdade?",
-                    "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
+                    "Isso: 6.000 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
-                  "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m."
+                  "explanation": "Isso! 3 × 2.000 cm = 6.000 cm, que são 60 m."
                 }
               }
             },
@@ -102,10 +103,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                "prompt": "Agora a escala é 1 : 4.000. Meça o segmento com a régua.",
                 "hints": [
                   "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
-                  "Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade."
+                  "Com 1 : 4.000, cada cm do mapa vale 4.000 cm de verdade."
                 ],
                 "config": {
                   "mechanic": "aula_con_escala",
@@ -114,8 +115,9 @@
                   "cm": 4,
                   "cartas": [3, 4, 5],
                   "lacunas": [5],
-                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
-                  "tema": "#1b5cf3"
+                  "plano": ["Medir no mapa", "Cada cm vale 4.000", "Passar a metros"],
+                  "tema": "#1b5cf3",
+                  "ponto": true
                 },
                 "solution": {
                   "mechanic": "aula_con_escala",
@@ -146,19 +148,19 @@
                         },
                         {
                           "valor": 16,
-                          "fala": "1 m tem 100 cm, não 1000."
+                          "fala": "1 m tem 100 cm, não 1.000."
                         }
                       ],
                       "outro": "Primeiro os centímetros de verdade. Depois, cada 100 cm é 1 m."
                     }
                   ],
                   "falas": [
-                    "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                    "Agora a escala é 1 : 4.000. Meça o segmento com a régua.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
-                    "Isso: 4 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.",
+                    "Isso: 4 cm. Cada cm do mapa vale 4.000 cm de verdade. Toque em cada cm.",
                     "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
                   ],
-                  "explanation": "Isso! 4 × 4000 cm = 16000 cm, que são 160 m."
+                  "explanation": "Isso! 4 × 4.000 cm = 16.000 cm, que são 160 m."
                 }
               }
             }
