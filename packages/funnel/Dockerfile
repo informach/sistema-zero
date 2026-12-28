@@ -19,6 +19,7 @@ RUN bun install --frozen-lockfile
 # Railway SÓ passa variáveis do serviço ao build do Dockerfile quando declaradas
 # como ARG (docs.railway.com/builds/dockerfiles). Sem isto o bundle sai com
 # localhost no canonical/sitemap e SEM o identificador da Efí (cartão morto).
+ARG RAILWAY_ENVIRONMENT_NAME
 ARG FUNNEL_PUBLIC_URL
 ARG PUBLIC_EFI_ACCOUNT_IDENTIFIER
 ARG PUBLIC_EFI_SANDBOX

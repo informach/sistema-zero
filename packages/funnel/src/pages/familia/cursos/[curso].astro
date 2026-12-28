@@ -1,0 +1,11 @@
+---
+import Helena from '../../../components/comercial/Helena.astro'
+import Vivi from '../../../components/comercial/Vivi.astro'
+import { commercialEnabled, courses } from '../../../server/commercial'
+
+export const prerender = false
+const { curso } = Astro.params
+if (!commercialEnabled() || (curso !== courses.helena && curso !== courses.vivi))
+  return new Response(null, { status: 404 })
+---
+{curso === courses.helena ? <Helena /> : <Vivi />}

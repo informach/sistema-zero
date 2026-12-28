@@ -7,6 +7,7 @@ import { rateLimit } from './lib/rate-limit'
 import { isRateLimitedGetPath } from './lib/rate-limit-paths'
 import { captureError } from './lib/sentry'
 import { redirectCandidate } from './server/campaign-redirect'
+import { commercialDestination, commercialEnabled } from './server/commercial'
 import { getDeps } from './server/deps'
 import { familySalesDestination } from './server/kids-sales'
 
@@ -119,12 +120,11 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     }
   }
 
-  if (
-    (method === 'GET' || method === 'HEAD') &&
-    !ctx.isPrerendered &&
-    ctx.url.pathname.startsWith('/kids')
-  ) {
-    const destination = familySalesDestination(ctx.url.pathname)
+  if ((method === 'GET' || method === 'HEAD') && !ctx.isPrerendered) {
+    const commercial = commercialEnabled()
+    const destination = commercial
+      ? commercialDestination(ctx.url)
+      : familySalesDestination(ctx.url.pathname)
     if (destination && getEnv().FAMILY_COMMERCE_ENABLED) {
       const response = new Response(null, {
         status: 302,
@@ -133,6 +133,10 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
           'cache-control': 'no-store',
         },
       })
+      if (commercial) {
+        const cookie = originCookieFor(ctx.url, getEnv().NODE_ENV === 'production')
+        if (cookie) response.headers.append('set-cookie', cookie)
+      }
       applySecurityHeaders(response.headers)
       return response
     }
