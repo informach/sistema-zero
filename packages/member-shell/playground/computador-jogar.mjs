@@ -132,6 +132,20 @@ const jogador = (p) => {
       await escrever('Nome da pasta', nome)
       await p.keyboard.press('Enter')
     },
+    acesso: async (valor, id) => {
+      await escolher(id)
+      await comando('Compartilhar')
+      const frase = { 'Só eu': 'Só eu', Leitura: 'A equipe só lê', Edição: 'A equipe pode mudar' }
+      await janela().getByRole('button', { name: frase[valor], exact: true }).click()
+    },
+    saida: async (qual) => {
+      await programa((await pc()).config.apps.includes('Música') ? 'Música' : 'Ajustes')
+      await janela()
+        .getByRole('group', { name: 'De onde sai o som' })
+        .getByRole('button')
+        .nth(qual === 'Fones' ? 0 : 1)
+        .click()
+    },
     renomear: async (nome, id) => {
       await escolher(id)
       await comando('Renomear')

@@ -45,6 +45,8 @@
   .kz-bancada-do-pc > .kz-malha-do-pc {
     display: grid;
     flex: 0 1 auto;
+    /* As medidas ficam ao lado: a malha não toma o lugar delas no tablet em pé. */
+    max-width: 58%;
   }
   .kz-bancada-do-pc > div > :is(.kz-comando, .kz-na-mao) {
     align-self: flex-start;
@@ -801,6 +803,7 @@
   }
   .kz-programa[data-estreita] {
     flex: none;
+    align-self: flex-start;
     width: 15.25rem;
   }
   .kz-calculadora-do-pc {
@@ -820,7 +823,7 @@
     background: var(--sz-ground);
     font-family: var(--font-display, "Baloo 2", sans-serif);
     font-weight: 800;
-    font-size: 1.375rem;
+    font-size: var(--fx-secao);
   }
   .kz-calculadora-do-pc > div {
     display: grid;
@@ -838,7 +841,7 @@
     color: var(--sz-action);
     font: inherit;
     font-weight: 900;
-    font-size: 1.25rem;
+    font-size: var(--fx-cartao);
     cursor: pointer;
   }
   .kz-calculadora-do-pc > div > button[data-numero] {
@@ -1200,7 +1203,7 @@
     color: var(--kz-cor-da-nota);
     font-family: var(--font-display, "Baloo 2", sans-serif);
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: var(--fx-secao);
     white-space: nowrap;
   }
   .kz-nota-do-pc[data-valor="5"] {
@@ -1599,6 +1602,7 @@
     .kz-mensagem-do-pc > *,
     .kz-bancada-do-pc > .kz-malha-do-pc {
       flex: none;
+      max-width: none;
     }
     .kz-pagina-do-pc > aside,
     .kz-versoes > aside {
@@ -1614,6 +1618,7 @@
     }
     .kz-programa[data-estreita] {
       flex: 1;
+      align-self: stretch;
       width: auto;
     }
     .kz-moedas-do-pc {

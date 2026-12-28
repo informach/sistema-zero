@@ -12,8 +12,16 @@ import {
   leituraDasCartas,
 } from '@sistemazero/core/activity-games'
 import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
-import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick, Undo2 } from 'lucide-react'
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '../../../lib/cn'
 import { RespostaNoPe } from '../../atividade/resposta-no-pe'
 import {
@@ -132,6 +140,8 @@ export type GameStageProps = Readonly<{
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela da biblioteca no Kids. Sem ela, o jogo está dentro de uma aula. */
   naAula?: boolean
+  /** O computador na aula: o que vem depois de acertar, no pé, onde estava o Conferir. */
+  aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode }>
   tela?: TelaDoPlayer
 }>
 export function FaiscaGameStage(props: GameStageProps) {
@@ -159,6 +169,7 @@ function GameStage({
   onCheck,
   onDecide,
   naAula = false,
+  aoAcertar,
   tela,
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
@@ -234,6 +245,9 @@ function GameStage({
           doCon?.pergunta ?? prever ?? mudar ?? (segundoGesto ? (depois ?? prompt) : prompt),
         )
   const passed = !delayed && result?.result === 'passed'
+  // A missão que já estava certa ao abrir a aula não solta as estrelas de novo.
+  const [jaCerta, setJaCerta] = useState(passed)
+  if (jaCerta && !passed) setJaCerta(false)
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
     if (checked && result?.feedback) falar(null)
@@ -637,11 +651,7 @@ function GameStage({
                 />
               }
             >
-              {desfazer ? (
-                <Botao papel="outro" icone={Undo2} {...desfazer}>
-                  Desfazer
-                </Botao>
-              ) : null}
+              {desfazer ? <BotaoComFigura acao="desfazer" {...desfazer} /> : null}
             </PeDaRodada>
           )
         }
@@ -703,25 +713,32 @@ function GameStage({
           children: asked,
         }}
         comandos={
-          <>
-            {hints.length ? (
+          passed ? (
+            aoAcertar?.comandos
+          ) : (
+            <>
+              {hints.length ? (
+                <BotaoComFigura
+                  acao="dica"
+                  emPeNoCelular
+                  aria-pressed={tipo === 'dica' && said !== null}
+                  disabled={locked}
+                  onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+                />
+              ) : null}
               <BotaoComFigura
-                acao="dica"
-                aria-pressed={tipo === 'dica' && said !== null}
+                acao="recomecar"
+                emPeNoCelular
                 disabled={locked}
-                onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+                onClick={recomecar}
               />
-            ) : null}
-            <BotaoComFigura acao="recomecar" disabled={locked} onClick={recomecar} />
-            {desfazer ? (
-              <Botao papel="outro" icone={Undo2} {...desfazer}>
-                Desfazer
-              </Botao>
-            ) : null}
-          </>
+            </>
+          )
         }
         acao={
-          passed || readOnly ? null : quase && !dito ? (
+          passed ? (
+            aoAcertar?.acao
+          ) : readOnly ? null : quase && !dito ? (
             <Botao papel="denovo" onClick={largar}>
               Tentar de novo
             </Botao>
@@ -733,7 +750,7 @@ function GameStage({
         }
       >
         {pecas}
-        {passed ? <EstrelasQueSobem /> : null}
+        {passed && !jaCerta ? <EstrelasQueSobem /> : null}
       </MissaoNaAula>
     )
   }

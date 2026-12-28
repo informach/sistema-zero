@@ -129,7 +129,12 @@ export function BarraDoComputador<T extends string>({
   onAmpliar: () => void
 }) {
   return (
-    <div role="toolbar" aria-label="Barra do computador" className="kz-barra-do-pc">
+    <div
+      role="toolbar"
+      aria-label="Barra do computador"
+      className="kz-barra-do-pc"
+      data-cheia={abertos.length > 4 || undefined}
+    >
       <button type="button" aria-expanded={menuAberto} onClick={onMenu} aria-label="Programas">
         <Desenho icone={LayoutGrid} traco={2.8} />
         <span>Programas</span>

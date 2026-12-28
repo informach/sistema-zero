@@ -36,6 +36,13 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   "Telas menores" (`design-system/project/8-telas-menores.md`).
 - **Falta uma peça ou uma variação?** Primeiro na proposta (`gen/pecas.mjs` e a ficha), depois aqui,
   e só então na tela. Nunca um componente com nome de faixa.
+- **O computador das atividades** (`src/kids/computador/`, `@sistemazero/ui/kids/computador`, 28/12/2026):
+  moldura, barra, mesa, janela, comandos, arquivos, gráficos, desenho, slides e notas. O CSS entra
+  separado, `@import '@sistemazero/ui/kids/computador.css'`, depois de `pecas.css`, e só nos apps que
+  mostram atividades (Kids, Família, Escola e Admin). As medidas de cada faixa são as `--pc-*` do
+  começo de `moldura.css`. A janela é um container (`kz-janela`) e se arruma pela largura dela: duas
+  lado a lado no tablet ficam como no celular; `kz-pc` é o computador inteiro. Gráfico desenha na
+  largura real, para a letra não encolher. Proposta: `docs/propostas/computador-das-atividades-2026-12-28/`.
 - **Conferir:** `bun run pecas:amostra` monta a página com tudo nas sete faixas (`.cache/pecas/`);
   `--conferir [Peça]` fotografa e compara altura, letra, canto e cor com as fichas da proposta.
 - **A trava:** `community-kids/tests/design-system/trava.test.ts` conta o que ainda está fora do

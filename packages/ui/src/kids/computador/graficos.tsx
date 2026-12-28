@@ -1,3 +1,7 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+
 const numero = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 
 /** As linhas do gráfico em números redondos: de 1, 2 ou 5 em 5, com no máximo cinco. */
@@ -23,6 +27,26 @@ function duasLinhas(nome: string, cabem: number): string[] {
   return corte === undefined ? [nome] : [nome.slice(0, corte), nome.slice(corte + 1)]
 }
 
+/**
+ * A largura do desenho acompanha a da janela até `cheia`: no celular o gráfico fica mais estreito, e
+ * a letra continua do mesmo tamanho em vez de encolher junto.
+ */
+function useLarguraDoDesenho(cheia: number) {
+  const caixa = useRef<HTMLElement>(null)
+  const [largura, setLargura] = useState(cheia)
+  useEffect(() => {
+    const el = caixa.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ver = new ResizeObserver(([medida]) => {
+      const agora = Math.round(medida?.contentRect.width ?? 0)
+      if (agora) setLargura(Math.min(cheia, Math.max(260, agora)))
+    })
+    ver.observe(el)
+    return () => ver.disconnect()
+  }, [cheia])
+  return [caixa, largura] as const
+}
+
 /** Barras em pé, com o valor em cima e a destacada no azul forte. */
 export function BarrasDoPc({
   titulo,
@@ -42,9 +66,9 @@ export function BarrasDoPc({
   maximo?: number
   unidade?: string
 }) {
-  const W = 640
+  const [caixa, W] = useLarguraDoDesenho(640)
   const H = 290
-  const x0 = 78
+  const x0 = W < 480 ? 52 : 78
   const valores = barras.map((b) => b.valor)
   const maior = Math.max(1, maximo ?? 0, linha?.valor ?? 0, ...valores)
   const menor = Math.min(0, ...valores)
@@ -53,10 +77,10 @@ export function BarrasDoPc({
   const y = (v: number) => 20 + ((teto - v) / (teto - chao)) * (H - 76)
   const passo = (W - x0 - 16) / barras.length
   const largura = Math.min(96, passo * 0.66)
-  const letra = barras.length > 7 ? 16 : 20
+  const letra = barras.length > 7 || passo < 60 ? 16 : 20
   const base = y(0)
   return (
-    <figure className="kz-grafico-do-pc">
+    <figure ref={caixa} className="kz-grafico-do-pc" data-apertado={passo < 48 || undefined}>
       <figcaption>{titulo}</figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -129,9 +153,9 @@ export function FaixasDoPc({
   escolhido?: number
   unidade?: string
 }) {
-  const W = 620
+  const [caixa, W] = useLarguraDoDesenho(620)
   const H = 300
-  const x0 = 70
+  const x0 = W < 480 ? 52 : 70
   const menor = Math.min(...dias.map((d) => d.min))
   const maior = Math.max(...dias.map((d) => d.max))
   const folga = Math.max(1, maior - menor) * 0.16
@@ -140,7 +164,12 @@ export function FaixasDoPc({
   const passo = (W - x0 - 10) / dias.length
   const largura = Math.min(76, passo * 0.5)
   return (
-    <figure className="kz-grafico-do-pc" data-tipo="faixas">
+    <figure
+      ref={caixa}
+      className="kz-grafico-do-pc"
+      data-tipo="faixas"
+      data-apertado={passo < 48 || undefined}
+    >
       <figcaption>{titulo}</figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -176,7 +205,7 @@ export function FaixasDoPc({
                 {numero(d.min)}
                 {unidade}
               </text>
-              <text x={meio} y={H - 6} fontSize={dias.length > 5 ? 17 : 20} data-nome>
+              <text x={meio} y={H - 6} fontSize={dias.length > 5 || passo < 60 ? 16 : 20} data-nome>
                 {d.nome}
               </text>
             </g>

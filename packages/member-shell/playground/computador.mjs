@@ -40,6 +40,24 @@ for (const arquivo of arquivos) {
       }
 }
 
+/** As aulas que usam o computador: `?aula=computacao/aula-8&parte=3`. */
+const cursos = resolve(pacote, '../../docs/aulas-interativas/construtor/simuladores/cursos')
+const aulas = []
+for (const arquivo of [...new Glob('*/*.manifesto.json').scanSync(cursos)].sort()) {
+  const { title, blocks, sections } = await Bun.file(resolve(cursos, arquivo)).json()
+  const aula = arquivo.replaceAll('\\', '/').replace('.manifesto.json', '')
+  aulas.push({ aula, faixa: 'construtor', title, blocks, sections })
+  if (pedidos.length) continue
+  let rodada = 0
+  for (const b of blocks)
+    for (const { interaction } of b.content?.activity?.momentos ?? []) {
+      if (interaction.config.mechanic !== 'simulador') continue
+      const { prompt, hints, config, solution } = interaction
+      rodada += 1
+      missoes.push({ arquivo: 'aula', chave: aula, rodada, prompt, hints, config, solution })
+    }
+}
+
 const visual = async () => {
   const twPath = Bun.resolveSync('@tailwindcss/postcss', kids)
   const postcss = createRequire(twPath)('postcss')
@@ -55,13 +73,15 @@ const codigo = async () => {
     entrypoints: [resolve(pacote, 'playground/computador-entry.tsx')],
     target: 'browser',
     outdir: saida,
-    splitting: true,
     define: { 'process.env.NODE_ENV': '"production"' },
   })
   if (!build.success) throw new AggregateError(build.logs, 'A página da amostra não montou')
 }
 await Promise.all([process.argv.includes('--so-codigo') ? null : visual(), codigo()])
-await Bun.write(resolve(saida, 'missoes.js'), `window.MISSOES=${JSON.stringify(missoes)}`)
+await Bun.write(
+  resolve(saida, 'missoes.js'),
+  `window.MISSOES=${JSON.stringify(missoes)};window.AULAS=${JSON.stringify(aulas)}`,
+)
 await Bun.write(
   resolve(saida, 'index.html'),
   `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" />
@@ -73,4 +93,4 @@ await Bun.write(
 </head><body><div id="app" style="display:flex;flex-direction:column;min-height:100dvh"></div>
 <script src="missoes.js"></script><script type="module" src="computador-entry.js"></script></body></html>`,
 )
-console.log(`${missoes.length} rodadas em ${resolve(saida, 'index.html')}`)
+console.log(`${missoes.length} rodadas e ${aulas.length} aulas em ${resolve(saida, 'index.html')}`)

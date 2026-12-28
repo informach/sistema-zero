@@ -190,36 +190,7 @@
     justify-content: space-between;
     gap: calc(var(--fx-vao) * 0.5);
   }
-  /* No pé da aula: Anterior, os comandos da missão, a ajuda e, no fim, o Conferir. */
-  .sz-lesson-nav-inner > .kz-pe-da-missao {
-    display: contents;
-  }
-  .kz-pe-da-missao > .kz-botao {
-    order: 3;
-  }
-  .sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
-    & > .kz-pe-da-missao > div {
-      order: 1;
-      margin-inline-end: auto;
-    }
-    & > div:not(.kz-pe-da-missao):has(.sz-lesson-nav-next) {
-      order: 2;
-      margin-inline: 0;
-    }
-    & :is(.sz-lesson-nav-next:disabled, .kz-falta, .kz-apoio) {
-      display: none;
-    }
-  }
-  @media (width < 40rem) {
-    .sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .kz-pe-da-missao > .kz-botao {
-      flex: 1 1 100%;
-    }
-  }
-
+  /* Dentro do pé da aula, a ordem dos botões é a do `aula.css` do community-kids. */
   /* No palco dos jogos não há cartão branco em volta: o computador é o palco. */
   .kz-palco:has(.kz-missao-do-pc) {
     overflow: visible;
@@ -393,7 +364,9 @@
     gap: calc(var(--fx-vao) * 0.5);
     min-height: 0;
   }
+  /* A janela se arruma pela largura dela: duas lado a lado no tablet ficam como no celular. */
   .kz-programa {
+    container: kz-janela / inline-size;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -579,7 +552,7 @@
     color: var(--sz-ink-muted);
     font: inherit;
     font-weight: 800;
-    font-size: 0.8125rem;
+    font-size: var(--fx-apoio);
   }
   .kz-comando:is([aria-pressed="true"], [data-destaque], [aria-expanded="true"]) {
     background: var(--kz-acao-suave);
@@ -846,6 +819,7 @@
     width: 11.875rem;
   }
   .kz-lugares-do-pc > button {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -1113,6 +1087,9 @@
   .kz-grafico-do-pc text[font-size] {
     font-size: revert-layer;
   }
+  .kz-grafico-do-pc[data-apertado] text:not([data-eixo], [data-nome]) {
+    font-size: 16px;
+  }
   .kz-grafico-do-pc text[data-eixo] {
     fill: var(--sz-ink-muted);
     font-size: 17px;
@@ -1241,7 +1218,7 @@
     touch-action: none;
   }
   .kz-computador:not([data-band="faisca"]) .kz-quadradinhos {
-    --pc-casa: 2.5rem;
+    --pc-casa: 2.75rem;
   }
   .kz-computador .kz-quadradinhos[data-pequeno] {
     --pc-casa: 1.625rem;
@@ -1373,6 +1350,21 @@
   }
 
   /* ── No tablet e no celular ── */
+  /* Muitos programas abertos: só o que está em uso mostra o nome. */
+  @container kz-pc (width < 64rem) {
+    .kz-barra-do-pc[data-cheia] > button:not([aria-current="true"]) > span:last-child,
+    .kz-barra-do-pc[data-cheia] .kz-barra-do-pc__rede > span,
+    .kz-barra-do-pc[data-cheia] time {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-barra-do-pc[data-cheia] > button:not([aria-current="true"]) {
+      padding-inline: 0.4em;
+    }
+  }
   @container kz-pc (width < 48rem) {
     .kz-barra-do-pc__rede > span,
     .kz-barra-do-pc time {
@@ -1453,12 +1445,6 @@
     .kz-programa__botoes > :is([data-minimizar], [data-aumentar]) {
       display: none;
     }
-    .kz-comandos:not([data-mais]) > .kz-comando:nth-child(n + 3):not(.kz-comandos__mais) {
-      display: none;
-    }
-    .kz-comandos__mais {
-      display: inline-flex;
-    }
     .kz-janelas {
       flex-direction: column;
     }
@@ -1471,6 +1457,32 @@
     }
     .kz-programa--par {
       flex: none;
+    }
+    .kz-arquivos {
+      justify-content: center;
+    }
+    .kz-arquivo,
+    .kz-lugar-vazio {
+      --pc-figura: 4.5rem;
+      --pc-figura-larg: 7.5rem;
+    }
+    .kz-quadradinhos,
+    .kz-computador:not([data-band="faisca"]) .kz-quadradinhos:not([data-pequeno]) {
+      --pc-casa: calc((100cqi - 2.75rem) / var(--kz-lado-da-grade));
+    }
+    .kz-computador .kz-quadradinhos[data-pequeno] {
+      --pc-casa: 1.125rem;
+    }
+    .kz-computador[data-band="faisca"] .kz-tintas-do-pc {
+      flex-direction: row;
+    }
+  }
+  @container kz-janela (width < 25rem) {
+    .kz-comandos:not([data-mais]) > .kz-comando:nth-child(n + 3):not(.kz-comandos__mais) {
+      display: none;
+    }
+    .kz-comandos__mais {
+      display: inline-flex;
     }
     .kz-com-lado {
       flex-direction: column;
@@ -1507,24 +1519,6 @@
       padding: 10px 0 0;
       border: 0;
       border-top: 2px solid var(--sz-line);
-    }
-    .kz-arquivos {
-      justify-content: center;
-    }
-    .kz-arquivo,
-    .kz-lugar-vazio {
-      --pc-figura: 4.5rem;
-      --pc-figura-larg: 7.5rem;
-    }
-    .kz-quadradinhos,
-    .kz-computador:not([data-band="faisca"]) .kz-quadradinhos:not([data-pequeno]) {
-      --pc-casa: calc((100cqi - 4rem) / var(--kz-lado-da-grade));
-    }
-    .kz-computador .kz-quadradinhos[data-pequeno] {
-      --pc-casa: 1.125rem;
-    }
-    .kz-computador[data-band="faisca"] .kz-tintas-do-pc {
-      flex-direction: row;
     }
   }
   @media (width < 40rem) {

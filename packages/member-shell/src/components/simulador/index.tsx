@@ -169,9 +169,7 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
   const dito = recado || pedido
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
-      {passos.length > 1 ? (
-        <Passos nomes={passos.map((p) => p.title)} atual={atual} className="kz-passos-do-pc" />
-      ) : null}
+      {passos.length > 1 ? <Passos nomes={passos.map((p) => p.title)} atual={atual} /> : null}
       <Computador
         faixa={faixa}
         ampliado={ampliado}

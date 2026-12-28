@@ -11,6 +11,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FaiscaGameStage } from '../src/components/activity-library/games/faisca-game-stage'
 import { Placa, Voltar } from '../src/components/kids'
+import { type AulaDaAmostra, PaginaDaAula } from './computador-aula'
 
 const pedido = new URLSearchParams(location.search)
 const missoes = (window as unknown as { MISSOES: Missao[] }).MISSOES
@@ -110,4 +111,18 @@ function Pagina() {
   )
 }
 const raiz = document.getElementById('app')
-if (raiz) createRoot(raiz).render(<Pagina />)
+const aulas = (window as unknown as { AULAS: AulaDaAmostra[] }).AULAS
+const amostra = aulas.find((a) => a.aula === pedido.get('aula'))
+if (raiz)
+  createRoot(raiz).render(
+    amostra ? (
+      <PaginaDaAula
+        amostra={{ ...amostra, faixa: pedido.get('faixa') ?? amostra.faixa }}
+        parte={Number(pedido.get('parte') ?? amostra.sections.length)}
+        feitos={Number(pedido.get('feitos') ?? 0)}
+        aberta={pedido.has('aberta')}
+      />
+    ) : (
+      <Pagina />
+    ),
+  )

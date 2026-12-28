@@ -18,9 +18,9 @@ export function MissaoNaAula({
 }: Readonly<{
   faixa: AgeBand
   fala: ComponentProps<typeof Balao>
-  /** Dica, Recomeçar e Desfazer. */
+  /** Dica e Recomeçar; depois de acertar a última, Fazer de novo. */
   comandos: ReactNode
-  /** Conferir. Sem ela a missão já passou, e o pé volta a ser só o da aula. */
+  /** Conferir; depois de acertar, a próxima missão. Sem ela, o verde é o da aula. */
   acao: ReactNode
   children: ReactNode
 }>) {
@@ -33,12 +33,13 @@ export function MissaoNaAula({
     const pe = tela.current?.closest('.sz-lesson-sections')?.querySelector('.sz-lesson-nav-inner')
     acharPe(pe && !pe.querySelector('.kz-pe-da-missao') ? pe : null)
   }, [kids])
-  const pe = acao ? (
-    <div className="kz-pe-da-missao" data-solto={peDaAula ? undefined : ''}>
-      <div>{comandos}</div>
-      {acao}
-    </div>
-  ) : null
+  const pe =
+    acao || comandos ? (
+      <div className="kz-pe-da-missao" data-solto={peDaAula ? undefined : ''}>
+        {comandos ? <div>{comandos}</div> : null}
+        {acao}
+      </div>
+    ) : null
   return (
     <section
       ref={tela}

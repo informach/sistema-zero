@@ -248,22 +248,26 @@ function Pastas(tela: Tela) {
           </div>
         </Janela>
       )
+    // Com outro programa na frente, só o destino fica à vista: o par inteiro tomaria a tela dele.
+    const par = tela.janela.emUso
     return (
       <>
-        <Janela
-          tela={tela}
-          titulo={nomeDoLugar(s, origem)}
-          className="kz-programa--par"
-          emUso={false}
-          lado="esquerda"
-        >
-          {listar(origem, s.clip, (id) => pegar(s.cut ? 'recortar' : 'copiar', [id]))}
-        </Janela>
+        {par ? (
+          <Janela
+            tela={tela}
+            titulo={nomeDoLugar(s, origem)}
+            className="kz-programa--par"
+            emUso={false}
+            lado="esquerda"
+          >
+            {listar(origem, s.clip, (id) => pegar(s.cut ? 'recortar' : 'copiar', [id]))}
+          </Janela>
+        ) : null}
         <Janela
           tela={tela}
           titulo={destino ? nomeDoLugar(s, destino) : 'Para onde vai?'}
-          className="kz-programa--par"
-          lado="direita"
+          className={par ? 'kz-programa--par' : undefined}
+          lado={par ? 'direita' : tela.janela.lado}
           onFechar={() => segurar('vazia')}
           onMinimizar={undefined}
           comandos={
