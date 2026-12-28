@@ -3,6 +3,20 @@
    (a linha, o quadrado, o menu aberto) são do design system, em `packages/ui/src/kids/pecas.css`;
    aqui fica só o lugar delas na página.
    ============================================================ */
+/* Nunito ExtraBold estática das propostas, @fontsource/nunito 5.3.0 (OFL).
+   As métricas da fonte variável mudam a largura intrínseca dos recados centralizados. */
+@font-face {
+  font-family: "Nunito ExtraBold Kids";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/nunito-latin-800-normal.woff2") format("woff2");
+}
+
+.kz-recado__texto > p {
+  font-family: "Nunito ExtraBold Kids", var(--font-nunito, "Nunito"), sans-serif;
+}
+
 :root {
   /* O alto do celular e a reserva para a barra de baixo, que é medida quando aparece. */
   --kids-topo: 4rem;
