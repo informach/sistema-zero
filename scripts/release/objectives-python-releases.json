@@ -10,6 +10,7 @@
   },
   "production": {
     "releaseId": "2026-12-28-multiplayer-raylib-1",
+    "schoolOrigin": "https://escola-production-05542496.up.railway.app",
     "multiplayer": true,
     "multiplayerPgzero": true,
     "multiplayerPygame": true,

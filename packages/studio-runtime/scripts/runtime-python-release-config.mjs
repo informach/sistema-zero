@@ -56,7 +56,15 @@ export function pythonReleaseConfigurationTransition(
   })
   assert.equal(before.version, 1)
   assert.equal(after.version, 1)
-  assert.deepEqual(after.parentOrigins, before.parentOrigins)
+  // Só a origem HTTPS exata da Escola de produção pode ser acrescentada, mantendo
+  // todas as origens anteriores na mesma ordem e sem aceitar domínios por sufixo.
+  if (release.schoolOrigin !== undefined) {
+    assert.equal(environment, 'production')
+    assert.equal(release.schoolOrigin, 'https://escola-production-05542496.up.railway.app')
+    assert.deepEqual(after.parentOrigins, [
+      ...new Set([...before.parentOrigins, release.schoolOrigin]),
+    ])
+  } else assert.deepEqual(after.parentOrigins, before.parentOrigins)
   assert.equal(after.deployments.length, before.deployments.length + 1)
   let retired = 0
   for (const [index, original] of before.deployments.entries()) {
