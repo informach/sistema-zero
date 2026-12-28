@@ -8,9 +8,9 @@ const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 /** Promote one public SDK, retaining every old deployment's immutable bytes.
  * Retired releases continue serving saved projects. Only the reviewed active
  * release of this same profile may retire; no unrelated setting can change.
- * `release` Ã© a entrada revisada do ambiente em
+ * `release` é a entrada revisada do ambiente em
  * `scripts/release/objectives-python-releases.json`: a identidade permanente
- * esperada e se a release declara o Multiplayer (sÃ³ entÃ£o a extensÃ£o aparece).
+ * esperada e se a release declara o Multiplayer (só então a extensão aparece).
  */
 export function pythonReleaseConfigurationTransition(
   bindings,
@@ -56,8 +56,8 @@ export function pythonReleaseConfigurationTransition(
   })
   assert.equal(before.version, 1)
   assert.equal(after.version, 1)
-  // SÃ³ a origem HTTPS exata da Escola de produÃ§Ã£o pode ser acrescentada, mantendo
-  // todas as origens anteriores na mesma ordem e sem aceitar domÃ­nios por sufixo.
+  // Só a origem HTTPS exata da Escola do ambiente pode ser acrescentada, mantendo
+  // todas as origens anteriores na mesma ordem e sem aceitar domínios por sufixo.
   if (release.schoolOrigin !== undefined) {
     assert(['staging', 'production'].includes(environment))
     assert.equal(
@@ -102,7 +102,7 @@ export function pythonReleaseConfigurationTransition(
     'python-project-module-probes-v1',
   ])
     assert(manifest.manifest.python.features.includes(feature))
-  // O Multiplayer sÃ³ aparece quando a entrada revisada o pede, e sobre a ponte Python dele.
+  // O Multiplayer só aparece quando a entrada revisada o pede, e sobre a ponte Python dele.
   const multiplayer = (manifest.manifest.extensions ?? []).filter(({ id }) => id === 'multiplayer')
   assert.equal(
     multiplayer.length,
@@ -111,8 +111,8 @@ export function pythonReleaseConfigurationTransition(
   )
   if (release.multiplayer)
     assert(manifest.manifest.python.features.includes('python-multiplayer-turtle-v1'))
-  // Por motor: o Pygame Zero abre na partida sÃ³ quando a entrada revisada pede e os bytes trazem
-  // a execuÃ§Ã£o protegida dele (sem o Multiplayer declarado, o recurso nÃ£o abre nada).
+  // Por motor: o Pygame Zero abre na partida só quando a entrada revisada pede e os bytes trazem
+  // a execução protegida dele (sem o Multiplayer declarado, o recurso não abre nada).
   if (release.multiplayer)
     assert.equal(
       manifest.manifest.python.features.includes('python-multiplayer-pgzero-v1'),

@@ -30,8 +30,8 @@ const releases: Record<
   }
 > = JSON.parse(await readFile('scripts/release/objectives-python-releases.json', 'utf8'))
 assert.deepEqual(Object.keys(releases).sort(), ['production', 'staging'])
-// Um SDK qualificado serve a um ambiente por vez: o publicador prepara sÃ³ o prÃ³prio alvo
-// (RUNTIME_TARGET) e o workflow de preparaÃ§Ã£o escolhe os ambientes. Sem nenhum dos dois,
+// Um SDK qualificado serve a um ambiente por vez: o publicador prepara só o próprio alvo
+// (RUNTIME_TARGET) e o workflow de preparação escolhe os ambientes. Sem nenhum dos dois,
 // os dois ambientes, como antes.
 const requested = (
   process.env.RUNTIME_TARGET ||
@@ -43,7 +43,7 @@ const requested = (
 const environments = (['staging', 'production'] as const).filter((environment) =>
   requested.includes(environment),
 )
-assert(environments.length > 0 && environments.length === requested.length, 'Ambiente invÃ¡lido')
+assert(environments.length > 0 && environments.length === requested.length, 'Ambiente inválido')
 for (const environment of environments) {
   const entry = releases[environment]
   assert(/^[a-f0-9]{64}$/.test(entry.beforePolicySha256))
