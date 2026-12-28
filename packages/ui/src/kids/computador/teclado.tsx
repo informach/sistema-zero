@@ -67,7 +67,9 @@ const letters = rows.flat().filter(([k]) => k.length === 1)
 export function nextKey(char: string, accent: string, shift: boolean, caps: boolean): Alvo {
   const [base = char, mark] = [...char.normalize('NFD')]
   const sinal = markFor(mark)
-  const first = sinal && !accent ? sinal : char.toLowerCase() === 'ç' ? char : base
+  // Um acento incorreto pode ser trocado antes de digitar a vogal.
+  if (accent && !sinal) return ['Apagar', 9]
+  const first = sinal && sinal !== accent ? sinal : char.toLowerCase() === 'ç' ? char : base
   const sym = Object.keys(symbols).find((k) => symbols[k] === first)
   const key = sym || first.toLowerCase()
   const finger = letters.find(([c]) => c === key)?.[1] ?? 9
@@ -81,6 +83,31 @@ export function virtualKey(k: string, shift: boolean, caps: boolean): string {
   if (alt) return shift ? alt : k
   return shift !== caps ? k.toUpperCase() : k
 }
+/** Uma única parada de Tab no teclado. As setas percorrem apenas teclas visíveis. */
+export function navegarTeclas(e: React.KeyboardEvent<HTMLButtonElement>) {
+  if (e.altKey || e.metaKey || e.ctrlKey || !e.key.startsWith('Arrow')) return
+  const atual = e.currentTarget
+  const linha = atual.parentElement
+  if (!linha) return
+  const teclas = (el: Element | null) =>
+    Array.from(el?.querySelectorAll<HTMLButtonElement>('button:enabled') ?? []).filter(
+      (b) => b.offsetWidth,
+    )
+  e.preventDefault()
+  let destino: HTMLButtonElement | undefined
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const visiveis = teclas(linha)
+    destino = visiveis[visiveis.indexOf(atual) + (e.key === 'ArrowLeft' ? -1 : 1)]
+  } else {
+    const centro = (b: HTMLElement) => b.offsetLeft + b.offsetWidth / 2
+    const distancia = (b: HTMLElement) => Math.abs(centro(atual) - centro(b))
+    destino = teclas(
+      e.key === 'ArrowUp' ? linha.previousElementSibling : linha.nextElementSibling,
+    ).sort((a, b) => distancia(a) - distancia(b))[0]
+  }
+  destino?.focus()
+}
+
 const vogais = ['aeiou'.split('').map((letra): Tecla => [...nextKey(letra, '', false, false), 1])]
 const numeros = [row('123', '012')]
 export function TecladoDoPc({
@@ -108,7 +135,8 @@ export function TecladoDoPc({
       data-reduzido={reduzido || undefined}
       className="kz-dt-keyboard"
       role="group"
-      aria-label="Teclado brasileiro ABNT2"
+      aria-label={reduzido ? 'Teclado de treino' : 'Teclado brasileiro ABNT2'}
+      aria-description="Use as setas para navegar e Enter para pressionar uma tecla."
     >
       {layout.map((row, n) => (
         <div className={`kz-dt-row kz-dt-r${n}`} key={row[0]?.[0]}>
@@ -133,9 +161,11 @@ export function TecladoDoPc({
                 key={k + f}
                 type="button"
                 disabled={meta}
-                tabIndex={meta ? -1 : 0}
+                tabIndex={active || (!tips && (reduzido ? k === row[0]?.[0] : k === 'f')) ? 0 : -1}
+                onKeyDown={navegarTeclas}
+                aria-pressed={k === 'Caps' ? caps : k === 'Shift' ? shift : undefined}
                 data-key={k}
-                aria-label={label}
+                aria-label={k === 'Shift' ? (f === 0 ? 'Shift esquerdo' : 'Shift direito') : label}
                 title={label}
                 className={[
                   'key',
@@ -143,7 +173,11 @@ export function TecladoDoPc({
                   active ? 'next' : '',
 
                   k === flash ? 'flash' : '',
-                  (k === 'Caps' && caps) || (k === 'Shift' && shift) || k === accent ? 'held' : '',
+                  (k === 'Caps' && caps) ||
+                  (k === 'Shift' && shift) ||
+                  virtualKey(k, shift, caps) === accent
+                    ? 'held'
+                    : '',
                 ]
                   .filter(Boolean)
                   .map((c) => `kz-dt-${c}`)

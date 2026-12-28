@@ -31,7 +31,7 @@ export function isChild(viewer: Viewer): boolean {
   return viewer?.kids?.kind === 'student' && !viewer.act
 }
 
-/** A aba "Jogar junto": abrir salas com os jogos que criou. */
+/** A chave "Abrir salas de jogo" (os jogos que criou e, desde 28/12/2026, os do Mural). */
 export function childMayOpenRooms(viewer: Viewer, gamification: Controls): boolean {
   return (
     multiplayerOpenForFamilies() &&

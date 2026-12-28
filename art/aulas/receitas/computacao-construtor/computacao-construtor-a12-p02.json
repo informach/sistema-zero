@@ -1,0 +1,186 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-12-2-0",
+      "id": "mata-12-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "Agora eles têm um drone,"
+    },
+    {
+      "arte": "mata-12-2-1",
+      "id": "mata-12-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Agora eles têm um drone,",
+      "ate": "inclusive o quintal de uma casa na beira da reserva.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-12-2-2",
+      "id": "mata-12-2-2",
+      "x": 515,
+      "y": 255,
+      "escala": 1,
+      "de": "Agora eles têm um drone,",
+      "ate": "inclusive o quintal de uma casa na beira da reserva.",
+      "mover": [
+        {
+          "em": "o drone chega rápido em lugares difíceis,",
+          "x": 1027,
+          "y": 246,
+          "duracao": 1.83,
+          "arco": 30
+        }
+      ]
+    },
+    {
+      "arte": "mata-12-2-3",
+      "id": "mata-12-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "inclusive o quintal de uma casa na beira da reserva.",
+      "ate": {
+        "fala": "a sua opinião pode ter as duas coisas.",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-12-2-4",
+      "id": "mata-12-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "a sua opinião pode ter as duas coisas.",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-12-2-5",
+      "id": "mata-12-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "que título daria?",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-12-2-6",
+      "id": "mata-12-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "ate": "Em Texto, anote uma vantagem da câmera e um cuidado. Salve a nota.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-12-2-7",
+      "id": "mata-12-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Em Texto, anote uma vantagem da câmera e um cuidado. Salve a nota.",
+      "seca": true
+    },
+    {
+      "arte": "mata-12-2-8",
+      "id": "mata-12-2-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Salve a nota"
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Então o drone só tem vantagem!",
+      "pose": "cara-curiosa",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a sua opinião pode ter as duas coisas.",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "que título daria?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O drone da brigada",
+      "ilustracao": "mata-12-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então o drone só tem vantagem!",
+      "tomada": "fala-b1a958929aa85bba09280676"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

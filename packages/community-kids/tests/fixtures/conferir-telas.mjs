@@ -72,6 +72,18 @@ function medir() {
   const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
   const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
   const visivel = (el) => {
+    // Em cartões, o cabeçalho da tabela continua disponível para leitores de tela.
+    // A largura intrínseca de um th não pinta fora do recorte de 1 × 1.
+    const cabecalho = el.closest('thead')
+    if (cabecalho) {
+      const caixa = cabecalho.getBoundingClientRect()
+      if (
+        caixa.width <= 1 &&
+        caixa.height <= 1 &&
+        getComputedStyle(cabecalho).clipPath === 'inset(50%)'
+      )
+        return false
+    }
     const r = el.getBoundingClientRect()
     return (
       r.width > 0 && r.height > 0 && !el.closest('.sr-only, .kz-so-leitor, [aria-hidden="true"]')

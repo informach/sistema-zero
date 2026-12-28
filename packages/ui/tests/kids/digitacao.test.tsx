@@ -65,3 +65,34 @@ test('o teclado da Faísca só mostra as vogais ou os três números da vez', ()
     expect(tela.match(/kz-dt-next/g)?.length).toBe(1)
   }
 })
+
+test('a orientação permite corrigir um acento antes de pressionar a letra', () => {
+  expect(nextKey('ã', '´', false, false)).toEqual(['~', 9])
+  expect(nextKey('ã', '~', false, false)).toEqual(['a', 0])
+  expect(nextKey('f', '~', false, false)).toEqual(['Apagar', 9])
+  expect(nextKey('ç', '´', false, false)).toEqual(['Apagar', 9])
+})
+
+test('o teclado ocupa uma parada de Tab, inclusive sem dicas', () => {
+  for (const tips of [true, false]) {
+    for (const reduzido of [true, false]) {
+      const html = renderToStaticMarkup(
+        <TecladoDoPc
+          target={nextKey(reduzido ? 'o' : 'A', '', false, false)}
+          tips={tips}
+          onPress={() => {}}
+          shift={false}
+          caps={false}
+          accent=""
+          flash=""
+          reduzido={reduzido}
+        />,
+      )
+      expect(html.match(/tabindex="0"/gi)).toHaveLength(1)
+      if (!reduzido) {
+        expect(html).toContain('Shift esquerdo')
+        expect(html).toContain('Shift direito')
+      }
+    }
+  }
+})

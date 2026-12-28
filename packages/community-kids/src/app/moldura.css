@@ -3,6 +3,20 @@
    (a linha, o quadrado, o menu aberto) são do design system, em `packages/ui/src/kids/pecas.css`;
    aqui fica só o lugar delas na página.
    ============================================================ */
+/* Nunito ExtraBold estática das propostas, @fontsource/nunito 5.3.0 (OFL).
+   As métricas da fonte variável mudam a largura intrínseca dos recados centralizados. */
+@font-face {
+  font-family: "Nunito ExtraBold Kids";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/nunito-latin-800-normal.woff2") format("woff2");
+}
+
+.kz-recado__texto > p {
+  font-family: "Nunito ExtraBold Kids", var(--font-nunito, "Nunito"), sans-serif;
+}
+
 :root {
   /* O alto do celular e a reserva para a barra de baixo, que é medida quando aparece. */
   --kids-topo: 4rem;
@@ -1384,6 +1398,27 @@
   }
 }
 
+/* A orientação do Criar mantém o título na coluna dos passos. */
+.kz-orientacao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-icone) * 0.6);
+  padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.9);
+}
+.kz-orientacao .kz-secao {
+  flex: 1;
+  font-size: var(--fx-cartao);
+}
+@media (width >= 40rem) {
+  .kz-orientacao:has(> .kz-botao) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .kz-orientacao > .kz-figura {
+    margin-inline-end: calc(var(--fx-vao) * 0.9 - var(--fx-icone) * 0.6);
+  }
+}
+
 /* Novidades da próxima faixa, junto às ferramentas que a criança já usa. */
 .kz-proxima-faixa {
   display: flex;
@@ -1423,7 +1458,7 @@
 @media (width >= 64rem) {
   [data-band="faisca"]
     .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio) {
-    min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12rem));
+    min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12.375rem));
     padding: 3.25rem 2.5rem;
     gap: 1.625rem;
   }
@@ -1437,6 +1472,16 @@
     .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
     .kz-secao {
     font-size: 2.625rem;
+    line-height: 1.08;
+  }
+  [data-band="faisca"] :is(.kz-para-fazer-vazio, .kz-certificados-vazio) .kz-linha {
+    gap: 1rem;
+  }
+  [data-band="faisca"] :is(.kz-para-fazer-vazio, .kz-certificados-vazio) .kz-acoes {
+    margin-top: 0;
+  }
+  [data-band="faisca"] .kz-cabecalho > .kz-linha:has(> .kz-quadrado) {
+    gap: 1.125rem;
   }
 }
 
@@ -1746,6 +1791,12 @@
   }
 }
 @layer components {
+  @media (width < 40rem) {
+    /* A frase já tem margem própria nestas aberturas sem uma segunda linha de ações. */
+    .kz-cabecalho:has(+ :is(.kz-eu, .kz-recados-acoes, .kz-ajuda__busca)) > .kz-linha {
+      row-gap: 0;
+    }
+  }
   /* Em Como fazer, a busca é a ação principal, com a mesma altura dos botões grandes. */
   .kz-ajuda__busca > .kz-procurar__caixa {
     display: flex;

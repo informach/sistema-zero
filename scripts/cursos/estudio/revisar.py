@@ -93,6 +93,9 @@ if somente_pais and (somente_faisca or somente_pais not in cursos_pais):
 somente_explorador=os.environ.get('EDISVG_SOMENTE_EXPLORADOR')=='1'
 if somente_explorador and (somente_faisca or os.environ.get('EDISVG_CURSO_PAIS')):
  raise SystemExit('Escolha apenas uma faixa de produção.')
+somente_construtor=os.environ.get('EDISVG_SOMENTE_CONSTRUTOR')=='1'
+if somente_construtor and (somente_faisca or somente_explorador or somente_pais):
+ raise SystemExit('Escolha apenas uma faixa de produção.')
 def rever_elenco(p):
  # As etiquetas desenhadas em curvas no SVG também precisam de revisão visual.
  nome=re.search(r'\b(?:Lia|Léo|Ana|Beto|Caio)\b',read(p))
@@ -100,8 +103,9 @@ def rever_elenco(p):
   raise ValueError(f"{source(p)}: confira o personagem {nome[0]} antes de gravar o Explorador")
 
 # Os cursos de criação de jogos mostram o Estúdio em SVG: a direção de cada clipe está no próprio plano.
-for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),
+for faixa,folder,edits in [('construtor','computacao',None),*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),
                            *(('explorador',area,None) for area in ('criacao-de-jogos','computacao','matematica-olimpica','educacao-financeira'))]:
+ if somente_construtor and faixa!='construtor':continue
  if somente_pais or (somente_faisca and faixa!='faisca'):continue
  if somente_explorador and faixa!='explorador':continue
  jogos=folder=='criacao-de-jogos'
@@ -132,10 +136,10 @@ for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('fa
   c['locutor']='helena'
   normalize(c)
  write(doc['clipes'],doc['curso'],'aluno',faixa)
-if somente_faisca or somente_explorador:
+if somente_faisca or somente_explorador or somente_construtor:
  cache=root/'.cache/estudio-aulas'
  cache.mkdir(parents=True,exist_ok=True)
- publish_json(cache/('catalogo-explorador.json' if somente_explorador else 'catalogo-faisca.json'),catalog)
+ publish_json(cache/('catalogo-construtor.json' if somente_construtor else 'catalogo-explorador.json' if somente_explorador else 'catalogo-faisca.json'),catalog)
  raise SystemExit(0)
 def parent_scripts(d):
  if d.name=='computacao':

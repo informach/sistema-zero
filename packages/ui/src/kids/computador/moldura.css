@@ -971,6 +971,10 @@
     gap: 12px;
     margin-inline-start: auto;
   }
+  /* A resposta de uma letra ou de um número só ainda cabe no dedo. */
+  .kz-pergunta-do-pc .kz-resposta-do-pc {
+    min-width: 3rem;
+  }
   .kz-pergunta-do-pc .kz-figura-do-pc {
     --pc-peca: 2.25rem;
   }

@@ -1,0 +1,226 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-09-2-0",
+      "id": "mata-09-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "a turma achou quarenta tampinhas no chão.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-2-1",
+      "id": "mata-09-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a turma achou quarenta tampinhas no chão.",
+      "ate": "Ele mostrou primeiro o pedido.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-2-2",
+      "id": "mata-09-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "jogue a tampinha no coletor amarelo.",
+      "ate": "Ele mostrou primeiro o pedido."
+    },
+    {
+      "arte": "mata-09-2-3",
+      "id": "mata-09-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Ele mostrou primeiro o pedido.",
+      "ate": {
+        "fala": "Começar pela descoberta prende a atenção",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-2-4",
+      "id": "mata-09-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Começar pela descoberta prende a atenção",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-2-5",
+      "id": "mata-09-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Começar pela descoberta prende a atenção",
+        "offset": 0.24
+      },
+      "ate": "o que você faria para conferir se a história funciona?"
+    },
+    {
+      "arte": "mata-09-2-6",
+      "id": "mata-09-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "ate": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-2-7",
+      "id": "mata-09-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-2-8",
+      "id": "mata-09-2-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Salve",
+      "ate": "apresente"
+    },
+    {
+      "arte": "mata-09-2-9",
+      "id": "mata-09-2-9",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "apresente"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-09-2-4",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Começar pela descoberta prende a atenção",
+        "offset": 0.24
+      },
+      "ate": "o que você faria para conferir se a história funciona?",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mata-09-2-7",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "Por que eu jogaria a tampinha lá?",
+      "pose": "cara-curiosa",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "o que você faria para conferir se a história funciona?",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Em que ordem você mostraria as duas telas? Pense na resposta.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma tela de cada vez",
+      "ilustracao": "mata-09-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Por que eu jogaria a tampinha lá?",
+      "tomada": "fala-30b477fdd99fcfd7fd3f8d23"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

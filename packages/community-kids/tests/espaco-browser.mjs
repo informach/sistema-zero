@@ -8,6 +8,35 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirApelido(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const dados = await page.locator('.kz-eu__apelido').evaluate((linha) => {
+    const titulo = linha.querySelector('h2').getBoundingClientRect()
+    const caixa = linha.getBoundingClientRect()
+    return {
+      altura: titulo.height,
+      texto: Number.parseFloat(getComputedStyle(linha.querySelector('h2')).lineHeight),
+      centro: titulo.y + titulo.height / 2 - (caixa.y + caixa.height / 2),
+    }
+  })
+  assert.ok(Math.abs(dados.altura - dados.texto) < 0.1, 'o apelido conserva a altura da fonte')
+  assert.ok(Math.abs(dados.centro) < 0.1, 'o apelido fica centralizado na linha de Ouvir')
+}
+
+async function conferirPreferencias(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const opcoes = page.locator('.kz-jeito .kz-escolhas--linha > button')
+  assert.equal(await opcoes.count(), 2)
+  const [a, b] = await Promise.all([opcoes.first().boundingBox(), opcoes.last().boundingBox()])
+  if (page.viewportSize().width === 1440) {
+    assert.equal(a.y, b.y, 'as duas opções de Início ficam lado a lado')
+    assert.ok(Math.abs(a.width - b.width) < 1)
+  }
+  if (page.viewportSize().width <= 390) {
+    assert.ok(b.y >= a.y + a.height, 'no celular as opções ocupam uma linha cada')
+  }
+}
+
 const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
 
 const nomeInvalido = depois(mudarNome, async (p) => {
@@ -344,15 +373,15 @@ const QUARTO = [
   ['quarto', 'falha', 'QuartoNaoAbriu', esperar('O quarto não abriu')],
 ]
 const DO_EXPLORADOR = [
-  ['espaco', 'cheia', 'Espaco'],
-  ['espaco', 'vazia', 'EspacoNovo'],
+  ['espaco', 'cheia', 'Espaco', conferirApelido],
+  ['espaco', 'vazia', 'EspacoNovo', conferirApelido],
   ['espaco', 'cheia', 'MeuNome', mudarNome],
   ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
   ['conquistas', 'cheia', 'Conquistas'],
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
   ['dias', 'ferias', 'Ferias'],
-  ['jeito', 'cheia', 'Jeito'],
+  ['jeito', 'cheia', 'Jeito', conferirPreferencias],
   ...CERTIFICADOS,
   ...RANKING,
   ...PERSONAGEM,

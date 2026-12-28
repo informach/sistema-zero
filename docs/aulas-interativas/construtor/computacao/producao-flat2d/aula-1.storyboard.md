@@ -25,7 +25,7 @@ Duração estimada: 94 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 13 | “É como achar a sua poltrona no cinema:” | conjunto | Fileiras de poltronas de cinema com letras na ponta; a fileira acende primeiro e, depois, o número da poltrona. | Helena `apresentar` | tela do cinema | analogia |
 | 14 | “Aponte onde ele está.” | conjunto | Volta o armário inteiro, todas as portinhas fechadas; nenhum escaninho marcado. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | localizar |
 | 15 | “Isso, linha C, terceira coluna.” | detalhe | A portinha do C3 se abre e mostra o binóculo; a linha C e a coluna 3 acendem em cruz. | Helena `apontar-d` | resto do armário | confirmar o aquecimento |
-| 16 | “por que o armário usa letra para a linha e número para a coluna,” | comparação | O armário de letras e números ao lado de um armário igual, só com números nas duas bordas; nada se abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | os dois armários | justificar |
+| 16 | “por que o armário usa letra para a linha e número para a coluna, e não número para as duas?” | comparação | O armário de letras e números ao lado de um armário igual, só com números nas duas bordas; nada se abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | os dois armários | justificar |
 | 17 | “A letra mostra a linha e o número, a coluna” | conjunto | Helena acompanha o caminho no armário. A linha inteira acende primeiro, depois a coluna. Só o encontro continua aceso. | Helena `apresentar` | armário | conferir a previsão |
 
 **Voz do Zappy:** “Eu quero ajudar a contar as aves da reserva!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
@@ -48,7 +48,7 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 6 | “Vou levar o binóculo para ver as garças!” | conjunto | O Dedé fala e tira o binóculo do escaninho C3; depois vai para a janela olhar as garças do lago. A ficha continua parada no canto. | Dedé `falando` | ficha | a vontade dele |
 | 7 | “qual campo você mudaria? Aponte.” | detalhe | A ficha parada, sem nenhum campo marcado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | escolher o campo |
 | 8 | “Isso, só a situação:” | detalhe | O campo da situação troca disponível por emprestado; o código e o lugar de guardar não se mexem. | Helena `apresentar` | código e lugar | confirmar o aquecimento |
-| 9 | “E se alguém trocasse o código do binóculo por engano,” | comparação | A pilha de fichas ao lado do binóculo, com um ponto de interrogação em cima da pilha; nenhuma ficha muda. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar a identidade |
+| 9 | “E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele?” | comparação | A pilha de fichas ao lado do binóculo, com um ponto de interrogação em cima da pilha; nenhuma ficha muda. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar a identidade |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da reserva em grade, com as letras e os números e nenhum ponto marcado. | Helena `apresentar` | mapa | passar a vez |
 
 **Voz do Dedé:** “Vou levar o binóculo para ver as garças!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

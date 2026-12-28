@@ -129,6 +129,23 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `@sistemazero/core/multiplayer/reactions`): seis prontas, uma a cada 2 s por PESSOA (o mapa
   `#lastReaction` sobrevive à troca de conexão), repassadas a todos com o lugar; não passam pelo
   kernel nem pelo diário. Rotas novas também em `ROOMS_HTTP_ROUTES` (o roteador do Colyseus).
+- **A sala do jogo de outro autor e o adulto de outra família (MP-45/MP-46, 28/12/2026, migrations
+  0032 e 0033).** A origem `publication` também abre para quem NÃO é o autor, no mesmo público, desde
+  que o post esteja visível no Mural (`PublicationOriginSource`; o vínculo continua sendo o do autor:
+  crédito, as três salas DELE e a reconferência da publicação, que fecha a sala com
+  `publication-withdrawn` → desfecho `withdrawn` no Core). `rooms.opener_account_id` +
+  `opener_profile_id` guardam quem abriu (da sessão; os dois nulos quando o próprio autor abriu;
+  `rooms_opener_shape` e a guarda imutável da 0033). A `MembersHostingPolicy` pergunta o `host` pela
+  identidade de QUEM ABRE (a regra do editor, a chave "Abrir salas de jogo" e o tempo do dia dela);
+  o lugar dela entra como o do autor (`HostOrTeamSeats`, `SeatPolicyRoom.opener`) e é reconferido
+  pelo direito de hospedar dela (`RoomRightsService.recheckSeat` → `authorizeContinuation` com
+  `opener`). A família da sala passa a ser a de quem abriu (`roomFamilyAccountOf`). O `roster` da
+  sala de outro autor traz `credit` (o apelido público do autor; `null` sem apelido). O ADULTO de
+  outra família pede pelo convite na própria sessão regular (`assertAdultMayAsk`): na sala de criança,
+  só o responsável (`PlayPeople.isGuardian`) de uma criança com pedido aprovado ou lugar na sala;
+  sem isso, `other_family_adult` como antes. O pedido nasce `pending` (espera quem abriu) com
+  `guardian_via = 'guardian'` dele mesmo e o rótulo é só o primeiro nome (`actorFirstName`; sem nome,
+  `public_nickname_required`). Provas: `tests/db/mp45-46-adulto-e-outro-autor.test.ts`.
 - **Supervisão do responsável (MP-47, `application/supervision/guardian-rooms.service.ts`).** As
   rotas `/v1/guardian/children/:id/rooms[/:roomId/close|remove]` moram em
   `interfaces/http/supervision-api.ts` (montada antes do `createHttpApi`) e entram no roteador do

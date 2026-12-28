@@ -256,7 +256,7 @@ export function AulasAoLado({
         aria-hidden={!aberta || undefined}
         inert={!aberta}
         className={cn(
-          'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
+          'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
           aberta ? 'translate-x-0' : 'pointer-events-none translate-x-full',
         )}
       >

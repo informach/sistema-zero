@@ -253,6 +253,17 @@ describe('Do meu jeito', () => {
     await waitFor(() => expect(pedidos.length).toBe(1))
     expect(pedidos[0]?.corpo).toEqual({ platform: { version: 1, helpExampleFirst: true } })
   })
+  test('os cartões seguem a proposta e marcam a cor padrão sem salvar uma preferência', () => {
+    const pedidos = ouvirGravacoes()
+    const view = montar('arquiteto', <DoMeuJeito viewerId="ana" paleta={null} />)
+    const grupo = view.getByRole('radiogroup')
+    const ordem = within(grupo)
+      .getAllByRole('radio')
+      .map((item) => item.closest('label')?.textContent)
+    expect(ordem).toEqual(['Azul', 'Roxo', 'Verde', 'Rosa', 'Laranja', 'Turquesa'])
+    expect(within(grupo).getByRole('radio', { name: 'Azul', checked: true })).toBeTruthy()
+    expect(pedidos).toHaveLength(0)
+  })
   test('as cores são rádios com o nome; na Faísca, só a bola de cada cor', () => {
     ouvirGravacoes()
     for (const [faixa, Tela] of [

@@ -275,7 +275,11 @@
     .kz-dt-phrase.kz-dt-long {
       font-size: min(3.8cqw, 2.8rem);
     }
-    .kz-dt-phrase span {
+    .kz-dt-word {
+      display: flex;
+      gap: inherit;
+    }
+    .kz-dt-word > span {
       min-width: 0.33em;
       text-align: center;
     }
@@ -1054,6 +1058,285 @@
       }
     }
 
+    @container treino (max-width: 345px) {
+      .kz-dt-mobileNav button svg,
+      .kz-dt-subbtn > span,
+      .kz-dt-choices .kz-ladrilho,
+      .kz-dt-results .kz-ladrilho {
+        display: none;
+      }
+      .kz-dt-mobileNav button {
+        font-size: 0.83rem;
+        padding-inline: 7px;
+      }
+      .kz-dt-top .kz-dt-stats {
+        gap: 10px;
+      }
+      .kz-dt-top .kz-dt-stats svg {
+        display: none;
+      }
+      .kz-dt-choices button,
+      .kz-dt-results > div {
+        overflow-wrap: anywhere;
+      }
+    }
+    /* Em notebooks baixos a linha das mãos precisa caber junto do teclado. */
+    @container treino (min-width: 611px) and (max-height: 490px) {
+      .kz-dt-train {
+        --keyH: clamp(25px, 6.6cqh, 32px);
+        gap: 8px;
+        padding-block: 6px 8px;
+      }
+      .kz-dt-keyboard {
+        --g: 3px;
+        padding-block: 4px 7px;
+      }
+      .kz-dt-scene {
+        height: clamp(70px, 19cqh, 91px);
+        padding-bottom: 4px;
+      }
+      .kz-dt-phrase,
+      .kz-dt-phrase.kz-dt-long {
+        margin-top: 2px;
+        font-size: min(4cqw, 6.4cqh);
+      }
+      .kz-dt-mission h1 {
+        font-size: 1.18rem;
+      }
+      .kz-dt-sub,
+      .kz-dt-prompt,
+      .kz-dt-guide {
+        font-size: 0.9rem;
+      }
+      .kz-dt-hand {
+        width: 10cqh;
+      }
+      .kz-dt-key {
+        font-size: 1.05rem;
+      }
+      .kz-dt-square,
+      .kz-dt-subbtn {
+        min-height: 36px;
+      }
+    }
+    @container treino (max-width: 610px) and (max-height: 510px) {
+      .kz-dt-keyboard {
+        padding-block: 3px 5px;
+        --g: 2px;
+      }
+      .kz-dt-bottom {
+        min-height: 0;
+      }
+
+      .kz-dt-top {
+        flex-wrap: nowrap;
+      }
+      .kz-dt-top .kz-dt-stats,
+      .kz-dt-hand,
+      .kz-dt-subbtn > span,
+      .kz-dt-tips i {
+        display: none;
+      }
+      .kz-dt-mission {
+        min-width: 0;
+      }
+      .kz-dt-mission h1 {
+        font-size: 0.95rem;
+      }
+      .kz-dt-sub {
+        font-size: 0.75rem;
+        display: block;
+      }
+      .kz-dt-sub b {
+        margin-inline: 3px;
+      }
+      .kz-dt-train {
+        gap: 7px;
+        padding-block: 5px 8px;
+      }
+      .kz-dt-bottom {
+        flex-wrap: nowrap;
+        gap: 4px;
+      }
+      .kz-dt-coach {
+        order: 0;
+        flex: 1;
+      }
+      .kz-dt-guide kbd {
+        font-size: 0.8rem;
+      }
+      .kz-dt-guide strong {
+        font-size: 0.76rem;
+      }
+      .kz-dt-square {
+        width: 32px;
+      }
+      .kz-dt-scene {
+        height: clamp(68px, 16cqh, 82px);
+      }
+      .kz-dt-prompt {
+        top: 0;
+      }
+      .kz-dt-phrase {
+        margin-top: 3px;
+      }
+      .kz-dt-phrase.kz-dt-long {
+        font-size: 5.35cqw;
+      }
+    }
+    /* No celular deitado, a frase fica à esquerda e as cinco fileiras à direita. */
+    @media (orientation: landscape) and (max-height: 500px) {
+      @container kz-janela (max-width: 800px) {
+        header nav {
+          display: flex;
+          gap: 2px;
+        }
+        header nav button {
+          padding-inline: 6px;
+          font-size: 0.85rem;
+          min-height: 32px;
+        }
+        .kz-programa__nome:has(nav) .kz-dt-title,
+        .kz-dt-mobileNav {
+          display: none;
+        }
+        .kz-dt-top .kz-dt-sub {
+          display: none;
+        }
+      }
+      @container treino (max-width: 630px) {
+        .kz-dt-train .kz-dt-top {
+          justify-content: center;
+        }
+        .kz-dt-top:has(.kz-dt-settings > :nth-child(3)) .kz-dt-mission {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .kz-dt-train .kz-dt-guide {
+          flex-direction: row;
+          align-items: center;
+        }
+        .kz-dt-top .kz-dt-mission h1 {
+          font-size: 0.76rem;
+          overflow-wrap: anywhere;
+        }
+      }
+      & > header {
+        padding-block: 1px;
+      }
+      .kz-dt-mobileNav {
+        padding: 0;
+      }
+      .kz-dt-mobileNav button {
+        min-height: 30px;
+      }
+      .kz-dt-train {
+        display: grid;
+        grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        align-items: center;
+        gap: 4px 12px;
+        padding: 4px 10px 7px;
+        --keyH: clamp(24px, calc(19cqh - 11px), 42px);
+      }
+      .kz-dt-top {
+        grid-column: 1;
+        gap: 4px;
+        flex-wrap: nowrap;
+      }
+      .kz-dt-top .kz-dt-stats,
+      .kz-dt-top .kz-ladrilho,
+      .kz-dt-hand,
+      .kz-dt-subbtn > span,
+      .kz-dt-tips i,
+      .kz-dt-zappy,
+      .kz-dt-garden,
+      .kz-dt-goalstar {
+        display: none;
+      }
+      .kz-dt-mission h1 {
+        font-size: 0.88rem;
+      }
+      .kz-dt-sub {
+        font-size: 0.72rem;
+        display: block;
+      }
+      .kz-dt-sub b {
+        margin-inline: 3px;
+      }
+      .kz-dt-settings {
+        padding: 0;
+        border: none;
+        gap: 3px;
+        margin: 0;
+      }
+      .kz-dt-square,
+      .kz-dt-subbtn {
+        min-height: 31px;
+        width: 32px;
+        padding: 0;
+      }
+      .kz-dt-scene {
+        grid-column: 1;
+        height: 100%;
+        min-height: 62px;
+        padding: 2px 2px 5px;
+      }
+      .kz-dt-prompt {
+        font-size: 0.78rem;
+        top: 0;
+        text-align: center;
+      }
+      .kz-dt-phrase,
+      .kz-dt-phrase.kz-dt-long {
+        font-size: 2.55cqw;
+        max-width: 100%;
+        row-gap: 3px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 3px 0 0;
+      }
+      .kz-dt-bottom {
+        grid-column: 1;
+        flex-wrap: nowrap;
+        gap: 3px;
+      }
+      .kz-dt-coach {
+        order: 0;
+        flex: 1;
+      }
+      .kz-dt-guide {
+        min-width: 0;
+        font-size: 0.75rem;
+      }
+      .kz-dt-guide kbd {
+        font-size: 0.78rem;
+        min-width: 0;
+      }
+      .kz-dt-keyboard {
+        grid-area: 1 / 2 / 4;
+        --g: 3px;
+        margin: 0;
+        padding: 4px 4px 7px;
+      }
+      .kz-dt-key {
+        font-size: 1rem;
+      }
+      .kz-dt-key.kz-dt-special,
+      .kz-dt-r4 .kz-dt-key {
+        font-size: 0.7rem;
+      }
+      dialog[open] {
+        gap: 8px;
+        padding: 12px;
+      }
+      dialog[open] img {
+        display: none;
+      }
+    }
     .kz-dt-train:focus {
       outline: none;
     }
@@ -1065,6 +1348,13 @@
         height: var(--fx-toque-g);
         font-size: var(--fx-secao);
       }
+    }
+  }
+  @media (max-height: 610px) {
+    .kz-computador[data-ampliado]:has(.kz-digitacao[data-em-uso="true"]:not([hidden])) {
+      min-height: 0;
+      padding: 3px;
+      --pc-borda: 4px;
     }
   }
   .kz-computador[data-band="faisca"] .kz-dt-phrase {

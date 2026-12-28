@@ -21,10 +21,23 @@ export type HostingDecision =
     }
   | { readonly allowed: false; readonly reason: MultiplayerErrorCode }
 
+/**
+ * MP-45 (28/12/2026): quem abriu a sala do jogo de OUTRO autor, a partir da publicação visível no
+ * Mural. O autor continua com o crédito (o vínculo da origem, as três salas dele); quem abriu
+ * responde pelo próprio direito de hospedar, reconferido no lugar dele.
+ */
+export interface RoomOpener {
+  readonly accountId: string
+  readonly profileId: string
+  readonly audience: 'kids' | 'adult'
+}
+
 export interface SeatPolicyRoom {
   readonly roomId: string
   readonly origin: RoomOrigin
   readonly hostProfileId: string
+  /** MP-45: quem abriu a sala do jogo de outro autor (`null`/ausente: o próprio autor abriu). */
+  readonly opener?: RoomOpener | null
   /** Multiplayer na escola: a turma da sala (`null` ou ausente na sala da família). */
   readonly school?: SchoolRoomScope | null
 }
@@ -78,6 +91,11 @@ export interface HostingPolicy {
       readonly scope: SchoolRoomScope
       readonly authorSession: SeatSession | null
     }
+    /**
+     * MP-45: o lugar de quem abriu a sala do jogo de outro autor pergunta pelo direito de hospedar
+     * DESSA pessoa (sem sessão viva), não pelo do autor.
+     */
+    readonly opener?: RoomOpener
   }): Promise<HostingDecision>
   authorizeSeat(input: {
     readonly actor: MultiplayerActor

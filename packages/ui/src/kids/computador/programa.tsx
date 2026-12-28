@@ -2,7 +2,14 @@
 
 import { clsx } from 'clsx'
 import { Copy, Ellipsis, Minus, Plus, Square, X } from 'lucide-react'
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import {
+  type KeyboardEventHandler,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import { Desenho } from '../icone'
 import { Ladrilho } from '../ladrilho'
 import { BotaoDeDesenho } from '../quadrado'
@@ -16,6 +23,8 @@ export function Programa({
   emUso = true,
   cheia = false,
   onUsar,
+  onTecla,
+  onSoltarTecla,
   onMinimizar,
   onAumentar,
   onFechar,
@@ -34,6 +43,8 @@ export function Programa({
   /** Na área inteira do computador. */
   cheia?: boolean
   onUsar?: () => void
+  onTecla?: KeyboardEventHandler<HTMLElement>
+  onSoltarTecla?: KeyboardEventHandler<HTMLElement>
   onMinimizar?: () => void
   onAumentar?: () => void
   onFechar?: () => void
@@ -68,6 +79,8 @@ export function Programa({
       data-estreita={estreita || undefined}
       hidden={escondida}
       aria-label={typeof titulo === 'string' ? titulo : programa.nome}
+      onKeyDownCapture={onTecla}
+      onKeyUpCapture={onSoltarTecla}
       onPointerDownCapture={onUsar}
       onFocusCapture={onUsar}
     >

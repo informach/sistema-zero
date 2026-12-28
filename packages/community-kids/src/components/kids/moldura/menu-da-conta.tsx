@@ -151,9 +151,17 @@ export function MenuDaConta({
             />
           }
           titulo={nome}
-          frase={(faixa === 'explorador' ? [faixaNome] : linhas).map((linha) =>
-            linha ? <p key={linha}>{linha}</p> : null,
-          )}
+          frase={
+            faixa === 'explorador' ? (
+              faixaNome && <p>{faixaNome}</p>
+            ) : linhas.length ? (
+              <span className="kz-menu__resumo">
+                {linhas[0]}
+                <br />
+                {linhas[1] ?? <span aria-hidden>&nbsp;</span>}
+              </span>
+            ) : null
+          }
           onFechar={fechar}
         >
           <ItemDoMenu

@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-const numero = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+/** O número como a criança o lê nas perguntas: com o sinal de menos de verdade. */
+const numero = (n: number, centavos = false) =>
+  n
+    .toLocaleString('pt-BR', {
+      minimumFractionDigits: centavos && !Number.isInteger(n) ? 2 : 0,
+      maximumFractionDigits: 2,
+    })
+    .replace('-', '−')
 
 /** As linhas do gráfico em números redondos: de 1, 2 ou 5 em 5, com no máximo cinco. */
 export function eixoRedondo(menor: number, maior: number): number[] {
@@ -55,6 +62,7 @@ export function BarrasDoPc({
   linha,
   maximo,
   unidade = '',
+  centavos = false,
 }: {
   titulo: string
   barras: readonly { nome: string; valor: number }[]
@@ -65,6 +73,8 @@ export function BarrasDoPc({
   /** Mantém a escala enquanto os valores mudam. */
   maximo?: number
   unidade?: string
+  /** Valores em reais: 665,5 sai "665,50". */
+  centavos?: boolean
 }) {
   const [caixa, W] = useLarguraDoDesenho(640)
   const H = 290
@@ -85,7 +95,7 @@ export function BarrasDoPc({
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`${titulo}: ${barras.map((b) => `${b.nome}, ${numero(b.valor)}${unidade}`).join('; ')}`}
+        aria-label={`${titulo}: ${barras.map((b) => `${b.nome}, ${numero(b.valor, centavos)}${unidade}`).join('; ')}`}
       >
         {eixoRedondo(menor, maior).map((v) => (
           <g key={v}>
@@ -110,7 +120,7 @@ export function BarrasDoPc({
                 rx={Math.min(10, largura / 4, altura / 2)}
               />
               <text x={x + largura / 2} y={b.valor < 0 ? alto + altura + 20 : alto - 8}>
-                {numero(b.valor)}
+                {numero(b.valor, centavos)}
                 {unidade}
               </text>
               {nomes.map((n, l) => (

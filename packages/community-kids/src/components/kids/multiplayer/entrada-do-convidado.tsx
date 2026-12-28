@@ -161,7 +161,7 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
           <button
             type="button"
             onClick={() => void sair()}
-            className="ml-3 min-h-11 rounded-xl border-2 border-white/40 px-3.5 font-extrabold text-white outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="ml-3 min-h-11 rounded-xl border-2 border-white/40 px-3.5 font-extrabold text-white outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Sair
           </button>

@@ -20,6 +20,8 @@ node packages/member-shell/playground/computador-medir.mjs 390x844     # procura
 
 `docs/aulas-interativas/<faixa>/simuladores/missoes/computacao.ts`, `matematica.ts` e `financas.ts`, que exportam `COMPUTACAO`, `MATEMATICA` e `FINANCAS`: três paradas, cada uma com três níveis de três rodadas. A do Construtor é o exemplo a seguir. Quando a missão se repete com outros dados, escreva uma função (`carrinhos`, `pix`, `votar`) e chame-a com os números.
 
+Do Inventor em diante, as formas que se repetem já estão em [moldes.ts](moldes.ts): `pesquisar`, `mandar`, `desenhar`, `apresentar` e `escrever` na Computação; `montar`, `testar`, `temperaturas`, `votacao` e `tabela` na Matemática; `carrinhos`, `pix`, `avancar`, `edicoes` e `momentos` na Educação financeira. O molde traz os passos e a conferência, com o nome real dos botões. A missão traz a história, os números, a pergunta e o recado de cada engano.
+
 ## Regras do texto
 
 - Frases curtas, com o nome que está no botão. Um passo, uma ação.
@@ -48,7 +50,7 @@ node packages/member-shell/playground/computador-medir.mjs 390x844     # procura
 | `desenho`, `escrever`, `slides`, `recado` | O que cada editor pede. |
 | `passos` | `[título até 40, programa ou '', fala, dica, feito]`. `feito` junta chaves com ` + `; `chave=valor` pede um valor. |
 | `faz` | O caminho que resolve, ação por ação: `'copiar mapa'`, `'colar pc'`. |
-| `confere` | `[chave, valor ou valores, dica, enganos]`. A primeira que falta dá o recado. |
+| `confere` | `[chave, valor ou valores, dica, enganos]`. A primeira que falta dá o recado. O valor `nao` pede que aquilo não tenha acontecido: `['em:senhas:nuvem', 'nao', '…']`. |
 | `perguntas` | `{texto, opcoes, certa, dica, enganos, conta}`. `dentro: true` = responde no próprio desenho, na loja ou na página (sem painel, as páginas do Navegador aparecem lado a lado, uma por resposta); `desenhos` = respostas por figura. |
 
 O passo de responder é `['Responder', '', '…', dica, 'respondeu']`. As respostas das perguntas entram sozinhas no fim de `faz`.
@@ -94,6 +96,10 @@ As chaves são as de `fatos`, em `packages/core/src/activity-games/explorador/si
 
 Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fez nele.
 
+Quando a missão pede um texto por partes (`escrever.lines`), abrir outro texto não troca o que a pessoa está escrevendo: ele aparece em uma ficha ao lado, só para ler. Os botões de citar fonte só aparecem quando algum passo pede (`citar`, `fontes` ou `independentes`).
+
+No `carrinhos`, a porcentagem conta sempre sobre a primeira linha. Para um desconto em cima do outro, escreva o segundo em reais.
+
 ### Painéis
 
 `canteiro` (plantar ou medir), `clima` (figuras, semana ou faixas), `votos` (figuras ou barras), `compra`, `lojas`, `carrinhos`, `cofre`, `notas`, `pix`, `faltam`, `semanas`, `periodos`, `jornal`, `momentos`, `tabela` e `historia`. Os campos e os limites estão em `packages/core/src/activity-games/explorador/simulador/contrato.ts`.
@@ -105,11 +111,13 @@ Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fe
 | Faísca | Um programa por vez, tudo por figura e voz | `palavras` com figura, respostas com `desenhos`, `dentro` quando a resposta é no desenho |
 | Explorador | Um programa por vez, dois comandos | `palavras` e `nomes` prontos, `recado.notes` prontas, `escrever.blocks`, `slides.choices` |
 | Construtor | Mesa com janelas, pastas e lixeira | Passos à vista, dica por passo |
-| Inventor | O mesmo, com detalhes do arquivo | `info` e `mark` quando a decisão depende deles |
+| Inventor | O mesmo, com detalhes do arquivo e o Diário no pé da tela | `info` e `mark` quando a decisão depende deles |
 | Arquiteto | Lista com colunas e teclas à vista | `info` com tamanho e data; pedido com critério |
 | Visionário | Versões, quem mudou e tamanho | `versions`, fontes com `facts`, dados para interpretar |
-| Realizador | O mesmo, com situações do dia a dia | Pedido direto, com o prazo e o motivo |
+| Realizador | O mesmo, com situações do dia a dia. O Diário só aparece na Matemática e na Educação financeira | Pedido direto, com o prazo e o motivo |
 
 ## Publicar
+
+Cada parada vira uma atividade com o título `Laboratório <número> · <nome>`. O número é o lugar dela na ilha: o acervo chega sem ordem, e o mapa arruma as três por ele. A criança só lê o nome. Mudou o texto ou a regra de uma missão já publicada? Suba `VERSAO_DO_CONTEUDO` em [bibliotecas.ts](bibliotecas.ts).
 
 O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Confira a prévia de cada missão alterada. O Admin compara o conteúdo mesmo com a mesma versão. Preserve a chave para manter o progresso e publique apenas as revisões esperadas.

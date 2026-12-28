@@ -27,12 +27,20 @@ import {
 import { schoolRoomAdmits } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { actorDisplayLabel, type MultiplayerActor, type SeatSession } from '../../domain/actor'
+import {
+  actorDisplayLabel,
+  actorFirstName,
+  type MultiplayerActor,
+  type SeatSession,
+} from '../../domain/actor'
 import type { HostingPolicy, SeatParticipant } from '../../domain/ports/hosting-policy.port'
 import { type PlayPeople, PlayPeopleUnavailable } from '../../domain/ports/play-people.port'
 import { SchoolPlayUnavailable } from '../../domain/ports/school-play.port'
 import { RoomRefusal } from '../../domain/room-refusal'
-import { roomSchoolOf } from '../../infrastructure/persistence/drizzle/room-origin'
+import {
+  roomFamilyAccountOf,
+  roomSchoolOf,
+} from '../../infrastructure/persistence/drizzle/room-origin'
 import {
   admissionRequests,
   reports,
@@ -55,6 +63,8 @@ import { correlationId } from '../observability/request-context'
 const TEAM = new Set<string>(TEAM_ROLES)
 const MAX_OPEN_REPORTS_PER_ROOM = 3
 const MAX_REPORTS_PER_DAY = 10
+/** MP-45: quantas crianças da sala são conferidas como "do responsável" de quem pede (Members). */
+const MAX_GUARDIAN_PROBES = 6
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex')
 const uuid = z.uuid()
 const refuse = (
@@ -109,6 +119,11 @@ export interface RoomRosterView {
     readonly host: boolean
     readonly you: boolean
   }[]
+  /**
+   * MP-45: só na sala do jogo de outro autor, o crédito do jogo: o apelido público do autor
+   * (`null` = sem apelido; a tela diz que o jogo é de outra pessoa do Mural).
+   */
+  readonly credit?: string | null
 }
 
 export class InvitationService {
@@ -195,21 +210,28 @@ export class InvitationService {
     // 5.4: o convidado gratuito pede SEMPRE como criança de outra família (espera o responsável que
     // o criou, ou o vínculo de confiança), mesmo quando esse responsável é da família da sala.
     const guest = actor.session?.kind === 'guest'
-    const sameFamily = !guest && actor.accountId.toLowerCase() === found.room.authorAccountId
+    // A família da sala: a de quem abriu o jogo de outro autor (MP-45), ou a do autor.
+    const sameFamily = !guest && actor.accountId.toLowerCase() === roomFamilyAccountOf(found.room)
     const kids = actor.edge?.['x-auth-kids-context'] === 'student'
-    // 5.3b: de outra conta, só a criança na sessão dela de estudante ou o convidado. O adulto não
-    // pede: convidado adulto não existe (os convidados da 5.4 são perfis com responsável).
-    if (!sameFamily && !kids && !guest) return refuse('SPACE_FORBIDDEN', 'other_family_adult')
+    // 5.3b: de outra conta, a criança na sessão dela de estudante ou o convidado. MP-45/MP-46
+    // (28/12/2026): o adulto de outra família também pede, na própria sessão regular da conta
+    // adulta, e espera quem abriu a sala. Na sala de criança, só o responsável de alguém que já tem
+    // lugar aprovado nela (o convite encaminhado não leva adulto desconhecido para perto de
+    // crianças de outra família).
+    const adultOutsider = !sameFamily && !kids && !guest
+    if (adultOutsider) await this.assertAdultMayAsk(actor, found.room)
     const now = this.deps.clock()
     const decision = await this.deps.policy.authorizeParticipation({ actor, now })
     if (!decision.allowed) return refuse(decision.reason)
     // Quem hospeda vê de outra família só o apelido público (do convidado, o apelido montado e
-    // assinado no token); sem ele, o pedido não nasce.
+    // assinado no token; do adulto, o primeiro nome); sem ele, o pedido não nasce.
     const label = guest
       ? guestLabelOf(actor)
       : sameFamily
         ? actorDisplayLabel(actor)
-        : await this.publicNickname(profileId)
+        : adultOutsider
+          ? actorFirstName(actor)
+          : await this.publicNickname(profileId)
     if (label === null) return refuse('SPACE_FORBIDDEN', 'public_nickname_required')
     return this.inRoom(found.room.id, async (context, room) => {
       const at = this.deps.clock()
@@ -262,7 +284,7 @@ export class InvitationService {
       // responsável. A trava da criança serializa com o "desfazer" (que devolve à espera os pedidos
       // que o vínculo pulou).
       let link: { id: string } | undefined
-      if (!sameFamily) {
+      if (!sameFamily && !adultOutsider) {
         await context.db.execute(trustLock(profileId))
         ;[link] = await context.db
           .select({ id: trustedPlayLinks.id })
@@ -279,7 +301,7 @@ export class InvitationService {
       // Revisão da 5.3b: duas filas de no máximo oito, a de quem hospeda (`pending`) e a da espera
       // dos responsáveis (`guardian_pending`, que quem hospeda não vê nem recusa): pedidos de outras
       // famílias esperando não travam os pedidos que quem hospeda pode decidir.
-      const queue = sameFamily || link ? 'pending' : 'guardian_pending'
+      const queue = sameFamily || link || adultOutsider ? 'pending' : 'guardian_pending'
       if (waiting.filter((row) => row.status === queue).length >= MAX_PENDING_ADMISSIONS_PER_ROOM)
         return refuse('RATE_LIMITED')
       const [created] = await context.db
@@ -289,7 +311,7 @@ export class InvitationService {
           roomId: room.id,
           profileId,
           invitationId: invitation.id,
-          status: sameFamily || link ? 'pending' : 'guardian_pending',
+          status: sameFamily || link || adultOutsider ? 'pending' : 'guardian_pending',
           displayLabel: label,
           participantAccountId: actor.accountId.toLowerCase(),
           participantAudience: guest
@@ -299,7 +321,17 @@ export class InvitationService {
               : 'adult',
           participantTeam: TEAM.has(actor.role),
           hostProfileId: room.hostProfileId,
-          guardianVia: sameFamily ? 'same_family' : link ? 'trusted_link' : null,
+          // O adulto de outra família responde por si: a espera do responsável é dele mesmo.
+          guardianVia: sameFamily
+            ? 'same_family'
+            : link
+              ? 'trusted_link'
+              : adultOutsider
+                ? 'guardian'
+                : null,
+          ...(adultOutsider
+            ? { guardianAccountId: actor.accountId.toLowerCase(), guardianDecidedAt: at }
+            : {}),
           trustedLinkId: link?.id ?? null,
           createdAt: at,
           expiresAt: new Date(at.getTime() + ADMISSION_REQUEST_TTL_MS),
@@ -570,7 +602,9 @@ export class InvitationService {
         }),
       }
     const family =
-      actor.session?.kind !== 'guest' && actor.accountId.toLowerCase() === room.authorAccountId
+      actor.session?.kind !== 'guest' && actor.accountId.toLowerCase() === roomFamilyAccountOf(room)
+    // Quem abriu a sala: o autor ou, no jogo de outro autor (MP-45), quem abriu (o rótulo guardado).
+    const opener = room.openerProfileId ?? room.authorProfileId
     const others = present.filter((row) => row.profileId !== self)
     // Quem é de fora vê a família da sala só pelo apelido público.
     const needNicknames = family
@@ -587,14 +621,78 @@ export class InvitationService {
         if (!you) {
           if (family)
             label =
-              row.profileId === room.authorProfileId
+              row.profileId === opener
                 ? (room.hostLabel ?? entry?.label ?? null)
                 : (entry?.label ?? null)
           else label = entry?.outsider ? entry.label : (nicknames.get(row.profileId) ?? null)
         }
         return { slot: row.slot, label, host: row.profileId === room.hostProfileId, you }
       }),
+      // MP-45: na sala do jogo de outro autor, o crédito do jogo (o apelido público do autor; sem
+      // apelido, a tela diz só que o jogo é de outra pessoa do Mural).
+      ...(room.openerProfileId === null ? {} : { credit: await this.creditOf(room) }),
     }
+  }
+
+  /** O apelido público do autor do jogo, para o crédito (indisponível nunca derruba a lista). */
+  private async creditOf(room: { authorProfileId: string }): Promise<string | null> {
+    try {
+      return await this.publicNickname(room.authorProfileId)
+    } catch {
+      return null
+    }
+  }
+
+  /**
+   * MP-45/MP-46: o adulto de outra família pede só na sessão regular da própria conta adulta
+   * (perfil dentro da conta, suporte e computador não). Na sala de criança, só o responsável de uma
+   * criança que já tem pedido aprovado ou lugar nesta sala; sem isso, o mesmo "adulto de outra
+   * família" de antes (nada da sala é revelado).
+   */
+  private async assertAdultMayAsk(
+    actor: MultiplayerActor,
+    room: typeof rooms.$inferSelect,
+  ): Promise<void> {
+    if (
+      actor.delegatedSession ||
+      actor.session?.kind !== 'regular' ||
+      actor.subjectId.toLowerCase() !== actor.accountId.toLowerCase()
+    )
+      return refuse('SPACE_FORBIDDEN', 'other_family_adult')
+    if (room.audience !== 'kids') return
+    if (!this.deps.people) return refuse('SERVICE_UNAVAILABLE')
+    const approved = await this.deps.db
+      .select({ profileId: admissionRequests.profileId })
+      .from(admissionRequests)
+      .where(
+        and(
+          eq(admissionRequests.roomId, room.id),
+          eq(admissionRequests.status, 'approved'),
+          eq(admissionRequests.participantAudience, 'kids'),
+        ),
+      )
+      .limit(MAX_GUARDIAN_PROBES)
+    const children = [
+      ...new Set([
+        room.hostProfileId,
+        room.openerProfileId ?? room.authorProfileId,
+        ...approved.map((row) => row.profileId),
+      ]),
+    ].slice(0, MAX_GUARDIAN_PROBES)
+    for (const profileId of children) {
+      let guardian: boolean
+      try {
+        guardian = await this.deps.people.isGuardian({
+          accountId: actor.accountId.toLowerCase(),
+          profileId: profileId.toLowerCase(),
+        })
+      } catch (error) {
+        if (error instanceof PlayPeopleUnavailable) return refuse('SERVICE_UNAVAILABLE')
+        throw error
+      }
+      if (guardian) return
+    }
+    return refuse('SPACE_FORBIDDEN', 'other_family_adult')
   }
 
   /** Os pedidos esperando, só para quem hospeda. */

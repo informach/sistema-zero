@@ -22,13 +22,15 @@ export function catalog(): Entry[] {
   const map = new Map()
   const entries: Entry[] = []
   const file =
-    process.env.EDISVG_SOMENTE_EXPLORADOR === '1'
-      ? 'catalogo-explorador.json'
-      : process.env.EDISVG_SOMENTE_FAISCA === '1'
-        ? 'catalogo-faisca.json'
-        : process.env.EDISVG_CURSO_PAIS
-          ? 'catalogo-pais-' + clipId.parse(process.env.EDISVG_CURSO_PAIS) + '.json'
-          : 'catalogo.json'
+    process.env.EDISVG_SOMENTE_CONSTRUTOR === '1'
+      ? 'catalogo-construtor.json'
+      : process.env.EDISVG_SOMENTE_EXPLORADOR === '1'
+        ? 'catalogo-explorador.json'
+        : process.env.EDISVG_SOMENTE_FAISCA === '1'
+          ? 'catalogo-faisca.json'
+          : process.env.EDISVG_CURSO_PAIS
+            ? 'catalogo-pais-' + clipId.parse(process.env.EDISVG_CURSO_PAIS) + '.json'
+            : 'catalogo.json'
   for (const raw of JSON.parse(read(join(work, file)))) {
     const [curso, clip] = raw.id.split('/').map((s: string) => clipId.parse(s))
     if (raw.id !== curso + '/' + clip || sha(raw.texto) !== raw.hash)

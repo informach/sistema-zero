@@ -120,3 +120,19 @@ test('link avulso antecipa apenas a arte do catálogo completo de Computação a
     faixa: 'faisca',
   })
 })
+
+test('as missões do computador seguem o número do título, em qualquer ordem que o acervo venha', () => {
+  const veio = [
+    'Laboratório 3 · Dois cartazes',
+    'O mapa sem enfeites',
+    'Laboratório 1 · Onde está meu desenho?',
+    'Laboratório 2 · Procure no mural',
+  ].map((title) => ({ title }))
+  const { paradas, laboratorios } = separarLaboratorios(veio)
+  expect(paradas.map((p) => p.title)).toEqual(['O mapa sem enfeites'])
+  expect(laboratorios.map((l) => l.nome)).toEqual([
+    'Onde está meu desenho?',
+    'Procure no mural',
+    'Dois cartazes',
+  ])
+})

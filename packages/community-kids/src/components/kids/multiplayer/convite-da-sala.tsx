@@ -54,10 +54,16 @@ type Fase =
 
 export function ConviteDaSala({
   convidado = false,
+  familiaOrigem = null,
   buscar = sessionFetch as Buscar,
 }: {
   /** A sessão de convidado deste aparelho (as rotas e a sala dele). */
   convidado?: boolean
+  /**
+   * MP-45/MP-46: a origem do app Família, para o adulto que recebeu o link seguir para o convite de
+   * lá (`/sala#<código>`), com a conta dele. Sem ela, o caminho não aparece.
+   */
+  familiaOrigem?: string | null
   buscar?: Buscar
 }) {
   const router = useRouter()
@@ -181,6 +187,18 @@ export function ConviteDaSala({
                 Entrar como convidado
               </Botao>
             </Botoes>
+            {familiaOrigem && codigo ? (
+              <Apoio>
+                É adulto?{' '}
+                <a
+                  href={`${familiaOrigem}/sala#${encodeURIComponent(codigo)}`}
+                  className="inline-flex min-h-11 items-center font-extrabold underline underline-offset-4 outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  data-convite-adulto=""
+                >
+                  Entrar pelo Sistema Zero Família
+                </a>
+              </Apoio>
+            ) : null}
           </>
         ) : (
           <Botoes>

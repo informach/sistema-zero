@@ -134,7 +134,7 @@
                           "title": "Testar 6 por 2",
                           "app": "Laboratório",
                           "say": "Faça um canteiro de 6 por 2 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:6x2"
@@ -261,7 +261,7 @@
                           "title": "Testar 5 por 3",
                           "app": "Laboratório",
                           "say": "Faça um canteiro de 5 por 3 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:5x3"

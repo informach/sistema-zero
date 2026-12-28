@@ -1,0 +1,345 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1673,
+      "y": 299,
+      "escala": 0.98
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-03-1-0",
+      "id": "mata-03-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "põe uma cadeira, mais uma, mais uma, mais uma,"
+    },
+    {
+      "arte": "mata-03-1-1",
+      "id": "mata-03-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "põe uma cadeira, mais uma, mais uma, mais uma,",
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-03-1-2",
+      "id": "mata-03-1-2",
+      "x": 621,
+      "y": 287,
+      "escala": 1,
+      "de": {
+        "fala": "põe uma cadeira, mais uma, mais uma, mais uma,",
+        "offset": 0.0
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-3",
+      "id": "mata-03-1-3",
+      "x": 801,
+      "y": 287,
+      "escala": 1,
+      "de": {
+        "fala": "põe uma cadeira, mais uma, mais uma, mais uma,",
+        "offset": 0.65
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-4",
+      "id": "mata-03-1-4",
+      "x": 981,
+      "y": 287,
+      "escala": 1,
+      "de": {
+        "fala": "põe uma cadeira, mais uma, mais uma, mais uma,",
+        "offset": 1.3
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-5",
+      "id": "mata-03-1-5",
+      "x": 1161,
+      "y": 287,
+      "escala": 1,
+      "de": {
+        "fala": "põe uma cadeira, mais uma, mais uma, mais uma,",
+        "offset": 1.9500000000000002
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-6",
+      "id": "mata-03-1-6",
+      "x": 621,
+      "y": 451,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 0.0
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-7",
+      "id": "mata-03-1-7",
+      "x": 801,
+      "y": 451,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 0.42
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-8",
+      "id": "mata-03-1-8",
+      "x": 981,
+      "y": 451,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 0.84
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-9",
+      "id": "mata-03-1-9",
+      "x": 1161,
+      "y": 451,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 1.26
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-10",
+      "id": "mata-03-1-10",
+      "x": 621,
+      "y": 615,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 1.77
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-11",
+      "id": "mata-03-1-11",
+      "x": 801,
+      "y": 615,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 2.19
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-12",
+      "id": "mata-03-1-12",
+      "x": 981,
+      "y": 615,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 2.61
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-13",
+      "id": "mata-03-1-13",
+      "x": 1161,
+      "y": 615,
+      "escala": 1,
+      "de": {
+        "fala": "Depois volta para o começo, uma fileira atrás,",
+        "offset": 3.0300000000000002
+      },
+      "ate": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "crescer"
+    },
+    {
+      "arte": "mata-03-1-14",
+      "id": "mata-03-1-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a de dentro põe as cadeiras de uma fileira,",
+      "ate": "e a de fora começa uma fileira nova."
+    },
+    {
+      "arte": "mata-03-1-15",
+      "id": "mata-03-1-15",
+      "x": 500,
+      "y": 353,
+      "escala": 1,
+      "de": "e a de fora começa uma fileira nova.",
+      "ate": "Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma?",
+      "mover": [
+        {
+          "em": {
+            "fala": "e a de fora começa uma fileira nova.",
+            "offset": 0.3
+          },
+          "x": 500,
+          "y": 562,
+          "duracao": 0.8,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "mata-03-1-16",
+      "id": "mata-03-1-16",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Três fileiras de quatro cadeiras:",
+        "offset": 0.24
+      },
+      "ate": "se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho?"
+    },
+    {
+      "arte": "mata-03-1-17",
+      "id": "mata-03-1-17",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Ainda são doze! O que muda é o desenho das fileiras.",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-03-1-1",
+      "plano": "detalhe",
+      "zoom": 1.54,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a de dentro põe as cadeiras de uma fileira,",
+      "ate": "Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma?",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "põe uma cadeira, mais uma, mais uma, mais uma,",
+      "pose": "apresentar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho?",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Fileiras de cadeiras",
+      "ilustracao": "mata-03-1-0"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}
