@@ -36,6 +36,7 @@
 /* O design system no código: a régua das 7 faixas (`--fx-*`, em `[data-band]`) e as peças `kz-*`. */
 @import "@sistemazero/ui/kids/regua.css";
 @import "@sistemazero/ui/kids/pecas.css";
+@import "@sistemazero/ui/kids/computador.css";
 @import "./moldura.css";
 @import "./entrada.css";
 @import "./faisca.css";

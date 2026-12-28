@@ -1,0 +1,3 @@
+/* O computador das atividades: a moldura e as janelas primeiro, os programas depois. */
+@import "./moldura.css";
+@import "./programas.css";

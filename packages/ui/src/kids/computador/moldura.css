@@ -1,0 +1,1544 @@
+/*
+ * O computador das atividades (28/12/2026). As mesmas peças nas sete faixas: o que muda está nas
+ * variáveis de `.kz-computador`, pela faixa que ele carrega em `data-band`.
+ */
+@layer components {
+  .kz-computador {
+    --pc-borda: 18px;
+    --pc-canto: 34px;
+    --pc-figura: 7.375rem;
+    --pc-figura-larg: 11.875rem;
+    --pc-programa: 9.375rem;
+    --pc-vao-da-mesa: 3.375rem;
+    --pc-comando: max(2.75rem, calc(var(--fx-toque) * 0.86));
+    --pc-numero: 2.5rem;
+    /* A altura que sobra dentro da janela numa tela de computador: a malha e o slide cabem nela. */
+    --pc-alto: calc(100dvh - 28rem);
+    container: kz-pc / inline-size;
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 26rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+  }
+  .kz-computador[data-band="explorador"] {
+    --pc-borda: 14px;
+    --pc-canto: 28px;
+    --pc-figura: 5.875rem;
+    --pc-figura-larg: 9.125rem;
+    --pc-programa: 7rem;
+    --pc-vao-da-mesa: 2.75rem;
+    --pc-numero: 2.125rem;
+  }
+  .kz-computador[data-band="construtor"] {
+    --pc-borda: 10px;
+    --pc-canto: 22px;
+    --pc-figura: 5.25rem;
+    --pc-figura-larg: 8.875rem;
+    --pc-programa: 5.75rem;
+    --pc-vao-da-mesa: 2.125rem;
+    --pc-numero: 1.75rem;
+  }
+  .kz-computador[data-band="inventor"] {
+    --pc-borda: 8px;
+    --pc-canto: 18px;
+    --pc-figura: 4.5rem;
+    --pc-figura-larg: 7.875rem;
+    --pc-programa: 5.125rem;
+    --pc-vao-da-mesa: 2.125rem;
+    --pc-numero: 1.75rem;
+  }
+  .kz-computador[data-band="arquiteto"] {
+    --pc-borda: 0px;
+    --pc-canto: 14px;
+    --pc-figura: 3.5rem;
+    --pc-figura-larg: 7.25rem;
+    --pc-programa: 4.5rem;
+    --pc-vao-da-mesa: 1.625rem;
+    --pc-numero: 1.625rem;
+  }
+  .kz-computador:is([data-band="visionario"], [data-band="realizador"]) {
+    --pc-borda: 0px;
+    --pc-canto: 12px;
+    --pc-figura: 3.25rem;
+    --pc-figura-larg: 7.25rem;
+    --pc-programa: 4.125rem;
+    --pc-vao-da-mesa: 1.625rem;
+    --pc-numero: 1.625rem;
+  }
+  .kz-computador__moldura {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: var(--pc-borda);
+    border-radius: var(--pc-canto);
+    background: #26324c;
+    box-shadow: 0 5px 0 var(--kz-noite);
+  }
+  .kz-computador:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    > .kz-computador__moldura {
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 var(--fx-relevo) 0 2px var(--sz-card-step);
+  }
+  .kz-computador__tela {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: max(10px, calc(var(--pc-canto) - var(--pc-borda)));
+    background: #e3ecfb;
+  }
+  .kz-computador__parede {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .kz-computador__area {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-height: 0;
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  /* O pé do computador, onde ele ainda parece um objeto. */
+  .kz-computador__pe {
+    display: none;
+  }
+  .kz-computador:is([data-band="faisca"], [data-band="explorador"]):not([data-ampliado])
+    > .kz-computador__pe {
+    display: block;
+    width: 15.625rem;
+    height: 1.4375rem;
+    margin-inline: auto;
+    background:
+      linear-gradient(#26324c, #26324c) center bottom / 100% 0.5625rem no-repeat,
+      linear-gradient(#46536e, #46536e) center top / 8rem 0.875rem no-repeat;
+    border-radius: 0 0 9px 9px;
+  }
+  .kz-computador[data-ampliado] {
+    --pc-alto: calc(100dvh - 17rem);
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    width: 100dvw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0.625rem;
+    gap: 0.5rem;
+    background: var(--sz-ground);
+  }
+  .kz-computador__pedido {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+  }
+
+  /* A missão: os passos, o computador e as perguntas. */
+  .kz-missao-do-pc {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    width: 100%;
+    min-width: 0;
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+  }
+  .kz-computador > .kz-perguntas-do-pc {
+    margin-top: calc(var(--fx-vao) * 0.6);
+  }
+
+  /* Dentro da aula: a mesma ordem da tela dos jogos, e os botões no pé da aula. */
+  .kz-missao-na-aula {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+  }
+  .kz-missao-na-aula .kz-missao-do-pc {
+    min-height: max(25rem, calc(100dvh - 24rem));
+  }
+  .kz-pe-da-missao > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-pe-da-missao[data-solto] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  /* No pé da aula: Anterior, os comandos da missão, a ajuda e, no fim, o Conferir. */
+  .sz-lesson-nav-inner > .kz-pe-da-missao {
+    display: contents;
+  }
+  .kz-pe-da-missao > .kz-botao {
+    order: 3;
+  }
+  .sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
+    & > .kz-pe-da-missao > div {
+      order: 1;
+      margin-inline-end: auto;
+    }
+    & > div:not(.kz-pe-da-missao):has(.sz-lesson-nav-next) {
+      order: 2;
+      margin-inline: 0;
+    }
+    & :is(.sz-lesson-nav-next:disabled, .kz-falta, .kz-apoio) {
+      display: none;
+    }
+  }
+  @media (width < 40rem) {
+    .sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .kz-pe-da-missao > .kz-botao {
+      flex: 1 1 100%;
+    }
+  }
+
+  /* No palco dos jogos não há cartão branco em volta: o computador é o palco. */
+  .kz-palco:has(.kz-missao-do-pc) {
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-palco__frente > :has(> .kz-missao-do-pc) {
+    display: flex;
+    flex: 1;
+  }
+
+  /* ── A barra de baixo ── */
+  .kz-barra-do-pc {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 5px 10px;
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  .kz-barra-do-pc button {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 2.75rem;
+    min-height: max(2.75rem, calc(var(--fx-toque) * 0.82));
+    padding: 0 0.8em 0 0.4em;
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .kz-barra-do-pc > button:first-child {
+    padding-inline: 0.8em;
+  }
+  .kz-barra-do-pc :is(button, .kz-barra-do-pc__rede) > svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    flex: none;
+  }
+  .kz-barra-do-pc button > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.82);
+  }
+  .kz-barra-do-pc button:is([aria-current="true"], [aria-expanded="true"]) {
+    background: var(--kz-acao-suave);
+    box-shadow: inset 0 -4px 0 var(--sz-action);
+  }
+  .kz-barra-do-pc > i {
+    width: 2px;
+    height: 1.75rem;
+    flex: none;
+    background: var(--sz-line);
+  }
+  .kz-barra-do-pc__fim {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin-inline-start: auto;
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .kz-barra-do-pc__fim > button {
+    justify-content: center;
+    padding: 0;
+  }
+  .kz-barra-do-pc__rede {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--kz-verde);
+    white-space: nowrap;
+  }
+  .kz-barra-do-pc__rede[data-ligada="false"] {
+    color: var(--kz-dias);
+  }
+
+  /* ── A mesa ── */
+  .kz-programas {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-content: safe center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.8) var(--pc-vao-da-mesa);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-programas button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+    min-width: calc(var(--pc-programa) + 1.5rem);
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .kz-programas button[data-destaque] > b {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 3px var(--sz-action),
+      0 2px 0 3px var(--sz-action-step);
+  }
+  .kz-programas .kz-ladrilho {
+    --kz-lado: var(--pc-programa);
+  }
+  .kz-programas b {
+    padding: 0.2em 0.8em;
+    border-radius: 99px;
+    background: var(--sz-card);
+    box-shadow: 0 2px 0 var(--sz-card-step);
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .kz-programas[data-quantos="7"],
+  .kz-programas[data-quantos="8"],
+  .kz-programas[data-quantos="9"],
+  .kz-programas[data-quantos="10"] {
+    --pc-programa: 4.25rem;
+    --pc-vao-da-mesa: 1.25rem;
+  }
+  .kz-computador:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-programas:not(.kz-programas--menu) {
+    flex-direction: column;
+    align-content: flex-start;
+    justify-content: flex-start;
+    gap: 0.875rem;
+  }
+  /* O menu Programas: uma folha por cima das janelas, saindo da barra. */
+  .kz-programas--menu {
+    --pc-programa: 3.5rem;
+    --pc-vao-da-mesa: 0.75rem;
+    position: absolute;
+    z-index: 30;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    max-width: min(32rem, calc(100% - 1rem));
+    max-height: calc(100% - 1rem);
+    justify-content: flex-start;
+    overflow: auto;
+    padding: 0.875rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 12px 32px rgb(15 26 51 / 0.24);
+  }
+  .kz-programas--menu b {
+    box-shadow: none;
+  }
+
+  /* ── A janela de um programa ── */
+  .kz-janelas {
+    position: relative;
+    display: flex;
+    flex: 1;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-height: 0;
+  }
+  .kz-programa {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 8px 20px rgb(15 26 51 / 0.16);
+  }
+  .kz-programa[data-em-uso="true"] {
+    box-shadow:
+      0 0 0 3px var(--kz-cor),
+      0 8px 20px rgb(15 26 51 / 0.16);
+  }
+  .kz-programa:focus {
+    outline: 0;
+  }
+  .kz-programa .kz-linha {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  /* Copiar e colar usa as duas janelas de Arquivos: as outras esperam. */
+  .kz-janelas:has(> .kz-programa--par) > .kz-programa:not(.kz-programa--par),
+  .kz-programa[hidden] {
+    display: none;
+  }
+  /* Soltas, uma por cima da outra: a de trás continua à vista. */
+  .kz-janelas[data-soltas] > .kz-programa:not([data-cheia]):not(:only-of-type) {
+    position: absolute;
+    inset-block: 0 2.875rem;
+    inset-inline-start: 0;
+    width: 62%;
+  }
+  .kz-janelas[data-soltas] > .kz-programa[data-lado="direita"]:not([data-cheia]) {
+    inset-block: 3.25rem 0;
+    inset-inline: auto 0;
+  }
+  .kz-janelas[data-soltas] > .kz-programa[data-em-uso="true"] {
+    z-index: 2;
+  }
+  .kz-janelas > .kz-programa[data-cheia] {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    width: auto;
+  }
+  .kz-programa > header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6em;
+    padding: 4px 4px 4px 12px;
+    background: #f4f7fc;
+  }
+  .kz-programa[data-em-uso="true"] > header {
+    background: color-mix(in oklab, var(--kz-cor) 13%, var(--sz-card));
+  }
+  .kz-programa > header[data-anda] {
+    cursor: grab;
+    touch-action: none;
+  }
+  .kz-programa > header > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.78);
+  }
+  .kz-programa__nome {
+    overflow: hidden;
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.6;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kz-programa__botoes {
+    display: flex;
+    flex: none;
+    min-height: 2.75rem;
+    margin-inline-start: auto;
+  }
+  .kz-programa__botoes > button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--sz-ink);
+    cursor: pointer;
+  }
+  .kz-programa__botoes svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .kz-programa__comandos {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 0 var(--sz-line);
+  }
+  .kz-programa__comandos > :last-child:not(:first-child, .kz-busca-do-pc) {
+    margin-inline-start: auto;
+  }
+  .kz-programa__dentro {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-height: 0;
+    overflow: auto;
+    padding: calc(var(--fx-vao) * 0.55);
+  }
+  .kz-programa__pe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px 12px;
+    padding-top: 12px;
+    border-top: 2px solid var(--sz-line);
+  }
+  .kz-programa__pe > .kz-campo {
+    flex: 1;
+    min-width: 11.875rem;
+  }
+  .kz-programa__pe .kz-campo__caixa {
+    min-height: var(--pc-comando);
+  }
+  .kz-programa__centro {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 1.2);
+  }
+
+  /* ── Os comandos ── */
+  .kz-comandos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kz-comando {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-width: 2.75rem;
+    min-height: var(--pc-comando);
+    padding: 0 0.8em;
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.85);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 3px 0 2px var(--sz-card-step);
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.95);
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-comando > svg {
+    width: 1.3em;
+    height: 1.3em;
+    flex: none;
+    color: var(--sz-action);
+  }
+  .kz-comando > kbd {
+    padding: 1px 6px;
+    border: 1.5px solid var(--sz-line);
+    border-radius: 7px;
+    color: var(--sz-ink-muted);
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.8125rem;
+  }
+  .kz-comando:is([aria-pressed="true"], [data-destaque], [aria-expanded="true"]) {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 3px var(--sz-action),
+      0 3px 0 3px var(--sz-action-step);
+  }
+  .kz-comando:active:not(:disabled) {
+    translate: 0 2px;
+  }
+  .kz-comando:disabled {
+    background: none;
+    box-shadow: none;
+    color: var(--sz-ink-muted);
+    cursor: default;
+  }
+  .kz-comando:disabled > svg {
+    color: inherit;
+  }
+  .kz-comandos__mais {
+    display: none;
+  }
+  .kz-na-mao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: var(--pc-comando);
+    padding: 4px 1em 4px 8px;
+    border-radius: 99px;
+    background: var(--kz-noite);
+    color: #fff;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    line-height: 1.15;
+  }
+  .kz-na-mao > span {
+    --pc-figura: 1.75rem;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: 99px;
+    background: #fff;
+  }
+
+  /* ── Os arquivos ── */
+  .kz-arquivo__figura {
+    display: block;
+    flex: none;
+    width: calc(var(--pc-figura) * 0.92);
+    height: var(--pc-figura);
+  }
+  .kz-arquivo__imagem {
+    display: block;
+    flex: none;
+    width: var(--pc-figura);
+    height: calc(var(--pc-figura) * 0.86);
+    overflow: hidden;
+    padding: calc(var(--pc-figura) * 0.07);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: inset 0 0 0 3px #b4c1d6;
+  }
+  .kz-arquivo__imagem > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .kz-arquivos {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+  }
+  .kz-arquivo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    width: var(--pc-figura-larg);
+    height: 100%;
+    padding: 0.6em 0.4em 0.5em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    font-size: calc(var(--fx-texto) * 0.94);
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-arquivo > b {
+    font-weight: 900;
+    overflow-wrap: anywhere;
+  }
+  .kz-arquivo__lugar {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    height: var(--pc-figura);
+  }
+  .kz-arquivo__nota {
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .kz-arquivo__marca {
+    position: absolute;
+    top: 0;
+    right: -0.75rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--sz-line);
+    color: var(--kz-azul);
+  }
+  .kz-arquivo__marca[data-marca="novo"] {
+    background: var(--kz-verde);
+    box-shadow: none;
+    color: #fff;
+  }
+  .kz-arquivo__marca > svg {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+  .kz-arquivo[data-novo-arquivo],
+  .kz-lista-de-arquivos tr[data-novo-arquivo] {
+    background: var(--kz-certo-suave);
+  }
+  .kz-arquivo[data-escolhido] {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action);
+  }
+  .kz-arquivo[data-revisar],
+  .kz-lista-de-arquivos tr[data-revisar] {
+    background: var(--kz-quase-suave);
+    box-shadow: 0 0 0 3px var(--kz-laranja);
+  }
+  .kz-lista-de-arquivos {
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .kz-lista-de-arquivos table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(var(--fx-texto) * 0.94);
+  }
+  .kz-lista-de-arquivos thead th {
+    padding: 4px 10px;
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    text-align: start;
+  }
+  .kz-lista-de-arquivos tbody tr {
+    border-top: 1.5px solid var(--sz-line);
+  }
+  .kz-lista-de-arquivos tr[data-escolhido] {
+    background: var(--kz-acao-suave);
+    box-shadow: inset 4px 0 0 var(--sz-action);
+  }
+  .kz-lista-de-arquivos tbody th {
+    padding: 0;
+    font-weight: inherit;
+    text-align: start;
+  }
+  .kz-lista-de-arquivos tbody button {
+    --pc-figura: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 3px 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-lista-de-arquivos tbody b {
+    font-weight: 900;
+  }
+  .kz-lista-de-arquivos tbody button > .lucide-check {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--kz-verde);
+  }
+  .kz-lista-de-arquivos td {
+    padding: 3px 10px;
+    color: var(--sz-ink-muted);
+    white-space: nowrap;
+  }
+  .kz-detalhes-do-arquivo {
+    --pc-figura: 2.75rem;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 14.25rem;
+    padding-inline-start: 14px;
+    border-inline-start: 2px solid var(--sz-line);
+  }
+  .kz-dados-do-pc,
+  .kz-detalhes-do-arquivo dl {
+    display: grid;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: var(--fx-apoio);
+  }
+  :is(.kz-dados-do-pc, .kz-detalhes-do-arquivo dl) > div {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, auto) 1fr;
+    gap: 0 12px;
+  }
+  :is(.kz-dados-do-pc, .kz-detalhes-do-arquivo dl) dt {
+    color: var(--sz-ink-muted);
+  }
+  :is(.kz-dados-do-pc, .kz-detalhes-do-arquivo dl) dd {
+    justify-self: start;
+    margin: 0;
+    font-weight: 900;
+  }
+  .kz-detalhes-do-arquivo dd[data-destaque] {
+    padding: 0 6px;
+    border-radius: 8px;
+    background: var(--kz-acao-suave);
+  }
+
+  /* ── Os lugares ── */
+  .kz-com-lado {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+    min-width: 0;
+  }
+  .kz-com-lado > div:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding-inline-start: 14px;
+    border-inline-start: 2px solid var(--sz-line);
+  }
+  .kz-lugares-do-pc {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 6px;
+    width: 9.75rem;
+  }
+  .kz-computador[data-band="explorador"] .kz-lugares-do-pc {
+    width: 11.875rem;
+  }
+  .kz-lugares-do-pc > button {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: var(--pc-comando);
+    padding: 0 0.7em;
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 0.94);
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .kz-lugares-do-pc > button > svg {
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+  }
+  .kz-lugares-do-pc > button > span + span {
+    display: none;
+  }
+  .kz-lugares-do-pc > button > small {
+    margin-inline-start: auto;
+    color: var(--sz-ink-muted);
+    font-size: 0.85em;
+  }
+  .kz-lugares-do-pc > button[aria-current="true"] {
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+  }
+  .kz-lugares-do-pc > button:disabled {
+    color: var(--sz-ink-muted);
+    cursor: default;
+  }
+  .kz-lugares-do-pc[data-em-linha] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .kz-lugar-vazio {
+    display: grid;
+    place-items: center;
+    min-width: var(--pc-figura-larg);
+    min-height: calc(var(--pc-figura) + 3rem);
+    margin: 0;
+    padding: 0.4em 0.6em;
+    border: 3px dashed #7d8cab;
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: rgb(255 255 255 / 0.72);
+    color: var(--sz-ink-muted);
+    font: inherit;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    line-height: 1.3;
+    text-align: center;
+  }
+  button.kz-lugar-vazio {
+    border-color: var(--sz-action);
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .kz-lugar-vazio[data-cheio] {
+    flex: 1;
+    width: 100%;
+  }
+
+  /* ── Peças de tocar e a pergunta ── */
+  .kz-peca-do-pc,
+  .kz-resposta-do-pc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: 0;
+    min-height: var(--fx-toque);
+    padding: calc(var(--fx-vao) * 0.45);
+    border: 0;
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+    color: var(--sz-ink);
+    font: inherit;
+    font-size: var(--fx-texto);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-peca-do-pc {
+    flex-direction: column;
+  }
+  .kz-resposta-do-pc {
+    min-height: var(--pc-comando, max(2.75rem, calc(var(--fx-toque) * 0.86)));
+    padding: 0.2em 1em;
+    font-weight: 900;
+  }
+  :is(.kz-peca-do-pc, .kz-resposta-do-pc):active:not(:disabled) {
+    translate: 0 var(--fx-relevo);
+  }
+  :is(.kz-peca-do-pc, .kz-resposta-do-pc)[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+  }
+  :is(.kz-peca-do-pc, .kz-resposta-do-pc)[data-resposta="certa"] {
+    background: var(--kz-certo-suave);
+    box-shadow:
+      0 0 0 4px var(--kz-verde),
+      0 calc(var(--fx-relevo) + 2px) 0 4px var(--kz-verde-degrau);
+  }
+  :is(.kz-peca-do-pc, .kz-resposta-do-pc)[data-resposta="quase"] {
+    background: var(--kz-quase-suave);
+    box-shadow:
+      0 0 0 4px var(--kz-laranja),
+      0 calc(var(--fx-relevo) + 2px) 0 4px var(--kz-laranja-degrau);
+  }
+  :is(.kz-peca-do-pc, .kz-resposta-do-pc):disabled {
+    cursor: default;
+  }
+  .kz-pergunta-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+  }
+  .kz-pergunta-do-pc > b {
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .kz-pergunta-do-pc > span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-inline-start: auto;
+  }
+  .kz-pergunta-do-pc .kz-figura-do-pc {
+    --pc-peca: 2.25rem;
+  }
+  .kz-perguntas-do-pc {
+    display: grid;
+    flex: none;
+    gap: 0.75rem;
+  }
+
+  /* ── O que muda e o que o programa calcula ── */
+  .kz-valor-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: calc(var(--fx-toque) + 6px);
+  }
+  .kz-valor-do-pc > span {
+    flex: 1;
+    min-width: 4.75rem;
+    font-weight: 900;
+  }
+  .kz-valor-do-pc > output {
+    min-width: 1.9em;
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--pc-numero);
+    line-height: 1;
+    text-align: center;
+  }
+  .kz-valor-do-pc small {
+    font-size: 0.7em;
+  }
+  .kz-saidas-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .kz-saida-do-pc {
+    --kz-cor: var(--kz-azul);
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 7.375rem;
+    padding: 10px 14px;
+    border-radius: var(--fx-raio);
+    background: color-mix(in oklab, var(--kz-cor) 11%, var(--sz-card));
+    line-height: 1.15;
+  }
+  .kz-saida-do-pc[data-cor="verde"] {
+    --kz-cor: var(--kz-verde);
+  }
+  .kz-saida-do-pc[data-cor="laranja"] {
+    --kz-cor: var(--kz-laranja);
+  }
+  .kz-saida-do-pc[data-cor="roxo"] {
+    --kz-cor: var(--kz-roxo);
+  }
+  .kz-saida-do-pc[data-cor="teal"] {
+    --kz-cor: var(--kz-teal);
+  }
+  .kz-saida-do-pc > svg {
+    width: 1.625rem;
+    height: 1.625rem;
+    flex: none;
+    color: var(--kz-cor);
+  }
+  .kz-saida-do-pc small {
+    display: block;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .kz-saida-do-pc output {
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: calc(var(--pc-numero) * 0.94);
+    white-space: nowrap;
+  }
+
+  /* ── Gráficos ── */
+  .kz-grafico-do-pc {
+    flex: 1.2;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .kz-grafico-do-pc > figcaption {
+    margin-bottom: 6px;
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--fx-cartao);
+    line-height: 1.2;
+  }
+  .kz-grafico-do-pc > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: max(16rem, min(22rem, var(--pc-alto)));
+  }
+  .kz-grafico-do-pc rect {
+    fill: #6e9bff;
+    transition:
+      y 0.2s ease,
+      height 0.2s ease;
+  }
+  .kz-grafico-do-pc[data-tipo="faixas"] rect {
+    fill: #a9c4ff;
+  }
+  .kz-grafico-do-pc [data-destaque] > rect {
+    fill: var(--kz-azul);
+  }
+  .kz-grafico-do-pc text {
+    fill: var(--sz-ink);
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: 20px;
+    text-anchor: middle;
+  }
+  .kz-grafico-do-pc text[font-size] {
+    font-size: revert-layer;
+  }
+  .kz-grafico-do-pc text[data-eixo] {
+    fill: var(--sz-ink-muted);
+    font-size: 17px;
+    text-anchor: end;
+  }
+  .kz-grafico-do-pc [data-destaque] > [data-nome] {
+    fill: var(--kz-azul);
+  }
+  .kz-grafico-do-pc path[data-linha] {
+    stroke: #d6deea;
+    stroke-width: 2;
+  }
+  .kz-grafico-do-pc path[data-zero] {
+    stroke: #8ea0be;
+  }
+  .kz-grafico-do-pc path[data-base] {
+    stroke: #46536e;
+    stroke-width: 4;
+  }
+  .kz-grafico-do-pc [data-marca] > path {
+    stroke: var(--kz-laranja);
+    stroke-dasharray: 10 10;
+    stroke-width: 4;
+  }
+  .kz-grafico-do-pc [data-marca] > text {
+    fill: var(--kz-laranja-degrau);
+    font-size: 18px;
+    text-anchor: end;
+  }
+
+  /* ── Folha, desenho e slide ── */
+  .kz-folha-do-pc {
+    display: flex;
+    flex: 1;
+    padding: 14px;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--sz-ground);
+  }
+  .kz-folha-do-pc > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.7em;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.8);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1.5px var(--sz-line),
+      0 3px 0 1.5px var(--sz-card-step);
+    line-height: 1.4;
+  }
+  .kz-folha-do-pc h3 {
+    margin: 0;
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--fx-cartao);
+    line-height: 1.2;
+  }
+  .kz-folha-do-pc label {
+    display: grid;
+    gap: 0.15em;
+    font-weight: 900;
+  }
+  .kz-folha-do-pc textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4em 0.6em;
+    border: 0;
+    border-radius: 8px;
+    background: var(--sz-ground);
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.4;
+    resize: none;
+    field-sizing: content;
+  }
+  .kz-folha-do-pc[data-forte] textarea {
+    font-weight: 900;
+  }
+  .kz-folha-do-pc textarea:focus-visible {
+    outline: 3px solid var(--sz-action);
+    outline-offset: 1px;
+  }
+  .kz-frase-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .kz-frase-do-pc > :is(b, button, p) {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: max(3.25rem, var(--pc-comando));
+    margin: 0;
+    padding: 0 1em;
+    border: 0;
+    border-radius: 14px;
+    background: var(--kz-acao-suave);
+    color: inherit;
+    font: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 1.1);
+    cursor: pointer;
+  }
+  .kz-frase-do-pc > p {
+    border: 3px dashed #7d8cab;
+    background: none;
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio);
+    cursor: default;
+  }
+  .kz-quadradinhos {
+    --pc-casa: 3.5rem;
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(var(--kz-lado-da-grade), var(--pc-casa));
+    width: max-content;
+    overflow: hidden;
+    border: 3px solid #8ea0be;
+    border-radius: 10px;
+    background: #fff;
+    touch-action: none;
+  }
+  .kz-computador:not([data-band="faisca"]) .kz-quadradinhos {
+    --pc-casa: 2.5rem;
+  }
+  .kz-computador .kz-quadradinhos[data-pequeno] {
+    --pc-casa: 1.625rem;
+  }
+  .kz-quadradinhos > * {
+    display: block;
+    width: var(--pc-casa);
+    height: var(--pc-casa);
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #cfd9e8;
+  }
+  .kz-quadradinhos > button {
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .kz-quadradinhos > button:focus-visible {
+    z-index: 1;
+    outline: 3px solid var(--sz-ink);
+    outline-offset: -3px;
+  }
+  .kz-arquivo__imagem > .kz-quadradinhos,
+  .kz-slide-do-pc .kz-quadradinhos {
+    --pc-casa: auto;
+    grid-template-columns: repeat(var(--kz-lado-da-grade), 1fr);
+    border-width: 0;
+    border-radius: 4px;
+  }
+  .kz-arquivo__imagem > .kz-quadradinhos > i,
+  .kz-slide-do-pc .kz-quadradinhos > i {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    box-shadow: none;
+  }
+  .kz-tintas-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .kz-tintas-do-pc > button > i {
+    display: block;
+    width: 1.875rem;
+    height: 1.875rem;
+    margin-inline-start: -0.3em;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+  }
+  .kz-computador[data-band="faisca"] .kz-tintas-do-pc {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kz-computador[data-band="faisca"] .kz-tintas-do-pc > button {
+    justify-content: flex-start;
+  }
+  .kz-computador[data-band="faisca"] .kz-tintas-do-pc > button > i {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .kz-computador[data-band="explorador"] .kz-tintas-do-pc > button > i {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+  .kz-slide-do-pc {
+    container: kz-slide / inline-size;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #eaf3ff;
+    box-shadow: 0 0 0 2px var(--sz-line);
+  }
+  .kz-slide-do-pc[data-primeiro] {
+    background: #fff7ec;
+  }
+  .kz-slide-do-pc > div {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+    height: 100%;
+    padding: 5%;
+  }
+  .kz-slide-do-pc b {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: 8cqi;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  .kz-slide-do-pc[data-comprido] b {
+    font-size: 6cqi;
+  }
+  .kz-slide-do-pc b[data-vazio] {
+    opacity: 0.6;
+  }
+  .kz-slide-do-pc > div > span {
+    flex: none;
+    width: 38%;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .kz-slide-do-pc svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .kz-computador
+    :is(
+      .kz-comando,
+      .kz-arquivo,
+      .kz-peca-do-pc,
+      .kz-programas button,
+      .kz-barra-do-pc button,
+      .kz-programa__botoes > button,
+      .kz-lugares-do-pc > button,
+      .kz-lista-de-arquivos button,
+      .kz-frase-do-pc > button,
+      button.kz-lugar-vazio
+    ):focus-visible,
+  .kz-resposta-do-pc:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
+  /* ── No tablet e no celular ── */
+  @container kz-pc (width < 48rem) {
+    .kz-barra-do-pc__rede > span,
+    .kz-barra-do-pc time {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-comando > kbd {
+      display: none;
+    }
+    .kz-detalhes-do-arquivo {
+      width: 11.5rem;
+    }
+  }
+  @container kz-pc (width < 34rem) {
+    .kz-computador__moldura {
+      padding: min(var(--pc-borda), 8px);
+      border-radius: min(var(--pc-canto), 20px);
+    }
+    .kz-computador__area {
+      padding: 10px;
+    }
+    .kz-barra-do-pc > button > span:last-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-barra-do-pc > button {
+      padding-inline: 0.4em;
+    }
+    .kz-barra-do-pc > button:not(:first-child, [aria-current="true"]) {
+      display: none;
+    }
+    .kz-programas {
+      --pc-programa: 4.5rem;
+      --pc-vao-da-mesa: 1rem;
+    }
+    /* Muitos programas: três por linha, com o nome menor. */
+    .kz-programas:is(
+        [data-quantos="7"],
+        [data-quantos="8"],
+        [data-quantos="9"],
+        [data-quantos="10"]
+      ) {
+      --pc-programa: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.875rem 0.25rem;
+    }
+    .kz-programas:is(
+        [data-quantos="7"],
+        [data-quantos="8"],
+        [data-quantos="9"],
+        [data-quantos="10"]
+      )
+      button {
+      width: 100%;
+      min-width: 0;
+      padding-inline: 0;
+    }
+    .kz-programas:is(
+        [data-quantos="7"],
+        [data-quantos="8"],
+        [data-quantos="9"],
+        [data-quantos="10"]
+      )
+      b {
+      padding-inline: 0.4em;
+      font-size: var(--fx-apoio);
+    }
+    .kz-programas--menu {
+      right: 0.5rem;
+    }
+    .kz-programa__botoes > :is([data-minimizar], [data-aumentar]) {
+      display: none;
+    }
+    .kz-comandos:not([data-mais]) > .kz-comando:nth-child(n + 3):not(.kz-comandos__mais) {
+      display: none;
+    }
+    .kz-comandos__mais {
+      display: inline-flex;
+    }
+    .kz-janelas {
+      flex-direction: column;
+    }
+    .kz-janelas[data-soltas] > .kz-programa:not([data-cheia]):not(:only-of-type) {
+      position: static;
+      width: auto;
+    }
+    .kz-programa[data-em-uso="false"]:not(.kz-programa--par) {
+      display: none;
+    }
+    .kz-programa--par {
+      flex: none;
+    }
+    .kz-com-lado {
+      flex-direction: column;
+    }
+    .kz-com-lado > div:last-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+    .kz-computador .kz-lugares-do-pc,
+    .kz-lugares-do-pc {
+      flex-direction: row;
+      width: auto;
+      overflow-x: auto;
+    }
+    .kz-lugares-do-pc > button {
+      padding-inline: 0.45em;
+      font-size: calc(var(--fx-texto) * 0.86);
+    }
+    .kz-lugares-do-pc > button > span:has(+ span) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-lugares-do-pc > button > span + span {
+      display: inline;
+    }
+    .kz-lista-de-arquivos :is(th, td):nth-child(n + 3) {
+      display: none;
+    }
+    .kz-detalhes-do-arquivo {
+      width: auto;
+      padding: 10px 0 0;
+      border: 0;
+      border-top: 2px solid var(--sz-line);
+    }
+    .kz-arquivos {
+      justify-content: center;
+    }
+    .kz-arquivo,
+    .kz-lugar-vazio {
+      --pc-figura: 4.5rem;
+      --pc-figura-larg: 7.5rem;
+    }
+    .kz-quadradinhos,
+    .kz-computador:not([data-band="faisca"]) .kz-quadradinhos:not([data-pequeno]) {
+      --pc-casa: calc((100cqi - 4rem) / var(--kz-lado-da-grade));
+    }
+    .kz-computador .kz-quadradinhos[data-pequeno] {
+      --pc-casa: 1.125rem;
+    }
+    .kz-computador[data-band="faisca"] .kz-tintas-do-pc {
+      flex-direction: row;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-pergunta-do-pc > b {
+      width: 100%;
+    }
+    .kz-pergunta-do-pc > span {
+      gap: 10px;
+      margin-inline-start: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kz-grafico-do-pc rect {
+      transition: none;
+    }
+  }
+}

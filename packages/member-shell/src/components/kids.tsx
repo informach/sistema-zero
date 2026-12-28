@@ -27,6 +27,7 @@ export {
   BotaoDePainel,
   Caixinha,
   Campo,
+  CampoDeLista,
   Cartao,
   CartaoDeCriacao,
   Cartaz,

@@ -8,7 +8,7 @@ import {
 import { lazy, type ReactNode, Suspense } from 'react'
 import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
 import type { FaiscaRound } from '../faisca-av-kit'
-import type { FaiscaGameMode } from '../faisca-game-kit'
+import type { DizerNoBalao, FaiscaGameMode } from '../faisca-game-kit'
 import { A1_FIGURAS, A1_JOGOS } from './a1-jogos'
 import { A2_FIGURAS, A2_JOGOS } from './a2-jogos'
 import { A3_FIGURAS, A3_JOGOS } from './a3-jogos'
@@ -67,7 +67,7 @@ type Common = Readonly<{
   disabled: boolean
   marks: ReadonlySet<string>
   mode: FaiscaGameMode
-  onSay: (text: string) => void
+  onSay: DizerNoBalao
   onPlay: (play: FaiscaGamePlay) => void
   onDecide: (play: FaiscaGamePlay) => void
   round: FaiscaRound

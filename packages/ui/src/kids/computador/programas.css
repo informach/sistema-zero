@@ -1,0 +1,1649 @@
+/*
+ * O que há dentro de cada programa do computador das atividades. As medidas por faixa vêm das
+ * variáveis de `.kz-computador` (moldura.css); aqui não entra cor nem tamanho de uma faixa só.
+ */
+@layer components {
+  .kz-figura-do-pc {
+    display: block;
+    flex: none;
+    width: var(--pc-peca, 4rem);
+    height: var(--pc-peca, 4rem);
+  }
+  .kz-figura-do-pc > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .kz-figuras-do-pc {
+    --pc-peca: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .kz-peca-do-pc[data-parada] {
+    cursor: default;
+  }
+  .kz-peca-do-pc[data-parada]:active {
+    translate: none;
+  }
+  /* Duas partes lado a lado: o que se mexe e o que se lê. */
+  .kz-bancada-do-pc {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 1.1);
+    min-width: 0;
+  }
+  .kz-bancada-do-pc > :is(div, ul, section, form) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .kz-bancada-do-pc > .kz-malha-do-pc {
+    display: grid;
+    flex: 0 1 auto;
+  }
+  .kz-bancada-do-pc > div > :is(.kz-comando, .kz-na-mao) {
+    align-self: flex-start;
+  }
+  .kz-bancada-do-pc > div > .kz-na-mao {
+    padding-inline: 1em;
+  }
+  .kz-aviso-do-pc {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    text-align: center;
+  }
+  .kz-aviso-do-pc > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.6);
+  }
+  .kz-aviso-do-pc > .kz-nome {
+    font-size: var(--fx-cartao);
+  }
+  .kz-aviso-do-pc > p {
+    max-width: 34rem;
+    margin: 0;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .kz-aviso-do-pc > .kz-linha {
+    justify-content: center;
+  }
+  .kz-feito-do-pc {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.5em;
+    padding: 0.35em 0.9em 0.35em 0.6em;
+    border-radius: 99px;
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+    font-weight: 900;
+  }
+  .kz-feito-do-pc > svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+  }
+  .kz-programa__pe--em-cima {
+    padding: 0 0 12px;
+    border-top: 0;
+    border-bottom: 2px solid var(--sz-line);
+  }
+  .kz-programa__pe[data-em-linha] {
+    align-items: center;
+  }
+  .kz-programa__pe[data-em-linha] > :last-child {
+    margin-inline-start: auto;
+  }
+
+  /* ── Arquivos ── */
+  .kz-dois-lugares {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: 6px;
+  }
+  .kz-dois-lugares > .kz-peca-do-pc {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-dois-lugares > .kz-peca-do-pc:disabled {
+    background: var(--sz-ground);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+  }
+  .kz-dois-lugares .kz-lugar-vazio {
+    flex: 1;
+    width: 100%;
+    border-color: var(--sz-action);
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .kz-com-detalhes {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+    min-width: 0;
+  }
+  .kz-com-detalhes > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-arquivo-aberto {
+    --pc-peca: min(18rem, 60cqi);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .kz-nomes-prontos {
+    display: grid;
+    gap: 10px;
+    padding: calc(var(--fx-vao) * 0.55);
+  }
+  .kz-nomes-prontos .kz-campo__caixa {
+    width: 12rem;
+    min-width: 0;
+  }
+  .kz-versoes {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+  }
+  .kz-versoes > ol {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    align-content: start;
+    gap: 14px;
+    margin: 0;
+    padding: 16px;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    list-style: none;
+  }
+  .kz-versoes > ol > li {
+    display: grid;
+    gap: 6px;
+    font-size: var(--fx-apoio);
+    font-weight: 800;
+    text-align: center;
+  }
+  .kz-versoes > ol > li > span {
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    padding: 0.9em;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1.5px var(--sz-line),
+      0 3px 0 1.5px var(--sz-card-step);
+    text-align: start;
+    line-height: 1.35;
+  }
+  .kz-versoes > ol > li[data-faltava] > span {
+    box-shadow:
+      0 0 0 4px var(--kz-verde),
+      0 4px 0 4px var(--kz-verde-degrau);
+  }
+  .kz-versoes > aside {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+    width: 16rem;
+  }
+  .kz-lista-do-pc {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 3px;
+    list-style: none;
+  }
+  .kz-lista-do-pc button {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.4em 0.7em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+    box-shadow: 0 0 0 2px var(--sz-line);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-lista-do-pc button > svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    flex: none;
+    color: var(--sz-action);
+  }
+  .kz-lista-do-pc button > span {
+    display: grid;
+    flex: 1;
+    line-height: 1.25;
+  }
+  .kz-lista-do-pc small {
+    color: var(--sz-ink-muted);
+    font-size: 0.86em;
+  }
+  .kz-lista-do-pc button[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 3px var(--sz-action);
+  }
+  .kz-caixas-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-objeto-do-pc {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    width: min(16rem, 38cqi);
+    padding: 1.5rem 0.75rem 0.5rem;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  button.kz-objeto-do-pc {
+    cursor: pointer;
+  }
+  .kz-objeto-do-pc > svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .kz-caixas-do-pc[data-esperando] > .kz-objeto-do-pc {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 4px var(--sz-action);
+  }
+  .kz-objeto-do-pc > [data-chegou] {
+    --pc-peca: 44%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 44%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+  }
+  .kz-objeto-do-pc > [data-chegou] > * {
+    width: 100%;
+    height: 100%;
+  }
+  .kz-objeto-do-pc > [data-etiqueta] {
+    --pc-peca: 100%;
+    position: absolute;
+    bottom: calc(0.5rem + 1.6em + 9%);
+    left: 50%;
+    width: 24%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+  }
+
+  /* ── Navegador ── */
+  .kz-tipo-da-pagina {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.2em 0.7em;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--kz-cor) 13%, var(--sz-card));
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    white-space: nowrap;
+  }
+  .kz-tipo-da-pagina > svg {
+    width: 1.2em;
+    height: 1.2em;
+    color: var(--kz-cor);
+  }
+  .kz-autoria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15em 1em;
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .kz-autoria > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+  .kz-autoria svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .kz-palavras-em-figura,
+  .kz-achados {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.7);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+  }
+  .kz-palavras-em-figura {
+    --pc-peca: 4.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--sz-line);
+  }
+  .kz-achados {
+    --pc-peca: min(10rem, 26cqi);
+    flex: 1;
+    align-items: center;
+  }
+  .kz-abas-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .kz-abas-do-pc > span {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 15rem;
+    border-radius: 10px;
+    background: var(--sz-ground);
+  }
+  .kz-abas-do-pc > span[data-aberta] {
+    background: color-mix(in oklab, var(--kz-cor) 16%, var(--sz-card));
+    box-shadow: inset 0 -3px 0 var(--kz-cor);
+  }
+  .kz-abas-do-pc > span > button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    overflow: hidden;
+    padding: 0 0.8em;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .kz-abas-do-pc > span > button + button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+  }
+  .kz-abas-do-pc svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .kz-busca-do-pc {
+    display: flex;
+    flex: 1 1 13rem;
+    min-width: 0;
+    min-height: var(--pc-comando);
+    border-radius: 99px;
+    background: var(--sz-ground);
+  }
+  .kz-busca-do-pc:focus-within {
+    box-shadow: 0 0 0 3px var(--sz-action);
+  }
+  .kz-busca-do-pc > input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.4em 0 1.1em;
+    border: 0;
+    border-radius: 99px;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 800;
+  }
+  .kz-busca-do-pc > button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: max(2.75rem, var(--pc-comando));
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: var(--sz-action);
+    cursor: pointer;
+  }
+  .kz-busca-do-pc svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  .kz-palavras-do-pc {
+    width: 100%;
+  }
+  .kz-resultados {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    margin: 0;
+    padding: 3px;
+    list-style: none;
+  }
+  .kz-resultado {
+    --pc-peca: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.6);
+    border: 0;
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 3px 0 2px var(--sz-card-step);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-resultado > span:not(.kz-figura-do-pc, .kz-tipo-da-pagina) {
+    display: grid;
+    flex: 1;
+    gap: 0.25em;
+    min-width: 0;
+  }
+  .kz-resultado[data-visto] .kz-nome {
+    color: var(--kz-roxo);
+  }
+  .kz-pagina-do-pc {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+  }
+  .kz-pagina-do-pc > article {
+    --pc-peca: min(13rem, 34cqi);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.5;
+  }
+  .kz-pagina-do-pc > article > * {
+    margin: 0 0 0.6em;
+  }
+  .kz-pagina-do-pc h3 {
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: calc(var(--fx-cartao) * 1.12);
+    line-height: 1.15;
+  }
+  .kz-pagina-do-pc > article > .kz-figura-do-pc {
+    float: inline-end;
+    margin-inline-start: 1rem;
+  }
+  .kz-pagina-do-pc > aside {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+    width: min(20rem, 36cqi);
+    padding-inline-start: 16px;
+    border-inline-start: 2px solid var(--sz-line);
+  }
+  .kz-pagina-do-pc > aside .kz-comando {
+    white-space: normal;
+  }
+  .kz-pagina-do-pc .kz-lugar-vazio {
+    min-width: 0;
+    min-height: 3.25rem;
+  }
+  .kz-fontes-do-pc {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-fontes-do-pc > li {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0.2em 0.6em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-certo-suave);
+    font-weight: 900;
+  }
+  .kz-comparar-fontes {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 16px;
+    padding: 3px;
+  }
+  .kz-comparar-fontes > section {
+    display: grid;
+    gap: 10px;
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-comparar-fontes > section > .kz-linha > .kz-comando {
+    margin-inline-start: auto;
+  }
+  .kz-comparar-fontes p {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* ── Texto, Desenho e Slides ── */
+  .kz-palavras-para-montar {
+    --pc-peca: min(6.5rem, 20cqi);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px;
+  }
+  .kz-palavras-para-montar > [data-usada] {
+    background: var(--sz-ground);
+    box-shadow: 0 0 0 2px var(--sz-line);
+    color: var(--sz-ink-muted);
+  }
+  .kz-modelo-do-desenho {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .kz-cores-e-formas {
+    display: grid;
+    gap: 10px;
+    max-width: 17rem;
+  }
+  .kz-slides-do-pc {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+  }
+  .kz-slides-do-pc > ol {
+    display: grid;
+    flex: none;
+    gap: 10px;
+    width: 9.5rem;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+  }
+  .kz-slides-do-pc > ol button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 4px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .kz-slides-do-pc > ol button[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 3px var(--sz-action);
+  }
+  .kz-slides-do-pc > .kz-slide-do-pc {
+    flex: 1.5;
+  }
+  .kz-slides-do-pc > .kz-campo {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-cartazes-do-pc {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: 6px;
+  }
+  .kz-cartazes-do-pc > button {
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .kz-cartazes-do-pc > button[aria-pressed="true"] {
+    box-shadow: 0 0 0 4px var(--sz-action);
+  }
+  .kz-historia-do-pc {
+    --pc-peca: min(11rem, 22cqi);
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+  }
+  .kz-historia-do-pc > li {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .kz-historia-do-pc > li[data-seta] > svg {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--sz-ink-muted);
+  }
+  .kz-historia-do-pc :is(.kz-lugar-vazio, .kz-peca-do-pc) {
+    width: calc(var(--pc-peca) + 2rem);
+    min-width: 0;
+    height: calc(var(--pc-peca) + 2rem);
+    min-height: 0;
+    padding: 0.5rem;
+  }
+  .kz-historia-do-pc .kz-lugar-vazio > svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .kz-quadro-da-historia {
+    --pc-peca: min(26rem, 62cqi, 46dvh);
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    background: #fff7ec;
+  }
+  /* A apresentação ocupa o computador inteiro: a área e as janelas deixam de prendê-la. */
+  .kz-computador__area:has(.kz-apresentacao-do-pc),
+  .kz-computador__area:has(.kz-apresentacao-do-pc) > .kz-janelas {
+    position: static;
+  }
+  .kz-apresentacao-do-pc {
+    position: absolute;
+    z-index: 40;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    outline: 0;
+    background: var(--kz-noite);
+  }
+  .kz-apresentacao-do-pc > div {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 0;
+  }
+  .kz-apresentacao-do-pc > div > .kz-slide-do-pc {
+    width: min(100%, 60rem, calc((100cqb - 8rem) * 1.77));
+    box-shadow: none;
+  }
+  .kz-apresentacao-do-pc > footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .kz-apresentacao-do-pc > footer > span {
+    color: #fff;
+    font-weight: 900;
+  }
+  .kz-apresentacao-do-pc > footer > .kz-comando:disabled {
+    color: #c5cede;
+  }
+  .kz-computador .kz-apresentacao-do-pc .kz-comando:focus-visible {
+    outline-color: #fff;
+  }
+
+  /* ── Ajustes, Mensagens e Calculadora ── */
+  .kz-saidas-de-som {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 6px;
+  }
+  .kz-saidas-de-som > .kz-peca-do-pc {
+    min-width: min(12rem, 40cqi);
+    padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-saidas-de-som .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+  }
+  .kz-computador[data-band="faisca"] .kz-saidas-de-som .kz-ladrilho {
+    --kz-lado: 8rem;
+  }
+  .kz-ajustes-do-pc {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .kz-ajustes-do-pc > div {
+    display: grid;
+    gap: 8px;
+  }
+  .kz-mensagem-do-pc {
+    display: flex;
+    flex: 1;
+    gap: 18px;
+    min-width: 0;
+  }
+  .kz-mensagem-do-pc > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .kz-destino-do-pc {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.5em;
+    padding: 0.35em 0.9em 0.35em 0.6em;
+    border-radius: 99px;
+    background: var(--kz-acao-suave);
+    font-weight: 900;
+  }
+  .kz-destino-do-pc > svg {
+    width: 1.3em;
+    height: 1.3em;
+    color: var(--sz-action);
+  }
+  .kz-recados-prontos {
+    display: grid;
+    gap: 10px;
+    padding: 4px;
+  }
+  .kz-recados-prontos > .kz-resposta-do-pc {
+    justify-content: flex-start;
+    text-align: start;
+  }
+  .kz-programa[data-estreita] {
+    flex: none;
+    width: 15.25rem;
+  }
+  .kz-calculadora-do-pc {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .kz-calculadora-do-pc > output {
+    display: grid;
+    align-items: center;
+    justify-content: end;
+    min-height: 3.5rem;
+    overflow: hidden;
+    padding: 0 0.6em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: 1.375rem;
+  }
+  .kz-calculadora-do-pc > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 2px;
+  }
+  .kz-calculadora-do-pc > div > button {
+    min-width: 2.75rem;
+    min-height: max(2.75rem, calc(var(--fx-toque) * 0.8));
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .kz-calculadora-do-pc > div > button[data-numero] {
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 2px 0 2px var(--sz-card-step);
+    color: var(--sz-ink);
+  }
+  .kz-calculadora-do-pc > div > button[data-larga] {
+    grid-column: span 2;
+  }
+
+  /* ── Laboratório ── */
+  .kz-canteiro-do-pc {
+    --pc-peca: 74%;
+    display: grid;
+    grid-template-columns: repeat(var(--kz-colunas), min(5.75rem, 13cqi));
+    gap: 8px;
+    padding: 14px;
+    border-radius: var(--fx-raio);
+    background: #a9713f;
+  }
+  .kz-canteiro-do-pc > button {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #c98f57;
+    box-shadow: inset 0 3px 0 rgb(80 44 14 / 0.25);
+    cursor: pointer;
+  }
+  .kz-canteiro-do-pc > button[aria-pressed="true"] {
+    background: #8fd19e;
+  }
+  .kz-respostas-de-dentro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px;
+  }
+  .kz-respostas-de-dentro > .kz-peca-do-pc {
+    min-width: 5rem;
+  }
+  .kz-respostas-de-dentro > .kz-peca-do-pc > .kz-nome {
+    font-size: calc(var(--pc-numero) * 1.05);
+  }
+  .kz-malha-do-pc {
+    display: grid;
+    grid-template: auto 1fr / 2.25rem 1fr;
+    gap: 4px;
+    width: min(100%, calc(max(18rem, var(--pc-alto)) * var(--kz-colunas) / var(--kz-linhas)));
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-size: var(--pc-numero);
+    line-height: 1;
+  }
+  .kz-malha-do-pc > b {
+    display: grid;
+    place-items: center;
+    color: #8a4400;
+    font-weight: 800;
+  }
+  .kz-malha-do-pc > [data-medida="largura"] {
+    grid-area: 1 / 2;
+    width: calc(100% * var(--kz-largura) / var(--kz-colunas));
+  }
+  .kz-malha-do-pc > [data-medida="altura"] {
+    grid-area: 2 / 1;
+    height: calc(100% * var(--kz-altura) / var(--kz-linhas));
+  }
+  .kz-malha-do-pc > div {
+    position: relative;
+    display: grid;
+    grid-area: 2 / 2;
+    grid-template-columns: repeat(var(--kz-colunas), 1fr);
+    border-radius: 6px;
+    box-shadow: 0 0 0 4px #f1e4d0;
+  }
+  .kz-malha-do-pc button {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: #fffaf1;
+    box-shadow: inset 0 0 0 0.75px #e0cfb2;
+    cursor: pointer;
+  }
+  .kz-malha-do-pc button[data-dentro] {
+    background: #8fd19e;
+    box-shadow: inset 0 0 0 0.75px #4fae6a;
+  }
+  .kz-malha-do-pc button:focus-visible {
+    z-index: 1;
+    outline: 3px solid var(--sz-ink);
+    outline-offset: -3px;
+  }
+  .kz-malha-do-pc i {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: calc(100% * var(--kz-largura) / var(--kz-colunas) + 6px);
+    height: calc(100% * var(--kz-altura) / var(--kz-linhas) + 6px);
+    border: 6px solid #b55a00;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .kz-tabela-do-pc {
+    overflow-x: auto;
+  }
+  .kz-tabela-do-pc table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .kz-tabela-do-pc :is(th, td) {
+    padding: 0.35em 0.6em;
+    font-weight: 800;
+    text-align: start;
+  }
+  .kz-tabela-do-pc thead th {
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio);
+  }
+  .kz-tabela-do-pc tbody tr {
+    border-top: 1.5px solid var(--sz-line);
+  }
+  .kz-tabela-do-pc tr[data-destaque] {
+    background: var(--kz-acao-suave);
+  }
+  .kz-dia-do-pc {
+    --pc-peca: min(10rem, 18cqi);
+    flex-direction: row;
+    padding: 1rem min(1.75rem, 2cqi);
+  }
+  .kz-termometro-do-pc {
+    display: block;
+    width: calc(var(--pc-peca) * 0.62);
+    height: auto;
+  }
+  .kz-semana-do-pc {
+    --pc-peca: min(5.5rem, 14cqi);
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 28cqi), 1fr));
+    align-content: center;
+    gap: 14px;
+    padding: 6px;
+  }
+  .kz-vez-do-voto {
+    --pc-peca: 4.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0;
+  }
+  .kz-vez-do-voto .kz-nome {
+    font-size: var(--fx-cartao);
+  }
+  .kz-filas-de-votos {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    gap: 14px;
+    padding: 6px;
+  }
+  .kz-fila-de-votos {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .kz-fila-de-votos > .kz-nome:not(:has(> .kz-so-leitor)) {
+    min-width: 6.5rem;
+    text-align: start;
+  }
+  .kz-fila-de-votos > .kz-figuras-do-pc {
+    --pc-peca: min(3.5rem, 9cqi);
+    flex: 1;
+    justify-content: flex-start;
+    min-height: var(--pc-peca);
+  }
+  .kz-fila-de-votos > i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 99px;
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+  }
+  .kz-fila-de-votos > i > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .kz-opcoes-de-voto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 4px;
+  }
+  .kz-opcoes-de-voto > button {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    padding-inline: 1em;
+  }
+  .kz-opcoes-de-voto > button:disabled {
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  .kz-opcoes-de-voto output {
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--pc-numero);
+    line-height: 1;
+  }
+  .kz-opcoes-de-voto small {
+    width: 100%;
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    text-align: end;
+  }
+
+  /* ── Mercado, Banco, Jornal e Investimentos ── */
+  .kz-carteira-do-pc {
+    --pc-peca: 3.5rem;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    gap: 14px;
+    margin: 0;
+    padding: 8px 18px 8px 10px;
+    border-radius: 99px;
+    background: var(--kz-acao-suave);
+  }
+  .kz-vitrine-do-pc {
+    --pc-peca: min(6.5rem, 20cqi);
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 28cqi), 1fr));
+    align-content: center;
+    gap: 16px;
+    padding: 6px;
+  }
+  .kz-lojas-do-pc {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    align-content: stretch;
+    gap: 18px;
+    padding: 6px;
+  }
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: calc(var(--fx-vao) * 0.6);
+    text-align: start;
+  }
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) > .kz-nome {
+    display: flex;
+    margin-bottom: 4px;
+    align-items: center;
+    gap: 0.6em;
+    font-size: var(--fx-cartao);
+  }
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) > span {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 10px;
+    font-weight: 800;
+  }
+  .kz-loja-do-pc > span {
+    --pc-peca: 3rem;
+  }
+  .kz-loja-do-pc .kz-figuras-do-pc {
+    margin-inline-start: auto;
+  }
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) > span > b:last-child,
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) > [data-total] > :is(output, em) {
+    margin-inline-start: auto;
+  }
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) > [data-total] {
+    min-height: 3rem;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 2px solid var(--sz-line);
+  }
+  :is(.kz-loja-do-pc, .kz-carrinho-do-pc) output {
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--pc-numero);
+    line-height: 1.1;
+  }
+  .kz-loja-do-pc > [data-total] {
+    --pc-peca: 2.25rem;
+  }
+  :is(.kz-carrinho-do-pc, .kz-momentos-do-pc) em {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--sz-action);
+    font-weight: 900;
+    font-style: normal;
+  }
+  :is(.kz-carrinho-do-pc, .kz-momentos-do-pc) em > svg {
+    width: 1.35em;
+    height: 1.35em;
+  }
+  .kz-moedas-do-pc {
+    --pc-peca: 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 4.75rem);
+    justify-content: center;
+    gap: 10px;
+    width: min(27rem, 46cqi);
+  }
+  .kz-moedas-do-pc > button {
+    display: grid;
+    place-items: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    padding: 0;
+    border: 3px dashed transparent;
+    border-radius: 99px;
+    background: none;
+    cursor: pointer;
+  }
+  .kz-moedas-do-pc > button[aria-pressed="true"] {
+    border-color: #9fb0cc;
+  }
+  .kz-cofrinho-do-pc {
+    --pc-peca: min(15rem, 36cqi);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+  .kz-cofrinho-do-pc > output {
+    padding: 0.2em 0.9em;
+    border-radius: 99px;
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+    font-weight: 900;
+    font-size: var(--fx-cartao);
+  }
+  .kz-nota-do-pc {
+    --kz-cor-da-nota: #2b56b8;
+    display: grid;
+    place-items: center;
+    width: 8.25rem;
+    height: 4.375rem;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--kz-cor-da-nota) 16%, #fff);
+    box-shadow: inset 0 0 0 3px var(--kz-cor-da-nota);
+    color: var(--kz-cor-da-nota);
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+  .kz-nota-do-pc[data-valor="5"] {
+    --kz-cor-da-nota: #6a37b0;
+  }
+  .kz-nota-do-pc[data-valor="10"] {
+    --kz-cor-da-nota: #a83a30;
+  }
+  .kz-nota-do-pc[data-valor="20"] {
+    --kz-cor-da-nota: #7d5600;
+  }
+  .kz-nota-do-pc[data-valor="50"] {
+    --kz-cor-da-nota: #7a4a24;
+  }
+  .kz-nota-do-pc[data-valor="100"] {
+    --kz-cor-da-nota: #0b6a7a;
+  }
+  .kz-nota-do-pc[data-valor="200"] {
+    --kz-cor-da-nota: #4a566e;
+  }
+  .kz-bancada-do-pc > .kz-compra-do-pc {
+    --pc-peca: 6rem;
+    flex: 0.8;
+    align-items: center;
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--sz-ground);
+    text-align: center;
+  }
+  .kz-compra-do-pc > .kz-nome {
+    font-size: var(--fx-cartao);
+  }
+  .kz-compra-do-pc > [role="status"] {
+    padding: 0.35em 0.9em;
+    border-radius: 99px;
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+    font-weight: 900;
+  }
+  .kz-faltam-do-pc {
+    --pc-peca: min(9rem, 24cqi);
+  }
+  .kz-faltam-do-pc > [role="img"]:not(.kz-figura-do-pc) {
+    --pc-peca: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 30rem;
+  }
+  .kz-faltam-do-pc i {
+    display: block;
+    width: 4.25rem;
+    height: 4.25rem;
+    border: 3px dashed #7d8cab;
+    border-radius: 99px;
+  }
+  .kz-faltam-do-pc i:has(> *) {
+    border: 0;
+  }
+  .kz-pilhas-do-pc {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: end;
+    align-content: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    text-align: center;
+  }
+  .kz-pilhas-do-pc > li {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    min-width: 5rem;
+  }
+  .kz-pilhas-do-pc .kz-figuras-do-pc {
+    --pc-peca: 2.375rem;
+    max-width: 5.25rem;
+  }
+  .kz-linha--meio {
+    justify-content: center;
+  }
+  .kz-bancada-do-pc > .kz-comprovante-do-pc {
+    padding: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-comprovante-do-pc > .kz-nome {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--fx-cartao);
+  }
+  .kz-comprovante-do-pc > .kz-nome > i {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 99px;
+    background: var(--kz-verde);
+    color: #fff;
+  }
+  .kz-comprovante-do-pc > .kz-nome svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .kz-comprovante-do-pc > .kz-dados-do-pc {
+    font-size: var(--fx-texto);
+  }
+  .kz-contatos-do-pc {
+    display: grid;
+    gap: 10px;
+    padding: 4px;
+  }
+  .kz-contatos-do-pc > .kz-peca-do-pc {
+    align-items: flex-start;
+    gap: 0.1em;
+    min-height: 0;
+    text-align: start;
+  }
+  .kz-edicao-do-pc {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: calc(var(--fx-vao) * 0.8);
+    border: 0;
+    border-radius: 8px;
+    background: #fffdf6;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 4px 0 2px var(--sz-card-step);
+    color: var(--sz-ink);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-edicao-do-pc[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 4px var(--sz-action),
+      0 5px 0 4px var(--sz-action-step);
+  }
+  .kz-edicao-do-pc > span:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 3px double currentcolor;
+  }
+  .kz-edicao-do-pc small {
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+  }
+  .kz-edicao-do-pc > strong {
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: calc(var(--fx-cartao) * 1.15);
+    line-height: 1.2;
+  }
+  .kz-edicao-do-pc > [data-colunas] {
+    height: 3.75rem;
+    margin-top: auto;
+    background:
+      linear-gradient(90deg, transparent 47%, #fffdf6 47% 53%, transparent 53%),
+      repeating-linear-gradient(#d9dfe9 0 7px, transparent 7px 18px);
+  }
+  .kz-momentos-do-pc {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    align-content: center;
+    gap: 16px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+  }
+  .kz-momentos-do-pc > li > button {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    padding: calc(var(--fx-vao) * 0.7);
+    border: 0;
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: var(--sz-card);
+    box-shadow:
+      inset 0 6px 0 var(--kz-cor),
+      0 0 0 2px var(--sz-line),
+      0 3px 0 2px var(--sz-card-step);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-momentos-do-pc > li > button[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--kz-cor) 9%, var(--sz-card));
+  }
+  .kz-momentos-do-pc output {
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: calc(var(--pc-numero) * 0.95);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .kz-momentos-do-pc :is(small, em) {
+    align-self: end;
+    font-size: var(--fx-apoio);
+    font-weight: 900;
+  }
+
+  /* ── Planilha ── */
+  .kz-bandeja-do-pc {
+    --pc-peca: min(4rem, 11cqi);
+  }
+  .kz-bancada-do-pc > .kz-bandeja-do-pc {
+    flex-flow: row wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 24px;
+    background: var(--sz-ground);
+  }
+  .kz-bandeja-do-pc > button {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 4px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    cursor: pointer;
+  }
+  .kz-bandeja-do-pc > button[aria-pressed="true"] {
+    background: var(--kz-certo-suave);
+    box-shadow: inset 0 0 0 3px var(--kz-verde);
+  }
+  .kz-contagem-do-pc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-contagem-do-pc > li {
+    --pc-peca: 3rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+    padding-block: 10px;
+    border-top: 2px solid var(--sz-line);
+  }
+  .kz-contagem-do-pc > li:first-child {
+    border-top: 0;
+  }
+  .kz-contagem-do-pc > li > span:not(.kz-figura-do-pc, .kz-figuras-do-pc) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kz-contagem-do-pc output {
+    min-width: 1.6em;
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    font-weight: 800;
+    font-size: var(--pc-numero);
+    line-height: 1;
+    text-align: center;
+  }
+  .kz-contagem-do-pc > li > .kz-figuras-do-pc {
+    --pc-peca: 1.75rem;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    min-height: 1.75rem;
+  }
+  .kz-fichas-do-pc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-fichas-do-pc > li {
+    padding: 0.3em 0.8em;
+    border-radius: 10px;
+    background: #fff7dd;
+    box-shadow: 0 0 0 2px #f0d78a;
+    font-weight: 800;
+  }
+  .kz-planilha-do-pc {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px var(--sz-line);
+  }
+  .kz-planilha-do-pc table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  .kz-planilha-do-pc :is(th, td) {
+    min-width: 2.5rem;
+    height: 2.75rem;
+    padding: 0 0.7em;
+    border: 1.5px solid var(--sz-line);
+    font-weight: 800;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .kz-planilha-do-pc th {
+    width: 2.5rem;
+    background: var(--sz-ground);
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio);
+    text-align: center;
+  }
+  .kz-planilha-do-pc thead th {
+    width: auto;
+    height: 1.9rem;
+  }
+  .kz-planilha-do-pc tr[data-nomes] > td {
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+  }
+  .kz-planilha-do-pc td + td {
+    text-align: end;
+  }
+  .kz-planilha-do-pc tr[data-escolhida] > td {
+    background: var(--kz-acao-suave);
+  }
+  .kz-planilha-do-pc input {
+    width: 100%;
+    min-width: 4.5rem;
+    height: 2.75rem;
+    padding: 0 0.3em;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 900;
+    text-align: end;
+  }
+  .kz-planilha-do-pc td:has(> input:focus) {
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+  }
+
+  .kz-computador
+    :is(
+      .kz-resultado,
+      .kz-objeto-do-pc,
+      .kz-edicao-do-pc,
+      .kz-canteiro-do-pc > button,
+      .kz-moedas-do-pc > button,
+      .kz-bandeja-do-pc > button,
+      .kz-momentos-do-pc > li > button,
+      .kz-calculadora-do-pc button,
+      .kz-cartazes-do-pc > button,
+      .kz-slides-do-pc > ol button,
+      .kz-abas-do-pc button,
+      .kz-lista-do-pc button
+    ):focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
+  /* ── No tablet e no celular ── */
+  @container kz-pc (width < 48rem) {
+    .kz-slides-do-pc {
+      flex-wrap: wrap;
+    }
+    .kz-slides-do-pc > .kz-campo {
+      flex: 1 0 100%;
+    }
+    .kz-pagina-do-pc > aside,
+    .kz-versoes > aside {
+      width: 13rem;
+    }
+  }
+  @container kz-pc (width < 38rem) {
+    .kz-bancada-do-pc,
+    .kz-mensagem-do-pc,
+    .kz-pagina-do-pc,
+    .kz-versoes,
+    .kz-com-detalhes {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .kz-bancada-do-pc > *,
+    .kz-mensagem-do-pc > *,
+    .kz-bancada-do-pc > .kz-malha-do-pc {
+      flex: none;
+    }
+    .kz-pagina-do-pc > aside,
+    .kz-versoes > aside {
+      width: auto;
+      padding: 12px 0 0;
+      border: 0;
+    }
+    .kz-pagina-do-pc > aside {
+      border-top: 2px solid var(--sz-line);
+    }
+    .kz-comparar-fontes {
+      grid-template-columns: 1fr;
+    }
+    .kz-programa[data-estreita] {
+      flex: 1;
+      width: auto;
+    }
+    .kz-moedas-do-pc {
+      width: 100%;
+    }
+  }
+  @container kz-pc (width < 34rem) {
+    .kz-dois-lugares,
+    .kz-cartazes-do-pc {
+      gap: 12px;
+    }
+    .kz-dois-lugares > .kz-peca-do-pc {
+      --pc-figura-larg: 0;
+      padding: 10px;
+    }
+    .kz-slides-do-pc > ol {
+      display: flex;
+      width: 100%;
+    }
+    .kz-slides-do-pc > ol > li {
+      flex: 1;
+    }
+    .kz-slides-do-pc > .kz-slide-do-pc {
+      flex: 1 0 100%;
+    }
+    .kz-resultado {
+      flex-wrap: wrap;
+    }
+    .kz-opcoes-de-voto {
+      gap: 10px;
+    }
+  }
+}

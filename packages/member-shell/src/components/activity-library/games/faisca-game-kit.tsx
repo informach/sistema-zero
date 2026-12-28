@@ -40,6 +40,9 @@ import {
 } from './faisca-arte'
 import type { FaiscaRound } from './faisca-av-kit'
 
+/** A fala curta no balão. `quase` marca o que não deu certo. */
+export type DizerNoBalao = (text: string, tipo?: 'dica' | 'quase') => void
+
 /**
  * Peças comuns dos jogos da Faísca (5–6 anos): sem leitura obrigatória, alvos grandes, e todo
  * arraste tem o par tocar-e-tocar (e teclado). Nada aqui conhece a solução.
@@ -58,7 +61,7 @@ export type FaiscaGameProps<M extends FaiscaGameMechanic> = Readonly<{
    */
   onDecide?: (play: FaiscaGamePlayOf<M>) => void
   /** Fala curta do Zappy no balão (sem conferir nada). */
-  onSay: (text: string) => void
+  onSay: DizerNoBalao
   /**
    * play: a rodada comum. still: a figura parada do cartão de desafio (sem mexer, sem cartas).
    * toy: o brinquedo do cartão (mexe à vontade, sem as cartas de resposta da própria mecânica:

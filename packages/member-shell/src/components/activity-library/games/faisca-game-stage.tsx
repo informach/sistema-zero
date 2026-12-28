@@ -12,12 +12,21 @@ import {
   leituraDasCartas,
 } from '@sistemazero/core/activity-games'
 import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
-import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
+import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick, Undo2 } from 'lucide-react'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { RespostaNoPe } from '../../atividade/resposta-no-pe'
-import { AvisoCurto, Botao, BotaoComFigura, FaixaDeResposta, usePecasDoKids } from '../../kids'
+import {
+  AvisoCurto,
+  Botao,
+  BotaoComFigura,
+  desde,
+  FaixaDeResposta,
+  usePecasDoKids,
+} from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
+import { MissaoNaAula } from '../../simulador/na-aula'
+import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
 import { DecisaoStage } from './decisao-stage'
@@ -250,6 +259,8 @@ function GameStage({
     segundaDoAno || (segundoPedido && hints.length > 1)
       ? hints.slice(1)
       : dicasDaParte(config, hints, pedidos)
+  /** No computador, o pedido e a dica são os do passo da vez. */
+  const doComputador = usePedidoDoComputador(config, state.play)
   const retorno = useRecadoDoErro(checked ? result : undefined, dicas, avancou)
   const etapa = !fixa
     ? null
@@ -262,6 +273,7 @@ function GameStage({
     state.play.mechanic === 'ninhos' &&
     state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
   const pergunta =
+    doComputador?.pergunta ??
     etapa?.pergunta ??
     falaDaRodada(montandoNinhos ? prompt.replace(/([.!])\s+Quantos? [^?]+\?$/u, '$1') : prompt)
   const dito = said === pergunta ? null : said
@@ -386,6 +398,11 @@ function GameStage({
       // A estimativa, o registro e as cartas conferem no próprio toque.
       (!doCon || doCon.etapa === 'quadro'))
   function pedirDica() {
+    if (doComputador?.dica) {
+      if (hintCount < hints.length) onHint()
+      setSaid(doComputador.dica, 'dica')
+      return
+    }
     // As dicas do momento falam do quadro; nas outras etapas a dica é a da etapa.
     if (doCon?.dica) {
       setSaid(doCon.dica, 'dica')
@@ -409,6 +426,20 @@ function GameStage({
     setView('cartao')
     onReset()
   }
+  /** Do Construtor em diante, o computador volta uma ação de cada vez. */
+  const desfazer =
+    config.mechanic === 'simulador' &&
+    state.play.mechanic === 'simulador' &&
+    desde(config.band, 'construtor')
+      ? {
+          disabled: locked || !state.play.steps.length,
+          onClick: () => {
+            if (state.play.mechanic !== 'simulador') return
+            play({ ...state, play: semAUltima(state.play) })
+            setSaid('Última ação desfeita.')
+          },
+        }
+      : null
   function conferir() {
     // Ligado sempre: antes da jogada ele diz o que falta.
     if (faltaUmPassarinho) {
@@ -605,7 +636,13 @@ function GameStage({
                   onConferir={temConferir ? conferir : undefined}
                 />
               }
-            />
+            >
+              {desfazer ? (
+                <Botao papel="outro" icone={Undo2} {...desfazer}>
+                  Desfazer
+                </Botao>
+              ) : null}
+            </PeDaRodada>
           )
         }
       >
@@ -645,6 +682,59 @@ function GameStage({
           {passed ? <EstrelasQueSobem /> : null}
         </Palco>
       </TelaDoJogo>
+    )
+  }
+  if (config.mechanic === 'simulador') {
+    const quase = checked && !passed && !largou
+    const texto = passed || quase || dito ? balloon : null
+    const respondido = texto === asked ? null : texto
+    return (
+      <MissaoNaAula
+        faixa={config.band}
+        fala={{
+          pose: passed ? 'celebrating' : respondido && !quase ? 'speaking' : 'thinking',
+          ouvir: respondido ? [respondido, ...(passed ? [] : [asked])] : [asked],
+          resposta: respondido
+            ? {
+                tipo: passed ? 'certa' : (tipo ?? (quase ? 'quase' : undefined)),
+                texto: respondido,
+              }
+            : null,
+          children: asked,
+        }}
+        comandos={
+          <>
+            {hints.length ? (
+              <BotaoComFigura
+                acao="dica"
+                aria-pressed={tipo === 'dica' && said !== null}
+                disabled={locked}
+                onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+              />
+            ) : null}
+            <BotaoComFigura acao="recomecar" disabled={locked} onClick={recomecar} />
+            {desfazer ? (
+              <Botao papel="outro" icone={Undo2} {...desfazer}>
+                Desfazer
+              </Botao>
+            ) : null}
+          </>
+        }
+        acao={
+          passed || readOnly ? null : quase && !dito ? (
+            <Botao papel="denovo" onClick={largar}>
+              Tentar de novo
+            </Botao>
+          ) : (
+            <Botao papel="terminar" disabled={disabled || !canCheck} onClick={conferir}>
+              Conferir
+            </Botao>
+          )
+        }
+      >
+        {pecas}
+        {passed ? <EstrelasQueSobem /> : null}
+      </MissaoNaAula>
     )
   }
   return (
