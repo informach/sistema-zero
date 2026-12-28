@@ -1869,7 +1869,7 @@
     content: "";
   }
   [data-band="faisca"] .kz-janela--apoios [aria-checked="false"] > .kz-chave {
-    background: #8592ab;
+    background: var(--kz-chave-desligada);
   }
   @media (width >= 64rem) {
     [data-band="faisca"] :is(.kz-janela--apoios, .kz-janela--conta) {
