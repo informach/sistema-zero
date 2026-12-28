@@ -30,7 +30,8 @@ export function lerMapa(
   documento?: MapaInicial['dados'],
 ) {
   if (documento) {
-    const dados = documento.then((resultado) => {
+    // O then do React Flight não encadeia. Converter em promessa nativa antes de dividir.
+    const dados = Promise.resolve(documento).then((resultado) => {
       signal.throwIfAborted()
       return resultado
     })

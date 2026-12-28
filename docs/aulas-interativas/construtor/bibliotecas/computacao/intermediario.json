@@ -102,7 +102,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -352,7 +352,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -595,7 +595,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -835,7 +835,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -929,7 +929,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Do outro lado Você recebeu os sinais. Toque no papel para reconstruir o desenho. Confira com o código.",
+                    "prompt": "Do outro lado Você recebeu os sinais. Toque nos quadrinhos da tela para reconstruir o desenho. Confira com o código.",
                     "hints": [
                       "Pinte apenas os lugares com um. Compare o centro com a versão antiga."
                     ],
@@ -1080,7 +1080,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1325,7 +1325,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1570,7 +1570,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1805,7 +1805,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2045,7 +2045,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2283,7 +2283,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2521,7 +2521,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",

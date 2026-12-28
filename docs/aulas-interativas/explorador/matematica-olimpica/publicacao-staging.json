@@ -953,9 +953,7 @@
       "bytes": 439506
     }
   },
-  "pending": [
-    "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
-  ],
+  "pending": ["Revisão independente e ensaio com alunos antes de avaliar promoção para produção."],
   "sequencial": true,
   "percentualVideo": 95
 }

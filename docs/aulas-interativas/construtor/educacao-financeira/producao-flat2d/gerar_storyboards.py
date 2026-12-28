@@ -485,7 +485,7 @@ AULAS = {
 12: dict(
     objetivo='Calcular um resultado bruto de uma ação sem prometer ganho e separar a bolsa, o lugar, do Ibovespa, o número que resume.',
     bncc='EF05MA07 · EF05MA22 · EF05MA24',
-    faca='Como no vídeo: registrar compra, dividendo e venda sem o preço de depois e dizer o resultado se a venda fosse por quarenta e seis. Agora outro caso: ligar FII, Fiagro, ETF e BDR às suas pistas e escolher a frase que separa a bolsa do índice.',
+    faca='Como no vídeo: registrar compra, dividendo e venda sem o preço de depois e dizer o resultado se a venda fosse por quarenta e seis. Agora outro caso: separar a bolsa do índice e comparar duas lojas com o placar do grupo.',
     clipes={
     K + 'a12-p01': dict(
         elenco=['helena', 'dede-crianca'], cenario='sorveteria',
@@ -514,7 +514,7 @@ AULAS = {
             L('Ele não é um lugar', 'comparação', 'O cartão Ibovespa aparece do outro lado, fora do contorno.', 'Helena volta, `apontar-d`', 'cartão B3', 'outro nome', 'cartao-ibovespa', 'aparecer', pose='apontar-d'),
             L('como o placar de um time', 'médio', 'Meme vetorial de 2 s: um placar de futebol com o time na frente.', 'Helena `apresentar`', 'cartões', 'analogia', 'meme-placar', 'troca de estado', pose='apresentar'),
             L('não conta o que cada jogador fez', 'comparação', 'Os jogadores lado a lado, de costas, sem mostrar quem jogou bem.', 'Helena `pensar`', 'placar', 'limite do índice', 'jogadores', 'aparecer', pose='pensar'),
-            L('outros tipos de papel', 'conjunto', 'Três cartões virados passam pelo painel, sem nome.', 'sem gesto novo', 'cartões B3 e Ibovespa', 'outros papéis', 'cartoes-virados', 'mover'),
+            L('Imagine duas lojas nessa feira', 'conjunto', 'Duas fachadas entram com as setas ainda cobertas.', 'sem gesto novo', 'cartões B3 e Ibovespa', 'comparar as lojas', 'cartoes-virados', 'mover'),
             L('Hoje o jornal disse que o Ibovespa subiu', 'comparação', 'O cartão Ibovespa ganha uma seta para cima.', 'sem gesto novo', 'jogadores', 'nova situação', 'cartao-ibovespa', 'troca de estado'),
             ESCUTA('dá para dizer que todas as ações do grupo subiram?', 'comparação', 'As ações do grupo cobertas por cartões virados.', 4, 'passar a vez', 'cartoes-virados'),
         ],
@@ -586,7 +586,7 @@ CASOS = {
     9: ('três contratos e seus espaços de classificação', 'cartões de siglas separados das descrições'),
     10: ('linha do tempo vazia e três datas ainda soltas', 'três títulos ao lado dos cartões de características'),
     11: ('papéis e destinatários sem setas entre eles', 'um escudo e cartões dos dois grupos separados'),
-    12: ('sorveteria e movimentos da conta de Dedé', 'cartões de siglas e figuras das pistas'),
+    12: ('sorveteria e movimentos da conta de Dedé', 'B3, Ibovespa, sorveteria e loja de sucos em cartões soltos'),
     13: ('mochila e etiquetas da compra, sem soma', 'contrato com três espaços em branco'),
 }
 for numero, (primeiro, segundo) in CASOS.items():

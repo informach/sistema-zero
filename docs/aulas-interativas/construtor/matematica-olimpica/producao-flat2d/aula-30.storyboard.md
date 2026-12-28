@@ -53,10 +53,10 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não é.” | detalhe | Na foto de 4 por 7, o skate aparece curto e alto; uma seta grande na altura e uma seta curta na largura. | Dedé `surpresa` | foto pequena | explicar o engano |
 | 6 | “O dobro de dois é quatro, e o dobro de cinco é dez.” | detalhe | A foto do Dedé estica até 10 de largura; quatro cópias da foto pequena, duas em cima e duas embaixo, cobrem a foto grande sem sobrar nada. | só a voz da Helena | altura | corrigir e conferir |
 | 7 | “Para ampliar, multiplique todos os lados pelo mesmo número.” | medio | Dedé sorri; na tela, o skate grande, sem entortar. | Helena `apresentar` (satisfeita); Dedé `comemorar` | foto | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que somar dois em cada lado não faz o dobro.” | medio | A cena parada na foto certa, 4 por 10. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que somar dois em cada lado não faz o dobro.” | medio | A cena parada na foto certa, 4 por 10. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Somei dois em cada lado, ficou o dobro!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a foto certa do skate, 4 por 10, com quatro fotos pequenas cabendo dentro dela, enquanto quem assiste explica em voz alta.
+**Último quadro:** a foto certa do skate, 4 por 10, com quatro fotos pequenas cabendo dentro dela, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `computador-da-sala`, objetos `foto-do-skate`, `malha-de-quadradinhos`, `numeral-grande`. O que falta desenhar está no [README](README.md).

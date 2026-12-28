@@ -30,4 +30,4 @@ computacao-construtor-a04-p02
 
 ## Para observar
 
-Represente um sensor com cada mão. Testem o caso em que ambos estão ativos e o caso em que nenhum está.
+No painel dos sensores, teste dois casos que diferem apenas na luz. Compare os alertas.

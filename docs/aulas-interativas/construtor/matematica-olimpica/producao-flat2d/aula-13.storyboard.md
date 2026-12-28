@@ -54,10 +54,10 @@ Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Que os lados não estão mais iguais.” | detalhe | Três pesinhos saem da direita, e o ponteiro volta para o meio; ficam 2 potes contra 16 pesinhos. | Debinha `surpresa` | potes | explicar o engano |
 | 6 | “Agora, sim: dois potes pesam dezesseis pesinhos, e cada pote pesa oito.” | detalhe | Os 16 pesinhos se separam em dois grupos de 8, um embaixo de cada pote. | só a voz da Helena | balança | contar junto |
 | 7 | “Confira no começo: oito mais oito, mais três, dezenove.” | detalhe | A balança do começo volta, com 8, 8 e 3 à esquerda e 19 à direita. | Helena `apresentar` (satisfeita); Debinha `comemorar` | prato da direita | conferir |
-| 8 | “Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.” | medio | A cena parada na balança reta, com 2 potes contra 16 pesinhos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que os três pesinhos precisam sair dos dois pratos.” | medio | A cena parada na balança reta, com 2 potes contra 16 pesinhos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Pronto, dois potes pesam dezenove pesinhos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste explica em voz alta.
+**Último quadro:** a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-da-cozinha`, objetos `balanca-de-pratos`, `pote-de-mel`, `pesinho`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

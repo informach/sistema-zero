@@ -56,10 +56,10 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Vamos medir.” | detalhe | Uma seta sobe em cada dia, da mínima à máxima, com 10 no sábado e 13 no domingo. | só a voz da Helena | colunas | contar junto |
 | 6 | “Quem mais mudou foi o domingo.” | detalhe | A coluna de 35 ganha contorno, com a palavra quente; a seta de 13 ganha contorno, com a palavra mudou. | Dedé `surpresa` | outras colunas | explicar o engano |
 | 7 | “São duas perguntas diferentes.” | medio | As duas colunas do domingo ficam acesas; Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `comemorar` | painel | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.” | medio | A cena parada no gráfico, com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que o domingo mudou mais, mesmo sendo mais fresco.” | medio | A cena parada no gráfico, com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Sábado foi o mais quente, então mudou mais!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o gráfico do sábado e do domingo com as setas de 10 e 13, enquanto quem assiste explica em voz alta.
+**Último quadro:** o gráfico do sábado e do domingo com as setas de 10 e 13, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `piscina-do-clube`, objetos `painel-do-tempo`, `grafico-de-duas-colunas`, `seta-de-diferenca`. O que falta desenhar está no [README](README.md).

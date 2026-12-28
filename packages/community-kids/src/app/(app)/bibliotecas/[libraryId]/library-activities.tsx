@@ -200,6 +200,7 @@ export function LibraryActivities({
   if (trilha && !catalog.page?.hasMore)
     return (
       <MapaDasMissoes
+        key={subjectKey + libraryId}
         {...daBiblioteca}
         paradas={trilha}
         href={(item) => enderecoDaAtividade(libraryId, item, origem)}

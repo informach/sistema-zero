@@ -45,7 +45,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-26-conferir · Olho no engano: um metro não tem dez centímetros
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `entrada-do-zoologico` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `entrada-do-zoologico` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,10 +56,10 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Parece demais.” | detalhe | Ao lado do balão, sete campos de futebol desenhados em fila; depois uma fita de 1 m com 100 cm marcados ganha contorno. | só a voz da Helena | balão | explicar o engano |
 | 6 | “Então são sete mil centímetros em grupos de cem: setenta metros.” | detalhe | Os 7.000 cm se juntam em grupos de 100 cm e aparece 70 m grande. | só a voz da Helena | mapa | contar junto |
 | 7 | “Por isso, depois de passar a metros, pergunte se o tamanho faz sentido.” | medio | O balão do Dedé some; ele faz cara de descoberta e a Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | mapa | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.” | medio | A cena parada no mapa com 70 m e a fita de um metro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé quantos centímetros tem um metro e por que isso muda a resposta.” | medio | A cena parada no mapa com 70 m e a fita de um metro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Nossa, são setecentos metros de caminho!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste explica em voz alta.
+**Último quadro:** o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `entrada-do-zoologico`, objetos `mapa-do-zoologico`, `regua-de-escola`, `balao-de-pensamento`, `campo-de-futebol-desenhado`, `fita-de-um-metro`. O que falta desenhar está no [README](README.md).

@@ -3452,7 +3452,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a12-p02",
       "aula": 12,
-      "duracaoEstimadaS": 75,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -3490,7 +3490,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "outros tipos de papel",
+          "ancora": "Imagine duas lojas nessa feira",
           "plano": "conjunto"
         },
         {
@@ -3560,10 +3560,10 @@
           "pose": "pensar"
         },
         {
-          "ancora": "outros tipos de papel",
+          "ancora": "Imagine duas lojas nessa feira",
           "alvo": "cartoes-virados",
           "mecanismo": "mover",
-          "detalhe": "Três cartões virados passam pelo painel, sem nome."
+          "detalhe": "Duas fachadas entram com as setas ainda cobertas."
         },
         {
           "ancora": "Hoje o jornal disse que o Ibovespa subiu",
@@ -3595,18 +3595,18 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "Depois, descubra o que cada sigla representa.",
+          "ancora": "Depois, monte o painel da feira com o lugar, o placar e as duas lojas.",
           "alvo": "caso-2",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, mostrar cartões de siglas e figuras das pistas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
+          "detalhe": "Ao lado, mostrar B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada."
         },
         {
-          "ancora": "Depois, descubra o que cada sigla representa.",
+          "ancora": "Depois, monte o painel da feira com o lugar, o placar e as duas lojas.",
           "alvo": "helena",
           "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, cartões de siglas e figuras das pistas. O primeiro fica em destaque, sem solução."
+      "terminaEm": "Os dois casos na ordem da atividade. Primeiro, sorveteria e movimentos da conta de Dedé. Depois, B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. O primeiro fica em destaque, sem solução."
     },
     {
       "clipe": "olitef-construtor-fundamentos-a13-p01",

@@ -57,10 +57,10 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Catorze dentro dos aros, mais seis do lado de fora: vinte convidados.” | detalhe | Uma moldura envolve os aros e as bolinhas de fora; embaixo, 14 + 6 = 20. | só a voz da Helena | aros | contar junto |
 | 7 | “como achar quem não comeu?” | detalhe | O 20 na moldura e o 14 nos aros; o lado de fora fica vazio e pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 8 | “Tire do total quem está nos aros: vinte menos catorze, seis.” | detalhe | O 14 sai do 20, e as seis bolinhas voltam ao lado de fora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | aros | nomear a ideia |
-| 9 | “Explique em voz alta para a Debinha por que os seis também contam.” | medio | A cena parada na moldura com os aros e as seis bolinhas de fora. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 9 | “Pense em como explicar para a Debinha por que os seis também contam.” | medio | A cena parada na moldura com os aros e as seis bolinhas de fora. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Vieram catorze convidados para a minha festa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste explica em voz alta.
+**Último quadro:** os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `salao-de-festa`, objetos `bolo`, `brigadeiro`, `aro-azul`, `aro-laranja`, `bolinha-de-pessoa`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

@@ -247,7 +247,7 @@ const manifest = ActivityManifestSchema.parse({
             estimatedMinutes: 6,
             prerequisites: [],
             supports: ['Figuras e voz do Zappy.'],
-            alternatives: ['Apontar e pedir que um adulto toque.'],
+            alternatives: ['Usar os controles da tela para fazer uma escolha por vez.'],
             steps: game.rounds.map((row, j) => ({
               key: criteria[j],
               title: steps[j],

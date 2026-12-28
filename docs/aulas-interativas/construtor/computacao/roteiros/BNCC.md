@@ -2,7 +2,7 @@
 
 [Fonte curricular](../../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, páginas 24 a 33. A grafia EF05CO011 da página 32 corresponde à habilidade também indexada como EF05CO11.
 
-O quadro relaciona as aulas às habilidades anuais da BNCC Computação. Use as observações para distinguir o que a criança fez sozinha, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Em dupla, alternem quem monta, quem prevê e quem testa.
+O quadro relaciona as aulas às habilidades anuais da BNCC Computação. Use as observações para distinguir o que a criança fez sozinha, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Na plataforma, a criança monta, prevê, testa e revê a própria solução. A prática individual não certifica colaboração interpessoal.
 
 ## EF04CO01 · Aula 1 · O mapa da reserva
 
@@ -20,7 +20,7 @@ Editar a situação do abrigo e demonstrar que seu código e sua posição não 
 
 Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências e repetições simples e aninhadas (iterações definidas e indefinidas), para resolver problemas de forma independente e em colaboração.
 
-Simular repetições aninhadas e distinguir uma fileira de três mudas de três fileiras. Em dupla, variar a posição da cerca e executar até o sinal.
+Simular repetições aninhadas e distinguir uma fileira de três mudas de três fileiras. Na oficina, variar o tamanho das fileiras e a posição da cerca. Comparar a previsão com a simulação.
 
 ## EF04CO04 · Aula 6 · O recado em pixels
 
@@ -98,7 +98,7 @@ Conectar o pedido do aplicativo ao sistema operacional e ao dispositivo correto.
 
 Acessar as informações na Internet de forma crítica para distinguir os conteúdos confiáveis de não confiáveis.
 
-Simular a avaliação de um aviso. Para completar, acessar com um adulto duas páginas reais sobre uma reserva. Checar autor, data e evidência, explicar uma escolha e registrar o que ficou incerto. Se houve apenas simulação, marcar a navegação real como pendente.
+Na oficina, compare os quatro avisos fictícios dentro da plataforma. Confira autor, data e origem da informação. Identifique duas fontes independentes e revise a conclusão. A evidência é de análise de fontes simuladas. Não há navegação externa.
 
 ## EF05CO09 · Aula 11 · Dados e autoria
 
@@ -120,4 +120,4 @@ Justificar o uso de papel ou de um editor local sem rede. Comparar com as necess
 
 ## Progressão nos anos iniciais
 
-Na síntese dos anos iniciais, EF15CO01 se articula com as aulas 1, 2 e 14, EF15CO02 com 3, 5 e 14, EF15CO03 com 4 e EF15CO04 com a divisão do boletim em filtro, produção e revisão na 14. EF15CO05 aparece na aula 6, EF15CO06 e EF15CO07 na 7, EF15CO08 nas aulas 8 a 13 e EF15CO09 em 10, 11 e 14. Para verificar transferência, em dupla criem outra situação com novos dados e expliquem a regra sem consultar a solução.
+Na síntese dos anos iniciais, EF15CO01 se articula com as aulas 1, 2 e 14, EF15CO02 com 3, 5 e 14, EF15CO03 com 4 e EF15CO04 com a divisão do boletim em filtro, produção e revisão na 14. EF15CO05 aparece na aula 6, EF15CO06 e EF15CO07 na 7, EF15CO08 nas aulas 8 a 13 e EF15CO09 em 10, 11 e 14. Na oficina da aula 14, mude os registros e teste a regra antes de consultar o resultado.

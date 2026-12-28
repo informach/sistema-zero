@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-somar-com-troca-e-pensar-
 
 ## Clipe video-3-ideia · Pensar antes quanto vai dar
 
-Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `galpao-da-reciclagem` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `galpao-da-reciclagem` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “O Dedé fez a conta depressa e escreveu três mil e dez.” | conjunto | Dedé escreve 3.010 no quadro, embaixo do 4.000. | Helena `repouso` (duvida); Dedé `apontar-d` | 4.000 | mostrar um resultado estranho |
 | 7 | “Dá para confiar nesse resultado?” | conjunto | Nada se mexe; 3.010 e 4.000 na mesma tela. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
 | 8 | “Não dá: está quase mil longe do que a gente pensou.” | comparacao | Uma régua entre 3.010 e 4.000 mostra a distância grande; o 3.010 ganha um ponto de interrogação. | Dedé `surpresa` | números | usar a estimativa |
-| 9 | “Diga em voz alta para o Dedé o número redondo que serve de aviso.” | conjunto | O 4.000 pulsa no alto do quadro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 9 | “Encontre na tela o número redondo que serve de aviso.” | conjunto | O 4.000 pulsa no alto do quadro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro branco com a soma do Dedé, 3.010, e o número redondo 4.000 ao lado, enquanto quem assiste diz se dá para confiar.
 
@@ -45,7 +45,7 @@ Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-conferir · Olho no engano: dois algarismos numa casa só
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,10 +56,10 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não pode.” | detalhe | Ao lado da conta aparece 160 + 80 = 240; o 14 e o 12 ganham contorno dentro das casas. | Debinha `surpresa` | conta | explicar o engano |
 | 6 | “Catorze unidades são uma dezena e quatro unidades.” | detalhe | O 1 da troca sobe para cima das dezenas e depois para cima das centenas; embaixo ficam 2, 3 e 4. | só a voz da Helena | parcelas | contar junto |
 | 7 | “Agora sim: pertinho do que dava para esperar.” | conjunto | Debinha sorri; 234 e 240 lado a lado. | Helena `apresentar` (satisfeita); Debinha `comemorar` | conta | conferir |
-| 8 | “Conte em voz alta para a Debinha o que fazer quando uma casa passa de nove.” | medio | A cena parada na conta certa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Veja na tela e pense em como contar para a Debinha o que fazer quando uma casa passa de nove.” | medio | A cena parada na conta certa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Uau, onze mil duzentas e catorze figurinhas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a conta armada certa, com o 1 da troca em cima das dezenas e das centenas, enquanto quem assiste explica em voz alta.
+**Último quadro:** a conta armada certa, com o 1 da troca em cima das dezenas e das centenas, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `album-de-figurinhas`, `conta-armada`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).

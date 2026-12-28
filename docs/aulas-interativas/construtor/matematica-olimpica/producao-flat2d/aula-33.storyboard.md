@@ -74,10 +74,10 @@ Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não foram.” | detalhe | A chave em detalhe: quatro cliques, girando para a direita, fecham um círculo completo. | só a voz da Helena | chave | explicar o engano |
 | 6 | “Quatro, oito, doze: três voltas inteiras.” | detalhe | Três círculos completos acendem, um de cada vez; depois, três quartos de mais um círculo. | só a voz da Helena | voltas contadas | contar junto |
 | 7 | “Então, antes de contar voltas, junte os quartos de quatro em quatro.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa` | caixinha | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha a diferença entre um clique e uma volta.” | medio | A cena parada nas três voltas e nos três quartos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha a diferença entre um clique e uma volta.” | medio | A cena parada nas três voltas e nos três quartos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Oba, dei quinze voltas na chave!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste explica em voz alta.
+**Último quadro:** a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `caixinha-de-musica`, `chave-de-corda`, `marca-de-quarto`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).
