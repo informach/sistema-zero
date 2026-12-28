@@ -22,7 +22,7 @@ export function AdultoDoJogo({
   mecanica: FaiscaGameMechanic
   feitas: number
 }) {
-  const { parada, pagina, faixa } = jogoNaTrilha(content.title, mecanica)
+  const { parada, pagina, faixa } = jogoNaTrilha(content.title, mecanica, content)
   const guia = FAISCA_GAME_MECHANIC_GUIDE[mecanica]
   // As paradas do Básico não trazem o texto delas: vale o da brincadeira.
   const treina = parada?.stop.skill ?? guia.skill

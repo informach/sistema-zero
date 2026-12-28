@@ -34,7 +34,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
 import { Arquivos, Editor, Navegador } from './aplicativos'
 import { Laboratorio } from './laboratorio'
@@ -72,6 +72,10 @@ function Icon({ app }: { app: App }) {
 }
 function Relogio() {
   const [now, set] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => set(new Date()), 30000)
+    return () => clearInterval(id)
+  }, [])
   return (
     <button type="button" title="Atualizar hora" onClick={() => set(new Date())}>
       {now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
@@ -99,6 +103,7 @@ function Janela({
       data-max={max}
       aria-label={app}
       onPointerDown={focus}
+      onFocus={focus}
       style={{ left: max ? 0 : pos.x, top: max ? 0 : pos.y }}
     >
       <header
@@ -199,7 +204,10 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
         return false
       }
       const steps = play.steps.slice()
-      if (/^(campo:|cel:|pago$|periodos$|lado$|altura$)/.test(key) && steps.at(-1)?.[0] === key)
+      if (
+        /^(rascunho:|campo:|cel:|pago$|periodos$|lado$|altura$)/.test(key) &&
+        steps.at(-1)?.[0] === key
+      )
         steps.pop()
       if (!change([...steps, cmd])) return false
       notice(msg)

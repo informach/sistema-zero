@@ -20,6 +20,7 @@ import { useState } from 'react'
 import type { App, Tela } from './index'
 
 export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolean }) {
+  const [popup, menu] = useState(false)
   const [dir, go] = useState(trash ? 'lixo' : 'pc'),
     [ids, pick] = useState<string[]>([]),
     [name, type] = useState(''),
@@ -54,6 +55,7 @@ export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolea
     }
   }
   function action(a: string) {
+    menu(false)
     if (a === 'colar') {
       if (act(a, dir, 'Colado nesta pasta.')) pick([])
     } else if (a === 'nova' || (a === 'renomear' && one)) {
@@ -87,9 +89,30 @@ export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolea
       }}
       onContextMenu={(e) => {
         e.preventDefault()
-        notice('Use os botões na barra de Arquivos ou Ctrl+C, Ctrl+X e Ctrl+V.')
+        const id =
+          e.target instanceof Element
+            ? e.target.closest<HTMLElement>('[data-arquivo]')?.dataset.arquivo
+            : undefined
+        if (id) pick([id])
+        menu(!trash)
       }}
     >
+      {popup && (
+        <div className="sv-row sv-note">
+          {[
+            ['copiar', 'Copiar · Ctrl+C'],
+            ['recortar', 'Recortar · Ctrl+X'],
+            ['colar', 'Colar · Ctrl+V'],
+          ].map(([key, label]) => (
+            <button type="button" key={key} onClick={() => action(key!)}>
+              {label}
+            </button>
+          ))}
+          <button type="button" onClick={() => menu(false)}>
+            Fechar menu
+          </button>
+        </div>
+      )}
       {!trash && (
         <>
           <div className="sv-row">
@@ -172,6 +195,7 @@ export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolea
           <button
             type="button"
             key={f.id}
+            data-arquivo={f.id}
             aria-pressed={ids.includes(f.id)}
             onDoubleClick={() => enter(f)}
             onClick={(e) => {
@@ -197,12 +221,12 @@ export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolea
           <button type="button" onClick={() => enter(one)}>
             {trash ? 'Restaurar' : 'Abrir'} {one.name}
           </button>
-          {!trash && one.kind !== 'pasta' && (
+          {!trash && one.folder === 'nuvem' && one.kind !== 'pasta' && (
             <label>
               Compartilhar{' '}
               <select
-                value={s.values.acesso ?? 'Só eu'}
-                onChange={(e) => act('acesso', e.target.value)}
+                value={s.values[`acesso:${one.id}`] ?? 'Só eu'}
+                onChange={(e) => act(`acesso:${one.id}`, e.target.value)}
               >
                 <option>Só eu</option>
                 <option>Leitura</option>
@@ -228,8 +252,8 @@ type Tab = { q: string; history: string[]; at: number }
 const empty: Tab = { q: '', history: [''], at: 0 }
 export function Navegador({ s, c, act }: Tela) {
   const [tabs, set] = useState<Tab[]>([empty]),
-    [i, select] = useState(0),
-    [stars, mark] = useState<string[]>([])
+    [i, select] = useState(0)
+  const stars = s.seen.filter((k) => s.values[`fav:${k}`])
   const tab = tabs[i]!,
     v = s.values
   const page = c.pages.find((p) => p.id === tab.history[tab.at])
@@ -237,7 +261,11 @@ export function Navegador({ s, c, act }: Tela) {
     set(tabs.map((a, n) => (n === i ? { ...a, ...t } : a)))
   }
   function navigate(id: string, q: string) {
-    if (!act('busca', q)) return
+    const url = q.trim().match(/^reserva\.local\/([a-z0-9-]+)$/i)
+    if (url?.[1]) {
+      if (!act('endereco', url[1])) return
+      id = url[1]
+    } else if (!act('busca', q)) return
     update({ history: [...tab.history.slice(0, tab.at + 1), id], at: tab.at + 1, q })
   }
   function visit(id: string) {
@@ -273,6 +301,20 @@ export function Navegador({ s, c, act }: Tela) {
           <Plus />
           Aba
         </button>
+        {tabs.length > 1 && (
+          <button
+            type="button"
+            aria-label="Fechar aba"
+            onClick={() => {
+              const rest = tabs.filter((_, n) => n !== i)
+              set(rest)
+              select(0)
+              act('busca', rest[0]!.q)
+            }}
+          >
+            ×
+          </button>
+        )}{' '}
         Busca simulada
       </div>
       <div className="sv-row">
@@ -295,6 +337,7 @@ export function Navegador({ s, c, act }: Tela) {
         <input
           aria-label="Pesquisar"
           placeholder="O que você procura?"
+          title="Palavras ou endereço reserva.local"
           value={tab.q}
           maxLength={80}
           onChange={(e) => update({ q: e.target.value })}
@@ -312,6 +355,8 @@ export function Navegador({ s, c, act }: Tela) {
       </div>
       {page ? (
         <article>
+          <small>reserva.local/{page.id}</small>
+          <br />
           <strong>{page.title}</strong>
           <p>
             {page.author} · {page.date} {page.ad ? ' · Publicidade' : ''}
@@ -328,13 +373,7 @@ export function Navegador({ s, c, act }: Tela) {
             <button
               type="button"
               aria-pressed={stars.includes(page.id)}
-              onClick={() =>
-                mark(
-                  stars.includes(page.id)
-                    ? stars.filter((k) => k !== page.id)
-                    : [...stars, page.id],
-                )
-              }
+              onClick={() => act('favorito', page.id)}
             >
               <Star />
               Favorito
@@ -351,7 +390,7 @@ export function Navegador({ s, c, act }: Tela) {
             const p = c.pages.find((x) => x.id === id)!
             return (
               <button type="button" key={id} className="sv-result" onClick={() => visit(id)}>
-                {p.title} · {p.date} · {p.ad ? 'Anúncio' : p.author}
+                {p.title} · {p.date} · {p.ad ? 'Anúncio' : 'Notícia'}
               </button>
             )
           })}
@@ -448,14 +487,13 @@ function Conta() {
 }
 export function Editor({ app, s, act, file }: Tela & { app: App; file?: VirtualFile }) {
   const kind = app === 'Texto' ? 'texto' : app === 'Slides' ? 'slides' : 'projeto',
-    f = file?.kind === kind ? file : undefined
-  const [body, set] = useState(
-      f?.body ?? (kind === 'projeto' && app === 'Desenho' ? '0'.repeat(64) : ''),
-    ),
-    [name, type] = useState(f?.name ?? ''),
+    f = app !== 'Mensagens' && file?.kind === kind ? file : undefined
+  const body = s.values[`rascunho:${app}`] ?? f?.body ?? (app === 'Desenho' ? '0'.repeat(64) : '')
+  const set = (value: string) => act(`rascunho:${app}`, value)
+  const [name, type] = useState(f?.name ?? ''),
     [color, ink] = useState('1'),
     [slide, next] = useState(-1),
-    [bold, format] = useState(false),
+    bold = (s.values.formato ?? s.values[`formato:${f?.name}`]) === 'forte',
     [dest, to] = useState(f?.folder ?? 'pc')
   const v = s.values
   if (app === 'Calculadora') return <Conta />
@@ -543,6 +581,33 @@ export function Editor({ app, s, act, file }: Tela & { app: App; file?: VirtualF
               </button>
             ))}
           </div>
+          <div className="sv-row">
+            <button
+              type="button"
+              onClick={() =>
+                set([...body].map((p, i) => (i >= 16 && i <= 47 ? color : p)).join(''))
+              }
+            >
+              Faixa
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                set(
+                  [...body]
+                    .map((p, i) =>
+                      [11, 12, 18, 21, 25, 30, 33, 38, 42, 45, 51, 52].includes(i) ? color : p,
+                    )
+                    .join(''),
+                )
+              }
+            >
+              Círculo
+            </button>
+            <button type="button" onClick={() => set('0'.repeat(64))}>
+              Limpar
+            </button>
+          </div>
           <Pixels body={body} paint={(i) => set(body.slice(0, i) + color + body.slice(i + 1))} />
         </>
       ) : app === 'Slides' ? (
@@ -567,7 +632,7 @@ export function Editor({ app, s, act, file }: Tela & { app: App; file?: VirtualF
           <button
             type="button"
             onClick={() => {
-              if (slide >= 0 || act('apresentar', 'sim')) next(slide === 1 ? -1 : slide + 1)
+              if (slide >= 0 || act('apresentar', body)) next(slide === 1 ? -1 : slide + 1)
             }}
           >
             {slide < 0 ? 'Apresentar após salvar' : slide ? 'Voltar' : 'Próximo'}
@@ -575,7 +640,11 @@ export function Editor({ app, s, act, file }: Tela & { app: App; file?: VirtualF
         </>
       ) : (
         <>
-          <button type="button" aria-pressed={bold} onClick={() => format(!bold)}>
+          <button
+            type="button"
+            aria-pressed={bold}
+            onClick={() => act('formato', bold ? 'normal' : 'forte')}
+          >
             Negrito
           </button>
           <textarea

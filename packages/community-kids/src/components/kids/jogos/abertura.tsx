@@ -235,7 +235,7 @@ export function AberturaDoJogoDaTrilha({
   voltar: { href: string; label: string }
 }) {
   const [adulto, setAdulto] = useState(false)
-  const jogo = jogoNaTrilha(content.title, mecanica)
+  const jogo = jogoNaTrilha(content.title, mecanica, content)
   const faisca = jogo.faixa === 'faisca'
   const total = content.steps.length
   const [dispensada, dispensar] = useState<string | null>(null)

@@ -76,12 +76,6 @@ const schema = z.strictObject({
     'bolsa',
     'banco',
     'jornal',
-    'medidas',
-    'sorteio',
-    'balanca',
-    'rota',
-    'sensor',
-    'pixels',
   ]),
   data: z.array(z.number().int().min(-1000000).max(1000000)).max(60),
   labels: z.array(text).max(16),
@@ -177,6 +171,29 @@ const validName = (name: string) =>
   !/^\.+$/.test(name)
 export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
   const v = s.values
+  if (key === 'pago' && !value && c.model === 'banco') {
+    delete v.pago
+    return ''
+  }
+  if (key === 'favorito' && s.seen.includes(value)) {
+    const k = `fav:${value}`
+    v[k] = v[k] ? '' : 'sim'
+    return ''
+  }
+  if (key === 'formato' && c.apps.includes('Texto') && ['normal', 'forte'].includes(value)) {
+    v.formato = value
+    return ''
+  }
+  if (key === 'rascunho:Desenho' && !/^[0-3]{64}$/.test(value)) return 'Use a grade do desenho.'
+  if (
+    key.startsWith('rascunho:') &&
+    c.apps.some(
+      (a) => key === `rascunho:${a}` && ['Texto', 'Desenho', 'Slides', 'Mensagens'].includes(a),
+    )
+  ) {
+    v[key] = value
+    return ''
+  }
   const [action = '', target = ''] = key.split(':')
   const find = (k: string) => s.files.find((f) => f.id === k)
   const allowed = (a: (typeof apps)[number]) => c.apps.includes(a)
@@ -199,7 +216,25 @@ export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
       (f) => f.id !== except && f.folder === k && f.name.toLowerCase() === name.toLowerCase(),
     )
   const f = find(target)
-  if (key === 'busca' && allowed('Navegador') && v.net !== 'off' && value.length <= 80) {
+  if (
+    key.startsWith('acesso:') &&
+    allowed('Arquivos') &&
+    f &&
+    alive(f) &&
+    f.folder === 'nuvem' &&
+    ['Só eu', 'Leitura', 'Edição'].includes(value)
+  ) {
+    v[key] = value
+    v.acesso = value
+  } else if (
+    key === 'endereco' &&
+    allowed('Navegador') &&
+    v.net !== 'off' &&
+    c.pages.some((p) => p.id === value)
+  ) {
+    if (!s.seen.includes(value)) s.seen.push(value)
+    v.pagina = value
+  } else if (key === 'busca' && allowed('Navegador') && v.net !== 'off' && value.length <= 80) {
     s.results = buscar(c, value).map((p) => p.id)
     v.busca = value
   } else if (key === 'pagina' && s.results.includes(value) && v.net !== 'off') {
@@ -224,6 +259,12 @@ export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
     )
       return 'Este arquivo precisa de conexão.'
     v.aberto = a.id
+    if (a.kind === 'texto') {
+      v['rascunho:Texto'] = a.body
+      v.formato = v[`formato:${a.name}`] ?? 'normal'
+    }
+    if (a.kind === 'slides') v['rascunho:Slides'] = a.body
+    if (a.kind === 'projeto') v['rascunho:Desenho'] = a.body
     if (v.net === 'off') v.offline = a.body
     if (a.kind === 'projeto') v.editavel = a.name
   } else if ((key === 'copiar' || key === 'recortar') && allowed('Arquivos')) {
@@ -309,6 +350,7 @@ export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
     if (!body.trim()) return 'Crie o conteúdo antes de salvar.'
     const old = s.files.find((x) => x.folder === target && x.name === name)
     if (old && old.kind !== kind) return 'Use outro nome para manter a versão editável.'
+    if (kind === 'texto') v[`formato:${name}`] = v.formato ?? 'normal'
     if (old) old.body = body
     else
       s.files.push({
@@ -361,11 +403,19 @@ export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
     key === 'apresentar' &&
     s.files.some(
       (x) =>
-        x.kind === 'slides' && x.body.split('~').filter((t) => t.trim()).length >= 2 && alive(x),
+        x.kind === 'slides' &&
+        (value === 'sim' || x.body === value) &&
+        x.body.split('~').filter((t) => t.trim()).length >= 2 &&
+        alive(x),
     )
   )
     v.apresentar = 'sim'
-  else if (/^cel:[0-9]{1,2}$/.test(key) && /^-?[0-9]{0,6}([,.][0-9]{0,2})?$/.test(value))
+  else if (
+    allowed('Planilha') &&
+    Number(target) < c.labels.length &&
+    /^cel:[0-9]{1,2}$/.test(key) &&
+    /^-?[0-9]{0,6}([,.][0-9]{0,2})?$/.test(value)
+  )
     v[key] = value.replace(',', '.')
   else if (
     key === 'voto' &&
@@ -376,43 +426,26 @@ export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
     v.total = String(Number(v.total || 0) + 1)
   } else if (key === 'voto') return 'Procure a coluna com o nome da resposta.'
   else if (
-    [
-      'x',
-      'y',
-      'quantidade',
-      'mes',
-      'periodos',
-      'angulo',
-      'peso',
-      'passo',
-      'grafico',
-      'escolha',
-      'filtro',
-      'pago',
-      'receita',
-      'gasto',
-      'a',
-      'b',
-      'litros',
-      'sorteio',
-      'tipo',
-      'parcela',
-      'entrega',
-      'grade',
-      'esquerda',
-      'direita',
-      'taxa',
-      'compra',
-      'produto',
-      'linha',
-      'lado',
-      'altura',
-      'preco',
-    ].includes(key) &&
+    ((key === 'pago' && c.model === 'banco') ||
+      (key === 'quantidade' && c.model === 'loja' && Number(value) >= 1 && Number(value) <= 5) ||
+      (key === 'produto' && c.model === 'loja' && Number(value) <= 1) ||
+      (key === 'mes' && c.model === 'bolsa' && Number(value) >= 1 && Number(value) <= 3) ||
+      (key === 'linha' &&
+        ['temperatura', 'jornal'].includes(c.model) &&
+        Number(value) < c.labels.length) ||
+      (key === 'periodos' && ['juros', 'orcamento'].includes(c.model) && Number(value) <= 8) ||
+      (key === 'grafico' && allowed('Planilha') && Number(value) >= 1 && Number(value) <= 3) ||
+      (['lado', 'altura'].includes(key) &&
+        c.model === 'geometria' &&
+        Number(value) >= 1 &&
+        Number(value) <= 10)) &&
     /^\d{1,6}$/.test(value)
-  )
+  ) {
     v[key] = value
-  else return 'Essa ação não está disponível. Confira o nome e o destino.'
+    if (key === 'produto' && Number(v.quantidade ?? 1) === 1) v[`comparou:${value}`] = 'sim'
+    if (key === 'produto' || key === 'quantidade') v.caixas = v.quantidade ?? '1'
+    if (key === 'mes' || key === 'linha') v[`${key}:${value}`] = 'sim'
+  } else return 'Essa ação não está disponível. Confira o nome e o destino.'
   return ''
 }
 export function reproduzir(c: SimConfig, steps: readonly Command[]) {
@@ -431,7 +464,7 @@ function corrigir(c: SimConfig, s: Machine, rules: readonly z.infer<typeof rule>
     if (pasta || !v[`destino:${f.body}`]) v[`destino:${f.body}`] = pasta?.name ?? f.folder
     v[`nome:${f.id}`] = f.name
     if (f.body.trim()) v[`criou:${f.kind}`] = 'sim'
-    if (f.kind === 'texto') v[`texto:${f.name}`] = f.body
+    if (f.kind === 'texto') v[`texto:${norm(f.name)}`] = f.body
     if (f.kind === 'projeto' && /^[0-3]{64}$/.test(f.body) && /[123]/.test(f.body)) v.pintou = 'sim'
     if (
       f.kind === 'imagem' &&
@@ -464,6 +497,10 @@ export const simLogica = defineExplorador(
     configIssue(c) {
       if (new Set(c.apps).size !== c.apps.length || c.data.some((x) => !Number.isFinite(x)))
         return [['apps'], 'Revise os aplicativos.']
+      if (c.model === 'temperatura' && (!c.labels.length || c.data.length !== c.labels.length * 2))
+        return [['data'], 'Informe mínima e máxima por dia.']
+      if (c.model === 'tabela' && (!c.labels.length || c.labels.length !== c.data.length))
+        return [['data'], 'Informe um valor por linha.']
       if (c.model === 'votos' && (!c.data.length || c.data.some((x) => !c.labels[x])))
         return [['data'], 'Revise as respostas.']
       const ids = [...c.files, ...c.pages, ...c.fields].map((x) => x.id)

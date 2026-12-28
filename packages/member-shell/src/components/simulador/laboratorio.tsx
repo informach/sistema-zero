@@ -102,7 +102,7 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
                 max={a}
                 value={v.pago ?? ''}
                 onChange={(ev) => {
-                  if (ev.target.value) act('pago', ev.target.value)
+                  act('pago', ev.target.value)
                 }}
               />
             </label>

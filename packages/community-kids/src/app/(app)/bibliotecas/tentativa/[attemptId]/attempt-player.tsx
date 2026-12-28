@@ -227,7 +227,7 @@ export function AttemptPlayer({
   // Os jogos em que cada rodada é uma etapa: a barra, a fala, o palco e o pé do design system.
   const mecanica = mecanicaDoJogo(view.content)
   if (mecanica) {
-    const { cores, desafio } = jogoNaTrilha(view.activityTitle, mecanica)
+    const { cores, desafio } = jogoNaTrilha(view.activityTitle, mecanica, view.content)
     // O desafio final não tem mapa: quem chega sem ser pela trilha volta para a biblioteca.
     const semOrigem = desafio ? 'Voltar para a biblioteca' : 'Voltar ao mapa'
     const voltar = origin ? daBiblioteca : { ...daBiblioteca, label: semOrigem }
