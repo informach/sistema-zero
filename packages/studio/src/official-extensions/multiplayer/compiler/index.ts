@@ -33,6 +33,7 @@ import {
   withCampaignStages,
 } from '../adapters/game2dAdvancedCampaign'
 import { multiplayerEngineDimension } from '../engineDimension'
+import { readMoldaSceneCollision, withMoldaSceneCollision } from '../moldaScene'
 import { type CompilerDocument, readCompilerDocument } from './document'
 import { CAMPAIGN_DECLARATION_METHODS, lowerJavaScript, MOLDA_SCENE_METHODS } from './lower-js'
 import { lowerPython } from './lower-python'
@@ -131,9 +132,9 @@ export function isCampaignRefusal(
 class CampaignProblem extends CompilerProblem {}
 
 /**
- * O cenário do Molda (lote D): o kernel ainda não tem a colisão dos cenários do Molda (malha de
- * triângulos, além dos limites do contrato v1), então o projeto que pede um cenário nos motores 3D
- * é recusado com o lugar do bloco e o que trocar. Vai no caminho `$.scene`.
+ * O cenário do Molda (lote D; MP-36, 28/12/2026): no Jogo 3D a colisão do cenário entra no kernel
+ * (`moldaScene.ts`); nos outros motores 3D o projeto que pede um cenário é recusado com o lugar do
+ * bloco e o que trocar. Vai no caminho `$.scene`.
  */
 class MoldaSceneProblem extends CompilerProblem {}
 
@@ -144,23 +145,47 @@ export function isMoldaSceneRefusal(
   return diagnostics.some((diagnostic) => diagnostic.path === '$.scene')
 }
 
-/** O que trocar no lugar do cenário, em cada motor 3D. */
+/** O que trocar no lugar do cenário, nos motores 3D em que ele ainda não entra na partida. */
 const MOLDA_SCENE_SWAP: Readonly<Record<string, string>> = Object.freeze({
   'world-3d': 'o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza)',
-  'game-3d': 'o chão e as plataformas do próprio Jogo 3D (caixas e formas)',
   'game-3d-advanced': 'o chão e as plataformas do próprio Jogo 3D Avançado',
 })
 
-function moldaSceneRefusal(engineId: string, calls: readonly EngineCall[]): void {
+/** Os motores em que o cenário do Molda entra na partida, com a colisão no kernel. */
+const MOLDA_SCENE_ENGINES: ReadonlySet<string> = new Set(['game-3d'])
+
+/**
+ * O cenário que a partida abre: o único `loadScene` com o nome fixo do cenário. `null` quando o
+ * projeto não carrega cenário (um `sceneStart` sozinho não tem cenário, como no jogo individual).
+ */
+function moldaSceneOf(engineId: string, calls: readonly EngineCall[]): EngineCall | null {
+  const scene = calls.filter((item) => MOLDA_SCENE_METHODS.has(item.method))
+  if (!scene.length) return null
   const swap = MOLDA_SCENE_SWAP[engineId]
-  if (!swap) return
-  const call = calls.find((item) => MOLDA_SCENE_METHODS.has(item.method))
-  if (!call) return
-  const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
-  throw new MoldaSceneProblem(
-    `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores: o jogo junto ainda não tem o chão e as paredes dos cenários do Molda. Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
-    call.location,
-  )
+  if (swap) {
+    const call = scene[0]!
+    const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
+    throw new MoldaSceneProblem(
+      `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores neste motor (por enquanto, só no Jogo 3D). Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
+      call.location,
+    )
+  }
+  if (!MOLDA_SCENE_ENGINES.has(engineId)) return null
+  const loads = scene.filter((item) => item.method === 'loadScene')
+  if (!loads.length) return null
+  for (const call of loads)
+    if (typeof call.value !== 'string')
+      throw new MoldaSceneProblem(
+        'Para jogar junto, o bloco de cenário precisa do cenário escolhido na lista (um nome fixo), igual para todos os jogadores. Seu projeto foi preservado.',
+        call.location,
+      )
+  const other = loads.find((call) => call.value !== loads[0]!.value)
+  if (other)
+    throw new MoldaSceneProblem(
+      `Para jogar junto, use um cenário do Molda só: este bloco troca "${String(loads[0]!.value)}" por "${String(other.value)}" durante o jogo, e na partida o chão é o mesmo para todos do começo ao fim. Seu projeto foi preservado.`,
+      other.location,
+    )
+  return loads[0]!
 }
 
 /**
@@ -347,7 +372,7 @@ export async function compileMultiplayerProject(
       sourceMap.push(...lowered.sourceMap)
       engineCalls.push(...(lowered.engineCalls ?? []))
     }
-    moldaSceneRefusal(captured.descriptor.engineId, engineCalls)
+    const moldaScene = moldaSceneOf(captured.descriptor.engineId, engineCalls)
     const configurations = calls.filter((call) => call.method === 'configure')
     if (configurations.length !== 1 || !record(configurations[0]!.value))
       throw new CompilerProblem('Declare uma configuração Multiplayer para este jogo.')
@@ -450,6 +475,36 @@ export async function compileMultiplayerProject(
         }
       compiledRules = merged.rules
       world3dMap = merged.map
+    }
+    if (moldaScene) {
+      // MP-36: o chão e as paredes do cenário do Molda, lidos da cena do projeto como o jogo
+      // individual os lê, viram corpos parados do kernel.
+      const read = await readMoldaSceneCollision(
+        (project as { assets?: unknown }).assets,
+        moldaScene.value as string,
+        signal,
+      )
+      signal.throwIfAborted()
+      const merged = read.ok
+        ? await withMoldaSceneCollision(compiledRules, read.collision, read.name)
+        : read
+      signal.throwIfAborted()
+      if (!merged.ok)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code:
+                merged.issue.code === 'SCENE_BUDGET_EXCEEDED'
+                  ? 'RULES_BUDGET_EXCEEDED'
+                  : 'RULES_INVALID',
+              path: '$.scene',
+              message: merged.issue.message,
+              location: moldaScene.location,
+            },
+          ],
+        }
+      compiledRules = merged.rules
     }
     let campaignLayout: CampaignKernelLayout | undefined
     const campaign =

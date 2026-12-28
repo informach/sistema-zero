@@ -31,13 +31,15 @@ export const GAME_3D_MULTIPLAYER_HOOKS: GameThreeDNativeHostHooks = Object.freez
 })
 
 /**
- * As variantes que a prévia Multiplayer aceita: sem o cenário do Molda (o documento da partida
- * ainda não leva o módulo das cenas), com ou sem o Kit Plataforma. Ordem igual à de
- * `gameThreeDRuntimeVariant`.
+ * As variantes que a prévia Multiplayer aceita: com ou sem o Kit Plataforma, e com ou sem o
+ * cenário do Molda (MP-36, 28/12/2026: a colisão do cenário está no kernel e o documento da partida
+ * leva o módulo das cenas). As duas primeiras são as de antes, na mesma ordem.
  */
 export const GAME_3D_MULTIPLAYER_VARIANTS: readonly string[] = Object.freeze([
   GAME_3D_WITHOUT_SCENE_VARIANT,
   `${GAME_3D_WITHOUT_PLATFORM_VARIANT}+${GAME_3D_WITHOUT_SCENE_VARIANT}`,
+  '',
+  GAME_3D_WITHOUT_PLATFORM_VARIANT,
 ])
 
 const composed = new Map<string, string>()
@@ -53,7 +55,7 @@ export function gameThreeDMultiplayerRuntimeForVariant(variant: string): string 
 
 /**
  * A variante Multiplayer do runtime individual que a prévia acabou de carregar, ou `null` quando
- * ele não é uma das variantes aceitas (por exemplo, o motor com o cenário do Molda).
+ * ele não é uma das variantes aceitas.
  */
 export function gameThreeDMultiplayerRuntimeFor(individual: string): string | null {
   for (const variant of GAME_3D_MULTIPLAYER_VARIANTS)

@@ -1,5 +1,32 @@
 # @sistemazero/studio
 
+## MP-36 e MP-38: o cenário do Molda e a ponte no kernel (28/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode regredir:
+
+- **A malha é do kernel e do Core.** O asset `packed-trimesh` (vértices em milímetros inteiros num
+  texto, índices noutro; `core/src/multiplayer/packed-trimesh.ts` e `collision_assets.rs`) só vale
+  em corpo PARADO, sem sensor nem controle. Teto por asset: 8.192 vértices e 8.192 triângulos;
+  custo 256 + 32 por vértice + 96 por triângulo no orçamento de 1 MiB de geometria (medido no
+  checkpoint em `multiplayer-sim/tests/trimesh.test.ts`). Os limites são aditivos: `limitsVersion`
+  continua 1.
+- **No Jogo 3D o cenário do Molda entra na partida** (`multiplayer/moldaScene.ts`): o compilador
+  lê a cena do projeto pelo MESMO caminho do jogo individual (`lerColisaoDaCena`, subpath
+  `@sistemazero/molda-cenarios-motor/colisao`: os arquivos de colisão e o `MundoDoTeste`), põe os
+  triângulos em malhas e o relevo em campo em placas de heightfield (placa com buraco vai como
+  malha). As definições têm o prefixo `cenario-molda-` (`moldaSceneIds.ts`, sem o índice do Core):
+  a réplica delas não tem peça; quem desenha o cenário é o jogo, com o módulo das cenas no documento
+  da partida (`runtime/javascript/multiplayerDocument.ts` leva o transporte das cenas; as quatro
+  variantes do runtime abrem a partida, `GAME_3D_MULTIPLAYER_VARIANTS`). Um `loadScene` só, com o
+  nome fixo; o que não cabe é recusado com o quadro mais carregado e o que mudar no Molda. Mudou o
+  caminho da colisão da cena, o kernel ou as peças: rode `adapters/moldaSceneParity.test.ts`
+  (1 cm, decidido antes). No Jogo 3D Avançado e no Mundo 3D o cenário continua recusado com o lugar.
+- **A ponte do Mundo 3D é malha** (`world-3d/multiplayerBridge.ts`): a faixa em 64 trechos e as
+  meias-luas das pontas, com as alturas das pontas no chão da foto. Sobre a água ou não, ela entra
+  no mapa (`map-ponte-…`); a recusa `MAP_BRIDGE_WATER` saiu. Diferença declarada: no motor o
+  tabuleiro só conta para quem está a menos de 80 cm abaixo dele; no kernel ele é sólido.
+  `adapters/world3dBridgeParity.test.ts` confere a conta contra o motor real e o kernel a 1 cm.
+
 ## MP-31: a troca de motor do Multiplayer (26/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`. O que não pode regredir:
@@ -46,10 +73,11 @@ Recibo: `docs/qa/multiplayer/PASSO3-MOLDA-AGUA-LOTE-D-20261225.md`. O que não p
   dois numa placa não quadrada põe o chão no lugar errado. Mudou o mapa ou o kernel: rode
   `world3dTerrainParity.test.ts` (1 cm, decidido antes; hoje < 1 mm).
 - **A água é a regra do jogo individual a pé** (`multiplayerWater.ts`): só entra quando o chão desce
-  mais de 1,1 m abaixo dela; o campo da fogueira é público (decide um `transform`). Ponte sobre a
-  água: recusada com o lugar.
+  mais de 1,1 m abaixo dela; o campo da fogueira é público (decide um `transform`). A ponte sobre a
+  água entra como malha desde a MP-38 (acima).
 - **O cenário do Molda é recusado na compilação** (`$.scene`, `isMoldaSceneRefusal`,
-  `LabProblem('scene')`) com o bloco, o lugar e o que trocar, nos três motores 3D.
+  `LabProblem('scene')`) com o bloco, o lugar e o que trocar, no Jogo 3D Avançado e no Mundo 3D
+  (no Jogo 3D ele entra desde a MP-36, acima).
 
 ## Passo 3, lote C: a aventura do Jogo 2D Avançado na partida (25/12/2026)
 

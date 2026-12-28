@@ -123,6 +123,34 @@ describe('apresentação do Jogo 3D: unidades, eixos e forma pelas regras', () =
     ).toBe('PRESENTATION_INVALID')
   })
 
+  test('MP-36: o cenário do Molda (malha) não vira peça; a malha fora do cenário é recusada', () => {
+    const mesh = {
+      kind: 'packed-trimesh',
+      id: 'malha',
+      vertexCount: 3,
+      triangleCount: 1,
+      millimetres: '0,0,0,0,0,1000,1000,0,0',
+      indices: '0,1,2',
+    }
+    const shapes = game3dReplicaShapes({
+      dimension: '3d',
+      entities: [
+        { id: 'cenario-molda-0123456789abcdef-0', colliders: [{ assetId: 'malha' }] },
+        { id: 'heroi', colliders: [{ assetId: 'bola' }] },
+      ],
+      assets: [mesh, { kind: 'sphere', id: 'bola', radius: 0.5 }],
+    })
+    expect(shapes[0]).toMatchObject({ parts: [], size: [0, 0, 0] })
+    expect(shapes[1]?.parts).toHaveLength(1)
+    expect(() =>
+      game3dReplicaShapes({
+        dimension: '3d',
+        entities: [{ id: 'chao', colliders: [{ assetId: 'malha' }] }],
+        assets: [mesh],
+      }),
+    ).toThrow(PresentationError)
+  })
+
   test('o collider é artefato das regras: compilado no manifesto, muda o hash; o modelo não entra', async () => {
     const kernel = await qualifiedKernel()
     const original = await compileGame3dRules('competitive-action', kernel.hash)
