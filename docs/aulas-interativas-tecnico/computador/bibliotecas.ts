@@ -212,7 +212,7 @@ function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, ori
       ],
       record: {
         levels: f.anos[k],
-        ...(f.idades ? { suggestedAges: f.idades } : {}),
+        suggestedAges: f.idades ?? null,
         primaryArea: area,
         secondaryAreas: [],
         ageBand: faixa,

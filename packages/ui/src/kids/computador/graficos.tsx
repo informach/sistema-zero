@@ -91,7 +91,11 @@ export function BarrasDoPc({
   const base = y(0)
   return (
     <figure ref={caixa} className="kz-grafico-do-pc" data-apertado={passo < 48 || undefined}>
-      <figcaption>{titulo}</figcaption>
+      <figcaption>
+        {titulo}
+        {/* O nome da linha fica fora do desenho: em cima das barras ele sumia. */}
+        {linha ? <span data-marca>{linha.nome}</span> : null}
+      </figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -119,7 +123,14 @@ export function BarrasDoPc({
                 height={altura}
                 rx={Math.min(10, largura / 4, altura / 2)}
               />
-              <text x={x + largura / 2} y={b.valor < 0 ? alto + altura + 20 : alto - 8}>
+              {/* A linha passa na frente da barra e atrás do número. */}
+              {linha ? (
+                <path
+                  d={`M${x0 + passo * i} ${y(linha.valor)}h${i === barras.length - 1 ? W - 8 - x0 - passo * i : passo}`}
+                  data-marca
+                />
+              ) : null}
+              <text x={x + largura / 2} y={b.valor < 0 ? alto + altura + 20 : alto - 8} data-valor>
                 {numero(b.valor, centavos)}
                 {unidade}
               </text>
@@ -137,14 +148,6 @@ export function BarrasDoPc({
             </g>
           )
         })}
-        {linha ? (
-          <g data-marca>
-            <path d={`M${x0} ${y(linha.valor)}H${W - 8}`} />
-            <text x={W - 10} y={y(linha.valor) - 9} textAnchor="end">
-              {linha.nome}
-            </text>
-          </g>
-        ) : null}
         <path d={`M${x0} ${base}H${W - 8}`} data-base />
       </svg>
     </figure>

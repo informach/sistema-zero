@@ -69,6 +69,8 @@ export const pesquisar = (
     falta: string
     porque: Record<string, string>
     concluir?: string
+    /** Um passo entre pesquisar e citar, com a pergunta dele: separar dado de opinião, ver quem publicou. */
+    separar?: { passo: [titulo: string, fala: string, dica: string]; pergunta: Pergunta }
   },
 ): Missao => ({
   nome: m.nome,
@@ -84,12 +86,23 @@ export const pesquisar = (
       'Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.',
       'busca',
     ],
+    ...(m.separar
+      ? [
+          [
+            m.separar.passo[0],
+            'Navegador',
+            m.separar.passo[1],
+            m.separar.passo[2],
+            'campo:separar',
+          ] as Passo,
+        ]
+      : []),
     ['Citar duas fontes', 'Navegador', m.citar, m.ondeOlhar, 'fontes=2'],
     responder(m.perguntas, m.concluir ?? 'Releia o que você citou e conclua embaixo.'),
   ],
   faz: [`busca ${m.busca}`, ...m.certas.flatMap((id) => [`pagina ${id}`, `citar ${id}`])],
   confere: [fontesCertas(m.certas, m.falta, m.porque)],
-  perguntas: m.perguntas,
+  perguntas: m.separar ? [{ ...m.separar.pergunta, id: 'separar' }, ...m.perguntas] : m.perguntas,
   fim: m.fim,
 })
 

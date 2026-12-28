@@ -1,0 +1,2214 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-visionario-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-visionario-basico",
+    "title": "Computação · Visionário · Básico",
+    "description": "Festival em Dados para 15 a 17 anos. Modele uma fila, teste programas, confronte fontes e produza um infográfico sobre o festival.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Festival em Dados",
+      "invitation": "Preveja a fila, confira a segunda fonte e desenhe o sistema em uma página.",
+      "label": "Computação · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "vs.lab.0.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · A versão que volta",
+        "description": "Histórico de versões, cópias de segurança, formatos e proteção de dados pessoais.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Recuperar trabalho perdido, guardar provas e cuidar dos dados de quem confiou em você.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A versão que volta\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"As linhas repetidas\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A entrega congelada\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Abra um documento seu na nuvem e procure o histórico de versões. Até que dia ele vai?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A versão que volta. O relatório perdeu uma página. Volte à versão completa mais nova, sem apagar a de hoje. → A versão das 9:15 voltou, com o gráfico e a conclusão. A das 10:02 continua no histórico, caso alguém precise dela.",
+          "Rodada 2: As linhas repetidas. A tabela tem 240 linhas, mas a equipe ouviu 120 pessoas. Descubra o que aconteceu e volte à versão certa. → Com as linhas em dobro, a média fica igual, mas o relatório diria 240 pessoas. Um erro escondido parece certo até alguém conferir.",
+          "Rodada 3: A entrega congelada. O relatório vai para a prefeitura hoje, mas a equipe continua mexendo nele. Guarde em Entregas uma cópia que não muda. → O original segue mudando, e a cópia mostra o que a prefeitura recebeu no dia 22. Se alguém perguntar, a equipe tem a prova."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A versão que volta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O relatório perdeu uma página. Volte à versão completa mais nova, sem apagar a de hoje.",
+                    "hints": ["O histórico guarda cada versão com a hora, o tamanho e quem mudou."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-0",
+                      "band": "visionario",
+                      "title": "A versão que volta",
+                      "goal": "O relatório perdeu uma página. Volte à versão completa mais nova, sem apagar a de hoje.",
+                      "help": "O histórico guarda cada versão com a hora, o tamanho e quem mudou.",
+                      "apps": ["Arquivos", "Texto"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "relatorio",
+                          "name": "Relatório da fila",
+                          "body": "O que medimos.~A tabela.~A conclusão.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "3 páginas",
+                            "when": "hoje, 10:02",
+                            "who": "Debinha"
+                          },
+                          "versions": [
+                            {
+                              "id": "dez",
+                              "when": "hoje, 10:02",
+                              "size": "3 páginas",
+                              "who": "Debinha",
+                              "body": "O que medimos.~A tabela.~A conclusão."
+                            },
+                            {
+                              "id": "nove",
+                              "when": "hoje, 9:15",
+                              "size": "4 páginas",
+                              "who": "Debinha",
+                              "body": "O que medimos.~A tabela.~O gráfico.~A conclusão."
+                            },
+                            {
+                              "id": "ontem",
+                              "when": "ontem, 16:30",
+                              "size": "4 páginas",
+                              "who": "Dedé",
+                              "body": "O que medimos.~A tabela.~O gráfico.~A conclusão, por escrever."
+                            },
+                            {
+                              "id": "segunda",
+                              "when": "segunda, 14:00",
+                              "size": "2 páginas",
+                              "who": "Debinha",
+                              "body": "O que medimos.~A tabela, pela metade."
+                            }
+                          ]
+                        },
+                        {
+                          "id": "tempo",
+                          "name": "Tempo na fila",
+                          "body": "120 pessoas, das 14 às 18 horas.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "ontem, 16:30",
+                            "who": "Dedé"
+                          }
+                        },
+                        {
+                          "id": "apresentacao",
+                          "name": "Apresentação",
+                          "body": "Resultado da fila, em 6 telas.",
+                          "folder": "pc",
+                          "kind": "slides",
+                          "info": {
+                            "size": "6 telas",
+                            "when": "segunda, 14:00",
+                            "who": "Debinha"
+                          }
+                        },
+                        {
+                          "id": "fotos",
+                          "name": "Fotos do festival",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "info": {
+                            "when": "sábado, 20:10"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E a versão das 10:02, a que perdeu a página?",
+                          "choices": ["Continua no histórico", "Foi apagada", "Virou outro arquivo"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler o relatório de hoje",
+                          "app": "Arquivos",
+                          "say": "Abra Relatório da fila e veja que página está faltando.",
+                          "tip": "Leia o nome de cada página. O texto fala de um gráfico?",
+                          "done": [
+                            {
+                              "key": "abriu:relatorio"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Restaurar a versão",
+                          "app": "Arquivos",
+                          "say": "Escolha o relatório, toque em Versões e restaure a versão completa mais nova.",
+                          "tip": "Toque em cada hora para ler como o relatório estava.",
+                          "done": [
+                            {
+                              "key": "versao:relatorio",
+                              "is": "nove"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir",
+                          "say": "O gráfico voltou. Responda embaixo.",
+                          "tip": "Abra Versões outra vez e veja o que há na lista.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-0",
+                      "rules": [
+                        {
+                          "key": "abriu:relatorio",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o relatório para ver o que ele perdeu."
+                        },
+                        {
+                          "key": "versao:relatorio",
+                          "accept": ["nove"],
+                          "hint": "O relatório ainda está sem o gráfico. Abra Versões.",
+                          "when": [
+                            {
+                              "is": "ontem",
+                              "say": "Essa tem 4 páginas, mas a conclusão ainda não estava escrita. Há uma completa mais nova."
+                            },
+                            {
+                              "is": "segunda",
+                              "say": "Essa tem só 2 páginas. O trabalho da semana se perderia."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Continua no histórico"],
+                          "hint": "Restaurar não joga nada fora. Onde ficam as versões?",
+                          "when": [
+                            {
+                              "is": "Foi apagada",
+                              "say": "Abra Versões: a das 10:02 continua na lista."
+                            },
+                            {
+                              "is": "Virou outro arquivo",
+                              "say": "O arquivo é um só. O que ele tem é uma lista de versões."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "relatorio"],
+                        ["versao:relatorio", "nove"],
+                        ["campo:fim", "Continua no histórico"]
+                      ],
+                      "explanation": "A versão das 9:15 voltou, com o gráfico e a conclusão. A das 10:02 continua no histórico, caso alguém precise dela."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "As linhas repetidas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A tabela tem 240 linhas, mas a equipe ouviu 120 pessoas. Descubra o que aconteceu e volte à versão certa.",
+                    "hints": [
+                      "O tamanho é a primeira pista. O texto de cada versão explica o resto."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-1",
+                      "band": "visionario",
+                      "title": "As linhas repetidas",
+                      "goal": "A tabela tem 240 linhas, mas a equipe ouviu 120 pessoas. Descubra o que aconteceu e volte à versão certa.",
+                      "help": "O tamanho é a primeira pista. O texto de cada versão explica o resto.",
+                      "apps": ["Arquivos", "Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "tempo",
+                          "name": "Tempo na fila",
+                          "body": "240 linhas. Cada pessoa aparece duas vezes.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "240 linhas",
+                            "when": "hoje, 11:20",
+                            "who": "Téo"
+                          },
+                          "versions": [
+                            {
+                              "id": "repetida",
+                              "when": "hoje, 11:20",
+                              "size": "240 linhas",
+                              "who": "Téo",
+                              "body": "Cada pessoa aparece duas vezes."
+                            },
+                            {
+                              "id": "certa",
+                              "when": "hoje, 10:50",
+                              "size": "120 linhas",
+                              "who": "Dedé",
+                              "body": "120 pessoas, uma linha para cada."
+                            },
+                            {
+                              "id": "metade",
+                              "when": "ontem, 17:40",
+                              "size": "62 linhas",
+                              "who": "Dedé",
+                              "body": "Só as pessoas das 14 e das 15 horas."
+                            }
+                          ]
+                        },
+                        {
+                          "id": "registro",
+                          "name": "Registro da coleta",
+                          "body": "Ouvimos 120 pessoas, das 14 às 18 horas.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "ontem, 18:05",
+                            "who": "Debinha"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Com todas as linhas repetidas, o que a planilha mostraria errado?",
+                          "choices": ["O número de pessoas", "A média de espera", "A maior espera"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler o registro",
+                          "app": "Arquivos",
+                          "say": "Abra Registro da coleta e veja quantas pessoas a equipe ouviu.",
+                          "tip": "A tabela precisa ter uma linha para cada pessoa.",
+                          "done": [
+                            {
+                              "key": "abriu:registro"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Voltar à versão certa",
+                          "app": "Arquivos",
+                          "say": "Em Tempo na fila, abra Versões e restaure a que bate com o registro.",
+                          "tip": "Leia o tamanho e o texto de cada versão.",
+                          "done": [
+                            {
+                              "key": "abriu:registro"
+                            },
+                            {
+                              "key": "versao:tempo",
+                              "is": "certa"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A tabela voltou a 120 linhas. Responda embaixo.",
+                          "tip": "Pense no que muda e no que não muda quando tudo se repete.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-1",
+                      "rules": [
+                        {
+                          "key": "abriu:registro",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Registro da coleta."
+                        },
+                        {
+                          "key": "versao:tempo",
+                          "accept": ["certa"],
+                          "hint": "A tabela ainda tem cada pessoa duas vezes. Abra Versões.",
+                          "when": [
+                            {
+                              "is": "metade",
+                              "say": "Essa só tem as duas primeiras horas. Faltam 58 pessoas."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O número de pessoas"],
+                          "hint": "Some e divida com os valores em dobro. O que se cancela?",
+                          "when": [
+                            {
+                              "is": "A média de espera",
+                              "say": "A soma dobra e o número de linhas também. A média fica igual."
+                            },
+                            {
+                              "is": "A maior espera",
+                              "say": "O maior valor é o mesmo, só aparece duas vezes."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "registro"],
+                        ["versao:tempo", "certa"],
+                        ["campo:fim", "O número de pessoas"]
+                      ],
+                      "explanation": "Com as linhas em dobro, a média fica igual, mas o relatório diria 240 pessoas. Um erro escondido parece certo até alguém conferir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A entrega congelada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O relatório vai para a prefeitura hoje, mas a equipe continua mexendo nele. Guarde em Entregas uma cópia que não muda.",
+                    "hints": ["O nome da cópia precisa dizer que ela é a entregue e de que dia é."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-2",
+                      "band": "visionario",
+                      "title": "A entrega congelada",
+                      "goal": "O relatório vai para a prefeitura hoje, mas a equipe continua mexendo nele. Guarde em Entregas uma cópia que não muda.",
+                      "help": "O nome da cópia precisa dizer que ela é a entregue e de que dia é.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "entregas",
+                          "name": "Entregas",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "info": {
+                            "when": "dia 15"
+                          }
+                        },
+                        {
+                          "id": "relatorio",
+                          "name": "Relatório da fila",
+                          "body": "Espera média: 18 minutos. Em revisão.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "4 páginas",
+                            "when": "hoje, 11:40",
+                            "who": "Debinha",
+                            "status": "A equipe edita"
+                          }
+                        },
+                        {
+                          "id": "antigo",
+                          "name": "Relatório de teste",
+                          "body": "Só o modelo, sem dados.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "dia 10",
+                            "who": "Dedé"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Amanhã a equipe corrige um número no original. E a cópia em Entregas?",
+                          "choices": ["Fica como foi entregue", "Muda junto", "Some da pasta"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Copiar para Entregas",
+                          "app": "Arquivos",
+                          "say": "Copie Relatório da fila e cole na pasta Entregas. O original fica com a equipe.",
+                          "tip": "Recortar tiraria o relatório de quem ainda está trabalhando nele.",
+                          "done": [
+                            {
+                              "key": "em:relatorio:entregas"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dar nome à entrega",
+                          "app": "Arquivos",
+                          "say": "Na pasta Entregas, mude o nome da cópia para Relatório entregue dia 22.",
+                          "tip": "Escolha a cópia e toque em Renomear.",
+                          "done": [
+                            {
+                              "key": "em:relatorio:entregas"
+                            },
+                            {
+                              "key": "tem:relatorio-entregue-dia-22:entregas"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A entrega está guardada. Responda embaixo.",
+                          "tip": "São dois arquivos agora. O que liga um ao outro?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-2",
+                      "rules": [
+                        {
+                          "key": "em:antigo:entregas",
+                          "accept": ["nao"],
+                          "hint": "O de teste não tem dados. A prefeitura espera o Relatório da fila."
+                        },
+                        {
+                          "key": "em:relatorio:entregas",
+                          "accept": ["sim"],
+                          "hint": "A pasta Entregas ainda não tem o Relatório da fila."
+                        },
+                        {
+                          "key": "em:relatorio:pc",
+                          "accept": ["sim"],
+                          "hint": "O relatório saiu de Este PC, e a equipe ainda precisa dele. Use Copiar."
+                        },
+                        {
+                          "key": "tem:relatorio-entregue-dia-22:entregas",
+                          "accept": ["sim"],
+                          "hint": "O nome da cópia ainda não diz que é a entregue. Use Relatório entregue dia 22."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Fica como foi entregue"],
+                          "hint": "Uma cópia é outro arquivo. Lembre da diferença entre cópia e link.",
+                          "when": [
+                            {
+                              "is": "Muda junto",
+                              "say": "Isso aconteceria com um link. A cópia parou no tempo."
+                            },
+                            {
+                              "is": "Some da pasta",
+                              "say": "Mudar o original não apaga nada em Entregas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["copiar", "relatorio"],
+                        ["colar", "entregas"],
+                        ["renomear:novo-1", "Relatório entregue dia 22"],
+                        ["campo:fim", "Fica como foi entregue"]
+                      ],
+                      "explanation": "O original segue mudando, e a cópia mostra o que a prefeitura recebeu no dia 22. Se alguém perguntar, a equipe tem a prova."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "A versão que volta",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Recuperar trabalho perdido, guardar provas e cuidar dos dados de quem confiou em você.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "vs.lab.0.0.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "vs.lab.0.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Dado ou opinião?",
+        "description": "Medida, opinião, causa, fonte repetida, resumo automático e o que o mural escolhe.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Chegar a uma conclusão que as fontes sustentam e dizer onde ela para de valer.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Dado ou opinião?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Mediram a mesma coisa?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Causa ou coincidência?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO14",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolha um número que apareceu para você hoje. Quem mediu, como e com quantas pessoas?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Dado ou opinião?. Quanto tempo se espera na fila? Separe o que foi medido do que é opinião e conclua com duas fontes. → Uma fonte achou 18 minutos e a outra, entre 16 e 21. As medidas combinam. A opinião mostra que esperar incomoda, e isso também importa.",
+          "Rodada 2: Mediram a mesma coisa?. Uma página diz 18 minutos e outra diz 35. Descubra o que cada uma mediu e cite as duas que mediram o mesmo trecho. → Da fila ao portão são 18 minutos. Do carro ao palco, 35. Dois números diferentes podem estar certos, porque respondem a perguntas diferentes.",
+          "Rodada 3: Causa ou coincidência?. Um portal diz que vender sorvete aumenta a fila. Investigue o que sobe junto e o que causa o quê. → Fila e sorvete sobem juntos porque o calor enche a praça. Subir junto se chama correlação. Para falar em causa, é preciso mais que isso."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Dado ou opinião?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Quanto tempo se espera na fila? Separe o que foi medido do que é opinião e conclua com duas fontes.",
+                    "hints": [
+                      "Dado dá para conferir: alguém mediu, em um dia, com um número de pessoas."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-0",
+                      "band": "visionario",
+                      "title": "Dado ou opinião?",
+                      "goal": "Quanto tempo se espera na fila? Separe o que foi medido do que é opinião e conclua com duas fontes.",
+                      "help": "Dado dá para conferir: alguém mediu, em um dia, com um número de pessoas.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "organizacao",
+                          "title": "Tempo médio na fila: 18 minutos",
+                          "author": "Organização do festival",
+                          "date": "Dia 22",
+                          "body": "Medimos a espera de 120 pessoas, das 14 às 18 horas. A média foi de 18 minutos.",
+                          "source": "organizacao",
+                          "tags": "tempo fila espera media minutos",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Mediu 120 pessoas"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "comentario",
+                          "title": "A fila é interminável",
+                          "author": "Comentário no mural",
+                          "date": "Dia 22",
+                          "body": "Fiquei horas na fila. Nunca mais volto nesse festival!",
+                          "source": "mural",
+                          "tags": "tempo fila interminavel horas",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Conta o que sentiu"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "laboratorio",
+                          "title": "Filas do festival em números",
+                          "author": "Laboratório de dados",
+                          "date": "Dia 23",
+                          "body": "Cronometramos dois horários: às 15 horas, 16 minutos; às 17 horas, 21 minutos.",
+                          "source": "laboratorio",
+                          "tags": "tempo fila numeros festival minutos",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 23"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Cronometrou a fila"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "passe",
+                          "title": "Fure a fila com o passe",
+                          "author": "Bilheteria rápida",
+                          "date": "Dia 22",
+                          "body": "A fila demora mais de uma hora. Compre o passe e entre na frente.",
+                          "source": "bilheteria",
+                          "tags": "tempo fila passe comprar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender o passe"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "separar",
+                          "label": "“A fila é interminável” é o quê?",
+                          "choices": ["Uma opinião", "Um dado", "Um anúncio"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Que conclusão os dados permitem?",
+                          "choices": [
+                            "À tarde, a espera média ficou entre 16 e 21 min",
+                            "Todo mundo espera uma hora",
+                            "A fila do festival não existe"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise tempo na fila.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Separar dado e opinião",
+                          "app": "Navegador",
+                          "say": "Leia “A fila é interminável”. Isso é um dado ou uma opinião? Responda embaixo.",
+                          "tip": "A página diz quantos minutos, com quantas pessoas e em que horário?",
+                          "done": [
+                            {
+                              "key": "campo:separar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Agora cite as duas páginas que mediram a espera e contam como mediram.",
+                          "tip": "Veja a linha Como sabe? em cada página.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Junte os números das duas fontes que você citou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["laboratorio,organizacao"],
+                          "hint": "Cite as duas páginas que mediram a fila com um relógio.",
+                          "when": [
+                            {
+                              "is": "comentario",
+                              "say": "A pessoa conta o que sentiu. A opinião vale, mas não é uma medida."
+                            },
+                            {
+                              "is": "comentario,laboratorio",
+                              "say": "A pessoa conta o que sentiu. A opinião vale, mas não é uma medida."
+                            },
+                            {
+                              "is": "comentario,organizacao",
+                              "say": "A pessoa conta o que sentiu. A opinião vale, mas não é uma medida."
+                            },
+                            {
+                              "is": "comentario,passe",
+                              "say": "A pessoa conta o que sentiu. A opinião vale, mas não é uma medida."
+                            },
+                            {
+                              "is": "passe",
+                              "say": "Quem vende o passe ganha se a fila parecer enorme. A página não mostra medida."
+                            },
+                            {
+                              "is": "laboratorio,passe",
+                              "say": "Quem vende o passe ganha se a fila parecer enorme. A página não mostra medida."
+                            },
+                            {
+                              "is": "organizacao,passe",
+                              "say": "Quem vende o passe ganha se a fila parecer enorme. A página não mostra medida."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:separar",
+                          "accept": ["Uma opinião"],
+                          "hint": "Dá para conferir com um relógio o que a frase diz?",
+                          "when": [
+                            {
+                              "is": "Um dado",
+                              "say": "Dado tem medida. “Interminável” conta como a pessoa se sentiu."
+                            },
+                            {
+                              "is": "Um anúncio",
+                              "say": "A página não vende nada. Ela reclama."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["À tarde, a espera média ficou entre 16 e 21 min"],
+                          "hint": "Junte os números das duas fontes que você citou.",
+                          "when": [
+                            {
+                              "is": "Todo mundo espera uma hora",
+                              "say": "Esse número é do anúncio, e ninguém mediu."
+                            },
+                            {
+                              "is": "A fila do festival não existe",
+                              "say": "As duas medidas mostram espera. O que muda é o tamanho."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "tempo na fila"],
+                        ["pagina", "organizacao"],
+                        ["citar", "organizacao"],
+                        ["pagina", "laboratorio"],
+                        ["citar", "laboratorio"],
+                        ["campo:separar", "Uma opinião"],
+                        ["campo:p1", "À tarde, a espera média ficou entre 16 e 21 min"]
+                      ],
+                      "explanation": "Uma fonte achou 18 minutos e a outra, entre 16 e 21. As medidas combinam. A opinião mostra que esperar incomoda, e isso também importa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Mediram a mesma coisa?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma página diz 18 minutos e outra diz 35. Descubra o que cada uma mediu e cite as duas que mediram o mesmo trecho.",
+                    "hints": [
+                      "Antes de comparar números, veja onde a medida começa e onde termina."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-1",
+                      "band": "visionario",
+                      "title": "Mediram a mesma coisa?",
+                      "goal": "Uma página diz 18 minutos e outra diz 35. Descubra o que cada uma mediu e cite as duas que mediram o mesmo trecho.",
+                      "help": "Antes de comparar números, veja onde a medida começa e onde termina.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "organizacao",
+                          "title": "Entrada em 18 minutos",
+                          "author": "Organização do festival",
+                          "date": "Dia 22",
+                          "body": "Contamos do fim da fila até o portão, com 120 pessoas.",
+                          "source": "organizacao",
+                          "tags": "espera entrada festival fila portao",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Cronometrou no local"
+                            },
+                            {
+                              "label": "Trecho",
+                              "value": "Da fila ao portão"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "transito",
+                          "title": "Leva 35 minutos para entrar",
+                          "author": "Boletim do trânsito",
+                          "date": "Dia 22",
+                          "body": "Contamos do estacionamento até o palco, com 40 pessoas.",
+                          "source": "transito",
+                          "tags": "espera entrada festival estacionamento palco",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Cronometrou no local"
+                            },
+                            {
+                              "label": "Trecho",
+                              "value": "Do carro ao palco"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "laboratorio",
+                          "title": "A espera no portão, hora a hora",
+                          "author": "Laboratório de dados",
+                          "date": "Dia 23",
+                          "body": "Contamos do fim da fila até o portão. Às 15 horas, 16 minutos; às 17, 21.",
+                          "source": "laboratorio",
+                          "tags": "espera entrada festival portao hora",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 23"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Cronometrou no local"
+                            },
+                            {
+                              "label": "Trecho",
+                              "value": "Da fila ao portão"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "debate",
+                          "title": "18 ou 35? Alguém está mentindo",
+                          "author": "Página de debates",
+                          "date": "Dia 23",
+                          "body": "Os números não batem. Só pode ser mentira de um dos dois.",
+                          "source": "debates",
+                          "tags": "espera entrada festival mentira numeros",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 23"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Comparou só os títulos"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Então o 35 está errado?",
+                          "choices": [
+                            "Não, ele mede outro trecho",
+                            "Sim, o certo é 18",
+                            "Não dá para saber nada"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise espera na entrada do festival.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Leia a linha Trecho. Cite as duas páginas que mediram do fim da fila até o portão.",
+                          "tip": "O título não diz o trecho. Ele está dentro da página.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "O que acontece entre o estacionamento e o fim da fila?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["laboratorio,organizacao"],
+                          "hint": "Cite as duas páginas que mediram da fila ao portão.",
+                          "when": [
+                            {
+                              "is": "transito",
+                              "say": "Essa mediu do estacionamento ao palco. O caminho é maior."
+                            },
+                            {
+                              "is": "laboratorio,transito",
+                              "say": "Essa mediu do estacionamento ao palco. O caminho é maior."
+                            },
+                            {
+                              "is": "organizacao,transito",
+                              "say": "Essa mediu do estacionamento ao palco. O caminho é maior."
+                            },
+                            {
+                              "is": "debate,transito",
+                              "say": "Essa mediu do estacionamento ao palco. O caminho é maior."
+                            },
+                            {
+                              "is": "debate",
+                              "say": "Essa não mediu. Ela só comparou os títulos."
+                            },
+                            {
+                              "is": "debate,laboratorio",
+                              "say": "Essa não mediu. Ela só comparou os títulos."
+                            },
+                            {
+                              "is": "debate,organizacao",
+                              "say": "Essa não mediu. Ela só comparou os títulos."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não, ele mede outro trecho"],
+                          "hint": "O que acontece entre o estacionamento e o fim da fila?",
+                          "when": [
+                            {
+                              "is": "Sim, o certo é 18",
+                              "say": "Os dois números estão certos, cada um para o seu trecho."
+                            },
+                            {
+                              "is": "Não dá para saber nada",
+                              "say": "As páginas dizem onde a medida começa e termina. Compare."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "espera na entrada do festival"],
+                        ["pagina", "organizacao"],
+                        ["citar", "organizacao"],
+                        ["pagina", "laboratorio"],
+                        ["citar", "laboratorio"],
+                        ["campo:fim", "Não, ele mede outro trecho"]
+                      ],
+                      "explanation": "Da fila ao portão são 18 minutos. Do carro ao palco, 35. Dois números diferentes podem estar certos, porque respondem a perguntas diferentes."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Causa ou coincidência?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um portal diz que vender sorvete aumenta a fila. Investigue o que sobe junto e o que causa o quê.",
+                    "hints": ["Duas coisas podem subir juntas por causa de uma terceira."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-2",
+                      "band": "visionario",
+                      "title": "Causa ou coincidência?",
+                      "goal": "Um portal diz que vender sorvete aumenta a fila. Investigue o que sobe junto e o que causa o quê.",
+                      "help": "Duas coisas podem subir juntas por causa de uma terceira.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "portal",
+                          "title": "Sorvete aumenta a fila, dizem dados",
+                          "author": "Portal Notícia Já",
+                          "date": "Dia 23",
+                          "body": "Nas horas em que mais se vende sorvete, a fila é maior. Proíbam o sorvete!",
+                          "source": "portal",
+                          "tags": "sorvete fila aumenta",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 23"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Juntou dois gráficos"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "bilheteria",
+                          "title": "Público, fila e sorvete por hora",
+                          "author": "Bilheteria do festival",
+                          "date": "Dia 22",
+                          "body": "Às 11 horas, pouca gente, pouca fila, pouco sorvete. Às 16, os três são altos.",
+                          "source": "bilheteria",
+                          "tags": "sorvete fila publico hora",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Contou o público"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "tempo",
+                          "title": "Calor leva gente à praça",
+                          "author": "Estação do tempo",
+                          "date": "Dia 22",
+                          "body": "Das 14 às 17 horas fez 30 graus, e a praça recebeu o triplo de visitantes.",
+                          "source": "estacao",
+                          "tags": "sorvete fila calor publico praca",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Mediu e contou"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "sorveteria",
+                          "title": "O melhor sorvete da fila",
+                          "author": "Sorveteria Polo",
+                          "date": "Dia 22",
+                          "body": "Está na fila? Peça o seu pelo celular!",
+                          "source": "sorveteria",
+                          "tags": "sorvete fila pedir",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que explica as duas subidas?",
+                          "choices": [
+                            "O calor traz mais gente",
+                            "O sorvete faz a fila crescer",
+                            "A fila faz o calor aumentar"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise sorvete e fila.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite as duas páginas que mediram alguma coisa e ajudam a explicar por que os dois sobem.",
+                          "tip": "Procure uma causa que faça crescer a fila e o sorvete ao mesmo tempo.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Com mais gente na praça, o que acontece com a fila? E com a venda?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["bilheteria,tempo"],
+                          "hint": "Cite as duas páginas com medidas do público e do calor.",
+                          "when": [
+                            {
+                              "is": "portal",
+                              "say": "O portal viu os dois subirem juntos e pulou para a causa. Ele não testou nada."
+                            },
+                            {
+                              "is": "bilheteria,portal",
+                              "say": "O portal viu os dois subirem juntos e pulou para a causa. Ele não testou nada."
+                            },
+                            {
+                              "is": "portal,tempo",
+                              "say": "O portal viu os dois subirem juntos e pulou para a causa. Ele não testou nada."
+                            },
+                            {
+                              "is": "portal,sorveteria",
+                              "say": "O portal viu os dois subirem juntos e pulou para a causa. Ele não testou nada."
+                            },
+                            {
+                              "is": "sorveteria",
+                              "say": "A sorveteria quer vender. Ela não explica a fila."
+                            },
+                            {
+                              "is": "bilheteria,sorveteria",
+                              "say": "A sorveteria quer vender. Ela não explica a fila."
+                            },
+                            {
+                              "is": "sorveteria,tempo",
+                              "say": "A sorveteria quer vender. Ela não explica a fila."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O calor traz mais gente"],
+                          "hint": "Com mais gente na praça, o que acontece com a fila? E com a venda?",
+                          "when": [
+                            {
+                              "is": "O sorvete faz a fila crescer",
+                              "say": "Sem sorvete, o calor ainda traria gente. A fila continuaria."
+                            },
+                            {
+                              "is": "A fila faz o calor aumentar",
+                              "say": "O calor vem do tempo. A causa não pode ser a fila."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "sorvete e fila"],
+                        ["pagina", "bilheteria"],
+                        ["citar", "bilheteria"],
+                        ["pagina", "tempo"],
+                        ["citar", "tempo"],
+                        ["campo:fim", "O calor traz mais gente"]
+                      ],
+                      "explanation": "Fila e sorvete sobem juntos porque o calor enche a praça. Subir junto se chama correlação. Para falar em causa, é preciso mais que isso."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Dado ou opinião?",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Chegar a uma conclusão que as fontes sustentam e dizer onde ela para de valer.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "vs.lab.0.0.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "vs.lab.0.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O relatório da fila",
+        "description": "Planilha, slides, desenho e texto para transformar dados em uma decisão.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Apresentar um resultado com a prova, o limite e a proposta, para cada público.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O relatório da fila\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O resultado em dois slides\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O ícone de espera\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Explique um gráfico para alguém em uma frase. A pessoa entendeu o que você queria dizer?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O relatório da fila. Descubra quanto se espera à tarde. Depois, escolha a conclusão que cabe nos dados. → À tarde, a média é 18 minutos, e a espera sobe de 12 para 24. O filtro mudou a resposta: no dia todo, a média seria 14.",
+          "Rodada 2: O resultado em dois slides. Mostre o resultado da fila em dois slides: o número que importa e o que ele significa. → O primeiro slide dá o número e o segundo diz de onde ele veio. Com os dois, quem assiste entende e pode conferir.",
+          "Rodada 3: O ícone de espera. Desenhe um ícone de espera para o relatório. Ele precisa ser entendido mesmo pequeno. Depois, salve e exporte. → O projeto fica para ajustar e a imagem entra no relatório. Se alguém entende sem explicação, o ícone cumpriu o papel."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O relatório da fila",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Descubra quanto se espera à tarde. Depois, escolha a conclusão que cabe nos dados.",
+                    "hints": [
+                      "As horas da manhã também estão na tabela. O pedido fala só da tarde."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-0",
+                      "band": "visionario",
+                      "title": "O relatório da fila",
+                      "goal": "Descubra quanto se espera à tarde. Depois, escolha a conclusão que cabe nos dados.",
+                      "help": "As horas da manhã também estão na tabela. O pedido fala só da tarde.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual foi a espera média da tarde?",
+                          "choices": ["14 minutos", "18 minutos", "72 minutos"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que os dados mostram?",
+                          "choices": [
+                            "A espera cresce à tarde",
+                            "De manhã não tem fila",
+                            "A espera é igual o dia todo"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Filtrar",
+                          "app": "Planilha",
+                          "say": "Toque em Só a tarde. As outras linhas somem por enquanto.",
+                          "tip": "O filtro esconde as outras linhas. Elas continuam na tabela.",
+                          "done": [
+                            {
+                              "key": "filtro:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "filtro:usou"
+                            },
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "filtro:usou"
+                            },
+                            {
+                              "key": "media:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Com o filtro ligado, a Média usa só as linhas que aparecem.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A fila por horário",
+                        "colunas": ["Horário", "Pessoas", "Minutos"],
+                        "linhas": [
+                          {
+                            "nome": "10h",
+                            "valores": [12, 4]
+                          },
+                          {
+                            "nome": "11h",
+                            "valores": [18, 8]
+                          },
+                          {
+                            "nome": "14h",
+                            "valores": [32, 12]
+                          },
+                          {
+                            "nome": "15h",
+                            "valores": [30, 15]
+                          },
+                          {
+                            "nome": "16h",
+                            "valores": [28, 21]
+                          },
+                          {
+                            "nome": "17h",
+                            "valores": [30, 24]
+                          }
+                        ],
+                        "coluna": 2,
+                        "comandos": ["filtro", "media", "grafico"],
+                        "filtro": {
+                          "nome": "a tarde",
+                          "linhas": [2, 3, 4, 5]
+                        }
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-0",
+                      "rules": [
+                        {
+                          "key": "filtro:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta usar o filtro."
+                        },
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["18 minutos"],
+                          "hint": "Com o filtro ligado, a Média usa só as linhas que aparecem.",
+                          "when": [
+                            {
+                              "is": "14 minutos",
+                              "say": "Essa é a média do dia todo. Ligue o filtro da tarde."
+                            },
+                            {
+                              "is": "72 minutos",
+                              "say": "Setenta e dois é a soma das quatro horas. Divida por 4."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["A espera cresce à tarde"],
+                          "hint": "Leia as barras na ordem das horas.",
+                          "when": [
+                            {
+                              "is": "De manhã não tem fila",
+                              "say": "Tire o filtro: às 10 horas já se espera 4 minutos."
+                            },
+                            {
+                              "is": "A espera é igual o dia todo",
+                              "say": "Ela vai de 4 a 24 minutos. Olhe as barras."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["filtro", "sim"],
+                        ["media", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "18 minutos"],
+                        ["campo:p1", "A espera cresce à tarde"]
+                      ],
+                      "explanation": "À tarde, a média é 18 minutos, e a espera sobe de 12 para 24. O filtro mudou a resposta: no dia todo, a média seria 14."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O resultado em dois slides",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Mostre o resultado da fila em dois slides: o número que importa e o que ele significa.",
+                    "hints": ["No primeiro, um número grande. No segundo, de onde ele saiu."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-1",
+                      "band": "visionario",
+                      "title": "O resultado em dois slides",
+                      "goal": "Mostre o resultado da fila em dois slides: o número que importa e o que ele significa.",
+                      "help": "No primeiro, um número grande. No segundo, de onde ele saiu.",
+                      "apps": ["Slides", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que contar que foram 120 pessoas?",
+                          "choices": [
+                            "Para quem vê saber quanto confiar",
+                            "Para o slide ficar cheio",
+                            "Para dizer que a fila é grande"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No primeiro slide, escreva a espera média e escolha a figura.",
+                          "tip": "A média da tarde foi de 18 minutos. Diga do que é o número.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No segundo, conte quantas pessoas foram medidas e em que parte do dia.",
+                          "tip": "Foram 120 pessoas, à tarde.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Pense em quem assiste e responda embaixo.",
+                          "tip": "E se fossem só 3 pessoas? Você confiaria igual?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O número que importa", "O que ele significa"],
+                        "art": ["relogio"],
+                        "name": "Resultado da fila"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-1",
+                      "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Para quem vê saber quanto confiar"],
+                          "hint": "E se fossem só 3 pessoas? Você confiaria igual?",
+                          "when": [
+                            {
+                              "is": "Para o slide ficar cheio",
+                              "say": "Slide cheio atrapalha. A frase está ali por outro motivo."
+                            },
+                            {
+                              "is": "Para dizer que a fila é grande",
+                              "say": "As 120 foram ouvidas ao longo da tarde, e não estavam juntas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Slides",
+                          "18 minutos de espera~É a média de 120 pessoas, medidas à tarde."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|Resultado da fila|18 minutos de espera~É a média de 120 pessoas, medidas à tarde."
+                        ],
+                        [
+                          "apresentar",
+                          "18 minutos de espera~É a média de 120 pessoas, medidas à tarde."
+                        ],
+                        ["campo:fim", "Para quem vê saber quanto confiar"]
+                      ],
+                      "explanation": "O primeiro slide dá o número e o segundo diz de onde ele veio. Com os dois, quem assiste entende e pode conferir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O ícone de espera",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Desenhe um ícone de espera para o relatório. Ele precisa ser entendido mesmo pequeno. Depois, salve e exporte.",
+                    "hints": [
+                      "Pense em uma figura que todo mundo liga a esperar: um relógio, uma ampulheta, uma fila."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-2",
+                      "band": "visionario",
+                      "title": "O ícone de espera",
+                      "goal": "Desenhe um ícone de espera para o relatório. Ele precisa ser entendido mesmo pequeno. Depois, salve e exporte.",
+                      "help": "Pense em uma figura que todo mundo liga a esperar: um relógio, uma ampulheta, uma fila.",
+                      "apps": ["Desenho", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Como saber se o ícone funciona?",
+                          "choices": [
+                            "Mostrar pequeno, sem dizer o que é",
+                            "Perguntar se está bonito",
+                            "Contar quantas cores ele tem"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Desenhar",
+                          "app": "Desenho",
+                          "say": "Desenhe um ícone que lembre espera, com duas cores ou mais.",
+                          "tip": "Comece pelo contorno. Depois, ponha dentro só o que ajuda a reconhecer.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar o projeto",
+                          "app": "Desenho",
+                          "say": "Dê um nome ao desenho e toque em Salvar o projeto.",
+                          "tip": "O nome fica no pé da janela. Ícone de espera é um bom nome.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "pintou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Exportar a imagem",
+                          "app": "Desenho",
+                          "say": "Agora toque em Exportar imagem.",
+                          "tip": "Mudou alguma coisa depois de salvar? Salve o projeto de novo antes de exportar.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "exportou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você tem dois arquivos do mesmo desenho. Responda embaixo.",
+                          "tip": "No relatório, o ícone aparece pequeno e ninguém está do lado para explicar.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["azul", "verde", "laranja"],
+                        "size": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-2",
+                      "rules": [
+                        {
+                          "key": "cores",
+                          "accept": ["2", "3", "4", "5"],
+                          "hint": "O pedido quer duas cores ou mais no desenho."
+                        },
+                        {
+                          "key": "pintou",
+                          "accept": ["sim"],
+                          "hint": "Pinte o desenho e salve o projeto em Este PC."
+                        },
+                        {
+                          "key": "exportou",
+                          "accept": ["sim"],
+                          "hint": "Falta a imagem do mesmo desenho. Use Exportar imagem."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Mostrar pequeno, sem dizer o que é"],
+                          "hint": "No relatório, o ícone aparece pequeno e ninguém está do lado para explicar.",
+                          "when": [
+                            {
+                              "is": "Perguntar se está bonito",
+                              "say": "Bonito e claro são coisas diferentes. Você precisa saber se entendem."
+                            },
+                            {
+                              "is": "Contar quantas cores ele tem",
+                              "say": "As cores ajudam, mas não provam que alguém entendeu."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Desenho",
+                          "2222222202111120002112000003300000033000002332000233332022222222"
+                        ],
+                        [
+                          "salvar:pc",
+                          "projeto|Ícone de espera|2222222202111120002112000003300000033000002332000233332022222222"
+                        ],
+                        [
+                          "salvar:pc",
+                          "imagem|Ícone de espera.png|2222222202111120002112000003300000033000002332000233332022222222"
+                        ],
+                        ["campo:fim", "Mostrar pequeno, sem dizer o que é"]
+                      ],
+                      "explanation": "O projeto fica para ajustar e a imagem entra no relatório. Se alguém entende sem explicação, o ícone cumpriu o papel."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "O relatório da fila",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Apresentar um resultado com a prova, o limite e a proposta, para cada público.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "vs.lab.0.0.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}
