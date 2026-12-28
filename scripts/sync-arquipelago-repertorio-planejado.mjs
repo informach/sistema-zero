@@ -10,7 +10,7 @@ const sources = [
   ['arquivados/desafio-primeiro-jogo', 'noob', 'base2d'],
   ['arquivados/a-ilha-do-farol', 'noob', 'base3d'],
   ['arquivados/o-jardim-secreto', 'noob', 'mission'],
-  ['construtor/nave-contra-asteroides', 'coder', 'base2d'],
+  ['arquivados/nave-contra-asteroides', 'coder', 'base2d'],
   ['inventor/corre-dino', 'hacker', 'base2d'],
 ]
 const canonical = (value) =>

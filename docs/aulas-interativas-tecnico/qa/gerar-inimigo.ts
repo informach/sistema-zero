@@ -28,7 +28,7 @@ const help = `# Passo a passo do projeto: Inimigo que atira\n\nPoder do Construt
 await gerarPoder({
   nome: 'Inimigo que atira',
   pasta: 'poder-inimigo-que-atira',
-  trilha: 'construtor',
+  trilha: 'arquivados',
   prefixo: 'inimigo',
   tipo: 'Poder do Construtor',
   curso: INIMIGO_CURSO,

@@ -29,7 +29,7 @@ Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `casa-calendario`; objetos `cofrinho`, `gaveta`, `predio-banco`, `caderneta`, `moeda`, `calendario-dois-meses`, `bolo-aniversario`, `linha-tempo`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a10-p02 · Emprestar ao governo
-Duração estimada: 67 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da cidade com a escola, o posto, a pracinha e o prédio do governo
+Duração estimada: 76 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da cidade com a escola, o posto, a pracinha e o prédio do governo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,9 +41,11 @@ Duração estimada: 67 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 | 6 | “A avó de Debinha comprou um título pensando nos estudos da neta” | conjunto | A avó entrega um cartão de título; Debinha, de roupa de casa, ao lado. | Debinha olha a avó, expressão `curiosa` | prédio | nova situação |
 | 7 | “Um vizinho comprou outro” | conjunto | O vizinho, figurante, entrega o outro cartão. | sem gesto novo | avó | outra situação |
 | 8 | “também muda de um título para o outro?” | conjunto | As duas setas desenhadas pela metade, sem chegar a nenhum destino. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 9 | “Na poupança, coloque as datas em ordem, começando pelo depósito.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar linha do tempo vazia e três datas ainda soltas. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 10 | “Depois, compare os títulos pelas pistas que aparecem em cada um.” | conjunto | Ao lado, mostrar três títulos ao lado dos cartões de características. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os dois cartões de título com as setas desenhadas pela metade, sem destino destacado.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, linha do tempo vazia e três datas ainda soltas. Depois, três títulos ao lado dos cartões de características. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `rua-governo`; objetos `escola`, `posto-saude`, `pracinha`, `predio-governo`, `balao-contas`, `seta-emprestimo`, `legenda-regras`, `cartao-titulo`, `figurante-avo`, `figurante-vizinho`, `figurante-familia`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `rua-governo`; objetos `escola`, `posto-saude`, `pracinha`, `predio-governo`, `balao-contas`, `seta-emprestimo`, `legenda-regras`, `cartao-titulo`, `figurante-avo`, `figurante-vizinho`, `figurante-familia`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

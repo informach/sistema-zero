@@ -87,7 +87,7 @@ try {
   if (relatorio.erros.length) throw Error(relatorio.erros.join('\n'))
   const pdf = resolve(
     root,
-    'docs/aulas-interativas/construtor/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf',
+    'docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf',
   )
   await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true })
   console.log(

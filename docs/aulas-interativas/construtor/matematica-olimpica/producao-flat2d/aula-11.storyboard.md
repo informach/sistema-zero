@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-padroes-que-se-repetem.ro
 
 ## Clipe video-11-ideia · Pular de bloco em bloco
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “É como a semana: ela termina no sétimo dia, e o oitavo dia já é o começo da outra.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: sete quadrinhos de calendário em fila, o sétimo acende; o oitavo aparece na linha de baixo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “A fila tem estrela, círculo e quadrado, sempre nessa ordem.” | conjunto | Visual do jogo: as nove primeiras figuras da fila, reticências e uma casa vazia com o 23; nenhum bloco marcado. | Helena `apontar-d` (atencao) | fila | apresentar o caso |
-| 9 | “Que figura fica na posição vinte e três?” | conjunto | A casa 23 pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Encontre o bloco que se repete. Qual figura vai ocupar a posição vinte e três?” | conjunto | A casa 23 pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a fila de estrela, círculo e quadrado do jogo, com a posição 23 vazia e o cartão do plano ao lado.
 
@@ -47,7 +47,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-11-conferir · Olho no engano: sobra zero não é o começo
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

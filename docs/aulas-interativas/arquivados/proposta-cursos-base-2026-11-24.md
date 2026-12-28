@@ -589,7 +589,7 @@ Todos os links abaixo estão fixados no commit estudado para que uma alteração
 [descoberta]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/DESCOBERTA-GUIADA.md
 [padrao]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/qa/faisca-padrao.test.ts
 [apoio]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/README.md
-[nave]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas/construtor/nave-contra-asteroides/README.md
+[nave]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas/arquivados/nave-contra-asteroides/README.md
 [nave-etapas]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/qa/nave-contra-asteroides-etapas.ts
 [nave-projetos]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/docs/aulas-interativas-tecnico/qa/nave-contra-asteroides-projetos-qa.ts
 [galeria-2d]: https://github.com/informach/sistema-zero/blob/9ca0696aef5a536846525704b9d01261e2bd0da7/packages/studio/src/official-extensions/game-2d/examples/arcade.ts

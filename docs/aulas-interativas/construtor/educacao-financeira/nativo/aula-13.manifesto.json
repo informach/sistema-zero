@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o custo de A com o desconto confirmado.",
+                "prompt": "Calcule o custo da loja A com o frete e o desconto confirmado.",
                 "hints": [
                   "Comece com o preço de A e inclua o frete.",
                   "Nenhum desconto exige compartilhar senha."
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada dado ao seu nome.",
+                "prompt": "Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.",
                 "hints": [
                   "Releia a história: quanto foi emprestado e quanto voltou?",
                   "Volte à palavra juros."

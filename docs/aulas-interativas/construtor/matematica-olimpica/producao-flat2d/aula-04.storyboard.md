@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/04-tirar-com-troca.roteiro.m
 
 ## Clipe video-4-ideia · Trocar quando falta
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,17 +37,17 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Agora tire casa por casa: catorze menos seis, oito; nove menos um, oito; dois menos um, um.” | detalhe | As fichas perdidas saem coluna por coluna; ficam 1, 8 e 8, e o numeral 188 aparece. | só a voz da Helena | colunas já feitas | contar junto |
 | 7 | “O Dedé confere de outro jeito: some o que sobrou com o que saiu.” | comparacao | Lado a lado: a conta de menos da Debinha, 304 − 116 = 188, e a de mais do Dedé, 188 + 116 = 304. | só a voz da Helena | as duas contas | conferir |
 | 8 | “Agora é a sua vez, com milhares.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?” | conjunto | Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. Nenhuma ficha se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?” | conjunto | Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Então eu troco uma ficha da casa das dezenas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado.
+**Último quadro:** o quadro de ordens do jogo com 4.006 em fichas e a conta 4.006 menos 1.756 sem resultado, com o cartão do plano ao lado.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `sala-tapete`, objetos `ficha-azul`, `ficha-verde`, `ficha-amarela`, `quadro-de-ordens`, `conta-armada`, `cartao-do-plano`, `quadro-do-jogo`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-4-conferir · Olho no engano: virar a conta da casa
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

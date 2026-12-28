@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/18-fracoes-com-o-mesmo-valor
 
 ## Clipe video-18-ideia · O mesmo pedaço, com outros nomes
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-piquenique` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-piquenique` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-18-ideia-1 · Cortar igual para comparar
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-ciclista`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-ciclista`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-18-conferir · Olho no engano: mais um em cima e mais um embaixo
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

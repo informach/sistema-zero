@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). V
 
 ## Clipe computacao-construtor-a07-p01 · A viagem da foto
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-da-estacao`
+Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,11 +20,11 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 8 | “Então a foto mora dentro da tela?” | próximo | O Zappy fala, pousado na borda do tablet, olhando a tela com a borboleta; as quatro paradas ficam paradas. | Zappy `falando` | diagrama | a pergunta da criança |
 | 9 | “a tela do tablet quebrou.” | detalhe | A tela ganha uma rachadura desenhada e fica escura; a gaveta do armazenamento continua fechada ao lado. | Dedé `surpresa` | outras peças | mudar o caso |
 | 10 | “A foto da borboleta ainda pode estar guardada?” | comparação | A tela rachada e a gaveta fechada lado a lado; nada abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o tablet por dentro fica ao fundo. | Helena `apresentar` | tablet | passar a vez |
+| 11 | “Pode, sim” | conjunto | Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar. | Helena `apresentar` | tablet | conferir a previsão |
 
 **Voz do Zappy:** “Então a foto mora dentro da tela?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** as quatro peças do tablet, com a tela rachada e a gaveta fechada; Helena em escuta.
+**Termina em:** Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `jardim-da-estacao`; objetos `borboleta`, `tablet-da-estacao`, `tablet-por-dentro`, `camera`, `processador`, `armazenamento`, `tela-do-tablet`, `linha-pontilhada`.
 

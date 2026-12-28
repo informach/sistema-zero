@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-multiplos-e-filas-que-cre
 
 ## Clipe video-12-ideia · A fila do seis
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mercado` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mercado` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-12-ideia-1 · Figuras que crescem
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-12-conferir · Olho no engano: contar um salto a mais
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada pista ao seu papel na decisão.",
+                "prompt": "Ligue cada pista ao que falta, ao que já temos ou ao que cria pressa.",
                 "hints": [
                   "Separe a frase do anúncio dos dois materiais.",
                   "Pense no que a exposição ainda precisa hoje."
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre só as despesas desta semana.",
+                "prompt": "Marque apenas o que a equipe já pagou nesta semana.",
                 "hints": [
                   "A entrada já está no saldo inicial.",
                   "Veja para onde vão os quatro reais do recibo."

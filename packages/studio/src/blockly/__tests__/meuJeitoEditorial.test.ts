@@ -38,7 +38,7 @@ function projetosDaAula(aula: 1 | 6 | 7 | 8): { inicial: Projeto; gabarito: Proj
   const manifesto = JSON.parse(
     readFileSync(
       new URL(
-        `../../../../../docs/aulas-interativas/construtor/o-jogo-do-meu-jeito/meu-jeito-aula-0${aula}.manifesto.json`,
+        `../../../../../docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/meu-jeito-aula-0${aula}.manifesto.json`,
         import.meta.url,
       ),
       'utf8',

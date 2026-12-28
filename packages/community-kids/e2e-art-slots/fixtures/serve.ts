@@ -424,7 +424,7 @@ for (const lessonSlug of jeitoAulas)
     slug: jeitoSlug,
     lessonSlug,
     lessonId: jeito[lessonSlug] as string,
-    manifesto: `docs/aulas-interativas/construtor/o-jogo-do-meu-jeito/meu-jeito-${lessonSlug}.manifesto.json`,
+    manifesto: `docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/meu-jeito-${lessonSlug}.manifesto.json`,
   })
 
 /**
@@ -437,7 +437,7 @@ const gabaritoJeito = (() => {
     readFileSync(
       resolve(
         root,
-        'docs/aulas-interativas/construtor/o-jogo-do-meu-jeito/meu-jeito-aula-06.manifesto.json',
+        'docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/meu-jeito-aula-06.manifesto.json',
       ),
       'utf8',
     ),

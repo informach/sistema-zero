@@ -28,7 +28,7 @@ Duração estimada: 72 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `computador-lojas`; objetos `computador`, `caixa-tintas`, `paginas-loja`, `etiqueta`, `linha-frete`, `selo-entrega`, `quadro-tres-colunas`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a03-p02 · Quanto falta e em quanto tempo?
-Duração estimada: 63 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: estante com o jogo e a mesa com o cofrinho e a barra da meta
+Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: estante com o jogo e a mesa com o cofrinho e a barra da meta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,11 +41,13 @@ Duração estimada: 63 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 | 7 | “o cofrinho não rende nada” | detalhe | O cofrinho de perfil, sem nada saindo dele. | Helena `pensar` | barra | aporte não é rendimento |
 | 8 | “Agora a turma tem uma meta maior” | comparação | Uma barra nova de noventa e cinco com o trecho de vinte preenchido e o resto vazio. | Helena sai do quadro | cofrinho | nova situação |
 | 9 | “Em que semana a turma chega lá?” | comparação | A faixa das semanas vazia e pulsando; nenhum bloco novo. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 10 | “Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar duas lojas, caixas iguais e uma bicicleta de entrega. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, acompanhe o dinheiro no cofrinho, semana por semana.” | conjunto | Ao lado, mostrar cofrinho e três marcas de tempo. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Ih, ainda faltam os quarenta inteiros!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A barra de noventa e cinco com vinte preenchidos e a faixa das semanas vazia; nenhum aporte desenhado.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, duas lojas, caixas iguais e uma bicicleta de entrega. Depois, cofrinho e três marcas de tempo. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `estante-cofrinho`; objetos `jogo-tabuleiro`, `etiqueta`, `cofrinho`, `barra-meta`, `bloco-dez`, `faixa-semanas`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `estante-cofrinho`; objetos `jogo-tabuleiro`, `etiqueta`, `cofrinho`, `barra-meta`, `bloco-dez`, `faixa-semanas`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

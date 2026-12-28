@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/08-dividir-por-numero-de-doi
 
 ## Clipe video-8-ideia · Pensar antes de dividir
 
-Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `hortifruti` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `hortifruti` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-8-ideia-1 · Quando ainda sobra alguma coisa
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-8-conferir · Olho no engano: o zero que sumiu
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/07-dividir-em-etapas-e-cuida
 
 ## Clipe video-7-ideia · Primeiro os grupos grandes
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-7-ideia-1 · A pergunta decide o que fazer com a sobra
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `barraca-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `barraca-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 8 | “Cinco, porque a sobra também precisa de uma cesta.” | superior | Os cinco saquinhos entram na quinta cesta, que acende também. | só a voz da Helena | cestas cheias | responder à segunda pergunta |
 | 9 | “É a pergunta que decide o que fazer com a sobra.” | comparacao | Lado a lado: “ficam cheias”, com 4 cestas, e “guardar todos”, com 5 cestas. | só a voz da Helena | as duas respostas | nomear a ideia |
 | 10 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 7; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 11 | “Qual é o resto?” | conjunto | Visual do jogo: o estoque com 1.125 e os botões dos grupos de 7; nenhum grupo sai. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 11 | “Quantas peças vão sobrar?” | conjunto | Visual do jogo: o estoque com 1.125 e os botões dos grupos de 7; nenhum grupo sai. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Esses cinco que sobraram, posso comer?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -50,7 +50,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-7-conferir · Olho no engano: parar cedo demais
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

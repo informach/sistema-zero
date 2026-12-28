@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-5.md). V
 
 ## Clipe computacao-construtor-a05-p01 · As lanternas da trilha
 
-Duração estimada: 60 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `patio-da-estacao`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `patio-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,9 +20,9 @@ Duração estimada: 60 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 8 | “O que a Debinha faz com ela? Diga em voz alta.” | próximo | A Debinha com a terceira lanterna na mão, parada; o pote de pilhas fechado ao lado. **Pausa de 4 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | decidir |
 | 9 | “Nada, só passa para a próxima:” | superior | A Debinha põe a terceira de volta, e a seta circular avança para a quarta. | Helena `apresentar` | pote de pilhas | confirmar o aquecimento |
 | 10 | “quando a Debinha pode parar de conferir?” | superior | A fila inteira vista de cima, com a seta parada sobre a quarta lanterna; nenhuma lanterna em destaque. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | condição de parada |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a bancada com as lanternas fica ao fundo. | Helena `apresentar` | bancada | passar a vez |
+| 11 | “Só depois de conferir todas, até a última lanterna.” | conjunto | Helena percorre as cinco lanternas com o dedo e para ao chegar à última. | Helena `apresentar` | bancada | conferir a previsão |
 
-**Termina em:** a fila de lanternas com a seta parada na quarta; Helena em escuta.
+**Termina em:** Helena percorre as cinco lanternas com o dedo e para ao chegar à última.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `patio-da-estacao`; objetos `bancada-das-lanternas`, `lanterna`, `fila-de-lanternas`, `pote-de-pilhas`, `ciclo-da-lanterna`, `seta-circular`, `balanca-de-decisao`.
 

@@ -20,7 +20,7 @@ import { ensureBlocklyInitialized } from '../setup'
  * validadores da progressão em `docs/aulas-interativas-tecnico/recursos/construtor-base/`.
  * A Nave Contra Asteroides tem a conferência própria, mais completa, em `naveEditorial.test.ts`.
  */
-const raiz = resolve(import.meta.dir, '../../../../../docs/aulas-interativas/construtor')
+const raiz = resolve(import.meta.dir, '../../../../../docs/aulas-interativas/arquivados')
 const cursos = ['patrulha-espacial'] as const
 
 beforeAll(() => {

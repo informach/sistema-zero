@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { exportFromIR } from './construtor-base-projetos'
 
-const base = new URL('../../aulas-interativas/construtor/prototipos-base/2d/', import.meta.url)
+const base = new URL('../../aulas-interativas/arquivados/prototipos-base/2d/', import.meta.url)
 const inicial = JSON.parse(readFileSync(new URL('nave-2d-inicial.szproject.json', base), 'utf8'))
 const completo = JSON.parse(readFileSync(new URL('nave-2d-completo.szproject.json', base), 'utf8'))
 

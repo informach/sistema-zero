@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-11.md). 
 
 ## Clipe computacao-construtor-a11-p01 · Só o que a pergunta pede
 
-Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,11 +18,11 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 6 | “onde guardar e o que mostrar.” | comparação | Uma pasta com cadeado de um lado, um mural do outro. | Helena `apresentar` | fichas | duas decisões |
 | 7 | “só quem cuida da votação abre.” | detalhe | As fichas entram na pasta, e o cadeado fecha. | Helena `apresentar` | mural | guardar com acesso combinado |
 | 8 | “o que você colocaria: as fichas, ou outra coisa?” | conjunto | O mural vazio pulsa de leve ao lado da pasta fechada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | decidir o que mostrar |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; a pasta fechada e o mural vazio ao fundo. | Helena `apresentar` | pasta e mural | passar a vez |
+| 9 | “No mural, basta o total de votos de cada sabor” | conjunto | Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada. | Helena `apresentar` | pasta e mural | conferir a previsão |
 
 **Voz do Dedé:** “Fiz uma ficha bem completa para a votação!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** a pasta com cadeado fechada e o mural vazio; Helena em escuta.
+**Termina em:** Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `pilha-de-fichas`, `cartaz-da-festa`, `ficha-do-sorvete`, `pergunta-para-que`, `pasta-com-cadeado`, `mural-vazio`.
 

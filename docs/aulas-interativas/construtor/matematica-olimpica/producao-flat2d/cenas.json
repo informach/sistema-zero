@@ -8,8 +8,12 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "O zero guarda o lugar",
-      "duracaoEstimadaS": 115,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 113,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -84,7 +88,7 @@
           "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma."
+          "detalhe": "Começar no rosto da Helena, centralizada e olhando para a criança. Abrir o plano quando ela disser “peça por peça” e mostrar duas peças que se encaixam."
         },
         {
           "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
@@ -257,8 +261,12 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "O cartão maior na casa que vale mais",
-      "duracaoEstimadaS": 86,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 85,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -308,7 +316,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual é o maior número que dá para formar com zero, três e quatro?",
+          "ancora": "Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?",
           "plano": "conjunto",
           "alvo": "casas-e-cartoes"
         }
@@ -395,13 +403,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual é o maior número que dá para formar com zero, três e quatro?",
+          "ancora": "Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?",
           "alvo": "casas-e-cartoes",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: três casas vazias e os cartões 3, 0 e 4 fora delas, aparecendo quando nomeados; nenhum cartão entra nas casas."
         },
         {
-          "ancora": "Qual é o maior número que dá para formar com zero, três e quatro?",
+          "ancora": "Comece pela centena. Com os cartões três, zero e quatro, qual é o maior número que você consegue montar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -414,8 +422,12 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Olho no engano: somar os algarismos",
-      "duracaoEstimadaS": 70,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -571,14 +583,22 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Separar os milhares do resto",
-      "duracaoEstimadaS": 80,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 78,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-futebol"
       },
       "cenario": "estadio",
-      "objetos": ["telao", "casas-com-nome", "ponto-dos-milhares", "numeral-grande"],
+      "objetos": [
+        "telao",
+        "casas-com-nome",
+        "ponto-dos-milhares",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "No estádio, o telão mostrou quantas pessoas vieram ver o jogo, e o Dedé ficou parado olhando: cinco algarismos de uma vez.",
@@ -724,8 +744,12 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "Desmontar e comparar",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -873,15 +897,24 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no engano: olhar só o primeiro algarismo",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-do-videogame",
-      "objetos": ["televisao", "placar-do-videogame", "casas-com-nome", "numeral-grande"],
+      "objetos": [
+        "televisao",
+        "placar-do-videogame",
+        "casas-com-nome",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "No jogo de corrida, o Dedé fez nove mil setecentos e quarenta pontos, e a Debinha fez onze mil e trezentos.",
@@ -1022,8 +1055,11 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Pensar antes quanto vai dar",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 79,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -1208,8 +1244,11 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Dez de uma casa viram uma da esquerda",
-      "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 79,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -1259,7 +1298,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?",
+          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?",
           "plano": "conjunto",
           "alvo": "fichas-do-jogo"
         }
@@ -1348,13 +1387,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?",
+          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?",
           "alvo": "fichas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: quatro casas com as fichas das duas parcelas, 1.980 e 3.450, e o lugar da soma vazio; nenhuma troca acontece."
         },
         {
-          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta: vai dar perto de quanto?",
+          "ancora": "Mil novecentos e oitenta mais três mil quatrocentos e cinquenta. Antes de juntar as fichas, estime a soma. Perto de quanto ela vai ficar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1367,14 +1406,22 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Olho no engano: dois algarismos numa casa só",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": ["album-de-figurinhas", "conta-armada", "casas-com-nome", "numeral-grande"],
+      "objetos": [
+        "album-de-figurinhas",
+        "conta-armada",
+        "casas-com-nome",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "A Debinha tinha cento e cinquenta e seis figurinhas e ganhou mais setenta e oito da prima.",
@@ -1501,8 +1548,12 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "Trocar quando falta",
-      "duracaoEstimadaS": 85,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 83,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -1651,7 +1702,12 @@
       "aula": 4,
       "titulo": "A casa vazia, e a soma que confere",
       "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -1690,7 +1746,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
+          "ancora": "De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?",
           "plano": "conjunto",
           "alvo": "quadro-do-jogo"
         }
@@ -1772,33 +1828,41 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
+          "ancora": "De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?",
           "alvo": "quadro-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. Nenhuma ficha se mexe."
+          "detalhe": "Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe."
         },
         {
-          "ancora": "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
+          "ancora": "De quatro mil e seis, tire mil setecentos e cinquenta e seis. Comece pelas unidades. Quanto fica na primeira casa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado"
+      "terminaEm": "o quadro de ordens do jogo com 4.006 em fichas e a conta 4.006 menos 1.756 sem resultado, com o cartão do plano ao lado"
     },
     {
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no engano: virar a conta da casa",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["livro-grosso", "conta-armada", "quadro-de-ordens", "numeral-grande"],
+      "objetos": [
+        "livro-grosso",
+        "conta-armada",
+        "quadro-de-ordens",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "O livro do Dedé tem quinhentas e vinte e três páginas, e ele já leu duzentas e sessenta e oito.",
@@ -1913,8 +1977,11 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Cada linha encontra cada coluna",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
@@ -2037,8 +2104,12 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Contar todos e tirar o proibido",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 77,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -2199,13 +2270,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quantos pares cabem na tabela toda?",
+          "ancora": "Teste cada símbolo com cada moldura. Sem contar a casa do cadeado, quantos pares valem?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhuma casa se preenche."
         },
         {
-          "ancora": "Quantos pares cabem na tabela toda?",
+          "ancora": "Teste cada símbolo com cada moldura. Sem contar a casa do cadeado, quantos pares valem?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2218,8 +2289,11 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no engano: contar os itens em vez dos pares",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 52,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -2344,8 +2418,11 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Cortar um lado do retângulo",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 69,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-horta"
@@ -2501,8 +2578,12 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "Cortar os dois lados",
-      "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-pintura",
@@ -2688,8 +2769,11 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no engano: faltaram dois pedaços",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -2828,8 +2912,11 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Primeiro os grupos grandes",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
@@ -2992,8 +3079,12 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "A pergunta decide o que fazer com a sobra",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-junino"
@@ -3039,7 +3130,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual é o resto?",
+          "ancora": "Quantas peças vão sobrar?",
           "plano": "conjunto",
           "alvo": "estoque-do-jogo"
         }
@@ -3155,13 +3246,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual é o resto?",
+          "ancora": "Quantas peças vão sobrar?",
           "alvo": "estoque-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o estoque com 1.125 e os botões dos grupos de 7; nenhum grupo sai."
         },
         {
-          "ancora": "Qual é o resto?",
+          "ancora": "Quantas peças vão sobrar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3174,14 +3265,22 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: parar cedo demais",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "salao-de-festa",
-      "objetos": ["bala", "saquinho-de-lembranca", "quadro-do-que-sobra", "numeral-grande"],
+      "objetos": [
+        "bala",
+        "saquinho-de-lembranca",
+        "quadro-do-que-sobra",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "A Debinha prepara as lembrancinhas da festa.",
@@ -3336,8 +3435,11 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Pensar antes de dividir",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
@@ -3482,8 +3584,11 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Quando ainda sobra alguma coisa",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
@@ -3639,8 +3744,11 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Olho no engano: o zero que sumiu",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-educacao-fisica"
@@ -3785,15 +3893,24 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Desenhe a história",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 69,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "parque-da-cidade",
-      "objetos": ["morango", "potinho", "desenho-da-historia", "cartao-de-conta"],
+      "objetos": [
+        "morango",
+        "potinho",
+        "desenho-da-historia",
+        "cartao-de-conta"
+      ],
       "planos": [
         {
           "ancora": "No piquenique, o Dedé e a Debinha inventaram quatro histórias com morangos.",
@@ -3933,8 +4050,11 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Deixar a conta fácil",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -3975,7 +4095,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Que conta mostra quantas o Dedé tem?",
+          "ancora": "Ligue a história à conta que mostra quantas ele tem.",
           "plano": "conjunto",
           "alvo": "cartoes-do-jogo"
         }
@@ -4057,13 +4177,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Que conta mostra quantas o Dedé tem?",
+          "ancora": "Ligue a história à conta que mostra quantas ele tem.",
           "alvo": "cartoes-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as histórias à esquerda, a primeira acesa, e as quatro contas soltas embaixo; nenhuma conta vai para o lugar."
         },
         {
-          "ancora": "Que conta mostra quantas o Dedé tem?",
+          "ancora": "Ligue a história à conta que mostra quantas ele tem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4076,15 +4196,24 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: escolher pela palavra",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "praia",
-      "objetos": ["concha", "baldinho", "barra-de-comparar", "balao-de-pensamento"],
+      "objetos": [
+        "concha",
+        "baldinho",
+        "barra-de-comparar",
+        "balao-de-pensamento"
+      ],
       "planos": [
         {
           "ancora": "Na praia, o Dedé juntou quarenta conchas, quinze a mais que o primo.",
@@ -4223,14 +4352,23 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Sorte não é certeza",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-junino"
       },
       "cenario": "quermesse",
-      "objetos": ["saco-de-sorteio", "bolinha-azul", "bolinha-vermelha", "placa-da-brincadeira"],
+      "objetos": [
+        "saco-de-sorteio",
+        "bolinha-azul",
+        "bolinha-vermelha",
+        "placa-da-brincadeira"
+      ],
       "planos": [
         {
           "ancora": "Na quermesse, o Dedé achou uma brincadeira.",
@@ -4375,8 +4513,11 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Encher até o limite",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -4547,14 +4688,22 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Olho no engano: encher demais",
-      "duracaoEstimadaS": 60,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 57,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quintal-com-cesta",
-      "objetos": ["balde", "bolinha-de-pingue-pongue", "quadro-de-giz", "balao-de-pensamento"],
+      "objetos": [
+        "balde",
+        "bolinha-de-pingue-pongue",
+        "quadro-de-giz",
+        "balao-de-pensamento"
+      ],
       "planos": [
         {
           "ancora": "No quintal, o Dedé joga bolinhas para quatro baldes, e toda bolinha cai em algum deles.",
@@ -4677,14 +4826,24 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Pular de bloco em bloco",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": ["micanga", "fio-da-pulseira", "arco-de-grupo", "reta-numerada", "numeral-grande"],
+      "objetos": [
+        "micanga",
+        "fio-da-pulseira",
+        "arco-de-grupo",
+        "reta-numerada",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "A Debinha faz uma pulseira de miçangas, sempre na mesma ordem: azul, verde, amarela e rosa.",
@@ -4808,7 +4967,10 @@
       "aula": 11,
       "titulo": "Quando não sobra nada",
       "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-festa"
@@ -4952,13 +5114,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Que figura fica na posição vinte e três?",
+          "ancora": "Encontre o bloco que se repete. Qual figura vai ocupar a posição vinte e três?",
           "alvo": "casa-23",
           "mecanismo": "lugar-vazio",
           "detalhe": "A casa 23 pulsa, vazia."
         },
         {
-          "ancora": "Que figura fica na posição vinte e três?",
+          "ancora": "Encontre o bloco que se repete. Qual figura vai ocupar a posição vinte e três?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4971,14 +5133,22 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Olho no engano: sobra zero não é o começo",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
       },
       "cenario": "sala-de-materiais",
-      "objetos": ["pote-de-tinta", "prateleira", "arco-de-grupo", "balao-de-pensamento"],
+      "objetos": [
+        "pote-de-tinta",
+        "prateleira",
+        "arco-de-grupo",
+        "balao-de-pensamento"
+      ],
       "planos": [
         {
           "ancora": "Na sala de materiais da escola, a Debinha guarda os potes de tinta na prateleira, sempre nesta ordem: vermelho, azul, branco e preto.",
@@ -5117,14 +5287,22 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "A fila do seis",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mercado",
-      "objetos": ["pacote-de-sucos", "caixinha-de-suco", "fila-de-numeros", "numeral-grande"],
+      "objetos": [
+        "pacote-de-sucos",
+        "caixinha-de-suco",
+        "fila-de-numeros",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "No mercado, o suco vem em pacotes fechados, com seis caixinhas.",
@@ -5242,8 +5420,11 @@
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Figuras que crescem",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -5376,8 +5557,11 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no engano: contar um salto a mais",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 59,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-pintura"
@@ -5505,14 +5689,23 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Tirar o mesmo dos dois lados",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
       },
       "cenario": "sala-de-aula",
-      "objetos": ["balanca-de-pratos", "lata", "pesinho", "ponteiro-da-balanca", "sinal-de-igual"],
+      "objetos": [
+        "balanca-de-pratos",
+        "lata",
+        "pesinho",
+        "ponteiro-da-balanca",
+        "sinal-de-igual"
+      ],
       "planos": [
         {
           "ancora": "Na feira de ciências, a Debinha montou uma balança.",
@@ -5620,13 +5813,22 @@
       "aula": 13,
       "titulo": "Multiplicar os dois lados",
       "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
       },
       "cenario": "feira",
-      "objetos": ["balanca-de-pratos", "melao", "laranja", "cartao-do-plano", "balanca-do-jogo"],
+      "objetos": [
+        "balanca-de-pratos",
+        "melao",
+        "laranja",
+        "cartao-do-plano",
+        "balanca-do-jogo"
+      ],
       "planos": [
         {
           "ancora": "Na feira, o Dedé descobriu que um melão pesa o mesmo que quatro laranjas.",
@@ -5739,13 +5941,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quantas peças vale cada caixa?",
+          "ancora": "Tire a mesma quantidade dos dois lados. Quantas peças vale cada caixa?",
           "alvo": "caixas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "As duas caixas fechadas pulsam; nenhuma peça sai dos pratos."
         },
         {
-          "ancora": "Quantas peças vale cada caixa?",
+          "ancora": "Tire a mesma quantidade dos dois lados. Quantas peças vale cada caixa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5758,14 +5960,22 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: tirar de um lado só",
-      "duracaoEstimadaS": 57,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-cozinha"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["balanca-de-pratos", "pote-de-mel", "pesinho", "balao-de-pensamento"],
+      "objetos": [
+        "balanca-de-pratos",
+        "pote-de-mel",
+        "pesinho",
+        "balao-de-pensamento"
+      ],
       "planos": [
         {
           "ancora": "Na cozinha, a Debinha quer saber quanto pesa um pote de mel.",
@@ -5904,8 +6114,12 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "Desfazer a conta",
-      "duracaoEstimadaS": 80,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 78,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -6081,7 +6295,12 @@
       "aula": 14,
       "titulo": "Comece pela pista mais simples",
       "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-detetive",
@@ -6255,8 +6474,11 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Olho no engano: repetir a conta",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-horta"
@@ -6406,8 +6628,11 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "Quem faz as duas coisas fica no meio",
-      "duracaoEstimadaS": 73,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 71,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
@@ -6560,7 +6785,10 @@
       "aula": 15,
       "titulo": "O meio não conta duas vezes",
       "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -6687,13 +6915,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Para que região vai o cartão dos que usam os dois?",
+          "ancora": "Encontre o lugar de quem usa tanto o skate quanto os patins. Para onde vai esse cartão?",
           "alvo": "aros-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "O cartão com o 3 ao lado dos aros; ele não entra."
         },
         {
-          "ancora": "Para que região vai o cartão dos que usam os dois?",
+          "ancora": "Encontre o lugar de quem usa tanto o skate quanto os patins. Para onde vai esse cartão?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6706,8 +6934,11 @@
       "clipe": "video-15-conferir",
       "aula": 15,
       "titulo": "Olho no engano: quem ficou de fora",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -6865,8 +7096,12 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "Metade de quê?",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 69,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -7009,8 +7244,13 @@
       "clipe": "video-16-ideia-1",
       "aula": 16,
       "titulo": "O resto vira o novo inteiro",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-cozinha",
@@ -7160,15 +7400,24 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Olho no engano: o terço era do resto",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-festa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "salao-de-festa",
-      "objetos": ["balao-de-festa", "cordao", "balao-de-pensamento", "numeral-grande"],
+      "objetos": [
+        "balao-de-festa",
+        "cordao",
+        "balao-de-pensamento",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Para a festa, o Dedé encheu trinta balões e prendeu metade na parede.",
@@ -7316,14 +7565,22 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "A pista cortada em partes iguais",
-      "duracaoEstimadaS": 73,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 71,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-educacao-fisica"
       },
       "cenario": "pista-de-corrida",
-      "objetos": ["pista-reta", "bandeirinha", "reta-numerica", "fracao-escrita"],
+      "objetos": [
+        "pista-reta",
+        "bandeirinha",
+        "reta-numerica",
+        "fracao-escrita"
+      ],
       "planos": [
         {
           "ancora": "O Dedé vai correr um quilômetro.",
@@ -7452,8 +7709,13 @@
       "clipe": "video-17-ideia-1",
       "aula": 17,
       "titulo": "Dividir tortas e passar do inteiro",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -7602,14 +7864,21 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Olho no engano: número maior embaixo, pedaço maior?",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-arte"
       },
       "cenario": "mesa-de-artes",
-      "objetos": ["fita-de-cetim", "linha-de-corte", "fracao-escrita"],
+      "objetos": [
+        "fita-de-cetim",
+        "linha-de-corte",
+        "fracao-escrita"
+      ],
       "planos": [
         {
           "ancora": "A Debinha vai fazer uma pulseira.",
@@ -7741,15 +8010,24 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "O mesmo pedaço, com outros nomes",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "mesa-de-piquenique",
-      "objetos": ["pao-comprido", "barra-de-fracao", "linha-de-corte", "fracao-escrita"],
+      "objetos": [
+        "pao-comprido",
+        "barra-de-fracao",
+        "linha-de-corte",
+        "fracao-escrita"
+      ],
       "planos": [
         {
           "ancora": "No piquenique, o Dedé e a Debinha ganharam sanduíches compridos do mesmo tamanho.",
@@ -7892,8 +8170,12 @@
       "clipe": "video-18-ideia-1",
       "aula": 18,
       "titulo": "Cortar igual para comparar",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
@@ -8041,15 +8323,24 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Olho no engano: mais um em cima e mais um embaixo",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 59,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-pintura",
         "debinha-crianca": "debinha-arte"
       },
       "cenario": "muro-do-patio",
-      "objetos": ["painel-do-muro", "pincel", "linha-do-meio", "fracao-escrita"],
+      "objetos": [
+        "painel-do-muro",
+        "pincel",
+        "linha-do-meio",
+        "fracao-escrita"
+      ],
       "planos": [
         {
           "ancora": "No pátio há dois painéis iguais.",
@@ -8202,8 +8493,11 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Décimos e centésimos de um real",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-pijama"
@@ -8340,8 +8634,13 @@
       "clipe": "video-19-ideia-1",
       "aula": 19,
       "titulo": "Entre o dois e o três",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-educacao-fisica",
@@ -8484,15 +8783,25 @@
       "clipe": "video-19-conferir",
       "aula": 19,
       "titulo": "Olho no engano: ler os centésimos como inteiros",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "corredor-dos-carrinhos",
-      "objetos": ["carrinho", "rampa", "fita-metrica", "casas-com-nome", "numeral-grande"],
+      "objetos": [
+        "carrinho",
+        "rampa",
+        "fita-metrica",
+        "casas-com-nome",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Na corrida de carrinhos, o do Dedé andou cinco vírgula doze metros, e o da Debinha andou cinco vírgula três.",
@@ -8649,15 +8958,25 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Tudo o que pode sair",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "cozinha-com-geladeira",
-      "objetos": ["dado", "folha-de-lista", "picole-de-uva", "picole-de-limao", "caixa-de-isopor"],
+      "objetos": [
+        "dado",
+        "folha-de-lista",
+        "picole-de-uva",
+        "picole-de-limao",
+        "caixa-de-isopor"
+      ],
       "planos": [
         {
           "ancora": "O Dedé e a Debinha vão jogar um dado para ver quem pega o primeiro picolé.",
@@ -8783,8 +9102,12 @@
       "clipe": "video-20-ideia-1",
       "aula": 20,
       "titulo": "A chance é uma fração",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-junina"
@@ -8926,15 +9249,23 @@
       "clipe": "video-20-conferir",
       "aula": 20,
       "titulo": "Olho no engano: a moeda não se lembra",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-futebol",
         "debinha-crianca": "debinha-educacao-fisica"
       },
       "cenario": "campinho",
-      "objetos": ["moeda-de-cara-e-coroa", "folha-de-lista", "fracao-escrita"],
+      "objetos": [
+        "moeda-de-cara-e-coroa",
+        "folha-de-lista",
+        "fracao-escrita"
+      ],
       "planos": [
         {
           "ancora": "Para escolher quem começa com a bola, o Dedé e a Debinha jogam uma moeda.",
@@ -9066,8 +9397,11 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "Vírgula embaixo de vírgula",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -9190,8 +9524,12 @@
       "clipe": "video-21-ideia-1",
       "aula": 21,
       "titulo": "O troco é o que falta",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 67,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -9229,7 +9567,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?",
+          "ancora": "O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?",
           "plano": "conjunto",
           "alvo": "fichas-do-jogo"
         }
@@ -9305,13 +9643,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?",
+          "ancora": "O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?",
           "alvo": "fichas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as casas com as fichas de 3,80 e 2,65 e o resultado vazio; nenhuma troca aparece."
         },
         {
-          "ancora": "Some três reais e oitenta centavos com dois reais e sessenta e cinco centavos. Em qual casa vai ter troca?",
+          "ancora": "O lanche custa três reais e oitenta centavos e o suco, dois reais e sessenta e cinco. Junte as fichas. Em qual casa você precisa fazer uma troca?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9324,15 +9662,24 @@
       "clipe": "video-21-conferir",
       "aula": 21,
       "titulo": "Olho no engano: a vírgula ficou torta",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola",
         "debinha-crianca": "debinha-escola"
       },
       "cenario": "auditorio-da-escola",
-      "objetos": ["fita-de-enfeite", "conta-armada", "casas-com-nome", "numeral-grande"],
+      "objetos": [
+        "fita-de-enfeite",
+        "conta-armada",
+        "casas-com-nome",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Para enfeitar o palco da escola, o Dedé e a Debinha juntaram duas fitas: uma de três vírgula cinco metros e outra de um vírgula vinte e cinco.",
@@ -9490,15 +9837,25 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Vezes e dividir com centavos",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "banca-de-sucos",
-      "objetos": ["copo-de-suco", "moeda", "nota-de-dois", "conta-em-partes", "numeral-grande"],
+      "objetos": [
+        "copo-de-suco",
+        "moeda",
+        "nota-de-dois",
+        "conta-em-partes",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "O Dedé, a Debinha e uma amiga pediram três sucos.",
@@ -9630,8 +9987,12 @@
       "clipe": "video-22-ideia-1",
       "aula": 22,
       "titulo": "À vista ou em parcelas?",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-ciclista"
@@ -9774,15 +10135,23 @@
       "clipe": "video-22-conferir",
       "aula": 22,
       "titulo": "Olho no engano: o real que sobrou",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["cofrinho", "moeda", "conta-em-partes"],
+      "objetos": [
+        "cofrinho",
+        "moeda",
+        "conta-em-partes"
+      ],
       "planos": [
         {
           "ancora": "O Dedé e a Debinha venderam gibis usados e ganharam onze reais.",
@@ -9934,15 +10303,24 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "Por cento é parte do inteiro",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": ["quebra-cabeca", "barra-de-porcentagem", "fracao-escrita", "numeral-grande"],
+      "objetos": [
+        "quebra-cabeca",
+        "barra-de-porcentagem",
+        "fracao-escrita",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "O Dedé e a Debinha estão montando um quebra-cabeça de quatrocentas peças.",
@@ -10044,8 +10422,12 @@
       "clipe": "video-23-ideia-1",
       "aula": 23,
       "titulo": "O inteiro mudou",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -10192,15 +10574,23 @@
       "clipe": "video-23-conferir",
       "aula": 23,
       "titulo": "Olho no engano: subiu e desceu igual?",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola",
         "debinha-crianca": "debinha-escola"
       },
       "cenario": "papelaria",
-      "objetos": ["caixa-de-lapis-de-cor", "etiqueta-de-preco", "barra-de-porcentagem"],
+      "objetos": [
+        "caixa-de-lapis-de-cor",
+        "etiqueta-de-preco",
+        "barra-de-porcentagem"
+      ],
       "planos": [
         {
           "ancora": "Um estojo grande de lápis de cor custava oitenta reais.",
@@ -10326,15 +10716,24 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Dobro e triplo em barras",
-      "duracaoEstimadaS": 52,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 50,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-natacao",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "praia",
-      "objetos": ["concha", "baldinho", "barra-de-valor", "numeral-grande"],
+      "objetos": [
+        "concha",
+        "baldinho",
+        "barra-de-valor",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Na praia, o Dedé achou cinco conchas, e a Debinha achou o dobro.",
@@ -10456,8 +10855,12 @@
       "clipe": "video-24-ideia-1",
       "aula": 24,
       "titulo": "Repartir quando um tem o dobro",
-      "duracaoEstimadaS": 73,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-horta",
@@ -10623,15 +11026,23 @@
       "clipe": "video-24-conferir",
       "aula": 24,
       "titulo": "Olho no engano: metade e depois o dobro",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-arte"
       },
       "cenario": "mesa-de-artes",
-      "objetos": ["conta-de-pulseira", "potinho", "barra-de-valor"],
+      "objetos": [
+        "conta-de-pulseira",
+        "potinho",
+        "barra-de-valor"
+      ],
       "planos": [
         {
           "ancora": "São trinta contas para fazer duas pulseiras.",
@@ -10783,15 +11194,24 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Primeiro uma parte, depois todas",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "banca-de-pasteis",
-      "objetos": ["pastel", "bandeja", "tabela-de-valores", "numeral-grande"],
+      "objetos": [
+        "pastel",
+        "bandeja",
+        "tabela-de-valores",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Na feira, quatro pastéis custam vinte e oito reais.",
@@ -10914,8 +11334,12 @@
       "clipe": "video-25-ideia-1",
       "aula": 25,
       "titulo": "Nem tudo cresce junto",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 57,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-coral"
@@ -10952,7 +11376,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?",
+          "ancora": "A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?",
           "plano": "conjunto",
           "alvo": "tabela-do-jogo"
         }
@@ -11039,13 +11463,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?",
+          "ancora": "A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a tabela com a coluna de 4 pessoas pronta, 6, 2 e 400, e as colunas de 2 e de 6 pessoas em zero."
         },
         {
-          "ancora": "A receita serve quatro pessoas e leva seis xícaras de farinha, dois ovos e quatrocentos mililitros de leite. Quanto vai para duas pessoas?",
+          "ancora": "A receita é para quatro pessoas. Complete a tabela para duas e depois para seis. Quanto de farinha, ovos e leite vai em cada caso?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11058,15 +11482,24 @@
       "clipe": "video-25-conferir",
       "aula": 25,
       "titulo": "Olho no engano: somou em vez de multiplicar",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-cozinha",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "quintal-com-limoeiro",
-      "objetos": ["limao", "copo-de-limonada", "jarra", "tabela-de-valores"],
+      "objetos": [
+        "limao",
+        "copo-de-limonada",
+        "jarra",
+        "tabela-de-valores"
+      ],
       "planos": [
         {
           "ancora": "Para oito copos de limonada, a Debinha e o Dedé usam quatro limões.",
@@ -11218,8 +11651,12 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Cada centímetro do mapa vale muito mais",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 71,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -11323,7 +11760,7 @@
           "ancora": "Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
           "alvo": "centimetros",
           "mecanismo": "contar",
-          "detalhe": "Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande."
+          "detalhe": "Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1.500 cm aparece grande."
         },
         {
           "ancora": "Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
@@ -11367,8 +11804,12 @@
       "clipe": "video-26-ideia-1",
       "aula": 26,
       "titulo": "De centímetros para metros",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola",
@@ -11412,7 +11853,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
+          "ancora": "Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?",
           "plano": "conjunto",
           "alvo": "segmento-do-jogo"
         }
@@ -11461,7 +11902,7 @@
           "ancora": "O Dedé fez em centímetros: oito vezes duzentos, mil e seiscentos.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "No quadro branco, a conta do Dedé: 8 × 200 = 1600 cm; embaixo, grupos de 100 cm viram 1 m cada, e aparece 16 m."
+          "detalhe": "No quadro branco, a conta do Dedé: 8 × 200 = 1.600 cm; embaixo, grupos de 100 cm viram 1 m cada, e aparece 16 m."
         },
         {
           "ancora": "A Debinha passou a escala para metros antes: duzentos centímetros são dois metros.",
@@ -11485,7 +11926,7 @@
           "ancora": "Agora é a sua vez, com um mapa.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”."
+          "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2.000”, “Passar a metros”."
         },
         {
           "ancora": "Agora é a sua vez, com um mapa.",
@@ -11494,27 +11935,31 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
+          "ancora": "Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?",
           "alvo": "segmento-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2000 em cima e a régua fora do segmento; nada é medido."
+          "detalhe": "Visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2.000 em cima e a régua fora do segmento; nada é medido."
         },
         {
-          "ancora": "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
+          "ancora": "Alinhe o zero da régua com o começo do trecho. Na escala de um para dois mil, quantos metros ele mede de verdade?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2000 no canto e o cartão do plano ao lado"
+      "terminaEm": "o mapa do jogo com o segmento e a régua fora dele, a escala 1 : 2.000 no canto e o cartão do plano ao lado"
     },
     {
       "clipe": "video-26-conferir",
       "aula": 26,
       "titulo": "Olho no engano: um metro não tem dez centímetros",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
@@ -11550,7 +11995,7 @@
           "ancora": "No zoológico, o mapa tem escala um para mil.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda."
+          "detalhe": "Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1.000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda."
         },
         {
           "ancora": "No zoológico, o mapa tem escala um para mil.",
@@ -11572,7 +12017,7 @@
           "ancora": "Para passar a metros, o Dedé dividiu por dez.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m."
+          "detalhe": "Um balão de pensamento sobre o Dedé com 7.000 cm, uma seta e 700 m."
         },
         {
           "ancora": "Para passar a metros, o Dedé dividiu por dez.",
@@ -11621,7 +12066,7 @@
           "ancora": "Então são sete mil centímetros em grupos de cem: setenta metros.",
           "alvo": "metros",
           "mecanismo": "separar-juntar",
-          "detalhe": "Os 7000 cm se juntam em grupos de 100 cm e aparece 70 m grande."
+          "detalhe": "Os 7.000 cm se juntam em grupos de 100 cm e aparece 70 m grande."
         },
         {
           "ancora": "Por isso, depois de passar a metros, pergunte se o tamanho faz sentido.",
@@ -11669,15 +12114,26 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "A letra e o número",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-parque-aquatico",
         "debinha-crianca": "debinha-parque-aquatico"
       },
       "cenario": "parque-aquatico",
-      "objetos": ["mapa-em-casas", "toboga", "lanchonete", "planilha", "numeral-grande"],
+      "objetos": [
+        "mapa-em-casas",
+        "toboga",
+        "lanchonete",
+        "planilha",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "No parque aquático, a placa avisa: tobogã gigante na casa C quatro.",
@@ -11837,8 +12293,11 @@
       "clipe": "video-27-ideia-1",
       "aula": 27,
       "titulo": "As ruas e as viradas",
-      "duracaoEstimadaS": 85,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 86,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-ciclista"
@@ -11880,7 +12339,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O que está na casa B três?",
+          "ancora": "Ache no mapa B três, depois E um e D quatro.",
           "plano": "conjunto",
           "alvo": "mapa-em-casas-do-jogo"
         }
@@ -11964,13 +12423,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O que está na casa B três?",
+          "ancora": "Ache no mapa B três, depois E um e D quatro.",
           "alvo": "mapa-em-casas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o mapa em casas, com letras de A a F em cima, números de 1 a 5 à esquerda e os lugares desenhados; nenhuma casa acende."
         },
         {
-          "ancora": "O que está na casa B três?",
+          "ancora": "Ache no mapa B três, depois E um e D quatro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11983,15 +12442,24 @@
       "clipe": "video-27-conferir",
       "aula": 27,
       "titulo": "Olho no engano: a direita do mapa e a de quem anda",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-passeio"
       },
       "cenario": "mapa-do-bairro",
-      "objetos": ["mapa-de-ruas", "telefone", "sorveteria", "seta-de-quem-anda"],
+      "objetos": [
+        "mapa-de-ruas",
+        "telefone",
+        "sorveteria",
+        "seta-de-quem-anda"
+      ],
       "planos": [
         {
           "ancora": "Pelo telefone, o Dedé ajuda a Debinha a achar a sorveteria.",
@@ -12132,8 +12600,11 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Primeiro para a direita, depois para cima",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -12271,8 +12742,12 @@
       "clipe": "video-28-ideia-1",
       "aula": 28,
       "titulo": "Mudar de um ponto para outro",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -12304,7 +12779,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O primeiro ponto é o quatro, um. Onde ele fica?",
+          "ancora": "Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?",
           "plano": "conjunto",
           "alvo": "malha-do-jogo"
         }
@@ -12380,13 +12855,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O primeiro ponto é o quatro, um. Onde ele fica?",
+          "ancora": "Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha de pontos com números de 0 a 7 embaixo e de 0 a 5 do lado, e (4, 1) escrito em cima; nenhum ponto está marcado."
         },
         {
-          "ancora": "O primeiro ponto é o quatro, um. Onde ele fica?",
+          "ancora": "Parta do zero. No ponto quatro, um, qual número diz quanto andar para a direita? E quanto subir?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -12399,15 +12874,24 @@
       "clipe": "video-28-conferir",
       "aula": 28,
       "titulo": "Olho no engano: trocar a ordem dos números",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "caixa-de-areia",
-      "objetos": ["malha-de-barbante", "pazinha", "bau-de-brinquedo", "numeral-grande"],
+      "objetos": [
+        "malha-de-barbante",
+        "pazinha",
+        "bau-de-brinquedo",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "O Dedé escondeu um baú na caixa de areia e deixou a pista: ele está no ponto um, três.",
@@ -12548,8 +13032,11 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Some as entradas",
-      "duracaoEstimadaS": 79,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 77,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -12673,8 +13160,12 @@
       "clipe": "video-29-ideia-1",
       "aula": 29,
       "titulo": "As bordas têm um",
-      "duracaoEstimadaS": 70,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -12829,13 +13320,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quantos caminhos diferentes chegam até ela?",
+          "ancora": "Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum número aparece nos pontos."
         },
         {
-          "ancora": "Quantos caminhos diferentes chegam até ela?",
+          "ancora": "Trace um caminho até a estrela. Depois tente outro, sem repetir. Quantos caminhos diferentes você consegue encontrar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -12848,8 +13339,11 @@
       "clipe": "video-29-conferir",
       "aula": 29,
       "titulo": "Olho no engano: aqui não dá para multiplicar",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -12969,14 +13463,22 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "O dobro em todos os lados",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 59,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "computador-da-sala",
-      "objetos": ["foto-do-cachorro", "malha-de-quadradinhos", "numeral-grande", "canto-marcado"],
+      "objetos": [
+        "foto-do-cachorro",
+        "malha-de-quadradinhos",
+        "numeral-grande",
+        "canto-marcado"
+      ],
       "planos": [
         {
           "ancora": "A Debinha quer fazer um cartaz com a foto do cachorro dela.",
@@ -13083,8 +13585,11 @@
       "clipe": "video-30-ideia-1",
       "aula": 30,
       "titulo": "Reduzir com a mesma regra",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -13121,7 +13626,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Esta casinha tem dois de largura. Como ela fica duas vezes maior?",
+          "ancora": "A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?",
           "plano": "conjunto",
           "alvo": "malha-do-jogo"
         }
@@ -13192,13 +13697,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Esta casinha tem dois de largura. Como ela fica duas vezes maior?",
+          "ancora": "A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha de pontos com a casinha azul à esquerda, 2 espaços de largura; o resto da malha está vazio."
         },
         {
-          "ancora": "Esta casinha tem dois de largura. Como ela fica duas vezes maior?",
+          "ancora": "A casinha tem dois quadradinhos de largura. Ligue os pontos para dobrar a largura e a altura. Como fica a casa inteira?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -13211,14 +13716,21 @@
       "clipe": "video-30-conferir",
       "aula": 30,
       "titulo": "Olho no engano: somar em vez de multiplicar",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "computador-da-sala",
-      "objetos": ["foto-do-skate", "malha-de-quadradinhos", "numeral-grande"],
+      "objetos": [
+        "foto-do-skate",
+        "malha-de-quadradinhos",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "O Dedé quer o dobro desta foto do skate dele.",
@@ -13339,14 +13851,23 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "O esquadro diz como é o canto",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-skatista"
       },
       "cenario": "pista-de-skate",
-      "objetos": ["esquadro", "rampa", "poste", "arco-de-canto", "analogia-tampa-de-notebook"],
+      "objetos": [
+        "esquadro",
+        "rampa",
+        "poste",
+        "arco-de-canto",
+        "analogia-tampa-de-notebook"
+      ],
       "planos": [
         {
           "ancora": "O Dedé levou um esquadro para a pista de skate.",
@@ -13478,14 +13999,23 @@
       "clipe": "video-31-ideia-1",
       "aula": 31,
       "titulo": "Do mesmo canto",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 59,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-arte"
       },
       "cenario": "muro-do-patio",
-      "objetos": ["escudo-do-time", "linha-de-canto-a-canto", "canto-marcado", "numeral-grande"],
+      "objetos": [
+        "escudo-do-time",
+        "linha-de-canto-a-canto",
+        "canto-marcado",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "A Debinha vai pintar o escudo do time no muro da escola.",
@@ -13624,7 +14154,11 @@
       "aula": 31,
       "titulo": "O nome vem dos lados e dos cantos",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
@@ -13669,7 +14203,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos cantos retos esta figura tem?",
+          "ancora": "Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?",
           "plano": "conjunto",
           "alvo": "figura-do-jogo"
         }
@@ -13746,13 +14280,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos cantos retos esta figura tem?",
+          "ancora": "Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?",
           "alvo": "figura-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a figura de quatro lados com os cantos numerados de 1 a 4 e o esquadro no canto 1; nenhum canto está medido."
         },
         {
-          "ancora": "Quantos cantos retos esta figura tem?",
+          "ancora": "Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -13765,14 +14299,22 @@
       "clipe": "video-31-conferir",
       "aula": 31,
       "titulo": "Olho no engano: girar não muda o nome",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": ["quadro-na-parede", "prego", "esquadro", "fita-de-medir"],
+      "objetos": [
+        "quadro-na-parede",
+        "prego",
+        "esquadro",
+        "fita-de-medir"
+      ],
       "planos": [
         {
           "ancora": "A Debinha pendurou um quadro no quarto.",
@@ -13883,8 +14425,11 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "A outra metade no espelho",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -14028,8 +14573,12 @@
       "clipe": "video-32-ideia-1",
       "aula": 32,
       "titulo": "Deslizar sem girar",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -14071,7 +14620,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Onde ficam as casas da outra asa?",
+          "ancora": "Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?",
           "plano": "conjunto",
           "alvo": "borboleta-do-jogo"
         }
@@ -14152,13 +14701,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Onde ficam as casas da outra asa?",
+          "ancora": "Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?",
           "alvo": "borboleta-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha com a linha rosa do espelho no meio, a asa da esquerda pintada e o lado direito vazio."
         },
         {
-          "ancora": "Onde ficam as casas da outra asa?",
+          "ancora": "Escolha uma casa pintada e conte a distância até o espelho. Onde fica a casa correspondente na outra asa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -14171,14 +14720,21 @@
       "clipe": "video-32-conferir",
       "aula": 32,
       "titulo": "Olho no engano: copiar para o lado não é espelhar",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "computador-do-dede",
-      "objetos": ["tenis-visto-de-cima", "linha-do-espelho", "malha-de-casas"],
+      "objetos": [
+        "tenis-visto-de-cima",
+        "linha-do-espelho",
+        "malha-de-casas"
+      ],
       "planos": [
         {
           "ancora": "O Dedé desenhou um tênis no computador, visto de cima.",
@@ -14288,8 +14844,11 @@
       "clipe": "video-33-ideia",
       "aula": 33,
       "titulo": "Quatro quartos fazem uma volta",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-educacao-fisica"
@@ -14407,15 +14966,24 @@
       "clipe": "video-33-ideia-1",
       "aula": 33,
       "titulo": "Girar não muda o tamanho",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quintal-com-ladrilhos",
-      "objetos": ["domino-gigante", "tabuleiro-no-chao", "numeral-grande"],
+      "objetos": [
+        "domino-gigante",
+        "tabuleiro-no-chao",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "No quintal, a Debinha vai cobrir um tabuleiro com dominós gigantes.",
@@ -14556,8 +15124,12 @@
       "clipe": "video-33-ideia-2",
       "aula": 33,
       "titulo": "Tirar as voltas inteiras",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -14717,14 +15289,22 @@
       "clipe": "video-33-conferir",
       "aula": 33,
       "titulo": "Olho no engano: um clique não é uma volta",
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 49,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-pijama"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": ["caixinha-de-musica", "chave-de-corda", "marca-de-quarto", "balao-de-pensamento"],
+      "objetos": [
+        "caixinha-de-musica",
+        "chave-de-corda",
+        "marca-de-quarto",
+        "balao-de-pensamento"
+      ],
       "planos": [
         {
           "ancora": "Antes de dormir, a Debinha dá corda na caixinha de música.",
@@ -14842,14 +15422,22 @@
       "clipe": "video-34-ideia",
       "aula": 34,
       "titulo": "Faces, arestas e vértices",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 67,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["dado-gigante", "numeral-grande", "analogia-barraca-de-acampar"],
+      "objetos": [
+        "dado-gigante",
+        "numeral-grande",
+        "analogia-barraca-de-acampar"
+      ],
       "planos": [
         {
           "ancora": "O Dedé ganhou um dado gigante.",
@@ -14974,8 +15562,12 @@
       "clipe": "video-34-ideia-1",
       "aula": 34,
       "titulo": "O sólido aberto e o nome da base",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 69,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
@@ -15020,7 +15612,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantas faces tem este sólido?",
+          "ancora": "Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?",
           "plano": "conjunto",
           "alvo": "solido-do-jogo"
         }
@@ -15097,13 +15689,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas faces tem este sólido?",
+          "ancora": "Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?",
           "alvo": "solido-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o sólido azul com as setas de girar embaixo; nenhuma face está marcada."
         },
         {
-          "ancora": "Quantas faces tem este sólido?",
+          "ancora": "Gire o sólido para ver também a parte de trás. Marque cada face uma vez. Quantas são?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -15116,14 +15708,21 @@
       "clipe": "video-34-conferir",
       "aula": 34,
       "titulo": "Olho no engano: seis quadrados podem não fechar",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "computador-do-dede",
-      "objetos": ["molde-em-fila", "molde-em-cruz", "cubo-aberto"],
+      "objetos": [
+        "molde-em-fila",
+        "molde-em-cruz",
+        "cubo-aberto"
+      ],
       "planos": [
         {
           "ancora": "O Dedé está criando um dado no computador.",
@@ -15223,8 +15822,11 @@
       "clipe": "video-35-ideia",
       "aula": 35,
       "titulo": "Uma camada e quantas camadas",
-      "duracaoEstimadaS": 70,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-educacao-fisica"
@@ -15384,8 +15986,12 @@
       "clipe": "video-35-ideia-1",
       "aula": 35,
       "titulo": "A pilha com degraus",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -15544,8 +16150,11 @@
       "clipe": "video-35-conferir",
       "aula": 35,
       "titulo": "Olho no engano: as caixas de trás também contam",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -15676,8 +16285,12 @@
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "Tudo na mesma unidade",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -15742,7 +16355,7 @@
           "ancora": "Ele pôs a mochila na balança, e o visor mostrou quatro mil e duzentos gramas.",
           "alvo": "visor",
           "mecanismo": "aparecer",
-          "detalhe": "Uma balança digital com a mochila em cima e o visor 4200 g."
+          "detalhe": "Uma balança digital com a mochila em cima e o visor 4.200 g."
         },
         {
           "ancora": "Quatro mil e duzentos é muito mais que cinco, então passou?",
@@ -15765,7 +16378,7 @@
           "ancora": "Então cinco quilos são cinco mil gramas.",
           "alvo": "etiqueta",
           "mecanismo": "troca-estado",
-          "detalhe": "A etiqueta 5 kg vira 5000 g, ao lado do visor 4200 g."
+          "detalhe": "A etiqueta 5 kg vira 5.000 g, ao lado do visor 4.200 g."
         },
         {
           "ancora": "Então cinco quilos são cinco mil gramas.",
@@ -15776,13 +16389,13 @@
           "ancora": "Com as outras medidas é igual.",
           "alvo": "cartaz",
           "mecanismo": "aparecer",
-          "detalhe": "Um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1000 mL; uma estradinha com 1 km = 1000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm."
+          "detalhe": "Um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1.000 mL; uma estradinha com 1 km = 1.000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm."
         },
         {
           "ancora": "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
           "alvo": "etiqueta",
           "mecanismo": "contorno",
-          "detalhe": "Volta à mochila na balança, com 5000 g na etiqueta e 4200 g no visor."
+          "detalhe": "Volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor."
         },
         {
           "ancora": "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
@@ -15797,14 +16410,18 @@
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a mochila na balança, com a etiqueta de 5000 g e o visor de 4200 g, enquanto quem assiste explica em voz alta"
+      "terminaEm": "a mochila na balança, com a etiqueta de 5.000 g e o visor de 4.200 g, enquanto quem assiste explica em voz alta"
     },
     {
       "clipe": "video-36-ideia-1",
       "aula": 36,
       "titulo": "Completar até o limite",
       "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -15849,7 +16466,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
+          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?",
           "plano": "conjunto",
           "alvo": "caixa-do-jogo"
         }
@@ -15859,7 +16476,7 @@
           "ancora": "No hortifrúti, a cesta da Debinha aguenta quatro quilos, e ela já pôs três mil quatrocentos e cinquenta gramas de frutas.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Hortifrúti; Debinha de jardineira com a cesta de frutas na balança de bancada, visor 3450 g e etiqueta 4 kg na alça; Dedé ao lado. Helena à esquerda."
+          "detalhe": "Hortifrúti; Debinha de jardineira com a cesta de frutas na balança de bancada, visor 3.450 g e etiqueta 4 kg na alça; Dedé ao lado. Helena à esquerda."
         },
         {
           "ancora": "No hortifrúti, a cesta da Debinha aguenta quatro quilos, e ela já pôs três mil quatrocentos e cinquenta gramas de frutas.",
@@ -15898,7 +16515,7 @@
           "ancora": "Primeiro, tudo em gramas: quatro quilos são quatro mil gramas.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "A etiqueta 4 kg vira 4000 g; ao lado do Dedé, a conta armada 4000 − 3450, com as trocas marcadas nas casas."
+          "detalhe": "A etiqueta 4 kg vira 4.000 g; ao lado do Dedé, a conta armada 4.000 − 3.450, com as trocas marcadas nas casas."
         },
         {
           "ancora": "A Debinha foi completando até o limite: mais cinquenta, chega a três mil e quinhentos; mais quinhentos, chega a quatro mil.",
@@ -15931,27 +16548,30 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
+          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?",
           "alvo": "caixa-do-jogo",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5650 g; nenhum peso a mais."
+          "detalhe": "Visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5.650 g; nenhum peso a mais."
         },
         {
-          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
+          "ancora": "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Primeiro, quanto vale o limite em gramas? Depois, quanto ainda cabe?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a caixa do jogo na balança, com o ponteiro em 5650 g, a etiqueta “aguenta 6 kg” e o cartão do plano ao lado"
+      "terminaEm": "a caixa do jogo na balança, com o ponteiro em 5.650 g, a etiqueta “aguenta 6 kg” e o cartão do plano ao lado"
     },
     {
       "clipe": "video-36-conferir",
       "aula": 36,
       "titulo": "Olho no engano: o quilo que sumiu",
-      "duracaoEstimadaS": 55,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 52,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -16059,7 +16679,7 @@
           "ancora": "Ela esqueceu o quilo.",
           "alvo": "casas",
           "mecanismo": "separar-juntar",
-          "detalhe": "O pacote de 1 kg vira 1000 g e se junta com 50 g; o número entra nas casas: 1.050."
+          "detalhe": "O pacote de 1 kg vira 1.000 g e se junta com 50 g; o número entra nas casas: 1.050."
         },
         {
           "ancora": "E o zero fica ali, guardando a casa das centenas, porque, fora os mil, não há nenhuma centena.",
@@ -16091,8 +16711,11 @@
       "clipe": "video-37-ideia",
       "aula": 37,
       "titulo": "Linhas iguais e metades",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -16241,8 +16864,12 @@
       "clipe": "video-37-ideia-1",
       "aula": 37,
       "titulo": "Primeiro o todo, depois o pedaço",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola",
@@ -16419,14 +17046,22 @@
       "clipe": "video-37-conferir",
       "aula": 37,
       "titulo": "Olho no engano: somar os lados não dá a área",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-horta"
       },
       "cenario": "horta-da-escola",
-      "objetos": ["canteiro-quadriculado", "muda", "balao-de-pensamento", "numeral-grande"],
+      "objetos": [
+        "canteiro-quadriculado",
+        "muda",
+        "balao-de-pensamento",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Na horta da escola, o canteiro do Dedé é dividido em quadradinhos, e em cada quadradinho vai uma muda.",
@@ -16538,8 +17173,11 @@
       "clipe": "video-38-ideia",
       "aula": 38,
       "titulo": "Dar a volta sem pular nenhum lado",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-danca"
@@ -16688,8 +17326,12 @@
       "clipe": "video-38-ideia-1",
       "aula": 38,
       "titulo": "A mesma volta, áreas diferentes",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-horta"
@@ -16735,7 +17377,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O jardim tem seis lados. Quantos metros tem a volta toda?",
+          "ancora": "Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?",
           "plano": "conjunto",
           "alvo": "jardim-do-jogo"
         }
@@ -16816,13 +17458,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O jardim tem seis lados. Quantos metros tem a volta toda?",
+          "ancora": "Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?",
           "alvo": "jardim-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o jardim em L na malha, com os seis lados apagados e o lugar do perímetro vazio."
         },
         {
-          "ancora": "O jardim tem seis lados. Quantos metros tem a volta toda?",
+          "ancora": "Toque em cada um dos seis lados em ordem, até voltar ao começo. Quantos metros tem a volta toda?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -16835,8 +17477,11 @@
       "clipe": "video-38-conferir",
       "aula": 38,
       "titulo": "Olho no engano: contar os quadrados da beirada",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -16975,8 +17620,12 @@
       "clipe": "video-39-ideia",
       "aula": 39,
       "titulo": "Olhar todas as escolhas",
-      "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -17125,7 +17774,11 @@
       "aula": 39,
       "titulo": "Quando a lista termina",
       "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -17288,13 +17941,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quais retângulos faltam, e qual deles tem o menor perímetro?",
+          "ancora": "Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?",
           "alvo": "lista-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nenhum retângulo novo entra na lista."
         },
         {
-          "ancora": "Quais retângulos faltam, e qual deles tem o menor perímetro?",
+          "ancora": "Mude o número de linhas sem perder nenhum quadradinho. Quais retângulos faltam? Qual tem o menor perímetro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -17307,14 +17960,22 @@
       "clipe": "video-39-conferir",
       "aula": 39,
       "titulo": "Olho no engano: parar cedo demais",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-educacao-fisica"
       },
       "cenario": "ginasio",
-      "objetos": ["placa-de-tatame", "rolo-de-fita", "tabela-de-escolhas", "numeral-grande"],
+      "objetos": [
+        "placa-de-tatame",
+        "rolo-de-fita",
+        "tabela-de-escolhas",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "No ginásio, a Debinha vai montar um tatame com trinta e seis placas quadradas de um metro e passar uma fita em toda a volta.",
@@ -17440,8 +18101,12 @@
       "clipe": "video-40-ideia",
       "aula": 40,
       "titulo": "Uma regra que vale para cada um",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 60,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -17596,15 +18261,24 @@
       "clipe": "video-40-ideia-1",
       "aula": 40,
       "titulo": "Um contraexemplo derruba a frase",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola",
         "debinha-crianca": "debinha-escola"
       },
       "cenario": "biblioteca-da-escola",
-      "objetos": ["livro-de-dinossauro", "livro-de-planetas", "etiqueta-verde", "placa-da-regra"],
+      "objetos": [
+        "livro-de-dinossauro",
+        "livro-de-planetas",
+        "etiqueta-verde",
+        "placa-da-regra"
+      ],
       "planos": [
         {
           "ancora": "Na biblioteca da escola, a regra é esta: todo livro de dinossauro tem etiqueta verde.",
@@ -17730,8 +18404,11 @@
       "clipe": "video-40-ideia-2",
       "aula": 40,
       "titulo": "Como se diz o contrário de todo",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-passeio"
@@ -17855,13 +18532,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Como esse cartão é por dentro?",
+          "ancora": "Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?",
           "alvo": "cartao-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "O cartão continua vazio por dentro."
         },
         {
-          "ancora": "Como esse cartão é por dentro?",
+          "ancora": "Leia a regra na placa e olhe a forma do cartão. Que pintura ele precisa ter para seguir a regra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -17874,15 +18551,24 @@
       "clipe": "video-40-conferir",
       "aula": 40,
       "titulo": "Olho no engano: o contrário não é nenhum",
-      "duracaoEstimadaS": 53,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 51,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-pijama"
       },
       "cenario": "janela-a-noite",
-      "objetos": ["predio-de-oito-janelas", "janela-acesa", "janela-apagada", "placa-da-frase"],
+      "objetos": [
+        "predio-de-oito-janelas",
+        "janela-acesa",
+        "janela-apagada",
+        "placa-da-frase"
+      ],
       "planos": [
         {
           "ancora": "À noite, a Debinha olhou o prédio da frente e disse que todas as janelas estavam acesas.",
@@ -18007,8 +18693,11 @@
       "clipe": "video-41-ideia",
       "aula": 41,
       "titulo": "Primeiro até a hora cheia",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-futebol"
@@ -18131,7 +18820,10 @@
       "aula": 41,
       "titulo": "Segundos, e o que passa do horário",
       "duracaoEstimadaS": 72,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-coral"
@@ -18164,7 +18856,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Onde fica cada ponteiro?",
+          "ancora": "E o das horas?",
           "plano": "conjunto",
           "alvo": "relogio-do-jogo"
         }
@@ -18242,13 +18934,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Onde fica cada ponteiro?",
+          "ancora": "E o das horas?",
           "alvo": "relogio-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o relógio marca 7h em ponto, com os botões de hora e de minuto ao lado e os espaços vazios."
         },
         {
-          "ancora": "Onde fica cada ponteiro?",
+          "ancora": "E o das horas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -18261,8 +18953,11 @@
       "clipe": "video-41-conferir",
       "aula": 41,
       "titulo": "Olho no engano: setenta minutos passam de uma hora",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -18401,8 +19096,12 @@
       "clipe": "video-42-ideia",
       "aula": 42,
       "titulo": "A semana volta de sete em sete",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "duracaoEstimadaS": 57,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -18544,8 +19243,12 @@
       "clipe": "video-42-ideia-1",
       "aula": 42,
       "titulo": "Virar a página do mês",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -18587,7 +19290,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Que dia da semana vai ser daqui a vinte e três dias?",
+          "ancora": "Daqui a vinte e três dias, que dia da semana será?",
           "plano": "conjunto",
           "alvo": "calendario-do-jogo"
         }
@@ -18669,13 +19372,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Que dia da semana vai ser daqui a vinte e três dias?",
+          "ancora": "Daqui a vinte e três dias, que dia da semana será?",
           "alvo": "calendario-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a página de maio com o dia 4 marcado numa quinta, sem nenhum salto dado."
         },
         {
-          "ancora": "Que dia da semana vai ser daqui a vinte e três dias?",
+          "ancora": "Daqui a vinte e três dias, que dia da semana será?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -18688,14 +19391,22 @@
       "clipe": "video-42-conferir",
       "aula": 42,
       "titulo": "Olho no engano: hoje ainda não passou",
-      "duracaoEstimadaS": 53,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 50,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": ["faixa-da-semana", "balao-de-festa", "marcador-do-dia", "analogia-amarelinha"],
+      "objetos": [
+        "faixa-da-semana",
+        "balao-de-festa",
+        "marcador-do-dia",
+        "analogia-amarelinha"
+      ],
       "planos": [
         {
           "ancora": "Hoje é segunda-feira, e a festa do pijama da Debinha é daqui a cinco dias.",
@@ -18825,8 +19536,12 @@
       "clipe": "video-43-ideia",
       "aula": 43,
       "titulo": "Título, linha e coluna",
-      "duracaoEstimadaS": 60,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio",
@@ -18975,8 +19690,11 @@
       "clipe": "video-43-ideia-1",
       "aula": 43,
       "titulo": "Gráficos de figuras e de colunas",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
@@ -19018,7 +19736,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos o quarto ano leu em maio?",
+          "ancora": "Quantos livros a turma leu nesse mês?",
           "plano": "conjunto",
           "alvo": "tabela-do-jogo"
         }
@@ -19096,13 +19814,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos o quarto ano leu em maio?",
+          "ancora": "Quantos livros a turma leu nesse mês?",
           "alvo": "tabela-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado."
         },
         {
-          "ancora": "Quantos o quarto ano leu em maio?",
+          "ancora": "Quantos livros a turma leu nesse mês?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -19115,15 +19833,24 @@
       "clipe": "video-43-conferir",
       "aula": 43,
       "titulo": "Olho no engano: a figura que vale mais de um",
-      "duracaoEstimadaS": 50,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 47,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-educacao-fisica",
         "debinha-crianca": "debinha-educacao-fisica"
       },
       "cenario": "quadra-da-escola",
-      "objetos": ["grafico-de-figuras", "bolinha", "legenda", "numeral-grande"],
+      "objetos": [
+        "grafico-de-figuras",
+        "bolinha",
+        "legenda",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Na quadra da escola, um gráfico de figuras mostra os gols de cada time no campeonato.",
@@ -19275,15 +20002,24 @@
       "clipe": "video-44-ideia",
       "aula": 44,
       "titulo": "Ler o termômetro",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 57,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casaco",
         "debinha-crianca": "debinha-praia"
       },
       "cenario": "duas-cidades",
-      "objetos": ["termometro", "marca-de-dez", "seta-de-diferenca", "analogia-regua-em-pe"],
+      "objetos": [
+        "termometro",
+        "marca-de-dez",
+        "seta-de-diferenca",
+        "analogia-regua-em-pe"
+      ],
       "planos": [
         {
           "ancora": "O Dedé foi à serra, e a Debinha, à praia.",
@@ -19409,7 +20145,11 @@
       "aula": 44,
       "titulo": "A máxima e a mínima de cada dia",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
@@ -19445,7 +20185,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos graus subiu?",
+          "ancora": "Quantos graus a temperatura subiu?",
           "plano": "conjunto",
           "alvo": "termometro-do-jogo"
         }
@@ -19538,13 +20278,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos graus subiu?",
+          "ancora": "Quantos graus a temperatura subiu?",
           "alvo": "termometro-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o termômetro em 17 °C, com a marca “de manhã”, e o espaço do resultado vazio."
         },
         {
-          "ancora": "Quantos graus subiu?",
+          "ancora": "Quantos graus a temperatura subiu?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -19557,14 +20297,21 @@
       "clipe": "video-44-conferir",
       "aula": 44,
       "titulo": "Olho no engano: o mais quente não é o que mais mudou",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-natacao"
       },
       "cenario": "piscina-do-clube",
-      "objetos": ["painel-do-tempo", "grafico-de-duas-colunas", "seta-de-diferenca"],
+      "objetos": [
+        "painel-do-tempo",
+        "grafico-de-duas-colunas",
+        "seta-de-diferenca"
+      ],
       "planos": [
         {
           "ancora": "O Dedé passou o fim de semana no clube.",
@@ -19691,8 +20438,11 @@
       "clipe": "video-45-ideia",
       "aula": 45,
       "titulo": "A pergunta e as respostas",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -19840,7 +20590,11 @@
       "aula": 45,
       "titulo": "O gráfico certo e a conclusão",
       "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -19882,7 +20636,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos votos teve cada sabor?",
+          "ancora": "Qual é o total de cada sabor?",
           "plano": "conjunto",
           "alvo": "respostas-do-jogo"
         }
@@ -19980,13 +20734,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos votos teve cada sabor?",
+          "ancora": "Qual é o total de cada sabor?",
           "alvo": "respostas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas."
         },
         {
-          "ancora": "Quantos votos teve cada sabor?",
+          "ancora": "Qual é o total de cada sabor?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -19999,8 +20753,12 @@
       "clipe": "video-45-conferir",
       "aula": 45,
       "titulo": "Olho no engano: uma turma não é o Brasil inteiro",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola",

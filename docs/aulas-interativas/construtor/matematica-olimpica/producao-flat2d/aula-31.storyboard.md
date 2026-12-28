@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/31-cantos-e-nomes-das-figura
 
 ## Clipe video-31-ideia · O esquadro diz como é o canto
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-skate` · Figurino: Helena `helena-aula`, Dedé criança `dede-skatista`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-skate` · Figurino: Helena `helena-aula`, Dedé criança `dede-skatista`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-31-ideia-1 · Do mesmo canto
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Esta pipa tem quatro lados iguais e nenhum canto reto. Qual é o nome dela?” | detalhe | Uma pipa roxa, mais larga do que alta, com os quatro lados iguais; nenhum nome aparece. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 6 | “Losango!” | detalhe | O nome “losango” aparece embaixo da pipa roxa; depois os seis lados da pipa mais alta acendem, um de cada vez. | só a voz da Helena | outras pipas | mostrar o resultado |
 | 7 | “Agora é a sua vez, com outra figura.” | medio (fusao) | Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir os cantos”, “Contar os retos”, “Dar o nome”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos cantos retos esta figura tem?” | conjunto | Visual do jogo: a figura de quatro lados com os cantos numerados de 1 a 4 e o esquadro no canto 1; nenhum canto está medido. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Encoste o esquadro em cada canto da figura. Quantos cantos retos você encontra?” | conjunto | Visual do jogo: a figura de quatro lados com os cantos numerados de 1 a 4 e o esquadro no canto 1; nenhum canto está medido. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a figura de quatro lados do jogo com o esquadro no primeiro canto e nenhum canto medido, e o cartão do plano ao lado.
 
@@ -65,7 +65,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-31-conferir · Olho no engano: girar não muda o nome
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

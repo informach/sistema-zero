@@ -17,7 +17,7 @@ for (const audience of ['kids', 'adult'] as const)
       const authored: unknown = await Bun.file(
         resolve(
           import.meta.dirname,
-          `../../../../docs/aulas-interativas/construtor/poder-troca-de-arma/arma-aula-${n}.manifesto.json`,
+          `../../../../docs/aulas-interativas/arquivados/poder-troca-de-arma/arma-aula-${n}.manifesto.json`,
         ),
       ).json()
       if (!isLearningManifest(authored)) throw Error('Autoria inválida')

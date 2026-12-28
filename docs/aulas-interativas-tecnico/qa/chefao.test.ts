@@ -49,7 +49,7 @@ const daTrilha = {
       readFileSync(
         resolve(
           import.meta.dirname,
-          '../../aulas-interativas/construtor/prototipos-base/2d/nave-2d-completo.szproject.json',
+          '../../aulas-interativas/arquivados/prototipos-base/2d/nave-2d-completo.szproject.json',
         ),
         'utf8',
       ),
@@ -217,7 +217,7 @@ describe('conteúdo do Chefão', () => {
 
 const pasta = resolve(
   import.meta.dirname,
-  '../../aulas-interativas/construtor/poder-chefao-com-resistencia',
+  '../../aulas-interativas/arquivados/poder-chefao-com-resistencia',
 )
 describe.skipIf(!existsSync(resolve(pasta, 'chefao-aula-1.manifesto.json')))(
   'manifestos do Chefão',

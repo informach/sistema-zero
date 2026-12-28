@@ -6,7 +6,7 @@
  *
  *   bun docs/aulas-interativas-tecnico/recursos/construtor-poderes/gerar-capas-das-aulas.ts escudo
  *
- * Os PNG vão para docs/aulas-interativas/construtor/<curso>/capas-das-aulas.
+ * Os PNG vão para docs/aulas-interativas/arquivados/<curso>/capas-das-aulas.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -44,7 +44,7 @@ html,body{width:1672px;height:941px;overflow:hidden;background:#102a4a}
 .secao{position:absolute;left:46px;bottom:52px;color:#fff;font:800 25px/1 Nunito,sans-serif;letter-spacing:.06em}`
 
 const pasta = resolve(raiz, `tmp/capas-${poder}`)
-const saida = resolve(raiz, `docs/aulas-interativas/construtor/${p.curso}/capas-das-aulas`)
+const saida = resolve(raiz, `docs/aulas-interativas/arquivados/${p.curso}/capas-das-aulas`)
 mkdirSync(pasta, { recursive: true })
 mkdirSync(saida, { recursive: true })
 const navegador = await chromium.launch()

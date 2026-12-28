@@ -21,8 +21,8 @@ const CURSOS = [
   'arquivados/poder-moedas-no-caminho',
   'arquivados/poder-o-bau-dos-simbolos',
   'arquivados/poder-o-segredo-da-cabana',
-  'construtor/nave-contra-asteroides',
-  'construtor/o-jogo-do-meu-jeito',
+  'arquivados/nave-contra-asteroides',
+  'arquivados/o-jogo-do-meu-jeito',
   'inventor/corre-dino',
 ]
 

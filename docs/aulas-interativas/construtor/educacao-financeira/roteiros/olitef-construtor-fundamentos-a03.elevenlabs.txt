@@ -11,3 +11,5 @@
 [confident, clear, unhurried voice] O plano dela é guardar dez reais por semana. Cada depósito que faz parte do plano tem um nome: aporte. Então, acompanhe o cofrinho depois de cada aporte: vinte na primeira semana, trinta na segunda e quarenta na terceira. Em três semanas, o jogo cabe. Neste plano o preço não muda e o cofrinho não rende nada: tudo o que cresce vem dos aportes.
 
 [curious] Agora a turma tem uma meta maior, de noventa e cinco reais. Já tem vinte guardados e planeja aportes de quinze por semana. Em que semana a turma chega lá?
+
+[upbeat, encouraging voice] Primeiro, descubra quanto custa comprar a mesma caixa em cada loja, com a entrega. Depois, acompanhe o dinheiro no cofrinho, semana por semana.

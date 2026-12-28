@@ -22,8 +22,8 @@ const blocosDosTresPostos = new Set(
   [
     'arquivados/desafio-primeiro-jogo',
     'arquivados/o-jardim-secreto',
-    'construtor/nave-contra-asteroides',
-    'construtor/o-jogo-do-meu-jeito',
+    'arquivados/nave-contra-asteroides',
+    'arquivados/o-jogo-do-meu-jeito',
     'inventor/corre-dino',
   ].flatMap((curso) => {
     const dados = JSON.parse(readFileSync(new URL(`${curso}/blocos.json`, raiz), 'utf8'))

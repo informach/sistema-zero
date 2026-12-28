@@ -9,7 +9,7 @@ Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi! Eu sou a Helena” | médio | Abertura do curso: Helena em plano médio, sobre um fundo claro; ao lado dela, uma moeda grande de um real. | Helena `apresentar` | fundo | apresentar o curso |
+| 1 | “Oi! Eu sou a Helena” | médio | Abertura do curso: Helena em primeiro plano, centralizada e olhando para a criança desde o Oi. Abrir o plano na palavra dinheiro e revelar a moeda de um real. | Helena `apresentar` | fundo | apresentar o curso |
 | 2 | “Promoção é sempre uma boa?” | médio | O Zappy entra voando, pousa longe da moeda e fala. | Zappy fala; Helena sorri, de boca parada | moeda | apresentar o companheiro |
 | 3 | “Aqui, você vai somar preços com centavos” | comparação | Três desenhos entram um por vez, cada um quando é falado: duas moedas que se juntam (somar), duas etiquetas lado a lado (comparar) e um cofrinho com uma faixa de semanas (planejar), sem nenhum caso da atividade. | Helena `contar-dedos`, um a três | Zappy | o que a criança vai fazer |
 | 4 | “Primeiro a gente assiste, e depois é você quem faz” | médio | Os três desenhos se juntam num quadro vazio do Faça você. | Helena `apontar-d` para o quadro | desenhos | como as aulas funcionam |
@@ -34,7 +34,7 @@ Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `sala-turma`; objetos `cartolina`, `meme-bolo-balcao`, `etiqueta`, `caixa-turma`, `barra-blocos`, `cadeado-reserva`, `moeda-centavos`, `nota-cinquenta`, `figurante-papeleiro`, `abertura-curso`, `desenho-somar`, `desenho-comparar`, `desenho-planejar`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a01-p02 · O que está na conta hoje?
-Duração estimada: 76 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: balcão da padaria e o quadro das duas contas
+Duração estimada: 88 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: balcão da padaria e o quadro das duas contas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,9 +48,11 @@ Duração estimada: 76 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 8 | “vira uma conta para pagar depois” | comparação | A etiqueta ganha uma seta tracejada até um calendário. | Helena `apontar-d` | saldo | crédito é pagar depois |
 | 9 | “olhe o extrato da caixa da turma” | superior | Extrato desenhado com quatro linhas sem valores: depósito, Pix, limite e conta de amanhã. | Helena sai do quadro | linhas | nova situação |
 | 10 | “Quais desses movimentos já mudaram o saldo de hoje” | superior | Nenhuma linha marcada. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 11 | “Comece na papelaria. Escolha o papel e algo para colorir sem gastar a reserva.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar papel, canetas, giz e envelope da reserva. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 12 | “Depois, volte ao extrato e marque só o que mudou o saldo de hoje.” | conjunto | Ao lado, mostrar extrato e calendário com hoje marcado. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O extrato da turma com as quatro linhas sem valores e nenhuma marcada.
+**Último quadro:** Os dois casos na ordem da atividade. Primeiro, papel, canetas, giz e envelope da reserva. Depois, extrato e calendário com hoje marcado. O primeiro fica em destaque, sem solução.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `padaria-contas`; objetos `celular`, `meme-notas-asas`, `caixa-conta`, `seta-pix`, `nota-dez`, `predio-banco`, `etiqueta-limite`, `calendario`, `extrato-quatro-linhas`, `figurante-avo`, `figurante-padeiro`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `padaria-contas`; objetos `celular`, `meme-notas-asas`, `caixa-conta`, `seta-pix`, `nota-dez`, `predio-banco`, `etiqueta-limite`, `calendario`, `extrato-quatro-linhas`, `figurante-avo`, `figurante-padeiro`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

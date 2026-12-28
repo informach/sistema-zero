@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/45-fazer-uma-pesquisa-e-cont
 
 ## Clipe video-45-ideia · A pergunta e as respostas
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Agora, a conclusão.” | detalhe | O cartaz se escreve: “Dos 22 colegas da turma, 9 vêm de ônibus”; o 22 e o 9 acendem. | só a voz da Helena | gráfico | escrever a conclusão |
 | 7 | “Repare: a conclusão diz quem respondeu e o que os números mostram.” | detalhe | No cartaz, “22 colegas da turma” ganha um contorno, e “9 vêm de ônibus”, outro. | só a voz da Helena | gráfico | nomear as partes |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Contar as respostas”, “Achar o total”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quantos votos teve cada sabor?” | conjunto | Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Qual é o total de cada sabor?” | conjunto | Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Eu faço um gráfico de linha para tudo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -47,7 +47,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-45-conferir · Olho no engano: uma turma não é o Brasil inteiro
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

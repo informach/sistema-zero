@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/14-o-numero-que-falta.roteir
 
 ## Clipe video-14-ideia · Desfazer a conta
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-14-conferir · Olho no engano: repetir a conta
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `varanda-com-vasos` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `varanda-com-vasos` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

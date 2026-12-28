@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-multiplicar-e-dividir-com
 
 ## Clipe video-22-ideia · Vezes e dividir com centavos
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-sucos` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `banca-de-sucos` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-22-ideia-1 · À vista ou em parcelas?
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-ciclista`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-ciclista`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-22-conferir · Olho no engano: o real que sobrou
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

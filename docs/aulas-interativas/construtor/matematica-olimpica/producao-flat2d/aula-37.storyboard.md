@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/37-area-quantos-quadradinhos
 
 ## Clipe video-37-ideia · Linhas iguais e metades
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-37-ideia-1 · Primeiro o todo, depois o pedaço
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-arte`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-37-conferir · Olho no engano: somar os lados não dá a área
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

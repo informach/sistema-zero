@@ -74,7 +74,7 @@ AULAS = {
         elenco=['helena', 'debinha-crianca', 'dede-crianca', 'zappy'], cenario='sala-turma',
         objetos=['cartolina', 'meme-bolo-balcao', 'etiqueta', 'caixa-turma', 'barra-blocos', 'cadeado-reserva', 'moeda-centavos', 'nota-cinquenta', 'figurante-papeleiro', 'abertura-curso', 'desenho-somar', 'desenho-comparar', 'desenho-planejar'],
         linhas=[
-            L('Oi! Eu sou a Helena', 'médio', 'Abertura do curso: Helena em plano médio, sobre um fundo claro; ao lado dela, uma moeda grande de um real.', 'Helena `apresentar`', 'fundo', 'apresentar o curso', 'abertura-curso', 'aparecer', pose='apresentar'),
+            L('Oi! Eu sou a Helena', 'médio', 'Abertura do curso: Helena em primeiro plano, centralizada e olhando para a criança desde o Oi. Abrir o plano na palavra dinheiro e revelar a moeda de um real.', 'Helena `apresentar`', 'fundo', 'apresentar o curso', 'abertura-curso', 'aparecer', pose='apresentar'),
             L('Promoção é sempre uma boa?', 'médio', 'O Zappy entra voando, pousa longe da moeda e fala.', 'Zappy fala; Helena sorri, de boca parada', 'moeda', 'apresentar o companheiro', 'zappy', 'mover', pose='repouso', zappy='falando'),
             L('Aqui, você vai somar preços com centavos', 'comparação', 'Três desenhos entram um por vez, cada um quando é falado: duas moedas que se juntam (somar), duas etiquetas lado a lado (comparar) e um cofrinho com uma faixa de semanas (planejar), sem nenhum caso da atividade.', 'Helena `contar-dedos`, um a três', 'Zappy', 'o que a criança vai fazer', 'desenho-somar', 'aparecer', pose='contar-dedos'),
             L('Primeiro a gente assiste, e depois é você quem faz', 'médio', 'Os três desenhos se juntam num quadro vazio do Faça você.', 'Helena `apontar-d` para o quadro', 'desenhos', 'como as aulas funcionam', 'desenho-comparar', 'separar e juntar', pose='apontar-d'),
@@ -571,6 +571,38 @@ def duracao(parte, linhas):
 
 def objetos_md(objs):
     return ', '.join('`' + o + '`' for o in objs)
+
+
+# Depois da previsão, mostrar a ordem real do Faça você. Nada já selecionado.
+CASOS = {
+    1: ('papel, canetas, giz e envelope da reserva', 'extrato e calendário com hoje marcado'),
+    2: ('cartolina, lápis e relógio do anúncio', 'calendário com duas semanas e três recibos'),
+    3: ('duas lojas, caixas iguais e uma bicicleta de entrega', 'cofrinho e três marcas de tempo'),
+    4: ('faixa com quatro pedaços iguais e valores ainda soltos', 'jogo e duas etiquetas de desconto viradas para baixo'),
+    5: ('empréstimo de Dedé e duas páginas do calendário', 'dois caminhos de moedas com a chegada em aberto'),
+    6: ('mochila e quatro parcelas separadas', 'mesma cesta em dois meses ao lado das notas'),
+    7: ('recorte do jornal com os três lugares vazios', 'padaria, oficina e bicicleta usada'),
+    8: ('Debinha com o extrato da excursão', 'calendário, contrato e etiqueta de preço sem ligações'),
+    9: ('três contratos e seus espaços de classificação', 'cartões de siglas separados das descrições'),
+    10: ('linha do tempo vazia e três datas ainda soltas', 'três títulos ao lado dos cartões de características'),
+    11: ('papéis e destinatários sem setas entre eles', 'um escudo e cartões dos dois grupos separados'),
+    12: ('sorveteria e movimentos da conta de Dedé', 'cartões de siglas e figuras das pistas'),
+    13: ('mochila e etiquetas da compra, sem soma', 'contrato com três espaços em branco'),
+}
+for numero, (primeiro, segundo) in CASOS.items():
+    chave = K + f'a{numero:02}-p02'
+    clipe = AULAS[numero]['clipes'][chave]
+    fala = partes[chave][1]['script'].split('\n\n')[-1]
+    inicio, resto = fala.rsplit(' Depois, ', 1)
+    fim = 'Depois, ' + resto
+    clipe['objetos'].extend(['caso-1', 'caso-2'])
+    clipe['linhas'].extend([
+        L(inicio, 'conjunto', f'Depois da pausa, voltar ao caso inicial. Mostrar {primeiro}. Dar tempo para reconhecer o cenário.',
+          'Helena apresenta o primeiro caso', 'objetos', 'retomar a primeira tarefa', 'caso-1', 'aparecer', pose='apresentar'),
+        L(fim, 'conjunto', f'Ao lado, mostrar {segundo}. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+          'Helena acompanha a troca com o olhar', 'primeiro caso', 'situar a segunda tarefa', 'caso-2', 'aparecer', pose='apresentar'),
+    ])
+    clipe['termina'] = f'Os dois casos na ordem da atividade. Primeiro, {primeiro}. Depois, {segundo}. O primeiro fica em destaque, sem solução.'
 
 
 cenas = dict(curso='olitef-construtor-fundamentos', versao=1, clipes=[])

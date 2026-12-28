@@ -16,7 +16,7 @@ Confere que:
 - o storyboard traz a linha da voz de cada fala do Zappy, do Dedé e da Debinha;
 - as falas usam só as tags de voz do contrato e não têm travessão;
 - a história cabe nos 800 caracteres e a retomada nos 600 que a atividade aceita.
-- o primeiro vídeo da aula termina guardando a ideia (a atividade só abre depois do segundo)
+- o primeiro vídeo da aula retoma a previsão (a atividade só abre depois do segundo)
   e o segundo convida para os dois momentos;
 - todo pedido à criança tem pausa: há pelo menos um [short pause] em cada fala.
 Só usa a biblioteca padrão.
@@ -87,8 +87,10 @@ for c in clipes:
     if '—' in c['fala'] or '–' in c['fala']:
         falha(f"{c['id']}: travessão na fala")
     fim = limpa(c['fala'])
-    if c['id'].endswith('-p01') and 'Guarde essa ideia' not in fim:
-        falha(f"{c['id']}: o primeiro vídeo precisa terminar guardando a ideia, sem mandar fazer a atividade")
+    if c['id'].endswith('-p01'):
+        resposta = limpa(c['fala'].rsplit('[short pause]', 1)[-1]).strip()
+        if not resposta or 'Agora é a sua vez' in fim or 'Guarde essa ideia' in fim:
+            falha(f"{c['id']}: responda à previsão sem antecipar a atividade")
     if c['id'].endswith('-p02') and 'Agora é a sua vez:' not in fim:
         falha(f"{c['id']}: o segundo vídeo precisa terminar no convite para os dois momentos")
     if '[short pause]' not in c['fala']:
@@ -166,6 +168,10 @@ for x in cenas['clipes']:
     if not c:
         continue
     fala = limpa(c['fala'])
+    if x['clipe'].endswith('-p01'):
+        resposta = limpa(c['fala'].rsplit('[short pause]', 1)[-1]).strip()
+        if not any(e.get('detalhe') and e['ancora'] in resposta for e in x['eventos']):
+            falha(f"{x['clipe']}: a explicação final precisa aparecer na cena")
     ancoras_json[x['clipe']] = set()
     for item in x['planos'] + x['eventos']:
         a = item['ancora']

@@ -36,7 +36,7 @@ export const ESTACAO_PASSO_A_PASSO = `# Passo a passo do projeto: A Estação de
 
 await gerarPoder({
   nome: 'A Estação de Reciclagem',
-  trilha: 'construtor',
+  trilha: 'arquivados',
   pasta: 'estacao-de-reciclagem',
   prefixo: 'estacao',
   arquivoDaAula: (slug) => slug,

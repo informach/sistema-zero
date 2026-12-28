@@ -26,7 +26,7 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-construtor-fundamentos-a08-p02`
 
-**Na tela:** No "O passeio da escola é na sexta", Dedé, de mochila azul, diante de um calendário da semana com a sexta marcada por um ônibus desenhado. No "Ele pode guardar esse dinheiro em dois lugares", duas caixas na mesa: a primeira aberta e a segunda com um cadeado e um calendário pendurado. No "só pode sair no fim do mês", o calendário da segunda caixa mostra o último dia do mês marcado, depois da sexta. No "Qual dos dois serve para o passeio?", pausa de três segundos com as duas caixas paradas. No "o dinheiro ainda estaria preso na sexta", uma linha vertical na sexta passa pelas duas caixas: a primeira aberta, a segunda ainda trancada. No "tem um nome: liquidez", a primeira caixa ganha um contorno e o rótulo liquidez. No "a data não é a única coisa que pode dar errado", as duas caixas se afastam, e aparecem dois lugares vazios ao lado do calendário. No "o que mais pode acontecer com ele?", pausa final de quatro segundos, com os dois lugares vazios pulsando.
+**Na tela:** No "O passeio da escola é na sexta", Dedé, de mochila azul, diante de um calendário da semana com a sexta marcada por um ônibus desenhado. No "Ele pode guardar esse dinheiro em dois lugares", duas caixas na mesa: a primeira aberta e a segunda com um cadeado e um calendário pendurado. No "só pode sair no fim do mês", o calendário da segunda caixa mostra o último dia do mês marcado, depois da sexta. No "Qual dos dois serve para o passeio?", pausa de três segundos com as duas caixas paradas. No "o dinheiro ainda estaria preso na sexta", uma linha vertical na sexta passa pelas duas caixas: a primeira aberta, a segunda ainda trancada. No "tem um nome: liquidez", a primeira caixa ganha um contorno e o rótulo liquidez. No "a data não é a única coisa que pode dar errado", as duas caixas se afastam, e aparecem dois lugares vazios ao lado do calendário. No "o que mais pode acontecer com ele?", pausa de quatro segundos, com os dois lugares vazios pulsando. No "Primeiro, confira quanto a Debinha já tem para a excursão.", mostrar Debinha com o extrato da excursão. No "Depois, ligue cada pista ao tipo de risco.", mostrar calendário, contrato e etiqueta de preço sem ligações. Deixar os dois casos visíveis, com destaque de volta no primeiro, sem revelar a solução.
 
 **Fala para ElevenLabs:**
 
@@ -36,4 +36,6 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 [engaging, energetic, conversational voice] O primeiro, porque, no segundo, o dinheiro ainda estaria preso na sexta. Render mais não ajuda se o dinheiro só chega depois do passeio. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. O primeiro lugar tem mais liquidez.
 
 [thoughtful] Só que a data não é a única coisa que pode dar errado quando alguém guarda dinheiro num lugar. Pense comigo: além de o dinheiro ficar preso, o que mais pode acontecer com ele?
+
+[upbeat, encouraging voice] Primeiro, confira quanto a Debinha já tem para a excursão. Depois, ligue cada pista ao tipo de risco.
 ```
