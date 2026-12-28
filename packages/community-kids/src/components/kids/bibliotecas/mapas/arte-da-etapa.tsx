@@ -3,6 +3,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import dynamic from 'next/dynamic'
 import { pacotesDaTela } from '../../computacao/arquivos'
 import type { Nivel } from '../../computacao/catalogo'
+import { moduloDeComputacao } from './modulo-de-computacao'
 import type { MapasDaMateria, NivelDoMapa } from './tipos'
 
 type Etapa = { nivel: NivelDoMapa; tela: Nivel }
@@ -25,29 +26,26 @@ export function recursosDaEtapa({ default: desenhos }: { default: MapasDaMateria
   }
 }
 
-// Em caso de falha, a leitura normal do desenho ainda oferece "Tentar de novo".
-const semAntecipacao = () => () => null
-
-// Os imports literais permitem que o Next emita o preload só para a faixa solicitada.
+// O import literal permite ao Next antecipar o módulo. A leitura do desenho usa
+// a mesma promessa, mesmo quando o empacotador gera outro endereço para import().
+function antecipar(faixa: AgeBand, carregar: () => Promise<{ default: MapasDaMateria }>) {
+  return moduloDeComputacao(faixa, carregar).then(recursosDaEtapa, () => () => null)
+}
 const arte = {
-  faisca: dynamic<Etapa>(() => import('./faisca-computacao').then(recursosDaEtapa, semAntecipacao)),
+  faisca: dynamic<Etapa>(() => antecipar('faisca', () => import('./faisca-computacao'))),
   explorador: dynamic<Etapa>(() =>
-    import('./explorador-computacao').then(recursosDaEtapa, semAntecipacao),
+    antecipar('explorador', () => import('./explorador-computacao')),
   ),
   construtor: dynamic<Etapa>(() =>
-    import('./construtor-computacao').then(recursosDaEtapa, semAntecipacao),
+    antecipar('construtor', () => import('./construtor-computacao')),
   ),
-  inventor: dynamic<Etapa>(() =>
-    import('./inventor-computacao').then(recursosDaEtapa, semAntecipacao),
-  ),
-  arquiteto: dynamic<Etapa>(() =>
-    import('./arquiteto-computacao').then(recursosDaEtapa, semAntecipacao),
-  ),
+  inventor: dynamic<Etapa>(() => antecipar('inventor', () => import('./inventor-computacao'))),
+  arquiteto: dynamic<Etapa>(() => antecipar('arquiteto', () => import('./arquiteto-computacao'))),
   visionario: dynamic<Etapa>(() =>
-    import('./visionario-computacao').then(recursosDaEtapa, semAntecipacao),
+    antecipar('visionario', () => import('./visionario-computacao')),
   ),
   realizador: dynamic<Etapa>(() =>
-    import('./realizador-computacao').then(recursosDaEtapa, semAntecipacao),
+    antecipar('realizador', () => import('./realizador-computacao')),
   ),
 }
 export function ArteDaEtapa({ faixa, ...etapa }: Etapa & { faixa: AgeBand }) {
