@@ -8,7 +8,7 @@ Trilha **Criação de Jogos · Explorador**, item 7 de 8. Serve a quem começa h
 | A ideia | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. |
 | Blocos novos | as setas de subir e descer, frente e trás; Ganhar estrela |
 | Novo para quem veio da Faísca | A altura. Na mesa da Faísca, os personagens andavam só no chão. |
-| Desafio extra (opcional) | Os sinos tocam antes de o foguete subir. |
+| Desafio extra (opcional) | O sino toca antes de o foguete subir. |
 | Referência | Guia do Explorador: posição e direção, 3D com apoio, regra e encerramento |
 | Como observar | a criança usa as palavras em cima, embaixo, frente e trás para explicar o voo |
 | Longe da tela | Ponham uma caixa na mesa e façam um brinquedo voar por cima dela. Contem quantas mãos ele sobe e desce. |

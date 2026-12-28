@@ -17,7 +17,14 @@ describe('DTO: o resultado da partida na Cena Viva (cenaVivaResult)', () => {
       start: [
         { does: 'walk', who: 'pronta:gato', when: 'comecar', times: 2 },
         { does: 'meet', who: 'pronta:gato', near: 'pronta:estrela' },
-        { does: 'stop', who: 'pronta:gato', near: 'pronta:estrela', columns: 0, rows: 1 },
+        {
+          does: 'stop',
+          who: 'pronta:gato',
+          near: 'pronta:estrela',
+          columns: 0,
+          rows: 1,
+          levels: 2,
+        },
       ],
       tap: { who: 'pronta:gato', steps: [{ does: 'jump', who: 'pronta:gato' }] },
     }
@@ -32,6 +39,8 @@ describe('DTO: o resultado da partida na Cena Viva (cenaVivaResult)', () => {
       [{ does: 'voar' }],
       [],
       [{ does: 'stop', who: 'pronta:gato', near: 'pronta:estrela', columns: 9 }],
+      [{ does: 'stop', who: 'pronta:foguete', near: 'pronta:estrela', levels: 6 }],
+      [{ does: 'stop', who: 'pronta:foguete', near: 'pronta:estrela', levels: -6 }],
     ])
       expect(validador.Check(conclusao({ type: 'cenaVivaResult', start }))).toBe(false)
   })

@@ -12899,7 +12899,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p01",
       "aula": 7,
       "titulo": "Para cima também é caminho",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "zappy", "debinha-crianca"],
       "cenario": "mesa-de-brinquedos",
       "objetos": ["palco-mesa-3d", "bandeirinha", "caixa", "aviao", "botao-rodar", "foguete"],
@@ -12917,7 +12917,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.",
+          "ancora": "Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!",
           "plano": "conjunto"
         },
         {
@@ -12934,6 +12934,10 @@
         },
         {
           "ancora": "Por onde o avião pode passar?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
           "plano": "conjunto"
         },
         {
@@ -12987,12 +12991,12 @@
           "pose": "falando"
         },
         {
-          "ancora": "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.",
+          "ancora": "Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.",
+          "ancora": "Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!",
           "alvo": "palco-mesa-3d",
           "mecanismo": "aparecer",
           "detalhe": "A mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela."
@@ -13030,6 +13034,16 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar"
+        },
+        {
+          "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
+          "alvo": "caixa",
+          "detalhe": "A Debinha levanta o olhar e aponta para cima da caixa."
         },
         {
           "ancora": "Primeiro, ele sobe.",
@@ -13090,7 +13104,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p02",
       "aula": 7,
       "titulo": "Sobe!",
-      "duracaoEstimadaS": 137,
+      "duracaoEstimadaS": 142,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13146,7 +13160,7 @@
           "alvo": "menu-de-setas"
         },
         {
-          "ancora": "Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.",
+          "ancora": "Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.",
           "plano": "detalhe",
           "alvo": "menu-de-setas"
         },
@@ -13171,7 +13185,7 @@
           "alvo": "menu-de-setas"
         },
         {
-          "ancora": "Estas outras duas têm um risquinho embaixo. São as novas!",
+          "ancora": "Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!",
           "plano": "detalhe",
           "alvo": "menu-de-setas"
         },
@@ -13196,7 +13210,7 @@
           "alvo": "numero-do-andar"
         },
         {
-          "ancora": "Ele só vai subir. Será que ele já chega à estrela?",
+          "ancora": "Só com essa subida, será que o foguete já chega à estrela?",
           "plano": "conjunto"
         },
         {
@@ -13210,7 +13224,7 @@
           "alvo": "foguete"
         },
         {
-          "ancora": "Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte!",
+          "ancora": "A estrela ainda está longe. Falta fazer o foguete andar até lá.",
           "plano": "detalhe",
           "alvo": "estrela"
         },
@@ -13324,17 +13338,17 @@
           "detalhe": "A mão toca na seta do bloco. O menu abre com as seis setas."
         },
         {
-          "ancora": "Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.",
+          "ancora": "Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.",
+          "ancora": "Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As quatro setas inclinadas ganham um contorno juntas. A mesa do jogo aparece ao lado, com os mesmos lados inclinados. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "Destaque as quatro setas. Numa mesa de exemplo ao lado do menu, o foguete fica no centro. Mostre cada direção a partir dessa casa. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Direita...",
@@ -13347,7 +13361,7 @@
           "ancora": "Direita...",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "No menu, a seta “direita” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete na mesma inclinação, passando pelo cachorro e pela estrela. Tempo de ver: 1 s sem fala."
+          "detalhe": "Realce direita. Na mesa de exemplo, uma linha sai da casa central para a direita, descendo em diagonal. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "esquerda...",
@@ -13389,14 +13403,14 @@
           "detalhe": "No menu, a seta “trás” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete para o fundo da mesa. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Estas outras duas têm um risquinho embaixo. São as novas!",
+          "ancora": "Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Estas outras duas têm um risquinho embaixo. São as novas!",
+          "ancora": "Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "As duas setas em pé, à direita do menu, ganham um contorno juntas. Tempo de ver: 1,5 s sem fala."
@@ -13447,7 +13461,7 @@
           "detalhe": "A mão toca no número. O menu abre, ela toca no 2, e o bloco muda. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Ele só vai subir. Será que ele já chega à estrela?",
+          "ancora": "Só com essa subida, será que o foguete já chega à estrela?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -13479,7 +13493,7 @@
           "detalhe": "O foguete parado no alto. A casa embaixo dele ganha um contorno. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte!",
+          "ancora": "A estrela ainda está longe. Falta fazer o foguete andar até lá.",
           "alvo": "estrela",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A estrela, do outro lado da mesa, ganha um contorno."
@@ -13583,7 +13597,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p03",
       "aula": 7,
       "titulo": "Por cima do cachorro",
-      "duracaoEstimadaS": 98,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13602,7 +13616,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso foguete já está lá no alto. Agora ele vai até a estrela!",
+          "ancora": "Com o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro.",
           "plano": "proximo",
           "alvo": "foguete"
         },
@@ -13633,7 +13647,7 @@
         },
         {
           "ancora": "duas...",
-          "ocorrencia": 2,
+          "ocorrencia": 3,
           "plano": "detalhe",
           "alvo": "palco-mesa-3d"
         },
@@ -13720,7 +13734,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso foguete já está lá no alto. Agora ele vai até a estrela!",
+          "ancora": "Com o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro.",
           "alvo": "foguete",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o Começar e o Andar. O foguete sobe duas alturas."
@@ -13771,7 +13785,7 @@
         },
         {
           "ancora": "duas...",
-          "ocorrencia": 2,
+          "ocorrencia": 3,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -13779,7 +13793,7 @@
         },
         {
           "ancora": "duas...",
-          "ocorrencia": 2,
+          "ocorrencia": 3,
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O dedo toca na casa do cachorro. O número 2 aparece. Tempo de ver: 1 s sem fala."
@@ -13936,7 +13950,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p04",
       "aula": 7,
       "titulo": "O pouso",
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13954,7 +13968,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso foguete já para em cima da estrela. Falta pousar!",
+          "ancora": "O foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar!",
           "plano": "detalhe",
           "alvo": "foguete"
         },
@@ -14065,7 +14079,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso foguete já para em cima da estrela. Falta pousar!",
+          "ancora": "O foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar!",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Estúdio com os dois Andar. O foguete parado no alto, em cima da estrela."
@@ -14259,7 +14273,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p05",
       "aula": 7,
       "titulo": "Encostou, ganhou",
-      "duracaoEstimadaS": 115,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -14281,7 +14295,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O nosso foguete já pousa na estrela.",
+          "ancora": "Lembra do nosso voo? O foguete sobe duas alturas, anda quatro casas e desce duas. Pronto, pousou na estrela!",
           "plano": "proximo",
           "alvo": "foguete"
         },
@@ -14432,7 +14446,7 @@
           "pose": "aceno"
         },
         {
-          "ancora": "O nosso foguete já pousa na estrela.",
+          "ancora": "Lembra do nosso voo? O foguete sobe duas alturas, anda quatro casas e desce duas. Pronto, pousou na estrela!",
           "alvo": "foguete",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o programa do voo. O foguete pousa na estrela."
@@ -14647,7 +14661,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p06",
       "aula": 7,
       "titulo": "A missão do seu jeito",
-      "duracaoEstimadaS": 161,
+      "duracaoEstimadaS": 186,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -14684,7 +14698,7 @@
           "alvo": "estrela"
         },
         {
-          "ancora": "No seu jogo, você pode escolher a casa que quiser!",
+          "ancora": "Para começar, escolha uma casa livre na mesma fileira ou na mesma coluna da estrela. Assim, dá pra chegar com mais um Andar.",
           "plano": "detalhe",
           "alvo": "palco-mesa-3d"
         },
@@ -14728,6 +14742,11 @@
           "alvo": "foguete"
         },
         {
+          "ancora": "Aperte Rodar e escute!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
@@ -14738,12 +14757,12 @@
           "alvo": "botao-comeco"
         },
         {
-          "ancora": "Leve a estrela com o dedo para a casa que você quiser.",
+          "ancora": "Arraste a estrela em linha reta até outra casa livre.",
           "plano": "detalhe",
           "alvo": "estrela"
         },
         {
-          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "ancora": "Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.",
           "plano": "detalhe",
           "alvo": "palco-mesa-3d"
         },
@@ -14829,10 +14848,10 @@
           "detalhe": "O dedo leva a estrela para a casa da frente, na direção da seta “frente”, e solta. Ela vai devagar. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "No seu jogo, você pode escolher a casa que quiser!",
+          "ancora": "Para começar, escolha uma casa livre na mesma fileira ou na mesma coluna da estrela. Assim, dá pra chegar com mais um Andar.",
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As casas livres da mesa acendem, uma fileira de cada vez. A mão não toca em nada."
+          "detalhe": "Ilumine a fileira e a coluna da casa de partida da estrela. Destaque apenas as casas livres."
         },
         {
           "ancora": "Os blocos continuam iguais. O foguete ainda acerta a estrela?",
@@ -14898,6 +14917,19 @@
           "detalhe": "O foguete encosta na estrela, e a festa toca."
         },
         {
+          "ancora": "Aperte Rodar e escute!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4.5,
+          "junto": true
+        },
+        {
+          "ancora": "Aperte Rodar e escute!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. A nota toca primeiro. O foguete sobe, atravessa, pousa e anda até a estrela na casa nova. A palma toca só na chegada. Tempo de ver: 4,5 s sem fala."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
@@ -14910,20 +14942,20 @@
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa."
         },
         {
-          "ancora": "Leve a estrela com o dedo para a casa que você quiser.",
+          "ancora": "Arraste a estrela em linha reta até outra casa livre.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Leve a estrela com o dedo para a casa que você quiser.",
+          "ancora": "Arraste a estrela em linha reta até outra casa livre.",
           "alvo": "estrela",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As casas livres acendem. O dedo leva a estrela e solta. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Mostre as casas livres da mesma fileira e da mesma coluna. O dedo leva a estrela uma casa para a frente e solta. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "ancora": "Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.",
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A estrela na casa nova. As outras casas livres continuam acesas por um instante."

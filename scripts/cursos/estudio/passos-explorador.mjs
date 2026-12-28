@@ -194,8 +194,8 @@ export const PASSOS = {
     ],
     [
       ['comeco'],
-      // A estrela anda uma casa para a frente, na mesa inclinada (tela de 1280 × 800).
-      ['dedo', 1040, 476, 1001, 517],
+      // Do centro da estrela até a casa da frente, na mesa inclinada.
+      ['estrela3d'],
       rodar,
       ['espera', 3000],
       ['bloco', ANDAR, 2],

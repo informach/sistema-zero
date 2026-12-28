@@ -65,6 +65,8 @@ export interface CenaResultStep {
   columns?: number
   /** Só no `stop`: a distância até o `near`, em casas (positiva = abaixo dele). */
   rows?: number
+  /** Só no `stop`: quantos níveis acima do outro personagem na mesa 3D. */
+  levels?: number
   /** O "Quando" do programa que fez isso. */
   when?: CenaEvent
   /** Pelo menos quantas vezes, contadas a partir do passo anterior (1 sem o campo). */
@@ -90,7 +92,7 @@ const ROWS = 4
 const MAX_STEPS = 10
 
 function isStep(v: unknown): v is CenaResultStep {
-  if (!record(v) || !only(v, ['does', 'who', 'near', 'columns', 'rows', 'when', 'times']))
+  if (!record(v) || !only(v, ['does', 'who', 'near', 'columns', 'rows', 'levels', 'when', 'times']))
     return false
   if (!CENA_DEEDS.includes(v.does as CenaDeed)) return false
   if (v.who !== undefined && !isName(v.who)) return false
@@ -104,11 +106,12 @@ function isStep(v: unknown): v is CenaResultStep {
       v.who !== v.near &&
       v.when === undefined &&
       v.times === undefined &&
-      (v.columns !== undefined || v.rows !== undefined) &&
+      (v.columns !== undefined || v.rows !== undefined || v.levels !== undefined) &&
       (v.columns === undefined || whole(v.columns, 1 - COLUMNS, COLUMNS - 1)) &&
-      (v.rows === undefined || whole(v.rows, 1 - ROWS, ROWS - 1))
+      (v.rows === undefined || whole(v.rows, 1 - ROWS, ROWS - 1)) &&
+      (v.levels === undefined || whole(v.levels, -5, 5))
     )
-  if (v.columns !== undefined || v.rows !== undefined) return false
+  if (v.columns !== undefined || v.rows !== undefined || v.levels !== undefined) return false
   // O encontro é dos dois, não de um programa; os outros feitos não têm "com quem".
   return v.does === 'meet'
     ? v.who !== undefined && v.near !== undefined && v.who !== v.near && v.when === undefined
@@ -743,7 +746,8 @@ function happened(steps: readonly CenaResultStep[], play: CenaPlay): boolean {
         !who ||
         !near ||
         (step.columns !== undefined && who.column - near.column !== step.columns) ||
-        (step.rows !== undefined && who.row - near.row !== step.rows)
+        (step.rows !== undefined && who.row - near.row !== step.rows) ||
+        (step.levels !== undefined && who.level - near.level !== step.levels)
       )
         return false
       continue

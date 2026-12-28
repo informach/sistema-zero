@@ -60,6 +60,10 @@ if not result.exists():
  if 'b3' in missing:
   extra.append('b3\tb e t ɾ e j s')
   missing.remove('b3')
+ if '3d' in missing:
+  # “Três dê” permanece uma unidade na legenda e na marcação de boca.
+  extra.append('3d\tt ɾ e j s d e')
+  missing.remove('3d')
  if missing:
   oov=folder/'nomes.txt'
   oov.write_text('\n'.join(missing),encoding='utf8')

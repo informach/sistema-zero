@@ -791,6 +791,7 @@ const cenaResultSteps = () =>
       near: t.Optional(t.String({ maxLength: 60 })),
       columns: t.Optional(t.Integer({ minimum: -5, maximum: 5 })),
       rows: t.Optional(t.Integer({ minimum: -3, maximum: 3 })),
+      levels: t.Optional(t.Integer({ minimum: -5, maximum: 5 })),
       when: t.Optional(t.Union(CENA_EVENTS.map((event) => t.Literal(event)))),
       times: t.Optional(t.Integer({ minimum: 1, maximum: 20 })),
     }),
