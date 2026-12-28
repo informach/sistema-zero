@@ -1119,7 +1119,10 @@ test('MP-45: a sala da criança no leitor de tela, no teclado e no toque; a aba 
   await ouvirChegadas(kid.page)
 
   // O teclado na espera: Tab passa por Ajuda, Sair da sala e Estou pronto, nessa ordem, com o foco
-  // à vista; Shift+Tab volta.
+  // à vista; Shift+Tab volta. "Estou pronto" só vale (e só recebe o foco) com a pessoa já na sala:
+  // enquanto a tela diz "Entrando na sala…", ele fica desligado.
+  await expect(salaDaCrianca.getByText(/^Na sala: \d de 4\./)).toBeVisible({ timeout: 30_000 })
+  await expect(salaDaCrianca.getByRole('button', { name: 'Estou pronto' })).toBeEnabled()
   await kid.page.locator('body').evaluate((corpo) => {
     ;(document.activeElement as HTMLElement | null)?.blur()
     corpo.focus()
