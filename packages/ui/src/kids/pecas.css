@@ -4688,6 +4688,41 @@
   [data-band="faisca"] .kz-comecos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* Na galeria do Explorador o modelo tem as três imagens acima do texto. */
+  @media (width >= 64rem) {
+    .kz-galeria[data-band="explorador"] {
+      & .kz-comeco--claro {
+        justify-content: center;
+        gap: 0.6em;
+        padding: calc(var(--fx-vao) * 0.6);
+        & .kz-comeco__arte {
+          flex: none;
+          padding: 0;
+          gap: 0.625rem;
+        }
+        & .kz-comeco__pe {
+          padding: 0;
+          gap: calc(var(--fx-icone) * 0.6);
+        }
+        & .kz-nome {
+          font-size: calc(var(--fx-cartao) * 1.1);
+        }
+        & .kz-apoio {
+          margin-top: 0;
+          display: inline;
+        }
+      }
+      & .kz-comeco:not(.kz-comeco--claro) .kz-apoio {
+        margin-top: calc(var(--fx-texto) * 0.45);
+      }
+      & .kz-comecos + ul {
+        gap: calc(var(--fx-vao) * 0.6);
+        & .kz-apoio {
+          display: inline;
+        }
+      }
+    }
+  }
   /* Nas quatro galerias da Faísca o título tem o nome da criação e o Ouvir por extenso. */
   @media (width < 64rem) {
     .kz-galeria[data-band="faisca"] .kz-galeria__alto > .kz-linha > .kz-ouvir {

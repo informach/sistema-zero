@@ -1344,6 +1344,10 @@
       & .kz-montar__alto {
         gap: calc(var(--fx-icone) * 0.6);
       }
+      & .kz-montar__alto > .kz-moedas > img {
+        width: 1.625rem;
+        height: 1.625rem;
+      }
       & .kz-montar__palco {
         height: clamp(15rem, 42dvh, 21.25rem);
       }
