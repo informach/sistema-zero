@@ -186,6 +186,7 @@ import { AuthorizePublicRuntimeService } from './application/studio/authorize-pu
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
 import { HostedPlayService } from './application/studio/hosted-play.service'
+import { HostingRightsService } from './application/studio/hosting-rights.service'
 import { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'
 import { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
@@ -2295,6 +2296,8 @@ export async function createApplication(env: Env): Promise<Application> {
         standing: multiplayerProof.standing,
       }),
       publicationAuthor: hostedPlay,
+      // MP-47/48: o direito de abrir salas resolvido, pelo mesmo token.
+      rights: new HostingRightsService({ hostedPlay, kidsRegistry, clock }),
     },
     hostedPlay,
     ...(adultRemovalPeer
