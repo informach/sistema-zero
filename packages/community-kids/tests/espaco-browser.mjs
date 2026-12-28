@@ -117,6 +117,10 @@ async function conferirPeca(page) {
   try {
     for (const tamanho of [antes, { width: 320, height: 640 }]) {
       await page.setViewportSize(tamanho)
+      await page.waitForFunction(
+        ({ width, height }) => innerWidth === width && innerHeight === height,
+        tamanho,
+      )
       const { nome, painel, espaco } = await page.evaluate(() => {
         const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
         return {
