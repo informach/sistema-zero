@@ -1745,3 +1745,60 @@
     }
   }
 }
+@layer components {
+  /* Em Como fazer, a busca é a ação principal, com a mesma altura dos botões grandes. */
+  .kz-ajuda__busca > .kz-procurar__caixa {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    padding: 0.375rem 0.375rem 0.375rem calc(var(--fx-vao) * 0.8);
+    border-radius: calc(var(--fx-raio) + 8px);
+    background: var(--sz-card);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+    & > svg {
+      position: static;
+      flex: none;
+      translate: none;
+      color: var(--sz-ink);
+    }
+    & > .kz-campo__caixa {
+      min-width: 0;
+      min-height: var(--fx-toque-g);
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+  /* Apoios conserva o ícone, o nome e a leitura na mesma linha quando há espaço.
+     Os outros diálogos continuam reservando uma linha inteira para a pergunta. */
+  [data-band]:not([data-band="faisca"]) .kz-janela--apoios .kz-janela__miolo > .kz-janela__titulo {
+    gap: 0.875rem;
+  }
+  @media (22.5rem <= width < 30rem) {
+    [data-band]:not([data-band="faisca"])
+      .kz-janela--apoios
+      .kz-janela__miolo[data-alinhado]
+      > .kz-janela__titulo:first-child {
+      padding-inline: 0 calc(var(--fx-toque) + 0.5rem);
+      flex-wrap: nowrap;
+      & > .kz-secao {
+        min-width: 0;
+        flex: 0 1 auto;
+        order: 0;
+        overflow-wrap: anywhere;
+        text-wrap: wrap;
+      }
+    }
+  }
+  [data-band]:not([data-band="faisca"]) .kz-janela--apoios .kz-item[role="switch"] {
+    gap: calc(var(--fx-vao) * 0.55);
+    line-height: normal;
+    & .kz-item__texto > .kz-apoio {
+      display: inline;
+      line-height: normal;
+    }
+  }
+  [data-band="explorador"] .kz-janela--apoios .kz-janela__miolo > .kz-acoes:last-child {
+    padding-block-start: 0;
+  }
+}
