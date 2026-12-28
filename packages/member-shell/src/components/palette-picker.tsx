@@ -1,6 +1,12 @@
 'use client'
 
-import { PALETTE_LABELS, PALETTES, type Palette, readPalette } from '@sistemazero/core/palette'
+import {
+  PALETTE_LABELS,
+  PALETTES,
+  type Palette,
+  readPalette,
+  renderedPalette,
+} from '@sistemazero/core/palette'
 import { Check } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { apiGet, apiSend } from '../lib/api'
@@ -20,6 +26,17 @@ import { cn } from '../lib/cn'
 
 /** ~1,2 s entre idas ao servidor. Com o agrupamento abaixo, o teto de 60/min fica com folga. */
 const PISO_ENTRE_ENVIOS_MS = 1200
+
+// Os cartões do Kids seguem a ordem de leitura das propostas, inclusive para o teclado.
+const ORDEM_DOS_CARTOES = {
+  blue: 0,
+  purple: 1,
+  green: 2,
+  pink: 3,
+  orange: 4,
+  teal: 5,
+} satisfies Record<Palette, number>
+const CARTOES = [...PALETTES].sort((a, b) => ORDEM_DOS_CARTOES[a] - ORDEM_DOS_CARTOES[b])
 
 function paintPalette(palette: Palette | null) {
   // A única mutação legítima do `<html>` pelo cliente: é o que faz a troca ser instantânea sem
@@ -230,8 +247,9 @@ export function PalettePicker({
             Cor do seu perfil
           </span>
         )}
-        {PALETTES.map((palette) => {
-          const ativa = escolhida === palette
+        {(aparencia === 'cartoes' ? CARTOES : PALETTES).map((palette) => {
+          // Exibir a cor da casa não cria uma preferência no servidor.
+          const ativa = (noKids ? renderedPalette(escolhida) : escolhida) === palette
           if (noKids)
             return (
               <label key={palette} data-sz-palette={palette} className="kz-paleta">
