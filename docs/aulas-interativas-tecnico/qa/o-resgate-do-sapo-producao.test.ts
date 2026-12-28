@@ -67,10 +67,44 @@ const demonstra = (passos: string[]) => [
   'sapo',
   'botao-verificar',
 ]
+medidas[slug + '-rolar'] = [610, 690, 56, 145]
+const contato = [
+  'personagem-robo',
+  'escolhida-quando',
+  'pega-quatro-6',
+  'campo-outro',
+  'item-outro-4',
+  'escolhida-som',
+  'pega-quatro-7',
+]
+const floresta = ['pos-mata-8-7', 'escolhida-cena', 'pega-cinco-8', 'campo-muda', 'item-muda-1']
+const salto = [
+  'personagem-sapo',
+  'escolhida-quando',
+  'pega-seis-9',
+  'campo-lugar',
+  'item-lugar-1',
+  'escolhida-mover',
+  'pega-seis-10',
+]
+const carinha = ['rolar', 'pos-rolada-10', 'escolhida-jeito', 'pega-sete-11', 'botao-rodar', 'sapo']
+const extra = [
+  'personagem-robo',
+  'escolhida-quando',
+  'pega-extra-12',
+  'campo-festa',
+  'item-festa-1',
+  'escolhida-som',
+  'pega-extra-13',
+]
 const toques: Record<number, string[]> = {
   2: demonstra(chama),
   3: demonstra(recebe),
   4: demonstra(encontra),
+  5: ['sapo', ...demonstra(contato)],
+  6: ['sapo', 'rolar', ...demonstra(floresta)],
+  7: demonstra(salto),
+  8: ['sapo', ...carinha, ...extra, ...carinha, 'botao-enviar', 'botao-confirmar'],
 }
 describe('O resgate do sapo • do chamado ao encontro', () => {
   test('o sino só toca depois de receber o coração. O robô só anda depois de Ir até, sem cobrir o sapo', () => {
@@ -87,6 +121,26 @@ describe('O resgate do sapo • do chamado ao encontro', () => {
         expect((r.mover!.at(-1)!.x - s.mover!.at(-1)!.x) / r.escala).toBeCloseTo(94, 0)
       }
     }
+  })
+  test('o sapo só sorri depois do salto, tanto na demonstração quanto na repetição', () => {
+    const { pecas, som } = parte(8)
+    const sorrisos = pecas.filter((p) => p.id.startsWith('ator-feliz-'))
+    const chamadas = som.efeitos
+      .filter((e) => e.efeito === 'bichinho-do-jogo')
+      .sort((a, b) => a.em - b.em)
+    expect(chamadas).toHaveLength(3)
+    expect(sorrisos).toHaveLength(2)
+    for (const [i, sorriso] of sorrisos.entries()) {
+      const floresta = pecas.find(
+        (p) => p.id.startsWith('cena-floresta') && p.id.endsWith(i === 0 ? '-3' : '-6'),
+      )!
+      expect(floresta.de - chamadas[i + 1]!.em).toBeCloseTo(2.52, 2)
+      expect(sorriso.de - floresta.de).toBeCloseTo(0.65, 2)
+      expect(pecas.some((p) => p.arte.endsWith('ator-sapo') && p.ate === sorriso.de)).toBe(true)
+    }
+    const rosto = pecas.find((p) => p.id.startsWith('sai-sete-11-6'))!
+    const rodar = som.efeitos.find((e) => e.efeito === 'clique' && e.em > rosto.ate!)!
+    expect(rodar.em - rosto.ate!).toBeGreaterThan(0.5)
   })
   for (const [n, lista] of Object.entries(toques))
     test(`parte ${n} • cada toque acerta o personagem, o bloco ou o botão indicado`, () => {

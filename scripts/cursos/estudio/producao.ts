@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { EDISVG_APP } from '../lib/edisvg'
 import { refresh } from './catalogo'
-import { conferirPausas, conferirRecortes } from './conferir-pausas'
+import { conferirPausas, conferirRecortes, conferirRetomadas } from './conferir-pausas'
 import { isSpark, sparkModel } from './faisca'
 import { read, save, sha, work } from './kit'
 import { remote, request, reuse } from './mcp'
@@ -132,7 +132,12 @@ export async function build(e: Entry, draft: boolean) {
   const plan = prepare(e, r, out, draft)
   if (!draft) {
     const { falhas, avisos } = conferirRecortes(plan.voice.pcm, plan.pauses)
-    for (const aviso of [...falhas, ...avisos, ...conferirPausas(plan.voice.pcm, plan.pauses)])
+    for (const aviso of [
+      ...falhas,
+      ...avisos,
+      ...conferirPausas(plan.voice.pcm, plan.pauses),
+      ...conferirRetomadas(plan.voice.pcm, plan.pauses),
+    ])
       console.warn(e.id, aviso)
   }
   await montar(e.key, plan, folder)

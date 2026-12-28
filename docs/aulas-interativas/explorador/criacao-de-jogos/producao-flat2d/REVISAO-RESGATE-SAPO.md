@@ -16,13 +16,25 @@ A terceira parte usa uma tomada nova para “Eu toco no robô, embaixo do palco.
 
 O vídeo tem 6 min 09 s em 1080p a 30 quadros por segundo, com 149 legendas e quatro projetos edSVG no pacote. Nos cortes de 53,77 s, 189,23 s e 287,73 s há 3,12 s, 3,17 s e 3,25 s de silêncio, respectivamente. O áudio integrado ficou em −18,3 LUFS.
 
+## Aula 2
+
+A Helena abre de frente para a câmera. O primeiro teste recupera a chegada do robô ao sapo. A criança bate uma palma ao ver os dois juntos. O robô só deve emitir esse som quando encosta no sapo. Depois do Som, no mesmo grupo, vem Mudar cena com a floresta. A Debinha comenta a chegada em casa com voz própria.
+
+Confira a diferença entre Mudar cena, que troca o lugar, e Na cena, que espera o lugar aparecer. Na floresta, o sapo pula. Os cartões ilustrados reconstroem os quatro momentos. Na parte livre, o exemplo muda o rosto do sapo depois do pulo. A criança pode escolher outra mudança. A comemoração do robô é opcional.
+
+Na última parte, a orientação “Toque na Carinha, a do rostinho feliz” recebeu uma tomada curta da Helena. Escute desde “Abra a gaveta roxa” até “Aperte Rodar” para conferir as emendas. Confira a rolagem antes do Pular, a chegada da Carinha ao encaixe, a mudança no rosto depois do salto e o botão Enviar meu projeto no alto da tela. A Helena e a Debinha comemoram juntas.
+
+A parte 8 usa `agrupar_tracos.py` para combinar traços da mesma cor dentro de cada peça estática. A mesa, os blocos, os personagens, as mãos e os destaques continuam separados no projeto. Não substitua o edSVG por uma imagem da tela inteira. O desenho compacto evita exceder os 2.000 objetos do editor.
+
+O MP4 tem 7 min 07 s em 1080p30, 157 legendas, 93 planos e quatro projetos edSVG. Os três cortes têm 3,25 s, 3,19 s e 3,17 s de silêncio. O áudio integrado ficou em −18,3 LUFS. Na escuta, confira em especial o fim de “lá no palco”, cujo corte foi ajustado para remover um resíduo de voz, e a articulação da Debinha em “casa”.
+
 ## Como reproduzir
 
 Siga o [guia](README.md) para capturar `o-resgate-do-sapo`, extrair a arte do Estúdio e importar as tomadas. Na raiz do projeto, execute
 
 ```powershell
 python -B scripts/cursos/estudio/arte_resgate_sapo.py
-python -B scripts/cursos/estudio/receita_resgate_sapo.py 1234
+python -B scripts/cursos/estudio/receita_resgate_sapo.py 12345678
 bun test docs/aulas-interativas-tecnico/qa/o-resgate-do-sapo-producao.test.ts
 ```
 

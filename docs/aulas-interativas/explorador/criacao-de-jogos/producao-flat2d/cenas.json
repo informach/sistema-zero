@@ -11609,7 +11609,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p05",
       "aula": 6,
       "titulo": "O encontro",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -11619,8 +11619,8 @@
         "menu-de-personagens",
         "gaveta-som",
         "botao-rodar",
-        "mesa",
         "sapo",
+        "mesa",
         "botao-verificar",
         "mao-crianca"
       ],
@@ -11630,7 +11630,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O nosso robô já vai até o sapo.",
+          "ancora": "No nosso resgate, a gente toca no sapo, ele manda um coração e o robô vai até ele.",
           "plano": "proximo",
           "alvo": "robo"
         },
@@ -11660,31 +11660,36 @@
           "alvo": "gaveta-quando"
         },
         {
-          "ancora": "Ele tem duas figuras. A primeira é quem encosta: o robô. Na segunda, eu toco e escolho o sapo.",
+          "ancora": "Olha as duas figuras. A primeira é o robô. Ele vai encostar no sapo. Então eu toco na estrela, a segunda figura, e escolho o sapo.",
           "plano": "detalhe",
           "alvo": "menu-de-personagens"
         },
         {
-          "ancora": "Para as palmas, eu abro a gaveta rosa, a da música.",
+          "ancora": "Para o som do encontro, eu abro a gaveta rosa, a da música.",
           "plano": "detalhe",
           "alvo": "gaveta-som"
         },
         {
-          "ancora": "Toco no Som, o do alto-falante. Ele já vem com a palma.",
+          "ancora": "Toco no Som, o do alto-falante. Ele já vem com o som de uma palma.",
           "plano": "detalhe",
           "alvo": "gaveta-som"
         },
         {
-          "ancora": "Vou apertar Rodar e tocar no sapo.",
+          "ancora": "Vou apertar Rodar.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Em que momento as palmas vão tocar?",
+          "ancora": "Quando eu tocar no sapo, a palma vai tocar logo de cara ou só quando os dois se encontrarem?",
           "plano": "conjunto"
         },
         {
-          "ancora": "Quando o robô encosta no sapo!",
+          "ancora": "Vamos ouvir. Eu toco no sapo.",
+          "plano": "detalhe",
+          "alvo": "sapo"
+        },
+        {
+          "ancora": "Isso! Uma palma bem na hora em que o robô encosta no sapo!",
           "plano": "proximo",
           "alvo": "robo"
         },
@@ -11709,7 +11714,7 @@
           "alvo": "gaveta-quando"
         },
         {
-          "ancora": "Toque na segunda figura do bloco.",
+          "ancora": "Toque na segunda figura do Encostar, a estrela.",
           "plano": "detalhe",
           "alvo": "menu-de-personagens"
         },
@@ -11739,7 +11744,7 @@
           "alvo": "sapo"
         },
         {
-          "ancora": "As palmas tocaram no encontro?",
+          "ancora": "A palma tocou no encontro?",
           "plano": "detalhe",
           "alvo": "robo"
         },
@@ -11756,7 +11761,7 @@
           "pose": "aceno"
         },
         {
-          "ancora": "O nosso robô já vai até o sapo.",
+          "ancora": "No nosso resgate, a gente toca no sapo, ele manda um coração e o robô vai até ele.",
           "alvo": "robo",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com os dois grupos. O robô vai até o sapo."
@@ -11799,54 +11804,67 @@
           "detalhe": "A mão toca no bloco Encostar. O bloco aparece na mesa, num grupo novo, com o robô na primeira figura. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 1,2 s sem fala."
         },
         {
-          "ancora": "Ele tem duas figuras. A primeira é quem encosta: o robô. Na segunda, eu toco e escolho o sapo.",
+          "ancora": "Olha as duas figuras. A primeira é o robô. Ele vai encostar no sapo. Então eu toco na estrela, a segunda figura, e escolho o sapo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Ele tem duas figuras. A primeira é quem encosta: o robô. Na segunda, eu toco e escolho o sapo.",
+          "ancora": "Olha as duas figuras. A primeira é o robô. Ele vai encostar no sapo. Então eu toco na estrela, a segunda figura, e escolho o sapo.",
           "alvo": "menu-de-personagens",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A primeira figura ganha um contorno. A mão toca na segunda, o menu abre, ela toca no sapo, e o bloco muda. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Para as palmas, eu abro a gaveta rosa, a da música.",
+          "ancora": "Para o som do encontro, eu abro a gaveta rosa, a da música.",
           "alvo": "gaveta-som",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca na gaveta rosa, Som, na coluna da esquerda. A figura dela (música) ganha um contorno, e a gaveta abre e mostra os blocos."
         },
         {
-          "ancora": "Toco no Som, o do alto-falante. Ele já vem com a palma.",
+          "ancora": "Toco no Som, o do alto-falante. Ele já vem com o som de uma palma.",
           "alvo": "gaveta-som",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no bloco Som. O Som encaixa embaixo do Encostar, com a figura das palmas. A câmera mostra a gaveta e a mesa juntas."
         },
         {
-          "ancora": "Vou apertar Rodar e tocar no sapo.",
+          "ancora": "Vou apertar Rodar.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 0.8,
           "junto": true
         },
         {
-          "ancora": "Vou apertar Rodar e tocar no sapo.",
+          "ancora": "Vou apertar Rodar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no sapo. Tempo de ver: 0,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. O sapo e o robô ainda estão separados. Tempo de ver: 0,8 s sem fala."
         },
         {
-          "ancora": "Em que momento as palmas vão tocar?",
+          "ancora": "Quando eu tocar no sapo, a palma vai tocar logo de cara ou só quando os dois se encontrarem?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "Quando o robô encosta no sapo!",
+          "ancora": "Vamos ouvir. Eu toco no sapo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.8,
+          "junto": true
+        },
+        {
+          "ancora": "Vamos ouvir. Eu toco no sapo.",
+          "alvo": "sapo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no sapo. O robô responde, se aproxima e vem a palma. Tempo de ver: 2,8 s sem fala."
+        },
+        {
+          "ancora": "Isso! Uma palma bem na hora em que o robô encosta no sapo!",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "O robô termina o caminho, encosta no sapo, e as palmas tocam."
+          "detalhe": "O robô ao lado do sapo. Marque o encontro dos dois."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -11873,7 +11891,7 @@
           "detalhe": "A mão toca no bloco Encostar. Ele aparece na mesa, com o robô na primeira figura. A câmera mostra a gaveta e a mesa juntas."
         },
         {
-          "ancora": "Toque na segunda figura do bloco.",
+          "ancora": "Toque na segunda figura do Encostar, a estrela.",
           "alvo": "menu-de-personagens",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca na segunda figura, e o menu abre."
@@ -11911,22 +11929,29 @@
         },
         {
           "ancora": "Depois, toque no sapo, lá no palco.",
-          "alvo": "sapo",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo do palco."
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.8,
+          "junto": true
         },
         {
-          "ancora": "As palmas tocaram no encontro?",
+          "ancora": "Depois, toque no sapo, lá no palco.",
+          "alvo": "sapo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no sapo do palco. Tempo de ver: 2,8 s sem fala."
+        },
+        {
+          "ancora": "A palma tocou no encontro?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "As palmas tocaram no encontro?",
+          "ancora": "A palma tocou no encontro?",
           "alvo": "robo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô e o sapo juntos, com um contorno. As palmas tocam. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "O robô e o sapo juntos, com um contorno depois da palma. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -11941,7 +11966,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p06",
       "aula": 6,
       "titulo": "Outro lugar",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -11959,7 +11984,7 @@
       ],
       "planos": [
         {
-          "ancora": "Eles se encontraram! A história ainda não acabou.",
+          "ancora": "O robô foi até o sapo e a gente ouviu a palma. A história continua!",
           "plano": "proximo",
           "alvo": "robo"
         },
@@ -11968,7 +11993,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "A mudança vem depois das palmas. Então eu toco no Som do encontro, lá na mesa.",
+          "ancora": "A mudança vem depois da palma. Na mesa, procure o Encostar, aquele do robô com o sapo. Se ele estiver escondido embaixo, arraste o fundo da mesa pra cima. Eu toco no Som logo embaixo do Encostar.",
           "plano": "detalhe",
           "alvo": "grupo-encostar"
         },
@@ -12008,7 +12033,7 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Eles se encontraram, as palmas tocaram, e a floresta apareceu!",
+          "ancora": "Eles se encontraram, a palma tocou, e a floresta apareceu!",
           "plano": "proximo",
           "alvo": "palco-floresta"
         },
@@ -12065,10 +12090,10 @@
       ],
       "eventos": [
         {
-          "ancora": "Eles se encontraram! A história ainda não acabou.",
+          "ancora": "O robô foi até o sapo e a gente ouviu a palma. A história continua!",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "O Estúdio com os três grupos. O robô encosta no sapo, e as palmas tocam."
+          "detalhe": "O Estúdio com os três grupos. O robô encosta no sapo, e a palma toca."
         },
         {
           "ancora": "Agora ele leva o sapo para casa!",
@@ -12076,7 +12101,7 @@
           "pose": "falando"
         },
         {
-          "ancora": "A mudança vem depois das palmas. Então eu toco no Som do encontro, lá na mesa.",
+          "ancora": "A mudança vem depois da palma. Na mesa, procure o Encostar, aquele do robô com o sapo. Se ele estiver escondido embaixo, arraste o fundo da mesa pra cima. Eu toco no Som logo embaixo do Encostar.",
           "alvo": "grupo-encostar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no Som do Encostar, e este grupo ganha um contorno."
@@ -12128,27 +12153,27 @@
           "ancora": "Vou apertar Rodar e tocar no sapo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1.5,
+          "pausaS": 2.9,
           "junto": true
         },
         {
           "ancora": "Vou apertar Rodar e tocar no sapo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no sapo. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no sapo. Tempo de ver: 2,9 s sem fala."
         },
         {
-          "ancora": "Eles se encontraram, as palmas tocaram, e a floresta apareceu!",
+          "ancora": "Eles se encontraram, a palma tocou, e a floresta apareceu!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.2,
           "junto": true
         },
         {
-          "ancora": "Eles se encontraram, as palmas tocaram, e a floresta apareceu!",
+          "ancora": "Eles se encontraram, a palma tocou, e a floresta apareceu!",
           "alvo": "palco-floresta",
           "mecanismo": "mover",
-          "detalhe": "O robô encosta no sapo, as palmas tocam, e o palco vira a floresta, com os dois. Tempo de ver: 1,2 s sem fala."
+          "detalhe": "O robô encosta no sapo, a palma toca, e o palco vira a floresta, com os dois. Tempo de ver: 1,2 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -12201,9 +12226,16 @@
         },
         {
           "ancora": "Depois, toque no sapo, lá no palco.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.8,
+          "junto": true
+        },
+        {
+          "ancora": "Depois, toque no sapo, lá no palco.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo do palco."
+          "detalhe": "A mão toca no sapo do palco. Tempo de ver: 2,8 s sem fala."
         },
         {
           "ancora": "Os dois foram para a floresta?",
@@ -12231,7 +12263,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p07",
       "aula": 6,
       "titulo": "A festa na floresta",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -12269,7 +12301,7 @@
           "alvo": "gaveta-quando"
         },
         {
-          "ancora": "Ele espera um lugar aparecer. Quando aparece, ele começa.",
+          "ancora": "O Mudar cena trocou o lugar. Já o Na cena espera o lugar aparecer. Aí começa a festa!",
           "plano": "detalhe",
           "alvo": "gaveta-quando"
         },
@@ -12298,24 +12330,22 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Vamos ver. Rodar, e eu toco no sapo.",
+          "ancora": "Vamos ver. Aperto Rodar e toco no sapo.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "O robô anda...",
-          "ocorrencia": 2,
+          "ancora": "Primeiro, o robô anda.",
           "plano": "proximo",
           "alvo": "robo"
         },
         {
-          "ancora": "a floresta aparece...",
-          "ocorrencia": 2,
+          "ancora": "Depois, aparece a floresta.",
           "plano": "proximo",
           "alvo": "palco-floresta"
         },
         {
-          "ancora": "e o sapo pula!",
+          "ancora": "E por último, o sapo pula!",
           "plano": "proximo",
           "alvo": "sapo"
         },
@@ -12406,7 +12436,7 @@
           "detalhe": "Dentro da gaveta aberta, só o bloco Na cena ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada."
         },
         {
-          "ancora": "Ele espera um lugar aparecer. Quando aparece, ele começa.",
+          "ancora": "O Mudar cena trocou o lugar. Já o Na cena espera o lugar aparecer. Aí começa a festa!",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O bloco Na cena continua em destaque na gaveta, com a figura do lugar bem de perto."
@@ -12456,53 +12486,35 @@
           "pausaS": 3
         },
         {
-          "ancora": "Vamos ver. Rodar, e eu toco no sapo.",
+          "ancora": "Vamos ver. Aperto Rodar e toco no sapo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 3.3,
           "junto": true
         },
         {
-          "ancora": "Vamos ver. Rodar, e eu toco no sapo.",
+          "ancora": "Vamos ver. Aperto Rodar e toco no sapo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no sapo. Tempo de ver: 0,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no sapo. A sequência completa aparece em tempo real. Tempo de ver: 3,3 s sem fala."
         },
         {
-          "ancora": "O robô anda...",
-          "ocorrencia": 2,
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1,
-          "junto": true
-        },
-        {
-          "ancora": "O robô anda...",
-          "ocorrencia": 2,
+          "ancora": "Primeiro, o robô anda.",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "O sino toca, e o robô vai até o sapo. Tempo de ver: 1 s sem fala."
+          "detalhe": "Na primeira figura, o robô avança pela lagoa."
         },
         {
-          "ancora": "a floresta aparece...",
-          "ocorrencia": 2,
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1,
-          "junto": true
-        },
-        {
-          "ancora": "a floresta aparece...",
-          "ocorrencia": 2,
+          "ancora": "Depois, aparece a floresta.",
           "alvo": "palco-floresta",
           "mecanismo": "mover",
-          "detalhe": "As palmas tocam, e o palco vira a floresta. Tempo de ver: 1 s sem fala."
+          "detalhe": "A floresta entra como segunda figura."
         },
         {
-          "ancora": "e o sapo pula!",
+          "ancora": "E por último, o sapo pula!",
           "alvo": "sapo",
           "mecanismo": "mover",
-          "detalhe": "O sapo pula na floresta."
+          "detalhe": "A terceira figura mostra o salto na floresta."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -12567,9 +12579,16 @@
         },
         {
           "ancora": "Depois, toque no sapo, lá no palco.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.8,
+          "junto": true
+        },
+        {
+          "ancora": "Depois, toque no sapo, lá no palco.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo do palco."
+          "detalhe": "A mão toca no sapo do palco. Tempo de ver: 2,8 s sem fala."
         },
         {
           "ancora": "O sapo pulou na floresta?",
@@ -12582,7 +12601,7 @@
           "ancora": "O sapo pulou na floresta?",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O sapo no ar, na floresta, com um contorno. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "O sapo na floresta depois de pular, com um contorno. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -12597,8 +12616,8 @@
       "clipe": "criacao-de-jogos-explorador-a06-p08",
       "aula": 6,
       "titulo": "O final do seu jeito",
-      "duracaoEstimadaS": 93,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 132,
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -12620,12 +12639,12 @@
           "alvo": "palco-floresta"
         },
         {
-          "ancora": "Ela tem quatro pedaços: chamar, ir, encontrar e comemorar.",
+          "ancora": "Olha os quatro pedaços. O sapo chama, o robô vai, os dois se encontram e o sapo comemora.",
           "plano": "detalhe",
           "alvo": "mesa"
         },
         {
-          "ancora": "Eu vou mudar a comemoração. Toco no Pular do sapo, lá na mesa.",
+          "ancora": "Eu vou mudar a comemoração. Vou procurar o Pular do sapo. Se ele estiver escondido embaixo, eu ponho o dedo no fundo da mesa, longe dos blocos, e arrasto pra cima. Achei! Toco no Pular.",
           "plano": "detalhe",
           "alvo": "bloco-pular"
         },
@@ -12640,7 +12659,7 @@
           "alvo": "gaveta-jeito"
         },
         {
-          "ancora": "Vou testar a história inteira.",
+          "ancora": "Vou testar. Aperto Rodar e toco no sapo.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -12669,7 +12688,22 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Mude uma coisa só. Pode ser a carinha, como eu fiz, ou outra.",
+          "ancora": "Mude uma coisa só. Para fazer como eu fiz, procure o Pular. Se precisar, arraste o fundo da mesa pra cima.",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Toque no Pular.",
+          "plano": "detalhe",
+          "alvo": "bloco-pular"
+        },
+        {
+          "ancora": "Abra a gaveta roxa, a da carinha.",
+          "plano": "detalhe",
+          "alvo": "gaveta-jeito"
+        },
+        {
+          "ancora": "Toque na Carinha, a do rostinho feliz.",
           "plano": "detalhe",
           "alvo": "gaveta-jeito"
         },
@@ -12706,20 +12740,20 @@
           "detalhe": "O Estúdio com o jogo inteiro. A história passa do começo ao fim."
         },
         {
-          "ancora": "Ela tem quatro pedaços: chamar, ir, encontrar e comemorar.",
+          "ancora": "Olha os quatro pedaços. O sapo chama, o robô vai, os dois se encontram e o sapo comemora.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Ela tem quatro pedaços: chamar, ir, encontrar e comemorar.",
+          "ancora": "Olha os quatro pedaços. O sapo chama, o robô vai, os dois se encontram e o sapo comemora.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Cada grupo da mesa ganha um contorno na hora em que é falado. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Quatro figuras retomam a história, uma por vez. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Eu vou mudar a comemoração. Toco no Pular do sapo, lá na mesa.",
+          "ancora": "Eu vou mudar a comemoração. Vou procurar o Pular do sapo. Se ele estiver escondido embaixo, eu ponho o dedo no fundo da mesa, longe dos blocos, e arrasto pra cima. Achei! Toco no Pular.",
           "alvo": "bloco-pular",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no Pular, e o grupo do Na cena ganha um contorno."
@@ -12737,17 +12771,17 @@
           "detalhe": "A mão toca no bloco Carinha. A Carinha encaixa embaixo do Pular, com o rosto feliz. A câmera mostra a gaveta e a mesa juntas."
         },
         {
-          "ancora": "Vou testar a história inteira.",
+          "ancora": "Vou testar. Aperto Rodar e toco no sapo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1,
+          "pausaS": 3.7,
           "junto": true
         },
         {
-          "ancora": "Vou testar a história inteira.",
+          "ancora": "Vou testar. Aperto Rodar e toco no sapo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, e a mão toca no sapo. Tempo de ver: 1 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, e a mão toca no sapo. Tempo de ver: 3,7 s sem fala."
         },
         {
           "ancora": "Agora o sapo pula e sorri!",
@@ -12784,20 +12818,31 @@
           "ancora": "Escolha o pedaço da história que você quer mudar.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Os quatro grupos da mesa acendem, um de cada vez."
+          "detalhe": "A mesa reaparece com a sequência do sapo."
         },
         {
-          "ancora": "Mude uma coisa só. Pode ser a carinha, como eu fiz, ou outra.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
+          "ancora": "Mude uma coisa só. Para fazer como eu fiz, procure o Pular. Se precisar, arraste o fundo da mesa pra cima.",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão desliza o fundo da mesa para encontrar o Pular."
         },
         {
-          "ancora": "Mude uma coisa só. Pode ser a carinha, como eu fiz, ou outra.",
+          "ancora": "Toque no Pular.",
+          "alvo": "bloco-pular",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no Pular do sapo."
+        },
+        {
+          "ancora": "Abra a gaveta roxa, a da carinha.",
           "alvo": "gaveta-jeito",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no Pular do sapo, abre a gaveta roxa e toca na Carinha. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Toque na Carinha, a do rostinho feliz.",
+          "alvo": "gaveta-jeito",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no bloco Carinha. O bloco entra embaixo do Pular. A câmera mostra a gaveta e a mesa juntas."
         },
         {
           "ancora": "Aperte Rodar, toque no sapo e veja a história inteira.",
@@ -12844,16 +12889,11 @@
         },
         {
           "ancora": "Esta história quem contou foi você!",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Esta história quem contou foi você!",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         }
       ],
-      "terminaEm": "a Helena, o Dedé e a Debinha comemorando, de frente para a câmera"
+      "terminaEm": "a Helena e a Debinha comemorando de frente para a câmera"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a07-p01",

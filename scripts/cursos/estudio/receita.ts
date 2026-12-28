@@ -874,7 +874,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       for (const m of movimentos) {
         const a = time(m.em),
           z = a + m.duracao
-        if (a < last || z > end)
+        // Por exemplo, 3.99 + 0.36 ultrapassa 4.35 por arredondamento binário.
+        if (a < last - 1e-9 || z > end + 1e-9)
           throw Error('Movimentos sobrepostos ou fora do intervalo em ' + obj.id)
         check(a, z, obj.id, junto)
         if (
