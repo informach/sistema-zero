@@ -55,6 +55,7 @@ const ROTEIROS = [
   ['para-fazer', 'cheia', 'ParaFazer'],
   ['para-fazer', 'vazio', 'ParaFazerVazio'],
   ['para-fazer', 'faltou', 'ParaFazerNao'],
+  ['para-fazer', 'falhou', 'ParaFazerFalha'],
   ['trilha', 'cheia', 'Trilha', null, { vista: 'path' }],
   ['trilha', 'cheia', 'TrilhaLista', null, { vista: 'list' }],
   ['trilha', 'comeco', 'TrilhaComeco', null, { vista: 'path' }],
@@ -220,6 +221,45 @@ await runKidsComponentBrowser(
               )
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
+            }
+            if (nome === 'ParaFazerFalha') {
+              const erro = page.locator('.kz-para-fazer-vazio[role="alert"]')
+              await erro.waitFor()
+              if (faixa === 'faisca' && largura >= 1024)
+                assert.ok(
+                  (await erro.boundingBox()).height >= altura - 192,
+                  'falha deve ocupar o espaço da página',
+                )
+            }
+            if (nome === 'ParaFazerNao' && largura >= 1024 && altura >= 480) {
+              const alerta = page.locator('.kz-recado[role="alert"]').first()
+              const tentar = alerta.getByRole('button', { name: 'Tentar de novo' })
+              const alturaDoBotao =
+                { faisca: 84, explorador: 70, construtor: 62, inventor: 58 }[faixa] ?? 52
+              assert.equal(
+                (await tentar.boundingBox())?.height,
+                alturaDoBotao,
+                'porte da ação no recado',
+              )
+              if (!JOVENS.includes(faixa)) {
+                const ouvir = await alerta.locator('.kz-ouvir').first().boundingBox()
+                assert.ok(ouvir, 'faltou o Ouvir do recado')
+                assert.equal(
+                  ouvir.width > ouvir.height,
+                  faixa === 'faisca',
+                  'palavra Ouvir na Faísca',
+                )
+              }
+            }
+            if (nome === 'Inicio' && (faixa === 'construtor' || faixa === 'inventor')) {
+              const ouvir = await page
+                .locator('.kz-cabecalho__titulo > .kz-ouvir')
+                .first()
+                .boundingBox()
+              assert.ok(
+                ouvir && ouvir.width === ouvir.height,
+                'Ouvir só com ícone deve ser redondo',
+              )
             }
             if (nome === 'AulaVideo') {
               const pequena = faixa === 'faisca'

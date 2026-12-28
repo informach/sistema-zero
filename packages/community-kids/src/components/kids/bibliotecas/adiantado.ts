@@ -21,11 +21,26 @@ const tentativas = (libraryId: string) =>
 /** Os dois endereços do que a criança já fez numa biblioteca. */
 export const oQueJaFez = { acesso, tentativas }
 
-/** A confirmação do mapa dispara as duas leituras independentes da biblioteca escolhida. */
-export function lerMapa(libraryId: string, signal: AbortSignal) {
+/** Só os mapas que usam a chave de início pedem o acesso junto com as demais leituras. */
+export function lerMapa(libraryId: string, signal: AbortSignal, comAcesso = false) {
+  const query = libraryItemsPageQuery(null)
+  const combinado = sessionFetch(
+    `/api/bibliotecas/acervo/${libraryId}?${query}&withProgress=true`,
+    {
+      cache: 'no-store',
+      signal,
+    },
+  ).then(async (resposta) => {
+    if (!resposta.ok) return { data: resposta, history: resposta.clone() }
+    // Os dois consumidores ainda validam seus próprios esquemas. Não guardar entre navegações.
+    const { page, progress } = await resposta.json()
+    if (!page || !Array.isArray(progress)) throw new Error('Mapa incompleto.')
+    return { data: Response.json(page), history: Response.json(progress) }
+  })
   return {
-    data: lerAcervo(libraryId, null, signal),
-    history: sessionFetch(tentativas(libraryId), { cache: 'no-store', signal }),
+    data: combinado.then((r) => r.data),
+    access: comAcesso ? sessionFetch(acesso(libraryId), { cache: 'no-store', signal }) : undefined,
+    history: combinado.then((r) => r.history),
   }
 }
 
@@ -39,6 +54,7 @@ export function adiantar(
   libraryId: string,
   historico?: Promise<Response>,
   adiantarAcesso = true,
+  acessoInicial?: Promise<Response>,
 ): () => void {
   const saida = new AbortController()
   const anteriores = tentativas(libraryId)
@@ -46,10 +62,8 @@ export function adiantar(
   // Se o acervo mudou desde a trilha, pedir() ainda faz a leitura sob demanda.
   const enderecos = adiantarAcesso ? [acesso(libraryId), anteriores] : [anteriores]
   const meus = enderecos.map((endereco) => {
-    const pedido =
-      endereco === anteriores && historico
-        ? historico
-        : sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
+    const inicial = endereco === anteriores ? historico : acessoInicial
+    const pedido = inicial ?? sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
     // Quem lê trata a falha; se ninguém ler, ela não vira erro solto na página.
     pedido.catch(() => undefined)
     pedidos.set(endereco, pedido)

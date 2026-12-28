@@ -84,7 +84,7 @@ export function Recado({
       {...resto}
       figura={figura ?? <Zappy pose={pose} />}
       figuraEhZappy={!figura}
-      ouvir={<Voz frases={ouvir} />}
+      ouvir={ouvir?.length ? <ZappyOuvirButton textos={ouvir} /> : null}
     />
   )
 }

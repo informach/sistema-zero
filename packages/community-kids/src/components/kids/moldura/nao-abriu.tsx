@@ -77,10 +77,12 @@ export function NaoAbriu({
   saida,
   tentarDeNovo,
   daPagina,
+  className,
   nivel,
 }: DaFalha & {
   /** A falha é da página inteira, e não de um pedaço dela. */
   daPagina?: boolean
+  className?: string
   nivel?: 'h1' | 'h2' | 'h3'
 }) {
   const router = useRouter()
@@ -88,10 +90,11 @@ export function NaoAbriu({
   return (
     <Recado
       falha
+      className={className}
       daPagina={daPagina}
       nivel={nivel}
       titulo={titulo}
-      ouvir={[`${titulo}.`, frase]}
+      ouvir={frase ? [`${titulo}.`, frase] : [titulo]}
       acoes={
         <>
           <Botao

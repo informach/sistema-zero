@@ -287,6 +287,12 @@ const variante: Record<Nivel, string> = {
 export const faixaDeComputacao = (nivel: Nivel) =>
   (nivel.includes('-') ? nivel.split('-', 1)[0] : 'faisca') as AgeBand
 export const nivelDoMapa = (nivel: Nivel) => nivel.split('-').at(-1) as NivelDoMapa
+export function nivelDeComputacao(faixa: AgeBand, nivel: NivelDoMapa): Nivel | undefined {
+  return (Object.keys(niveis) as Nivel[]).find(
+    (item) => faixaDeComputacao(item) === faixa && nivelDoMapa(item) === nivel,
+  )
+}
+
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null

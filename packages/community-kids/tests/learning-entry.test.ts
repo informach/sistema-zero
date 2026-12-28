@@ -21,7 +21,11 @@ function setup(status = 200) {
     async (input: RequestInfo | URL, init?: RequestInit) => {
       calls.push({ url: String(input), signal: init?.signal })
       return Response.json(
-        status === 200 ? lesson : { error: { code: 'DENIED', message: 'Sem acesso' } },
+        status === 200
+          ? String(input).includes('withProgress=true')
+            ? { page: { items: [], hasMore: false, nextCursor: null }, progress: [] }
+            : lesson
+          : { error: { code: 'DENIED', message: 'Sem acesso' } },
         { status },
       )
     },
@@ -103,17 +107,15 @@ test('o mapa só aproveita uma leitura da biblioteca escolhida, para o mesmo per
   entry.startLibrary('invalida', request)
   expect(calls).toHaveLength(0)
   entry.startLibrary(libraryId, request)
-  expect(calls).toHaveLength(2)
+  expect(calls).toHaveLength(1)
   expect((await entry.library(libraryId, 'perfil', signal)?.data)?.ok).toBe(true)
   expect(entry.library(libraryId, 'perfil', signal)).toBeUndefined()
   entry.startLibrary(libraryId, request)
   expect(entry.library(libraryId, 'outro', signal)).toBeUndefined()
-  expect(calls[2]?.signal?.aborted).toBe(true)
-  expect(calls[3]?.signal?.aborted).toBe(true)
+  expect(calls[1]?.signal?.aborted).toBe(true)
   entry.startLibrary(libraryId, request)
   expect(entry.library(id, 'perfil', signal)).toBeUndefined()
-  expect(calls[4]?.signal?.aborted).toBe(true)
-  expect(calls[5]?.signal?.aborted).toBe(true)
+  expect(calls[2]?.signal?.aborted).toBe(true)
 })
 
 test('a troca de destino cancela o acervo e uma recusa não vira nova leitura', async () => {
@@ -127,10 +129,9 @@ test('a troca de destino cancela o acervo e uma recusa não vira nova leitura', 
   const inicial = entry.library(libraryId, 'perfil', controller.signal)
   expect((await inicial?.data)?.status).toBe(403)
   expect((await inicial?.history)?.status).toBe(403)
-  expect(calls).toHaveLength(4)
+  expect(calls).toHaveLength(2)
   controller.abort()
-  expect(calls[2]?.signal?.aborted).toBe(true)
-  expect(calls[3]?.signal?.aborted).toBe(true)
+  expect(calls[1]?.signal?.aborted).toBe(true)
 })
 
 test('o histórico começa no clique e chega ao mapa sem um segundo pedido', async () => {
@@ -139,14 +140,15 @@ test('o histórico começa no clique e chega ao mapa sem um segundo pedido', asy
   entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
   expect(calls.map((call) => call.url.split('?')[0])).toEqual([
     `/api/bibliotecas/acervo/${libraryId}`,
-    '/api/bibliotecas/tentativas',
   ])
+  expect(calls[0]?.url).toContain('withProgress=true')
   const inicial = entry.library(libraryId, 'perfil', controller.signal)
   if (!inicial) throw new Error('A confirmação perdeu a leitura do mapa.')
   const liberar = adiantar(libraryId, inicial.history)
   try {
     expect(await pedir(oQueJaFez.tentativas(libraryId))).toBe(await inicial.history)
-    expect(calls.filter(({ url }) => url.includes('/tentativas'))).toHaveLength(1)
+    expect(calls.filter(({ url }) => url.includes('/tentativas'))).toHaveLength(0)
+    expect(await (await inicial.history).json()).toEqual([])
   } finally {
     liberar()
     controller.abort()
@@ -165,4 +167,32 @@ test('o mapa sem chave só pede o histórico e pode obter o acesso se o acervo m
   } finally {
     liberar()
   }
+})
+
+test('a chave do quadro segue a mesma sessão e a mesma leitura única do histórico', async () => {
+  const entry = setup()
+  const controller = new AbortController()
+  entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal, true))
+  const url = oQueJaFez.acesso(libraryId)
+  expect(calls.filter((c) => c.url === url)).toHaveLength(1)
+  const inicial = entry.library(libraryId, 'perfil', controller.signal)
+  if (!inicial?.access) throw new Error('Faltou a chave do quadro.')
+  const liberar = adiantar(libraryId, inicial.history, true, inicial.access)
+  try {
+    expect(await pedir(url)).toBe(await inicial.access)
+    expect(calls).toHaveLength(2)
+    expect(entry.library(libraryId, 'perfil', controller.signal)).toBeUndefined()
+  } finally {
+    liberar()
+    controller.abort()
+  }
+  expect(calls.every((c) => c.signal?.aborted)).toBe(true)
+})
+
+test('mudar de perfil cancela também a chave antecipada do quadro', () => {
+  const entry = setup()
+  entry.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal, true))
+  expect(entry.library(libraryId, 'outro', new AbortController().signal)).toBeUndefined()
+  expect(calls).toHaveLength(2)
+  expect(calls.every((c) => c.signal?.aborted)).toBe(true)
 })

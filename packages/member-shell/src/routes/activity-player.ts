@@ -184,6 +184,10 @@ function pageQuery(
   const parsed = schema.safeParse(Object.fromEntries(params))
   if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
   const data = parsed.data
+  if ('withProgress' in data && data.withProgress === 'true') {
+    if (data.after) return failure('INVALID_PAGE', 'Página inválida.', 400)
+    return { limit: String(data.limit), withProgress: 'true' }
+  }
   return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
 }
 
@@ -381,11 +385,11 @@ export function createActivityPlayerRoutes(deps: {
       call(request, path, method, body)
   const attempt = (attemptId: string) => `/members/activity-attempts/${attemptId}`
   /** Lê do Members e devolve pelo schema; fora do contrato, indisponível. */
-  async function forward<T>(
+  async function forward(
     request: Request,
     path: string,
     method: Method,
-    schema: z.ZodType<T>,
+    schema: z.ZodType,
     body?: unknown,
     query?: Record<string, string>,
   ) {
@@ -526,7 +530,16 @@ export function createActivityPlayerRoutes(deps: {
               request,
               `/members/activity-libraries/${libraryId}/activities`,
               'GET',
-              ActivityCataloguePageSchema,
+              query.withProgress
+                ? z.strictObject({
+                    page: ActivityCataloguePageSchema,
+                    progress: z
+                      .array(ActivityAttemptCardSchema)
+                      .refine((cards) =>
+                        cards.every((card) => card.libraryId === libraryId.toLowerCase()),
+                      ),
+                  })
+                : ActivityCataloguePageSchema,
               undefined,
               query,
             ),

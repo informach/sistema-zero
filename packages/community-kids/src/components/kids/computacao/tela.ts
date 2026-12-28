@@ -5,9 +5,11 @@ import { NOME_DO_NIVEL } from '../bibliotecas/dados'
 import {
   documentoDoJogo,
   imagensDaMoldura,
+  LETRAS,
   lerComoDados,
   lerRecurso,
 } from '../bibliotecas/quadro/documento'
+import { arquivosDaTela } from './arquivos'
 import { faixaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { textosDoJogo } from './falas'
 
@@ -50,44 +52,16 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
-export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
+async function recursos(signal: AbortSignal, nivel: Nivel) {
   const resource = (path: string) => lerRecurso(path, signal)
   const faixa = faixaDeComputacao(nivel)
-  const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   // Os níveis com atividades descritas no roteiro (`telas`).
   const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario|realizador-)/.test(
     nivel,
   )
-  const pastas: Record<Nivel, string> = {
-    'realizador-basico': '/computacao-realizador/basico/',
-    'realizador-intermediario': '/computacao-realizador/intermediario/',
-    'realizador-avancado': '/computacao-realizador/avancado/',
-
-    'visionario-avancado': '/computacao-visionario/avancado/',
-    'visionario-intermediario': '/computacao-visionario/intermediario/',
-    'visionario-basico': '/computacao-visionario/basico/',
-    'arquiteto-avancado': '/computacao-arquiteto/avancado/',
-    'arquiteto-intermediario': '/computacao-arquiteto/intermediario/',
-    'arquiteto-basico': '/computacao-arquiteto/basico/',
-    'inventor-intermediario': '/computacao-inventor/intermediario/',
-    'inventor-avancado': '/computacao-inventor/avancado/',
-    'inventor-basico': '/computacao-inventor/basico/',
-    basico: path,
-    intermediario: path + 'intermediario/',
-    avancado: path + 'avancado/',
-    'explorador-basico': '/computacao-explorador/',
-    'explorador-intermediario': '/computacao-explorador/intermediario/',
-    'explorador-avancado': '/computacao-explorador/avancado/',
-    'construtor-basico': '/computacao-construtor/',
-    'construtor-avancado': '/computacao-construtor/avancado/',
-    'construtor-intermediario': '/computacao-construtor/intermediario/',
-  }
-  const pasta = pastas[nivel]
-  const text = async (name: string) => {
-    const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
-    return (await resource((comum ? '/computacao-realizador/' : pasta) + name)).text()
-  }
+  const { pasta, pecas, arquivos } = arquivosDaTela(nivel)
+  const text = async (caminho: string) => (await resource(caminho)).text()
   const url = (path: string) => lerComoDados(path, signal)
   const [
     style,
@@ -107,17 +81,10 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     moldura,
     missao,
   ] = await Promise.all([
-    // O que os níveis da mesma faixa têm em comum.
-    nivel.startsWith('explorador-')
-      ? resource(pastas['explorador-basico'] + 'pecas.css').then((r) => r.text())
-      : nivel.startsWith('construtor-')
-        ? resource(pastas['construtor-basico'] + 'pecas.css').then((r) => r.text())
-        : !ilhasDoFaisca
-          ? ''
-          : resource(path + 'pecas.css').then((r) => r.text()),
-    text('style.css'),
-    url(path + 'Baloo2.woff2'),
-    url(path + 'Nunito.woff2'),
+    pecas ? text(pecas) : '',
+    text(arquivos.estilo),
+    url(LETRAS.baloo),
+    url(LETRAS.nunito),
     Promise.all(
       [
         // Quem aparece desenhado no jogo, sem o círculo dos retratos.
@@ -135,20 +102,23 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
               ['helenaBusto', '/ilustra/helena-flat-busto.webp'] satisfies [string, string],
             ]
           : []),
-        ...(ROSTOS[nivel] ?? []).map((arquivo): [string, string] => [
-          arquivo.split('-')[0] ?? arquivo,
-          '/ilustra/cenas/rosto-' + arquivo + '.webp',
-        ]),
+        // O rosto da Helena já vem de imagensDaMoldura em toda faixa. O busto da Faísca é outra arte.
+        ...(ROSTOS[nivel] ?? [])
+          .filter((arquivo) => arquivo !== 'helena')
+          .map((arquivo): [string, string] => [
+            arquivo.split('-')[0] ?? arquivo,
+            '/ilustra/cenas/rosto-' + arquivo + '.webp',
+          ]),
       ].map(async ([name, arquivo]) => [name, await url(arquivo)]),
     ),
-    text('roteiro.json'),
-    text('icons.json'),
+    text(arquivos.roteiro),
+    text(arquivos.icones),
     resource('/computacao-comum/fala.js').then((r) => r.text()),
     resource('/computacao-comum/tela.js').then((r) => r.text()),
     resource('/computacao-comum/palco.css').then((r) => r.text()),
     !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
-    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
-    text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
+    !ilhasDoFaisca ? '' : resource('/computacao-faisca/ilhas.js').then((r) => r.text()),
+    text(arquivos.jogos),
     nivel === 'arquiteto-intermediario'
       ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
           m.prepararEstudio(video),
@@ -156,7 +126,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       : undefined,
     imagensDaMoldura(faixa, signal),
     nivel === 'inventor-intermediario'
-      ? Promise.all([import('./pacote'), text('mapa.svg')]).then(([m, svg]) =>
+      ? Promise.all([import('./pacote'), text(pasta + 'mapa.svg')]).then(([m, svg]) =>
           m.prepararMissao(svg),
         )
       : undefined,
@@ -193,7 +163,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     roteiro: roteiroDoMapa,
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
-  return {
+  // As opções de acessibilidade e as cores vêm da página atual, só ao abrir o quadro.
+  return () => ({
     falas,
     pacote: missao?.pacote,
     material: estudo?.material,
@@ -213,5 +184,49 @@ ${ilhas}
 ${jogos}
 },{once:true})`,
     }),
-  }
+  })
+}
+
+// Apenas recursos públicos da etapa escolhida. A conta, a licença e o progresso nunca entram aqui.
+type Reserva = {
+  nivel: Nivel
+  leitura: ReturnType<typeof recursos>
+  saida: AbortController
+  prazo?: ReturnType<typeof setTimeout>
+}
+let reserva: Reserva | undefined
+
+function descartar(atual: Reserva) {
+  if (atual === reserva) reserva = undefined
+  clearTimeout(atual.prazo)
+  atual.saida.abort()
+}
+
+function reservar(nivel: Nivel): Reserva {
+  if (reserva?.nivel === nivel) return reserva
+  // Só cancelar outra etapa se o quadro dela ainda não tiver assumido a leitura.
+  if (reserva?.prazo) descartar(reserva)
+  const saida = new AbortController()
+  const atual: Reserva = { nivel, saida, leitura: recursos(saida.signal, nivel) }
+  reserva = atual
+  atual.prazo = setTimeout(() => descartar(atual), 8000)
+  void atual.leitura.catch(() => descartar(atual))
+  return atual
+}
+
+export function anteciparTela(nivel: Nivel) {
+  reservar(nivel)
+}
+
+export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
+  signal.throwIfAborted()
+  const atual = reservar(nivel)
+  clearTimeout(atual.prazo)
+  atual.prazo = undefined
+  // A importação adiantada também pode terminar depois da montagem. Enquanto o quadro estiver
+  // ativo, ela encontra a mesma leitura. Sair libera os arquivos e permite repetir após falha.
+  signal.addEventListener('abort', () => descartar(atual), { once: true })
+  const abrir = await atual.leitura
+  signal.throwIfAborted()
+  return abrir()
 }

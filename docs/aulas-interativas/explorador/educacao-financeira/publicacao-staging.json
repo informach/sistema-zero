@@ -1,0 +1,393 @@
+{
+  "data": "2026-12-28",
+  "curso": "educacao-financeira-explorador",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "educacao-financeira-explorador-aula-1",
+      "revisaoPublicada": "fddf972c8dc9b6847c0964952c1bd93b03ee06c39a9ef101e181b1032502c74d",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 93,
+          "sha256Mp4": "0427e9cb99bcb652957c84b54a644c50112431406a9184d3dfe67a2a10c83134",
+          "sha256Capa": "f37d61669c36b39787d61171eaf352338e52d979560d549d80cf71b106085a9d"
+        },
+        {
+          "parte": 2,
+          "segundos": 77,
+          "sha256Mp4": "d136e287a78dfa6b935f97a5ff889c535393f5ce8521ce96aa9dd4a7a9a9f3f6",
+          "sha256Capa": "c3382fac9d16d09a5982f3cb09f236ddb2321666cb3943c9bcdda4052a7beefc"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "educacao-financeira-explorador-aula-2",
+      "revisaoPublicada": "19123cd5e88092c834d2fe1b2e05404207dda31fa3f5a6adb59fa65297ff3548",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 76,
+          "sha256Mp4": "7dacfa80eed0c3e068453e7c4fd8491a371bdfa87ad29d001ead42e44b4ad7d0",
+          "sha256Capa": "681d1a1b7eaa4f1cd022ae3662818d50de007b90f8fed44af7b3a05a53df52dc"
+        },
+        {
+          "parte": 2,
+          "segundos": 66,
+          "sha256Mp4": "00fdbb8f6238617ea6cb2b7b2eba995f790d24ddcbfbe9013daa8587a2da8e4f",
+          "sha256Capa": "d22a039a0a539431ae293a5a0218243b21dea2dbb450bf53f5282ed77f7bb207"
+        },
+        {
+          "parte": 3,
+          "segundos": 70,
+          "sha256Mp4": "97ad498d92e446768f939403fa3b4eec52ca3d53b1b0a81624438ec67e56205e",
+          "sha256Capa": "61a25065b691909b01b3c325fbb1999a10d9ed6ed0413c2ef8f7b5ec14bc82b1"
+        }
+      ]
+    },
+    {
+      "aula": 3,
+      "slug": "educacao-financeira-explorador-aula-3",
+      "revisaoPublicada": "cdb4001b359af7f1a70881068394a4842e85d9b28f6ac4cf41bc32cec2afb33c",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 69,
+          "sha256Mp4": "6947766b9e503cb0998f1f70feb888d5a1779cb0dfb3b2685f379b3707555385",
+          "sha256Capa": "780afcfec16e2cf6e89a044d97dae605f8c51eac6bba9709724c846a8b39c21f"
+        },
+        {
+          "parte": 2,
+          "segundos": 83,
+          "sha256Mp4": "771596f98de2d72fd11c333405cc6a18cadf1d776e310b904145acc48f299fe0",
+          "sha256Capa": "e03f74e0fa371ad369d793a2324c895cd22a0c3e2803c3cb1176742d4007c081"
+        }
+      ]
+    },
+    {
+      "aula": 4,
+      "slug": "educacao-financeira-explorador-aula-4",
+      "revisaoPublicada": "8c8112a190a39e997d60e7a43f177ce9fc1ec0f94530a48396122faab278f57f",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 68,
+          "sha256Mp4": "8d3a52edf45f096ebd3aac5db8e4ec540dfc82619c3a94cfb1923b9377da0f65",
+          "sha256Capa": "99bbcb9ab8de137ff68934541b469ba8b227b438625565794fff171450994baf"
+        },
+        {
+          "parte": 2,
+          "segundos": 80,
+          "sha256Mp4": "0194b0e44faa106169fa5264fa1c4971943c800158c8aa3f052dbab7804feaee",
+          "sha256Capa": "50e340b48a2e3c0e57e916eb68443b69264e6287d60ff643f6683bc50641e7ed"
+        }
+      ]
+    },
+    {
+      "aula": 5,
+      "slug": "educacao-financeira-explorador-aula-5",
+      "revisaoPublicada": "c142413194de3f99f09208e98d0bf4da32fb354733ffbdaa1178960f091754f7",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "7893ed91133b147d4285ed9531302c27bbfab74cee4e39c674ee3f95b81c0c29",
+          "sha256Capa": "513a5c57d6bff3314f9d525f8b5d493be1cffe8c7ff49f8041b225aec1cda756"
+        },
+        {
+          "parte": 2,
+          "segundos": 82,
+          "sha256Mp4": "7b1b4158fe3cd76b4c6a92217a524ff9fa9db04a55581a288d993f9ab035b793",
+          "sha256Capa": "c01a2560f5f16e508e026da487e637c0a80febff0a12f4d3915cb3d81cb6cab1"
+        }
+      ]
+    },
+    {
+      "aula": 6,
+      "slug": "educacao-financeira-explorador-aula-6",
+      "revisaoPublicada": "9d61ddc7aaf21ee0f2d2650bb9d5fbd00c658d63868c4415e01748655dbf3fd6",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "d417bfa68cc321badf4c593f1a93f8e846c82c95a799fbf65e669800f973a67a",
+          "sha256Capa": "c239db26654808f002560f745d787ae6d1fce1da68f3ebde3c2004103cfaccc8"
+        },
+        {
+          "parte": 2,
+          "segundos": 82,
+          "sha256Mp4": "2cc72f8e49c454adecf942be8a43f61b41f8653dc3c1e633287ea3b2d9a69558",
+          "sha256Capa": "7945ec9861918c3f3b218d5e41ace855404eccd43584f536b58d1b5558f34f24"
+        }
+      ]
+    },
+    {
+      "aula": 7,
+      "slug": "educacao-financeira-explorador-aula-7",
+      "revisaoPublicada": "97a8e7984da128637f582e297dc3b8be37546bedc31299aea8456d7a421a2c8d",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 78,
+          "sha256Mp4": "8772e4c35d51b23e3ff12acbddc0ad1d0401d2b86d1950a8d590181e2d50dd50",
+          "sha256Capa": "7619f5c6c2487e42287bc96268e3e8106eeff02c48c95a0c9b067bc7f4162c87"
+        },
+        {
+          "parte": 2,
+          "segundos": 104,
+          "sha256Mp4": "30b670d08e96b752eb978bd9673ec2f21e446f82a49cb8ac0a9cd736bba3898d",
+          "sha256Capa": "b7109460ec1a8c877e74a6676faa8bc26ff4a5885f63269c5b9ef2c5dcd16eb0"
+        }
+      ]
+    },
+    {
+      "aula": 8,
+      "slug": "educacao-financeira-explorador-aula-8",
+      "revisaoPublicada": "b64820b63b55241ce4d7d78671233523bee75248bddd75b71f0c3410d93a41e8",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 85,
+          "sha256Mp4": "6ab28c9edc881cc6a2d97f82cb4c703b06f97dd87d84a1181fdeede2fad10497",
+          "sha256Capa": "4a1bae3e0dbdac5466ea71ba71b6ec360d68cdc587885d38c03467844d42c73c"
+        },
+        {
+          "parte": 2,
+          "segundos": 88,
+          "sha256Mp4": "9d16181071427c9e94517ae74ea5f433feddb3ebcdb2126ba218ad5a66de0490",
+          "sha256Capa": "61112620f3600694a9200aff4ec4be64c248a3133e8cfcee88a3343a8fd314b3"
+        }
+      ]
+    },
+    {
+      "aula": 9,
+      "slug": "educacao-financeira-explorador-aula-9",
+      "revisaoPublicada": "f3dc16d54325266c3ec54f24321aeda2fd3ed8ac273f93cb65fc2656f25d6ac8",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 85,
+          "sha256Mp4": "b0efca41d86ce600ff861bf09fe518f39d27fd90137adfb59785851a906b482e",
+          "sha256Capa": "b19cb287747c8d1af62e3ff32c9942af09de765bb5b744f5d9cdcef62af28bfb"
+        },
+        {
+          "parte": 2,
+          "segundos": 74,
+          "sha256Mp4": "1e1bb3d6919ba6920b13b6fd9d1b6df66a872de1593dbf23b5f8cd9b31a331f6",
+          "sha256Capa": "34d9a78759100041a1a235a712fcb3a1ed46c2a655c48ba6fa2c23997c4133ec"
+        },
+        {
+          "parte": 3,
+          "segundos": 78,
+          "sha256Mp4": "ea67e6fc824a6eb42df0d8d2534df506d789f4ae024fb5f290debea1c46f9393",
+          "sha256Capa": "5fd4dc47254484884524ad10368cec6586908a42fd83bca299783abd4e330b97"
+        }
+      ]
+    },
+    {
+      "aula": 10,
+      "slug": "educacao-financeira-explorador-aula-10",
+      "revisaoPublicada": "35a31119ef4a1e167df122f8be6d2f405b109a3e97312b16c5faf44da89d86c5",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 75,
+          "sha256Mp4": "02005ef65cc65aa18fd9271cc6775b8d305b7af552997250fcad871bb08717eb",
+          "sha256Capa": "c09295bb5fd6fa7c7c3d9be4e6d1266adabb11416b08185b0ebe5054b82f624f"
+        },
+        {
+          "parte": 2,
+          "segundos": 72,
+          "sha256Mp4": "e972bfaa018d23a175d2503fb8d96f74ef28d4b45737c56f43b38c52f97c6be1",
+          "sha256Capa": "7aec7c298683cfb1be9e85b5835697302e1b918ae9b2f0de07336daf946958b8"
+        }
+      ]
+    },
+    {
+      "aula": 11,
+      "slug": "educacao-financeira-explorador-aula-11",
+      "revisaoPublicada": "cae086c1940f6c3716eee477015cd084eea719836d29c759aafc0b19bdf259f0",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 58,
+          "sha256Mp4": "41a3ab0980d996e4199826275c2e2b3b350b010466162d05209a12dced1bf1b4",
+          "sha256Capa": "aaa3e92b89ff462cba66843267695f32fa202069fd6c0c149cb0720ab397c71a"
+        },
+        {
+          "parte": 2,
+          "segundos": 107,
+          "sha256Mp4": "1766f585c0b26bdec2d13e71f04520d06e9938cfcefbdc949882caf63803c697",
+          "sha256Capa": "91fe9e83e19c2d353f6705160adfe5d6528f32768ad850c936e3e0924b547642"
+        }
+      ]
+    },
+    {
+      "aula": 12,
+      "slug": "educacao-financeira-explorador-aula-12",
+      "revisaoPublicada": "ba68ba48cac779c9716ca8f04fa4ba0a13d13baede1823a97b1800556f11de4c",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 77,
+          "sha256Mp4": "b752bffbc7cfe1dbcd2254d630e1064cdebd450663106cd8f52db00e5bae620f",
+          "sha256Capa": "620c163483ae2df3bf90ada259c8da9ee5191f13c624d32f865ef67b788c677a"
+        },
+        {
+          "parte": 2,
+          "segundos": 85,
+          "sha256Mp4": "3eb5039a50b8660781f1aec1abd43f7de0fbed1027a6588e6daf977644a385f8",
+          "sha256Capa": "0b0574b4782cdd6722f368f16720578077d2724643a1cf03be3c8b2c5e1e708b"
+        }
+      ]
+    },
+    {
+      "aula": 13,
+      "slug": "educacao-financeira-explorador-aula-13",
+      "revisaoPublicada": "d4f5b422daea989042a514182437ef63d2891835359284759abfe95f04ee4fba",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 79,
+          "sha256Mp4": "967752b87ab798353971bee71fb4c35bad83aa7f53bb49d10a595772f7f8455c",
+          "sha256Capa": "eee19c1c6856b9a57b4bcf5b13a7000e0e4572f6c999a562ce756dc2c49e37bd"
+        },
+        {
+          "parte": 2,
+          "segundos": 76,
+          "sha256Mp4": "482484069590ac1f476504fc98c3e5d99a114dc4155ecb84176a236b610244e3",
+          "sha256Capa": "34aa2587415d02914e5fba92f28863935e2631e4550aaf55696a563a05df139c"
+        }
+      ]
+    },
+    {
+      "aula": 14,
+      "slug": "educacao-financeira-explorador-aula-14",
+      "revisaoPublicada": "17134fb8dd61dae69fc27733ef0ac36b772c9737e74c1920b5804f8ad7f7658d",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "bf7cbe8556444af4575553b496081dd38b8749d0b29f8ecbc858b4ec0e895e22",
+          "sha256Capa": "cc3bdc3114decd85cfa35040f5820733aa32d04f193023a91c16bdab6f4a9a26"
+        },
+        {
+          "parte": 2,
+          "segundos": 100,
+          "sha256Mp4": "0fdfbb15a3a0e17ea0f390fcc30420f2b052eb53418276610a00812cfce8aa3d",
+          "sha256Capa": "6c4871263de34c644765051e40a23e7c11fb00a5337650da20d71b2a28fa3db1"
+        }
+      ]
+    },
+    {
+      "aula": 15,
+      "slug": "educacao-financeira-explorador-aula-15",
+      "revisaoPublicada": "fcf91a430b52e070a8ebcc4b0a1eaf1ffa04fe90be9656b28bdacb281047345a",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 70,
+          "sha256Mp4": "769b84fe4716d182a1a3aab3a98e50dd30da101348c0d1e4e289dd69c8acea84",
+          "sha256Capa": "7d2ceeaddcd4e395c3c19a17d14798fbe3eba447bc665146ac05cd9424e19ac2"
+        },
+        {
+          "parte": 2,
+          "segundos": 58,
+          "sha256Mp4": "c521544403b584d5d13e72a1b6f61a2b645e88ea4c575c122b66a1529ef3bf32",
+          "sha256Capa": "baade56805ae3bf69b72854b60c3b07ecfbb2b2c2812e8039df83f23a55d340e"
+        },
+        {
+          "parte": 3,
+          "segundos": 86,
+          "sha256Mp4": "d302be8ce3fc4f89b267f279572494f1126b8b009c10f09d6ffb018652e9782b",
+          "sha256Capa": "1fb28efb2c0ff6f28ff05355aa9ebb51c549b9f6d5d53f8ad3334697aeb1f526"
+        }
+      ]
+    },
+    {
+      "aula": 16,
+      "slug": "educacao-financeira-explorador-aula-16",
+      "revisaoPublicada": "dcc3331e57eb9fcac53da67e5fed9f06fa3b6ec129a954060a2a434f41fd5df0",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "f963ba124b2d9e0ac007345c9191a538758a4435e66cb2e221e519ee441b9a98",
+          "sha256Capa": "948fa51ce306e98ee8e34ee1779b47da1a00c8e1be675c59709b1c91267cb2df"
+        },
+        {
+          "parte": 2,
+          "segundos": 64,
+          "sha256Mp4": "4e96ad3fff63f943b59dbc8fd0cc2af3416ccd297cb7aaaf1c1e84c1f4f8855d",
+          "sha256Capa": "6d43cf5235dfd2b21872ade09614ad0de447ddccb00705d6f48b13d318e6180f"
+        },
+        {
+          "parte": 3,
+          "segundos": 76,
+          "sha256Mp4": "eaf1147a36492262ae98b5d322de0ee77550899d35eac4cfc694732ed85e037b",
+          "sha256Capa": "cb05d8d251550166f41727e29ccd60248c73c97475f36bbfabb2f2318b575144"
+        }
+      ]
+    },
+    {
+      "aula": 17,
+      "slug": "educacao-financeira-explorador-aula-17",
+      "revisaoPublicada": "a1846090375e5a96d5d6fa1ee96ae02e4b09c2ce4b4b9e115464560970eb8979",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "e6837884bb1ba7effcc3d3293a31b8ac36c3e001a556ece7e1b9bda46a9be327",
+          "sha256Capa": "ece0a327dfff00c97f190d59c3cd3f0b8850c677d8791a8f7f502e6770fb9c77"
+        },
+        {
+          "parte": 2,
+          "segundos": 77,
+          "sha256Mp4": "489e91cd5d2f041854ca94cde6f8dc1c95baf498d970521c08ec9181a94dec5c",
+          "sha256Capa": "7f8236d1feba2da2e2faa6affbb830912891e1006ce3b3b71feea6f804c75c0c"
+        }
+      ]
+    },
+    {
+      "aula": 18,
+      "slug": "educacao-financeira-explorador-aula-18",
+      "revisaoPublicada": "2bd28deef58f7220056026dc9f12681956cddcbf5fb678ae9c7440f1c1cac5fd",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 70,
+          "sha256Mp4": "c7c994dcabc576c3e7fff1483f19894df7bbd0a6b4cbfabf29fb9fcb2161a027",
+          "sha256Capa": "4090914f70275cfdd07e2014c2dc87ecd5fbb091ec544b934d211c70182e8df6"
+        },
+        {
+          "parte": 2,
+          "segundos": 81,
+          "sha256Mp4": "c63de2863299ce5eac917ab940a12ec6e1542ded4b2181a84097acaf0c01f3d9",
+          "sha256Capa": "3246b096831c98ef4191ec9df0db1e6d891e2f1cbe1b9e01ac9ae7585aff9ed9"
+        }
+      ]
+    },
+    {
+      "aula": 19,
+      "slug": "educacao-financeira-explorador-aula-19",
+      "revisaoPublicada": "1849c436ac99870a18857901c80b010137a89fcb48384b5d32b390cfa7edc1c8",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 76,
+          "sha256Mp4": "2a37881248ffdafe6f5ce41320d95dd7c248515e03eb19436fc15a7ecb2473f0",
+          "sha256Capa": "6ade482216417560877d824d92acd449d6f6a137ce98d258acc7093ab39b21d1"
+        },
+        {
+          "parte": 2,
+          "segundos": 98,
+          "sha256Mp4": "d17855d27991c68bed39174250f7a6a7b6b671c2b085ec13528313486536bed9",
+          "sha256Capa": "30af30a5f14744e0bba466ce70d95b925b0c79a2b7329fa2834a9544cbdac15c"
+        }
+      ]
+    }
+  ]
+}

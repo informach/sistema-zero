@@ -298,9 +298,24 @@ describe('Para fazer', () => {
     expect(titulos(noAprender)).not.toContain('Para fazer')
   })
 
+  test('Faísca mostra a falha da página só se nenhuma atividade chegou', () => {
+    const erro = paraFazer('faisca', paraFazerDe('faisca', 'falhou'))
+    expect(erro.getByRole('alert').textContent).toContain('Os pedidos não vieram agora')
+    expect(erro.getByRole('button', { name: 'Chamar um adulto' })).toBeTruthy()
+    expect(erro.queryByText('Você já fez tudo!')).toBeNull()
+    erro.unmount()
+    const parcial = paraFazer('faisca', paraFazerDe('faisca', 'faltou'))
+    expect(parcial.getByRole('alert').textContent).toContain(
+      'Os pedidos da escola não vieram agora',
+    )
+    expect(parcial.getByText('O sapo e o robô')).toBeTruthy()
+  })
+
   test('a parte que não veio diz isso, e o resto continua', () => {
     const view = paraFazer('inventor', paraFazerDe('inventor', 'faltou'))
     expect(view.getByText('Os pedidos da escola não vieram agora')).toBeTruthy()
+    expect(view.getByText('O que você já fez continua guardado.')).toBeTruthy()
+    expect(view.queryByText(/Comece pelo que tem data/)).toBeNull()
     expect(view.getByRole('link', { name: 'Continuar: O robô e o foguete' })).toBeTruthy()
   })
 
