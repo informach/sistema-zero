@@ -1,0 +1,47 @@
+---
+import { DEFAULT_SHARE_IMAGE } from '../../lib/seo'
+import { commercialPaths } from '../../server/commercial'
+import Analytics from '../Analytics.astro'
+
+const descriptions = {
+  index:
+    'Seu filho aprende a pensar. Você aprende como ajudá-lo a crescer. Conheça o Família e o Kids em uma assinatura.',
+  familia:
+    'Formação para pais, responsáveis e cuidadores, ferramentas de criação e uma comunidade para trocar experiências. Comece mesmo sem cadastrar um aluno.',
+  kids: 'Dos 5 aos 24 anos, seu filho treina habilidades cognitivas criando jogos e resolvendo desafios. Experimente o desafio da chave.',
+  helena:
+    'Com Helena, descubra como usar o interesse pelos jogos para conversar com seu filho sobre escolhas, regras e tentativas.',
+  vivi: 'Com Vivianne Lima, aprenda a reconhecer sinais de frustração e a apoiar seu filho autista antes, durante e depois de uma crise.',
+}
+interface Props {
+  title: string
+  css: string
+  page: keyof typeof commercialPaths
+}
+const { title, css, page } = Astro.props
+const canonical = new URL(commercialPaths[page], Astro.site ?? Astro.url)
+const image = new URL(DEFAULT_SHARE_IMAGE, canonical)
+Astro.response.headers.set('Cache-Control', 'private, no-store')
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={descriptions[page]} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={descriptions[page]} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={image} />
+    <link rel="stylesheet" href={css} />
+  </head>
+  <body>
+    <slot />
+    <Analytics />
+  </body>
+</html>

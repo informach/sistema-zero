@@ -6087,6 +6087,11 @@
     .kz-montar[data-montando="quarto"] .kz-montar__palco {
       justify-content: center;
     }
+    /* No Construtor, a mesa alta deixa uma fração de pixel na grade. As barras
+       ficam centradas na altura inteira disponível para a cena 3D. */
+    [data-band="construtor"] .kz-montar[data-montando="quarto"] .kz-montar__palco {
+      height: round(down, 100%, 1px);
+    }
     .kz-montar[data-montando="quarto"] .kz-montar__palco::after {
       content: "";
       flex: 0 1 calc(29.5625rem + 2 * 0.875rem);
@@ -6298,6 +6303,16 @@
     font-weight: 800;
     font-size: var(--fx-texto);
     line-height: 1.3;
+  }
+  .kz-falta__espera {
+    color: var(--sz-ink-muted);
+    background: var(--sz-ground-alt);
+    border-radius: 28%;
+    box-shadow: none;
+  }
+  .kz-falta__espera > svg {
+    width: 58%;
+    height: 58%;
   }
   .kz-falta[data-pronta] {
     color: var(--kz-certo-texto);

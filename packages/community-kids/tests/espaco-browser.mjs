@@ -180,6 +180,20 @@ async function conferirMesaDoQuarto(page) {
       cabe: !baixo || (baixo.top >= palco.top && baixo.bottom <= palco.bottom + 1),
     }
   })
+  if (
+    page.viewportSize().width === 1440 &&
+    page.viewportSize().height === 917 &&
+    new URL(page.url()).searchParams.get('faixa') === 'construtor'
+  ) {
+    const paredes = page.locator('.kz-montar__em-cima .kz-abas button')
+    assert.deepEqual(
+      await paredes.evaluateAll((itens) =>
+        itens.map((i) => Math.round(i.getBoundingClientRect().y)),
+      ),
+      [183, 183, 183],
+      'altura de De pé, Cortadas e Baixas no Quarto',
+    )
+  }
   assert.ok(mesa.cabe, 'as ferramentas saíram da cena')
   if (mesa.cenaLivre !== null) assert.ok(mesa.cenaLivre > 0, 'as ferramentas se sobrepõem')
   if (mesa.faisca && mesa.largura >= 1216) {

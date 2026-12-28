@@ -1,5 +1,6 @@
 'use client'
 
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { desde } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
@@ -10,6 +11,7 @@ import { EstadoDoMapa } from '@/components/kids/bibliotecas/estado-do-mapa'
 import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
+import { documentoDoJogo } from '../bibliotecas/quadro/documento'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
@@ -30,19 +32,28 @@ const arquivos: Partial<Record<Nivel, string>> = {
   'inventor-basico': 'Rali-Lunar',
   'construtor-avancado': 'Feira-em-Cena',
 }
-export function MapaComputacao({
+type DadosDoMapa = DaBiblioteca & {
+  items: Item[]
+  subject: string
+  /** O mapa abre direto neste jogo (1, 2, 3…): o "Treinar" do simulado. */
+  jogo?: number | null
+}
+
+/** O HTML inicial já pode carregar o módulo. O jogo e a conexão só montam
+ * depois de o catálogo completo confirmar a edição. */
+export function MapaComputacao(props: DadosDoMapa | { espera: true }) {
+  if ('espera' in props) return <EsperaDaFaixa ferramenta="mapa" />
+  return <MapaComCatalogo {...props} />
+}
+
+function MapaComCatalogo({
   items,
   libraryId: library,
   subject,
   jogo = null,
   voltar,
   ...daBiblioteca
-}: DaBiblioteca & {
-  items: Item[]
-  subject: string
-  /** O mapa abre direto neste jogo (1, 2, 3…): o "Treinar" do simulado. */
-  jogo?: number | null
-}) {
+}: DadosDoMapa) {
   const nivel = mapaDeComputacao(items)
   const edicao = useEdicaoDoMapa(items)
   const active = useRef<{ id: number; port: MessagePort; partes: number[] } | null>(null)
@@ -91,11 +102,12 @@ export function MapaComputacao({
       ...items.map((i) => i.revisionId),
     ].join(':')
     const open = async (host: HTMLIFrameElement) => {
-      const [{ html, falas, pacote, material }, session] = await Promise.all([
+      const [montar, session] = await Promise.all([
         carregarTela(signal, nivel),
         conectar(library, items, signal),
       ])
       if (signal.aborted) return
+      const { html, falas, pacote, material } = montar(documentoDoJogo)
       let auto = true,
         slow = false,
         storage = true,

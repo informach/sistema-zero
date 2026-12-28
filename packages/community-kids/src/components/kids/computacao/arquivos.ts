@@ -47,3 +47,8 @@ export function arquivosDaTela(nivel: Nivel) {
     },
   }
 }
+
+/** O mar é lido só depois de chegar o desenho. O resto do jogo já baixa em paralelo. */
+export function marDaTela(nivel: Nivel) {
+  return nivel.includes('-') ? null : `/mapas/computacao-faisca-${nivel}.svg`
+}

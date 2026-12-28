@@ -1,0 +1,1268 @@
+---
+import { EMPRESA } from '../../content/legal'
+import { AVISO_LEGAL_KIDS } from '../../content/legal-kids'
+import { commercialLinks } from '../../server/commercial'
+import CommercialLayout from './CommercialLayout.astro'
+import css from './vivi.css?url'
+
+const links = commercialLinks(Astro.url, 'vivi')
+---
+
+<CommercialLayout
+  page="vivi"
+  title="Como ajudar seu filho autista a lidar com frustrações e evitar crises | Sistema Zero Família"
+  css={css}
+>
+  <div id="viviSale" lang="pt-BR">
+    <header>
+      <div class="box">
+        <a data-analytics-id="vivi-ver-index" href={links.index}>
+          <img
+            alt="Sistema Zero Família"
+            class="brand"
+            decoding="async"
+            src="/comercial/233e3fd112981a57.svg"
+          />
+        </a>
+        <nav id="vNav">
+          <a href="#aulas">Por dentro do curso</a>
+          <a href="#vivi">Com a Vivi</a>
+          <a href="#opcoes">Opções de acesso</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a class="login" data-analytics-id="vivi-entrar" href={links.entrar}>
+            Entrar
+          </a>
+        </nav>
+        <a class="buy mini" data-analytics-id="vivi-checkout" href={links.checkout}>
+          Curso · R$ 67{' '}
+          <svg
+            aria-hidden="true"
+            class="arr"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M3 12h17m-7-7 7 7-7 7"></path>
+          </svg>
+        </a>
+        <button aria-controls="vNav" aria-expanded="false" aria-label="Menu" id="vMenu">
+          <svg
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2.4"
+            viewBox="0 0 24 24"
+            width="23"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="topo">
+        <div class="box hero">
+          <div class="start">
+            <div class="ey">Curso para pais, responsáveis e cuidadores</div>
+            <h1>
+              Como ajudar seu filho autista a lidar com <em>frustrações e evitar crises?</em>
+            </h1>
+          </div>
+          <div class="heroArt">
+            <img
+              alt="Vivi e Helena acolhem Dedé, que está sentado no pufe com os braços sobre os joelhos."
+              data-enlarge=""
+              decoding="async"
+              role="button"
+              src="/comercial/eb50eae10652a681.svg"
+              tabindex="0"
+            />
+            <div class="credit">
+              <img alt="" decoding="async" src="/comercial/464eefffd39b3e75.webp" />
+              <div>
+                <b>Vivianne Lima</b>
+                <small>Psicóloga da Laopa</small>
+              </div>
+            </div>
+          </div>
+          <div class="pitch">
+            <p class="lead">
+              Você já explicou que a brincadeira acabou. Seu filho continua chorando. E agora?
+            </p>
+            <p>
+              Em cinco aulas curtas, a psicóloga Vivianne Lima mostra como perceber o que pode estar difícil
+              para seu filho, preparar mudanças na rotina e oferecer apoio antes, durante e depois de uma
+              crise.
+            </p>
+            <div class="row">
+              <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
+                Quero o curso por R$ 67{' '}
+                <svg
+                  aria-hidden="true"
+                  class="arr"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="secondary" href="#atividade">
+                Montar uma rotina visual
+              </a>
+              <b class="pay">Pagamento único · 6 meses de acesso · Sem renovação</b>
+            </div>
+            <div class="also">
+              O curso já está incluído na assinatura, junto com o Pinta para criar materiais.{' '}
+              <a href="#opcoes">Comparar curso e assinatura</a>
+            </div>
+          </div>
+        </div>
+        <svg aria-hidden="true" class="wave" preserveAspectRatio="none" viewBox="0 0 1440 54">
+          <path d="M0 8Q270 79 704 28T1440 32V54H0Z" fill="white"></path>
+        </svg>
+      </section>
+      <div class="box stats">
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect height="16" rx="4" width="20" x="2" y="4"></rect>
+            <path d="M10 9v6l5-3z"></path>
+          </svg>
+          5 aulas em vídeo
+        </span>
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 6v7l4 2"></path>
+          </svg>
+          Cerca de 25 min de vídeo
+        </span>
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 3q6-1 9 2 4-3 9-2v16q-5-1-9 2-3-3-9-2zM12 5v16"></path>
+          </svg>
+          Apostila para baixar
+        </span>
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="9" r="7"></circle>
+            <path d="M8 15l-2 7 6-3 6 3-2-7M9 9l2 2 4-4"></path>
+          </svg>
+          Certificado de conclusão
+        </span>
+      </div>
+      <section class="box pad grid story">
+        <div>
+          <div class="ey">Uma cena de casa</div>
+          <h2>Você sabia que o jantar estava quase pronto. E seu filho?</h2>
+          <p>
+            Falta uma curva para fechar a pista de carrinhos. Você chama para jantar. Seu filho aperta o
+            carrinho na mão e começa a chorar.
+          </p>
+          <p>
+            “Amanhã você brinca mais um pouco.” Você tenta consolar, mas ele cobre os ouvidos. A televisão
+            está ligada, tem gente conversando e, há um minuto, ele nem sabia que precisava parar.
+          </p>
+        </div>
+        <aside>
+          <img alt="" decoding="async" loading="lazy" src="/comercial/4bdf60093e32b89e.webp" />
+          <h3>“O que ficou difícil para o meu filho nessa situação?”</h3>
+          <p>
+            Pode ter sido o barulho, a surpresa de ter que parar ou a dificuldade de pedir mais um minuto. Às
+            vezes, mais de uma coisa pesa ao mesmo tempo.
+          </p>
+          <p>
+            <b>A Vivi ensina a procurar pistas para escolher por onde começar.</b>
+          </p>
+        </aside>
+      </section>
+      <section class="sky" id="atividade">
+        <div class="box pad grid">
+          <div>
+            <div class="ey">Experiência inspirada na aula 3</div>
+            <h2>Como mostrar que a hora do jantar está chegando?</h2>
+            <p>
+              Volte alguns minutos nessa história. A pista ainda está no chão e seu filho está brincando. Você
+              se aproxima com dois cartões.
+            </p>
+            <img
+              alt="Helena mostra a Dedé os cartões com o carrinho e o jantar."
+              class="demoArt"
+              data-enlarge=""
+              decoding="async"
+              loading="lazy"
+              role="button"
+              src="/comercial/2afe5a1e78386536.svg"
+              tabindex="0"
+            />
+          </div>
+          <div class="activity">
+            <h3>Monte uma rotina visual</h3>
+            <div aria-live="polite" id="task">
+              Escolha a atividade de agora. Para repetir a cena, toque em Brincar.
+            </div>
+            <div class="slots">
+              <div>
+                <b>Agora</b>
+                <div class="slot" data-slot="0">
+                  <span>?</span>
+                </div>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+              <div>
+                <b>Depois</b>
+                <div class="slot" data-slot="1">
+                  <span>?</span>
+                </div>
+              </div>
+            </div>
+            <div class="options">
+              <button data-play="0">
+                <svg aria-hidden="true" viewBox="0 0 100 100">
+                  <rect fill="#e0f2ff" height="92" rx="23" width="92" x="4" y="4"></rect>
+                  <path d="M10 63h80" stroke="#80bcea" stroke-width="4"></path>
+                  <path d="M13 63V51q0-7 9-7h5l9-16h22q5 0 8 7l6 9h6q10 0 10 12v7" fill="#ff9144"></path>
+                  <path d="M34 44l7-11h13v11m5 0V33l8 11" fill="#fff"></path>
+                  <path d="M13 63h76v-5H13Z" fill="#dd612c"></path>
+                  <path d="M82 53h3" stroke="#fff5b1" stroke-linecap="round" stroke-width="5"></path>
+                  <path d="M15 52h3" stroke="#ef6337" stroke-linecap="round" stroke-width="4"></path>
+                  <path d="M57 46v11M48 48h4" stroke="#c6572a" stroke-width="1.35"></path>
+                  <path d="M37 43h15V34" fill="#c5e8f5"></path>
+                  <circle cx="30" cy="64" fill="#042b72" r="10"></circle>
+                  <circle cx="72" cy="64" fill="#042b72" r="10"></circle>
+                  <path d="M30 64h.2m42 0h.2" stroke="white" stroke-linecap="round" stroke-width="7"></path>
+                </svg>
+                Brincar
+              </button>
+              <button data-play="1">
+                <svg aria-hidden="true" viewBox="0 0 100 100">
+                  <rect fill="#fff3c7" height="92" rx="23" width="92" x="4" y="4"></rect>
+                  <circle cx="50" cy="50" fill="#fff" r="35" stroke="#ebbe53" stroke-width="2"></circle>
+                  <circle cx="50" cy="50" fill="#f9e9ce" r="25"></circle>
+                  <path d="M33 40q-4-13 9-10 11-3 12 8 7 10-5 12-14 5-16-10" fill="#fff"></path>
+                  <path d="M37 61l20-6" stroke="#fd8846" stroke-linecap="round" stroke-width="12"></path>
+                  <g fill="#39aa6a">
+                    <circle cx="64" cy="44" r="7"></circle>
+                    <circle cx="64" cy="57" r="6"></circle>
+                    <circle cx="57" cy="49" r="6"></circle>
+                  </g>
+                  <g fill="#85c655">
+                    <circle cx="61" cy="42" r="4"></circle>
+                    <circle cx="54" cy="48" r="3"></circle>
+                    <circle cx="65" cy="55" r="4"></circle>
+                  </g>
+                  <path
+                    d="M38 59l3 3m4-5 3 3m3-5 3 3"
+                    stroke="#e3622a"
+                    stroke-linecap="round"
+                    stroke-width="2"
+                  ></path>
+                  <ellipse cx="41" cy="40" fill="#ffbe40" rx="7" ry="6"></ellipse>
+                </svg>
+                Jantar
+              </button>
+              <button data-play="2">
+                <svg aria-hidden="true" viewBox="0 0 100 100">
+                  <rect fill="#e1f8ee" height="92" rx="23" width="92" x="4" y="4"></rect>
+                  <path d="M13 26q20-5 37 6 16-11 37-6v54q-20-5-37 4-17-9-37-4Z" fill="#037f70"></path>
+                  <path
+                    d="M18 21q16-6 30 6v49q-12-11-30-5Zm64 0q-16-6-30 6v49q12-11 30-5Z"
+                    fill="#fff"
+                  ></path>
+                  <path
+                    d="M23 36h16m21 0h16M23 45h16m21 0h16M23 54h16m21 0h16"
+                    stroke="#51b8a5"
+                    stroke-linecap="round"
+                    stroke-width="3"
+                  ></path>
+                </svg>
+                Ler
+              </button>
+            </div>
+            <div aria-live="polite" class="response" hidden=""></div>
+            <button class="reset" disabled="">
+              ↻ Recomeçar
+            </button>
+          </div>
+          <div class="afterDemo">
+            <p>
+              Com o aviso, seu filho ganha tempo para se preparar. Com as figuras, ele pode conferir o que vem
+              depois. Você pode fazer os cartões com papel e lápis.
+            </p>
+            <p>
+              Na aula, a Vivi dá o exemplo de um aviso com cinco minutos de antecedência. Escolha um intervalo
+              e uma forma de avisar que façam sentido para seu filho.
+            </p>
+            <a class="more" href="#aulas">
+              Conhecer as cinco aulas{' '}
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="toFam" href="#familia">
+              Ver como criar cartões no Pinta com a assinatura ↓
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="box pad">
+        <div class="center">
+          <div class="ey">Antes, durante e depois</div>
+          <h2>E se, mesmo com o aviso, a crise acontecer?</h2>
+          <p>
+            Você pode ter preparado a mudança com todo o cuidado e, ainda assim, seu filho precisar de ajuda.
+            Veja como o apoio pode mudar ao longo da mesma noite.
+          </p>
+        </div>
+        <div class="moments">
+          <article>
+            <div class="timeIcon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect height="16" rx="3" width="18" x="3" y="5"></rect>
+                <path d="M7 2v5m10-5v5M3 10h18M8 15l3 3 5-5"></path>
+              </svg>
+              Antes
+            </div>
+            <h3>Uma forma de pedir ajuda</h3>
+            <p>
+              Uma peça da pista travou. Num momento tranquilo, vocês podem praticar como pedir ajuda com uma
+              palavra, um gesto ou uma figura que ele já use. Quando ele pedir, ajude a encaixar a peça.
+            </p>
+          </article>
+          <article>
+            <div class="timeIcon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 21S2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13Z"></path>
+              </svg>
+              Durante
+            </div>
+            <h3>“Eu estou aqui.”</h3>
+            <p>
+              Se o barulho estiver incomodando, desligar a televisão pode ajudar. A Vivi explica como cuidar
+              da segurança, diminuir os estímulos e usar poucas palavras enquanto seu filho se reorganiza.
+            </p>
+          </article>
+          <article>
+            <div class="timeIcon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 19l1-5 12-12 5 5-12 12-6 1ZM14 5l5 5m-7 11h10"></path>
+              </svg>
+              Depois
+            </div>
+            <h3>Uma conversa no tempo dele</h3>
+            <p>
+              Quando ele estiver pronto, você pode dizer “Eu vi que foi difícil parar de brincar”. Mais tarde,
+              registre o que aconteceu antes, o que ele fez e o que veio em seguida para conversar com a
+              equipe.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="pale" id="aulas">
+        <div class="box pad">
+          <div class="center">
+            <div class="ey">Por dentro do curso</div>
+            <h2>O que observar, o que fazer e o que pode esperar.</h2>
+            <p>Escolha uma aula para conhecer os assuntos e ler um trecho da fala da Vivi.</p>
+          </div>
+          <div class="study grid">
+            <div class="lessons">
+              <details open="">
+                <summary>
+                  <span class="num">1</span>
+                  <span>Crise não é desobediência, é comunicação</span>
+                </summary>
+                <p>
+                  Um olhar, um gesto ou uma tentativa de sair da sala podem comunicar uma dificuldade. A Vivi
+                  mostra como observar esses sinais mesmo quando faltam palavras.
+                </p>
+                <ol>
+                  <li>Boas-vindas</li>
+                  <li>O que ninguém te contou sobre a crise</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">2</span>
+                  <span>De onde vem a frustração</span>
+                </summary>
+                <p>
+                  Para parar de brincar, seu filho precisa entender o que vem depois e talvez pedir mais
+                  tempo. A Vivi explica como o barulho, a surpresa e a dificuldade de se comunicar podem se
+                  somar nesse momento.
+                </p>
+                <ol>
+                  <li>As quatro raízes da frustração</li>
+                  <li>Função ou julgamento?</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">3</span>
+                  <span>Antes da crise: de pais reativos a pais estrategistas</span>
+                </summary>
+                <p>
+                  Aprenda a antecipar uma mudança, a praticar pequenas esperas durante uma brincadeira e a
+                  encontrar com a equipe formas de ajudar seu filho a pedir o que precisa.
+                </p>
+                <ol>
+                  <li>Rotina visual e clareza do que vai acontecer</li>
+                  <li>Treino de pequenas frustrações</li>
+                  <li>Ensinar um jeito de pedir</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">4</span>
+                  <span>Durante a crise: a intervenção inteligente</span>
+                </summary>
+                <p>
+                  Por que tantas explicações podem sobrecarregar ainda mais? Conheça cuidados com o espaço e o
+                  tom de voz, e entenda por que vale deixar os combinados para depois.
+                </p>
+                <ol>
+                  <li>O ambiente e o seu tom</li>
+                  <li>O que não fazer no auge</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">5</span>
+                  <span>Depois da crise: onde a magia acontece</span>
+                </summary>
+                <p>
+                  Veja como acolher o sentimento, retomar um pedido de ajuda e registrar o que aconteceu. Com
+                  o tempo, essas observações podem revelar padrões para discutir com a família, a escola e a
+                  equipe.
+                </p>
+                <ol>
+                  <li>Acolher e ensinar para a próxima vez</li>
+                  <li>O gatilho, a consequência e os ajustes</li>
+                  <li>Hoje eu escuto melhor</li>
+                </ol>
+              </details>
+            </div>
+            <div class="scenePreview">
+              <div class="stage">
+                <div class="board">
+                  <div class="still">
+                    <strong>O que ficou difícil?</strong>
+                    <div class="picto">
+                      <img alt="" decoding="async" loading="lazy" src="/comercial/f3b5e875293144b4.webp" />
+                      <svg viewBox="0 0 100 100">
+                        <rect fill="#e0f2ff" height="92" rx="23" width="92" x="4" y="4"></rect>
+                        <path d="M10 63h80" stroke="#80bcea" stroke-width="4"></path>
+                        <path
+                          d="M13 63V51q0-7 9-7h5l9-16h22q5 0 8 7l6 9h6q10 0 10 12v7"
+                          fill="#ff9144"
+                        ></path>
+                        <path d="M34 44l7-11h13v11m5 0V33l8 11" fill="#fff"></path>
+                        <path d="M13 63h76v-5H13Z" fill="#dd612c"></path>
+                        <path d="M82 53h3" stroke="#fff5b1" stroke-linecap="round" stroke-width="5"></path>
+                        <path d="M15 52h3" stroke="#ef6337" stroke-linecap="round" stroke-width="4"></path>
+                        <path d="M57 46v11M48 48h4" stroke="#c6572a" stroke-width="1.35"></path>
+                        <path d="M37 43h15V34" fill="#c5e8f5"></path>
+                        <circle cx="30" cy="64" fill="#042b72" r="10"></circle>
+                        <circle cx="72" cy="64" fill="#042b72" r="10"></circle>
+                        <path
+                          d="M30 64h.2m42 0h.2"
+                          stroke="white"
+                          stroke-linecap="round"
+                          stroke-width="7"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>O som da televisão</strong>
+                    <div class="picto">
+                      <svg viewBox="0 0 100 100">
+                        <rect fill="#163867" height="49" rx="6" width="68" x="5" y="24"></rect>
+                        <rect fill="#78cdff" height="39" rx="3" width="58" x="10" y="29"></rect>
+                        <path d="M33 38v21l17-10z" fill="white"></path>
+                        <path
+                          d="M39 72v8M24 81h30"
+                          stroke="#163867"
+                          stroke-linecap="round"
+                          stroke-width="5"
+                        ></path>
+                        <path
+                          d="M80 39q9 9 0 19m8-26q15 15 0 33"
+                          fill="none"
+                          stroke="#f7943b"
+                          stroke-linecap="round"
+                          stroke-width="5"
+                        ></path>
+                      </svg>
+                      <img alt="" decoding="async" loading="lazy" src="/comercial/4bdf60093e32b89e.webp" />
+                    </div>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Agora e depois</strong>
+                    <div class="picto">
+                      <svg viewBox="0 0 100 100">
+                        <rect fill="#e0f2ff" height="92" rx="23" width="92" x="4" y="4"></rect>
+                        <path d="M10 63h80" stroke="#80bcea" stroke-width="4"></path>
+                        <path
+                          d="M13 63V51q0-7 9-7h5l9-16h22q5 0 8 7l6 9h6q10 0 10 12v7"
+                          fill="#ff9144"
+                        ></path>
+                        <path d="M34 44l7-11h13v11m5 0V33l8 11" fill="#fff"></path>
+                        <path d="M13 63h76v-5H13Z" fill="#dd612c"></path>
+                        <path d="M82 53h3" stroke="#fff5b1" stroke-linecap="round" stroke-width="5"></path>
+                        <path d="M15 52h3" stroke="#ef6337" stroke-linecap="round" stroke-width="4"></path>
+                        <path d="M57 46v11M48 48h4" stroke="#c6572a" stroke-width="1.35"></path>
+                        <path d="M37 43h15V34" fill="#c5e8f5"></path>
+                        <circle cx="30" cy="64" fill="#042b72" r="10"></circle>
+                        <circle cx="72" cy="64" fill="#042b72" r="10"></circle>
+                        <path
+                          d="M30 64h.2m42 0h.2"
+                          stroke="white"
+                          stroke-linecap="round"
+                          stroke-width="7"
+                        ></path>
+                      </svg>
+                      <svg
+                        aria-hidden="true"
+                        class="arr"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2.5"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                      </svg>
+                      <svg viewBox="0 0 100 100">
+                        <rect fill="#fff3c7" height="92" rx="23" width="92" x="4" y="4"></rect>
+                        <circle cx="50" cy="50" fill="#fff" r="35" stroke="#ebbe53" stroke-width="2"></circle>
+                        <circle cx="50" cy="50" fill="#f9e9ce" r="25"></circle>
+                        <path d="M33 40q-4-13 9-10 11-3 12 8 7 10-5 12-14 5-16-10" fill="#fff"></path>
+                        <path
+                          d="M37 61l20-6"
+                          stroke="#fd8846"
+                          stroke-linecap="round"
+                          stroke-width="12"
+                        ></path>
+                        <g fill="#39aa6a">
+                          <circle cx="64" cy="44" r="7"></circle>
+                          <circle cx="64" cy="57" r="6"></circle>
+                          <circle cx="57" cy="49" r="6"></circle>
+                        </g>
+                        <g fill="#85c655">
+                          <circle cx="61" cy="42" r="4"></circle>
+                          <circle cx="54" cy="48" r="3"></circle>
+                          <circle cx="65" cy="55" r="4"></circle>
+                        </g>
+                        <path
+                          d="M38 59l3 3m4-5 3 3m3-5 3 3"
+                          stroke="#e3622a"
+                          stroke-linecap="round"
+                          stroke-width="2"
+                        ></path>
+                        <ellipse cx="41" cy="40" fill="#ffbe40" rx="7" ry="6"></ellipse>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Poucas palavras</strong>
+                    <div class="bubble">Eu estou aqui.</div>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Depois da brincadeira</strong>
+                    <img
+                      alt="Helena e Dedé com o carrinho depois da brincadeira"
+                      decoding="async"
+                      loading="lazy"
+                      src="/comercial/1ba0aa49b706875c.webp"
+                    />
+                  </div>
+                </div>
+                <img
+                  alt="Vivi em ilustração flat 2D"
+                  class="flat"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/ed367243be1ee76a.svg"
+                />
+                <span>Vivi · Sistema Zero Família</span>
+              </div>
+              <div aria-live="polite" class="excerpt">
+                <div>
+                  <small>Trecho do roteiro · Aula 1</small>
+                  <blockquote>“O que ficou tão difícil para ele naquele momento?”</blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 2</small>
+                  <blockquote>
+                    “A criança pode estar incomodada com o barulho, ter sido pega de surpresa e ainda não
+                    conseguir pedir ajuda.”
+                  </blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 3</small>
+                  <blockquote>“Faltam cinco minutos para parar de brincar e jantar.”</blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 4</small>
+                  <blockquote>“O seu tom de voz também faz parte desse ambiente.”</blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 5</small>
+                  <blockquote>
+                    “Eu vi que foi difícil parar de brincar para jantar. Você queria continuar, né?”
+                  </blockquote>
+                </div>
+              </div>
+              <div class="sceneNav">
+                <button aria-label="Cena anterior" data-slide="-1">
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </button>
+                <span>1 / 5</span>
+                <button aria-label="Próxima cena" data-slide="1">
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="box grid schoolRow">
+            <div>
+              <h3>Uma aula agora. As outras, no seu ritmo.</h3>
+              <p>
+                São 12 partes em vídeo. Entre no Família com o e-mail da compra e abra Aprender. Você pode
+                retomar de onde parou pelo celular ou computador e rever as aulas durante o acesso.
+              </p>
+            </div>
+            <div class="gallery school">
+              <div aria-label="Uma aula agora. As outras, no seu ritmo." class="switch" role="group">
+                <button aria-pressed="true" data-tab="0">
+                  Curso
+                </button>
+                <button aria-pressed="false" data-tab="1">
+                  Apostila
+                </button>
+                <button aria-pressed="false" data-tab="2">
+                  Certificado
+                </button>
+              </div>
+              <div class="pane">
+                <button aria-label="Ampliar imagem · Suas aulas no Família" class="shot" data-zoom="">
+                  <img
+                    alt="Suas aulas no Família"
+                    decoding="async"
+                    loading="lazy"
+                    src="/comercial/86c2547a16e5bc43.webp"
+                  />
+                  <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7"></circle>
+                      <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                    </svg>{' '}
+                    Ampliar imagem
+                  </span>
+                </button>
+                <div class="cap">
+                  <small>Área Aprender do Família · Exemplo de progresso no curso da Vivi.</small>
+                </div>
+              </div>
+              <div class="pane" hidden="">
+                <button aria-label="Ampliar imagem · Para consultar depois" class="shot" data-zoom="">
+                  <img
+                    alt="Para consultar depois"
+                    decoding="async"
+                    loading="lazy"
+                    src="/comercial/4d67b5a160619526.webp"
+                  />
+                  <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7"></circle>
+                      <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                    </svg>{' '}
+                    Ampliar imagem
+                  </span>
+                </button>
+                <div class="cap">
+                  <small>
+                    A apostila fica disponível para baixar na primeira aula. Você pode consultá-la ao planejar
+                    uma mudança ou conversar com a equipe. Prévia da capa.
+                  </small>
+                </div>
+              </div>
+              <div class="pane" hidden="">
+                <button aria-label="Ampliar imagem · Seu registro de conclusão" class="shot" data-zoom="">
+                  <img
+                    alt="Seu registro de conclusão"
+                    decoding="async"
+                    loading="lazy"
+                    src="/comercial/6539de7c7cc88e11.webp"
+                  />
+                  <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7"></circle>
+                      <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                    </svg>{' '}
+                    Ampliar imagem
+                  </span>
+                </button>
+                <div class="cap">
+                  <small>
+                    Você pode emitir o certificado na última parte da quinta aula. Na edição atual, são cerca
+                    de 25 minutos de vídeo e 1 hora de carga horária certificada. Modelo ilustrativo.
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="center bottom">
+            <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
+              Quero o curso por R$ 67{' '}
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <span class="pay">Pagamento único · 6 meses de acesso · Sem renovação</span>
+          </div>
+        </div>
+      </section>
+      <section class="box pad grid author" id="vivi">
+        <div class="photo">
+          <img alt="Vivianne Lima" decoding="async" loading="lazy" src="/comercial/464eefffd39b3e75.webp" />
+          <div>
+            Vivianne Lima, a Vivi<small>Psicóloga infantil e neuropsicóloga · CRP-04/19096</small>
+          </div>
+        </div>
+        <div>
+          <div class="ey">Com quem você vai aprender</div>
+          <h2>“O choro, sozinho, não conta a história toda.”</h2>
+          <small>Trecho da aula 1 · Parte 2</small>
+          <p>
+            A Vivi ensina a observar o que acontece ao redor da criança. Se seu filho tenta sair da sala
+            quando o volume da televisão aumenta, por exemplo, o som é uma pista que vale investigar. Esse
+            olhar faz parte da Análise do Comportamento Aplicada (ABA), que orienta as aulas.
+          </p>
+          <p class="note">
+            O curso é educativo. Nenhuma estratégia garante que todas as crises serão evitadas. A equipe que
+            acompanha seu filho pode ajudar a adaptar cada recurso à realidade dele.
+          </p>
+        </div>
+      </section>
+      <section class="mint" id="familia">
+        <div class="box pad grid">
+          <div>
+            <div class="ey">Sistema Zero Família</div>
+            <h2>A rotina muda. Os cartões podem mudar junto.</h2>
+            <p>
+              Hoje, os cartões mostram a passagem da brincadeira para o jantar. E no primeiro dia de uma
+              rotina nova? No Família, você pode desenhar outra sequência, experimentar em casa e adaptá-la ao
+              que seu filho reconhece.
+            </p>
+            <p>
+              <b>
+                A assinatura inclui os cursos da Vivi e da Helena, as ferramentas de criação e a comunidade.
+                Você pode usar tudo isso na sua conta, mesmo sem cadastrar um filho no Kids.
+              </b>
+            </p>
+            <div class="subActions">
+              <a class="buy green" href="#assinatura">
+                Ver planos da assinatura
+              </a>
+              <a class="more" data-analytics-id="vivi-ver-familia" href={links.familia}>
+                Conhecer o Sistema Zero Família{' '}
+                <svg
+                  aria-hidden="true"
+                  class="arr"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="gallery tools">
+            <div aria-label="Exemplos de uso da assinatura" class="switch" role="group">
+              <button aria-pressed="true" data-tab="0">
+                Criar
+              </button>
+              <button aria-pressed="false" data-tab="1">
+                Aprender
+              </button>
+              <button aria-pressed="false" data-tab="2">
+                Comunidade
+              </button>
+            </div>
+            <div class="pane">
+              <button
+                aria-label="Ampliar imagem · E se os cartões tivessem a cara da sua casa?"
+                class="shot"
+                data-zoom=""
+              >
+                <img
+                  alt="E se os cartões tivessem a cara da sua casa?"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/445218028f49015a.webp"
+                />
+                <span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                  </svg>{' '}
+                  Ampliar imagem
+                </span>
+              </button>
+              <div class="cap">
+                <h3>E se os cartões tivessem a cara da sua casa?</h3>
+                <p>
+                  No Pinta, você pode desenhar o carrinho preferido do seu filho e o prato que ele reconhece.
+                  Quando a rotina mudar, vocês podem escolher outras figuras juntos.
+                </p>
+                <small>Pinta · Projeto de exemplo criado para esta página.</small>
+              </div>
+            </div>
+            <div class="pane" hidden="">
+              <button
+                aria-label="Ampliar imagem · E quando o assunto é o tempo de tela?"
+                class="shot"
+                data-zoom=""
+              >
+                <img
+                  alt="E quando o assunto é o tempo de tela?"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/10695af776831d5f.webp"
+                />
+                <span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                  </svg>{' '}
+                  Ampliar imagem
+                </span>
+              </button>
+              <div class="cap">
+                <h3>E quando o assunto é o tempo de tela?</h3>
+                <p>
+                  Em Transformando o vilão em aliado, a Helena mostra como aproveitar o interesse do seu filho
+                  pelos jogos para criar uma fase juntos, sem aumentar o tempo de tela. Os dois cursos fazem
+                  parte da assinatura.
+                </p>
+                <small>Aprender · Catálogo com dados de demonstração.</small>
+                <a class="more" data-analytics-id="vivi-ver-helena" href={links.helena}>
+                  Conhecer o curso da Helena{' '}
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="pane" hidden="">
+              <button
+                aria-label="Ampliar imagem · Como outras famílias preparam essa mudança?"
+                class="shot"
+                data-zoom=""
+              >
+                <img
+                  alt="Como outras famílias preparam essa mudança?"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/033ca2e2ba72beed.webp"
+                />
+                <span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                  </svg>{' '}
+                  Ampliar imagem
+                </span>
+              </button>
+              <div class="cap">
+                <h3>Como outras famílias preparam essa mudança?</h3>
+                <p>
+                  “O que vocês combinam antes de desligar a tela?” Na comunidade, você pode fazer perguntas,
+                  ouvir experiências e compartilhar ideias sem expor detalhes da vida do seu filho.
+                </p>
+                <small>Comunidade · Conversa de demonstração.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="box grid pad" id="kids">
+        <div class="kidsArt">
+          <img alt="Dedé e Debinha" decoding="async" loading="lazy" src="/comercial/88916e16ff00e9a6.webp" />
+        </div>
+        <div>
+          <div class="ey">Kids incluído na assinatura</div>
+          <h2>Se um dia seu filho quiser participar, o Kids já está incluído.</h2>
+          <p>
+            Dos 5 aos 24 anos, a linguagem e os desafios mudam com a idade. Ao criar um jogo, seu filho decide
+            quando o personagem deve pular, testa a ideia e ajusta a regra. É uma forma de exercitar atenção,
+            planejamento e flexibilidade de pensamento.
+          </p>
+          <p>Você decide quando criar o perfil dele e acompanha as descobertas pelo Família.</p>
+          <a class="more" data-analytics-id="vivi-ver-kids" href={links.kids}>
+            Conhecer o Sistema Zero Kids{' '}
+            <svg
+              aria-hidden="true"
+              class="arr"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M3 12h17m-7-7 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+      <section class="sky" id="opcoes">
+        <div class="box pad">
+          <div class="center">
+            <div class="ey">Opções de acesso</div>
+            <h2>O curso da Vivi ou a assinatura do Sistema Zero?</h2>
+            <p>
+              O curso é completo nas duas opções. Se você quer as orientações da Vivi, o avulso atende. Se
+              também quer criar materiais para cada nova fase e trocar experiências com outras famílias,
+              escolha a assinatura.
+            </p>
+          </div>
+          <div class="offers">
+            <article>
+              <div class="ey">Curso avulso</div>
+              <h3>Quero fazer o curso da Vivi</h3>
+              <p class="money">R$ 67</p>
+              <p class="renew">Pagamento único, sem renovação automática.</p>
+              <ul>
+                <li>Curso completo por 6 meses a partir da liberação.</li>
+                <li>5 aulas em 12 partes, para assistir e rever no seu ritmo.</li>
+                <li>Apostila para baixar e certificado de conclusão.</li>
+              </ul>
+              <img
+                alt=""
+                class="orderArt"
+                decoding="async"
+                loading="lazy"
+                src="/comercial/eb50eae10652a681.svg"
+              />
+              <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
+                Comprar o curso por R$ 67{' '}
+                <svg
+                  aria-hidden="true"
+                  class="arr"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+            </article>
+            <article id="assinatura">
+              <div class="ey">Assinatura do Sistema Zero</div>
+              <h3>Quero acesso à plataforma completa</h3>
+              <div aria-label="Período da assinatura" class="switch" role="group">
+                <button aria-pressed="true" data-plan="0">
+                  Mensal
+                </button>
+                <button aria-pressed="false" data-plan="1">
+                  Anual
+                </button>
+              </div>
+              <div data-period="0">
+                <p class="money">
+                  R$ 297 <small>por mês, por família</small>
+                </p>
+                <p class="renew">
+                  No cartão, com renovação automática mensal. Você pode cancelar a renovação quando quiser.
+                </p>
+              </div>
+              <div data-period="1" hidden="">
+                <p class="money">
+                  R$ 3.190 <small>por 12 meses, por família</small>
+                </p>
+                <p class="renew">
+                  Equivale a R$ 265,83 por mês. Economize R$ 374 em relação a 12 mensalidades. Pague com Pix
+                  ou cartão. No fim do período, você decide se quer renovar.
+                </p>
+              </div>
+              <ul>
+                <li>
+                  Os cursos da Vivi e da Helena, com apostilas e certificados, enquanto a assinatura estiver
+                  ativa.
+                </li>
+                <li>
+                  Pinta para criar cartões, Pensa para planejar, Molda e Estúdio para outros projetos.
+                  Comunidade para conversar com outras famílias.
+                </li>
+                <li>
+                  Kids dos 5 aos 24 anos, com todos os cursos e acompanhamento pelo Família. Você decide
+                  quando ativar.
+                </li>
+                <li>Até dois responsáveis e dois alunos incluídos, cada um com seu acesso.</li>
+              </ul>
+              <div data-period="0">
+                <a class="buy green" data-analytics-id="vivi-mensal" href={links.mensal}>
+                  Assinar por R$ 297 ao mês{' '}
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+              <div data-period="1" hidden="">
+                <a class="buy green" data-analytics-id="vivi-anual" href={links.anual}>
+                  Assinar por R$ 3.190 ao ano{' '}
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="center info">
+            <b>Você tem 7 dias para pedir o reembolso em qualquer opção.</b>
+            <p>
+              Já tem acesso?{' '}
+              <a class="textLink login" data-analytics-id="vivi-entrar" href={links.entrar}>
+                Entrar no Família
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="box grid pad faq" id="duvidas">
+        <div>
+          <div class="ey">Dúvidas frequentes</div>
+          <h2>Antes de começar</h2>
+          <img alt="" decoding="async" loading="lazy" src="/comercial/8efb75cb60287390.webp" />
+        </div>
+        <div>
+          <details>
+            <summary>Preciso ser mãe ou pai para fazer o curso?</summary>
+            <p>
+              As aulas foram pensadas para pais, responsáveis e cuidadores de crianças autistas. Qualquer
+              adulto interessado pode comprar e estudar, sem cadastrar uma criança.
+            </p>
+          </details>
+          <details>
+            <summary>Meu filho se comunica sem usar a fala. O curso pode me ajudar?</summary>
+            <p>
+              A Vivi mostra como um pedido de ajuda pode ser feito com gestos, figuras ou sinais. A equipe que
+              acompanha seu filho pode orientar a escolha e o uso de cada recurso.
+            </p>
+          </details>
+          <details>
+            <summary>É possível evitar todas as crises?</summary>
+            <p>
+              Nenhuma estratégia garante isso. O curso ajuda você a identificar situações que podem ser
+              difíceis, preparar apoios e saber o que priorizar se uma crise acontecer. Ele não substitui
+              avaliação, tratamento ou acompanhamento individual.
+            </p>
+          </details>
+          <details>
+            <summary>Preciso fazer provas ou entregar atividades?</summary>
+            <p>
+              Não. Você assiste às aulas gravadas no seu ritmo. Pode baixar a apostila na primeira aula e
+              emitir o certificado na última. A experiência dos cartões é uma demonstração desta página.
+            </p>
+          </details>
+          <details>
+            <summary>Preciso da assinatura para aplicar o que aprendi?</summary>
+            <p>
+              Não. O curso avulso é completo e você pode montar os cartões em papel. A assinatura inclui o
+              Pinta, outras ferramentas de criação, a comunidade e o Kids.
+            </p>
+          </details>
+          <details>
+            <summary>Posso comprar outro curso sem assinar?</summary>
+            <p>
+              Sim. Cada curso avulso do Família tem um pagamento único e seis meses de acesso a partir da sua
+              liberação. A compra de um curso não inicia uma assinatura.
+            </p>
+          </details>
+          <details>
+            <summary>Posso assinar só para estudar no Família?</summary>
+            <p>
+              Sim. Você pode fazer todos os cursos, criar projetos e participar da comunidade sem cadastrar um
+              aluno. O acesso ao Kids fica disponível durante a assinatura.
+            </p>
+          </details>
+          <details>
+            <summary>Já tenho uma conta ou assinatura. O que faço?</summary>
+            <p>
+              Entre com o mesmo e-mail e procure o curso em Aprender, no Família. Se você tem uma assinatura
+              ativa ou já tem acesso ao curso, pode começar sem comprar de novo.
+            </p>
+          </details>
+          <details>
+            <summary>E se eu mudar de ideia?</summary>
+            <p>
+              Você pode solicitar o reembolso em até 7 dias após a compra. Consulte os termos de uso para
+              conferir as condições.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="final">
+        <div class="box pad center">
+          <div class="ey">Para começar</div>
+          <h2>Pense em uma mudança de rotina que costuma ser difícil na sua casa.</h2>
+          <p>
+            Leve essa cena para a primeira aula. Com a Vivi, você vai olhar para o que vem antes do choro e
+            escolher um primeiro apoio para experimentar com seu filho.
+          </p>
+          <div class="row">
+            <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
+              Quero começar por R$ 67{' '}
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#opcoes">Comparar com a assinatura</a>
+          </div>
+          <span class="pay">Pagamento único · 6 meses de acesso · Sem renovação</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="box">
+        <div class="frow">
+          <img
+            alt="Sistema Zero Família"
+            class="brand"
+            decoding="async"
+            loading="lazy"
+            src="/comercial/b988763da2026004.svg"
+          />
+          <div>
+            <a class="login" data-analytics-id="vivi-entrar" href={links.entrar}>
+              Entrar
+            </a>
+            <a href="/privacidade">Política de Privacidade</a>
+            <a href="/termos">Termos de Uso</a>
+            <a href="#topo">Voltar ao topo</a>
+          </div>
+        </div>
+        <p>
+          {AVISO_LEGAL_KIDS}
+        </p>
+        <p>
+          © {new Date().getFullYear()} {EMPRESA.razaoSocial} · CNPJ {EMPRESA.cnpj} · Todos os direitos
+          reservados.
+        </p>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dlgName" id="vPop">
+      <button aria-label="Fechar" class="cross">
+        ×
+      </button>
+      <div class="body"></div>
+    </dialog>
+  </div>
+</CommercialLayout>
+<script>
+  import './vivi.js'
+</script>
