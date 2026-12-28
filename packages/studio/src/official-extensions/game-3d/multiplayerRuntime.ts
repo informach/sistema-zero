@@ -63,3 +63,14 @@ export function gameThreeDMultiplayerRuntimeFor(individual: string): string | nu
       return gameThreeDMultiplayerRuntimeForVariant(variant)
   return null
 }
+
+/**
+ * A mesma troca, só para as variantes SEM o cenário do Molda: a do projeto de Código (Pro), cujo
+ * executor ainda não leva o módulo das cenas (MP-44; a tabela das cópias do Pro não muda).
+ */
+export function gameThreeDMultiplayerRuntimeWithoutSceneFor(individual: string): string | null {
+  for (const variant of GAME_3D_MULTIPLAYER_VARIANTS.slice(0, 2))
+    if (gameThreeDRuntimeForVariant(variant) === individual)
+      return gameThreeDMultiplayerRuntimeForVariant(variant)
+  return null
+}

@@ -7,7 +7,7 @@
  * 1. O motor real (`createKitWindow`) com uma ponte sobre a água num chão com morros: a pessoa
  *    entra pela ponta e atravessa a ponte (tecla W); a cada quadro, a altura dela é a do tabuleiro
  *    (`heightAtDrive`). Primeiro se confere que a conta de `multiplayerBridge.ts` é a do motor
- *    nesses pontos (a menos de 1 µm).
+ *    nesses pontos (a menos de 1 mm: as pontas saem do chão da foto, ao milímetro).
  * 2. As sondas do kernel (esferas de 3 cm) soltas nesses pontos, com o mapa compilado da foto
  *    (chão em placas e a malha da ponte): do tick 4 ao 8 o centro de cada uma é comparado com o
  *    tabuleiro mais o raio na normal do declive.
@@ -228,7 +228,9 @@ describe('a ponte do Mundo 3D no kernel (MP-38, 1 cm)', () => {
         formula,
         Math.abs(point.y - world3dBridgeDeckHeight(deck, point.x, point.z)!),
       )
-    expect(formula).toBeLessThan(1e-6)
+    // As pontas saem do chão da foto (ao milímetro): a conta fica a menos de 1 mm do motor.
+    console.log(JSON.stringify({ contaDaPonteContraOMotorM: Number(formula.toFixed(6)) }))
+    expect(formula).toBeLessThan(0.001)
     // O mais alto do arco, acima da água.
     expect(Math.max(...onDeck.map((point) => point.y))).toBeGreaterThan(photo.waterLevel! + 1)
 
