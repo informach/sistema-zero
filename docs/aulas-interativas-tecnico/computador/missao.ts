@@ -187,10 +187,11 @@ export function contasDe(c: SimConfig, feito: Record<string, string>): Contas {
   }
 }
 
+/** O primeiro número do texto, com o ponto do milhar e a vírgula dos centavos: "R$ 1.000", "665,50". */
 const numeroDe = (texto = '') => {
-  const achou = /\d+(?:,\d+)?/.exec(texto)
+  const achou = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/.exec(texto)
   if (!achou) throw Error(`Sem número em "${texto}".`)
-  return Number(achou[0].replace(',', '.'))
+  return Number(achou[0].replaceAll('.', '').replace(',', '.'))
 }
 
 const dois = (acao: string): [string, string] => {

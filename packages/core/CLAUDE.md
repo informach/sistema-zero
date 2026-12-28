@@ -3342,7 +3342,7 @@ sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [c
 - Limites: 240 ações, 7400 caracteres no registro, 36 arquivos.
 - **O conteúdo** não se escreve em JSON: as missões ficam em `docs/aulas-interativas/<faixa>/simuladores/missoes/*.ts`, e
   `docs/aulas-interativas-tecnico/computador/README.md` ensina a escrever, gerar e conferir. O título do manifesto é
-  `Laboratório <1 a 3> · <nome>` (interno; a lista vem do Members em ordem alfabética, e o número põe as paradas
+  `Laboratório <1 a 3> · <nome>` (interno; a lista vem do Members na ordem dos ids, e o número põe as paradas
   na ordem da ilha); quem aprende lê só o nome (`activityLearnerTitle`).
 - **Só para ler** (`soParaLer`): onde a missão pede para escrever em partes (`write.lines`), abrir outro texto não
   ocupa a folha; o Texto mostra o arquivo em cima dela. Na regra, `nao` vale quando a chave não existe

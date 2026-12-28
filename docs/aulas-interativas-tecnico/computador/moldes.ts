@@ -409,7 +409,7 @@ export const testar = (m: Historia & Malha & { formatos: Formato[] }): Missao =>
               : `Monte ${m.oque} de ${a} por ${b} e guarde na lista.`,
             i
               ? 'Mude os dois lados antes de guardar.'
-              : 'Acerte a largura e a altura. Depois, toque em Guardar na lista.',
+              : 'Acerte a largura e a altura. Depois, toque em Guardar este teste.',
             chaves.slice(0, i + 1).join(' + '),
           ] as Passo,
       ),
@@ -850,9 +850,7 @@ export const edicoes = (
         [
           `Ler ${minuscula(nome)}`,
           'Jornal',
-          i
-            ? `Agora leia a edição ${minuscula(nome)} e veja o que mudou.`
-            : `Abra a edição ${minuscula(nome)} e leia os números.`,
+          i ? `Agora toque em ${nome} e veja o que mudou.` : `Toque em ${nome} e leia os números.`,
           'Os números estão na manchete e no texto.',
           m.edicoes
             .slice(0, i + 1)
@@ -864,9 +862,7 @@ export const edicoes = (
   ],
   faz: m.edicoes.map((_, i) => `linha ${i}`),
   confere: [
-    ...m.edicoes.map(
-      ([nome], i) => [`linha:${i}`, 'sim', `Falta ler a edição ${minuscula(nome)}.`] as Regra,
-    ),
+    ...m.edicoes.map(([nome], i) => [`linha:${i}`, 'sim', `Falta tocar em ${nome}.`] as Regra),
     ['linha', String(m.edicoes.length - 1), 'Deixe aberta a edição mais recente.'],
   ],
   perguntas: m.perguntas,

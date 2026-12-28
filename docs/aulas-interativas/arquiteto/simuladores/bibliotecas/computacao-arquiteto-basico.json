@@ -1,0 +1,2119 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-arquiteto-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-arquiteto-basico",
+    "title": "Computação · Arquiteto · Básico",
+    "description": "Festival em Código para 13 e 14 anos. Programe reservas, teste regras, proteja os dados da turma e negocie horários.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Festival em Código",
+      "invitation": "Faça a fila andar, trate um alerta inesperado e decida para que serve cada dado.",
+      "label": "Computação · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "aq.lab.0.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · O cartaz em versões",
+        "description": "Projeto e imagem, permissões, tamanho de anexo, espaço na Nuvem, links e direito de uso.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Entregar o arquivo certo, para a pessoa certa, sem expor dados nem perder trabalho.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A entrega para a gráfica\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O programa certo na pasta\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A pasta da imprensa\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Vejam juntos o espaço livre na nuvem da família. O que está repetido e pode sair?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A entrega para a gráfica. A gráfica precisa do cartaz pronto. Separe a imagem final do projeto que ainda pode mudar. → O projeto serve para continuar mudando. A imagem serve para entregar.",
+          "Rodada 2: O programa certo na pasta. O horário mudou, e a pasta Para a gráfica está com o programa antigo. Troque pelo novo, que está na Nuvem. → Quem recebe a pasta precisa achar uma versão só. O programa das 18 horas ainda está na Lixeira, por garantia.",
+          "Rodada 3: A pasta da imprensa. O jornal pediu material do festival. Crie a pasta Imprensa e leve para ela só o que pode ser publicado. → Foto e nota saem na pasta Imprensa. Telefone e endereço são dados pessoais: só saem com o aceite de quem é dono deles."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A entrega para a gráfica",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A gráfica precisa do cartaz pronto. Separe a imagem final do projeto que ainda pode mudar.",
+                    "hints": [
+                      "O projeto abre no Desenho e muda. A imagem mostra o resultado e serve para imprimir."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-0",
+                      "band": "arquiteto",
+                      "title": "A entrega para a gráfica",
+                      "goal": "A gráfica precisa do cartaz pronto. Separe a imagem final do projeto que ainda pode mudar.",
+                      "help": "O projeto abre no Desenho e muda. A imagem mostra o resultado e serve para imprimir.",
+                      "apps": ["Arquivos", "Desenho", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "bandas",
+                          "name": "Bandas",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "info": {
+                            "when": "segunda, 14:20"
+                          }
+                        },
+                        {
+                          "id": "projeto",
+                          "name": "Cartaz do festival",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "projeto",
+                          "art": "cartaz",
+                          "info": {
+                            "size": "8 MB",
+                            "when": "hoje, 9:40",
+                            "who": "Equipe de arte",
+                            "status": "Dá para editar"
+                          }
+                        },
+                        {
+                          "id": "imagem",
+                          "name": "Cartaz final",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "cartaz",
+                          "info": {
+                            "size": "3 MB",
+                            "when": "hoje, 9:52",
+                            "who": "Equipe de arte",
+                            "status": "Para imprimir"
+                          }
+                        },
+                        {
+                          "id": "grafica",
+                          "name": "Para a gráfica",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "info": {
+                            "when": "ontem, 17:10"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Se a data do show mudar, qual arquivo a equipe abre para corrigir?",
+                          "choices": ["O projeto", "A imagem final", "Qualquer um dos dois"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o projeto",
+                          "app": "Arquivos",
+                          "say": "Em Arquivos, escolha cada cartaz e leia os detalhes. Abra o que é o projeto.",
+                          "tip": "Os detalhes dizem o tipo do arquivo e a situação dele.",
+                          "done": [
+                            {
+                              "key": "abriu:projeto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Copiar a imagem",
+                          "app": "Arquivos",
+                          "say": "Agora copie a imagem final. O projeto fica com a equipe.",
+                          "tip": "A imagem é a que está pronta para imprimir.",
+                          "done": [
+                            {
+                              "key": "pegou:imagem"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Colar em Para a gráfica",
+                          "app": "Arquivos",
+                          "say": "Abra a pasta Para a gráfica e cole.",
+                          "tip": "Se você copiou, a imagem também continua em Este PC.",
+                          "done": [
+                            {
+                              "key": "em:imagem:grafica"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir a pasta",
+                          "say": "A entrega está separada. Responda embaixo.",
+                          "tip": "Qual dos dois arquivos ainda dá para editar?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-0",
+                      "rules": [
+                        {
+                          "key": "abriu:projeto",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o projeto. É o cartaz que dá para editar."
+                        },
+                        {
+                          "key": "em:imagem:grafica",
+                          "accept": ["sim"],
+                          "hint": "A pasta Para a gráfica ainda não tem a imagem final."
+                        },
+                        {
+                          "key": "em:projeto:grafica",
+                          "accept": ["nao"],
+                          "hint": "O projeto foi junto. A gráfica só precisa do que está pronto. Volte a ação."
+                        },
+                        {
+                          "key": "em:imagem:pc",
+                          "accept": ["sim"],
+                          "hint": "A imagem saiu de Este PC. Use Copiar para a equipe ter a dela."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O projeto"],
+                          "hint": "Um dos dois guarda cada parte do desenho separada.",
+                          "when": [
+                            {
+                              "is": "A imagem final",
+                              "say": "Na imagem, tudo já virou uma figura só. O texto não muda mais."
+                            },
+                            {
+                              "is": "Qualquer um dos dois",
+                              "say": "A imagem é só o retrato do projeto. Ela não abre para editar."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "projeto"],
+                        ["copiar", "imagem"],
+                        ["colar", "grafica"],
+                        ["campo:fim", "O projeto"]
+                      ],
+                      "explanation": "O projeto serve para continuar mudando. A imagem serve para entregar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O programa certo na pasta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O horário mudou, e a pasta Para a gráfica está com o programa antigo. Troque pelo novo, que está na Nuvem.",
+                    "hints": [
+                      "Os dois arquivos têm o mesmo nome. Só abrindo dá para saber qual é qual."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-1",
+                      "band": "arquiteto",
+                      "title": "O programa certo na pasta",
+                      "goal": "O horário mudou, e a pasta Para a gráfica está com o programa antigo. Troque pelo novo, que está na Nuvem.",
+                      "help": "Os dois arquivos têm o mesmo nome. Só abrindo dá para saber qual é qual.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "grafica",
+                          "name": "Para a gráfica",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta"
+                        },
+                        {
+                          "id": "antigo",
+                          "name": "Programa",
+                          "body": "Sábado: Banda Maré às 18 horas.",
+                          "folder": "grafica",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "ontem, 16:20",
+                            "who": "Produção"
+                          }
+                        },
+                        {
+                          "id": "atual",
+                          "name": "Programa",
+                          "body": "Sábado: Banda Maré às 19 horas.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 10:05",
+                            "who": "Produção"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E se a equipe precisar rever o programa das 18 horas?",
+                          "choices": [
+                            "Ele está na Lixeira",
+                            "Ele sumiu para sempre",
+                            "Ele voltou para a Nuvem"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler os dois",
+                          "app": "Arquivos",
+                          "say": "Abra o Programa da Nuvem e o da pasta Para a gráfica. Compare o horário.",
+                          "tip": "Os detalhes também mostram quando cada um mudou.",
+                          "done": [
+                            {
+                              "key": "abriu:atual"
+                            },
+                            {
+                              "key": "abriu:antigo"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Trocar o antigo",
+                          "app": "Arquivos",
+                          "say": "Copie o da Nuvem, cole na pasta e escolha trocar o antigo.",
+                          "tip": "Aqui não vale ficar com os dois: a gráfica não saberia qual imprimir.",
+                          "done": [
+                            {
+                              "key": "em:atual:grafica"
+                            },
+                            {
+                              "key": "em:antigo:lixo"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A pasta tem um programa só. Responda embaixo.",
+                          "tip": "Trocar tira o antigo da pasta, mas ele ainda existe em um lugar.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-1",
+                      "rules": [
+                        {
+                          "key": "abriu:atual",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o Programa que está na Nuvem."
+                        },
+                        {
+                          "key": "abriu:antigo",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o Programa que está na pasta Para a gráfica."
+                        },
+                        {
+                          "key": "em:atual:grafica",
+                          "accept": ["sim"],
+                          "hint": "O Programa das 19 horas ainda não está na pasta."
+                        },
+                        {
+                          "key": "em:antigo:grafica",
+                          "accept": ["nao"],
+                          "hint": "O Programa das 18 horas continua na pasta. A gráfica poderia imprimir o errado."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Ele está na Lixeira"],
+                          "hint": "Olhe na área de trabalho onde ficam as coisas tiradas.",
+                          "when": [
+                            {
+                              "is": "Ele sumiu para sempre",
+                              "say": "Só some quando alguém esvazia a Lixeira. Abra e veja."
+                            },
+                            {
+                              "is": "Ele voltou para a Nuvem",
+                              "say": "Na Nuvem está o das 19 horas. O antigo foi para outro lugar."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "atual"],
+                        ["abrir", "antigo"],
+                        ["copiar", "atual"],
+                        ["trocar", "grafica"],
+                        ["campo:fim", "Ele está na Lixeira"]
+                      ],
+                      "explanation": "Quem recebe a pasta precisa achar uma versão só. O programa das 18 horas ainda está na Lixeira, por garantia."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A pasta da imprensa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O jornal pediu material do festival. Crie a pasta Imprensa e leve para ela só o que pode ser publicado.",
+                    "hints": [
+                      "Antes de levar um arquivo, pense: quem está nele aceitaria ver isso no jornal?"
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-2",
+                      "band": "arquiteto",
+                      "title": "A pasta da imprensa",
+                      "goal": "O jornal pediu material do festival. Crie a pasta Imprensa e leve para ela só o que pode ser publicado.",
+                      "help": "Antes de levar um arquivo, pense: quem está nele aceitaria ver isso no jornal?",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "foto",
+                          "name": "Foto do palco",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "palco",
+                          "info": {
+                            "size": "4 MB",
+                            "when": "hoje, 8:15",
+                            "who": "Equipe de arte"
+                          }
+                        },
+                        {
+                          "id": "nota",
+                          "name": "Nota para o jornal",
+                          "body": "O festival tem 3 noites e 12 bandas.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 9:00",
+                            "who": "Produção"
+                          }
+                        },
+                        {
+                          "id": "contatos",
+                          "name": "Contatos das bandas",
+                          "body": "Nome, telefone e endereço de cada um.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "segunda, 14:30",
+                            "who": "Produção"
+                          }
+                        },
+                        {
+                          "id": "rascunho",
+                          "name": "Rascunho da nota",
+                          "body": "O festival tem 2 noites. Confirmar.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "segunda, 11:10",
+                            "who": "Produção"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O jornal quer falar com uma banda. O que a produção faz?",
+                          "choices": [
+                            "Pergunta à banda e passa o contato só se ela aceitar",
+                            "Manda a tabela inteira de contatos",
+                            "Publica o telefone na nota"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Criar a pasta",
+                          "app": "Arquivos",
+                          "say": "Em Este PC, crie uma pasta com o nome Imprensa.",
+                          "tip": "Com nenhum arquivo escolhido, aparece o botão Nova pasta.",
+                          "done": [
+                            {
+                              "key": "tem:imprensa:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Mover o que pode sair",
+                          "app": "Arquivos",
+                          "say": "Leia os arquivos. Recorte os dois que o jornal pode publicar e cole em Imprensa.",
+                          "tip": "Um dos textos ainda tem uma dúvida escrita. Outro arquivo tem dados das pessoas.",
+                          "done": [
+                            {
+                              "key": "em:foto:imprensa"
+                            },
+                            {
+                              "key": "em:nota:imprensa"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A pasta está pronta para o jornal. Responda embaixo.",
+                          "tip": "Pense em quem atende o telefone que está em Contatos das bandas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-2",
+                      "rules": [
+                        {
+                          "key": "tem:imprensa:pc",
+                          "accept": ["sim"],
+                          "hint": "A pasta Imprensa ainda não existe em Este PC."
+                        },
+                        {
+                          "key": "em:contatos:imprensa",
+                          "accept": ["nao"],
+                          "hint": "Contatos das bandas tem telefone e endereço. Isso não vai para o jornal. Volte a ação."
+                        },
+                        {
+                          "key": "em:rascunho:imprensa",
+                          "accept": ["nao"],
+                          "hint": "O rascunho ainda tem uma dúvida e um número errado. Leve só a nota pronta."
+                        },
+                        {
+                          "key": "em:foto:imprensa",
+                          "accept": ["sim"],
+                          "hint": "Falta a foto do palco na pasta Imprensa."
+                        },
+                        {
+                          "key": "em:nota:imprensa",
+                          "accept": ["sim"],
+                          "hint": "Falta a nota pronta na pasta Imprensa."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Pergunta à banda e passa o contato só se ela aceitar"],
+                          "hint": "O telefone é da banda. Quem decide se ele pode ser passado?",
+                          "when": [
+                            {
+                              "is": "Manda a tabela inteira de contatos",
+                              "say": "Assim o jornal recebe os dados de todas as bandas, e não só da que ele procura."
+                            },
+                            {
+                              "is": "Publica o telefone na nota",
+                              "say": "Na nota, qualquer pessoa da cidade teria o telefone."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["nova:pc", "Imprensa"],
+                        ["recortar", "foto,nota"],
+                        ["colar", "novo-1"],
+                        ["campo:fim", "Pergunta à banda e passa o contato só se ela aceitar"]
+                      ],
+                      "explanation": "Foto e nota saem na pasta Imprensa. Telefone e endereço são dados pessoais: só saem com o aceite de quem é dono deles."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "O cartaz em versões",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Entregar o arquivo certo, para a pessoa certa, sem expor dados nem perder trabalho.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "aq.lab.0.0.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "aq.lab.0.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · De onde veio a notícia?",
+        "description": "Origem, evidência, data, interesse, amostra, gráfico enganoso e voz imitada.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Avaliar a origem de uma informação e conferir números antes de concluir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O show foi cancelado?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A foto de outro ano\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Barato demais\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolham uma notícia que chegou por mensagem. Quem fez? Quando? Como a pessoa sabe?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O show foi cancelado?. O fã-clube espalhou que o show acabou. Compare as origens antes de concluir. → A produção decidiu e o jornal confirmou com ela: 19 horas. Boato cresce no grupo, mas não tem origem.",
+          "Rodada 2: A foto de outro ano. Uma foto da praça alagada está correndo pelos grupos. Descubra de quando ela é e como a praça está hoje. → A foto é real, de seis anos atrás. Uma imagem verdadeira com a data errada também engana.",
+          "Rodada 3: Barato demais. Apareceu ingresso por R$ 5, e o normal é R$ 60. Descubra onde o festival vende antes de alguém pagar. → Só a bilheteria vende. Preço doze vezes menor, pressa e Pix para uma pessoa são sinais para parar e conferir."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O show foi cancelado?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O fã-clube espalhou que o show acabou. Compare as origens antes de concluir.",
+                    "hints": [
+                      "Quem organiza sabe em primeira mão. Os outros precisam dizer com quem falaram."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-0",
+                      "band": "arquiteto",
+                      "title": "O show foi cancelado?",
+                      "goal": "O fã-clube espalhou que o show acabou. Compare as origens antes de concluir.",
+                      "help": "Quem organiza sabe em primeira mão. Os outros precisam dizer com quem falaram.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "producao",
+                          "title": "Show de sábado muda de horário",
+                          "author": "Produção do festival",
+                          "date": "Dia 20",
+                          "body": "Por causa da chuva, o show de sábado passa para as 19 horas.",
+                          "source": "producao",
+                          "tags": "show sabado horario chuva festival",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Organiza o show"
+                            },
+                            {
+                              "label": "Evidência",
+                              "value": "Decisão oficial"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "jornal",
+                          "title": "Festival confirma novo horário",
+                          "author": "Jornal da cidade",
+                          "date": "Dia 20",
+                          "body": "A produção confirmou à reportagem o novo horário do show de sábado: 19 horas.",
+                          "source": "jornal",
+                          "tags": "show sabado festival confirma horario",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Falou com a produção"
+                            },
+                            {
+                              "label": "Evidência",
+                              "value": "Confirmação"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "faclube",
+                          "title": "Show cancelado?",
+                          "author": "Fã-clube da banda",
+                          "date": "Dia 20",
+                          "body": "Estão dizendo no grupo que o show de sábado acabou. Alguém sabe?",
+                          "source": "faclube",
+                          "tags": "show sabado cancelado banda",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Leu em um grupo"
+                            },
+                            {
+                              "label": "Evidência",
+                              "value": "Nenhuma"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "bilheteria",
+                          "title": "Ingressos com desconto para sábado",
+                          "author": "Bilheteria rápida",
+                          "date": "Dia 20",
+                          "body": "Garanta o seu antes que acabe o show de sábado.",
+                          "source": "bilheteria",
+                          "tags": "show sabado ingresso desconto",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            },
+                            {
+                              "label": "Evidência",
+                              "value": "Nenhuma"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que dá para afirmar?",
+                          "choices": [
+                            "O show foi para as 19 h",
+                            "O show acabou",
+                            "Ainda não se sabe"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise show de sábado.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra cada página, avalie a origem e cite as duas que sabem do que falam.",
+                          "tip": "As linhas “Como sabe?” e “Evidência” mostram de onde veio a informação.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Junte o que a produção e o jornal escreveram.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["jornal,producao"],
+                          "hint": "Cite quem organiza o show e quem confirmou com a organização.",
+                          "when": [
+                            {
+                              "is": "faclube",
+                              "say": "O fã-clube faz uma pergunta. Ele não falou com ninguém da produção."
+                            },
+                            {
+                              "is": "faclube,jornal",
+                              "say": "O fã-clube faz uma pergunta. Ele não falou com ninguém da produção."
+                            },
+                            {
+                              "is": "faclube,producao",
+                              "say": "O fã-clube faz uma pergunta. Ele não falou com ninguém da produção."
+                            },
+                            {
+                              "is": "bilheteria,faclube",
+                              "say": "O fã-clube faz uma pergunta. Ele não falou com ninguém da produção."
+                            },
+                            {
+                              "is": "bilheteria",
+                              "say": "Isso é anúncio. Ele quer vender ingresso, e não informar o horário."
+                            },
+                            {
+                              "is": "bilheteria,jornal",
+                              "say": "Isso é anúncio. Ele quer vender ingresso, e não informar o horário."
+                            },
+                            {
+                              "is": "bilheteria,producao",
+                              "say": "Isso é anúncio. Ele quer vender ingresso, e não informar o horário."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O show foi para as 19 h"],
+                          "hint": "Junte o que a produção e o jornal escreveram.",
+                          "when": [
+                            {
+                              "is": "O show acabou",
+                              "say": "Só o fã-clube fala nisso, e com ponto de interrogação."
+                            },
+                            {
+                              "is": "Ainda não se sabe",
+                              "say": "Quem organiza já decidiu, e o jornal confirmou."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "show de sábado"],
+                        ["pagina", "producao"],
+                        ["citar", "producao"],
+                        ["pagina", "jornal"],
+                        ["citar", "jornal"],
+                        ["campo:fim", "O show foi para as 19 h"]
+                      ],
+                      "explanation": "A produção decidiu e o jornal confirmou com ela: 19 horas. Boato cresce no grupo, mas não tem origem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A foto de outro ano",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma foto da praça alagada está correndo pelos grupos. Descubra de quando ela é e como a praça está hoje.",
+                    "hints": [
+                      "A foto pode ser verdadeira e a legenda, não. Procure onde ela apareceu primeiro."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-1",
+                      "band": "arquiteto",
+                      "title": "A foto de outro ano",
+                      "goal": "Uma foto da praça alagada está correndo pelos grupos. Descubra de quando ela é e como a praça está hoje.",
+                      "help": "A foto pode ser verdadeira e a legenda, não. Procure onde ela apareceu primeiro.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "grupo",
+                          "title": "Praça alagada HOJE",
+                          "author": "Perfil Cidade Agora",
+                          "date": "Dia 20",
+                          "body": "Olha como está a praça do festival! Passe adiante.",
+                          "source": "perfil",
+                          "tags": "praca alagada festival foto",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Recebeu em um grupo"
+                            }
+                          ],
+                          "art": "chuva",
+                          "kind": "encaminhada"
+                        },
+                        {
+                          "id": "arquivo",
+                          "title": "A cheia da praça, seis anos atrás",
+                          "author": "Arquivo do jornal",
+                          "date": "Há 6 anos",
+                          "body": "A mesma foto saiu na primeira página depois da grande chuva.",
+                          "source": "jornal",
+                          "tags": "praca alagada cheia foto arquivo",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Há 6 anos"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Fez a foto"
+                            }
+                          ],
+                          "art": "chuva"
+                        },
+                        {
+                          "id": "camera",
+                          "title": "A praça agora",
+                          "author": "Produção do festival",
+                          "date": "Dia 20",
+                          "body": "A câmera mostra o chão molhado, sem alagamento.",
+                          "source": "producao",
+                          "tags": "praca alagada camera festival agora",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Câmera da praça"
+                            }
+                          ],
+                          "art": "praca"
+                        },
+                        {
+                          "id": "loja",
+                          "title": "Botas para praça alagada",
+                          "author": "Loja da esquina",
+                          "date": "Dia 20",
+                          "body": "Não molhe o pé no festival. Leve duas.",
+                          "source": "loja",
+                          "tags": "praca alagada botas festival",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que está errado no que correu pelos grupos?",
+                          "choices": ["A data", "O lugar", "A foto foi montada"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise praça alagada.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite duas páginas: a que mostra de quando é a foto e a que mostra a praça hoje.",
+                          "tip": "Duas páginas usam a mesma foto. Compare a linha “Quando” das duas.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "A foto é da praça mesmo. O que a legenda diz que não combina com o jornal?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["arquivo,camera"],
+                          "hint": "Cite quem fez a foto e quem mostra a praça agora.",
+                          "when": [
+                            {
+                              "is": "grupo",
+                              "say": "O perfil recebeu a foto em um grupo e não diz quem fez nem quando."
+                            },
+                            {
+                              "is": "arquivo,grupo",
+                              "say": "O perfil recebeu a foto em um grupo e não diz quem fez nem quando."
+                            },
+                            {
+                              "is": "camera,grupo",
+                              "say": "O perfil recebeu a foto em um grupo e não diz quem fez nem quando."
+                            },
+                            {
+                              "is": "grupo,loja",
+                              "say": "O perfil recebeu a foto em um grupo e não diz quem fez nem quando."
+                            },
+                            {
+                              "is": "loja",
+                              "say": "A loja quer vender botas. Ela não mostra a praça."
+                            },
+                            {
+                              "is": "arquivo,loja",
+                              "say": "A loja quer vender botas. Ela não mostra a praça."
+                            },
+                            {
+                              "is": "camera,loja",
+                              "say": "A loja quer vender botas. Ela não mostra a praça."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A data"],
+                          "hint": "A foto é da praça mesmo. O que a legenda diz que não combina com o jornal?",
+                          "when": [
+                            {
+                              "is": "O lugar",
+                              "say": "É a mesma praça. Compare quando a foto foi feita."
+                            },
+                            {
+                              "is": "A foto foi montada",
+                              "say": "O jornal fez essa foto. Ela é verdadeira, mas de outro dia."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "praça alagada"],
+                        ["pagina", "arquivo"],
+                        ["citar", "arquivo"],
+                        ["pagina", "camera"],
+                        ["citar", "camera"],
+                        ["campo:fim", "A data"]
+                      ],
+                      "explanation": "A foto é real, de seis anos atrás. Uma imagem verdadeira com a data errada também engana."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Barato demais",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Apareceu ingresso por R$ 5, e o normal é R$ 60. Descubra onde o festival vende antes de alguém pagar.",
+                    "hints": [
+                      "Preço muito baixo e pressa andam juntos no golpe. Veja para quem vai o dinheiro."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-2",
+                      "band": "arquiteto",
+                      "title": "Barato demais",
+                      "goal": "Apareceu ingresso por R$ 5, e o normal é R$ 60. Descubra onde o festival vende antes de alguém pagar.",
+                      "help": "Preço muito baixo e pressa andam juntos no golpe. Veja para quem vai o dinheiro.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "relampago",
+                          "title": "Ingresso do festival por R$ 5",
+                          "author": "Revenda relâmpago",
+                          "date": "Dia 20",
+                          "body": "Só hoje! Pague por Pix para a conta de uma pessoa e receba depois.",
+                          "source": "relampago",
+                          "tags": "ingresso festival barato comprar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            },
+                            {
+                              "label": "Paga para",
+                              "value": "Uma pessoa"
+                            }
+                          ],
+                          "ad": true
+                        },
+                        {
+                          "id": "oficial",
+                          "title": "Ingressos do Festival da Praça",
+                          "author": "Bilheteria do festival",
+                          "date": "Dia 18",
+                          "body": "O ingresso custa R$ 60. A compra gera um código na hora.",
+                          "source": "bilheteria",
+                          "tags": "ingresso festival comprar praca",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 18"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Vende os ingressos"
+                            },
+                            {
+                              "label": "Paga para",
+                              "value": "Festival da Praça"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "onde",
+                          "title": "Onde comprar sem erro",
+                          "author": "Produção do festival",
+                          "date": "Dia 19",
+                          "body": "Só a bilheteria do festival vende ingresso. Não há revenda.",
+                          "source": "producao",
+                          "tags": "ingresso festival comprar onde revenda",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 19"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Organiza o festival"
+                            },
+                            {
+                              "label": "Paga para",
+                              "value": "Festival da Praça"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "relato",
+                          "title": "Paguei R$ 5 e nada chegou",
+                          "author": "Relato de visitante",
+                          "date": "Dia 20",
+                          "body": "Mandei o Pix de manhã. O perfil me bloqueou.",
+                          "source": "relato",
+                          "tags": "ingresso festival paguei",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 20"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Aconteceu com a pessoa"
+                            },
+                            {
+                              "label": "Paga para",
+                              "value": "Uma pessoa"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que sinais mostram que é golpe?",
+                          "choices": [
+                            "Preço baixo demais e Pix para uma pessoa",
+                            "O ingresso ter um código",
+                            "A bilheteria cobrar R$ 60"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise ingresso do festival.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as páginas e cite as duas que mostram onde o festival vende.",
+                          "tip": "Compare quem recebe o dinheiro em cada página.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "O que a página de R$ 5 tem que a bilheteria não tem?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["oficial,onde"],
+                          "hint": "Cite a bilheteria do festival e a produção.",
+                          "when": [
+                            {
+                              "is": "relampago",
+                              "say": "Esse é o próprio anúncio suspeito. A produção diz que não há revenda."
+                            },
+                            {
+                              "is": "oficial,relampago",
+                              "say": "Esse é o próprio anúncio suspeito. A produção diz que não há revenda."
+                            },
+                            {
+                              "is": "onde,relampago",
+                              "say": "Esse é o próprio anúncio suspeito. A produção diz que não há revenda."
+                            },
+                            {
+                              "is": "relampago,relato",
+                              "say": "Esse é o próprio anúncio suspeito. A produção diz que não há revenda."
+                            },
+                            {
+                              "is": "relato",
+                              "say": "O relato avisa do golpe, mas não diz onde o festival vende."
+                            },
+                            {
+                              "is": "oficial,relato",
+                              "say": "O relato avisa do golpe, mas não diz onde o festival vende."
+                            },
+                            {
+                              "is": "onde,relato",
+                              "say": "O relato avisa do golpe, mas não diz onde o festival vende."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Preço baixo demais e Pix para uma pessoa"],
+                          "hint": "O que a página de R$ 5 tem que a bilheteria não tem?",
+                          "when": [
+                            {
+                              "is": "O ingresso ter um código",
+                              "say": "O código é da bilheteria oficial, e chega na hora."
+                            },
+                            {
+                              "is": "A bilheteria cobrar R$ 60",
+                              "say": "Esse é o preço que a organização confirma."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "ingresso do festival"],
+                        ["pagina", "oficial"],
+                        ["citar", "oficial"],
+                        ["pagina", "onde"],
+                        ["citar", "onde"],
+                        ["campo:fim", "Preço baixo demais e Pix para uma pessoa"]
+                      ],
+                      "explanation": "Só a bilheteria vende. Preço doze vezes menor, pressa e Pix para uma pessoa são sinais para parar e conferir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "De onde veio a notícia?",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Avaliar a origem de uma informação e conferir números antes de concluir.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "aq.lab.0.0.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "aq.lab.0.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O palco em slides",
+        "description": "Slides, avisos, desenhos, planilha e relatório para explicar e decidir em equipe.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Apresentar uma ideia com razão e prova, no formato que serve a quem recebe.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O palco novo em dois slides\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O aviso do sábado\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O selo do festival\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Contem uma decisão da família em três partes: o problema, o que testaram, o que decidiram."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O palco novo em dois slides. A equipe vai decidir em dois minutos. Mostre o palco novo e diga por que ele deixa a saída livre. → Um slide apresenta e o outro dá a razão. Quem decide entende em segundos e pergunta o que falta.",
+          "Rodada 2: O aviso do sábado. O show mudou de horário. Escreva um aviso curto que diga o que mudou e de onde veio a informação. → O aviso diz o que mudou e quem decidiu. Com a origem escrita, ninguém precisa acreditar só em você.",
+          "Rodada 3: O selo do festival. O selo vai em copos, crachás e cartazes. Desenhe um com duas cores ou mais, salve o projeto e exporte a imagem. → O projeto fica para ajustar, e a imagem vai para o copo. Contraste e forma simples fazem o selo aparecer."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O palco novo em dois slides",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe vai decidir em dois minutos. Mostre o palco novo e diga por que ele deixa a saída livre.",
+                    "hints": ["Slide não é texto corrido. Uma ideia em cada um, com frase curta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-0",
+                      "band": "arquiteto",
+                      "title": "O palco novo em dois slides",
+                      "goal": "A equipe vai decidir em dois minutos. Mostre o palco novo e diga por que ele deixa a saída livre.",
+                      "help": "Slide não é texto corrido. Uma ideia em cada um, com frase curta.",
+                      "apps": ["Slides", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No primeiro slide, escreva o nome do assunto e escolha a figura do palco.",
+                          "tip": "Poucas palavras bastam: a figura mostra o resto.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No segundo, escreva uma razão. A cerca fica a 2 metros da saída de emergência.",
+                          "tip": "Diga onde a cerca fica e o que isso garante.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O palco novo e a figura dele", "Por que a saída fica livre"],
+                        "art": ["palco"],
+                        "name": "Palco novo"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-0",
+                      "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Slides",
+                          "O palco novo~A cerca fica a 2 metros. Assim, a saída de emergência fica livre."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|Palco novo|O palco novo~A cerca fica a 2 metros. Assim, a saída de emergência fica livre."
+                        ],
+                        [
+                          "apresentar",
+                          "O palco novo~A cerca fica a 2 metros. Assim, a saída de emergência fica livre."
+                        ]
+                      ],
+                      "explanation": "Um slide apresenta e o outro dá a razão. Quem decide entende em segundos e pergunta o que falta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O aviso do sábado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O show mudou de horário. Escreva um aviso curto que diga o que mudou e de onde veio a informação.",
+                    "hints": [
+                      "Quem lê precisa agir e confiar. Por isso o aviso traz o fato e a origem."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-1",
+                      "band": "arquiteto",
+                      "title": "O aviso do sábado",
+                      "goal": "O show mudou de horário. Escreva um aviso curto que diga o que mudou e de onde veio a informação.",
+                      "help": "Quem lê precisa agir e confiar. Por isso o aviso traz o fato e a origem.",
+                      "apps": ["Texto", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Para que serve a linha “De onde veio”?",
+                          "choices": [
+                            "Para quem lê poder conferir",
+                            "Para o aviso ficar mais longo",
+                            "Para mostrar quem escreveu melhor"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "O que mudou",
+                          "app": "Texto",
+                          "say": "Na primeira linha, diga o que mudou no show de sábado: das 18 para as 19 horas.",
+                          "tip": "Escreva a hora nova. A antiga ajuda quem já sabia.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "De onde veio",
+                          "app": "Texto",
+                          "say": "Na segunda linha, diga quem decidiu: a Produção do festival.",
+                          "tip": "Com a origem, a pessoa consegue conferir.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Aviso do sábado é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você escreveu e responda embaixo.",
+                          "tip": "Lembre do boato do fã-clube. O que faltava nele?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "Show de sábado às 19 horas",
+                        "lines": ["O que mudou: ", "De onde veio: "],
+                        "name": "Aviso do sábado"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-1",
+                      "rules": [
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “O que mudou:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “De onde veio:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Para quem lê poder conferir"],
+                          "hint": "Lembre do boato do fã-clube. O que faltava nele?",
+                          "when": [
+                            {
+                              "is": "Para o aviso ficar mais longo",
+                              "say": "Um aviso bom é curto. Essa linha está ali por outro motivo."
+                            },
+                            {
+                              "is": "Para mostrar quem escreveu melhor",
+                              "say": "A linha fala de quem decidiu, e não de quem escreve bem."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Texto",
+                          "O que mudou: o show passou das 18 para as 19 horas.\nDe onde veio: aviso da Produção do festival, no dia 20."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Aviso do sábado|O que mudou: o show passou das 18 para as 19 horas.\nDe onde veio: aviso da Produção do festival, no dia 20."
+                        ],
+                        ["campo:fim", "Para quem lê poder conferir"]
+                      ],
+                      "explanation": "O aviso diz o que mudou e quem decidiu. Com a origem escrita, ninguém precisa acreditar só em você."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O selo do festival",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O selo vai em copos, crachás e cartazes. Desenhe um com duas cores ou mais, salve o projeto e exporte a imagem.",
+                    "hints": ["Um selo bom é simples: dá para reconhecer de longe."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-2",
+                      "band": "arquiteto",
+                      "title": "O selo do festival",
+                      "goal": "O selo vai em copos, crachás e cartazes. Desenhe um com duas cores ou mais, salve o projeto e exporte a imagem.",
+                      "help": "Um selo bom é simples: dá para reconhecer de longe.",
+                      "apps": ["Desenho", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O copo é azul-escuro. Qual cuidado o selo precisa ter?",
+                          "choices": [
+                            "Usar cores claras, que apareçam no fundo",
+                            "Usar só azul-escuro, para combinar",
+                            "Ter muitos detalhes pequenos"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Desenhar",
+                          "app": "Desenho",
+                          "say": "Desenhe o seu selo com duas cores ou mais.",
+                          "tip": "Comece por uma forma grande. Depois, ponha um detalhe no meio.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar o projeto",
+                          "app": "Desenho",
+                          "say": "Dê um nome ao desenho e toque em Salvar o projeto.",
+                          "tip": "O nome fica no pé da janela. Selo do festival é um bom nome.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "pintou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Exportar a imagem",
+                          "app": "Desenho",
+                          "say": "Agora toque em Exportar imagem.",
+                          "tip": "Mudou alguma coisa depois de salvar? Salve o projeto de novo antes de exportar.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "exportou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você tem dois arquivos do mesmo desenho. Responda embaixo.",
+                          "tip": "Imagine o selo impresso no copo, visto de longe.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["azul", "amarelo", "escuro"],
+                        "size": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-2",
+                      "rules": [
+                        {
+                          "key": "cores",
+                          "accept": ["2", "3", "4", "5"],
+                          "hint": "O pedido quer duas cores ou mais no desenho."
+                        },
+                        {
+                          "key": "pintou",
+                          "accept": ["sim"],
+                          "hint": "Pinte o desenho e salve o projeto em Este PC."
+                        },
+                        {
+                          "key": "exportou",
+                          "accept": ["sim"],
+                          "hint": "Falta a imagem do mesmo desenho. Use Exportar imagem."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Usar cores claras, que apareçam no fundo"],
+                          "hint": "Imagine o selo impresso no copo, visto de longe.",
+                          "when": [
+                            {
+                              "is": "Usar só azul-escuro, para combinar",
+                              "say": "Escuro sobre escuro some. Ninguém veria o selo."
+                            },
+                            {
+                              "is": "Ter muitos detalhes pequenos",
+                              "say": "De longe, detalhes pequenos viram um borrão."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Desenho",
+                          "0033330003222230322112233211112332111123322112230322223000333300"
+                        ],
+                        [
+                          "salvar:pc",
+                          "projeto|Selo do festival|0033330003222230322112233211112332111123322112230322223000333300"
+                        ],
+                        [
+                          "salvar:pc",
+                          "imagem|Selo do festival.png|0033330003222230322112233211112332111123322112230322223000333300"
+                        ],
+                        ["campo:fim", "Usar cores claras, que apareçam no fundo"]
+                      ],
+                      "explanation": "O projeto fica para ajustar, e a imagem vai para o copo. Contraste e forma simples fazem o selo aparecer."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "aq:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.0.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "O palco em slides",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Apresentar uma ideia com razão e prova, no formato que serve a quem recebe.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "aq.lab.0.0.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

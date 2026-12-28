@@ -372,6 +372,7 @@ export function Periodos({ tela, p }: { tela: Tela; p: PainelDe<'periodos'> }) {
         </div>
         <BarrasDoPc
           titulo={`${p.rotulo} em reais`}
+          centavos
           barras={
             comparar
               ? [
@@ -544,7 +545,7 @@ export function Investimentos(tela: Tela) {
                 {visto ? (
                   <>
                     <output>
-                      {m.valor < 0 ? '- ' : '+ '}
+                      {m.valor < 0 ? '− ' : '+ '}
                       {reais(Math.abs(m.valor))}
                     </output>
                     <small>{m.valor < 0 ? 'Sai do caixa' : 'Entra no caixa'}</small>

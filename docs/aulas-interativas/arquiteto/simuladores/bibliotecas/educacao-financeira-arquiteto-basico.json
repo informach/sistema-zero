@@ -1,0 +1,1776 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-arquiteto-basico",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-arquiteto-basico",
+    "title": "Educação financeira · Arquiteto · Básico",
+    "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Pra Onde Foi Meu Dinheiro?",
+      "invitation": "Parcelas, oferta relâmpago e taxa escondida. Siga o rastro até o último real.",
+      "label": "Educação financeira · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "aq.lab.2.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Frete e cupom",
+        "description": "Totais com cupom, frete, taxa fixa e taxa por unidade, e descontos um depois do outro.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Calcular o preço final, comparar propostas e descobrir quando uma passa a outra.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O maior desconto ganha?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O cachê da banda\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Cinco microfones\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peguem uma compra de verdade com frete e cupom. Quanto do preço final não é o produto?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O maior desconto ganha?. Um desconto grande nem sempre dá o menor preço. Compare o que cada loja cobra no fim pela caixa de som. → Em A: 180 − 27 + 12 = 165. Em B: 170 − 10 = 160. O cupom menor ganhou porque o preço inteiro conta.",
+          "Rodada 2: O cachê da banda. A banda Maré mandou a chave do Pix para receber R$ 320. Aparecem dois nomes. Confira antes de pagar. → O Pix foi para Banda Maré, a do contrato. Saíram R$ 320 dos R$ 900 e ficaram R$ 580.",
+          "Rodada 3: Cinco microfones. O festival precisa de 5 microfones. Uma loja dá desconto em tudo e a outra vende mais barato, mas cobra frete. → Em A: 240 − 24 = 216. Em B: 210 + 15 = 225. A loja de preço mais alto saiu R$ 9 mais barata."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O maior desconto ganha?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um desconto grande nem sempre dá o menor preço. Compare o que cada loja cobra no fim pela caixa de som.",
+                    "hints": [
+                      "Quinze por cento é 10% mais metade disso. De R$ 180, são 18 mais 9."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-0-0",
+                      "band": "arquiteto",
+                      "title": "O maior desconto ganha?",
+                      "goal": "Um desconto grande nem sempre dá o menor preço. Compare o que cada loja cobra no fim pela caixa de som.",
+                      "help": "Quinze por cento é 10% mais metade disso. De R$ 180, são 18 mais 9.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Onde o festival gasta menos?",
+                          "choices": ["Na loja A", "Na loja B", "Dá no mesmo"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque na loja A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra a loja B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo.",
+                          "tip": "Olhe a última linha das duas lojas, e não o tamanho do cupom.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Loja",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Caixa de som",
+                                "valor": 180
+                              },
+                              {
+                                "nome": "Cupom de 15%",
+                                "porcento": -15
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 12
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Caixa de som",
+                                "valor": 170
+                              },
+                              {
+                                "nome": "Cupom",
+                                "valor": -10
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-0-0",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Na loja B"],
+                          "hint": "Olhe a última linha das duas lojas, e não o tamanho do cupom.",
+                          "when": [
+                            {
+                              "is": "Na loja A",
+                              "say": "O cupom de A é maior, mas o preço começa mais alto e tem frete."
+                            },
+                            {
+                              "is": "Dá no mesmo",
+                              "say": "Os totais ficaram perto, mas não são iguais. Leia os dois."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["produto", "0"], ["produto", "1"], ["campo:fim", "Na loja B"]],
+                      "explanation": "Em A: 180 − 27 + 12 = 165. Em B: 170 − 10 = 160. O cupom menor ganhou porque o preço inteiro conta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O cachê da banda",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A banda Maré mandou a chave do Pix para receber R$ 320. Aparecem dois nomes. Confira antes de pagar.",
+                    "hints": [
+                      "O nome na tela precisa ser o de quem vai receber. Na dúvida, pergunte à banda por outro caminho."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-0-1",
+                      "band": "arquiteto",
+                      "title": "O cachê da banda",
+                      "goal": "A banda Maré mandou a chave do Pix para receber R$ 320. Aparecem dois nomes. Confira antes de pagar.",
+                      "help": "O nome na tela precisa ser o de quem vai receber. Na dúvida, pergunte à banda por outro caminho.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que conferir antes de confirmar?",
+                          "choices": ["O nome e o valor", "Só o valor", "Nada, é rápido"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quanto ficou na conta?",
+                          "choices": ["R$ 320", "R$ 580", "R$ 620"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher quem e quanto",
+                          "app": "Banco",
+                          "say": "Em Banco, escreva o valor do Pix: R$ 320.",
+                          "tip": "Toque no campo do valor e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "contato"
+                            },
+                            {
+                              "key": "pago"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir e pagar",
+                          "app": "Banco",
+                          "say": "Confira para quem vai e quanto é. Se estiver certo, pague.",
+                          "tip": "O comprovante mostra o saldo antes e o saldo agora.",
+                          "done": [
+                            {
+                              "key": "pix"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o comprovante e responda embaixo. São duas perguntas.",
+                          "tip": "O Pix sai na hora. O que você olhou para escolher o contato?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "pix",
+                        "saldo": 900,
+                        "contatos": [
+                          {
+                            "nome": "Banda Maré",
+                            "detalhe": "Contrato do sábado"
+                          },
+                          {
+                            "nome": "Maré Shows e Vendas",
+                            "detalhe": "Chave nova, sem contrato"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-0-1",
+                      "rules": [
+                        {
+                          "key": "contato",
+                          "accept": ["0"],
+                          "hint": "Escolha para quem vai o Pix.",
+                          "when": [
+                            {
+                              "is": "1",
+                              "say": "Essa chave é nova e não tem contrato. Procure o nome que está no combinado."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "pix",
+                          "accept": ["320"],
+                          "hint": "O Pix precisa ser de R$ 320. Faça outro com o valor certo."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O nome e o valor"],
+                          "hint": "O Pix sai na hora. O que você olhou para escolher o contato?",
+                          "when": [
+                            {
+                              "is": "Só o valor",
+                              "say": "O valor certo na conta errada também se perde."
+                            },
+                            {
+                              "is": "Nada, é rápido",
+                              "say": "Por ser rápido, quase não dá para voltar atrás."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["R$ 580"],
+                          "hint": "O comprovante mostra o saldo antes e o saldo agora.",
+                          "when": [
+                            {
+                              "is": "R$ 320",
+                              "say": "Trezentos e vinte foi o que saiu."
+                            },
+                            {
+                              "is": "R$ 620",
+                              "say": "Refaça a conta: 900 menos 300 é 600. Ainda faltam 20."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["contato", "0"],
+                        ["pago", "320"],
+                        ["pix", "320"],
+                        ["campo:fim", "O nome e o valor"],
+                        ["campo:p1", "R$ 580"]
+                      ],
+                      "explanation": "O Pix foi para Banda Maré, a do contrato. Saíram R$ 320 dos R$ 900 e ficaram R$ 580."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Cinco microfones",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O festival precisa de 5 microfones. Uma loja dá desconto em tudo e a outra vende mais barato, mas cobra frete.",
+                    "hints": [
+                      "O cupom conta sobre o preço dos cinco. O frete é cobrado uma vez só."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-0-2",
+                      "band": "arquiteto",
+                      "title": "Cinco microfones",
+                      "goal": "O festival precisa de 5 microfones. Uma loja dá desconto em tudo e a outra vende mais barato, mas cobra frete.",
+                      "help": "O cupom conta sobre o preço dos cinco. O frete é cobrado uma vez só.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto o festival economiza na loja mais barata?",
+                          "choices": ["R$ 6", "R$ 9", "R$ 30"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher a quantidade",
+                          "app": "Mercado",
+                          "say": "Comece pela quantidade: 5 microfones.",
+                          "tip": "Use o mais. As contas das duas lojas mudam juntas.",
+                          "done": [
+                            {
+                              "key": "quantidade",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque na loja A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "quantidade",
+                              "is": "5"
+                            },
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra a loja B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "quantidade",
+                              "is": "5"
+                            },
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo.",
+                          "tip": "Compare os dois totais. A pergunta quer a diferença.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Loja",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Microfones",
+                                "valor": 48,
+                                "vezes": true
+                              },
+                              {
+                                "nome": "Cupom de 10%",
+                                "porcento": -10
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 0
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Microfones",
+                                "valor": 42,
+                                "vezes": true
+                              },
+                              {
+                                "nome": "Frete",
+                                "valor": 15
+                              }
+                            ]
+                          }
+                        ],
+                        "quantidade": {
+                          "nome": "Microfones",
+                          "max": 10
+                        }
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-0-2",
+                      "rules": [
+                        {
+                          "key": "quantidade",
+                          "accept": ["5"],
+                          "hint": "A quantidade ainda não é a do pedido. Leia de novo quantas são."
+                        },
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 9"],
+                          "hint": "Compare os dois totais. A pergunta quer a diferença.",
+                          "when": [
+                            {
+                              "is": "R$ 6",
+                              "say": "Seis é a diferença no preço de um microfone, sem cupom nem frete."
+                            },
+                            {
+                              "is": "R$ 30",
+                              "say": "Trinta é a diferença antes do cupom e do frete. Compare os totais."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["quantidade", "5"],
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "R$ 9"]
+                      ],
+                      "explanation": "Em A: 240 − 24 = 216. Em B: 210 + 15 = 225. A loja de preço mais alto saiu R$ 9 mais barata."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Frete e cupom",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Calcular o preço final, comparar propostas e descobrir quando uma passa a outra.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "aq.lab.2.0.0",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "aq.lab.2.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · O juro do palco",
+        "description": "Juros simples e compostos em dívidas, parcelas e aplicações, com imposto e entrada.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar o juro do valor emprestado e prever quanto uma dívida ou aplicação cresce.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O empréstimo do palco\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"À vista ou parcelado?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"De onde vem o extra?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Achem um anúncio com parcelas. Quanto dá a soma delas, comparada ao preço à vista?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O empréstimo do palco. O festival pediu R$ 1.000 a juro simples de 2% ao mês. Veja quanto a dívida cresce em 6 meses. → Dois por cento de 1.000 são R$ 20 por mês. Em 6 meses, R$ 120. A dívida foi para R$ 1.120.",
+          "Rodada 2: À vista ou parcelado?. A mesa de som custa R$ 300 à vista ou 5 parcelas de R$ 66. Some as parcelas e descubra quanto se paga a mais. → Cinco parcelas de 66 dão R$ 330. São R$ 30 a mais, 10% do preço à vista. Esse é o custo de pagar depois.",
+          "Rodada 3: De onde vem o extra?. R$ 200 rendem 10% ao mês. Compare o juro simples com o composto no segundo mês e descubra de onde vem a diferença. → No 2º mês, o composto cobra 10% sobre 220, e não sobre 200. Os R$ 2 são o juro dos R$ 20 que ficaram lá."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O empréstimo do palco",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O festival pediu R$ 1.000 a juro simples de 2% ao mês. Veja quanto a dívida cresce em 6 meses.",
+                    "hints": ["No juro simples, o aumento de cada mês é sempre igual."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-1-0",
+                      "band": "arquiteto",
+                      "title": "O empréstimo do palco",
+                      "goal": "O festival pediu R$ 1.000 a juro simples de 2% ao mês. Veja quanto a dívida cresce em 6 meses.",
+                      "help": "No juro simples, o aumento de cada mês é sempre igual.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto de juro em 6 meses?",
+                          "choices": ["R$ 20", "R$ 120", "R$ 1.120"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Avançar 6 meses",
+                          "app": "Banco",
+                          "say": "Em Banco, avance até o mês 6, um passo de cada vez.",
+                          "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                          "done": [
+                            {
+                              "key": "periodos",
+                              "is": "6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo.",
+                          "tip": "Quanto a dívida cresceu desde o começo?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Meses",
+                        "max": 12,
+                        "inicio": 1000,
+                        "conta": {
+                          "tipo": "juro",
+                          "porcento": 2,
+                          "composto": false
+                        },
+                        "rotulo": "Dívida"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-1-0",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["6"],
+                          "hint": "O pedido fala de 6 meses. Avance ou volte até lá."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 120"],
+                          "hint": "Quanto a dívida cresceu desde o começo?",
+                          "when": [
+                            {
+                              "is": "R$ 20",
+                              "say": "Vinte é o juro de um mês. São 6."
+                            },
+                            {
+                              "is": "R$ 1.120",
+                              "say": "Essa é a dívida inteira. O juro é só o que passou de R$ 1.000."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["periodos", "6"], ["campo:fim", "R$ 120"]],
+                      "explanation": "Dois por cento de 1.000 são R$ 20 por mês. Em 6 meses, R$ 120. A dívida foi para R$ 1.120."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "À vista ou parcelado?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A mesa de som custa R$ 300 à vista ou 5 parcelas de R$ 66. Some as parcelas e descubra quanto se paga a mais.",
+                    "hints": ["Parcela pequena esconde o total. Some todas antes de comparar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-1-1",
+                      "band": "arquiteto",
+                      "title": "À vista ou parcelado?",
+                      "goal": "A mesa de som custa R$ 300 à vista ou 5 parcelas de R$ 66. Some as parcelas e descubra quanto se paga a mais.",
+                      "help": "Parcela pequena esconde o total. Some todas antes de comparar.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto se paga a mais no parcelado?",
+                          "choices": ["R$ 30", "R$ 66", "R$ 330"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Isso é quanto por cento do preço à vista?",
+                          "choices": ["5%", "10%", "30%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Avançar 5 parcelas",
+                          "app": "Banco",
+                          "say": "Em Banco, avance até a parcela 5, um passo de cada vez.",
+                          "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                          "done": [
+                            {
+                              "key": "periodos",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo. São duas perguntas.",
+                          "tip": "Compare o total das 5 parcelas com o preço à vista.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Parcelas",
+                        "max": 8,
+                        "inicio": 0,
+                        "conta": {
+                          "tipo": "soma",
+                          "valor": 66
+                        },
+                        "rotulo": "Já pago",
+                        "linha": {
+                          "valor": 300,
+                          "nome": "À vista"
+                        }
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-1-1",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["5"],
+                          "hint": "São 5 parcelas. Avance ou volte até lá."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 30"],
+                          "hint": "Compare o total das 5 parcelas com o preço à vista.",
+                          "when": [
+                            {
+                              "is": "R$ 66",
+                              "say": "Sessenta e seis é uma parcela. Compare o total com R$ 300."
+                            },
+                            {
+                              "is": "R$ 330",
+                              "say": "Trezentos e trinta é tudo o que se paga. Quanto passa do preço à vista?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["10%"],
+                          "hint": "Que parte de R$ 300 é o que se paga a mais?",
+                          "when": [
+                            {
+                              "is": "5%",
+                              "say": "Cinco por cento de 300 são R$ 15. O acréscimo é o dobro."
+                            },
+                            {
+                              "is": "30%",
+                              "say": "Trinta é o valor em reais. Que parte de 300 ele é?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["periodos", "5"], ["campo:fim", "R$ 30"], ["campo:p1", "10%"]],
+                      "explanation": "Cinco parcelas de 66 dão R$ 330. São R$ 30 a mais, 10% do preço à vista. Esse é o custo de pagar depois."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "De onde vem o extra?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "R$ 200 rendem 10% ao mês. Compare o juro simples com o composto no segundo mês e descubra de onde vem a diferença.",
+                    "hints": [
+                      "O simples conta sempre sobre os R$ 200. O composto conta sobre o que já está lá."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-1-2",
+                      "band": "arquiteto",
+                      "title": "De onde vem o extra?",
+                      "goal": "R$ 200 rendem 10% ao mês. Compare o juro simples com o composto no segundo mês e descubra de onde vem a diferença.",
+                      "help": "O simples conta sempre sobre os R$ 200. O composto conta sobre o que já está lá.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto o composto tem a mais no segundo mês?",
+                          "choices": ["R$ 2", "R$ 20", "R$ 42"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "De onde veio essa diferença?",
+                          "choices": [
+                            "Do juro sobre o primeiro juro",
+                            "De uma taxa mais alta no segundo mês",
+                            "De um depósito novo"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Avançar 2 meses",
+                          "app": "Investimentos",
+                          "say": "Em Investimentos, avance até o mês 2, um passo de cada vez.",
+                          "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                          "done": [
+                            {
+                              "key": "periodos",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo. São duas perguntas.",
+                          "tip": "Compare os dois valores lado a lado.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Meses",
+                        "max": 6,
+                        "inicio": 200,
+                        "conta": {
+                          "tipo": "juro",
+                          "porcento": 10,
+                          "composto": true,
+                          "comparar": true
+                        },
+                        "rotulo": "Valor"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-1-2",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["2"],
+                          "hint": "O pedido fala do segundo mês. Avance ou volte até lá."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 2"],
+                          "hint": "Compare os dois valores lado a lado.",
+                          "when": [
+                            {
+                              "is": "R$ 20",
+                              "say": "Vinte é o juro do primeiro mês. A diferença entre as duas contas é menor."
+                            },
+                            {
+                              "is": "R$ 42",
+                              "say": "Quarenta e dois é tudo o que o composto rendeu. Compare com o simples."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Do juro sobre o primeiro juro"],
+                          "hint": "Quanto é 10% dos R$ 20 que renderam no primeiro mês?",
+                          "when": [
+                            {
+                              "is": "De uma taxa mais alta no segundo mês",
+                              "say": "A taxa foi de 10% nos dois meses."
+                            },
+                            {
+                              "is": "De um depósito novo",
+                              "say": "Ninguém pôs mais dinheiro. Só o juro ficou na conta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["periodos", "2"],
+                        ["campo:fim", "R$ 2"],
+                        ["campo:p1", "Do juro sobre o primeiro juro"]
+                      ],
+                      "explanation": "No 2º mês, o composto cobra 10% sobre 220, e não sobre 200. Os R$ 2 são o juro dos R$ 20 que ficaram lá."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "O juro do palco",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Separar o juro do valor emprestado e prever quanto uma dívida ou aplicação cresce.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "aq.lab.2.0.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "aq.lab.2.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · Duas edições do jornal",
+        "description": "Notícias de economia e investimentos: Selic, inflação, dividendo, imposto e risco.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar fato de conclusão e calcular o ganho que sobra depois de tudo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Fato ou conclusão?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O preço não conta tudo\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O cachê compra menos\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leiam uma notícia sobre preços. O que nela é fato e o que é palpite de alguém?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Fato ou conclusão?. Leia as duas edições. Separe o que a notícia informa do que alguém concluiu a partir dela. → A meta foi de 12% para 14%: 2 pontos percentuais. “Vai aumentar tudo” é a opinião de uma loja, e não um fato.",
+          "Rodada 2: O preço não conta tudo. O festival comprou uma ação por R$ 120. Compare o que entrou e o que saiu. O preço sozinho conta a história toda? → Saíram 120. Entraram 9 e 126. O ganho foi de R$ 15: seis do preço e nove do dividendo.",
+          "Rodada 3: O cachê compra menos. O cachê da banda aumentou, e a corda de violão também. Leia as edições e descubra se a banda ganhou ou perdeu. → O cachê subiu 10% e a corda, 25%. Com mais reais na mão, a banda compra 3 cordas a menos. É a perda do poder de compra."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Fato ou conclusão?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Leia as duas edições. Separe o que a notícia informa do que alguém concluiu a partir dela.",
+                    "hints": [
+                      "A Selic é a taxa que serve de base para os juros do país. Fato dá para conferir; conclusão é palpite sobre o depois."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-2-0",
+                      "band": "arquiteto",
+                      "title": "Fato ou conclusão?",
+                      "goal": "Leia as duas edições. Separe o que a notícia informa do que alguém concluiu a partir dela.",
+                      "help": "A Selic é a taxa que serve de base para os juros do país. Fato dá para conferir; conclusão é palpite sobre o depois.",
+                      "apps": ["Jornal", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que é fato na edição de hoje?",
+                          "choices": [
+                            "A meta subiu 2 pontos",
+                            "Tudo vai aumentar",
+                            "O ingresso já subiu"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler ontem",
+                          "app": "Jornal",
+                          "say": "Toque em Ontem e leia os números.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ler hoje",
+                          "app": "Jornal",
+                          "say": "Agora toque em Hoje e veja o que mudou.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as edições e responda embaixo.",
+                          "tip": "Procure o que dá para conferir comparando as duas manchetes.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "jornal",
+                        "edicoes": [
+                          {
+                            "nome": "Ontem",
+                            "manchete": "Meta da Selic: 12% ao ano",
+                            "texto": "Ingressos do festival sem reajuste."
+                          },
+                          {
+                            "nome": "Hoje",
+                            "manchete": "Meta da Selic: 14% ao ano",
+                            "texto": "Loja diz que vai aumentar tudo."
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-2-0",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Ontem."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Hoje."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "Deixe aberta a edição mais recente."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A meta subiu 2 pontos"],
+                          "hint": "Procure o que dá para conferir comparando as duas manchetes.",
+                          "when": [
+                            {
+                              "is": "Tudo vai aumentar",
+                              "say": "Isso é o que a loja acha. Ela está falando do que ainda não aconteceu."
+                            },
+                            {
+                              "is": "O ingresso já subiu",
+                              "say": "Nenhuma das edições diz isso. Leia o texto de ontem."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["campo:fim", "A meta subiu 2 pontos"]
+                      ],
+                      "explanation": "A meta foi de 12% para 14%: 2 pontos percentuais. “Vai aumentar tudo” é a opinião de uma loja, e não um fato."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O preço não conta tudo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O festival comprou uma ação por R$ 120. Compare o que entrou e o que saiu. O preço sozinho conta a história toda?",
+                    "hints": [
+                      "O que sai do caixa diminui. O que entra aumenta. O resultado junta tudo."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-2-1",
+                      "band": "arquiteto",
+                      "title": "O preço não conta tudo",
+                      "goal": "O festival comprou uma ação por R$ 120. Compare o que entrou e o que saiu. O preço sozinho conta a história toda?",
+                      "help": "O que sai do caixa diminui. O que entra aumenta. O resultado junta tudo.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto o caixa ganhou?",
+                          "choices": ["R$ 6", "R$ 15", "R$ 135"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Compra",
+                          "app": "Investimentos",
+                          "say": "Toque em Compra. Saem R$ 120.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dividendo",
+                          "app": "Investimentos",
+                          "say": "Toque em Dividendo. Entram R$ 9.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Venda",
+                          "app": "Investimentos",
+                          "say": "Toque em Venda. Entram R$ 126.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O caixa está completo. Responda embaixo.",
+                          "tip": "Junte tudo o que entrou e tire o que saiu.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "momentos",
+                        "itens": [
+                          {
+                            "nome": "Compra",
+                            "valor": -120
+                          },
+                          {
+                            "nome": "Dividendo",
+                            "valor": 9
+                          },
+                          {
+                            "nome": "Venda",
+                            "valor": 126
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-2-1",
+                      "rules": [
+                        {
+                          "key": "mes:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Compra."
+                        },
+                        {
+                          "key": "mes:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Dividendo."
+                        },
+                        {
+                          "key": "mes:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Venda."
+                        },
+                        {
+                          "key": "mes",
+                          "accept": ["3"],
+                          "hint": "Termine no último momento, venda, para ver o resultado."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 15"],
+                          "hint": "Junte tudo o que entrou e tire o que saiu.",
+                          "when": [
+                            {
+                              "is": "R$ 6",
+                              "say": "Seis é só a diferença de preço. O dividendo também entrou."
+                            },
+                            {
+                              "is": "R$ 135",
+                              "say": "Cento e trinta e cinco é tudo o que entrou. Falta tirar a compra."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "R$ 15"]],
+                      "explanation": "Saíram 120. Entraram 9 e 126. O ganho foi de R$ 15: seis do preço e nove do dividendo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O cachê compra menos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O cachê da banda aumentou, e a corda de violão também. Leia as edições e descubra se a banda ganhou ou perdeu.",
+                    "hints": ["Pergunte quantas cordas o cachê compra em cada ano."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-0-2-2",
+                      "band": "arquiteto",
+                      "title": "O cachê compra menos",
+                      "goal": "O cachê da banda aumentou, e a corda de violão também. Leia as edições e descubra se a banda ganhou ou perdeu.",
+                      "help": "Pergunte quantas cordas o cachê compra em cada ano.",
+                      "apps": ["Jornal", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas cordas o cachê comprava antes, e quantas compra agora?",
+                          "choices": [
+                            "Antes 25, agora 22",
+                            "Antes 25, agora 27",
+                            "Antes 20, agora 25"
+                          ]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que aconteceu com o cachê?",
+                          "choices": [
+                            "Subiu menos que o preço da corda",
+                            "Subiu mais que o preço da corda",
+                            "Ficou igual"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler ano passado",
+                          "app": "Jornal",
+                          "say": "Toque em Ano passado e leia os números.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ler este ano",
+                          "app": "Jornal",
+                          "say": "Agora toque em Este ano e veja o que mudou.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as edições e responda embaixo. São duas perguntas.",
+                          "tip": "Em cada edição, divida o cachê pelo preço da corda.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "jornal",
+                        "edicoes": [
+                          {
+                            "nome": "Ano passado",
+                            "manchete": "Cachê da banda: R$ 500",
+                            "texto": "A corda de violão custa R$ 20."
+                          },
+                          {
+                            "nome": "Este ano",
+                            "manchete": "Cachê da banda: R$ 550",
+                            "texto": "A corda de violão custa R$ 25."
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-0-2-2",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Ano passado."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Este ano."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "Deixe aberta a edição mais recente."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Antes 25, agora 22"],
+                          "hint": "Em cada edição, divida o cachê pelo preço da corda.",
+                          "when": [
+                            {
+                              "is": "Antes 25, agora 27",
+                              "say": "Essa conta usou o preço antigo. A corda agora custa R$ 25."
+                            },
+                            {
+                              "is": "Antes 20, agora 25",
+                              "say": "Vinte e vinte e cinco são os preços da corda."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Subiu menos que o preço da corda"],
+                          "hint": "O cachê subiu 10%. E a corda?",
+                          "when": [
+                            {
+                              "is": "Subiu mais que o preço da corda",
+                              "say": "A corda subiu R$ 5 sobre R$ 20, que é 25%."
+                            },
+                            {
+                              "is": "Ficou igual",
+                              "say": "Ele foi de 500 para 550. O que ele compra é que diminuiu."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["campo:fim", "Antes 25, agora 22"],
+                        ["campo:p1", "Subiu menos que o preço da corda"]
+                      ],
+                      "explanation": "O cachê subiu 10% e a corda, 25%. Com mais reais na mão, a banda compra 3 cordas a menos. É a perda do poder de compra."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.2.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Duas edições do jornal",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Separar fato de conclusão e calcular o ganho que sobra depois de tudo.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "aq.lab.2.0.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}
