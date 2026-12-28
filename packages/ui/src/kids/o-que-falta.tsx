@@ -36,7 +36,7 @@ export function OQueFalta({
 }: {
   passos?: readonly PassoQueFalta[]
   /** O desenho da frase, quando não há passos. */
-  figura?: { icone: Icone; cor: CorDeFuncao }
+  figura?: { icone: Icone; cor?: CorDeFuncao }
   /** "Veja o vídeo até o fim." */
   frase: ReactNode
   /** "40%", do Inventor em diante. */
@@ -92,7 +92,11 @@ export function OQueFalta({
           })}
         </ol>
       ) : figura ? (
-        <Ladrilho icone={figura.icone} cor={figura.cor} />
+        <Ladrilho
+          icone={figura.icone}
+          cor={figura.cor}
+          className={figura.cor ? undefined : 'kz-falta__espera'}
+        />
       ) : null}
       {/* A conta muda o tempo todo: fica fora da região viva, para o leitor não repetir a frase. */}
       <div className="kz-falta__texto">

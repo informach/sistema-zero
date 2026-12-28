@@ -80,7 +80,9 @@ export function createAccessRights(input: {
   const rights = new DrizzleAccessRightsRepository(db, logger)
   const operations = new DrizzleAccessRightsOperationsRepository(db)
   const ownership = new DrizzleWorkOwnership(db)
-  const id = () => randomUUID()
+  // Apenas a chave técnica de novas linhas de auditoria. A ordem temporal do UUIDv7
+  // concentra os INSERTs no índice sem mudar o relógio da decisão nem os ids dos direitos.
+  const auditId = () => Bun.randomUUIDv7()
   const decisions = new AccessDecisionService({
     identity,
     policy: new MembersAccessPolicyAuthority({
@@ -92,7 +94,7 @@ export function createAccessRights(input: {
     }),
     rights,
     clock,
-    id,
+    id: auditId,
     logger,
   })
   const learner = new LearnerAccessService({
@@ -100,7 +102,7 @@ export function createAccessRights(input: {
     decisions,
     rights,
     clock,
-    id,
+    id: auditId,
     logger,
   })
   const guardianCoverage = new GuardianCoverageService({
@@ -134,7 +136,7 @@ export function createAccessRights(input: {
     rights,
     operations,
     clock,
-    id,
+    id: () => randomUUID(),
     logger,
     sampleRate: env.ACCESS_SHADOW_SAMPLE_RATE ?? 0.1,
   })

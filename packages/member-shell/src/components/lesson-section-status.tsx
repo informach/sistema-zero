@@ -9,6 +9,7 @@ import {
   Box,
   Check,
   Clapperboard,
+  Clock,
   Code2,
   Flag,
   FlaskConical,
@@ -204,6 +205,17 @@ function CaminhoDaParte({
           comConta && agora?.quanto !== undefined ? `${Math.floor(agora.quanto * 100)}%` : null
         }
         ouvir={agora ? falar('Ouvir o que falta', ['Para seguir:', ...faltam.map(frase)]) : null}
+      />
+    )
+  }
+  if (items.length === 1 && items[0]?.kind === 'LESSON_COMING_SOON') {
+    const texto = frase(items[0]).replace(/\.?$/, '.')
+    return (
+      <OQueFalta
+        className={className}
+        figura={{ icone: Clock }}
+        frase={texto}
+        ouvir={falar('Ouvir o que falta', [texto])}
       />
     )
   }
