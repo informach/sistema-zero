@@ -107,16 +107,20 @@ function EscolhaDeProjeto({
       >
         <ArteDaFerramenta
           id={id}
-          className="m-3 size-18 rounded-(--fx-raio) sm:m-0 sm:h-28 sm:w-full sm:rounded-none"
+          className="m-[calc(var(--fx-vao)*0.6)] size-18 rounded-(--fx-raio) sm:m-0 sm:h-23 sm:w-full sm:rounded-none lg:h-28"
         />
-        <span className="flex min-w-0 flex-1 flex-col gap-1.5 p-[calc(var(--fx-vao)*0.6)] max-sm:pl-0">
+        <span className="flex min-w-0 flex-1 flex-col gap-[0.35em] p-[calc(var(--fx-vao)*0.6)] max-sm:pl-0">
           <span className="kz-nome">{nome}</span>
           <span className="kz-apoio">{frase}</span>
           {selos.length ? (
             <span className="mt-auto flex flex-wrap gap-1.5 pt-1 max-sm:hidden">{selos}</span>
           ) : null}
         </span>
-        <ChevronRight aria-hidden strokeWidth={3} className="mr-3 size-5 shrink-0 sm:hidden" />
+        <ChevronRight
+          aria-hidden
+          strokeWidth={3}
+          className="mr-[calc(var(--fx-vao)*0.6)] size-5 shrink-0 sm:hidden"
+        />
       </Cartao>
     </li>
   )
@@ -189,7 +193,7 @@ export function Escolhas({
   const abre = ({ estado }: Escolha) =>
     estado === 'abre' || (estado === 'cursos' && faixa === 'faisca')
   return (
-    <section aria-label={titulo} className="flex flex-col gap-[calc(var(--fx-vao)*0.7)]">
+    <section aria-label={titulo} className="flex flex-col gap-[calc(var(--fx-vao)*0.6)]">
       {semTitulo || faixa === 'faisca' ? null : (
         <TituloDaParte ouvir={crianca ? [titulo] : null}>{titulo}</TituloDaParte>
       )}

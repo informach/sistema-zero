@@ -65,9 +65,10 @@ export function AindaTemDuvida() {
     <Cartao
       como="section"
       aria-labelledby="ajuda-duvida"
-      className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*.6)]"
+      solto
+      className="kz-linha flex-wrap px-(--fx-vao) py-[calc(var(--fx-vao)*0.6)]"
     >
-      <Ladrilho icone={Mail} cor="noite" />
+      <Ladrilho icone={Mail} cor="noite" className="[--kz-lado:calc(var(--fx-ladrilho)*1.2)]" />
       <h2 id="ajuda-duvida" className="kz-nome m-0 min-w-0 flex-1">
         Ainda tem dúvida?
       </h2>

@@ -8,6 +8,20 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirPreferencias(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const opcoes = page.locator('.kz-jeito .kz-escolhas--linha > button')
+  assert.equal(await opcoes.count(), 2)
+  const [a, b] = await Promise.all([opcoes.first().boundingBox(), opcoes.last().boundingBox()])
+  if (page.viewportSize().width === 1440) {
+    assert.equal(a.y, b.y, 'as duas opções de Início ficam lado a lado')
+    assert.ok(Math.abs(a.width - b.width) < 1)
+  }
+  if (page.viewportSize().width <= 390) {
+    assert.ok(b.y >= a.y + a.height, 'no celular as opções ocupam uma linha cada')
+  }
+}
+
 const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
 
 const nomeInvalido = depois(mudarNome, async (p) => {
@@ -352,7 +366,7 @@ const DO_EXPLORADOR = [
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
   ['dias', 'ferias', 'Ferias'],
-  ['jeito', 'cheia', 'Jeito'],
+  ['jeito', 'cheia', 'Jeito', conferirPreferencias],
   ...CERTIFICADOS,
   ...RANKING,
   ...PERSONAGEM,
