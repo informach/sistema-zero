@@ -39,11 +39,16 @@
                 {
                   "quem": "lampada",
                   "coluna": 1,
-                  "linha": 2
+                  "linha": 1
                 },
                 {
                   "quem": "foguete",
                   "coluna": 4,
+                  "linha": 3
+                },
+                {
+                  "quem": "passaro",
+                  "coluna": 2,
                   "linha": 3
                 }
               ],
@@ -87,7 +92,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha uma coisa para mudar: a altura do foguete ou a carinha do pássaro. Mude só ela. Aperte Rodar. Toque na lâmpada e no foguete. O que ficou diferente? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Mude a altura do foguete ou a carinha do pássaro. Aperte Rodar. Toque na lâmpada e no foguete. O que ficou diferente? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1365,21 +1370,48 @@
             }
           },
           {
+            "id": "passaro-feliz-no-claro-parte-5",
+            "label": "O pássaro muda de carinha quando a luz acende.",
+            "hint": "Escolha o pássaro. Ponha o Ao acender, da gaveta amarela, e a Carinha embaixo.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  },
+                  {
+                    "does": "face",
+                    "who": "pronta:passaro",
+                    "when": "acender"
+                  }
+                ]
+              }
+            }
+          },
+          {
             "id": "foguete-so-com-luz",
-            "label": "O foguete só sobe se a luz está acesa.",
-            "hint": "O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.",
+            "label": "Com a luz acesa, o foguete sobe três casas.",
+            "hint": "No Ao tocar do foguete, ponha o Se com a lâmpada acesa. Dentro dele, escolha a seta para cima e o 3 no Andar.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_se",
-              "withinBlock": "sz_frame_cv_tocar",
+              "blockType": "sz_frame_cv_tocar",
               "fields": {
-                "COND": "luz-acesa"
+                "QUEM": "pronta:foguete"
               },
-              "inputBlocks": {
-                "FAZER": {
-                  "blockType": "sz_cv_andar",
-                  "fields": {
-                    "SETA": "cima"
+              "beforePattern": {
+                "blockType": "sz_cv_se",
+                "fields": {
+                  "COND": "luz-acesa"
+                },
+                "inputBlocks": {
+                  "FAZER": {
+                    "blockType": "sz_cv_andar",
+                    "fields": {
+                      "SETA": "cima",
+                      "CASAS": "3"
+                    }
                   }
                 }
               }
@@ -1416,6 +1448,21 @@
         "blockIds": ["video-parte-6"],
         "projectChecks": [
           {
+            "id": "comeca-no-escuro-parte-6",
+            "label": "O jogo começa no escuro.",
+            "hint": "O Acender mora na gaveta roxa, a da carinha. Toque na lâmpada do bloco e escolha a apagada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "light-off",
+                  "who": "pronta:lampada",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
             "id": "toque-acende-parte-6",
             "label": "O toque na lâmpada acende a luz.",
             "hint": "Ponha o Ao tocar da lâmpada. Embaixo dele, o Acender com a lâmpada acesa.",
@@ -1433,21 +1480,48 @@
             }
           },
           {
+            "id": "passaro-feliz-no-claro-parte-6",
+            "label": "O pássaro muda de carinha quando a luz acende.",
+            "hint": "Escolha o pássaro. Ponha o Ao acender, da gaveta amarela, e a Carinha embaixo.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  },
+                  {
+                    "does": "face",
+                    "who": "pronta:passaro",
+                    "when": "acender"
+                  }
+                ]
+              }
+            }
+          },
+          {
             "id": "foguete-so-com-luz-parte-6",
-            "label": "O foguete só sobe se a luz está acesa.",
-            "hint": "O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.",
+            "label": "Com a luz acesa, o foguete sobe três casas.",
+            "hint": "No Ao tocar do foguete, ponha o Se com a lâmpada acesa. Dentro dele, escolha a seta para cima e o 3 no Andar.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_se",
-              "withinBlock": "sz_frame_cv_tocar",
+              "blockType": "sz_frame_cv_tocar",
               "fields": {
-                "COND": "luz-acesa"
+                "QUEM": "pronta:foguete"
               },
-              "inputBlocks": {
-                "FAZER": {
-                  "blockType": "sz_cv_andar",
-                  "fields": {
-                    "SETA": "cima"
+              "beforePattern": {
+                "blockType": "sz_cv_se",
+                "fields": {
+                  "COND": "luz-acesa"
+                },
+                "inputBlocks": {
+                  "FAZER": {
+                    "blockType": "sz_cv_andar",
+                    "fields": {
+                      "SETA": "cima",
+                      "CASAS": "3"
+                    }
                   }
                 }
               }
@@ -1459,14 +1533,19 @@
             "hint": "Escolha o pássaro. No Começar dele, ponha o Repetir até, com a lâmpada acesa e o Pular dentro.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_repetir_ate",
-              "withinBlock": "sz_frame_cv_comecar",
+              "blockType": "sz_frame_cv_comecar",
               "fields": {
-                "COND": "luz-acesa"
+                "QUEM": "pronta:passaro"
               },
-              "inputBlocks": {
-                "FAZER": {
-                  "blockType": "sz_cv_pular"
+              "beforePattern": {
+                "blockType": "sz_cv_repetir_ate",
+                "fields": {
+                  "COND": "luz-acesa"
+                },
+                "inputBlocks": {
+                  "FAZER": {
+                    "blockType": "sz_cv_pular"
+                  }
                 }
               }
             }
@@ -1536,21 +1615,47 @@
             }
           },
           {
-            "id": "foguete-so-com-luz-parte-7",
+            "id": "passaro-feliz-no-claro-parte-7",
+            "label": "O pássaro muda de carinha quando a luz acende.",
+            "hint": "Escolha o pássaro. Ponha o Ao acender, da gaveta amarela, e a Carinha embaixo.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on"
+                  },
+                  {
+                    "does": "face",
+                    "who": "pronta:passaro",
+                    "when": "acender"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "altura-escolhida",
             "label": "O foguete só sobe se a luz está acesa.",
-            "hint": "O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.",
+            "hint": "No Ao tocar do foguete, ponha o Andar para cima dentro do Se com a lâmpada acesa.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_se",
-              "withinBlock": "sz_frame_cv_tocar",
+              "blockType": "sz_frame_cv_tocar",
               "fields": {
-                "COND": "luz-acesa"
+                "QUEM": "pronta:foguete"
               },
-              "inputBlocks": {
-                "FAZER": {
-                  "blockType": "sz_cv_andar",
-                  "fields": {
-                    "SETA": "cima"
+              "beforePattern": {
+                "blockType": "sz_cv_se",
+                "fields": {
+                  "COND": "luz-acesa"
+                },
+                "inputBlocks": {
+                  "FAZER": {
+                    "blockType": "sz_cv_andar",
+                    "fields": {
+                      "SETA": "cima"
+                    }
                   }
                 }
               }
@@ -1562,16 +1667,37 @@
             "hint": "Escolha o pássaro. No Começar dele, ponha o Repetir até, com a lâmpada acesa e o Pular dentro.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_repetir_ate",
-              "withinBlock": "sz_frame_cv_comecar",
+              "blockType": "sz_frame_cv_comecar",
               "fields": {
-                "COND": "luz-acesa"
+                "QUEM": "pronta:passaro"
               },
-              "inputBlocks": {
-                "FAZER": {
-                  "blockType": "sz_cv_pular"
+              "beforePattern": {
+                "blockType": "sz_cv_repetir_ate",
+                "fields": {
+                  "COND": "luz-acesa"
+                },
+                "inputBlocks": {
+                  "FAZER": {
+                    "blockType": "sz_cv_pular"
+                  }
                 }
               }
+            }
+          },
+          {
+            "id": "pulando-no-escuro-parte-7",
+            "label": "No escuro, o pássaro pula sem parar.",
+            "hint": "O pássaro parou logo? O jogo precisa começar com a luz apagada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "jump",
+                  "who": "pronta:passaro",
+                  "when": "comecar",
+                  "times": 3
+                }
+              ]
             }
           },
           {
@@ -1579,16 +1705,21 @@
             "label": "No escuro, o foguete avisa com um som.",
             "hint": "Ponha outro Se embaixo do primeiro. Escolha a lâmpada apagada e ponha um Som dentro.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:foguete",
-                "steps": [
-                  {
-                    "does": "sound",
-                    "who": "pronta:foguete",
-                    "when": "tocar"
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:foguete"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_se",
+                "fields": {
+                  "COND": "luz-apagada"
+                },
+                "inputBlocks": {
+                  "FAZER": {
+                    "blockType": "sz_cv_som"
                   }
-                ]
+                }
               }
             },
             "optional": true

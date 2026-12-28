@@ -45,11 +45,11 @@ export const decolaFoguete: FalasDoCurso = {
       cenario: 'entrada-do-clube',
       terminaEm: 'o palco escuro e o contorno em Rodar',
       partes: [
-        ...abertura('Hoje o Zappy ilumina o caminho.', 'No escuro, pode contar comigo!'),
+        ...abertura('E o Zappy veio ajudar a gente.', 'No escuro, pode contar comigo!'),
         ...promessa(
-          'Você vai montar um foguete que só sobe quando a luz está acesa.',
+          'Você vai programar este foguete. Ele só decola se a luz estiver acesa!',
           'palco-noite',
-          'O palco da noite entra ao lado da Helena: a lâmpada, o foguete e o pássaro.',
+          'O foguete fica parado no escuro. A mão toca na lâmpada e depois no foguete. Ele sobe três casas, ao lado da Helena.',
         ),
         ...vamos('O palco sai. Aparece a porta do clube.'),
         VIVA,
@@ -70,7 +70,7 @@ export const decolaFoguete: FalasDoCurso = {
         ),
         ALEGRE,
         cena(
-          'O Dedé está! A resposta é sim, então a porta abre.',
+          'Sim! Olha o crachá do Dedé. A porta abre e ele pode entrar.',
           'O Dedé mostra o crachá no peito. A porta abre, e ele passa.',
           [[DEDE, 'andar']],
           'quando a resposta é sim',
@@ -83,14 +83,14 @@ export const decolaFoguete: FalasDoCurso = {
         ),
         PENSATIVA,
         cena(
-          'A resposta é não. A porta fica fechada, e ele espera.',
-          'A porta não se mexe. O Dedé traz um banquinho para o ursinho esperar.',
+          'Sem crachá, a porta fica fechada. Olha o Dedé voltando pra ajudar! Agora o ursinho tem um crachá e pode entrar também.',
+          'A porta fica fechada. O Dedé volta, entrega um crachá ao urso e só então a porta se abre.',
           [[DEDE, 'apresentar']],
           'quando a resposta é não',
           ['ursinho', 'mover'],
         ),
         VIVA,
-        'O foguete do jogo também faz uma pergunta antes de subir.',
+        'O foguete também tem uma regra. Em vez de olhar o crachá, ele olha a luz.',
         ANIMA,
         ve(
           'Toque na bandeira verde.',
@@ -99,9 +99,22 @@ export const decolaFoguete: FalasDoCurso = {
           1.5,
         ),
         ve(
-          'Depois, toque no foguete e descubra o que ele está esperando.',
+          'Toque no foguete.',
           'foguete',
-          'A mão toca no foguete, no escuro, e ele não sai do lugar. O pássaro pula sem parar.',
+          'O pássaro pula no escuro. A mão toca no foguete, que não sobe.',
+          1,
+        ),
+        ve(
+          'Ele ficou parado. Agora toque na lâmpada.',
+          'lampada',
+          'A mão toca na lâmpada e o pássaro para.',
+          1,
+        ),
+        ve(
+          'Toque de novo no foguete e veja a diferença!',
+          'foguete',
+          'O foguete sobe até a última casa e fica lá.',
+          2,
         ),
       ],
     },
@@ -109,11 +122,11 @@ export const decolaFoguete: FalasDoCurso = {
       'Começa no escuro',
       ALEGRE,
       ve(
-        'Este é o nosso palco. A lâmpada está acesa, e dá para ver tudo.',
+        'Vamos montar o jogo do foguete! Olhe o palco. A lâmpada está acesa.',
         'palco-noite',
         'O Estúdio com a mesa vazia. No palco claro, a lâmpada acesa ganha um contorno.',
       ),
-      'A gente quer o contrário: o jogo começa, e fica tudo escuro.',
+      'Quando a gente apertar Rodar, o palco precisa ficar escuro. Vou mostrar como.',
       CALMA,
       quem(
         'Quem cuida da luz é a lâmpada. Eu toco nela, embaixo do palco.',
@@ -136,7 +149,7 @@ export const decolaFoguete: FalasDoCurso = {
         NOVO,
       ),
       faz(
-        'A lâmpada do bloco está acesa: assim, ele acende a luz.',
+        'Olha a lâmpada acesa aqui no bloco. Desse jeito, ele acende a luz.',
         'bloco-acender',
         'A lâmpada acesa, dentro do bloco, ganha um contorno.',
       ),
@@ -149,7 +162,7 @@ export const decolaFoguete: FalasDoCurso = {
         'Eu escolho a apagada. Olha: o nome do bloco mudou para Apagar!',
         'bloco-acender',
         'A mão toca na lâmpada apagada. O menu fecha. O bloco troca o nome para Apagar, que ganha um contorno.',
-        2.5,
+        0.7,
       ),
       CURIOSA,
       pensa(
@@ -194,11 +207,11 @@ export const decolaFoguete: FalasDoCurso = {
       'O toque que acende',
       ALEGRE,
       roda(
-        'O nosso jogo começa no escuro. Agora a gente precisa de um jeito de acender a luz.',
+        'O Começar já apaga a luz. Mas olha o que acontece se eu tocar na lâmpada.',
         'lampada',
-        'O Estúdio com o grupo do Começar. O jogo liga, e a luz apaga.',
+        'A mão toca em Rodar e depois na lâmpada. Ainda não existe o segundo grupo. A luz não acende.',
       ),
-      'Vai ser assim: eu toco na lâmpada, e ela acende.',
+      'Nada! Ainda falta ensinar a lâmpada a acender quando eu tocar nela.',
       CURIOSA,
       pensa(
         'Você já conhece o bloco que espera um toque. Qual é a figura dele?',
@@ -228,9 +241,9 @@ export const decolaFoguete: FalasDoCurso = {
         'Agora são dois grupos. O de cima apaga a luz no começo. O outro acende quando alguém toca.',
         'mesa',
         'Os dois grupos ganham um contorno, um de cada vez, quando são falados.',
-        2.5,
+        0.6,
       ),
-      rodar('Vou apertar Rodar. Ficou escuro.', 'O jogo liga, e a luz apaga.'),
+      rodar('Aperto Rodar. Ficou escuro.', 'O jogo liga, e a luz apaga.'),
       roda(
         'E eu toco na lâmpada, aqui no palco.',
         'lampada',
@@ -264,7 +277,7 @@ export const decolaFoguete: FalasDoCurso = {
       'O pássaro percebe',
       ALEGRE,
       roda(
-        'A nossa luz já acende com um toque.',
+        'Vamos testar o que já está pronto. Aperto Rodar e toco na lâmpada. Acendeu!',
         'lampada',
         'O Estúdio com os dois grupos da lâmpada. A mão toca na lâmpada, e a luz acende.',
       ),
@@ -274,7 +287,7 @@ export const decolaFoguete: FalasDoCurso = {
       abre('Abro a gaveta amarela, a da bandeira.', 'quando'),
       mostra('Este bloco, com a lâmpada, é o Ao acender.', 'Ao acender'),
       faz(
-        'Ele não espera um toque. Ele espera a luz acender.',
+        'Olha a diferença. O Ao tocar espera um toque no personagem. O Ao acender espera a luz acender.',
         'gaveta-quando',
         'O bloco Ao acender continua em destaque na gaveta, ao lado do Ao tocar.',
       ),
@@ -303,7 +316,7 @@ export const decolaFoguete: FalasDoCurso = {
         'passaro',
         'A mão toca na lâmpada. A luz acende, e o rosto do pássaro muda.',
       ),
-      'Ninguém tocou nele. Ele estava esperando a luz.',
+      'Eu toquei na lâmpada, mas quem mudou de carinha foi o pássaro!',
       ...vez(
         'O grupo do pássaro some. Os da lâmpada continuam na mesa.',
         quem('Escolha o pássaro, embaixo do palco.', 'passaro', 'no pássaro'),
@@ -319,7 +332,7 @@ export const decolaFoguete: FalasDoCurso = {
           'Pode deixar o rosto feliz, como o meu, ou tocar nele e escolher outro.',
           'campo-carinha',
           'O rostinho do bloco ganha um contorno. As outras carinhas aparecem por um instante, sem a mão.',
-          2.5,
+          0.8,
         ),
         rodar('Aperte Rodar, o botão verde.', 'O jogo liga, e a luz apaga.'),
         ve(
