@@ -6223,7 +6223,7 @@
       line-height: normal;
     }
     :is([data-band="explorador"], [data-band="faisca"])
-      .kz-montar[data-montando="quarto"]
+      .kz-montar:where([data-montando="quarto"])
       .kz-editor__fim
       > .kz-botao--figura
       .kz-ladrilho {
