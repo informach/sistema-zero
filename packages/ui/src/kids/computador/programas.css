@@ -875,7 +875,7 @@
     --pc-peca: 74%;
     display: grid;
     /* A fileira comprida diminui os quadrados: nenhum pode sair da janela. */
-    grid-template-columns: repeat(var(--kz-colunas), minmax(0, min(5.75rem, 13cqi)));
+    grid-template-columns: repeat(var(--kz-colunas), minmax(0, min(5.75rem, 14.5cqi)));
     gap: min(8px, 1.2cqi);
     min-width: 0;
     max-width: 100%;

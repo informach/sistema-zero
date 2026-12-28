@@ -23,3 +23,27 @@
   width: 100%;
   max-height: min(32vh, 360px);
 }
+
+/* Nenhuma palavra partida no meio. Nas folhas acima, use `overflow-wrap: break-word`, nunca `anywhere`: assim a
+   palavra inteira conta na largura mínima, e a peça desce para a linha de baixo. */
+.ix-clube .ix-pecas {
+  flex-wrap: wrap;
+}
+.mt-comandos button {
+  min-width: min-content;
+}
+@container (min-width: 660px) {
+  /* A coluna dos comandos fica estreita: um botão embaixo do outro, para o nome caber inteiro. */
+  .mt-corpo:not(:has(.mt-grupos)) .mt-comandos {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mt-corpo:not(:has(.mt-grupos)) .mt-comandos button {
+    flex: none;
+    width: 100%;
+  }
+  /* "Armazenamento" precisa caber em cada um dos quatro lugares do caminho. */
+  .mt-corpo:has(.mt-som) {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  }
+}
