@@ -21,6 +21,7 @@ import { NextResponse } from 'next/server'
 import type { z } from 'zod'
 import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import { r2PresignGetUgc } from '../server/r2'
+import { readMap } from './activity-map-read'
 import type { ActivityGateway, ActivitySession } from './activity-player'
 
 /** Os links curtos do desenho e da fala do item c (o navegador nunca vê a chave). */
@@ -93,6 +94,8 @@ const reply = (body: unknown, status = 200) =>
 const failure = (status: number, message: string) =>
   reply({ error: { code: 'ACTIVITY_LEARNING_UNAVAILABLE', message } }, status)
 
+const assessmentList = '/members/activity-assessments'
+
 export function createActivityLearningRoutes(deps: {
   session: ActivitySession
   gateway: ActivityGateway
@@ -127,12 +130,17 @@ export function createActivityLearningRoutes(deps: {
         if (params.getAll(key).length !== 1) return failure(400, 'Página inválida.')
       const query = Object.fromEntries(params)
       if (!querySchema.safeParse(query).success) return failure(400, 'Página inválida.')
-      const result = await deps.gateway(path, {
-        method: 'GET',
-        signal: request.signal,
-        timeoutMs: 8_000,
-        query,
-      })
+      // Só a lista de simulados alimenta o atalho do mapa. Relatórios e notas
+      // preservam a leitura ou gravação única.
+      const result =
+        path === assessmentList
+          ? await readMap(deps.gateway, request.signal, path, query)
+          : await deps.gateway(path, {
+              method: 'GET',
+              signal: request.signal,
+              timeoutMs: 8_000,
+              query,
+            })
       if (result.status >= 400)
         return failure(
           [400, 401, 403, 404, 409, 429].includes(result.status) ? result.status : 503,
@@ -163,7 +171,7 @@ export function createActivityLearningRoutes(deps: {
       GET: (request: Request) =>
         read(
           request,
-          '/members/activity-assessments',
+          assessmentList,
           ActivityAssessmentCandidatesSchema,
           ActivityAssessmentCandidatesQuerySchema,
           false,
