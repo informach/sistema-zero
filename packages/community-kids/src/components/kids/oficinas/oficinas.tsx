@@ -219,24 +219,18 @@ function Encontro({ encontro }: { encontro: LearnerMeeting }) {
     faisca && !aberta
       ? `${encontro.day}, ${com(encontro.teacher)}`
       : `${encontro.when}, ${com(encontro.teacher)}`
+  const calendario = <Ladrilho icone={CalendarDays} cor="laranja" />
   const fala = aberta
-    ? 'A sala está abrindo. Toque em Entrar na sala.'
+    ? `${ESTADOS[encontro.state].nome}. Toque em Entrar na sala.`
     : foi
       ? 'Este encontro já aconteceu.'
       : 'Este é o seu próximo encontro.'
   return (
-    <Cartao
-      aria-labelledby="proxima-oficina"
-      className="grid overflow-hidden p-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
-    >
-      <span className="grid place-items-end justify-center bg-(--kz-teal) px-4 pt-4">
-        <img
-          src={HELENA}
-          alt=""
-          className="h-44 w-auto object-contain object-bottom md:h-[clamp(13rem,22vw,17.5rem)]"
-        />
+    <Cartao solto aria-labelledby="proxima-oficina" className="kz-proxima-oficina">
+      <span className="kz-proxima-oficina__arte">
+        <img src={HELENA} alt="" />
       </span>
-      <div className="flex min-w-0 flex-col items-start justify-center gap-[calc(var(--fx-vao)*.5)] p-(--fx-vao)">
+      <div className="kz-proxima-oficina__texto">
         <EstadoDoEncontro encontro={encontro} proximo />
         <span className="kz-linha">
           <h2 id="proxima-oficina" className="kz-titulo m-0 [overflow-wrap:anywhere]">
@@ -245,8 +239,14 @@ function Encontro({ encontro }: { encontro: LearnerMeeting }) {
           {crianca ? <ZappyOuvirButton textos={[fala]} compacto /> : null}
         </span>
         {faisca ? (
-          <p className="kz-linha m-0">
-            <Ladrilho icone={CalendarDays} cor="laranja" />
+          <p className="kz-linha kz-proxima-oficina__dia">
+            {aberta || foi ? (
+              calendario
+            ) : (
+              <a href={encontro.href} aria-label="Ver o encontro" title="Ver o encontro">
+                {calendario}
+              </a>
+            )}
             {quando}
           </p>
         ) : (
@@ -257,19 +257,19 @@ function Encontro({ encontro }: { encontro: LearnerMeeting }) {
         )}
         <div className="kz-acoes">
           {aberta ? (
-            <Botao {...abrir(encontro)} papel="seguir" icone={DoorOpen}>
+            <Botao {...abrir(encontro)} papel="seguir" icone={DoorOpen} grande>
               Entrar na sala
             </Botao>
           ) : foi ? (
             <Botao {...abrir(encontro)} papel="seguir" icone={Play}>
               Ver de novo
             </Botao>
-          ) : (
+          ) : !faisca ? (
             <Botao {...abrir(encontro)} papel="outro">
               Ver o encontro
             </Botao>
-          )}
-          {faisca ? <ChamarAdulto /> : null}
+          ) : null}
+          {faisca ? <ChamarAdulto grande={!aberta && !foi} /> : null}
         </div>
         {aberta && !crianca && teste && devicesPassed(teste) ? (
           <p className="kz-apoio kz-linha m-0">

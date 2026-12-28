@@ -1179,6 +1179,131 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 
+/* A próxima oficina. A foto segue as alturas das pranchas, o texto pode crescer. */
+.kz-proxima-oficina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.kz-proxima-oficina__arte {
+  display: grid;
+  place-items: end center;
+  background: var(--kz-teal);
+  padding: 1.125rem 1.125rem 0;
+}
+.kz-proxima-oficina__arte > img {
+  width: auto;
+  height: min(11rem, 25dvh);
+  object-fit: contain;
+  object-position: bottom;
+}
+.kz-proxima-oficina__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 0.5);
+  min-width: 0;
+  padding: var(--fx-vao);
+  overflow-wrap: anywhere;
+}
+.kz-proxima-oficina__texto > .kz-linha,
+.kz-proxima-oficina__texto > .kz-acoes {
+  max-width: 100%;
+}
+.kz-proxima-oficina__dia {
+  margin: 0;
+}
+.kz-proxima-oficina__dia a {
+  border-radius: var(--fx-raio);
+  flex: none;
+}
+.kz-proxima-oficina__dia a:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 4px;
+}
+@media (width >= 48rem) {
+  .kz-proxima-oficina {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .kz-proxima-oficina__arte > img {
+    height: 13.25rem;
+  }
+  [data-band="inventor"] .kz-proxima-oficina__arte > img {
+    height: 15.75rem;
+  }
+  :is([data-band="explorador"], [data-band="construtor"]) .kz-proxima-oficina__arte > img {
+    height: 17.625rem;
+  }
+}
+/* Na Faísca a arte tem moldura branca e o calendário dá acesso ao encontro marcado. */
+[data-band="faisca"] .kz-proxima-oficina {
+  padding: 1.25rem;
+  gap: 1.375rem;
+}
+[data-band="faisca"] .kz-proxima-oficina__arte {
+  border-radius: var(--fx-raio);
+  padding: 1rem 1rem 0;
+}
+[data-band="faisca"] .kz-proxima-oficina__texto {
+  gap: 1.375rem;
+  padding: 0;
+}
+[data-band="faisca"] .kz-proxima-oficina .kz-titulo {
+  font-size: min(2.625rem, var(--fx-titulo));
+}
+@media (width >= 48rem) {
+  [data-band="faisca"] .kz-proxima-oficina {
+    grid-template-columns: min(30rem, 47.06%) minmax(0, 1fr);
+    gap: clamp(1rem, 2.25vw, 2rem);
+    align-items: center;
+  }
+  [data-band="faisca"] .kz-proxima-oficina__arte > img {
+    height: 17.875rem;
+  }
+  .kz-proxima-oficina__dia {
+    font-size: 1.6875rem;
+  }
+  .kz-proxima-oficina__dia .kz-ladrilho {
+    --kz-lado: var(--fx-toque);
+  }
+}
+
+/* Em telas curtas a figura cede altura antes que o botão encoste na barra do celular. */
+@media (width < 40rem) and (height <= 44rem) {
+  .kz-proxima-oficina__arte {
+    padding-top: 0.5rem;
+  }
+  .kz-proxima-oficina__arte > img {
+    height: 12dvh;
+  }
+  .kz-proxima-oficina__texto {
+    padding: 0.75rem;
+  }
+  .kz-proxima-oficina .kz-proxima-oficina__texto .kz-titulo {
+    font-size: max(var(--fx-cartao), 1.5rem);
+  }
+  [data-band="faisca"] .kz-proxima-oficina {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  [data-band="faisca"] .kz-proxima-oficina__texto {
+    gap: 0.75rem;
+  }
+}
+@media (width < 40rem) {
+  .kz-proxima-oficina .kz-acoes > .kz-botao--grande {
+    padding-inline: min(4vw, 1rem);
+  }
+}
+
+/* No celular pequeno o título já ocupa duas linhas. A apresentação continua no Ouvir. */
+@media (width < 24rem) and (height <= 44rem) {
+  .kz-cabecalho:has(+ .kz-proxima-oficina) .kz-cabecalho__frase {
+    display: none;
+  }
+}
+
 /* A ilustração da agenda vazia acompanha a escala de cada faixa. */
 .kz-oficinas-vazio > img {
   width: auto;

@@ -47,6 +47,14 @@ const AGENDA = [
   encontro('regra', -DIA, { title: 'Primeira regra do jogo', occurrenceState: 'ended' }),
 ]
 
+// Nas pranchas a Faísca vê o encontro de amanhã. As outras faixas veem a sala abrindo.
+const proposta = [
+  faixa === 'faisca'
+    ? encontro('amanha', DIA, { title: 'Vamos fazer um robô!' })
+    : encontro('abrindo', 5 * 60_000, { title: 'Vamos fazer um robô', occurrenceState: 'lobby' }),
+  ...AGENDA.slice(1),
+]
+
 if (cena === 'video') transmitirNaProva()
 const cenaDaSala = (cena === 'caiu' || cena === 'video' ? 'aberta' : cena) as CenaDaSala
 let aparelho: string | undefined
@@ -59,7 +67,15 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     return cena === 'falha'
       ? Response.json({}, { status: 503 })
       : Response.json(
-          agenda(...(cena === 'vazia' ? [] : cena === 'marcada' ? AGENDA.slice(1) : AGENDA)),
+          agenda(
+            ...(cena === 'vazia'
+              ? []
+              : cena === 'marcada'
+                ? AGENDA.slice(1)
+                : cena === 'proposta'
+                  ? proposta
+                  : AGENDA),
+          ),
         )
   if (url.pathname.startsWith('/api/live/courses/')) return Response.json(AULA)
   if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname))
