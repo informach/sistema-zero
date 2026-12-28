@@ -42,6 +42,7 @@ describe('MP-45: a sala de jogo da criança, só as rotas que ela usa', () => {
     ['GET', `/api/multiplayer/salas/${ROOM}/lugares`],
     ['POST', `/api/multiplayer/salas/${ROOM}/denuncia`],
     ['POST', `/api/multiplayer/salas/${ROOM}/ambiente-python`],
+    ['POST', `/api/multiplayer/salas/${ROOM}/jogo-pro`],
     ['POST', '/api/multiplayer/convites/consulta'],
     ['POST', '/api/multiplayer/convites/pedido'],
     ['GET', `/api/multiplayer/pedidos/${REQ}`],

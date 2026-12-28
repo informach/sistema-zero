@@ -51,11 +51,17 @@ function pixChargeKey(
  * de sempre: auto-retry, "aguarde" no 409, polling do status e expiração.
  */
 export default function PixCheckout({
+  total,
+  blocked = false,
+  onPendingChange,
   contact,
   couponCode,
   successPath,
   offerSlug,
 }: {
+  total?: string
+  blocked?: boolean
+  onPendingChange?: (pending: boolean) => void
   contact: CheckoutContactInput | null
   couponCode?: string
   /** Para onde ir quando o pagamento confirmar (próximo passo do funil; obrigatório). */
@@ -69,6 +75,12 @@ export default function PixCheckout({
   const [erro, setErro] = useState<string | null>(null)
   const [aguardando, setAguardando] = useState(false)
   const [copiado, setCopiado] = useState(false)
+  const [manual, setManual] = useState('')
+  const [copyError, setCopyError] = useState(false)
+  const [consulting, setConsulting] = useState(false)
+  useEffect(() => {
+    onPendingChange?.(started && !erro)
+  }, [started, erro, onPendingChange])
   const [expirado, setExpirado] = useState(false)
   const chargeKey = useMemo(
     () => pixChargeKey(contact, couponCode, offerSlug),
@@ -133,6 +145,9 @@ export default function PixCheckout({
     lastChargeKey.current = chargeKey
     genericAttempts.current = 0
     inProgressCycles.current = 0
+    if (blocked) return
+    setManual('')
+    setCopyError(false)
     setStarted(true)
     setPix(null)
     setPaymentId(null)
@@ -140,7 +155,7 @@ export default function PixCheckout({
     setAguardando(false)
     setExpirado(false)
     requestPix()
-  }, [chargeKey, requestPix, clearRetryTimer])
+  }, [blocked, chargeKey, requestPix, clearRetryTimer])
 
   // Dados que compõem a cobrança mudaram (contato ou cupom): volta ao estado
   // inicial para o usuário gerar de novo — NUNCA regenera sozinho.
@@ -191,13 +206,135 @@ export default function PixCheckout({
     if (!pix) return
     try {
       await navigator.clipboard.writeText(pix.copiaECola)
+      setCopyError(false)
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
     } catch {
-      /* clipboard indisponível */
+      setCopyError(true)
     }
   }
 
+  async function consult() {
+    if (!paymentId || consulting) return
+    setConsulting(true)
+    try {
+      const r = await apiGet<StatusResp>('/api/checkout/' + paymentId)
+      if (r.status === 'PAID') {
+        window.location.href = successPath
+        return
+      }
+      if (r.pix) setPix(r.pix)
+      if (['FAILED', 'CANCELED', 'EXPIRED'].includes(r.status)) {
+        setExpirado(true)
+        setManual(
+          'Este Pix não foi aprovado. Se o valor saiu da conta, fale com a equipe antes de tentar novamente.',
+        )
+      } else
+        setManual(
+          'Estamos aguardando a confirmação. Assim que o curso estiver liberado, o link chegará no e-mail da compra.',
+        )
+    } catch {
+      setManual(
+        'Não conseguimos verificar o pagamento. Se o valor saiu da conta, não pague de novo.',
+      )
+    } finally {
+      setConsulting(false)
+    }
+  }
+  if (total && started) {
+    return (
+      <div className="stack">
+        {erro ? (
+          <>
+            <p className="note bad" role="alert">
+              {erro} Se o valor saiu da conta, não pague de novo.
+            </p>
+            <button type="button" className="btn" disabled={blocked} onClick={createPix}>
+              Tentar de novo
+            </button>
+          </>
+        ) : expirado ? (
+          <>
+            <h2>O prazo deste Pix terminou</h2>
+            <p>
+              Se ainda não pagou, gere outro código. Se o valor já saiu da sua conta, confira o
+              pagamento primeiro.
+            </p>
+            <button
+              className="btn"
+              type="button"
+              disabled={blocked || consulting}
+              onClick={createPix}
+            >
+              Gerar outro Pix
+            </button>
+          </>
+        ) : pix ? (
+          <>
+            <h2>Pague {total} com Pix</h2>
+            <p>
+              Copie o código e cole em Pix Copia e Cola no aplicativo do banco. Depois de pagar,
+              volte aqui.
+            </p>
+            <input
+              aria-label="Código Pix copia e cola"
+              readOnly
+              value={pix.copiaECola}
+              onFocus={(e) => e.currentTarget.select()}
+            />
+            <button className="btn" type="button" onClick={copiar}>
+              Copiar código Pix
+            </button>
+            <p role="status">
+              {copyError
+                ? 'Não foi possível copiar. Selecione o código e copie manualmente.'
+                : copiado
+                  ? 'Código copiado. Agora cole no aplicativo do banco.'
+                  : ''}
+            </p>
+            {pix.imagemQrcodeBase64 && (
+              <details>
+                <summary>Prefiro usar o QR Code</summary>
+                <img
+                  className="mx-auto"
+                  width={220}
+                  height={220}
+                  alt="QR Code do Pix"
+                  src={
+                    pix.imagemQrcodeBase64.startsWith('data:')
+                      ? pix.imagemQrcodeBase64
+                      : 'data:image/png;base64,' + pix.imagemQrcodeBase64
+                  }
+                />
+              </details>
+            )}
+            <p className="note">
+              Esta página mostra a confirmação. Se o valor já saiu da sua conta, não pague de novo.
+            </p>
+          </>
+        ) : (
+          <p role="status">Gerando Pix…</p>
+        )}
+        {paymentId && (
+          <button type="button" className="link" disabled={consulting} onClick={consult}>
+            {consulting
+              ? 'Consultando…'
+              : expirado
+                ? 'Já paguei este Pix'
+                : 'Já paguei e não recebi a confirmação'}
+          </button>
+        )}
+        {manual && (
+          <p role="status" className="note">
+            {manual}
+          </p>
+        )}
+        <a className="link" href="#ajuda">
+          Preciso de ajuda
+        </a>
+      </div>
+    )
+  }
   if (erro)
     return (
       <div className="py-6 text-center">
@@ -222,6 +359,12 @@ export default function PixCheckout({
     )
 
   // Estado inicial: explica o Pix e só gera o código por clique explícito.
+  if (total && !started)
+    return (
+      <button type="button" disabled={blocked || !contact} className="btn" onClick={createPix}>
+        Gerar Pix de {total}
+      </button>
+    )
   if (!started)
     return (
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">

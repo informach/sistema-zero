@@ -407,9 +407,15 @@ export const TEACHING_PATHS = [
 
 const PROFESSOR = 'professor'
 
+// Somente a sala individual. A agenda geral e as filas continuam restritas à equipe.
+const TEACHING_ROOM =
+  /^\/admin\/professor\/ao-vivo\/[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$/
+
 /** O professor pode abrir este endereço? */
 export function teachingMayOpen(pathname: string): boolean {
-  return TEACHING_PATHS.some((prefix) => prefixMatches(pathname, prefix))
+  return (
+    TEACHING_ROOM.test(pathname) || TEACHING_PATHS.some((prefix) => prefixMatches(pathname, prefix))
+  )
 }
 
 /** Grupos visíveis p/ o papel (filtra grupo E itens; grupo sem item visível some). */

@@ -2220,14 +2220,15 @@ describe('MP-52: o Zappy no jogo com Multiplayer', () => {
     expect(prompt.allowed.some((entry) => entry.type.startsWith('multiplayer_'))).toBe(false)
   })
 
-  test('o Pro recebe a seção sem blocos, com o "mp" e sem prometer sala', () => {
+  test('o Pro recebe a seção sem blocos, com o "mp" e a sala só com as cópias do Estúdio (MP-50)', () => {
     const prompt = buildStudioZappyPrompt({
       question: 'Como uso o mp?',
       tier: resolveStudioTier('god', 'staff'),
       context: multiplayerContext(['game-3d', 'multiplayer'], 'pro'),
     })
     expect(prompt.system).toContain('# Multiplayer no Jogo 3D (JavaScript, Pro)')
-    expect(prompt.system).toContain('Um projeto Pro ainda não abre sala')
+    expect(prompt.system).toContain('As quatro telas e a sala abrem o jogo Pro enquanto as cópias')
+    expect(prompt.system).not.toContain('ainda não abre sala')
     expect(prompt.system).not.toContain('## Ordem para aprender')
   })
 

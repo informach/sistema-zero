@@ -75,6 +75,9 @@ export function safeLoginNext(raw: unknown): string | null {
   if (
     FAMILY_RETURNS.includes(url.pathname) ||
     COURSE_RETURN.test(url.pathname) ||
+    /^\/cursos\/(transformando-o-vilao-em-aliado|como-ajudar-seu-filho-autista-nas-frustracoes)\/comecar$/.test(
+      url.pathname,
+    ) ||
     isDetailReturn(url.pathname)
   )
     return url.pathname

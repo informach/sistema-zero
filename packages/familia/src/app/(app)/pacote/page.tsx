@@ -5,6 +5,7 @@ import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { PackageLockView } from '@/components/familia/package/package-lock-view'
+import { entradaCurso } from '@/lib/entrada-curso'
 import { assinarHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { withParentCourses } from '@/lib/learn-shelves'
 import {
@@ -99,7 +100,10 @@ export default async function PackageLockPage({
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
   // O catálogo Kids também contém cursos para adultos. Ofereça apenas a compra
   // vinculada a este curso e confirme produto e prazo na oferta vigente.
-  const standalone = parentCourse && standaloneFamilyCourse(parentCourse.courseSlug)
+  const staging = process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+  const entry = parentCourse && staging ? entradaCurso(parentCourse.courseSlug) : null
+  const standalone =
+    parentCourse && (!staging || entry) && standaloneFamilyCourse(parentCourse.courseSlug)
   const resolved =
     standalone && parentCourse?.salesOfferRef
       ? await getSaleOfferReadonly(parentCourse.salesOfferRef, 'kids').catch(() => null)
@@ -143,7 +147,8 @@ export default async function PackageLockPage({
           ? {
               offer: saleOffer,
               courseSlug: course.courseSlug,
-              coverImageUrl: course.coverImageUrl ?? null,
+              coverImageUrl: entry?.cover ?? course.coverImageUrl ?? null,
+              firstQuestion: entry?.question,
               creditoNoPacote: false,
             }
           : null

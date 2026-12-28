@@ -23,6 +23,12 @@ import type { CreationDownloadTicketView, SessionUser } from '../lib/types'
 import { StudioStorageDownloadError, signCreationDownload } from '../server/creation-download'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
 import {
+  buildMultiplayerRoomProGame,
+  configuredRoomProGame,
+  MultiplayerRoomProError,
+  type RoomProGameBuilder,
+} from '../server/multiplayer-room-pro'
+import {
   authorizeMultiplayerRoomPython,
   MultiplayerRoomPythonError,
 } from '../server/multiplayer-room-python'
@@ -35,6 +41,11 @@ import {
   NativeFreeClientError,
 } from '../server/native-free-creations-client'
 import type { r2PresignGetUgc } from '../server/r2'
+import {
+  opaqueStudioRuntimeExecutionId,
+  StudioProRuntimeInputError,
+  StudioProRuntimeUpstreamError,
+} from '../server/studio-pro-runtime'
 import {
   callStudioPublication,
   pinStudioPublicationRoom,
@@ -129,6 +140,11 @@ export interface MultiplayerRoutesDeps {
   presignGet: typeof r2PresignGetUgc
   /** O endereço público da borda (`MULTIPLAYER_SOCKET_URL`); vazio, a sala online não abre. */
   socketUrl(): string | undefined
+  /**
+   * MP-50: o compilador do jogo Pro da sala (o studio-runtime da configuração do app). Por padrão,
+   * `STUDIO_PRO_RUNTIME_URL`, `STUDIO_PRO_RUNTIME_TOKEN` e a origem pública `APP_PUBLIC_URL`.
+   */
+  buildRoomProGame?: RoomProGameBuilder
 }
 
 type RoomContext = { params: Promise<{ roomId: string }> }
@@ -811,6 +827,54 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         } catch (error) {
           if (error instanceof MultiplayerRoomPythonError)
             return json({ error: { code: error.code } }, error.status)
+          return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+        }
+      },
+    },
+    /**
+     * MP-50: o jogo Pro da sala, na página de quem joga. O jogo é lido pela borda com a sessão de
+     * quem pede (só quem tem lugar o recebe), na geração que a página conhece; o BFF monta a
+     * projeção das cópias (nunca a do navegador) e a compila no studio-runtime.
+     */
+    roomProGame: {
+      async POST(request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        const parsed = GenerationInput.safeParse(await readJson(request))
+        if (!roomId || !parsed.success) return invalid()
+        const build = deps.buildRoomProGame ?? configuredRoomProGame
+        const signal = AbortSignal.any([request.signal, AbortSignal.timeout(55_000)])
+        try {
+          return json(
+            await buildMultiplayerRoomProGame({
+              roomId,
+              generation: parsed.data.generation,
+              readArtifact: () =>
+                deps.gateway.gatewayFetch(room(roomId, 'artifact'), { method: 'GET' }),
+              build: async (project, templateId) =>
+                build({
+                  project,
+                  templateId,
+                  executionId: await opaqueStudioRuntimeExecutionId(
+                    'publication',
+                    'multiplayer-room-pro',
+                    roomId,
+                    String(parsed.data.generation),
+                  ),
+                  signal,
+                }),
+              signal,
+            }),
+            200,
+          )
+        } catch (error) {
+          if (error instanceof MultiplayerRoomProError)
+            return json({ error: { code: error.code } }, error.status)
+          if (error instanceof StudioProRuntimeInputError)
+            return json({ error: { code: 'PRO_BUILD_REFUSED', message: error.message } }, 422)
+          if (error instanceof StudioProRuntimeUpstreamError)
+            return json({ error: { code: 'PRO_BUILD_FAILED', message: error.message } }, 502)
           return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
         }
       },

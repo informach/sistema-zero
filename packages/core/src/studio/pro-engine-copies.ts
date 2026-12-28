@@ -4,6 +4,7 @@ import {
   STUDIO_PRO_ENGINE_COPIES,
   STUDIO_PRO_ENGINE_EQUIVALENT_COPIES,
 } from './pro-engine-copies.generated'
+import multiplayerLoaders from './pro-multiplayer-loaders.generated.json' with { type: 'json' }
 
 /**
  * As cópias do motor 2D que a conversão para o Pro escreve como arquivo do projeto
@@ -68,7 +69,24 @@ export const STUDIO_PRO_3D_PLATFORM_FILES = {
   'src/converted/sz-ext/world-3d.js': copies3D['world-3d'],
 } satisfies StudioProPlatformFiles
 
-export const STUDIO_PRO_PLATFORM_FILES: StudioProPlatformFiles = {
-  ...studioProEnginePlatformFiles(),
-  ...STUDIO_PRO_3D_PLATFORM_FILES,
+/**
+ * MP-50: o carregador da partida do Pro (o bootstrap oficial e a variante do motor com a porta
+ * nativa) que a projeção do jogo da partida põe no caminho da cópia do motor, nunca gravado no
+ * projeto. É da plataforma: fica fora do orçamento do autor, como a cópia. Gerado por
+ * `gen:pro-engine-copies` no Estúdio, que monta o carregador; acumula.
+ */
+export const STUDIO_PRO_MULTIPLAYER_LOADERS: StudioProPlatformFiles = multiplayerLoaders
+
+function mergePlatformFiles(...tables: StudioProPlatformFiles[]): StudioProPlatformFiles {
+  const merged: Record<string, string[]> = {}
+  for (const table of tables)
+    for (const [path, digests] of Object.entries(table))
+      merged[path] = [...new Set([...(merged[path] ?? []), ...digests])]
+  return merged
 }
+
+export const STUDIO_PRO_PLATFORM_FILES: StudioProPlatformFiles = mergePlatformFiles(
+  studioProEnginePlatformFiles(),
+  STUDIO_PRO_3D_PLATFORM_FILES,
+  STUDIO_PRO_MULTIPLAYER_LOADERS,
+)

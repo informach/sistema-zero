@@ -56,8 +56,11 @@ export interface MultiplayerEngineSupport {
   readonly dimension: '2d' | '3d'
   /** A sala online abre jogos do Clássico deste motor (aba "Jogar junto" e "Jogar com a turma"). */
   readonly classicRoom: true
-  /** O Pro deste motor: JavaScript tem o `mp` no código, mas ainda não abre sala; Python não. */
-  readonly pro: 'code-without-room' | 'no-room'
+  /**
+   * O Pro deste motor (MP-50): no JavaScript, o `mp` no código e as quatro telas e a sala com as
+   * cópias que o Estúdio escreveu; o Mundo 3D ainda sem sala (a foto do mundo); Python sem sala.
+   */
+  readonly pro: 'code-with-room' | 'code-without-room' | 'no-room'
   /** A cópia web baixada: abre o jogo publicado no Sistema Zero (JS) ou é recusada (Python). */
   readonly webCopy: 'opens-published-game' | 'refused'
 }
@@ -105,7 +108,12 @@ export const MULTIPLAYER_ENGINE_SUPPORT: Readonly<Record<EngineId, MultiplayerEn
           language,
           dimension: multiplayerEngineDimension(engineId),
           classicRoom: true,
-          pro: language === 'javascript' ? 'code-without-room' : 'no-room',
+          pro:
+            language === 'python'
+              ? 'no-room'
+              : engineId === 'world-3d'
+                ? 'code-without-room'
+                : 'code-with-room',
           webCopy: language === 'javascript' ? 'opens-published-game' : 'refused',
         }
         return [engineId, Object.freeze(support)]
@@ -271,9 +279,11 @@ function supportLines(support: MultiplayerEngineSupport, kind: 'classic' | 'pro'
   const lines: string[] = []
   if (kind === 'pro')
     lines.push(
-      support.pro === 'code-without-room'
-        ? 'Este projeto está no Pro: o Multiplayer fica no código, pelo "mp" (as regras em "mp.rules"). Um projeto Pro ainda não abre sala; a sala abre os jogos do Clássico.'
-        : 'Este projeto Python está no Pro. Um projeto Pro ainda não abre sala; a sala abre os jogos do Clássico.',
+      support.pro === 'code-with-room'
+        ? 'Este projeto está no Pro: o Multiplayer fica no código, pelo "mp" (as regras em "mp.rules"). As quatro telas e a sala abrem o jogo Pro enquanto as cópias do motor e do Multiplayer forem as que o Estúdio escreveu; uma cópia alterada fica guardada, mas não abre a partida.'
+        : support.pro === 'code-without-room'
+          ? 'Este projeto está no Pro: o Multiplayer fica no código, pelo "mp" (as regras em "mp.rules"). O Mundo 3D do Pro ainda não abre sala; a sala abre o Mundo 3D do Clássico.'
+          : 'Este projeto Python está no Pro. Um projeto Pro ainda não abre sala; a sala abre os jogos do Clássico.',
     )
   else
     lines.push(

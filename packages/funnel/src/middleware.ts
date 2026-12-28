@@ -11,6 +11,7 @@ import { redirectCandidate } from './server/campaign-redirect'
 import {
   commercialDestination,
   commercialEnabled,
+  commercialLink,
   existingOrderDestination,
 } from './server/commercial'
 import { getDeps } from './server/deps'
@@ -144,7 +145,9 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
       const response = new Response(null, {
         status: 302,
         headers: {
-          location: funnelLinkWithAttribution(destination, ctx.url),
+          location: commercial
+            ? commercialLink(destination, ctx.url)
+            : funnelLinkWithAttribution(destination, ctx.url),
           'cache-control': 'no-store',
         },
       })
@@ -186,6 +189,22 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     throw err
   }
   applySecurityHeaders(res.headers)
+  // A confirmação faz um POST explícito para o Família. Restrito às duas páginas de acesso.
+  if (
+    !ctx.isPrerendered &&
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' &&
+    /^\/kids\/(vilao-em-aliado|como-ajudar-seu-filho-autista-nas-frustracoes)\/obrigado\/?$/.test(
+      ctx.url.pathname,
+    ) &&
+    getEnv().FAMILY_COMMERCE_ENABLED
+  ) {
+    const familia = new URL(getEnv().COMMUNITY_URL).origin
+    res.headers.set(
+      'content-security-policy',
+      CSP.replace("form-action 'self'", "form-action 'self' " + familia),
+    )
+    res.headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+  }
   // `?indicacao=` ou `?lugar=` na página: a origem da próxima compra. O `/i/` grava a dele (e
   // nada sobrescreve um cookie de origem que a própria resposta já grava).
   if (

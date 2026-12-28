@@ -2,6 +2,7 @@
 
 import {
   PublicationRoomSection,
+  type RoomProGame,
   type RoomPythonRuntime,
 } from '@sistemazero/studio/multiplayer-room'
 import { ArrowLeft } from 'lucide-react'
@@ -71,6 +72,26 @@ export function SalaDoJogoPublicado({
     },
     [buscar],
   )
+  // MP-50: o jogo Pro da sala, compilado pelo BFF a partir do jogo da sala (só quem tem lugar).
+  const proGame = useMemo<RoomProGame>(
+    () => async (room, signal) => {
+      const resposta = await buscar(
+        `/api/multiplayer/salas/${encodeURIComponent(room.roomId)}/jogo-pro`,
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ generation: room.generation }),
+          cache: 'no-store',
+          signal,
+        },
+      )
+      const corpo: unknown = await resposta.json().catch(() => null)
+      if (!resposta.ok)
+        throw Object.assign(new Error('O jogo da sala não compilou.'), { status: resposta.status })
+      return corpo
+    },
+    [buscar],
+  )
   return (
     <main
       className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-4 px-4 py-6 sm:px-6"
@@ -92,6 +113,7 @@ export function SalaDoJogoPublicado({
         online={online}
         publicationId={playId}
         pythonRuntime={pythonRuntime}
+        proGame={proGame}
       />
     </main>
   )

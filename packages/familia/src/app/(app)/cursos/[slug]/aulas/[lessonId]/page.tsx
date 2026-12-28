@@ -3,6 +3,7 @@ import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
 import { ArrowRight, Lock } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { entradaCurso } from '@/lib/entrada-curso'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
 import { readAnotacoesDaAula } from '@/server/aprender-curso'
@@ -137,6 +138,11 @@ export default async function LessonPage({
       shareUrl={course.salesPageUrl ?? getEnv().FUNNEL_URL ?? null}
       anotacoes={anotacoes}
       parents={parents}
+      entrada={
+        index === 0 && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+          ? entradaCurso(course.slug)
+          : null
+      }
     />
   )
 }

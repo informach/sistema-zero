@@ -9,6 +9,7 @@
     "./multiplayer-compiler": "./src/official-extensions/multiplayer/compiler/index.ts",
     "./multiplayer-saved-project": "./src/official-extensions/multiplayer/server/savedProjectRules.ts",
     "./multiplayer-room": "./src/official-extensions/multiplayer/roomPlayer/index.ts",
+    "./multiplayer-pro-build": "./src/modes/pro/multiplayerBuild.ts",
     "./server-python-parser": "./src/python/language/server.ts",
     ".": "./src/index.ts",
     "./cenario-raylib": "./src/runtime/python/raylib/cenarioFonte.ts",

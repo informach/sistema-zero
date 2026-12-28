@@ -7214,3 +7214,22 @@ host põe no lugar do aviso padrão quando a criança da sessão mudou.
 
 `components/creator/explorador-host.tsx` entrega às galerias do Explorador a voz, os links e "Ver os cursos"; os
 clientes das quatro ferramentas o montam só nessa faixa. `lib/studio-game-marks.ts` aceita a resolução `restored`.
+
+## O computador das atividades (28/12/2026)
+
+`components/simulador/` desenha a mecânica `simulador` (`core/CLAUDE.md`) com as peças de `@sistemazero/ui/kids/computador`.
+Não há CSS próprio: medida, cor e botão vêm da régua da faixa, e `tests/computador-das-atividades.test.tsx` reprova classe ou
+cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão do Zappy.
+
+- `index.tsx` junta a mesa, as janelas e a barra; cada programa é um arquivo (`arquivos`, `navegador`, `editores`, `planilha`,
+  `dinheiro`, `laboratorios`, `avulsos`) e `desenhos.tsx` tem as figuras citadas em `art`.
+- Só aparecem os comandos do que está escolhido. Com arquivo na mão, Copiar e Recortar viram Colar.
+- **Na aula** (`na-aula.tsx`) os comandos entram no pé da própria aula por portal. O verde é um só: Conferir, depois a próxima
+  missão (`aoAcertar` do `FaiscaGameStage`) e, na última, o botão da aula. A ordem no pé e a missão sem cartão em volta estão em
+  `community-kids/src/app/aula.css`, fora de camada, senão as regras da aula vencem. No Admin e na Família o pé fica embaixo do
+  computador.
+- **Página solta**, com o CSS do Kids e sem servidor: `bun playground/computador.mjs` monta `.cache/computador/index.html`.
+  `?m=<arquivo>&a=<chave>&r=<rodada>&n=<ações|tudo>&faixa=<faixa>` abre uma rodada; `?aula=computacao/aula-8&parte=3&feitos=1`, a aula.
+- `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e
+  pelo caminho certo. `node playground/computador-medir.mjs 390x844` procura texto cortado, letra pequena, alvo menor que 44 px e
+  peça para fora da janela. Rodar os dois em 1280x800, 820x1180 e 390x844 ao mudar uma tela ou uma missão.

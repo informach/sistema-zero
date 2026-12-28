@@ -141,6 +141,21 @@ await runKidsComponentBrowser(
         // Com o Arquipélago (só da equipe) são seis lugares, e o celular pequeno não tem espaço.
         await abrir('/', largura, altura, nome === 'celular-pequeno' ? '' : '&jogo')
         await dedo(nome)
+        if (largura >= 390) {
+          const faisca = faixa === 'faisca'
+          const tablet = largura === 820
+          const topo = await page.locator('.kz-topo').boundingBox()
+          const miolo = await page
+            .locator('.kids-pagina')
+            .first()
+            .evaluate((el) => {
+              const css = getComputedStyle(el)
+              return [parseFloat(css.paddingTop), parseFloat(css.paddingLeft)]
+            })
+          assert.equal(topo.height, faisca ? (tablet ? 76 : 68) : 64, faixa)
+          const margem = faisca ? 32 : 28
+          assert.deepEqual(miolo, tablet ? [margem, margem] : [faisca ? 22 : 20, 16], faixa)
+        }
         const cortados = await navegacao
           .locator('.kz-menu__nome')
           .evaluateAll((nos) =>

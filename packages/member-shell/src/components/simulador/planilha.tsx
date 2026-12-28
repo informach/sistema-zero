@@ -1,0 +1,321 @@
+import { type PainelDe, painelDoTipo } from '@sistemazero/core/activity-games/simulador'
+import {
+  BarrasDoPc,
+  Comando,
+  type ComandoDaLinha,
+  Comandos,
+  LugarVazio,
+  SaidaDoPc,
+} from '@sistemazero/ui/kids/computador'
+import {
+  ArrowDownWideNarrow,
+  ChartColumn,
+  Divide,
+  Funnel,
+  Minus,
+  Plus,
+  Save,
+  Sigma,
+} from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { BotaoDeDesenho, desde } from '../kids'
+import { escrito, Janela, type Tela, useAtalhos } from './comum'
+import { Figura, Figuras } from './figura'
+
+const NUMERO = /^-?\d{0,6}([.,]\d{0,2})?$/
+const valorDe = (t: string | undefined) => Number((t ?? '').replace(',', '.')) || 0
+
+export function Planilha(tela: Tela) {
+  const p = painelDoTipo(tela.c, 'tabela')
+  if (!p) return <Rascunho {...tela} />
+  return p.preencher === 'contar' ? <Contar tela={tela} p={p} /> : <Dados tela={tela} p={p} />
+}
+
+/* ══ contar e pôr na tabela ══ */
+function Contar({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
+  const { s, act } = tela
+  const [contados, marcar] = useState<number[]>([])
+  // Misturados sempre do mesmo jeito: a criança conta, volta e encontra tudo no lugar.
+  const bandeja = useMemo(() => {
+    const todos = p.linhas.flatMap((l, i) =>
+      Array.from({ length: l.valores[p.coluna - 1] ?? 0 }, (_, n) => ({ ...l, i, n })),
+    )
+    return todos
+      .map((x, k) => ({ ...x, ordem: (k * 7 + x.i * 3) % (todos.length + 2) }))
+      .sort((a, b) => a.ordem - b.ordem)
+  }, [p])
+  return (
+    <Janela tela={tela}>
+      <div className="kz-bancada-do-pc">
+        <div
+          className="kz-bandeja-do-pc"
+          role="group"
+          aria-label="O que contar. Toque para marcar."
+        >
+          {bandeja.map((x, k) => (
+            <button
+              key={`${x.nome}-${x.n}`}
+              type="button"
+              aria-pressed={contados.includes(k)}
+              aria-label={x.nome}
+              onClick={() =>
+                marcar(contados.includes(k) ? contados.filter((y) => y !== k) : [...contados, k])
+              }
+            >
+              <Figura nome={x.art ?? 'maca'} />
+            </button>
+          ))}
+        </div>
+        <ul className="kz-contagem-do-pc" aria-label={p.titulo}>
+          {p.linhas.map((l, i) => {
+            const n = valorDe(s.values[`cel:${i}`])
+            return (
+              <li key={l.nome}>
+                <Figura nome={l.art ?? 'maca'} />
+                <b className="kz-nome">{l.nome}</b>
+                <span>
+                  <BotaoDeDesenho
+                    icone={Minus}
+                    rotulo={`Tirar um de ${l.nome}`}
+                    menor
+                    disabled={!n}
+                    onClick={() => act(`cel:${i}`, n - 1)}
+                  />
+                  <output aria-live="polite">{n}</output>
+                  <BotaoDeDesenho
+                    icone={Plus}
+                    rotulo={`Pôr mais um em ${l.nome}`}
+                    menor
+                    disabled={n >= 12}
+                    onClick={() => act(`cel:${i}`, n + 1)}
+                  />
+                </span>
+                <Figuras nome={l.art ?? 'maca'} quantas={n} />
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </Janela>
+  )
+}
+
+/* ══ a tabela com letras e números ══ */
+function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
+  const { c, s, faixa, act } = tela
+  const v = s.values
+  const [escolhida, escolher] = useState(-1)
+  const coluna = p.coluna - 1
+  // As missões de antes guardam o resultado pedido em `grafico`: 1 soma, 2 barras, 3 média.
+  const antiga = !c.panel
+  const ligado = {
+    grafico: antiga ? v.grafico === '2' : !!v.grafico,
+    soma: antiga ? v.grafico === '1' : !!v.soma,
+    media: antiga ? v.grafico === '3' : !!v.media,
+    ordem: !!v.ordem,
+    filtro: !!v.filtro,
+  }
+  const valores = p.linhas.map((l, i) =>
+    p.preencher ? valorDe(v[`cel:${i}`]) : (l.valores[coluna] ?? 0),
+  )
+  const linhas = p.linhas
+    .map((l, i) => ({ ...l, i, valor: valores[i] ?? 0 }))
+    .filter((l) => !ligado.filtro || !p.filtro || p.filtro.linhas.includes(l.i))
+  if (ligado.ordem) linhas.sort((a, b) => b.valor - a.valor)
+  const soma = linhas.reduce((t, l) => t + l.valor, 0)
+  const mudar = (qual: keyof typeof ligado) => {
+    if (qual === 'grafico' || (antiga && (qual === 'soma' || qual === 'media')))
+      act('grafico', ligado[qual] ? '' : { soma: 1, grafico: 2, media: 3 }[qual as 'soma'])
+    else act(qual, ligado[qual] ? '' : 'sim')
+  }
+  const NOMES: Record<keyof typeof ligado, [string, ComandoDaLinha['icone']]> = {
+    grafico: ['Gráfico de barras', ChartColumn],
+    ordem: ['Maior primeiro', ArrowDownWideNarrow],
+    filtro: [p.filtro ? `Só ${p.filtro.nome}` : 'Filtrar', Funnel],
+    soma: ['Somar', Sigma],
+    media: ['Média', Divide],
+  }
+  const comandos = p.comandos.filter((k) => !(k === 'filtro' && !p.filtro))
+  const guardar = () => {
+    if (p.preencher && !linhas.some((l) => v[`cel:${l.i}`]?.trim())) {
+      tela.dizer('Preencha a tabela antes de salvar.')
+      return
+    }
+    act(
+      'salvar:pc',
+      `tabela|${p.titulo}|${linhas.map((l) => `${l.nome} ${escrito(l.valor)}`).join(', ')}`.slice(
+        0,
+        400,
+      ),
+      'Tabela salva em Este PC.',
+    )
+  }
+  const comArquivos = c.apps.includes('Arquivos')
+  useAtalhos(!!tela.janela.emUso && comArquivos, (tecla) => {
+    if (tecla !== 'Ctrl S') return false
+    guardar()
+    return true
+  })
+  const nomeDaColuna = p.colunas[p.coluna] ?? 'Valores'
+  return (
+    <Janela
+      tela={tela}
+      titulo={`Planilha, ${p.titulo}`}
+      comandos={
+        <>
+          <Comandos
+            rotulo="O que fazer com a tabela"
+            comandos={comandos.map((k) => ({
+              nome: NOMES[k][0],
+              icone: NOMES[k][1],
+              ligado: ligado[k],
+              onClick: () => mudar(k),
+            }))}
+          />
+          {comArquivos ? (
+            <Comando
+              icone={Save}
+              tecla={desde(faixa, 'arquiteto') ? 'Ctrl S' : undefined}
+              onClick={guardar}
+            >
+              Salvar tabela
+            </Comando>
+          ) : null}
+        </>
+      }
+    >
+      <div className="kz-bancada-do-pc">
+        <div>
+          {p.preencher ? (
+            <ul className="kz-fichas-do-pc" aria-label="Fichas">
+              {p.linhas.map((l) => (
+                <li key={l.nome}>
+                  {l.nome} <b>{escrito(l.valores[coluna] ?? 0)}</b>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <div className="kz-planilha-do-pc">
+            <table>
+              <thead>
+                <tr>
+                  <th aria-hidden />
+                  {p.colunas.map((nome, i) => (
+                    <th key={nome} scope="col">
+                      {'ABCD'[i]}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-nomes>
+                  <th scope="row">1</th>
+                  {p.colunas.map((nome) => (
+                    <td key={nome}>{nome}</td>
+                  ))}
+                </tr>
+                {linhas.map((l, r) => (
+                  <tr
+                    key={l.nome}
+                    data-escolhida={l.i === escolhida || undefined}
+                    onPointerDown={() => escolher(l.i)}
+                    onFocus={() => escolher(l.i)}
+                  >
+                    <th scope="row">{r + 2}</th>
+                    <td>{l.nome}</td>
+                    {l.valores.map((n, i) => (
+                      <td key={p.colunas[i + 1]} data-coluna={i === coluna || undefined}>
+                        {p.preencher && i === coluna ? (
+                          <input
+                            inputMode="decimal"
+                            aria-label={`${nomeDaColuna}, ${l.nome}`}
+                            value={(v[`cel:${l.i}`] ?? '').replace('.', ',')}
+                            onChange={(e) => {
+                              if (NUMERO.test(e.target.value)) act(`cel:${l.i}`, e.target.value)
+                            }}
+                          />
+                        ) : (
+                          escrito(n)
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {ligado.soma || ligado.media ? (
+            <div className="kz-saidas-do-pc" aria-live="polite">
+              {ligado.soma ? (
+                <SaidaDoPc nome={`Soma de ${nomeDaColuna}`} valor={escrito(soma)} cor="verde" />
+              ) : null}
+              {ligado.media ? (
+                <SaidaDoPc
+                  nome={`Média de ${nomeDaColuna}`}
+                  valor={escrito(soma / Math.max(1, linhas.length))}
+                  cor="roxo"
+                />
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+        {ligado.grafico ? (
+          <BarrasDoPc
+            titulo={`${nomeDaColuna} por ${(p.colunas[0] ?? '').toLowerCase()}`}
+            barras={linhas.map((l) => ({ nome: l.nome, valor: l.valor }))}
+            destaque={linhas.findIndex((l) => l.i === escolhida)}
+          />
+        ) : p.comandos.includes('grafico') ? (
+          <LugarVazio cheio>O gráfico aparece aqui.</LugarVazio>
+        ) : null}
+      </div>
+    </Janela>
+  )
+}
+
+/** Uma folha para somar, quando a missão não traz uma tabela. */
+function Rascunho(tela: Tela) {
+  const [celulas, mudar] = useState(['', '', '', ''])
+  return (
+    <Janela tela={tela} titulo="Planilha, rascunho">
+      <div className="kz-bancada-do-pc">
+        <div>
+          <div className="kz-planilha-do-pc">
+            <table>
+              <thead>
+                <tr>
+                  <th aria-hidden />
+                  <th scope="col">A</th>
+                </tr>
+              </thead>
+              <tbody>
+                {celulas.map((t, i) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a célula.
+                  <tr key={i}>
+                    <th scope="row">{i + 1}</th>
+                    <td>
+                      <input
+                        inputMode="decimal"
+                        aria-label={`Célula A${i + 1}`}
+                        value={t}
+                        onChange={(e) => {
+                          if (NUMERO.test(e.target.value))
+                            mudar(celulas.map((x, n) => (n === i ? e.target.value : x)))
+                        }}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <SaidaDoPc
+          nome="Soma"
+          valor={escrito(celulas.reduce((t, x) => t + valorDe(x), 0))}
+          cor="verde"
+        />
+      </div>
+    </Janela>
+  )
+}

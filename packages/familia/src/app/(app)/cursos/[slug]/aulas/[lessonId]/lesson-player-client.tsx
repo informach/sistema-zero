@@ -75,6 +75,7 @@ interface Props {
    */
   anotacoes?: Read<AnotacoesDaAula>
   /** O curso é um curso para responsáveis (a transcrição pede `?parents=1`). */
+  entrada?: ReturnType<typeof import('@/lib/entrada-curso').entradaCurso>
   parents?: boolean
 }
 
@@ -140,6 +141,7 @@ function ResumedLessonPlayer({
   lessonDrafts,
   creationSharingEnabled,
   anotacoes,
+  entrada,
   parents = false,
   reread,
 }: Props & { lessonDrafts?: KidsLessonDraftCloud; reread: RereadLesson }) {
@@ -391,6 +393,47 @@ function ResumedLessonPlayer({
             <CreatorLessonBlocks blocks={blocks} enableStudioShare={creationSharingEnabled} />
           )}
         />
+        {entrada && (
+          <section className="sz-community-chrome sz-card mx-auto grid w-full max-w-[860px] gap-4 p-5 sm:p-7">
+            <span className="sz-kicker">Para pensar</span>
+            <h2 className="sz-h2">{entrada.question}</h2>
+            <details className="group">
+              <summary className="sz-btn w-fit cursor-pointer">Explorar a cena</summary>
+              <div className="mt-5 grid items-center gap-5 sm:grid-cols-[1fr_2fr]">
+                <img src={entrada.picture} alt="" className="max-h-56 w-full object-contain" />
+                <div className="grid gap-3">
+                  <h3 className="sz-h3">{entrada.title}</h3>
+                  <p>{entrada.context}</p>
+                  {entrada.choices.map(([option, reflection]) => (
+                    <details
+                      key={option}
+                      className="rounded-xl border border-border p-3 open:bg-(--parte-aprender-suave)"
+                    >
+                      <summary className="cursor-pointer font-bold">{option}</summary>
+                      <p className="mt-2">{reflection}</p>
+                    </details>
+                  ))}
+                  <b>Para levar com você</b>
+                  <p>{entrada.take}</p>
+                </div>
+              </div>
+            </details>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <button type="button" className="sz-link" onClick={() => window.scrollTo(0, 0)}>
+                Voltar à aula
+              </button>
+              <a className="sz-link" href={courseHref}>
+                Ver todas as aulas
+              </a>
+              <a className="sz-link" href={courseHref + '#duvidas'}>
+                Enviar uma dúvida sobre a aula
+              </a>
+              <a className="sz-link" href="/">
+                Sair e continuar depois
+              </a>
+            </div>
+          </section>
+        )}
         {notas.state === 'ok' ? (
           <div className="sz-community-chrome mx-auto grid w-full max-w-[860px] gap-4 md:grid-cols-2">
             <AnotacaoDaAula

@@ -13,12 +13,18 @@ import type { StudioRuntimeEnvironment } from '../../../runtime/environment'
 import { buildSavedMultiplayerDocument } from '../../../runtime/javascript/multiplayerDocument'
 import type { PythonMultiplayerAdmission } from '../../../runtime/python/multiplayer/admission'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
+import type {
+  PreviewDocumentRequest,
+  PreviewFrameSource,
+} from '../../../state/previewDocumentFactory'
+import type { StudioProRuntimeAdapter } from '../../../studio/pro-runtime'
 import type { LocalMultiplayerExecution } from '../bridge/localExecution'
 import { createOnlineMultiplayerExecution } from '../bridge/onlineExecution'
 import { bindLoadedMultiplayerFrame } from '../bridge/window'
 import { simulatorCopy } from '../simulator/panelCopy'
 import { simulatorControls } from '../simulator/rulesControls'
-import { isLabPythonEngine, labAppearance, labSupport } from './labInputs'
+import { loadGameIntoFrame } from './frameSource'
+import { isLabPythonEngine, LabProblem, labAppearance, labSupport } from './labInputs'
 import { type OnlineLabPresentation, type OnlineRoomArtifact, OnlineRoomRefusal } from './labOnline'
 import { labPythonPresentation, pythonReleaseOpensMultiplayer } from './labPython'
 import { attachedExecution } from './labSession'
@@ -40,6 +46,7 @@ export function mountOnlineFrame(
   screen: HTMLElement,
   document: string,
   execution: LocalMultiplayerExecution,
+  source?: PreviewFrameSource,
 ) {
   const frame = window.document.createElement('iframe')
   frame.title = t('online.screen')
@@ -69,7 +76,7 @@ export function mountOnlineFrame(
       { once: true },
     )
   })
-  frame.srcdoc = document
+  loadGameIntoFrame(frame, document, source)
   screen.replaceChildren(frame)
   return bound
 }
@@ -82,8 +89,13 @@ export async function presentOnlineRoomGame(input: {
   readonly signal: AbortSignal
   readonly security: OnlinePreviewSecurity
   readonly python?: OnlinePythonHost
+  /**
+   * O compilador do servidor de quem monta a tela (MP-50): o jogo Pro da sala é o build da
+   * prévia com as cópias trocadas, montado no navegador quando dá e por ele quando não.
+   */
+  readonly proRuntime?: StudioProRuntimeAdapter | null
 }): Promise<OnlineLabPresentation> {
-  const { target, session: host, artifact, signal, security, python } = input
+  const { target, session: host, artifact, signal, security, python, proRuntime } = input
   const prepared = await prepareEditableStudioProject(artifact.project)
   if (!prepared) throw new OnlineRoomRefusal('document')
   // MP-22: o motor Python roda na execução protegida, com a admissão da partida online.
@@ -94,41 +106,63 @@ export async function presentOnlineRoomGame(input: {
   const project = javaScriptProject(prepared)
   if (!project) throw new OnlineRoomRefusal('engine')
   const support = labSupport(project)
+  if (!support.ok && (support.code === 'pro' || support.code === 'pro-world'))
+    throw new OnlineRoomRefusal(support.code)
   if (!support.ok || isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
   const engineId = support.engineId
-  const result = await buildSavedMultiplayerDocument(
-    project,
-    {
-      parentOrigin: window.location.origin,
-      transformScript: (source) => source,
-      trustedScripts: [],
-      multiplayer: {
-        signal,
-        async prepare(_snapshot, prepareSignal) {
-          const made = await createOnlineMultiplayerExecution({
-            session: host,
-            rules: artifact.rules,
-            signal: prepareSignal,
-          })
-          const controls = simulatorControls(made.rules)
-          return {
-            execution: made,
-            declarationRules: artifact.declarationRules,
-            appearance: labAppearance(made.rules, engineId),
-            controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
-            // Mundo 3D: o mapa publicado pelo servidor; a tela confere o próprio mundo contra ele.
-            ...(artifact.engineData === undefined ? {} : { engineData: artifact.engineData }),
-          }
-        },
+  const request = {
+    parentOrigin: window.location.origin,
+    transformScript: (source: string) => source,
+    trustedScripts: [],
+    multiplayer: {
+      signal,
+      async prepare(_snapshot: unknown, prepareSignal: AbortSignal) {
+        const made = await createOnlineMultiplayerExecution({
+          session: host,
+          rules: artifact.rules,
+          signal: prepareSignal,
+        })
+        const controls = simulatorControls(made.rules)
+        return {
+          execution: made,
+          declarationRules: artifact.declarationRules,
+          appearance: labAppearance(made.rules, engineId),
+          controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+          // Mundo 3D: o mapa publicado pelo servidor; a tela confere o próprio mundo contra ele.
+          ...(artifact.engineData === undefined ? {} : { engineData: artifact.engineData }),
+        }
       },
     },
-    signal,
-    () => !signal.aborted,
-    security,
-  )
+  } satisfies PreviewDocumentRequest
+  // MP-50: o jogo Pro da sala é o da revisão que o servidor conferiu, com as cópias trocadas.
+  const result =
+    project.kind === 'pro'
+      ? await (async () => {
+          const { buildSavedProMultiplayerDocument } = await import('./proDocument')
+          try {
+            return await buildSavedProMultiplayerDocument(
+              project,
+              request,
+              signal,
+              () => !signal.aborted,
+              proRuntime,
+            )
+          } catch (error) {
+            if (error instanceof LabProblem && error.code.startsWith('pro'))
+              throw new OnlineRoomRefusal(error.code, error.detail)
+            throw error
+          }
+        })()
+      : await buildSavedMultiplayerDocument(
+          project,
+          request,
+          signal,
+          () => !signal.aborted,
+          security,
+        )
   if ('unavailable' in result || !result.execution) throw new OnlineRoomRefusal('loading')
   const made = result.execution
-  await mountOnlineFrame(target, result.document, made)
+  await mountOnlineFrame(target, result.document, made, result.frame)
   return { close: (reason) => made.close(reason), closed: made.closed }
 }
 

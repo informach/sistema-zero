@@ -1,4 +1,7 @@
 ---
+import '../../../styles/compra.css'
+import { courseEntry } from '../../../lib/course-entry'
+import { commercialEnabled } from '../../../server/commercial'
 import Footer from '../../../components/Footer.astro'
 import { leadBelongsToFunnel } from '../../../funnels/lead-scope'
 import { getFunnel, isDesafioFunnel } from '../../../funnels/registry'
@@ -33,6 +36,7 @@ const successPath = f.steps.upsell ? `${f.basePath}/upsell` : `${f.basePath}/obr
 Astro.response.headers.set('cache-control', 'no-store')
 
 const { repo, env, gateway, log } = getDeps()
+const course = commercialEnabled() ? courseEntry(f.parentsCourseSlug, f.productName, env.COMMUNITY_URL) : undefined
 
 // Lead da sessão (cookie). Lead já PAGO não é reaproveitado: nova compra = novo
 // lead (sem CPF/dados antigos) — defesa extra à expiração do cookie na /obrigado.
@@ -196,7 +200,8 @@ const priceLabel = `${formatBRLFromCents2(priceCents)}${priceSuffix}`
   htmlClass={f.theme ? `theme-${f.theme}` : undefined}
 >
   <!-- Sem header: o checkout abre direto no card do produto (estilo Hotmart). -->
-  <main class:list={['mx-auto max-w-xl px-4 py-10 sm:py-12', { 'kids-checkout': f.theme === 'kids' }]}>
+  <div role={course ? undefined : 'main'} class:list={course ? undefined : ['mx-auto max-w-xl px-4 py-10 sm:py-12', { 'kids-checkout': f.theme === 'kids' }]}>
+    {!course && (<>
     {
       intro && (
         <div class="mb-6 text-center">
@@ -241,10 +246,12 @@ const priceLabel = `${formatBRLFromCents2(priceCents)}${priceSuffix}`
       </div>
     </div>
 
+    </>)}
     <!-- ── Dados pessoais + forma de pagamento (ilha) ──────────────────── -->
-    <div class="mt-6">
+    <div class={course ? undefined : "mt-6"}>
       <CheckoutForm
         client:load
+        course={course}
         funnel={f.key}
         initialContact={initialContact}
         priceCents={priceCents}
@@ -267,10 +274,10 @@ const priceLabel = `${formatBRLFromCents2(priceCents)}${priceSuffix}`
       />
     </div>
 
-    <p class="mt-6 text-center text-xs text-muted">
+    {!course && <p class="mt-6 text-center text-xs text-muted">
       Pagamento processado com segurança. Garantia de {guaranteeDays} dias.
-    </p>
-  </main>
+    </p>}
+  </div>
 
-  <Footer audience={f.audience} vitalicio={f.lifetimeAccess ?? false} termosHref={`${f.basePath}/termos`} />
+  {!course && <Footer audience={f.audience} vitalicio={f.lifetimeAccess ?? false} termosHref={`${f.basePath}/termos`} />}
 </BaseLayout>
