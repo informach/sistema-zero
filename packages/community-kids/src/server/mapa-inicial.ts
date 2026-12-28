@@ -9,7 +9,6 @@ import { shell } from './shell-context'
 export async function mapaInicial(
   session: NonNullable<Awaited<ReturnType<typeof getSession>>>,
   libraryId: string,
-  comAcesso: boolean,
 ) {
   if (
     session.status !== 'active' ||
@@ -24,8 +23,6 @@ export async function mapaInicial(
     subjectKey: session.id,
     sessionId: session.kids.sessionId,
     // A promessa segue no stream do React. Não bloquear o quadro inicial nem guardar no servidor.
-    dados: initialLibraryMap(shell.gateway.gatewayFetchReadonly, libraryId, comAcesso).catch(
-      () => null,
-    ),
+    dados: initialLibraryMap(shell.gateway.gatewayFetchReadonly, libraryId).catch(() => null),
   }
 }

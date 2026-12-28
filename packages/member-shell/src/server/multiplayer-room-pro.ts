@@ -43,6 +43,7 @@ export async function buildMultiplayerRoomProGame(options: {
   const { generation, signal } = options
   signal.throwIfAborted()
   const artifact = await options.readArtifact()
+  signal.throwIfAborted()
   if (artifact.status !== 200) {
     const code =
       artifact.body &&
@@ -78,6 +79,7 @@ export async function buildMultiplayerRoomProGame(options: {
   }
   signal.throwIfAborted()
   const built = await options.build(projection.project as typeof project, templateId)
+  signal.throwIfAborted()
   return { artifact: built.artifact, revision: projection.revision }
 }
 

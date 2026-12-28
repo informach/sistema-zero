@@ -3,7 +3,6 @@ import type {
   RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
-import { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import {
   ActivityRequestError,
   createActivityPlayerApi,
@@ -76,15 +75,13 @@ export async function conectar(
   api = createActivityPlayerApi(base),
   request = pedir,
 ) {
-  const [access, history] = await Promise.all(
-    [oQueJaFez.acesso(library), oQueJaFez.tentativas(library)].map(async (endereco) => {
-      const response = await request(endereco, { cache: 'no-store', signal })
-      if (!response.ok) throw Error()
-      return response.json()
-    }),
-  )
-  const license = LearnerLibraryAccessSchema.parse(access)
-  if (license.libraryId !== library) throw Error()
+  // Só leitura ao abrir o mapa. O Members resolve e confere a licença quando começar o jogo.
+  const respostaDoHistorico = await request(oQueJaFez.tentativas(library), {
+    cache: 'no-store',
+    signal,
+  })
+  if (!respostaDoHistorico.ok) throw Error()
+  const history = await respostaDoHistorico.json()
   const cards = ActivityAttemptCardSchema.array()
     .parse(history)
     .filter((c) => !c.sharedSessionId && c.libraryId === library)
@@ -279,7 +276,7 @@ export async function conectar(
           operationId: crypto.randomUUID(),
           revisionId: item.revisionId,
           variantId: variant.id,
-          origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
+          origin: { kind: 'current_library', libraryId: library },
         })
       starts.set(game, body)
       const created = await retryActivityWrite(async () => {

@@ -650,3 +650,37 @@ describe('toWhatsAppPhone (BR → formato internacional da Evolution)', () => {
     expect(toWhatsAppPhone('123456789012345')).toBeNull() // 15 dígitos, não-BR
   })
 })
+
+test('staging só envia após a matrícula e preserva aula no e-mail e grade no WhatsApp', async () => {
+  const old = process.env.RAILWAY_ENVIRONMENT_NAME
+  process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+  try {
+    for (const [path, slug] of [
+      ['vilao-em-aliado', 'transformando-o-vilao-em-aliado'],
+      [
+        'como-ajudar-seu-filho-autista-nas-frustracoes',
+        'como-ajudar-seu-filho-autista-nas-frustracoes',
+      ],
+    ] as const) {
+      const { repo } = createFakeRepo()
+      const gw = createFakeGateway()
+      const lead = { ...(await registeredLead(repo)), funnel: 'kids/' + path }
+      const notify = makeSendWelcome({ gateway: gw.gateway, communityUrl: COMMUNITY_URL, repo })
+      await notify(lead)
+      expect(gw.calls.messages).toHaveLength(0)
+      await repo.setMembersGranted(lead.id, new Date())
+      await notify(lead)
+      await notify(lead)
+      expect(gw.calls.messages).toHaveLength(2)
+      const [email, wa] = gw.calls.messages
+      expect(email?.input.templateKey).toBe('parents-course-start')
+      expect(email?.input.variables?.link).toEndWith(
+        encodeURIComponent('/cursos/' + slug + '/comecar'),
+      )
+      expect(wa?.input.variables?.link).toEndWith(encodeURIComponent('/cursos/' + slug))
+    }
+  } finally {
+    if (old === undefined) delete process.env.RAILWAY_ENVIRONMENT_NAME
+    else process.env.RAILWAY_ENVIRONMENT_NAME = old
+  }
+})

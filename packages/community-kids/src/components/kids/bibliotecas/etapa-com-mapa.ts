@@ -74,14 +74,11 @@ export function separarLaboratorios<T extends ComTitulo>(atividades: readonly T[
 }
 
 /** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
-export function mapaDaEtapa(
-  atividades: readonly Atividade[],
-): { adiantarAcesso: boolean; desenho: DesenhoDaEtapa } | null {
+export function mapaDaEtapa(atividades: readonly Atividade[]): { desenho: DesenhoDaEtapa } | null {
   atividades = separarLaboratorios(atividades).paradas
   const computacao = mapaDeComputacao(atividades)
   if (computacao)
     return {
-      adiantarAcesso: true,
       desenho: {
         faixa: faixaDeComputacao(computacao),
         materia: 'computacao',
@@ -91,7 +88,6 @@ export function mapaDaEtapa(
   const vila = atividades.length === MISSOES_DA_VILA && vilaTier(atividades)
   if (vila)
     return {
-      adiantarAcesso: false,
       desenho: { faixa: 'explorador', materia: 'financas', nivel: vila },
     }
   const financeira = financeLibrary(atividades)
@@ -102,7 +98,7 @@ export function mapaDaEtapa(
     )
       return null
     const { faixa, nivel } = financeEdition(financeira)
-    return { adiantarAcesso: false, desenho: { faixa, nivel, materia: 'financas' } }
+    return { desenho: { faixa, nivel, materia: 'financas' } }
   }
   const comActivityId = atividades.map(({ id, title, revisionId }) => ({
     activityId: id,
@@ -110,11 +106,10 @@ export function mapaDaEtapa(
     revisionId,
   }))
   const paradas = faiscaTrilhaDaBiblioteca(comActivityId)
-  if (paradas) return { adiantarAcesso: false, desenho: desenhoDasMissoes(paradas) }
+  if (paradas) return { desenho: desenhoDasMissoes(paradas) }
   if (!isConstructorLibrary(comActivityId)) return null
   const level = constructorLevel(comActivityId)
   return {
-    adiantarAcesso: true,
     desenho: {
       faixa: faixaDaMatematica(level),
       nivel: nivelDaMatematica(level),

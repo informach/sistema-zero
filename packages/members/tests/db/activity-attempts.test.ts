@@ -16,6 +16,7 @@ import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/d
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { learnerRemovalPeerProgress } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.schema'
 import {
+  accessDecisionAudit,
   accessWorkStarts,
   activityAttempts,
   attemptProjectRevisions,
@@ -103,6 +104,45 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       state: string
       completedAt: string | null
     }
+
+  test('mapa: início resolve só a licença da biblioteca da revisão e do perfil atual', async () => {
+    const kid = h.child()
+    const key = await licensed(kid)
+    const operationId = randomUUID()
+    const open = (child: Child, library = libraryId()) =>
+      h.call(h.studentHeaders(child), 'POST', '/members/activity-attempts', {
+        operationId,
+        revisionId: revisionId(),
+        variantId: homeVariant,
+        origin: { kind: 'current_library', libraryId: library },
+      })
+    expect((await open(h.child())).status).toBe(403)
+    expect((await open(kid, randomUUID())).status).toBe(403)
+    expect((await start(kid, randomUUID())).status).toBe(403)
+    const audit = async () =>
+      (
+        await h.db
+          .select({ action: accessDecisionAudit.action })
+          .from(accessDecisionAudit)
+          .where(eq(accessDecisionAudit.profileId, kid.profileId))
+          .orderBy(accessDecisionAudit.decidedAt)
+      ).map((r) => r.action)
+    const before = (await audit()).length
+    const map = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-libraries/${libraryId()}/activities?withProgress=true&limit=100`,
+    )
+    expect(map.status).toBe(200)
+    expect((await audit()).slice(before)).toEqual(['read'])
+    const result = await open(kid)
+    expect((await audit()).slice(before)).toContain('start')
+    expect(result.status).toBe(200)
+    expect(attemptOf(result.body)).toMatchObject({
+      origin: { kind: 'family_library', libraryLicenseId: key },
+    })
+    expect(attemptOf((await open(kid)).body).id).toBe(attemptOf(result.body).id)
+  })
 
   for (const sourceKind of ['manual', 'subscription', 'payment'] as const) {
     test(`oferta Kids completa (${sourceKind}): mapa, ficha, início, retomada e fim da vigência`, async () => {
@@ -194,6 +234,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
             .set({ status: 'revoked', revokedAt: now })
             .where(eq(entitlements.id, id))
         expect((await get(`${path}/access`)).status).toBe(403)
+        expect(
+          (
+            await h.call(headers, 'POST', '/members/activity-attempts', {
+              operationId: randomUUID(),
+              revisionId: revisionId(),
+              variantId: homeVariant,
+              origin: { kind: 'current_library', libraryId: libraryId() },
+            })
+          ).status,
+        ).toBe(403)
         expect((await get(sheet)).status).toBe(403)
         expect((await get(route)).status).toBe(403)
       } finally {

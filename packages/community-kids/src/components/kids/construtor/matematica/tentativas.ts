@@ -4,7 +4,6 @@ import type {
   RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
-import { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import {
   ActivityRequestError,
@@ -276,15 +275,12 @@ export function impedimentoDoJogo(erro: unknown) {
 
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
-  const [access, history, { default: cases }] = await Promise.all([
-    pedir(oQueJaFez.acesso(library), { cache: 'no-store', signal }),
+  const [history, { default: cases }] = await Promise.all([
     pedir(oQueJaFez.tentativas(library), { cache: 'no-store', signal }),
     carregar[level](),
   ])
   const keys = cases.map((c) => c.id)
-  if (!access.ok || !history.ok) throw Error()
-  const license = LearnerLibraryAccessSchema.parse(await access.json())
-  if (license.libraryId !== library) throw Error()
+  if (!history.ok) throw Error()
   const cards = ActivityAttemptCardSchema.array().parse(await history.json())
   const catalog = new Map(items.map((i) => [i.activityId, i]))
   const views = new Map<string, View>()
@@ -340,7 +336,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
           operationId,
           revisionId: item.revisionId,
           variantId,
-          origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
+          origin: { kind: 'current_library', libraryId: library },
         }),
       })
       if (!response.ok) {

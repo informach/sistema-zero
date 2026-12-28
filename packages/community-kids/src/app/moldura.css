@@ -1602,3 +1602,93 @@
     padding-block: 0;
   }
 }
+
+/* As pranchas de tablet e celular separam a margem de cima das laterais. */
+@media (width < 64rem) {
+  :root {
+    --kids-respiro: 1.75rem;
+  }
+  :root[data-band="faisca"] {
+    --kids-topo: 4.75rem;
+    --kids-respiro: 2rem;
+  }
+  [data-band="faisca"] .kids-pagina {
+    --fx-margem: 2rem;
+    --fx-titulo: 3.125rem;
+  }
+}
+@media (width < 40rem) {
+  :root {
+    --kids-respiro: 1.25rem;
+  }
+  :root[data-band="faisca"] {
+    --kids-topo: 4.25rem;
+    --kids-respiro: 1.375rem;
+  }
+  [data-band="faisca"] .kids-pagina {
+    --fx-margem: 1rem;
+    --fx-titulo: 2.375rem;
+  }
+}
+@media (width < 22.5rem) {
+  [data-band="faisca"] .kids-pagina {
+    --fx-titulo: 2.125rem;
+  }
+}
+@layer components {
+  /* A distância entre a marca e o primeiro link é a mesma dos demais links.
+     A área clicável avança quatro pixels para cima sem deslocar a marca. */
+  .kz-lateral:not([data-band="faisca"]) .kz-lateral__logo {
+    margin-top: -4px;
+    padding-block: 8px calc(18px + var(--fx-vao) * 0.22);
+  }
+  .kz-lateral .kz-logo {
+    --kz-logo: round(nearest, calc(var(--fx-menu) * 0.74), 1px);
+  }
+  .kz-lateral[data-band="faisca"] .kz-logo {
+    --kz-logo: 13.25rem;
+  }
+  .kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome {
+    line-height: 1.35;
+  }
+  @media (40rem <= width < 64rem) {
+    .kz-topo[data-band="faisca"] {
+      --kz-logo: 12.5rem;
+    }
+    .kz-topo[data-band="faisca"] .kz-menu__quadrado .kz-ladrilho {
+      --kz-lado: 3.25rem;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-topo[data-band="faisca"] {
+      --kz-logo: 8.75rem;
+    }
+  }
+  /* Cinco atalhos na Faísca. Conservar o ajuste de nomes nas larguras menores. */
+  .kids-menu.kz-menu--barra[data-band="faisca"] {
+    padding-block: 10px calc(14px + env(safe-area-inset-bottom));
+  }
+  @media (width >= 24.375rem) {
+    .kids-menu.kz-menu--barra[data-band="faisca"]:where(:has(> :last-child:nth-child(5)))
+      .kz-menu__item {
+      flex-basis: 0;
+      gap: 6px;
+      padding-inline: 0;
+      border-radius: 18px;
+      font-weight: 900;
+      letter-spacing: normal;
+    }
+  }
+  @media (width >= 40rem) {
+    .kids-menu.kz-menu--barra[data-band="faisca"] {
+      gap: 6px;
+      padding-inline: 12px;
+    }
+    .kids-menu.kz-menu--barra[data-band="faisca"] .kz-menu__item {
+      font-size: 1.125rem;
+    }
+    .kids-menu.kz-menu--barra[data-band="faisca"] .kz-ladrilho {
+      --kz-lado: 3.25rem;
+    }
+  }
+}

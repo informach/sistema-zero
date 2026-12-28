@@ -64,7 +64,6 @@ export function LibraryActivities({
   libraryId,
   subjectKey,
   comAvaliacoes = false,
-  adiantarAcesso = true,
   primeiraLeitura,
   desenho,
   jogo = null,
@@ -76,7 +75,6 @@ export function LibraryActivities({
   subjectKey: string
   /** Procurar os simulados: o botão fica embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
-  adiantarAcesso?: boolean
   primeiraLeitura?: MapaInicial
   desenho?: DesenhoDaEtapa
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
@@ -117,17 +115,17 @@ export function LibraryActivities({
     const inicial =
       clique ??
       (documento || (trilhaId && combinar)
-        ? lerMapa(libraryId, saida.signal, adiantarAcesso, documento)
+        ? lerMapa(libraryId, saida.signal, documento)
         : undefined)
     inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
-    const liberar = adiantar(libraryId, inicial?.history, adiantarAcesso, inicial?.access)
+    const liberar = adiantar(libraryId, inicial?.history)
     return () => {
       primeira.current = undefined
       liberar()
       saida.abort()
     }
-  }, [adiantarAcesso, combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
+  }, [combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const inicial = !cursor ? primeira.current : undefined

@@ -1,4 +1,4 @@
-import type { Nivel } from './catalogo'
+import { faixaDeComputacao, type Nivel } from './catalogo'
 
 /** Endereços públicos somente da edição selecionada e dos arquivos comuns do quadro. */
 export function arquivosDaTela(nivel: Nivel) {
@@ -51,4 +51,14 @@ export function arquivosDaTela(nivel: Nivel) {
 /** O mar é lido só depois de chegar o desenho. O resto do jogo já baixa em paralelo. */
 export function marDaTela(nivel: Nivel) {
   return nivel.includes('-') ? null : `/mapas/computacao-faisca-${nivel}.svg`
+}
+
+// Os dois arquivos são gerados no build a partir dos mesmos endereços do modo de edição.
+// O primeiro é compartilhado pelos três níveis da faixa. Não há dados da sessão aqui.
+export function pacotesDaTela(nivel: Nivel) {
+  const raiz = '/computacao-mapas/v1/'
+  return {
+    moldura: raiz + 'moldura-' + faixaDeComputacao(nivel) + '.json',
+    jogo: raiz + nivel + '.json',
+  }
 }

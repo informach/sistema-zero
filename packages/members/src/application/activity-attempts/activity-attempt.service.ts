@@ -656,16 +656,18 @@ export class ActivityAttemptService {
   async start(input: ActivityLearnerInput, raw: unknown): Promise<ActivityPlayerView> {
     const command = parse(StartActivityAttemptCommandSchema, raw)
     const learner = await this.learner(input)
-    if (command.origin.kind !== 'family_library') throw attemptErrors.originUnavailable()
-    const licenseId = command.origin.libraryLicenseId
+    const { origin } = command
+    if (origin.kind !== 'family_library' && origin.kind !== 'current_library')
+      throw attemptErrors.originUnavailable()
     const pinned = await this.startable(command.revisionId, command.variantId)
-    const decision = await this.individualAccess(learner, pinned.revision.libraryId, 'start', null)
-    if (
-      'supplement' in decision
-        ? decision.supplement.key !== licenseId
-        : !decision.sourceGrantIds.includes(licenseId)
-    )
+    if (origin.kind === 'current_library' && origin.libraryId !== pinned.revision.libraryId)
       throw new ActivityAccessDeniedError()
+    // A mesma decisão atual e auditada do início resolve a fonte. Nunca usar a decisão
+    // de leitura do mapa nem substituir uma licença explícita que deixou de valer.
+    const decision = await this.individualAccess(learner, pinned.revision.libraryId, 'start', null)
+    const allowed = 'supplement' in decision ? [decision.supplement.key] : decision.sourceGrantIds
+    const licenseId = origin.kind === 'family_library' ? origin.libraryLicenseId : allowed[0]
+    if (!licenseId || !allowed.includes(licenseId)) throw new ActivityAccessDeniedError()
     const source = this.soloOrigin(
       learner,
       licenseId,
