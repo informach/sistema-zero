@@ -210,6 +210,25 @@ async function conferirMesaDoQuarto(page) {
       assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
     }
   }
+  if (!mesa.faisca && mesa.largura === 834 && page.viewportSize().height >= 1024) {
+    const selo = page.locator('.kz-montar .kz-editor__guardado .kz-selo--feito')
+    assert.ok(
+      await selo.evaluate((el) => {
+        const barra = el.closest('.kz-barra')
+        const fim = barra.querySelector('.kz-editor__fim')
+        return (
+          parseFloat(getComputedStyle(el).fontSize) > 0 &&
+          el.getBoundingClientRect().right <= fim.getBoundingClientRect().left
+        )
+      }),
+      'Guardado deve caber por extenso antes dos comandos do Quarto',
+    )
+    if (mesa.cenaLivre !== null)
+      assert.ok(
+        Math.abs(mesa.cenaLivre - ((560 * 860) / 1200 + 28)) < 1,
+        'o espaço da cena corresponde à prancha de tablet',
+      )
+  }
   assert.ok(mesa.cabe, 'as ferramentas saíram da cena')
   if (mesa.cenaLivre !== null) assert.ok(mesa.cenaLivre > 0, 'as ferramentas se sobrepõem')
   if (mesa.faisca && mesa.largura >= 1216) {
