@@ -7,11 +7,7 @@
       "aula": 1,
       "titulo": "Linha e coluna",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "placa-da-estacao",
@@ -335,10 +331,7 @@
       "aula": 1,
       "titulo": "A ficha do binóculo",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -510,11 +503,7 @@
       "aula": 2,
       "titulo": "A lista de músicas",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "van-da-expedicao",
       "objetos": [
         "van-da-expedicao",
@@ -722,11 +711,7 @@
       "aula": 2,
       "titulo": "Pontes de corda",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "copa-das-arvores",
       "objetos": [
         "copa-das-arvores",
@@ -922,10 +907,7 @@
       "aula": 3,
       "titulo": "Fileiras de cadeiras",
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "patio-da-estacao",
       "objetos": [
         "telao-de-pano",
@@ -1092,11 +1074,7 @@
       "aula": 3,
       "titulo": "Até a mesa do som",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "patio-da-estacao",
       "objetos": [
         "cadeiras",
@@ -1277,10 +1255,7 @@
       "aula": 4,
       "titulo": "O colete e o adulto",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "beira-do-lago",
       "objetos": [
         "deque",
@@ -1499,11 +1474,7 @@
       "aula": 4,
       "titulo": "Casaco, boné e o NÃO",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "varanda-da-estacao",
       "objetos": [
         "cabideiro",
@@ -1744,10 +1715,7 @@
       "aula": 5,
       "titulo": "As lanternas da trilha",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "patio-da-estacao",
       "objetos": [
         "bancada-das-lanternas",
@@ -1952,11 +1920,7 @@
       "aula": 5,
       "titulo": "A sugestão do assistente",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "patio-da-estacao",
       "objetos": [
         "tablet-assistente",
@@ -2152,11 +2116,7 @@
       "aula": 6,
       "titulo": "Um T pelo rádio",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "radio-da-estacao",
       "objetos": [
         "radio-da-estacao",
@@ -2349,11 +2309,7 @@
       "aula": 6,
       "titulo": "Dois números para cada cor",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "radio-da-estacao",
       "objetos": [
         "pixel",
@@ -2532,11 +2488,7 @@
       "aula": 7,
       "titulo": "A viagem da foto",
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "jardim-da-estacao",
       "objetos": [
         "borboleta",
@@ -2726,10 +2678,7 @@
       "aula": 7,
       "titulo": "Quem leva o pedido",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -2926,11 +2875,7 @@
       "aula": 8,
       "titulo": "Música sem sinal",
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "van-da-expedicao",
       "objetos": [
         "van-da-expedicao",
@@ -3159,11 +3104,7 @@
       "aula": 8,
       "titulo": "A receita e o bolo",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -3340,10 +3281,7 @@
       "aula": 9,
       "titulo": "Um cartaz que se lê de longe",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "mural-da-estacao",
@@ -3520,11 +3458,7 @@
       "aula": 9,
       "titulo": "Uma tela de cada vez",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "patio-da-estacao",
       "objetos": [
         "telao-de-pano",
@@ -3700,10 +3634,7 @@
       "aula": 10,
       "titulo": "Quem disse, quando e como sabe",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "tablet-da-estacao",
@@ -3876,10 +3807,7 @@
       "aula": 10,
       "titulo": "Todos são vacas?",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "van-da-expedicao",
       "objetos": [
         "tablet-assistente",
@@ -4061,10 +3989,7 @@
       "aula": 11,
       "titulo": "Só o que a pergunta pede",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "mesa-da-sala",
@@ -4230,11 +4155,7 @@
       "aula": 11,
       "titulo": "Pode usar?",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "computador-da-estacao",
@@ -4414,10 +4335,7 @@
       "aula": 12,
       "titulo": "O caixa do mercado",
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "mercado-da-cidade",
       "objetos": [
         "caixa-antigo",
@@ -4589,11 +4507,7 @@
       "aula": 12,
       "titulo": "O drone da brigada",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mata-com-torre",
       "objetos": [
         "torre-de-vigia",
@@ -4766,11 +4680,7 @@
       "aula": 13,
       "titulo": "O acampamento sem tomada",
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "clareira-do-acampamento",
       "objetos": [
         "barracas",
@@ -4949,11 +4859,7 @@
       "aula": 13,
       "titulo": "Quem pode mexer",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cidade-tres-casas",
       "objetos": [
         "tres-casas",
@@ -5136,10 +5042,7 @@
       "aula": 14,
       "titulo": "As figurinhas do álbum",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-da-estacao",
       "objetos": [
         "mesa-da-sala",
@@ -5297,12 +5200,7 @@
       "aula": 14,
       "titulo": "Antes de publicar",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "mural-da-escola",
