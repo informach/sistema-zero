@@ -53,10 +53,10 @@ aberta usa a origem` e `::com o teto de entradas cheio...`). O teto de 32 contin
 - Antes: runs `52182602490` e `52188786391`, aventura do WebKit recusada com `CAPACITY_REACHED`;
   run `52195368973`, aventura do WebKit pulada.
 - Depois: `multiplayer-online-modos` com 33 de 33 casos verdes, a aventura do WebKit inclusive, em
-  três CI completos: `qa/multiplayer-webkit-cap-20261228-a` (`bdfe363a1a`, run `52218071256`,
-  aventura do WebKit em 29,6 s), `-b` (`8174d9aed8`, run `52222381100`) e `-c` (`93a9153db5`, run
-  `52230012409`, aventura do WebKit em 27,4 s). Nenhum `capacity.refused` no registro. Os outros
-  ensaios do `online-stack.ts` com o relógio de verdade também passaram nos runs `-b` e `-c`:
+  quatro CI completos: `qa/multiplayer-webkit-cap-20261228-a` (`bdfe363a1a`, run `52218071256`,
+  aventura do WebKit em 29,6 s), `-b` (`8174d9aed8`, run `52222381100`), `-c` (`93a9153db5`, run
+  `52230012409`, 27,4 s) e `-d` (`a1f1a76d5d`, run `52243985568`, 27,4 s). Nenhum `capacity.refused` no registro. Os outros
+  ensaios do `online-stack.ts` com o relógio de verdade também passaram nos runs `-c` e `-d`:
   `multiplayer-online-browser` (telas da criança, escola e salas Python) e
   `multiplayer-dispositivos`.
 
@@ -70,4 +70,15 @@ aberta usa a origem` e `::com o teto de entradas cheio...`). O teto de 32 contin
 - `-b`: `ci-demais` reprovou em `faixa-explorador-cena-viva.test.ts` (aulas do Explorador, fora do
   Multiplayer) e `multiplayer-online-browser` num caso do laboratório local do Raylib 3D no Firefox
   ("too much recursion" ao ler as regras do Python, sem a sala do ensaio). Juntada a staging de novo.
-- `-c`: ver o fim do relatório.
+- `-c`: `ci-pacotes` reprovou num teste do community-kids (`a página do convite da sala > as outras
+  recusas usam a mesma janela`, o mesmo instável do recibo da MP-35) e passou refeito sozinho;
+  `ci-demais` reprovou no mesmo teste do Explorador, igual na origin/staging `af864795c1` (run
+  `52232359870`), corrigido na staging em `757cc679bd`. Juntada a staging de novo.
+- `-d` (`a1f1a76d5d`, run `52243985568`): todos os jobs verdes, inclusive
+  `multiplayer-online-modos` (33 de 33, aventura do WebKit em 27,4 s), `multiplayer-online-browser`,
+  `multiplayer-dispositivos`, `ci-multiplayer`, `ci-banco`, `ci-pacotes` e os quatro `typecheck`,
+  menos o `ci-demais`, que reprovou em `scripts/ci`: `CI and deployment budgets preserve individual
+  proofs and other job deadlines` espera 45 min para o `ci-banco`, e a staging subiu para 60 em
+  `7ba760e548` sem o teste. A mesma falha está na origin/staging `42cd088ad0` (run `52248684917`,
+  job `ci-demais`). Com ela, o agregador `ci` fica vermelho; nenhum arquivo desta correção está em
+  `.github` ou `scripts/ci`.
