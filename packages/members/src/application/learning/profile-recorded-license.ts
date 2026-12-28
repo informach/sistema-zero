@@ -4,7 +4,7 @@ import {
   familyCourseSupplements,
   type GrantEvidence,
 } from '../../domain/access-rights/access-facts'
-import type { Course } from '../../domain/course/course'
+import { archivedCreatorJourney, type Course } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { learningCoursePeriod } from '../../domain/learning/learning-course-period'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -29,7 +29,8 @@ export async function readProfileRecordedLicense(
 ) {
   if (!authority) throw new LearningIdentityUnavailableError()
   const resources: ResourceRef[] = [{ kind: 'course', courseId: course.id }]
-  if (course.origin === 'shared_journey') resources.push({ kind: 'journey', audience: 'kids' })
+  if (!archivedCreatorJourney(course) && course.origin === 'shared_journey')
+    resources.push({ kind: 'journey', audience: 'kids' })
   for (const resource of resources) {
     const selection = { profileId: context.scope.identity.profileId, resource, action }
     const decision: AccessDecision = await authority.decisions.decide(
@@ -59,6 +60,7 @@ export async function readProfileRecordedLicense(
       new Date(assertCurrent()),
       action,
     )
+    if (!coverage && archivedCreatorJourney(course)) throw new AccessDeniedError()
     if (!coverage) throw new LearningIdentityUnavailableError()
     return {
       resource,

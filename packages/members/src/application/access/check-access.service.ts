@@ -1,6 +1,6 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
-import { type Course, isCourseAccessible } from '../../domain/course/course'
+import { archivedCreatorJourney, type Course, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError, LiveLessonClosedError } from '../../domain/course/course.errors'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
@@ -158,8 +158,11 @@ export class CheckAccessService {
     if (isSchoolCourse(course)) return this.assertSchoolCourse(userId, course, session)
     if (familyAdultSession(session) && learnerId !== undefined && learnerId !== userId)
       throw new AccessDeniedError()
-    if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
+    if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey') {
+      // A compra adulta continua na própria cópia, sem abrir o original da criança.
+      if (archivedCreatorJourney(course)) throw new AccessDeniedError()
       return this.assertSharedJourneyAdult(userId, course, session)
+    }
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
     // uma criança não o abre. (O curso da criança pedido pela conta é recusado abaixo: a conta não
     // é um perfil admitido.)
@@ -177,8 +180,15 @@ export class CheckAccessService {
       userId,
       course.slug,
       this.clock(),
-      { masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
+      {
+        masterType: archivedCreatorJourney(course)
+          ? null
+          : course.audience === 'adult'
+            ? 'all_courses'
+            : 'all_kids_courses',
+      },
     )
+    if (archivedCreatorJourney(course) && !entitlement) throw new AccessDeniedError()
     if (
       !entitlement &&
       course.status === 'published' &&

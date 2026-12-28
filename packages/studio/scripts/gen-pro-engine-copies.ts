@@ -58,7 +58,10 @@ const multiplayerOutput = fileURLToPath(
 // A elegibilidade para jogar online continua limitada à tabela atual do Multiplayer.
 const engines3DOutput = join(repo, 'packages/core/src/studio/pro-3d-copies.generated.json')
 function engines3DSource(multiplayer: string) {
-  const { engines }: import('../src/modes/pro/multiplayerDescriptor').ProMultiplayerInventory =
+  const {
+    engines,
+    sceneLoader,
+  }: import('../src/modes/pro/multiplayerDescriptor').ProMultiplayerInventory =
     JSON.parse(multiplayer)
   const previous = existsSync(engines3DOutput)
     ? JSON.parse(readFileSync(engines3DOutput, 'utf8'))
@@ -69,6 +72,11 @@ function engines3DSource(multiplayer: string) {
     const current = [...qualified, ...scene].map((copy) => copy.sha256)
     inventory[id] = [...new Set<string>([...(previous[id] ?? []), ...current])]
   }
+  // O carregador de cenários é um módulo oficial separado do motor. O arquivo
+  // pode passar de 256 mil caracteres. Preservar também as cópias já publicadas.
+  inventory['molda-cenarios'] = [
+    ...new Set<string>([...(previous['molda-cenarios'] ?? []), ...sceneLoader]),
+  ]
   return `${JSON.stringify(inventory, null, 2)}\n`
 }
 

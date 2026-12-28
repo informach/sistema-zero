@@ -3,6 +3,16 @@ import { liveUpstreamPath } from '../src/lib/live-route-policy'
 
 const id = 'da43dd41-73c1-4aeb-9a0c-557b11213687'
 describe('live BFF allowlist', () => {
+  test('só a sala docente lê a aula publicada do próprio encontro', () => {
+    const path = ['sessions', id, 'published-lesson']
+    expect(liveUpstreamPath('teacher', 'GET', path)).toBe(
+      `/members/live/sessions/${id}/published-lesson`,
+    )
+    for (const scope of ['learner', 'parent', 'school', 'admin'] as const)
+      expect(liveUpstreamPath(scope, 'GET', path)).toBeNull()
+    expect(liveUpstreamPath('teacher', 'POST', path)).toBeNull()
+    expect(liveUpstreamPath('teacher', 'GET', [...path, id])).toBeNull()
+  })
   test('runtime is a workspace operation for learners and teachers, never parents or configuration', () => {
     for (const scope of ['learner', 'teacher'] as const)
       expect(liveUpstreamPath(scope, 'POST', ['workspaces', id, 'runtime'])).toBe(

@@ -36,6 +36,7 @@ import { LearningIdentityUnavailableError } from '../../domain/learning/learning
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import { canonicalJson } from '../../domain/shared/stable-json'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
+import { type JourneyAccess, visibleJourney } from './archived-journey'
 
 /** Quem aprende, já conferido pela autoridade da sessão. */
 type TrackLearner =
@@ -187,6 +188,7 @@ export class LearnerTracksService {
     private readonly deps: {
       actors: CurrentLearningActorAuthority
       reader: LearnerTrackReader
+      journeyAccess?: JourneyAccess
       bands: Pick<LearnerBandService, 'profileView'>
     },
   ) {}
@@ -276,6 +278,7 @@ export class LearnerTracksService {
       session,
       () => source.assertCurrent(),
       trackId,
+      source,
     )
   }
 
@@ -289,6 +292,7 @@ export class LearnerTracksService {
     session: CourseSession,
     assertCurrent: () => void,
     trackId?: string,
+    source?: CurrentLearningActorContext,
   ): Promise<Reading> {
     const audience: BandTrackAudience = learner.kind === 'learner_profile' ? 'kids' : 'adult'
     const serves = (item: OpenableTrackItem) =>
@@ -297,13 +301,22 @@ export class LearnerTracksService {
       ...track,
       items: track.items.filter(serves),
     })
-    const [band, published, allAgesRaw] = await Promise.all([
+    const { reader, journeyAccess } = this.deps
+    const [band, published, allAgesRaw, archive] = await Promise.all([
       bandRead,
       bandRead.then(({ band }) => {
         assertCurrent()
         return this.deps.reader.published(audience, { band, ...(trackId ? { trackId } : {}) })
       }),
       trackId ? [] : this.deps.reader.allAgesCourses(audience),
+      source &&
+      journeyAccess &&
+      reader.archivedJourney &&
+      session.app === (audience === 'kids' ? 'kids' : 'familia')
+        ? reader
+            .archivedJourney(audience, trackId)
+            .then((tracks) => visibleJourney(source, journeyAccess, tracks))
+        : [],
     ])
     const sections = learnerTrackSections(band.band, published)
     const byId = new Map(published.map((track) => [track.id, onlyServed(track)]))
@@ -313,7 +326,10 @@ export class LearnerTracksService {
         return track && track.items.length > 0 ? [track] : []
       })
     const official = pick(sections.official)
-    const free = pick(sections.free)
+    const free = [
+      ...pick(sections.free),
+      ...archive.map(onlyServed).filter((track) => track.items.length > 0),
+    ]
     const review = pick(sections.review)
     // A trilha desafio: as seguintes das oficiais, na ordem delas, só as da faixa seguinte à da
     // pessoa (uma trilha seguinte fora dessa regra não entra).

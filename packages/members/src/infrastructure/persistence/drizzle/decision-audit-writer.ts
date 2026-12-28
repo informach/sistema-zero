@@ -15,9 +15,8 @@ type Pending = {
 // Uma página qualifica quatro bibliotecas em paralelo. Limitar também as rajadas de outras telas.
 const LIMIT = 4
 const WINDOW_MS = 2
-// Na abertura de uma biblioteca, a leitura e o início são independentes. As
-// conferências podem terminar alguns milissegundos à parte. Esperar só a partir
-// da primeira, sem prolongar com novas chegadas nem bloquear o lote seguinte.
+// Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
+// podem terminar alguns milissegundos à parte. O mapa combinado não tem esse par.
 const LIBRARY_WINDOW_MS = 20
 
 /** No mapa, não gastar o restante da janela depois que as duas decisões chegaram.
@@ -49,13 +48,24 @@ export class DecisionAuditWriter {
   private libraryReads = 0
   private slowLibraryReads = 0
   private peakLibraryRead = 0
+  private mapReads = 0
+  private slowMapReads = 0
+  private peakMapRead = 0
 
   constructor(
     private readonly insert: (rows: Row[]) => Promise<void>,
     private readonly logger?: Logger,
   ) {}
 
-  append(row: Row): Promise<void> {
+  append(row: Row, dispatch?: 'map_read'): Promise<void> {
+    // A tela aguarda uma única leitura. Não pagar 20 ms para formar um lote
+    // inexistente, nem fragmentar uma listagem que por acaso esteja em curso.
+    if (
+      dispatch === 'map_read' &&
+      row.resource.kind === 'activity_library' &&
+      row.action === 'read'
+    )
+      return this.persist([row], true)
     const key = `${row.actorUserId}:${row.profileId}`
     let batch = this.pending.get(key)
     if (!batch) {
@@ -82,13 +92,18 @@ export class DecisionAuditWriter {
     void this.persist(batch.rows).then(batch.done.resolve, batch.done.reject)
   }
 
-  private async persist(rows: Row[]) {
+  private async persist(rows: Row[], map = false) {
     const start = performance.now()
     await this.insert(rows)
     if (!this.logger) return
     // Somente medidas agregadas, sem ids, recursos ou dados de contas.
     const end = performance.now()
     const elapsed = end - start
+    if (map) {
+      this.mapReads++
+      if (elapsed >= 500) this.slowMapReads++
+      this.peakMapRead = Math.max(this.peakMapRead, elapsed)
+    }
     this.rows += rows.length
     this.writes++
     if (elapsed >= 500) this.slow++
@@ -110,9 +125,13 @@ export class DecisionAuditWriter {
       libraryReads: this.libraryReads,
       slowLibraryReads: this.slowLibraryReads,
       peakLibraryReadMs: Math.round(this.peakLibraryRead),
+      mapReads: this.mapReads,
+      slowMapReads: this.slowMapReads,
+      peakMapReadMs: Math.round(this.peakMapRead),
     })
     this.rows = this.writes = this.slow = this.peak = 0
     this.libraryReads = this.slowLibraryReads = this.peakLibraryRead = 0
+    this.mapReads = this.slowMapReads = this.peakMapRead = 0
     this.since = end
   }
 }

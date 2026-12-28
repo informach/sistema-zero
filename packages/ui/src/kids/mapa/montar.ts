@@ -274,7 +274,15 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
           const meio = cx + 14
           arte += grupo(cx - 72, alto + 70, 0.84, MARCOS.trofeu) + flores(cx + 92, alto + 46)
           pontos.push({ x: meio, y: alto + 26 + P / 2, numero: Number.POSITIVE_INFINITY })
-          ondeFim = { x: meio, y: alto + 26, largura: 210, agora: agora === 'fim' && !fim.feito }
+          // Uma ilha por parada pode deixar a prova na coluna da borda.
+          // O rótulo segue centrado na bandeira e guarda 4px para o foco.
+          const raio = Math.max(0, Math.min(105, Math.floor(Math.min(meio, W - meio)) - 4))
+          ondeFim = {
+            x: meio,
+            y: alto + 26,
+            largura: 2 * raio,
+            agora: agora === 'fim' && !fim.feito,
+          }
           if (agora === 'fim') {
             const x = meio + P / 2 + 14
             const lado = Math.min(zappy * 1.05, Math.max(0, W - x - 8))
