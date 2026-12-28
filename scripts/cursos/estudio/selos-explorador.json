@@ -1,27 +1,203 @@
 [
-  {"slug": "educacao-financeira-explorador", "titulo": "Descobrindo o dinheiro", "area": "educacao-financeira", "fundo": "feira", "arte": [["clube-vila-pig", 305, 350, 506, -6], ["clube-vila-coin", 394, 128, 154, 9]]},
-  {"slug": "educacao-financeira-explorador-basico", "titulo": "Educação financeira · Explorador · Básico", "area": "educacao-financeira", "fundo": "feira", "arte": [["clube-vila-coin", 389, 165, 192], ["clube-vila-wallet", 308, 346, 486, -9]]},
-  {"slug": "educacao-financeira-explorador-intermediario", "titulo": "Educação financeira · Explorador · Intermediário", "area": "educacao-financeira", "fundo": "feira", "arte": [["clube-vila-cestavila", 315, 308, 510]]},
-  {"slug": "educacao-financeira-explorador-avancado", "titulo": "Educação financeira · Explorador · Avançado", "area": "educacao-financeira", "fundo": "feira", "arte": [["clube-vila-cofre-governo", 306, 320, 521, 4]]},
-  {"slug": "educacao-financeira-explorador-avaliacao", "titulo": "Educação financeira · Explorador · Simulado final", "area": "educacao-financeira", "fundo": "feira", "arte": [["clube-vila-shop", 305, 323, 538], ["clube-vila-coin", 461, 396, 163]]},
-  {"slug": "matematica-olimpica-explorador", "titulo": "Detetives dos números e das formas", "area": "matematica", "fundo": "uva", "arte": [["clube-detetive-completo", 283, 331, 426, -6], ["clube-detetive-lupa", 406, 293, 336, 4]]},
-  {"slug": "matematica-explorador-basico", "titulo": "Matemática · Explorador · Básico", "area": "matematica", "fundo": "uva", "arte": [["clube-detetive-pecinhas", 318, 317, 479, 5]]},
-  {"slug": "matematica-explorador-intermediario", "titulo": "Matemática · Explorador · Intermediário", "area": "matematica", "fundo": "uva", "arte": [["clube-detetive-medidas-relogio", 306, 306, 505, -6]]},
-  {"slug": "matematica-explorador-avancado", "titulo": "Matemática · Explorador · Avançado", "area": "matematica", "fundo": "uva", "arte": [["clube-detetive-espelho-borboleta", 315, 321, 562, -4]]},
-  {"slug": "avaliacao-mirim-1-fase-1", "titulo": "Avaliação reservada · Mirim 1 · 1ª fase", "area": "matematica", "fundo": "uva", "arte": [["clube-detetive-bau", 304, 350, 511], ["explorador-cv-guarda-papel", 326, 149, 160]]},
-  {"slug": "avaliacao-mirim-1-fase-2", "titulo": "Avaliação reservada · Mirim 1 · 2ª fase", "area": "matematica", "fundo": "uva", "arte": [["clube-detetive-caminho", 311, 344, 472, -4], ["explorador-cv-guarda-papel", 212, 162, 155, -6], ["explorador-cv-guarda-papel", 399, 123, 150, 11]]},
-  {"slug": "avaliacao-canguru-p-explorador", "titulo": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador", "area": "matematica", "fundo": "uva", "arte": [["canguru", 315, 314, 530]]},
-  {"slug": "computacao-explorador", "titulo": "O clube das invenções", "area": "computacao", "fundo": "lab", "arte": [["clube-pc", 311, 321, 566], ["clube-robo", 308, 285, 270]]},
-  {"slug": "computacao-explorador-basico", "titulo": "Computação · Explorador · Básico", "area": "computacao", "fundo": "lab", "arte": [["clube-mapa", 318, 314, 482, -6]]},
-  {"slug": "computacao-explorador-intermediario", "titulo": "Computação · Explorador · Intermediário", "area": "computacao", "fundo": "lab", "arte": [["clube-locomotiva", 312, 315, 490, -8]]},
-  {"slug": "computacao-explorador-avancado", "titulo": "Computação · Explorador · Avançado", "area": "computacao", "fundo": "lab", "arte": [["clube-foto-camera", 309, 318, 477, 8]]},
-  {"slug": "computacao-explorador-simulado-final", "titulo": "Computação · Explorador · Simulado final", "area": "computacao", "fundo": "lab", "arte": [["clube-mur-cadeado", 267, 297, 471, -8], ["clube-mur-chave", 419, 356, 286, 13]]},
-  {"slug": "o-robo-explorador", "titulo": "O robô explorador", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["faisca-cv-ator-robo", 268, 352, 474, -6], ["explorador-cv-robo-seta-direita", 463, 155, 189]]},
-  {"slug": "cade-o-passaro", "titulo": "Cadê o pássaro?", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["faisca-cv-ator-passaro", 300, 314, 536, 5]]},
-  {"slug": "o-peixe-vai-e-volta", "titulo": "O peixe vai e volta", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["faisca-cv-ator-peixe", 302, 349, 544, -4], ["bolhas", 386, 146, 222]]},
-  {"slug": "guarda-estrelas", "titulo": "Guarda-estrelas", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["faisca-cv-ator-gato", 263, 365, 422, -5], ["explorador-cv-guarda-papel", 457, 190, 224, 9]]},
-  {"slug": "decola-foguete", "titulo": "Decola, foguete!", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["faisca-cv-ator-foguete", 261, 305, 488, 11], ["faisca-cv-ator-lampada", 455, 345, 236, 7]]},
-  {"slug": "o-resgate-do-sapo", "titulo": "O resgate do sapo", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["faisca-cv-ator-sapo", 277, 371, 458, -3], ["clube-detetive-codigo-coracao", 446, 165, 225, 12]]},
-  {"slug": "o-foguete-na-mesa-3d", "titulo": "O foguete na mesa 3D", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["explorador-cv-voo-mesa", 320, 382, 470], ["explorador-cv-voo-foguete", 257, 275, 443, -5], ["explorador-cv-voo-estrela", 458, 261, 227]]},
-  {"slug": "meu-jogo-de-explorador", "titulo": "Meu jogo de explorador", "area": "criacao-de-jogos", "fundo": "horta", "arte": [["explorador-cv-pingo-pingo", 272, 317, 473], ["clube-detetive-lapis-escola", 469, 287, 336, -57]]}
+  {
+    "slug": "educacao-financeira-explorador",
+    "titulo": "Descobrindo o dinheiro",
+    "area": "educacao-financeira",
+    "fundo": "feira",
+    "arte": [["clube-vila-pig", 305, 350, 506, -6], ["clube-vila-coin", 394, 128, 154, 9]]
+  },
+  {
+    "slug": "educacao-financeira-explorador-basico",
+    "titulo": "Educação financeira · Explorador · Básico",
+    "area": "educacao-financeira",
+    "fundo": "feira",
+    "arte": [["clube-vila-coin", 389, 165, 192], ["clube-vila-wallet", 308, 346, 486, -9]]
+  },
+  {
+    "slug": "educacao-financeira-explorador-intermediario",
+    "titulo": "Educação financeira · Explorador · Intermediário",
+    "area": "educacao-financeira",
+    "fundo": "feira",
+    "arte": [["clube-vila-cestavila", 315, 308, 510]]
+  },
+  {
+    "slug": "educacao-financeira-explorador-avancado",
+    "titulo": "Educação financeira · Explorador · Avançado",
+    "area": "educacao-financeira",
+    "fundo": "feira",
+    "arte": [["clube-vila-cofre-governo", 306, 320, 521, 4]]
+  },
+  {
+    "slug": "educacao-financeira-explorador-avaliacao",
+    "titulo": "Educação financeira · Explorador · Simulado final",
+    "area": "educacao-financeira",
+    "fundo": "feira",
+    "arte": [["clube-vila-shop", 305, 323, 538], ["clube-vila-coin", 461, 396, 163]]
+  },
+  {
+    "slug": "matematica-olimpica-explorador",
+    "titulo": "Detetives dos números e das formas",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [
+      ["clube-detetive-completo", 283, 331, 426, -6],
+      ["clube-detetive-lupa", 406, 293, 336, 4]
+    ]
+  },
+  {
+    "slug": "matematica-explorador-basico",
+    "titulo": "Matemática · Explorador · Básico",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [["clube-detetive-pecinhas", 318, 317, 479, 5]]
+  },
+  {
+    "slug": "matematica-explorador-intermediario",
+    "titulo": "Matemática · Explorador · Intermediário",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [["clube-detetive-medidas-relogio", 306, 306, 505, -6]]
+  },
+  {
+    "slug": "matematica-explorador-avancado",
+    "titulo": "Matemática · Explorador · Avançado",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [["clube-detetive-espelho-borboleta", 315, 321, 562, -4]]
+  },
+  {
+    "slug": "avaliacao-mirim-1-fase-1",
+    "titulo": "Avaliação reservada · Mirim 1 · 1ª fase",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [["clube-detetive-bau", 304, 350, 511], ["explorador-cv-guarda-papel", 326, 149, 160]]
+  },
+  {
+    "slug": "avaliacao-mirim-1-fase-2",
+    "titulo": "Avaliação reservada · Mirim 1 · 2ª fase",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [
+      ["clube-detetive-caminho", 311, 344, 472, -4],
+      ["explorador-cv-guarda-papel", 212, 162, 155, -6],
+      ["explorador-cv-guarda-papel", 399, 123, 150, 11]
+    ]
+  },
+  {
+    "slug": "avaliacao-canguru-p-explorador",
+    "titulo": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
+    "area": "matematica",
+    "fundo": "uva",
+    "arte": [["canguru", 315, 314, 530]]
+  },
+  {
+    "slug": "computacao-explorador",
+    "titulo": "O clube das invenções",
+    "area": "computacao",
+    "fundo": "lab",
+    "arte": [["clube-pc", 311, 321, 566], ["clube-robo", 308, 285, 270]]
+  },
+  {
+    "slug": "computacao-explorador-basico",
+    "titulo": "Computação · Explorador · Básico",
+    "area": "computacao",
+    "fundo": "lab",
+    "arte": [["clube-mapa", 318, 314, 482, -6]]
+  },
+  {
+    "slug": "computacao-explorador-intermediario",
+    "titulo": "Computação · Explorador · Intermediário",
+    "area": "computacao",
+    "fundo": "lab",
+    "arte": [["clube-locomotiva", 312, 315, 490, -8]]
+  },
+  {
+    "slug": "computacao-explorador-avancado",
+    "titulo": "Computação · Explorador · Avançado",
+    "area": "computacao",
+    "fundo": "lab",
+    "arte": [["clube-foto-camera", 309, 318, 477, 8]]
+  },
+  {
+    "slug": "computacao-explorador-simulado-final",
+    "titulo": "Computação · Explorador · Simulado final",
+    "area": "computacao",
+    "fundo": "lab",
+    "arte": [["clube-mur-cadeado", 267, 297, 471, -8], ["clube-mur-chave", 419, 356, 286, 13]]
+  },
+  {
+    "slug": "o-robo-explorador",
+    "titulo": "O robô explorador",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [
+      ["faisca-cv-ator-robo", 268, 352, 474, -6],
+      ["explorador-cv-robo-seta-direita", 463, 155, 189]
+    ]
+  },
+  {
+    "slug": "cade-o-passaro",
+    "titulo": "Cadê o pássaro?",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [["faisca-cv-ator-passaro", 300, 314, 536, 5]]
+  },
+  {
+    "slug": "o-peixe-vai-e-volta",
+    "titulo": "O peixe vai e volta",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [["faisca-cv-ator-peixe", 302, 349, 544, -4], ["bolhas", 386, 146, 222]]
+  },
+  {
+    "slug": "guarda-estrelas",
+    "titulo": "Guarda-estrelas",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [
+      ["faisca-cv-ator-gato", 263, 365, 422, -5],
+      ["explorador-cv-guarda-papel", 457, 190, 224, 9]
+    ]
+  },
+  {
+    "slug": "decola-foguete",
+    "titulo": "Decola, foguete!",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [
+      ["faisca-cv-ator-foguete", 261, 305, 488, 11],
+      ["faisca-cv-ator-lampada", 455, 345, 236, 7]
+    ]
+  },
+  {
+    "slug": "o-resgate-do-sapo",
+    "titulo": "O resgate do sapo",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [
+      ["faisca-cv-ator-sapo", 277, 371, 458, -3],
+      ["clube-detetive-codigo-coracao", 446, 165, 225, 12]
+    ]
+  },
+  {
+    "slug": "o-foguete-na-mesa-3d",
+    "titulo": "O foguete na mesa 3D",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [
+      ["explorador-cv-voo-mesa", 320, 382, 470],
+      ["explorador-cv-voo-foguete", 257, 275, 443, -5],
+      ["explorador-cv-voo-estrela", 458, 261, 227]
+    ]
+  },
+  {
+    "slug": "meu-jogo-de-explorador",
+    "titulo": "Meu jogo de explorador",
+    "area": "criacao-de-jogos",
+    "fundo": "horta",
+    "arte": [
+      ["explorador-cv-pingo-pingo", 272, 317, 473],
+      ["clube-detetive-lapis-escola", 469, 287, 336, -57]
+    ]
+  }
 ]
