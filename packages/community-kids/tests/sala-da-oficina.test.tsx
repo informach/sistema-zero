@@ -242,3 +242,20 @@ test('enquanto a sala abre, o Voltar já está na tela: no celular não há menu
   const voltar = screen.getByRole('link', { name: 'Voltar para Oficinas' })
   expect(voltar.getAttribute('href')).toBe('/oficinas')
 })
+
+test('encerrar a chamada preserva o projeto já aberto, inclusive quando chega a gravação', () => {
+  const { Moldura } = TELAS_DO_KIDS
+  const projeto = (revisao?: 'fim' | 'gravacao') => (
+    <Moldura alto={null} revisao={revisao}>
+      <input aria-label="Criação" />
+    </Moldura>
+  )
+  const { container, rerender } = renderNaFaixa('inventor')(projeto())
+  const campo = screen.getByRole('textbox')
+  fireEvent.change(campo, { target: { value: 'Minha ideia' } })
+  for (const etapa of ['fim', 'gravacao'] as const) {
+    rerender(projeto(etapa))
+    expect(container.querySelector('.kz-sala__corpo')?.hasAttribute('data-revisao')).toBe(false)
+    expect(screen.getByDisplayValue('Minha ideia')).toBe(campo)
+  }
+})

@@ -5,12 +5,14 @@ import { readReplayProgress, writeReplayProgress } from '../../lib/live/replay-p
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { LessonVideoControls } from '../lesson-player-context'
 import { DeNovo } from './de-novo'
+import { CapaDaGravacao } from './kids/gravacao'
 
 export function LiveReplay({
   sessionId,
   teacherPreview = false,
   occurrenceId,
   bare = false,
+  onTempo,
   onControls,
 }: {
   sessionId: string
@@ -18,6 +20,8 @@ export function LiveReplay({
   occurrenceId?: string
   /** Só o vídeo (no lugar da transmissão, na sala de curso ao vivo): sem título nem explicação. */
   bare?: boolean
+  /** A sala do Kids destaca a parte em reprodução e mostra a posição na capa. */
+  onTempo?: (seconds: number) => void
   /** Play, pausa e o salto para um capítulo (os capítulos da gravação, 14/10/2026). */
   onControls?: (controls: LessonVideoControls | null) => void
 }) {
@@ -121,6 +125,54 @@ export function LiveReplay({
       clearTimeout(timer)
     }
   }, [sessionId, occurrenceId, retry, teacherPreview])
+  const [iniciou, iniciar] = useState(false)
+  const [tempo, setTempo] = useState(0)
+  const [duracao, setDuracao] = useState(0)
+  const capa = !!onTempo && !iniciou && duracao > 0
+  function reproduzir() {
+    const el = player.current
+    if (!el) return
+    iniciar(true)
+    void el.play().catch(() => {})
+    el.focus()
+  }
+  const video = source && (
+    // biome-ignore lint/a11y/useMediaCaption: Live recordings do not yet have reviewed caption assets; do not create empty or inaccurate captions.
+    <video
+      ref={player}
+      key={source.url}
+      src={source.url}
+      controls={!capa}
+      tabIndex={capa ? -1 : undefined}
+      onPlay={() => iniciar(true)}
+      playsInline
+      preload="metadata"
+      className="aspect-video w-full rounded-xl bg-black"
+      onLoadedMetadata={({ currentTarget }) => {
+        if (player.current && position.current > 0)
+          player.current.currentTime = Math.min(
+            position.current,
+            Math.max(0, player.current.duration - 0.1),
+          )
+        if (onTempo && Number.isFinite(currentTarget.duration)) {
+          setDuracao(currentTarget.duration)
+          setTempo(Math.floor(currentTarget.currentTime))
+          onTempo(currentTarget.currentTime)
+        }
+        if (wasPlaying.current) void player.current?.play().catch(() => undefined)
+      }}
+      onPause={saveProgress}
+      onTimeUpdate={() => {
+        position.current = player.current?.currentTime ?? position.current
+        if (onTempo) {
+          setTempo(Math.floor(position.current))
+          onTempo(position.current)
+        }
+      }}
+      onEnded={saveProgress}
+      onError={() => setError('A gravação foi interrompida. Tente carregar novamente.')}
+    />
+  )
   return (
     <section className="space-y-3">
       {progressError ? (
@@ -150,30 +202,13 @@ export function LiveReplay({
           <DeNovo className="mt-2" onClick={() => setRetry((value) => value + 1)} />
         </div>
       ) : source ? (
-        // biome-ignore lint/a11y/useMediaCaption: Live recordings do not yet have reviewed caption assets; do not create empty or inaccurate captions.
-        <video
-          ref={player}
-          key={source.url}
-          src={source.url}
-          controls
-          playsInline
-          preload="metadata"
-          className="aspect-video w-full rounded-xl bg-black"
-          onLoadedMetadata={() => {
-            if (player.current && position.current > 0)
-              player.current.currentTime = Math.min(
-                position.current,
-                Math.max(0, player.current.duration - 0.1),
-              )
-            if (wasPlaying.current) void player.current?.play().catch(() => undefined)
-          }}
-          onPause={saveProgress}
-          onTimeUpdate={() => {
-            position.current = player.current?.currentTime ?? position.current
-          }}
-          onEnded={saveProgress}
-          onError={() => setError('A gravação foi interrompida. Tente carregar novamente.')}
-        />
+        onTempo ? (
+          <CapaDaGravacao tempo={tempo} duracao={duracao} onPlay={capa ? reproduzir : undefined}>
+            {video}
+          </CapaDaGravacao>
+        ) : (
+          video
+        )
       ) : (
         // No lugar da transmissão, o 16:9 já está reservado enquanto o endereço chega.
         <div

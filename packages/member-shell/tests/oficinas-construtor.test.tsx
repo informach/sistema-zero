@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { OficinaConstrutor } from '../src/components/oficinas-construtor'
+import { OficinaDePratica } from '../src/components/oficinas-de-pratica'
 
 const base = resolve(import.meta.dir, '../../../docs/aulas-interativas')
 function json(caminho: string) {
@@ -35,7 +35,7 @@ test('Construtor · as oficinas estão nas aulas previstas e as 163 etapas conti
         .activity
       conferir(atividade, f)
       momentos += atividade.momentos.length
-      const html = renderToStaticMarkup(<OficinaConstrutor activity={atividade} />)
+      const html = renderToStaticMarkup(<OficinaDePratica activity={atividade} />)
       if (!html) continue
       expect(html).toContain('Opcional')
       expect(html).toContain('aria-haspopup="dialog"')
@@ -57,7 +57,7 @@ test('Outras faixas que reutilizam o painel financeiro não oferecem a oficina d
         (b: { key: string }) => b.key === 'faca-voce',
       )?.content.activity
       if (atividade?.momentos)
-        expect(renderToStaticMarkup(<OficinaConstrutor activity={atividade} />)).toBe('')
+        expect(renderToStaticMarkup(<OficinaDePratica activity={atividade} />)).toBe('')
     }
   }
 })
@@ -101,4 +101,19 @@ test('Simulados · cada questão da versão selecionada é resolvida na tela', (
   const olitef = json('construtor/educacao-financeira/avaliacao/simulado.json')
   expect(olitef.questions).toHaveLength(15)
   conferir(olitef.questions, 'OLITEF')
+})
+
+test('entrar na aula não carrega os jogos das quatro coleções de oficinas', async () => {
+  const result = await Bun.build({
+    entrypoints: [resolve(import.meta.dir, '../src/components/oficinas-de-pratica/index.tsx')],
+    target: 'browser',
+    splitting: true,
+    minify: true,
+    external: ['react', 'react/jsx-runtime', 'lucide-react'],
+  })
+  expect(result.success).toBe(true)
+  const entry = result.outputs.find((output) => output.kind === 'entry-point')
+  expect(entry).toBeDefined()
+  // Só o seletor e o botão. As oficinas completas têm mais de 30 KB.
+  expect(entry!.size).toBeLessThan(8 * 1024)
 })

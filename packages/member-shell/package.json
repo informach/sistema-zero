@@ -12,6 +12,7 @@
     "./lib/markdown": "./src/lib/markdown.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./components/ebook/*": "./src/components/ebook/*.tsx",
+    "./components/simulador": "./src/components/simulador/index.tsx",
     "./components/*": "./src/components/*.tsx",
     "./components/activity-library/games/formato-do-palco": "./src/components/activity-library/games/formato-do-palco.ts",
     "./components/activity-library/games/construtor-financeira/guardado": "./src/components/activity-library/games/construtor-financeira/guardado.ts",

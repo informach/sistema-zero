@@ -17,7 +17,7 @@ import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
-import { OficinaConstrutor } from './oficinas-construtor'
+import { OficinaDePratica } from './oficinas-de-pratica'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /** As mecânicas das aulas da Faísca: a criança ainda não lê, então a tela só mostra o que serve a ela. */
@@ -66,6 +66,7 @@ function estadoDo(
         config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
+        config.mechanic === 'simulador' ||
         config.mechanic === 'aula_ct_computacao' ||
         config.mechanic === 'aula_financas' ||
         config.mechanic === 'aula_exp_financas' ||
@@ -295,7 +296,7 @@ export function FaiscaGameMomentos({
           <ZappyOuvirButton textos={[momento.rever]} compacto falarAoAbrir={falaAoAbrir} />
         </div>
       ) : null}
-      <OficinaConstrutor activity={activity} />
+      <OficinaDePratica activity={activity} />
       <FaiscaGameStage
         naAula
         key={`${momento.key}:${index}:${reinicios}`}

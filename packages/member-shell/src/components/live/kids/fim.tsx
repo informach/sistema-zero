@@ -21,9 +21,7 @@ import {
 import { useSalaDoKids } from '../live-room-options'
 import { useNextSession } from '../use-next-session'
 
-const irPara = (seletor: string) =>
-  document.querySelector(seletor)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-const abrirOProjeto = () => irPara('.sz-lesson-section-head')
+import { useRevisaoDaOficina } from './revisao'
 
 type Gravacao = 'pronta' | 'chegando' | 'sem' | 'presencial'
 
@@ -55,6 +53,7 @@ const NO_CARTAO: Record<Gravacao, string> = {
  */
 export function Fim({ room }: { room: LiveRoomView; teacherName: string | null }) {
   const { faixa } = useSalaDoKids()
+  const revisao = useRevisaoDaOficina()
   if (room.occurrence?.state === 'cancelled')
     return (
       <Recado
@@ -75,12 +74,12 @@ export function Fim({ room }: { room: LiveRoomView; teacherName: string | null }
           como="section"
           cor="teal"
           aria-labelledby="fim-da-oficina"
-          className="flex flex-wrap items-center gap-(--fx-vao)"
+          className="kz-oficina-fim flex flex-wrap items-center"
         >
           <Figura vezes={1.6}>
             <Zappy pose="celebrating" />
           </Figura>
-          <div className="flex min-w-0 flex-1 basis-64 flex-col items-start gap-[calc(var(--fx-vao)*.35)]">
+          <div className="flex min-w-0 flex-1 basis-64 flex-col items-start gap-[0.3em]">
             {prazo ? (
               <Selo tipo="novo" icone={Clock}>
                 {prazo}
@@ -91,17 +90,23 @@ export function Fim({ room }: { room: LiveRoomView; teacherName: string | null }
             </h2>
             <p className="m-0">
               {crianca
-                ? `${CURTA[gravacao]} Fica aberto até ${ate}.`
+                ? CURTA[gravacao]
                 : `Seu projeto ficou guardado. Agora cada um segue no próprio ritmo, até ${ate}.`}
             </p>
           </div>
-          <Botao papel="seguir" icone={Blocks} onClick={abrirOProjeto}>
+          <Botao
+            papel="seguir"
+            grande
+            icone={Blocks}
+            onClick={revisao?.abrirProjeto}
+            title={crianca ? `Fica aberto até ${ate}.` : undefined}
+          >
             {crianca ? 'Abrir o jogo do encontro' : 'Continuar criando'}
           </Botao>
         </Cartao>
       )}
       {crianca && gravacao !== 'pronta' ? null : (
-        <Grade colunas={gravacao === 'pronta' ? 2 : 3}>
+        <Grade className="kz-oficina-depois" colunas={gravacao === 'pronta' ? 2 : 3}>
           {gravacao === 'pronta' ? null : (
             <CartaoDoFim icone={Film} cor="roxo" titulo="Gravação" frase={NO_CARTAO[gravacao]} />
           )}
@@ -109,9 +114,13 @@ export function Fim({ room }: { room: LiveRoomView; teacherName: string | null }
             icone={Blocks}
             cor="azul"
             titulo="Seu projeto"
-            frase={`Está guardado na sua conta, do jeito que você deixou. Dá para continuar até ${ate}.`}
+            frase={
+              gravacao === 'pronta'
+                ? `Está guardado na sua conta, do jeito que você deixou. Dá para continuar até ${ate}.`
+                : 'Está guardado na sua conta, do jeito que você deixou.'
+            }
           >
-            <Botao papel="outro" onClick={abrirOProjeto}>
+            <Botao papel="outro" onClick={revisao?.abrirProjeto}>
               Abrir o projeto
             </Botao>
           </CartaoDoFim>
@@ -139,9 +148,9 @@ function CartaoDoFim({
 }) {
   return (
     <Cartao
-      como="section"
+      como="li"
       aria-busy={buscando || undefined}
-      className="flex min-h-40 flex-col items-start gap-[calc(var(--fx-vao)*.4)]"
+      className="flex min-h-40 flex-col items-start gap-[0.6em]"
     >
       <Ladrilho icone={icone} cor={cor} />
       <h2 className="kz-nome m-0">{titulo}</h2>

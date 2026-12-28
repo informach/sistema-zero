@@ -15,7 +15,7 @@ import {
   TelaDoAdulto as TelaDoAdultoBase,
   TituloDaParte as TituloDaParteBase,
 } from '@sistemazero/ui/kids'
-import type { ComponentProps, ReactNode } from 'react'
+import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
 import type { ZappyGreeting } from '../lib/zappy-greeting'
 import type { ZappyExpression } from './lesson-ui/mascot'
 import { ZappyAnimated } from './lesson-ui/mascot-animated'
@@ -167,7 +167,20 @@ export function Apoios(props: Omit<ComponentProps<typeof ApoiosBase>, 'ouvir'>) 
 
 /** A espera de uma tela ou de um bloco. Quem usa decide a demora (`moldura/esperas.tsx` do Kids). */
 export function Espera({ ouvir, ...resto }: SemVoz<ComponentProps<typeof EsperaBase>, 'zappy'>) {
-  return <EsperaBase {...resto} zappy={<Zappy pose="thinking" />} ouvir={<Voz frases={ouvir} />} />
+  // Mostrar o mesmo pôster desde o primeiro quadro. Em aberturas rápidas,
+  // o player de animações não precisa disputar a rede com a tela que vai aparecer.
+  const [animar, setAnimar] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setAnimar(true), 1600)
+    return () => window.clearTimeout(timer)
+  }, [])
+  return (
+    <EsperaBase
+      {...resto}
+      zappy={<ZappyAnimated className="size-full" expression="thinking" animated={animar} />}
+      ouvir={<Voz frases={ouvir} />}
+    />
+  )
 }
 
 /** Um pedaço pequeno que espera, com o Zappy quando é ele quem está fazendo. */

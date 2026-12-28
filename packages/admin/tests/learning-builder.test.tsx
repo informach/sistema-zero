@@ -442,3 +442,32 @@ test('a caixa de dispensar pergunta só existe na cena que a oferece', async () 
     await b.fechar()
   }
 })
+
+test('uma missão incompleta informa o erro sem derrubar o restante do editor', async () => {
+  // Simula o documento ainda em edição, antes de validar o manifesto para publicar.
+  const atividade = JSON.parse(
+    JSON.stringify({
+      type: 'faisca-game',
+      momentos: [
+        {
+          key: 'bancada',
+          title: 'Minha bancada',
+          rever: 'Confira novamente.',
+          interaction: {
+            config: { mechanic: 'simulador' },
+            prompt: 'Abra a pasta.',
+            solution: null,
+          },
+        },
+      ],
+    }),
+  )
+  const b = await montar({ ...EMPTY_LEARNING, activity: atividade }, { kids: true })
+  try {
+    expect(b.texto).toContain('Minha bancada')
+    expect(b.texto).toContain('Revise os dados e a solução desta missão.')
+    expect(b.texto).not.toContain('Testar missão')
+  } finally {
+    await b.fechar()
+  }
+})

@@ -138,6 +138,13 @@ export function LiveLearnerRoom({
   const fim = ended ? <Fim key="fim" room={room} teacherName={teacherName} /> : null
   return (
     <Moldura
+      revisao={
+        kids && state === 'ended' && room.lesson && room.access.canOpen
+          ? gravacaoPrimeiro
+            ? 'gravacao'
+            : 'fim'
+          : undefined
+      }
       alto={
         <Alto
           room={room}

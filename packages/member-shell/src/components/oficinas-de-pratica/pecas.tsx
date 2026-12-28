@@ -1,3 +1,4 @@
+import { Botao } from '@sistemazero/ui/kids'
 import { CircleCheck, Lightbulb } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 
@@ -27,9 +28,14 @@ export function Opcoes({
       <legend>{rotulo}</legend>
       <div className="oc-opcoes">
         {itens.map((s, i) => (
-          <button type="button" key={s} aria-pressed={valor === i} onClick={() => mudar(i)}>
+          <Botao
+            papel={valor === i ? 'projeto' : 'outro'}
+            key={s}
+            aria-pressed={valor === i}
+            onClick={() => mudar(i)}
+          >
             {s}
-          </button>
+          </Botao>
         ))}
       </div>
     </fieldset>
