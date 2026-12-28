@@ -254,7 +254,7 @@ export function Navegador(tela: Tela) {
         <input
           type="search"
           aria-label="Pesquisar no acervo"
-          placeholder="Pesquise com poucas palavras"
+          placeholder="Pesquisar"
           value={aba.texto}
           maxLength={80}
           onFocus={(e) => e.target.select()}

@@ -342,6 +342,7 @@
     gap: 0.35em;
   }
   .kz-autoria svg {
+    flex: none;
     width: 1.15em;
     height: 1.15em;
   }
@@ -1745,8 +1746,23 @@
     .kz-slides-do-pc > .kz-slide-do-pc {
       flex: 1 0 100%;
     }
+    /* O campo é curto: o "x" do navegador tiraria uma letra da busca. */
+    .kz-busca-do-pc > input {
+      padding-inline: 0.8em 0;
+    }
+    .kz-busca-do-pc > input::-webkit-search-cancel-button {
+      display: none;
+    }
+    /* A etiqueta desce: o título fica com a largura toda. */
     .kz-resultado {
       flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .kz-resultado > span:not(.kz-figura-do-pc, .kz-tipo-da-pagina) {
+      flex-basis: 11rem;
+    }
+    .kz-resultado > .kz-figura-do-pc ~ .kz-tipo-da-pagina {
+      margin-inline-start: calc(var(--pc-peca) + 14px);
     }
     .kz-opcoes-de-voto {
       gap: 10px;
