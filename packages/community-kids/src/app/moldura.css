@@ -1727,3 +1727,21 @@
     }
   }
 }
+
+@layer components {
+  /* No Início da Faísca os dois botões ficam juntos à direita, independentemente
+     do comprimento do apelido. O nome ocupa o espaço que sobrar. */
+  @media (width < 40rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho--saudacao {
+      & > .kz-linha,
+      & .kz-cabecalho__titulo {
+        column-gap: 0.75rem;
+      }
+      & .kz-cabecalho__titulo > .kz-titulo {
+        flex: 1 1 0;
+        max-width: none;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
