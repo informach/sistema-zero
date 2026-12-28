@@ -7,13 +7,14 @@ import {
 } from '@sistemazero/core/activity-attempts/card'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { oQueJaFez, pedir } from './adiantado'
 import type { ParadaDoJogo } from './dados'
 
 /** Uma missão que abre pelo endereço dela (Matemática até o Explorador e Educação financeira). */
 export interface Missao {
   activityId: string
+  revisionId?: string
   title: string
   done?: boolean
 }
@@ -134,6 +135,13 @@ export function useEstrelas(
   mesma?: (tentativa: ActivityAttemptCard, missao: Missao) => boolean,
 ): EstrelasDaBiblioteca | null {
   const [estrelas, setEstrelas] = useState<EstrelasDaBiblioteca | null>(null)
+  // O layout do celular pode reconstruir a lista logo depois do primeiro quadro.
+  // A leitura vale só nesta montagem, para as mesmas atividades, revisões e estrelas.
+  const edicao = useMemo(
+    () => JSON.stringify(missoes.map((m) => [m.activityId, m.revisionId, m.title, m.done])),
+    [missoes],
+  )
+  // biome-ignore lint/correctness/useExhaustiveDependencies: edicao representa os campos de missoes usados pela leitura, na mesma ordem.
   useEffect(() => {
     const pedido = new AbortController()
     void lerEstrelas(libraryId, missoes, pedido.signal, mesma)
@@ -142,6 +150,6 @@ export function useEstrelas(
         if (!pedido.signal.aborted) setEstrelas(lidas)
       })
     return () => pedido.abort()
-  }, [libraryId, missoes, mesma])
+  }, [libraryId, edicao, mesma])
   return estrelas
 }
