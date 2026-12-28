@@ -1259,6 +1259,7 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
    para reservar o canto do botão de ampliar e o da câmera durante a demonstração. */
 .sz-live-stage {
   container: transmissao / inline-size;
+  --espaco-ampliar: 14rem;
 }
 /* No celular o aviso pode ser mais alto que o vídeo 16:9. O texto determina
    a altura mínima da cena até a transmissão voltar. O vídeo continua montado. */
@@ -1297,7 +1298,7 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 .sz-live-stage-labels {
-  right: 14rem;
+  right: var(--espaco-ampliar);
 }
 .sz-live-stage-labels > span:first-child {
   overflow: hidden;
@@ -1310,6 +1311,11 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 /* Com a demonstração aberta, o cartão de quem conduz ocupa o alto à direita.
    O botão de ampliar desce, no canto livre ao lado das câmeras da turma. */
 @container transmissao (width >= 42rem) {
+  /* Mesmo com a fonte ampliada, preservar a margem direita e a folga até o nome. */
+  .sz-live-stage-enlarge {
+    max-width: calc(var(--espaco-ampliar) - 0.75rem - 0.5rem);
+    white-space: normal;
+  }
   .sz-live-stage-camera {
     top: 0.875rem;
     right: 0.875rem;
