@@ -616,25 +616,25 @@
 
 [long pause]
 
-[pleased, lively voice] Oi! O nosso robô já vai até o sapo. Agora, na hora em que os dois se encontrarem, vai ter palmas!
+[pleased, lively voice] Oi! No nosso resgate, a gente toca no sapo, ele manda um coração e o robô vai até ele. Hoje a gente vai levar os dois pra floresta. Primeiro, vamos fazer um som bem na hora do encontro!
 
-[confident, clear, unhurried voice] Eu toco no robô, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma bolinha encostando num quadrado, é o Encostar. Ele espera um personagem encostar no outro. Eu toco no bloco, e ele vai para a mesa. Ele tem duas figuras. A primeira é quem encosta: o robô. Na segunda, eu toco e escolho o sapo. Para as palmas, eu abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Ele já vem com a palma. Vou apertar Rodar e tocar no sapo.
+[confident, clear, unhurried voice] Eu toco no robô, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma bolinha encostando num quadrado, é o Encostar. Ele espera um personagem encostar no outro. Eu toco no bloco, e ele vai para a mesa. Olha as duas figuras. A primeira é o robô. Ele vai encostar no sapo. Então eu toco na estrela, a segunda figura, e escolho o sapo. Para o som do encontro, eu abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Ele já vem com o som de uma palma. Vou apertar Rodar.
 
-[curious] Em que momento as palmas vão tocar?
+[curious] Quando eu tocar no sapo, a palma vai tocar logo de cara ou só quando os dois se encontrarem? Vamos ouvir. Eu toco no sapo.
 
-[pleased, lively voice] Quando o robô encosta no sapo!
+[pleased, lively voice] Isso! Uma palma bem na hora em que o robô encosta no sapo!
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha o robô, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Encostar, o da bolinha com o quadrado. Toque na segunda figura do bloco. Escolha o sapo. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. As palmas tocaram no encontro? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o robô, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Encostar, o da bolinha com o quadrado. Toque na segunda figura do Encostar, a estrela. Escolha o sapo. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. A palma tocou no encontro? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] Eles se encontraram! A história ainda não acabou.
+[pleased, lively voice] O robô foi até o sapo e a gente ouviu a palma. A história continua!
 
 [interested, animated voice] Agora ele leva o sapo para casa! Isso! A casa do sapo é na floresta. A história vai mudar de lugar.
 
-[confident, clear, unhurried voice] A mudança vem depois das palmas. Então eu toco no Som do encontro, lá na mesa. Abro a gaveta verde, a da estrela. Este bloco, com uma plaquinha de cinema, é o Mudar cena. Cena é o lugar em que a história acontece. Este bloco troca o lugar. Eu toco no bloco, e ele encaixa embaixo do Som. Eu toco na figura do lugar, e aparecem a praia, a floresta, a noite e a lagoa. Eu escolho a floresta, a casa do sapo. Vou apertar Rodar e tocar no sapo.
+[confident, clear, unhurried voice] A mudança vem depois da palma. Na mesa, procure o Encostar, aquele do robô com o sapo. Se ele estiver escondido embaixo, arraste o fundo da mesa pra cima. Eu toco no Som logo embaixo do Encostar. Abro a gaveta verde, a da estrela. Este bloco, com uma plaquinha de cinema, é o Mudar cena. Cena é o lugar em que a história acontece. Este bloco troca o lugar. Eu toco no bloco, e ele encaixa embaixo do Som. Eu toco na figura do lugar, e aparecem a praia, a floresta, a noite e a lagoa. Eu escolho a floresta, a casa do sapo. Vou apertar Rodar e tocar no sapo.
 
-[pleased, lively voice] Eles se encontraram, as palmas tocaram, e a floresta apareceu!
+[pleased, lively voice] Eles se encontraram, a palma tocou, e a floresta apareceu!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Som do Encostar, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Mudar cena, o da plaquinha de cinema. Toque na figura do lugar. Escolha a floresta. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. Os dois foram para a floresta? Toque em Verificar projeto.
 
@@ -642,21 +642,21 @@
 
 [pleased, lively voice] Os dois já chegam à floresta. Falta o último pedaço: a festa do sapo!
 
-[confident, clear, unhurried voice] Quem vai comemorar é o sapo. Eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, também com a plaquinha de cinema, é o Na cena. Ele espera um lugar aparecer. Quando aparece, ele começa. Eu toco no bloco, e ele vai para a mesa, com o sapo dentro. Eu toco na figura do lugar e escolho a floresta. Para ele pular, eu abro a gaveta azul, a da seta. Toco no Pular, o da seta com um risquinho embaixo.
+[confident, clear, unhurried voice] Quem vai comemorar é o sapo. Eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, também com a plaquinha de cinema, é o Na cena. O Mudar cena trocou o lugar. Já o Na cena espera o lugar aparecer. Aí começa a festa! Eu toco no bloco, e ele vai para a mesa, com o sapo dentro. Eu toco na figura do lugar e escolho a floresta. Para ele pular, eu abro a gaveta azul, a da seta. Toco no Pular, o da seta com um risquinho embaixo.
 
 [curious] Pense na ordem. O que acontece primeiro: o sapo pula, o robô anda ou a floresta aparece?
 
-[confident, clear, unhurried voice] Vamos ver. Rodar, e eu toco no sapo.
+[confident, clear, unhurried voice] Vamos ver. Aperto Rodar e toco no sapo.
 
-[pleased, lively voice] O robô anda... a floresta aparece... e o sapo pula!
+[pleased, lively voice] Primeiro, o robô anda. Depois, aparece a floresta. E por último, o sapo pula!
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o sapo, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Na cena, o da plaquinha de cinema. Toque na figura do lugar. Escolha a floresta. Abra a gaveta azul, a da seta. Toque no Pular, o do risquinho embaixo. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O sapo pulou na floresta? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] A sua história já vai do começo ao fim! Ela tem quatro pedaços: chamar, ir, encontrar e comemorar. Agora você vai mudar um deles. Olhe primeiro como eu faço.
+[pleased, lively voice] A sua história já vai do começo ao fim! Olha os quatro pedaços. O sapo chama, o robô vai, os dois se encontram e o sapo comemora. Agora você vai mudar um deles. Olhe primeiro como eu faço.
 
-[confident, clear, unhurried voice] Eu vou mudar a comemoração. Toco no Pular do sapo, lá na mesa. Abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz, e ela encaixa embaixo do Pular. Vou testar a história inteira.
+[confident, clear, unhurried voice] Eu vou mudar a comemoração. Vou procurar o Pular do sapo. Se ele estiver escondido embaixo, eu ponho o dedo no fundo da mesa, longe dos blocos, e arrasto pra cima. Achei! Toco no Pular. Abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz, e ela encaixa embaixo do Pular. Vou testar. Aperto Rodar e toco no sapo.
 
 [pleased, lively voice] Agora o sapo pula e sorri!
 
@@ -664,9 +664,9 @@
 
 [curious] Que pedaço você quer mudar?
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça o robô comemorar também. Ele precisa de um Na cena só dele.
+[reassuring, encouraging voice] Se quiser um desafio extra, faça o robô comemorar também. Escolha o robô embaixo do palco. Na gaveta amarela, toque no Na cena. No bloco novo, toque na figura do lugar e escolha a floresta. Abra a gaveta rosa e toque no Som. Assim, quando a floresta aparecer, o robô também vai bater uma palma!
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha o pedaço da história que você quer mudar. Mude uma coisa só. Pode ser a carinha, como eu fiz, ou outra. Aperte Rodar, toque no sapo e veja a história inteira. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o pedaço da história que você quer mudar. Mude uma coisa só. Para fazer como eu fiz, procure o Pular. Se precisar, arraste o fundo da mesa pra cima. Toque no Pular. Abra a gaveta roxa, a da carinha. Toque na Carinha, a do rostinho feliz. Aperte Rodar, toque no sapo e veja a história inteira. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [pleased, lively voice] Esta história quem contou foi você!
 

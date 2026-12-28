@@ -6,6 +6,109 @@ from arte_barra_estudio import caixa
 from arte_robo_explorador import LARANJA
 
 
+def cartas():
+    # As vinhetas usam as mesmas silhuetas do palco, com o gesto ampliado.
+    def interno(nome):
+        svg = (A.SAIDA / (nome + ".svg")).read_text(encoding="utf8")
+        return re.sub(r"^<svg[^>]*>|</svg>$", "", svg).replace('id="r', 'id="card').replace("url(#r", "url(#card")
+
+    sapo = interno("faisca-cv-ator-sapo")
+    robo = interno("faisca-cv-ator-robo")
+    mata = interno("explorador-cv-resgate-floresta")
+    lagoa = interno("faisca-cv-cenario-lagoa")
+    feliz = (
+        sapo[: sapo.index('<circle cx="-9"')]
+        + """<path d="M-16 -10q6 -13 13 0M11 -10q6 -13 13 0" fill="none" stroke="#152338" stroke-width="3.6" stroke-linecap="round"/><path d="M-7 10Q6 14 21 10C20 29 -5 29 -7 10" fill="#25263e"/><path d="M-1 21Q8 16 16 21Q7 28 -1 21" fill="#ff8997"/></g>"""
+    )
+    A.grava("sorri", feliz, 110, 114)
+    A.grava(
+        "brilho",
+        '<path d="M11 19l8 6M24 10l5 10M97 15l-6 9M111 30l-11 3" fill="none" stroke="#fff9bd" stroke-width="6" stroke-linecap="round"/>',
+        120,
+        44,
+    )
+
+    def boneco(svg, x, y, s):
+        return f'<g transform="translate({x} {y}) scale({s})">{svg}</g>'
+
+    acento = 'stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none"'
+    for nome, fundo, acao in [
+        (
+            "salto",
+            mata,
+            boneco(sapo, 124, 26, 1.68)
+            + f'<path d="M129 123Q67 151 83 223M64 199L83 225L111 203" transform="translate(0 350) scale(1 -1)" {acento}/><ellipse cx="215" cy="256" rx="75" ry="12" fill="#256a4e" opacity=".25"/>',
+        ),
+        ("passos", lagoa, boneco(robo, 184, 69, 1.75) + f'<path d="M174 164H58M97 126L57 164L97 201" {acento}/>'),
+        (
+            "chamado",
+            lagoa,
+            boneco(sapo, 49, 74, 1.72) + boneco(interno("explorador-cv-resgate-coracao"), 232, 42, 0.71),
+        ),
+        (
+            "dupla",
+            lagoa,
+            boneco(sapo, 51, 79, 1.45)
+            + boneco(robo, 213, 79, 1.45)
+            + '<path d="M198 65l6 21M227 61l-3 24M253 72l-12 18" fill="none" stroke="#fcac25" stroke-linecap="round" stroke-width="9"/>',
+        ),
+        ("arvores", mata, ""),
+    ]:
+        fundo = re.sub("<path [^>]*stroke-dasharray[^>]*/>", "", fundo)
+        moldura = '<rect x="9" y="17" width="402" height="294" rx="38" fill="#294579" opacity=".15"/><rect x="9" y="9" width="402" height="294" rx="38" fill="white"/>'
+        vista = (
+            A.recorte('<rect x="20" y="20" width="380" height="272" rx="30"/>')
+            + boneco(fundo, -57, 20, 0.454)
+            + acao
+            + "</g>"
+        )
+        A.grava("carta-" + nome, moldura + vista, 420, 320)
+    A.grava(
+        "escolha",
+        '<rect x="7" y="7" width="406" height="298" rx="40" fill="none" stroke="#ffa825" stroke-width="11"/>',
+        420,
+        320,
+    )
+
+
+def recortes():
+    from receita_resgate_sapo import SEQ, M, CURSO, posicao
+
+    for total, parte in [(8, "passo-5"), (11, "do-seu-jeito")]:
+        # Recorte só do cabeçalho e rodapé, omitindo todos os ícones da bancada.
+        A.grava(f"bordas-{total}", '<path d="M104 0H762V81H104ZM104 883H762V965H104Z" fill="white"/>', 1366, 965)
+    for etapa, n in [
+        ("do-seu-jeito", 8),
+        ("passo-4", 6),
+        ("quatro-7", 7),
+        ("mata-8", 9),
+        ("seis-9", 9),
+        ("seis-10", 10),
+        ("do-seu-jeito", 11),
+        ("rolada", 11),
+        ("sete-11", 11),
+        ("extra-12", 12),
+        ("extra-13", 13),
+    ]:
+        for i, arte in enumerate(SEQ[:n]):
+            x, y = posicao(etapa, i)
+            w, h = M[CURSO + arte][2:]
+            if y + h <= 81 or y >= 883 or x + w <= 105 or x >= 762:
+                continue
+            if x < 105 or y < 81 or x + w > 762 or y + h > 883:
+                svg = (A.SAIDA / f"explorador-cv-{CURSO}{arte}.svg").read_text(encoding="utf8")
+                dx, dy = min(0, x - 105), min(0, y - 81)
+                largura, altura = min(w + dx, 762 - x), min(h + dy, 883 - y)
+                corpo = re.sub(r"^<svg[^>]*>|</svg>$", "", svg).replace('id="r', 'id="br').replace("url(#r", "url(#br")
+                A.grava(
+                    f"recorte-{etapa}-{i}",
+                    A.recorte(f'<rect width="{largura}" height="{altura}"/>')
+                    + f'<g transform="translate({dx} {dy})">{corpo}</g></g>',
+                    largura,
+                    altura,
+                )
+
+
 def gerar():
     A.PREFIXO = "explorador-cv-resgate-"
     for nome, w, h in [
@@ -18,6 +121,12 @@ def gerar():
         ("som", 248, 94),
         ("tocar", 312, 90),
         ("sinal", 154, 44),
+        ("enc", 464, 90),
+        ("muda", 354, 90),
+        ("lugar", 405, 90),
+        ("pulo", 160, 84),
+        ("cara", 233, 94),
+        ("dupla", 94, 58),
     ]:
         A.grava(
             "foco-" + nome,
@@ -89,3 +198,5 @@ def gerar():
 
 if __name__ == "__main__":
     gerar()
+    recortes()
+    cartas()

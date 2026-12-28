@@ -82,3 +82,31 @@ export function conferirRecortes(pcm: Buffer, pausas: { start: number; end: numb
   }
   return { falhas, avisos }
 }
+
+// No fim de “palco”, 20 ms bem baixos reapareciam sozinhos depois da pausa.
+// Sinalize para escuta sem apagar respirações nem confundir o início da fala.
+export function conferirRetomadas(pcm: Buffer, pausas: { start: number; end: number }[]) {
+  const avisos: string[] = []
+  const passo = hz / 100
+  function pico(i: number, janelas: number) {
+    let max = 0
+    for (let k = 0; k < janelas; k++) {
+      let soma = 0
+      for (let t = 0; t < passo; t++) soma += pcm.readInt16LE(2 * i++) ** 2
+      max = Math.max(max, soma / passo)
+    }
+    return max
+  }
+  for (const { start, end } of pausas) {
+    const i = Math.round(end * hz)
+    if (end - start < 0.25 || i < 0 || (i + 22 * passo) * 2 > pcm.length) continue
+    if (
+      pico(i, 4) >= (32768 * 10 ** (-49 / 20)) ** 2 &&
+      pico(i + 6 * passo, 16) < (32768 * 10 ** (-55 / 20)) ** 2
+    )
+      avisos.push(
+        `Ouça a retomada em ${end.toFixed(2)} s. Há um som curto antes de a fala continuar. Confira a última sílaba antes da pausa.`,
+      )
+  }
+  return avisos
+}
