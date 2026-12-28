@@ -52,7 +52,6 @@
   transition:
     transform 0.16s,
     background 0.18s;
-  overflow-wrap: break-word;
 }
 .mt-estacao button svg {
   flex: none;
@@ -632,23 +631,6 @@
     flex: 1 1 0;
     min-width: 0;
     padding: 5px 4px;
-  }
-  /* Sem escolhas ao lado (mapa, lista, pixels, peças), o painel tem os controles e fica maior. */
-  .mt-corpo:not(:has(.mt-grupos)) {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  }
-  /* A coluna dos comandos fica estreita: um botão embaixo do outro, para o nome caber inteiro. */
-  .mt-corpo:not(:has(.mt-grupos)) .mt-comandos {
-    flex-direction: column;
-    gap: 12px;
-  }
-  .mt-corpo:not(:has(.mt-grupos)) .mt-comandos button {
-    flex: none;
-    width: 100%;
-  }
-  /* "Armazenamento" precisa caber em cada um dos quatro lugares do caminho. */
-  .mt-corpo:has(.mt-som) {
-    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
   }
   .mt-corpo .mt-sinais {
     grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr));

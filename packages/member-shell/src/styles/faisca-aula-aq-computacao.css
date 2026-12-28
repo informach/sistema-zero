@@ -11,9 +11,6 @@
     sans-serif;
   color: #142b50;
   text-align: left;
-  /* `break-word`, e não `anywhere`: a palavra inteira conta na largura mínima, e o botão passa para
-     a linha de baixo em vez de partir o nome no meio. */
-  overflow-wrap: break-word;
 }
 .ea p {
   margin: 0;
