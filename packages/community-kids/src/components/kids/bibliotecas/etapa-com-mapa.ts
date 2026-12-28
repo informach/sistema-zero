@@ -73,18 +73,27 @@ export function separarLaboratorios<T extends ComTitulo>(atividades: readonly T[
   return { paradas: paradas ?? atividades, laboratorios }
 }
 
+function desenhoDeComputacao(paradas: readonly ComTitulo[]) {
+  const tela = mapaDeComputacao(paradas)
+  if (!tela) return
+  return {
+    faixa: faixaDeComputacao(tela),
+    materia: 'computacao',
+    nivel: nivelDoMapa(tela),
+  } satisfies DesenhoDaEtapa
+}
+
+/** A página avulsa não tem a trilha. Reconhecer só o catálogo completo que o Members entregou. */
+export function desenhoDoDocumento(pagina?: { items: readonly ComTitulo[]; hasMore: boolean }) {
+  if (!pagina || pagina.hasMore) return
+  return desenhoDeComputacao(separarLaboratorios(pagina.items).paradas)
+}
+
 /** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
 export function mapaDaEtapa(atividades: readonly Atividade[]): { desenho: DesenhoDaEtapa } | null {
   atividades = separarLaboratorios(atividades).paradas
-  const computacao = mapaDeComputacao(atividades)
-  if (computacao)
-    return {
-      desenho: {
-        faixa: faixaDeComputacao(computacao),
-        materia: 'computacao',
-        nivel: nivelDoMapa(computacao),
-      },
-    }
+  const computacao = desenhoDeComputacao(atividades)
+  if (computacao) return { desenho: computacao }
   const vila = atividades.length === MISSOES_DA_VILA && vilaTier(atividades)
   if (vila)
     return {

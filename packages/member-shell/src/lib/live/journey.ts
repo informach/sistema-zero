@@ -128,3 +128,8 @@ export function pickLiveToday(view: LiveCatalogView, now = new Date()): LiveToda
     )
   return found[0] ?? null
 }
+
+/** No fim de uma oficina sem gravação, não anunciar um vídeo em processamento. */
+export function recordingAbsentAfterEnd(state: string | undefined): boolean {
+  return state === 'not_started' || state === 'empty' || state === 'failed' || state === 'purged'
+}

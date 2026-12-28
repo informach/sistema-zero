@@ -1290,3 +1290,30 @@
     }
   }
 }
+@layer components {
+  /* Na largura da prancha do tablet o nome e o estado cabem juntos. Para telas
+     menores, preservar a versão compacta com o símbolo de confirmação. */
+  @container kz-montar (50rem <= width < 56rem) {
+    [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="quarto"] {
+      & .kz-editor__comeco,
+      & .kz-editor__guardado {
+        gap: calc(var(--fx-vao) * 0.45);
+      }
+      & .kz-editor__nome {
+        font-size: calc(var(--fx-secao) * 0.9);
+        letter-spacing: -0.01em;
+      }
+      & .kz-editor__guardado .kz-selo--feito {
+        width: auto;
+        padding: 0 0.9em;
+        gap: 0.4em;
+        font-size: var(--fx-apoio);
+        white-space: nowrap;
+        & > svg {
+          width: 1.25em;
+          height: 1.25em;
+        }
+      }
+    }
+  }
+}

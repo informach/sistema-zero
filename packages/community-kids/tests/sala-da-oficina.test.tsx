@@ -164,6 +164,23 @@ for (const faixa of AGE_BANDS) {
       expect(ha('Próximo encontro')).toBe(!crianca)
     })
 
+    test('sem gravação iniciada, o fim não promete um vídeo', () => {
+      const encontro = sala('terminou')
+      encontro.occurrence!.recording.state = 'not_started'
+      abrir(faixa, encontro)
+      expect(
+        ha(crianca ? /Este encontro ficou sem gravação/ : /Você pode rever as partes da aula/),
+      ).toBe(true)
+      expect(ha(/ainda está ficando pronta|Fica pronta em breve/)).toBe(false)
+    })
+
+    test('a gravação em processamento continua sinalizada', () => {
+      const encontro = sala('terminou')
+      encontro.occurrence!.recording.state = 'processing'
+      abrir(faixa, encontro)
+      expect(ha(/ainda está ficando pronta|Fica pronta em breve/)).toBe(true)
+    })
+
     test('com a gravação pronta, o vídeo vem antes do projeto', () => {
       abrir(faixa, sala('gravacao'))
       const aula = screen.getByTestId('aula')

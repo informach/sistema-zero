@@ -57,11 +57,13 @@ function message(error: unknown, fallback: string) {
  * registrados e retirar. Publicar não coloca a oferta à venda; a ativação é outra etapa.
  */
 export function FamilyPriceRevisions({
+  scope = 'homologation',
   audience,
   refreshKey,
   productId = null,
 }: {
   audience: 'kids'
+  scope?: 'homologation' | 'sale'
   productId?: string | null
   /** Muda quando a página prepara o catálogo: a lista é relida. */
   refreshKey: string | null
@@ -389,6 +391,7 @@ export function FamilyPriceRevisions({
         />
       ) : null}
       <RevisionDialog
+        scope={scope}
         action={action}
         view={view}
         send={send}
@@ -421,6 +424,7 @@ function useOperation() {
 }
 
 function RevisionDialog({
+  scope,
   action,
   view,
   send,
@@ -429,6 +433,7 @@ function RevisionDialog({
   onFailure,
 }: {
   action: Action | null
+  scope: 'sale' | 'homologation'
   view: FamilyPricingStateView | null
   send: Send
   onClose: () => void
@@ -539,6 +544,7 @@ function RevisionDialog({
           ['delivery_qualification', 'delivery'],
         ] as const) {
           const document = {
+            scope,
             revision: latest.id,
             url: trimmed[`${prefix}Url`],
             sha256: trimmed[`${prefix}Sha256`],
@@ -547,7 +553,7 @@ function RevisionDialog({
           await send('/api/catalog/family-prices/approvals', 'POST', {
             approvalId: refs[prefix],
             kind,
-            scope: 'homologation',
+            scope,
             revisionIds: [latest.id],
             documentUrl: document.url,
             documentSha256: document.sha256,
@@ -673,8 +679,9 @@ function RevisionDialog({
               termos {latest.termsVersion} · garantia de {latest.guaranteeDays} dias
             </p>
             <p className="text-sm text-muted-foreground">
-              Os aceites ficam registrados como homologação. Vender de verdade exige a ativação
-              final, em outra etapa.
+              {scope === 'sale'
+                ? 'Estes aceites autorizam a venda em produção. Confira os documentos de preço e de entrega antes de publicar. A ativação das vendas é uma etapa separada.'
+                : 'Os aceites ficam registrados como homologação. A venda exige ativação em produção.'}
             </p>
             {field('pricingUrl', 'Documento do aceite de preço (https)', {
               type: 'url',

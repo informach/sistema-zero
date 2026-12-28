@@ -30,3 +30,7 @@ O tempo de INSERT inclui a espera pelo PostgreSQL. Uma demora no disco pode ultr
 Em 28/12, a projeção de cada um dos quatro motores Jogo 2D e 3D, simples e avançados, e de um quinto projeto Jogo 3D com cenário e rampa do Molda passou pelo Vite com a configuração confiável, pelo `pack-artifact.mjs` e pela entrega local de `serveCompiledFile`. Usar o endereço do artefato é importante. A transformação de um script externo com `defer` em script clássico embutido muda a ordem de execução.
 
 No Chromium, para cada projeto, as quatro telas isoladas aceitaram a ponte com estados do simulador e o encerramento. O projeto de ensaio do Molda cria uma única cena no canvas. Reaproveitar o roteiro inteiro do parque antes do cenário desmontava o primeiro renderizador ao criar o segundo. Esta prova local não testa admissão na sala online nem substitui a qualificação do Worker.
+
+### Endereços avulsos e endereços da trilha
+
+Conferir também `/bibliotecas/<id>` sem passar pela trilha. No documento privado, a página avulsa identifica a ilustração pela própria leitura do acervo com progresso, sem bloquear o quadro inicial da página. Somente uma página completa e reconhecida de Computação antecipa os recursos daquela faixa e nível. O conteúdo e as ações continuam sob a conferência da sessão no cliente. Continuam válidos os links de treino com `?jogo=NN`. A navegação cliente, a pré-busca, a sessão de suporte e o catálogo incompleto não antecipam recursos pelo documento.

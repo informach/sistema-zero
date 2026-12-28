@@ -133,6 +133,7 @@ export function Apoios({
       </button>
       {aberta ? (
         <Janela
+          className="kz-janela--apoios"
           aEsquerda
           titulo={tituloDosApoios(faixa)}
           simbolo={<Ladrilho icone={Accessibility} cor="azul" />}
@@ -141,7 +142,12 @@ export function Apoios({
           acoes={
             pequena
               ? (fechar) => (
-                  <Botao papel="terminar" cheio={faixa === 'faisca'} onClick={fechar}>
+                  <Botao
+                    papel="terminar"
+                    grande={faixa === 'explorador'}
+                    cheio={faixa === 'faisca'}
+                    onClick={fechar}
+                  >
                     {faixa === 'faisca' ? 'Pronto!' : 'Pronto'}
                   </Botao>
                 )
