@@ -1,17 +1,22 @@
 ---
+import '../../../styles/compra.css'
 import Footer from '../../../components/Footer.astro'
 import Header from '../../../components/Header.astro'
 import { EMPRESA } from '../../../content/legal'
 import { leadBelongsToFunnel } from '../../../funnels/lead-scope'
 import { getFunnel, isDesafioFunnel } from '../../../funnels/registry'
+import CourseReceipt from '../../../islands/CourseReceipt'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import {
   computeFixedAccessExpiry,
   fixedAccessFromSnapshot,
   formatSaoPauloDateTime,
 } from '../../../lib/access-period'
+import { courseEntry } from '../../../lib/course-entry'
 import { getLeadId } from '../../../lib/lead-session'
+import { formatBRLFromCents2 } from '../../../lib/money'
 import { funnelOgImage } from '../../../lib/seo'
+import { commercialEnabled } from '../../../server/commercial'
 import { getDeps } from '../../../server/deps'
 import { parsePurchasedOfferSnapshot } from '../../../server/purchased-offer-snapshot'
 
@@ -30,7 +35,11 @@ Astro.response.headers.set('cache-control', 'no-store')
 const leadId = getLeadId(Astro.request)
 const lead = leadId ? await repo.getLead(leadId) : null
 if (lead && !leadBelongsToFunnel(lead.funnel, f.key)) return Astro.redirect(`${f.basePath}/oferta`)
-const paymentContext = lead?.paymentId ? await repo.paymentContext(lead.paymentId) : null
+const course = commercialEnabled()
+  ? courseEntry(f.parentsCourseSlug, f.productName, env.COMMUNITY_URL)
+  : undefined
+const paymentId = (course ? lead?.paidPaymentId : null) ?? lead?.paymentId ?? null
+const paymentContext = paymentId ? await repo.paymentContext(paymentId) : null
 const purchased = parsePurchasedOfferSnapshot(paymentContext?.offerSnapshot ?? null)
 const fixedAccess = fixedAccessFromSnapshot(purchased)
 const approved = Boolean(lead?.paidAt)
@@ -38,6 +47,8 @@ const accessEnd =
   approved && lead?.paidAt && fixedAccess
     ? computeFixedAccessExpiry(lead.paidAt, fixedAccess)
     : null
+if (course && approved && lead?.membersGrantedAt)
+  Astro.response.headers.set('x-course-granted', '1')
 const buyerEmail = paymentContext?.email ?? lead?.email ?? null
 const isTimedChallenge = isDesafioFunnel(f.key) && fixedAccess !== null
 
@@ -71,6 +82,20 @@ const confirmationTitle = approved
   noindex={true}
   htmlClass={f.theme ? `theme-${f.theme}` : undefined}
 >
+  {course ? (
+    <CourseReceipt
+      client:load
+      course={course}
+      email={buyerEmail}
+      approved={approved}
+      granted={Boolean(lead?.membersGrantedAt)}
+      expired={Boolean(accessEnd && accessEnd.getTime() <= Date.now())}
+      until={accessEnd ? formatSaoPauloDateTime(accessEnd) : null}
+      total={purchased ? formatBRLFromCents2(purchased.chargedPriceCents) : null}
+      payment={paymentId}
+      terms={f.basePath + '/termos'}
+    />
+  ) : (<>
   <Header productName={productName} />
   <main class:list={['mx-auto max-w-2xl px-4 py-14 sm:py-20', { 'kids-thanks': f.theme === 'kids' }]}>
     <!-- ── Confirmação ──────────────────────────────────────────────────── -->
@@ -218,6 +243,7 @@ const confirmationTitle = approved
     </section>
   </main>
   <Footer audience={f.audience} vitalicio={f.lifetimeAccess ?? false} termosHref={`${f.basePath}/termos`} />
+</>)}
 </BaseLayout>
 
 <style>

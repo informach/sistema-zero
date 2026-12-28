@@ -493,17 +493,42 @@ describe('Pro JavaScript na sala online (MP-44)', () => {
     }
   }
 
-  test('o Pro íntegro é recusado com o motivo da sala, sem regras', async () => {
-    const result = await compileSavedMultiplayerProject(
-      await savedPro(),
+  test('MP-50: o Pro íntegro abre a sala com as regras do Clássico e o descritor das cópias', async () => {
+    const project = await savedPro()
+    const result = await compileSavedMultiplayerProject(project, COMMITTED_KERNEL_HASH, signal())
+    const classic = await compileSavedMultiplayerProject(
+      familyProject('cooperative', 'game-2d'),
       COMMITTED_KERNEL_HASH,
       signal(),
     )
-    expect(result).toEqual({
-      ok: false,
-      reason: 'engine',
-      detail: 'A sala online ainda não apresenta o jogo do modo Profissional.',
-    })
+    if (!result.ok || !classic.ok) throw new Error(JSON.stringify(result))
+    expect(result.manifest.rulesHash).toBe(classic.manifest.rulesHash)
+    const copy = project.tree['public/sz-ext/game-2d.js']
+    if (copy?.kind !== 'file') throw new Error('Sem a cópia do motor.')
+    const { sha256Hex } = await import('@sistemazero/core/security/sha256')
+    expect(result.manifest.engine.engineHash).toBe(
+      sha256Hex(new TextEncoder().encode(copy.content)),
+    )
+  })
+
+  test('MP-50: o Mundo 3D do Pro continua recusado (a foto do mundo é do Clássico)', async () => {
+    const classic = familyProject('cooperative', 'world-3d')
+    const { convertClassicToProTree } = await import('../../../state/convertToPro')
+    const tree = await convertClassicToProTree({ ...classic, extraFiles: [] } as never)
+    const result = await compileSavedMultiplayerProject(
+      {
+        ...classic,
+        kind: 'pro',
+        mode: 'code',
+        tree,
+        proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
+        files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+        extraFiles: [],
+      },
+      COMMITTED_KERNEL_HASH,
+      signal(),
+    )
+    expect(result).toMatchObject({ ok: false, reason: 'engine' })
   })
 
   test('a cópia alterada do motor aparece no detalhe e a árvore fica como estava', async () => {

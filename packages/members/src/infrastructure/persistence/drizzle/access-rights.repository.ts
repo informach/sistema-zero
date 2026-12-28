@@ -126,15 +126,18 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     const selection = AccessSelectionSchema.parse(input.selection)
     const decision = AccessDecisionSchema.parse(input.decision)
     clock(input.at)
-    await this.audit.append({
-      id: IdentityUuidSchema.parse(input.id),
-      actorUserId: IdentityUuidSchema.parse(input.actorUserId),
-      profileId: selection.profileId,
-      resource: selection.resource,
-      action: selection.action,
-      decision,
-      decidedAt: new Date(input.at),
-    })
+    await this.audit.append(
+      {
+        id: IdentityUuidSchema.parse(input.id),
+        actorUserId: IdentityUuidSchema.parse(input.actorUserId),
+        profileId: selection.profileId,
+        resource: selection.resource,
+        action: selection.action,
+        decision,
+        decidedAt: new Date(input.at),
+      },
+      input.dispatch,
+    )
   }
 }
 

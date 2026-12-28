@@ -14,42 +14,36 @@ export function lerAcervo(
   })
 }
 
-const acesso = (libraryId: string) => `/api/bibliotecas/acesso/${libraryId}`
 /** As tentativas desta biblioteca: a conclusão continua contando depois do "Recomeçar". */
 const tentativas = (libraryId: string) =>
   `/api/bibliotecas/tentativas?${new URLSearchParams({ libraryId })}`
 
-/** Os dois endereços do que a criança já fez numa biblioteca. */
-export const oQueJaFez = { acesso, tentativas }
+/** A mesma leitura para a ilha do computador. O `#` não vai ao servidor: só separa quem já leu. */
+const daIlha = (libraryId: string) => `${tentativas(libraryId)}#ilha`
 
-/** Só os mapas que usam a chave de início pedem o acesso junto com as demais leituras. */
-export function lerMapa(
-  libraryId: string,
-  signal: AbortSignal,
-  comAcesso = false,
-  documento?: MapaInicial['dados'],
-) {
-  if (!documento) return buscarMapa(libraryId, signal, comAcesso)
+export const oQueJaFez = { tentativas, daIlha }
+
+/** O início só será autorizado e auditado quando a criança pedir uma partida. */
+export function lerMapa(libraryId: string, signal: AbortSignal, documento?: MapaInicial['dados']) {
+  if (!documento) return buscarMapa(libraryId, signal)
   // O then do React Flight não encadeia. A promessa nativa compartilha uma
   // eventual recuperação entre o mapa e o progresso, mesmo se ambos montarem juntos.
   const indisponivel = () => new Response(null, { status: 503 })
   const leitura = Promise.resolve(documento).then((r) => {
     signal.throwIfAborted()
-    if (r?.retryCatalog) return buscarMapa(libraryId, signal, comAcesso && r.retryAccess)
+    if (r && 'retryCatalog' in r) return buscarMapa(libraryId, signal)
     return {
       data: r ? Response.json(r.page) : indisponivel(),
       history: r ? Response.json(r.progress) : indisponivel(),
-      access: comAcesso && r?.access ? Response.json(r.access) : undefined,
     }
   })
   return {
     data: leitura.then((r) => r.data),
     history: leitura.then((r) => r.history),
-    access: comAcesso ? leitura.then((r) => r.access ?? indisponivel()) : undefined,
   }
 }
 
-function buscarMapa(libraryId: string, signal: AbortSignal, comAcesso: boolean) {
+function buscarMapa(libraryId: string, signal: AbortSignal) {
   const query = libraryItemsPageQuery(null)
   const combinado = sessionFetch(
     `/api/bibliotecas/acervo/${libraryId}?${query}&withProgress=true`,
@@ -66,7 +60,6 @@ function buscarMapa(libraryId: string, signal: AbortSignal, comAcesso: boolean) 
   })
   return {
     data: combinado.then((r) => r.data),
-    access: comAcesso ? sessionFetch(acesso(libraryId), { cache: 'no-store', signal }) : undefined,
     history: combinado.then((r) => r.history),
   }
 }
@@ -77,28 +70,22 @@ const pedidos = new Map<string, Promise<Response>>()
  * O que a criança já fez sai junto com o acervo, e não depois dele: o mapa precisa dos dois. Quem
  * chama desfaz ao sair da página, para uma volta nunca ler o que foi pedido antes.
  */
-export function adiantar(
-  libraryId: string,
-  historico?: Promise<Response>,
-  adiantarAcesso = true,
-  acessoInicial?: Promise<Response>,
-): () => void {
+export function adiantar(libraryId: string, historico?: Promise<Response>): () => void {
   const saida = new AbortController()
-  const anteriores = tentativas(libraryId)
-  // Só Computação e Matemática do Construtor em diante consomem a chave no mapa.
-  // Se o acervo mudou desde a trilha, pedir() ainda faz a leitura sob demanda.
-  const enderecos = adiantarAcesso ? [acesso(libraryId), anteriores] : [anteriores]
-  const meus = enderecos.map((endereco) => {
-    const inicial = endereco === anteriores ? historico : acessoInicial
-    const pedido = inicial ?? sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
-    // Quem lê trata a falha; se ninguém ler, ela não vira erro solto na página.
-    pedido.catch(() => undefined)
-    pedidos.set(endereco, pedido)
-    return { endereco, pedido }
-  })
+  const endereco = tentativas(libraryId)
+  const pedido = historico ?? sessionFetch(endereco, { cache: 'no-store', signal: saida.signal })
+  // O mapa lê a resposta, e a ilha do computador lê a cópia dela.
+  const leituras = [
+    [endereco, pedido],
+    [daIlha(libraryId), pedido.then((resposta) => resposta.clone())],
+  ] as const
+  for (const [chave, leitura] of leituras) {
+    void leitura.catch(() => undefined)
+    pedidos.set(chave, leitura)
+  }
   return () => {
-    for (const { endereco, pedido } of meus)
-      if (pedidos.get(endereco) === pedido) pedidos.delete(endereco)
+    for (const [chave, leitura] of leituras)
+      if (pedidos.get(chave) === leitura) pedidos.delete(chave)
     saida.abort()
   }
 }

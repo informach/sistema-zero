@@ -10,14 +10,14 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O drone da brigada\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p02\n\nDemonstração dentro da plataforma. Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado. Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: O drone da brigada\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p02\n\nDemonstração dentro da plataforma. Escreva uma vantagem e um cuidado de usar a câmera na trilha. Vantagem é o que ajuda. Cuidado é o que pede atenção. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -70,70 +70,108 @@
             {
               "key": "outro-caso",
               "title": "A câmera da trilha",
-              "rever": "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.",
+              "rever": "Vantagem é o que ajuda. Cuidado é o que pede atenção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
-                "hints": [
-                  "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais."
-                ],
+                "prompt": "Escreva uma vantagem e um cuidado de usar a câmera na trilha.",
+                "hints": ["Vantagem é o que ajuda. Cuidado é o que pede atenção."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-12-2",
                   "band": "construtor",
                   "title": "A câmera da trilha",
-                  "goal": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
-                  "help": "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.",
+                  "goal": "Escreva uma vantagem e um cuidado de usar a câmera na trilha.",
+                  "help": "Vantagem é o que ajuda. Cuidado é o que pede atenção.",
                   "apps": ["Texto", "Arquivos"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
                   "files": [],
                   "pages": [],
-                  "fields": [
+                  "fields": [],
+                  "steps": [
                     {
-                      "id": "p0",
-                      "label": "Vantagem",
-                      "choices": ["Observar à noite", "Eliminar toda revisão"]
+                      "title": "Escrever a vantagem",
+                      "app": "Texto",
+                      "say": "Na primeira linha, escreva em que a câmera ajuda a equipe.",
+                      "tip": "Pense na mata à noite, quando ninguém da equipe está lá.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
                     },
                     {
-                      "id": "p1",
-                      "label": "Cuidado",
-                      "choices": ["Publicar tudo", "Revisar e proteger as imagens"]
+                      "title": "Escrever o cuidado",
+                      "app": "Texto",
+                      "say": "Na segunda linha, escreva um cuidado com as imagens.",
+                      "tip": "Uma pessoa pode ter aparecido sem querer. O que fazer antes de mostrar?",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Agora salve a nota com um nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "escreveu"
+                        }
+                      ]
                     }
                   ],
-                  "id": "ct-0-12-2"
+                  "write": {
+                    "title": "Câmera da trilha",
+                    "lines": ["Vantagem: ", "Cuidado: "],
+                    "name": "Câmera da trilha"
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-12-2",
                   "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Falta escrever a vantagem, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:1",
+                      "accept": ["sim"],
+                      "hint": "Falta escrever o cuidado, com duas palavras ou mais."
+                    },
                     {
                       "key": "escreveu",
                       "accept": ["sim"],
-                      "hint": "Escreva uma frase curta e salve o texto."
-                    },
-                    {
-                      "key": "campo:p0",
-                      "accept": ["Observar à noite"],
-                      "hint": "A câmera registra. Quem confere?"
-                    },
-                    {
-                      "key": "campo:p1",
-                      "accept": ["Revisar e proteger as imagens"],
-                      "hint": "Uma pessoa pode ter aparecido sem querer."
+                      "hint": "Falta salvar a nota com um nome."
                     }
                   ],
                   "example": [
                     [
-                      "salvar:pc",
-                      "texto|Trilha|Dá para observar à noite. Vou proteger as imagens."
+                      "rascunho:Texto",
+                      "Vantagem: vê os bichos à noite.\nCuidado: revisar as imagens antes de mostrar."
                     ],
-                    ["campo:p0", "Observar à noite"],
-                    ["campo:p1", "Revisar e proteger as imagens"]
+                    [
+                      "salvar:pc",
+                      "texto|Câmera da trilha|Vantagem: vê os bichos à noite.\nCuidado: revisar as imagens antes de mostrar."
+                    ]
                   ],
-                  "explanation": "A câmera registra a noite. Ainda precisamos revisar e proteger as imagens.",
-                  "id": "ct-0-12-2"
+                  "explanation": "A câmera vê a mata à noite. As imagens ainda precisam que uma pessoa revise e proteja."
                 }
               }
             }

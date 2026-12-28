@@ -66,9 +66,8 @@ export function gameKit3DMultiplayerRuntimeFor(individual: string): string | nul
 }
 
 /**
- * A mesma troca, só para a variante SEM o cenário do Molda: a do projeto de Código (Pro), cujo
- * executor ainda não leva o módulo das cenas (MP-44; a tabela das cópias do Pro não muda), como
- * `gameThreeDMultiplayerRuntimeWithoutSceneFor` no Jogo 3D.
+ * A mesma troca, só para a variante SEM o cenário do Molda: a que a tabela das cópias do Pro
+ * qualifica no Jogo 3D Avançado (MP-44). O Jogo 3D do Pro já leva o cenário (MP-50).
  */
 export function gameKit3DMultiplayerRuntimeWithoutSceneFor(individual: string): string | null {
   return gameKit3DRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT) === individual

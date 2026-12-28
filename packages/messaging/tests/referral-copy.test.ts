@@ -223,17 +223,16 @@ describe('e-mails do embaixador cobrem os dois presentes (20/10/2026)', () => {
       .join('\n')
   }
 
-  test('a página do embaixador apresenta o presente Kids e o adulto', async () => {
+  test('o cadastro separa painel privado e links públicos dos cursos', async () => {
     const text = readable(await block('referrals-ambassador-link'))
-    expect(text).toContain('dois presentes')
-    expect(text).toContain('para crianças, com o cadastro feito pelo responsável')
-    expect(text).toContain('a versão adulta do curso para adultos')
-    expect(text).toContain('um link para cada presente')
+    expect(text).toContain('link de indicação')
+    expect(text).toContain('Compartilhe apenas os links dos cursos')
+    expect(text).not.toContain('presente')
   })
 
   test('o bônus não presume que quem assinou é uma família', async () => {
     const text = readable(await block('referrals-bonus-eligible'))
-    expect(text).toContain('Uma pessoa que recebeu o presente pelo seu link')
+    expect(text).toContain('Uma pessoa que você indicou assinou')
     expect(text).not.toMatch(/família|bolsa/i)
   })
 

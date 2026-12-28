@@ -1,6 +1,6 @@
 # Aula 10 · Investigação no mural
 
-Objetivo observável: Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial. · BNCC: EF04CO08 · EF05CO08 · Faça você: Escolher a inspeção de hoje e uma confirmação independente; depois, conferir o palpite sobre as aves e registrar a origem.
+Objetivo observável: Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial. · BNCC: EF04CO08 · EF05CO08 · Faça você: Pesquise a ponte da reserva no Navegador. Cite duas fontes de hoje que foram até lá. Depois, confira o palpite sobre as aves.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-10.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -23,13 +23,13 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Vou avisar todo mundo agora mesmo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `tablet-da-estacao`, `balao-de-mensagem`, `tres-perguntas`, `print-antigo`, `mensagens-encaminhadas`, `aviso-da-guarda`, `fontes-lado-a-lado`.
 
 ## Clipe computacao-construtor-a10-p02 · Todos são vacas?
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `van-da-expedicao`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `van-da-expedicao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,8 +42,9 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “uma frase sobre todos cai com uma única exceção.” | médio da professora | A fileira de vacas do palpite ao lado do cavalo, com um x entre os dois. | Helena `apresentar` | foto | nomear a ideia |
 | 8 | “como você diria uma frase verdadeira sobre a foto?” | conjunto | A foto ao lado de um balão vazio, pulsando. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | reformular |
 | 9 | “a Debinha anota que a primeira ideia veio do assistente” | detalhe | No caderno da viagem, embaixo da foto, a etiqueta: ideia do assistente, conferida pela turma. | Debinha `apresentar` | foto | registrar a origem |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Mostre a busca e o botão Citar fonte dentro da notícia. Volte à lista e destaque a data e a autoria, sem marcar as fontes válidas. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a busca, a data e a autoria. Em outra notícia, localize Citar esta fonte e volte à lista sem selecionar as respostas da missão. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 11 | “Depois, confira o palpite sobre as aves.” | detalhe | Mostre o palpite e o espaço para indicar a origem da conclusão. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `van-da-expedicao`; objetos `tablet-assistente`, `robozinho-de-palpites`, `balao-de-palpite`, `foto-do-pasto`, `balao-vazio`, `etiqueta-da-origem`, `caderno-de-viagem`, `mural-da-estacao`.
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `van-da-expedicao`; objetos `tablet-assistente`, `robozinho-de-palpites`, `balao-de-palpite`, `foto-do-pasto`, `balao-vazio`, `etiqueta-da-origem`, `caderno-de-viagem`, `mural-da-estacao`, `computador-da-missao`.

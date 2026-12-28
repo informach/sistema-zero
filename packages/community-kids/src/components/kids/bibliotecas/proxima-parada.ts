@@ -7,6 +7,7 @@ import {
   ActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
+import { nomeDoLaboratorio } from '@sistemazero/core/activity-library/activity-title'
 import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
@@ -17,6 +18,7 @@ import {
 } from '@/lib/faisca-biblioteca'
 import { jogosDoAno, NIVEIS_COM_JOGOS_DO_ANO } from '../construtor/matematica/jogos-do-ano'
 import { tentativas } from './estrelas'
+import { separarLaboratorios } from './etapa-com-mapa'
 
 const FEITA = new Set<string>(['completed', 'closed_pending_validation'])
 /** Os jogos que o Baú da Faísca espera: dois em cada uma das oito paradas. */
@@ -42,7 +44,7 @@ async function acervoInteiro(libraryId: string, sinal: AbortSignal) {
 
 /** As paradas da trilha; no Construtor, só os jogos do ano (os do quadro abrem pelo mapa). */
 export function paradasDaBiblioteca(
-  itens: ActivityCataloguePage['items'],
+  itens: readonly FaiscaParada['item'][],
 ): readonly FaiscaParada[] {
   const daTrilha = faiscaTrilhaDaBiblioteca(itens)
   if (daTrilha) return daTrilha
@@ -60,25 +62,47 @@ export type ProximaParada =
   /** A parada seguinte ainda não abre (o baú): o caminho passa pelo mapa. */
   | 'mapa'
 
-/** A parada depois desta no caminho do mapa. */
+/** O Baú da Faísca, que é sempre a última parada do mapa. */
+const bauDe = (paradas: readonly FaiscaParada[]) =>
+  paradas.find(
+    ({ desafio, level, perfil }) => desafio && perfil === 'faisca' && level.startsWith('financas-'),
+  )
+
+/**
+ * A parada depois desta no caminho do mapa. As missões do computador vêm depois dos jogos, e o baú
+ * da Faísca vem depois delas.
+ */
 export function paradaDepois(
   paradas: readonly FaiscaParada[],
   cartoes: readonly Pick<ActivityAttemptCard, 'activityId' | 'state' | 'sharedSessionId'>[],
   { titulo, mecanica }: { titulo: string; mecanica: FaiscaGameMechanic },
+  missoes: readonly FaiscaParada['item'][] = [],
 ): ProximaParada | null {
-  const atual = faiscaParadaDoJogo(titulo, mecanica)
-  if (!atual || !paradas.length) return null
   const prontas = new Set(
     cartoes.filter((c) => !c.sharedSessionId && FEITA.has(c.state)).map((c) => c.activityId),
   )
   const feitas = paradas.filter(
     ({ title, item }) => title === titulo || item.done || prontas.has(item.activityId),
   ).length
-  const comBau = mecanica === 'planejamento' || mecanica === 'decisoes'
+  const bau = bauDe(paradas)
+  const abrir = (parada: FaiscaParada): ProximaParada =>
+    parada === bau && paradas.length > ANTES_DO_BAU && feitas < ANTES_DO_BAU
+      ? 'mapa'
+      : { nome: parada.title, item: parada.item }
+  const missao = (i: number): ProximaParada | null => {
+    const item = missoes[i]
+    return item ? { nome: item.title, item } : null
+  }
+  if (nomeDoLaboratorio(titulo))
+    return (
+      missao(missoes.findIndex(({ title }) => title === titulo) + 1) ?? (bau ? abrir(bau) : 'mapa')
+    )
+  const atual = faiscaParadaDoJogo(titulo, mecanica)
+  if (!atual || !paradas.length) return null
   const proxima = paradas.find(({ number }) => number === atual.stop.number + 1)
-  if (!proxima) return !comBau || feitas === paradas.length ? 'fim' : 'mapa'
-  if (comBau && proxima.desafio && feitas < ANTES_DO_BAU) return 'mapa'
-  return { nome: proxima.title, item: proxima.item }
+  if (proxima && proxima !== bau) return abrir(proxima)
+  if (!proxima && bau) return feitas === paradas.length ? 'fim' : 'mapa'
+  return missao(0) ?? (proxima ? abrir(proxima) : 'fim')
 }
 
 /** `null` enquanto não vem; se não vier, o fim do jogo leva ao mapa. */
@@ -94,9 +118,15 @@ export function useProximaParada(
       acervoInteiro(libraryId, pedido.signal),
       tentativas(libraryId, pedido.signal).catch(() => []),
     ])
-      .then(([itens, cartoes]) =>
-        paradaDepois(paradasDaBiblioteca(itens), cartoes, { titulo, mecanica }),
-      )
+      .then(([itens, cartoes]) => {
+        const { paradas, laboratorios } = separarLaboratorios(itens)
+        return paradaDepois(
+          paradasDaBiblioteca(paradas),
+          cartoes,
+          { titulo, mecanica },
+          laboratorios.map(({ atividade }) => atividade),
+        )
+      })
       .catch(() => null)
       .then((achada) => {
         if (!pedido.signal.aborted) setProxima(achada ?? 'mapa')

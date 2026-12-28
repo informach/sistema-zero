@@ -5,9 +5,11 @@ import { apiPost } from '../lib/api-fetch'
 import { type CheckoutContactInput, CheckoutContactSchema } from '../lib/checkout-schema'
 import { fieldErrors } from '../lib/contact-schema'
 import type { CouponPresentation } from '../lib/coupon-query'
+import type { CourseEntry } from '../lib/course-entry'
 import { leadAttributionFromLocation } from '../lib/lead-attribution'
 import { formatBRLFromCents2 } from '../lib/money'
 import CardCheckout from './CardCheckout'
+import { CourseFrame, OrderSummary } from './CourseFrame'
 import { Field, inputClass } from './checkout-fields'
 import PixCheckout from './PixCheckout'
 
@@ -56,6 +58,7 @@ interface QuoteResp {
  * atualiza o lead e repassa à Efí (devedor/titular).
  */
 export default function CheckoutForm({
+  course,
   funnel,
   initialContact,
   priceCents,
@@ -77,6 +80,7 @@ export default function CheckoutForm({
   privacyHref,
 }: {
   /** Chave do funil (`audience/produto`) — garante o lead de quem cai DIRETO no checkout. */
+  course?: CourseEntry
   funnel: string
   initialContact: InitialContact
   priceCents: number
@@ -125,7 +129,7 @@ export default function CheckoutForm({
   const [email, setEmail] = useState(initialContact.email)
   // Confirmação pré-populada quando o e-mail veio do pré-checkout (acabou de ser
   // digitado lá); quem editar o e-mail aqui precisa confirmar de novo.
-  const [emailConfirm, setEmailConfirm] = useState(initialContact.email)
+  const [emailConfirm, setEmailConfirm] = useState(course ? '' : initialContact.email)
   const [cpf, setCpf] = useState(maskCpf(initialContact.cpf))
   // Telefone: fonte da verdade do checkout (a Efí exige na assinatura). Pré-preenche
   // do lead/pré-checkout, mas é editável e SEMPRE enviado no `contact`.
@@ -284,6 +288,311 @@ export default function CheckoutForm({
       ? 'Confirme os Termos e a Política de Privacidade para liberar o pagamento.'
       : null
 
+  const [pay, setPay] = useState(false)
+  const [pixPending, setPixPending] = useState(false)
+  const locked = cardPending || pixPending
+  const couponControls = couponAllowed && (
+    <fieldset disabled={locked}>
+      <label htmlFor="coupon" className="mb-1 block text-sm font-semibold text-ink">
+        {isChallenge
+          ? 'Recebeu um código em uma escola, clínica ou palestra?'
+          : 'Código de desconto'}
+      </label>
+      <div className="flex gap-2">
+        <input
+          id="coupon"
+          name="coupon"
+          className={`${inputClass} uppercase`}
+          placeholder="Digite o código"
+          value={couponInput}
+          disabled={appliedCode !== null}
+          spellCheck={false}
+          onChange={(e) => {
+            setCouponInput(e.target.value.toUpperCase())
+            if (couponDecisionRequired) setCouponMsg(null)
+          }}
+        />
+        {appliedCode ? (
+          <button
+            type="button"
+            onClick={removeCoupon}
+            className="shrink-0 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-muted"
+          >
+            Remover
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void applyCoupon()}
+            disabled={applying || !couponInput.trim()}
+            className="btn btn-primary shrink-0 px-4 py-2 text-sm disabled:opacity-60"
+          >
+            {applying ? '...' : 'Aplicar'}
+          </button>
+        )}
+      </div>
+      {couponMsg && (
+        <p className={`mt-1 text-sm ${appliedCode ? 'text-lime' : 'text-red-400'}`}>{couponMsg}</p>
+      )}
+      {couponDecisionRequired && (
+        <button
+          type="button"
+          onClick={continueWithoutCoupon}
+          className="mt-3 w-full rounded-xl border border-line px-4 py-2.5 text-sm font-bold text-ink transition hover:border-lime/60"
+        >
+          Continuar por {formatBRLFromCents2(chosen.priceCents)} sem cupom
+        </button>
+      )}
+      {appliedCode && (
+        <p className="mt-2 text-sm text-muted">
+          Total: <span className="font-bold text-lime">{formatBRLFromCents2(finalCents)}</span>{' '}
+          <span className="text-xs line-through">{formatBRLFromCents2(chosen.priceCents)}</span>
+        </p>
+      )}
+    </fieldset>
+  )
+  const contactFields = (
+    <>
+      {' '}
+      <Field label={course ? 'E-mail da compra' : 'Seu e-mail'} error={errorFor('email')}>
+        <input
+          className={inputClass}
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          spellCheck={false}
+          placeholder="Digite seu e-mail para receber a compra"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => touch('email')}
+        />
+      </Field>
+      <Field label="Confirme seu e-mail" error={touched.emailConfirm ? confirmError : undefined}>
+        <input
+          className={inputClass}
+          name="emailConfirm"
+          type="email"
+          inputMode="email"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="Digite novamente seu e-mail"
+          value={emailConfirm}
+          onChange={(e) => setEmailConfirm(e.target.value)}
+          onBlur={() => touch('emailConfirm')}
+        />
+      </Field>
+      <Field label="Nome completo" error={errorFor('nome')}>
+        <input
+          className={inputClass}
+          name="nome"
+          autoComplete="name"
+          placeholder="Digite seu nome completo"
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          onBlur={() => touch('nome')}
+        />
+      </Field>
+      <div className={course ? 'half contact-pair' : 'contents'}>
+        <Field label="CPF" error={errorFor('cpf')}>
+          <input
+            className={inputClass}
+            name="cpf"
+            inputMode="numeric"
+            placeholder="000.000.000-00"
+            value={cpf}
+            onChange={(e) => setCpf(maskCpf(e.target.value))}
+            onBlur={() => touch('cpf')}
+          />
+        </Field>
+        <Field label="Telefone / WhatsApp" error={errorFor('telefone')}>
+          <input
+            className={inputClass}
+            name="telefone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="(11) 99999-9999"
+            value={telefone}
+            onChange={(e) => setTelefone(formatTelefone(e.target.value))}
+            onBlur={() => touch('telefone')}
+          />
+        </Field>
+      </div>
+    </>
+  )
+  if (course) {
+    const total = formatBRLFromCents2(finalCents)
+    const focusStep = () =>
+      requestAnimationFrame(() => document.getElementById('purchase-step')?.focus())
+    const consent = (
+      <>
+        <label className="check">
+          <input
+            type="checkbox"
+            name="termsAccepted"
+            checked={termsAccepted}
+            disabled={locked}
+            onChange={(e) => setTermsAccepted(e.target.checked)}
+          />
+          <span>
+            Li e concordo com os{' '}
+            <a href={termsHref} target="_blank" rel="noreferrer">
+              Termos de Uso
+            </a>{' '}
+            e com a{' '}
+            <a href={privacyHref} target="_blank" rel="noreferrer">
+              Política de Privacidade
+            </a>
+            .
+          </span>
+        </label>
+        {couponBlocksPayment && (
+          <p role="alert" className="note bad">
+            {purchaseGate}
+          </p>
+        )}
+      </>
+    )
+    const blocked = Boolean(purchaseGate) || applying
+    return (
+      <CourseFrame step={pay ? 1 : 0} terms={termsHref}>
+        <div className="two">
+          <OrderSummary course={course} access={accessLabel} days={guaranteeDays} price={total} />
+          <section className="box pad stack checkout">
+            {!pay ? (
+              <form
+                noValidate
+                className="stack"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!contact) {
+                    setTouched({
+                      nome: true,
+                      email: true,
+                      emailConfirm: true,
+                      cpf: true,
+                      telefone: true,
+                    })
+                    const first = ['email', 'emailConfirm', 'nome', 'cpf', 'telefone'].find(
+                      (key) =>
+                        key === 'emailConfirm'
+                          ? !!confirmError
+                          : schemaErrors[key as keyof typeof schemaErrors],
+                    )
+                    if (first)
+                      e.currentTarget
+                        .querySelector<HTMLInputElement>('input[name="' + first + '"]')
+                        ?.focus()
+                    return
+                  }
+                  setPay(true)
+                  focusStep()
+                }}
+              >
+                <div className="tag">Etapa 1 de 3 · Seus dados</div>
+                <h1 id="purchase-step" tabIndex={-1}>
+                  Qual e-mail você vai usar para entrar?
+                </h1>
+                <p>
+                  Vamos enviar o link do curso para esse endereço. Já usa o Família? Informe o
+                  e-mail da sua conta.
+                </p>
+                {contactFields}
+                <button type="submit" className="btn nextbtn">
+                  Continuar para o pagamento <span aria-hidden="true">→</span>
+                </button>
+                <a href={course.login} className="link">
+                  Já tenho acesso a este curso
+                </a>
+              </form>
+            ) : (
+              <>
+                <div className="tag">Etapa 2 de 3 · Pagamento</div>
+                <h1 id="purchase-step" tabIndex={-1}>
+                  Como você prefere pagar?
+                </h1>
+                <div className="r spread reviewInfo">
+                  <div>
+                    <p className="small">Acesso ao curso</p>
+                    <strong>{email}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="link"
+                    disabled={locked || applying}
+                    onClick={() => {
+                      setPay(false)
+                      setTermsAccepted(false)
+                      focusStep()
+                    }}
+                  >
+                    Editar dados
+                  </button>
+                </div>
+                {couponAllowed && (
+                  <details open={Boolean(couponDecisionRequired || couponMsg)}>
+                    <summary>Tenho um cupom</summary>
+                    {couponControls}
+                  </details>
+                )}
+                <div className="half">
+                  {(['pix', 'cartao'] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className="option"
+                      disabled={locked}
+                      aria-pressed={effectiveMethod === m}
+                      onClick={() => setMethod(m)}
+                    >
+                      {m === 'pix' ? 'Pix' : 'Cartão de crédito'}
+                    </button>
+                  ))}
+                </div>
+                {effectiveMethod === 'pix' ? (
+                  <>
+                    {!pixPending && (
+                      <>
+                        <p className="note">
+                          Use o Pix Copia e Cola no celular ou leia o QR Code com o aplicativo do
+                          banco.
+                        </p>
+                        {consent}
+                      </>
+                    )}
+                    <PixCheckout
+                      contact={contact}
+                      couponCode={couponCode}
+                      successPath={successPath}
+                      offerSlug={chosen.slug}
+                      total={total}
+                      blocked={blocked}
+                      onPendingChange={setPixPending}
+                    />
+                  </>
+                ) : (
+                  <CardCheckout
+                    onPendingChange={setCardPending}
+                    contact={contact}
+                    priceCents={finalCents}
+                    couponCode={couponCode}
+                    successPath={successPath}
+                    installmentsMax={installmentsMax}
+                    mode="payment"
+                    offerSlug={chosen.slug}
+                    consent={consent}
+                    blocked={blocked}
+                  />
+                )}
+                <p className="small">Pagamento único. Esta compra não inicia uma assinatura.</p>
+              </>
+            )}
+          </section>
+        </div>
+      </CourseFrame>
+    )
+  }
   return (
     <div
       className={`flex flex-col gap-7 ${funnel.startsWith('kids/') ? 'kids-checkout-form' : ''}`}
@@ -313,68 +622,7 @@ export default function CheckoutForm({
       )}
 
       {/* Cupom de desconto nas ofertas habilitadas pelo catálogo. */}
-      {couponAllowed && (
-        <fieldset disabled={cardPending}>
-          <label htmlFor="coupon" className="mb-1 block text-sm font-semibold text-ink">
-            {isChallenge
-              ? 'Recebeu um código em uma escola, clínica ou palestra?'
-              : 'Código de desconto'}
-          </label>
-          <div className="flex gap-2">
-            <input
-              id="coupon"
-              name="coupon"
-              className={`${inputClass} uppercase`}
-              placeholder="Digite o código"
-              value={couponInput}
-              disabled={appliedCode !== null}
-              spellCheck={false}
-              onChange={(e) => {
-                setCouponInput(e.target.value.toUpperCase())
-                if (couponDecisionRequired) setCouponMsg(null)
-              }}
-            />
-            {appliedCode ? (
-              <button
-                type="button"
-                onClick={removeCoupon}
-                className="shrink-0 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-muted"
-              >
-                Remover
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void applyCoupon()}
-                disabled={applying || !couponInput.trim()}
-                className="btn btn-primary shrink-0 px-4 py-2 text-sm disabled:opacity-60"
-              >
-                {applying ? '...' : 'Aplicar'}
-              </button>
-            )}
-          </div>
-          {couponMsg && (
-            <p className={`mt-1 text-sm ${appliedCode ? 'text-lime' : 'text-red-400'}`}>
-              {couponMsg}
-            </p>
-          )}
-          {couponDecisionRequired && (
-            <button
-              type="button"
-              onClick={continueWithoutCoupon}
-              className="mt-3 w-full rounded-xl border border-line px-4 py-2.5 text-sm font-bold text-ink transition hover:border-lime/60"
-            >
-              Continuar por {formatBRLFromCents2(chosen.priceCents)} sem cupom
-            </button>
-          )}
-          {appliedCode && (
-            <p className="mt-2 text-sm text-muted">
-              Total: <span className="font-bold text-lime">{formatBRLFromCents2(finalCents)}</span>{' '}
-              <span className="text-xs line-through">{formatBRLFromCents2(chosen.priceCents)}</span>
-            </p>
-          )}
-        </fieldset>
-      )}
+      {couponControls}
 
       {chosen.isSubscription && couponCode && discountCents > 0 && (
         <section
@@ -431,74 +679,7 @@ export default function CheckoutForm({
         <h2 id="dados-pessoais" className="text-lg font-bold text-ink">
           {isKids ? 'Dados pessoais do responsável' : 'Dados pessoais'}
         </h2>
-        <div className="mt-4 flex flex-col gap-4">
-          <Field label="Seu e-mail" error={errorFor('email')}>
-            <input
-              className={inputClass}
-              name="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              spellCheck={false}
-              placeholder="Digite seu e-mail para receber a compra"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              onBlur={() => touch('email')}
-            />
-          </Field>
-          <Field
-            label="Confirme seu e-mail"
-            error={touched.emailConfirm ? confirmError : undefined}
-          >
-            <input
-              className={inputClass}
-              name="emailConfirm"
-              type="email"
-              inputMode="email"
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="Digite novamente seu e-mail"
-              value={emailConfirm}
-              onChange={(e) => setEmailConfirm(e.target.value)}
-              onBlur={() => touch('emailConfirm')}
-            />
-          </Field>
-          <Field label="Nome completo" error={errorFor('nome')}>
-            <input
-              className={inputClass}
-              name="nome"
-              autoComplete="name"
-              placeholder="Digite seu nome completo"
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              onBlur={() => touch('nome')}
-            />
-          </Field>
-          <Field label="CPF" error={errorFor('cpf')}>
-            <input
-              className={inputClass}
-              name="cpf"
-              inputMode="numeric"
-              placeholder="000.000.000-00"
-              value={cpf}
-              onChange={(e) => setCpf(maskCpf(e.target.value))}
-              onBlur={() => touch('cpf')}
-            />
-          </Field>
-          <Field label="Telefone / WhatsApp" error={errorFor('telefone')}>
-            <input
-              className={inputClass}
-              name="telefone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="(11) 99999-9999"
-              value={telefone}
-              onChange={(e) => setTelefone(formatTelefone(e.target.value))}
-              onBlur={() => touch('telefone')}
-            />
-          </Field>
-        </div>
+        <div className="mt-4 flex flex-col gap-4">{contactFields}</div>
       </section>
 
       <label className="checkout-terms flex cursor-pointer items-start gap-3 rounded-xl border border-line/70 bg-card/30 p-4 text-sm leading-relaxed text-muted">

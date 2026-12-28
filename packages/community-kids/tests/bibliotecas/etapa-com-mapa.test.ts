@@ -11,11 +11,13 @@ import {
 import { VILA_MISSOES, vilaTitle } from '@sistemazero/core/activity-games/vila'
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import {
+  desenhoDoDocumento,
   etapaTemMapa,
   mapaDaEtapa,
   provaDaEtapa,
   separarLaboratorios,
 } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
+import { titulos } from '../../src/components/kids/computacao/catalogo'
 import { catalogues } from '../support/catalogos-matematica'
 
 /** A etapa biblioteca da trilha abre o mesmo mapa da página Bibliotecas, nunca o formulário. */
@@ -27,7 +29,7 @@ describe('a etapa biblioteca abre o mapa', () => {
   test('na Faísca e no Explorador, com a biblioteca completa', () => {
     const faisca = daTrilha(FAISCA_TRAILS.find((t) => t.perfil === 'faisca'))
     expect(faisca.length).toBeGreaterThan(0)
-    expect(mapaDaEtapa(atividades(faisca))?.adiantarAcesso).toBe(false)
+    expect(mapaDaEtapa(atividades(faisca))?.desenho.faixa).toBe('faisca')
     expect(etapaTemMapa(atividades(EXPLORADOR_BASICO_STOPS.map((s) => s.title)))).toBe(true)
     expect(etapaTemMapa(atividades(VILA_MISSOES.map((g) => vilaTitle(g.title))))).toBe(true)
     expect(etapaTemMapa(atividades(VILA_MISSOES.slice(1).map((g) => g.title)))).toBe(false)
@@ -40,7 +42,7 @@ describe('a etapa biblioteca abre o mapa', () => {
         title,
         revisionId: `r-${id}`,
       }))
-      expect(mapaDaEtapa(completas)?.adiantarAcesso).toBe(true)
+      expect(mapaDaEtapa(completas)?.desenho.materia).toBe('matematica')
       expect(etapaTemMapa(completas.slice(1))).toBe(false)
     }
   })
@@ -104,4 +106,17 @@ test('as missões extras preservam a identidade, a ordem e o mapa original', () 
   expect(mapaDaEtapa(misto)).toEqual(mapaDaEtapa(jogos))
   expect(mapaDaEtapa([lab])).toBeNull()
   expect(separarLaboratorios([{ title: 'Laboratório ·  ' }]).laboratorios).toEqual([])
+})
+
+test('link avulso antecipa apenas a arte do catálogo completo de Computação autorizado', () => {
+  const items = titulos.map((title) => ({ title }))
+  expect(desenhoDoDocumento()).toBeUndefined()
+  expect(desenhoDoDocumento({ items, hasMore: true })).toBeUndefined()
+  expect(desenhoDoDocumento({ items: items.slice(1), hasMore: false })).toBeUndefined()
+  expect(desenhoDoDocumento({ items: [{ title: 'Outro curso' }], hasMore: false })).toBeUndefined()
+  expect(desenhoDoDocumento({ items, hasMore: false })).toEqual({
+    materia: 'computacao',
+    nivel: 'basico',
+    faixa: 'faisca',
+  })
 })

@@ -203,6 +203,8 @@ export interface PublishedBandTrack {
 }
 
 export interface LearnerTrackReader {
+  /** Candidatos privados do arquivo. O serviço ainda precisa conferir cada matrícula. */
+  archivedJourney?(audience: BandTrackAudience, trackId?: string): Promise<PublishedBandTrack[]>
   /** As trilhas publicadas e fora do arquivo do público, na ordem da autoria. */
   published(
     audience: BandTrackAudience,

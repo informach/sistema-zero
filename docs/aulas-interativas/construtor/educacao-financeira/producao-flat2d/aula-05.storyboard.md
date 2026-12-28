@@ -1,6 +1,6 @@
 # Aula 5 · O tempo e os juros
 
-**Objetivo observável:** Distinguir capital, juros e montante e comparar juros simples e compostos pela base de cada período. · **BNCC:** EF05MA06, EF05MA12, EF04MA03 · **Faça você:** Como no vídeo: incluir só os juros dos dois primeiros períodos e dizer quanto do montante é juro. Agora outro caso: escolher o total de cada plano depois do segundo período e explicar de onde veio a diferença.
+**Objetivo observável:** Distinguir capital, juros e montante e comparar juros simples e compostos pela base de cada período. · **BNCC:** EF05MA06, EF05MA12, EF04MA03 · **Faça você:** Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos. Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -29,7 +29,7 @@ Duração estimada: 74 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `banco-brincadeira`; objetos `barra-azul`, `barra-dourada`, `seta-base`, `chave-montante`, `figurante-atendente`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a05-p02 · A bola de neve dos juros
-Duração estimada: 78 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro dos dois planos, simples e compostos
+Duração estimada: 83 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro dos dois planos, simples e compostos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,12 +42,12 @@ Duração estimada: 78 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy
 | 7 | “Esses planos são de brincadeira” | médio | Um selo de brincadeira no canto do quadro. | Helena `pensar` | quadro | limite do exemplo |
 | 8 | “qual dos dois termina maior?” | comparação | A coluna do segundo período vazia e pulsando nas duas linhas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
 | 9 | “Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.” | conjunto | Mostre o empréstimo e os dois campos de juros. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 10 | “Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?” | conjunto | Destaque o controle de períodos em Investimentos. Com outro valor inicial, avance uma vez e espere o saldo mudar. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 10 | “Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?” | conjunto | Destaque o botão de mais ao lado de Períodos, em Investimentos. Com outro valor inicial, avance uma vez e espere o saldo mudar. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Juros em cima de juros?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os dois casos na ordem da atividade. Primeiro, empréstimo de Dedé e duas páginas do calendário. Depois, dois caminhos de moedas com a chegada em aberto. O primeiro fica em destaque, sem solução.
+**Último quadro:** Primeira tarefa em foco, sem resposta selecionada.
 
 **Acervo usado:** elenco `helena`, `zappy`; cenário `quadro-planos`; objetos `meme-bola-neve`, `quadro-planos`, `seta-base`, `selo-brincadeira`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

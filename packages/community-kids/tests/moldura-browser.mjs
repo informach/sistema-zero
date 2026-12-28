@@ -115,6 +115,25 @@ await runKidsComponentBrowser(
       if (!['faisca', 'explorador'].includes(faixa)) {
         await navegacao.getByText('Criar', { exact: true }).click()
         await navegacao.getByRole('link', { name: 'Pinta' }).waitFor()
+        const grupo = await navegacao.locator('details[open]').evaluate((menu) => {
+          const topo = menu.querySelector('summary').getBoundingClientRect()
+          const itens = Array.from(menu.querySelectorAll('li a'), (el) =>
+            el.getBoundingClientRect(),
+          )
+          return {
+            inicio: Math.round(itens[0].top - topo.bottom),
+            alturas: itens.map((item) => item.height),
+            passos: itens.slice(1).map((item, i) => item.top - itens[i].top),
+          }
+        })
+        const altura = faixa === 'construtor' ? 44 : faixa === 'inventor' ? 42 : 40
+        assert.equal(
+          grupo.inicio,
+          faixa === 'construtor' ? 6 : faixa === 'realizador' ? 4 : 5,
+          faixa,
+        )
+        assert.deepEqual(grupo.alturas, Array(5).fill(altura), faixa)
+        assert.deepEqual(grupo.passos, Array(4).fill(altura + 2), faixa)
         await foto('grupo')
       }
       await abrir('/quarto', 1440, 900).catch((causa) => {
@@ -141,6 +160,37 @@ await runKidsComponentBrowser(
         // Com o Arquipélago (só da equipe) são seis lugares, e o celular pequeno não tem espaço.
         await abrir('/', largura, altura, nome === 'celular-pequeno' ? '' : '&jogo')
         await dedo(nome)
+        if (largura >= 390) {
+          const faisca = faixa === 'faisca'
+          const tablet = largura === 820
+          const topo = await page.locator('.kz-topo').boundingBox()
+          const miolo = await page
+            .locator('.kids-pagina')
+            .first()
+            .evaluate((el) => {
+              const css = getComputedStyle(el)
+              return [parseFloat(css.paddingTop), parseFloat(css.paddingLeft)]
+            })
+          assert.equal(topo.height, faisca ? (tablet ? 76 : 68) : 64, faixa)
+          if (faisca) {
+            const apoios = await page
+              .getByRole('button', { name: 'Apoios', exact: true })
+              .boundingBox()
+            assert.equal(apoios.width, 56)
+            assert.equal(apoios.x, tablet ? 732 : 318)
+            assert.equal(apoios.y, tablet ? 108 : 90)
+            if (!tablet) {
+              await page.goto(`${origin}/?faixa=${faixa}&jogo&alto=inicio`)
+              await page.getByRole('heading', { name: 'Oi, Debinha!' }).waitFor()
+              await page.evaluate(() => document.fonts.ready)
+              const ouvir = await page.locator('.kz-cabecalho__titulo > .kz-ouvir').boundingBox()
+              assert.equal(ouvir.x, 250)
+              assert.equal(ouvir.y, apoios.y)
+            }
+          }
+          const margem = faisca ? 32 : 28
+          assert.deepEqual(miolo, tablet ? [margem, margem] : [faisca ? 22 : 20, 16], faixa)
+        }
         const cortados = await navegacao
           .locator('.kz-menu__nome')
           .evaluateAll((nos) =>

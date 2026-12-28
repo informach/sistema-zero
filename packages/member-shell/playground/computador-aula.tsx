@@ -28,6 +28,8 @@ import type { LessonDetailView } from '../src/lib/types'
 export interface AulaDaAmostra {
   aula: string
   faixa: string
+  /** A parte em que a atividade mora. Sem ela, a última. */
+  parte?: number
   title: string
   blocks: {
     key: string

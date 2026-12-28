@@ -1,10 +1,8 @@
 import { notFound, redirect } from 'next/navigation'
-import { preload } from 'react-dom'
 import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
 import { mapaDaEtapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
-import { marDaTela } from '@/components/kids/computacao/arquivos'
-import { nivelDeComputacao } from '@/components/kids/computacao/catalogo'
+import { ArteDoDocumento } from '@/components/kids/bibliotecas/mapas/arte-do-documento'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { mapaInicial } from '@/server/mapa-inicial'
@@ -51,24 +49,20 @@ export default async function EtapaBibliotecaPage({
   // Se o acervo mudar entre a trilha e o mapa, a criança vê a lista da etapa, nunca uma página vazia.
   const mapa = mapaDaEtapa(activities)
   if (!mapa) return lista
-  const primeiraLeitura = await mapaInicial(session, libraryId, mapa.adiantarAcesso)
-  // No link direto a etapa já identifica o jogo antes da hidratação. Na navegação
-  // interna o clique já antecipou os recursos. Não competir com os scripts da página.
-  if (primeiraLeitura && mapa.desenho.materia === 'computacao') {
-    const nivel = nivelDeComputacao(mapa.desenho.faixa, mapa.desenho.nivel)
-    const mar = nivel && marDaTela(nivel)
-    if (mar) preload(mar, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'low' })
-  }
+  const primeiraLeitura = await mapaInicial(session, libraryId)
+  // Somente na primeira resposta privada, depois de conferir a sessão, a trilha e a etapa.
   return (
-    <LibraryActivities
-      primeiraLeitura={primeiraLeitura}
-      subjectKey={session.id}
-      adiantarAcesso={mapa.adiantarAcesso}
-      desenho={mapa.desenho}
-      libraryId={libraryId}
-      trilhaId={track.id}
-      final={provaDaEtapa(track, item)}
-      semMapa={lista}
-    />
+    <>
+      {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} />}
+      <LibraryActivities
+        primeiraLeitura={primeiraLeitura}
+        subjectKey={session.id}
+        desenho={mapa.desenho}
+        libraryId={libraryId}
+        trilhaId={track.id}
+        final={provaDaEtapa(track, item)}
+        semMapa={lista}
+      />
+    </>
   )
 }

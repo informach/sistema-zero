@@ -522,6 +522,7 @@ export type StudyCourseDetailView = CourseDetailView & {
   viewMode: 'study'
   ratingState: 'known' | 'classification_pending'
   accessPeriod: { startsAt: string; endsAt: string | null } | null
+  familyCatalogEndsAt?: string
 }
 export interface CourseContentPreviewView {
   viewMode: 'content_preview'
@@ -1604,6 +1605,7 @@ export interface AmbassadorEnrollmentView {
     /** Valor VIGENTE do bônus (env do referrals) — a copy do app NUNCA o hardcoda. */
     amountCents?: number
     annualAmountCents?: number
+    windowDays?: number
   }
   /** SÓ no POST: true = cadastro novo (o e-mail do link SAIU); false = retomada. */
   created?: boolean

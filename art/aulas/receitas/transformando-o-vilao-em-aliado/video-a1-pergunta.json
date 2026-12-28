@@ -1,0 +1,1186 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Às vezes é assim",
+            "offset": -0.3,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Na próxima aula, você vai ver três jeitos de usar a mesma tela e o que muda de um pro outro. Até o fim do curso, você vai experimentar algumas ideias e escolher uma pra levar pra casa, dentro do tempo que vocês já combinaram.",
+            "offset": 0.96,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 452,
+      "y": 53,
+      "escala": 2.35,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Às vezes é assim",
+        "offset": -0.3,
+        "fim": false
+      }
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1339,
+      "y": 207,
+      "escala": 2.1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Às vezes é assim",
+        "offset": -0.3,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Às vezes é assim",
+        "offset": -0.3,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Às vezes é assim",
+        "offset": -0.3,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mostra",
+      "arte": "aliado-mostra",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Às vezes é assim",
+        "offset": -0.3,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "duas",
+      "arte": "aliado-duas",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Imagina que lá em casa a gente combinou meia hora de celular. Ontem o Dedé usou essa meia hora. É só um exemplo, tá?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "relogio-grande",
+      "arte": "aliado-relogio-grande",
+      "x": 777,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "Imagina que lá em casa a gente combinou meia hora de celular. Ontem o Dedé usou essa meia hora. É só um exemplo, tá?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "meia hora de celular",
+        "offset": -0.24,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "antes",
+      "arte": "aliado-antes",
+      "x": 188,
+      "y": 294,
+      "escala": 1,
+      "de": {
+        "fala": "meia hora de celular",
+        "offset": -0.24,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vendo um vídeo",
+        "offset": -0.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "duracao",
+      "arte": "aliado-duracao",
+      "x": 446,
+      "y": 687,
+      "escala": 1,
+      "de": {
+        "fala": "Só com essa informação, dá pra saber o que ele teve a chance de aprender?",
+        "offset": 0.27,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Difícil, né? Agora eu te conto que ontem ele passou essa meia hora vendo um vídeo. E hoje, no mesmo tempo, ele jogou.",
+        "offset": 0.48,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "vendo",
+      "arte": "aliado-vendo",
+      "x": 188,
+      "y": 294,
+      "escala": 1,
+      "de": {
+        "fala": "vendo um vídeo",
+        "offset": -0.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "jogando",
+      "arte": "aliado-jogando",
+      "x": 188,
+      "y": 607,
+      "escala": 1,
+      "de": {
+        "fala": "E hoje no mesmo",
+        "offset": 0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "observa",
+      "arte": "aliado-observa",
+      "x": 1238,
+      "y": 408,
+      "escala": 1,
+      "de": {
+        "fala": "O tempo foi igual. Será que nas duas vezes ele precisou pensar nas mesmas coisas?",
+        "offset": 0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "observa2",
+      "arte": "aliado-observa",
+      "x": 1238,
+      "y": 719,
+      "escala": 1,
+      "de": {
+        "fala": "O tempo foi igual. Será que nas duas vezes ele precisou pensar nas mesmas coisas?",
+        "offset": 0.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "livro",
+      "arte": "aliado-livro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Com a tela acontece a mesma coisa. Ela é uma ferramenta. O que meu filho faz com ela é que vai dizer o que ele tem oportunidade de praticar.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pagina0",
+      "arte": "aliado-pagina0",
+      "x": 211,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Na primeira página",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Com a tela acontece a mesma coisa. Ela é uma ferramenta. O que meu filho faz com ela é que vai dizer o que ele tem oportunidade de praticar.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "tenis",
+      "arte": "aliado-tenis",
+      "x": 211,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "e foi dormir no tênis",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Com a tela acontece a mesma coisa. Ela é uma ferramenta. O que meu filho faz com ela é que vai dizer o que ele tem oportunidade de praticar.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "pagina1",
+      "arte": "aliado-pagina1",
+      "x": 1053,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Na outra eu",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Com a tela acontece a mesma coisa. Ela é uma ferramenta. O que meu filho faz com ela é que vai dizer o que ele tem oportunidade de praticar.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "incognita",
+      "arte": "aliado-incognita",
+      "x": 1071,
+      "y": 392,
+      "escala": 1,
+      "de": {
+        "fala": "um final diferente",
+        "offset": 0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Eu imaginei ele dormindo na cama do cachorro. E você? Pra copiar, eu preciso prestar atenção. Pra inventar um final, também preciso lembrar do começo e imaginar o que combina com a história. Mesmo caderno, dois trabalhos diferentes.",
+        "offset": 0.44,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "cachorro",
+      "arte": "aliado-cachorro",
+      "x": 1053,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "na cama do cachorro",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Com a tela acontece a mesma coisa. Ela é uma ferramenta. O que meu filho faz com ela é que vai dizer o que ele tem oportunidade de praticar.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "marca-pagina",
+      "arte": "aliado-marca-pagina",
+      "x": 154,
+      "y": 77,
+      "escala": 1,
+      "de": {
+        "fala": "Pra copiar eu",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra inventar um final",
+        "offset": 0,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "foco-direita",
+      "arte": "aliado-marca-pagina",
+      "x": 994,
+      "y": 77,
+      "escala": 1,
+      "de": {
+        "fala": "Pra inventar um final",
+        "offset": 0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mesmo caderno",
+        "offset": 0,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ferramenta",
+      "arte": "aliado-ferramenta",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Ela é uma ferramenta",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "fundo-caixa",
+      "arte": "aliado-fundo-video",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aliás",
+        "offset": -0.16,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "video-caixa",
+      "arte": "aliado-video-caixa",
+      "x": 359,
+      "y": 166,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aliás",
+        "offset": -0.16,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dedos-caixa",
+      "arte": "aliado-dedos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aliás",
+        "offset": -0.16,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sono",
+      "arte": "aliado-sono",
+      "x": 861,
+      "y": 225,
+      "escala": 0.89,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": 0.4,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aliás",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+            "offset": 0.52,
+            "fim": false
+          },
+          "x": 891,
+          "y": 174,
+          "duracao": 2.06,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "casa",
+      "arte": "aliado-casa",
+      "x": 561,
+      "y": 86,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": 0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": 2.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "lembrar",
+      "arte": "aliado-lembrar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa no seu filho agora. Quando ele pega a tela pra se divertir, o que ele mais gosta de assistir ou de jogar?",
+        "offset": 0.29,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Guarda essa cena. No fim do curso, a gente vai voltar a ela. Se quiser anotar, baixe a apostila aqui na primeira aula. Tem um espaço pra você na página três.",
+        "offset": 0.28,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "capa",
+      "arte": "aliado-capa",
+      "x": 1066,
+      "y": 102,
+      "escala": 0.95,
+      "de": {
+        "fala": "Se quiser anotar",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tem um espaço",
+        "offset": 0.16,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "folha",
+      "arte": "aliado-folha",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Tem um espaço",
+        "offset": 0.16,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na prática da aula, escolha a cena que mais parece com o que acontece aí na sua casa.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pratica",
+      "arte": "aliado-pratica",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Na prática da aula, escolha a cena que mais parece com o que acontece aí na sua casa.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": -2.97,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "oferecer",
+      "arte": "aliado-oferecer",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "o que eu posso oferecer",
+        "offset": -0.27,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa numa coisa que a gente vive pedindo pros filhos. Calma, pensa um pouquinho. Tenta de outro jeito. E se desse pra praticar isso em alguma coisa que ele já gosta de fazer?",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "calma",
+      "arte": "aliado-calma",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Calma pensa",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tenta de outro jeito",
+        "offset": 0,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tenta",
+      "arte": "aliado-tenta",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Tenta de outro jeito",
+        "offset": 0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na próxima aula, você vai ver três jeitos de usar a mesma tela e o que muda de um pro outro. Até o fim do curso, você vai experimentar algumas ideias e escolher uma pra levar pra casa, dentro do tempo que vocês já combinaram.",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tres",
+      "arte": "aliado-tres",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Na próxima aula, você vai ver três jeitos de usar a mesma tela e o que muda de um pro outro. Até o fim do curso, você vai experimentar algumas ideias e escolher uma pra levar pra casa, dentro do tempo que vocês já combinaram.",
+        "offset": 0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Até o fim do curso",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "combinado",
+      "arte": "aliado-combinado",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Até o fim do curso",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pra levar pra casa",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "capitulo2",
+      "arte": "aliado-capitulo2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Imagina que lá em casa a gente combinou meia hora de celular. Ontem o Dedé usou essa meia hora. É só um exemplo, tá?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "figura2",
+      "arte": "aliado-figura2",
+      "x": 778,
+      "y": 107,
+      "escala": 0.7,
+      "ate": {
+        "fala": "Imagina que lá em casa a gente combinou meia hora de celular. Ontem o Dedé usou essa meia hora. É só um exemplo, tá?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "capitulo3",
+      "arte": "aliado-capitulo3",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "figura3",
+      "arte": "aliado-figura3",
+      "x": 778,
+      "y": 107,
+      "escala": 0.7,
+      "de": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -2.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "capitulo4",
+      "arte": "aliado-capitulo4",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": -2.97,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "figura4",
+      "arte": "aliado-figura4",
+      "x": 778,
+      "y": 107,
+      "escala": 0.7,
+      "de": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": -2.97,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "Às vezes é assim",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa no seu filho agora. Quando ele pega a tela pra se divertir, o que ele mais gosta de assistir ou de jogar?",
+        "offset": -0.12,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "Guarda essa cena. No fim do curso, a gente vai voltar a ela. Se quiser anotar, baixe a apostila aqui na primeira aula. Tem um espaço pra você na página três.",
+        "offset": 0.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se quiser anotar",
+        "offset": -0.17,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o que eu posso oferecer",
+        "offset": -0.34,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "Pensa numa coisa que a gente vive pedindo pros filhos. Calma, pensa um pouquinho. Tenta de outro jeito. E se desse pra praticar isso em alguma coisa que ele já gosta de fazer?",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Calma pensa",
+        "offset": -0.1,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "pra levar pra casa",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na próxima aula, você vai ver três jeitos de usar a mesma tela e o que muda de um pro outro. Até o fim do curso, você vai experimentar algumas ideias e escolher uma pra levar pra casa, dentro do tempo que vocês já combinaram.",
+        "offset": 0.94,
+        "fim": true
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Imagina que lá em casa a gente combinou meia hora de celular. Ontem o Dedé usou essa meia hora. É só um exemplo, tá?",
+        "offset": 0.23,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Só com essa informação, dá pra saber o que ele teve a chance de aprender?",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Difícil, né? Agora eu te conto que ontem ele passou essa meia hora vendo um vídeo. E hoje, no mesmo tempo, ele jogou.",
+        "offset": 0.3,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.36
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com a tela acontece a mesma coisa. Ela é uma ferramenta. O que meu filho faz com ela é que vai dizer o que ele tem oportunidade de praticar.",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.05
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": 0.74,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "ele chamou",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.46
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "E se ele só quis dar risada com o vídeo do gato? Ótimo! Aliás, reparou que ele chamou o pai pra rir junto? Às vezes é assim que começa uma conversa.",
+        "offset": 0.95,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 1.83,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "ele chamou",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 1.55,
+      "alvo": "julio"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pensa no seu filho agora. Quando ele pega a tela pra se divertir, o que ele mais gosta de assistir ou de jogar?",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarda essa cena. No fim do curso, a gente vai voltar a ela. Se quiser anotar, baixe a apostila aqui na primeira aula. Tem um espaço pra você na página três.",
+        "offset": 0.45,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Sabe qual é a pergunta que eu quero te ajudar a responder? Já que meu filho gosta tanto de usar a tela, o que eu posso oferecer nesse tempo pra ajudar ele a se desenvolver?",
+        "offset": 0.42,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "Já que meu filho",
+      "pose": "apresentar",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pensa numa coisa que a gente vive pedindo pros filhos. Calma, pensa um pouquinho. Tenta de outro jeito. E se desse pra praticar isso em alguma coisa que ele já gosta de fazer?",
+        "offset": 0.33,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": "Tenta de outro jeito",
+      "pose": "cara-feliz",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "três jeitos",
+      "pose": "mostrar-tres",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "Até o fim do curso",
+      "pose": "apresentar",
+      "segundos": 1.66
+    },
+    {
+      "ator": "helena",
+      "em": "do tempo que vocês",
+      "pose": "cara-feliz",
+      "segundos": 1.89
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Comparar tempos",
+      "ilustracao": "capitulo2"
+    },
+    {
+      "acao": "Comparar escolhas",
+      "ilustracao": "capitulo3"
+    },
+    {
+      "acao": "Pergunta da Helena",
+      "ilustracao": "capitulo4"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Imagina que lá em casa a gente combinou meia hora de celular. Ontem o Dedé usou essa meia hora. É só um exemplo, tá?",
+          "offset": 2.4,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.14
+      },
+      {
+        "em": {
+          "fala": "Pensa num caderno. Na primeira página, eu copio uma historinha. O gato saiu da caixa e foi dormir no tênis do pai. Na outra, eu começo igual, mas tenho que inventar um final diferente. O gato saiu da caixa e…",
+          "offset": -0.09,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "Na outra eu",
+          "offset": -0.12,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.14
+      }
+    ]
+  }
+}

@@ -10,6 +10,8 @@ export interface LiveMediaActor {
   accountId: string
   name: string
   staff: boolean
+  /** Professor sem acesso interno. A turma e o escopo são verificados pelo LiveService. */
+  educator?: boolean
 }
 
 export interface LiveMediaAccess {

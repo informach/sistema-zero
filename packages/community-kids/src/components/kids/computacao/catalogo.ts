@@ -246,9 +246,10 @@ const niveis = {
   'explorador-intermediario': estacao,
 }
 export type Nivel = keyof typeof niveis
+export const niveisDeComputacao = Object.keys(niveis) as Nivel[]
 
 export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | null {
-  for (const nivel of Object.keys(niveis) as Nivel[]) {
+  for (const nivel of niveisDeComputacao) {
     const titles = niveis[nivel]
     if (
       items.length === titles.length &&
@@ -288,7 +289,7 @@ export const faixaDeComputacao = (nivel: Nivel) =>
   (nivel.includes('-') ? nivel.split('-', 1)[0] : 'faisca') as AgeBand
 export const nivelDoMapa = (nivel: Nivel) => nivel.split('-').at(-1) as NivelDoMapa
 export function nivelDeComputacao(faixa: AgeBand, nivel: NivelDoMapa): Nivel | undefined {
-  return (Object.keys(niveis) as Nivel[]).find(
+  return niveisDeComputacao.find(
     (item) => faixaDeComputacao(item) === faixa && nivelDoMapa(item) === nivel,
   )
 }

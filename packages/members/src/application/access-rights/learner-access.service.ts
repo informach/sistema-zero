@@ -54,7 +54,10 @@ export class LearnerAccessService {
     })
   }
 
-  async decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> {
+  async decide(
+    input: LearnerAccessDecisionRequest,
+    dispatch?: 'map_read',
+  ): Promise<AccessDecision> {
     const request = LearnerAccessDecisionRequestSchema.parse(input)
     const selection = {
       profileId: request.actor.profileId,
@@ -92,7 +95,7 @@ export class LearnerAccessService {
         retryAfterSeconds: 2,
       })
     }
-    return this.deps.decisions.decide(scope.verifiedActor, selection)
+    return this.deps.decisions.decide(scope.verifiedActor, selection, undefined, dispatch)
   }
 
   /** Decisão tomada sem chegar ao serviço de decisão: também é auditada (sem auditoria, indisponível). */

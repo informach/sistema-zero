@@ -37,64 +37,85 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 ### 7 · Por dentro da estação
 
 - Monte o caminho do canto da ave: captar, processar, guardar e ouvir.
-- **Laboratório obrigatório** · Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.
-  - Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.
-  - Aguarde o resultado antes do corte. As caixas espalham o som pelo ambiente.
+- **No computador** · Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.
+  - Escolher a saída: Em Ajustes, escolha de onde sai o som. A turma toda precisa ouvir.
+  - Tocar o canto: Agora toque Canto da ave em Arquivos para testar.
+  - Aguarde o resultado antes do corte. As caixas espalham o som pela sala, e a turma inteira ouve o canto.
 
 ### 8 · Onde ficou o arquivo?
 
-- **Laboratório obrigatório** · Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.
-  - Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes.
-  - Aguarde o resultado antes do corte. A cópia local abriu sem sinal. O arquivo da nuvem continuou guardado.
-- **Laboratório obrigatório** · Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.
-  - Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.
-  - Aguarde o resultado antes do corte. Você pode abrir o projeto para mudar o desenho e enviar a imagem para alguém ver.
+- **No computador** · Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia.
+  - Copiar da Nuvem: Abra a Nuvem e copie Mapa de hoje.
+  - Colar em Este PC: A cópia está na sua mão. Cole em Este PC.
+  - Desligar a internet: O mapa já está em Este PC. Agora desligue a internet e veja se ele ainda abre.
+  - Abrir a cópia: Sem internet, abra Mapa de hoje em Este PC.
+  - Aguarde o resultado antes do corte. A cópia de Este PC abriu sem sinal, e o arquivo da Nuvem continuou guardado.
+- **No computador** · Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.
+  - Desenhar: Escolha uma cor e toque nos quadradinhos. Desenhe uma seta para a placa da trilha do seu jeito.
+  - Salvar o projeto: Dê um nome ao desenho e toque em Salvar o projeto.
+  - Exportar a imagem: Agora toque em Exportar imagem. Ela sai igual ao projeto.
+  - Responder: Você guardou dois arquivos do mesmo desenho. Compare os dois e responda embaixo.
+  - Aguarde o resultado antes do corte. O projeto guarda o desenho para você mudar depois. A imagem serve para mostrar e enviar.
 
 ### 9 · Ateliê da expedição
 
 - Crie seu cartaz. Escolha ilustração, mensagem e fundo.
-- **Laboratório obrigatório** · Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.
-  - Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.
-  - Aguarde o resultado antes do corte. Você organizou o assunto e a ideia em telas diferentes.
+- **No computador** · Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva.
+  - Escrever o assunto: No slide 1, escreva o assunto: A reserva.
+  - Escrever a ideia: No slide 2, escreva uma ideia para cuidar desse lugar.
+  - Salvar: Dê um nome à apresentação e salve.
+  - Apresentar: Toque em Apresentar e veja como quem assiste.
+  - Aguarde o resultado antes do corte. Você separou o assunto e a ideia. Quem assiste entende uma coisa de cada vez.
 
 ### 10 · Investigação no mural
 
-- **Laboratório obrigatório** · Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.
-  - Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.
-  - Aguarde o resultado antes do corte. As duas equipes foram ao local hoje. A postagem copiada não é outra visita.
+- **No computador** · Hoje é dia 12. Pesquise a ponte da reserva e cite duas fontes de hoje que viram o lugar.
+  - Pesquisar: Hoje é dia 12. No Navegador, pesquise a ponte da reserva.
+  - Citar duas fontes: Abra as páginas. Cite duas de hoje, de quem foi ver o lugar.
+  - Responder: Releia as duas fontes e responda embaixo.
+  - Aguarde o resultado antes do corte. As duas equipes foram à ponte hoje e viram a mesma coisa. A cópia do mural não conta como outra visita.
 - Confira o palpite e monte uma conclusão com a origem da ideia.
 
 ### 11 · Dados e autoria
 
-- **Laboratório obrigatório** · Em Mensagens, anexe Total de aves e mande um recado de treino à equipe. Preserve os dados pessoais.
-  - Veja os nomes dos arquivos. Não envie a lista particular.
-  - Aguarde o resultado antes do corte. A contagem não identifica as pessoas.
+- **No computador** · Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.
+  - Escolher o anexo: Em Mensagens, escolha Total de aves como anexo.
+  - Escrever e enviar: Escreva um recado curto que diga o que vai no anexo. Depois, envie.
+  - Responder: O total já foi. Falta decidir onde fica a lista com os nomes. Responda embaixo.
+  - Aguarde o resultado antes do corte. O total fala das aves. Os nomes das pessoas ficam numa pasta que só a equipe abre.
 - Escolha um som permitido e assine com a autoria certa.
 
 ### 12 · O trabalho de quem observa
 
 - Monte uma reportagem sobre o que mudou e o que ainda precisa de revisão.
-- **Laboratório obrigatório** · Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.
-  - Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.
-  - Aguarde o resultado antes do corte. A câmera registra a noite. Ainda precisamos revisar e proteger as imagens.
+- **No computador** · Escreva uma vantagem e um cuidado de usar a câmera na trilha.
+  - Escrever a vantagem: Na primeira linha, escreva em que a câmera ajuda a equipe.
+  - Escrever o cuidado: Na segunda linha, escreva um cuidado com as imagens.
+  - Salvar: Agora salve a nota com um nome.
+  - Aguarde o resultado antes do corte. A câmera vê a mata à noite. As imagens ainda precisam que uma pessoa revise e proteja.
 
 ### 13 · Escolhas para cada lugar
 
-- **Laboratório obrigatório** · Em Ajustes, desligue a internet. Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.
-  - Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.
-  - Aguarde o resultado antes do corte. O editor gravou os dados no aparelho. Para gravar na nuvem seria preciso ter conexão.
-- **Laboratório obrigatório** · Em Arquivos, abra a Nuvem. Selecione Mapa e permita que as duas equipes editem o mesmo arquivo.
-  - Use Compartilhar. Leitura deixa ver. Edição também permite alterar.
-  - Aguarde o resultado antes do corte. O arquivo compartilhado continua na nuvem e as equipes podem editar a mesma versão.
+- **No computador** · Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas.
+  - Desligar a internet: Na mata não há sinal. Em Ajustes, desligue a internet.
+  - Escrever e salvar: Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.
+  - Responder: A nota foi salva! Lembre do lugar que você escolheu e responda embaixo.
+  - Aguarde o resultado antes do corte. A nota ficou gravada no aparelho. Para chegar à Nuvem, ela vai precisar de internet.
+- **No computador** · As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo.
+  - Compartilhar: Abra a Nuvem, escolha Mapa e toque em Compartilhar. As duas equipes precisam mudar o mapa.
+  - Responder: As duas equipes podem mudar o mapa. Pense no que cada uma vê e responda embaixo.
+  - Aguarde o resultado antes do corte. Um arquivo só na Nuvem, com permissão para mudar: as duas equipes trabalham no mesmo mapa.
 
 ### 14 · Missão de encerramento
 
 - Monte o filtro. Conte só as observações reais sem repetição.
-- **Laboratório obrigatório** · Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.
-  - A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4.
-  - Aguarde o resultado antes do corte. O boletim traz duas observações verdadeiras e o crédito da turma.
+- **No computador** · Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.
+  - Ler os registros: Abra Registros e descubra quais observações valem.
+  - Enviar a imagem: Em Mensagens, anexe a imagem autorizada e mande um recado à equipe.
+  - Responder: Falta fechar o boletim: escolha a manchete e o crédito, um de cada vez.
+  - Aguarde o resultado antes do corte. O boletim saiu com duas observações verdadeiras, uma imagem autorizada e o nome de quem fez.
 
-## Educação Financeira
+## Educação financeira
 
 ### 1 · Dinheiro, reserva e saldo
 
@@ -108,12 +129,15 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 ### 3 · Comparar e planejar
 
-- **Laboratório obrigatório** · No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.
-  - A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.
-  - Aguarde o resultado antes do corte. A custa R$ 46 com a entrega. B custa R$ 44.
-- **Laboratório obrigatório** · Abra Banco. Avance 5 semanas e veja o que acontece com o saldo.
-  - Use + uma vez por período. Olhe de onde parte cada aumento.
-  - Aguarde o resultado antes do corte. O saldo inclui o que já havia e cada novo depósito.
+- **No computador** · Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.
+  - Ver o total de A: Toque no carrinho A para ver o total.
+  - Ver o total de B: Agora toque no carrinho B e compare os dois totais.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. Com o frete, A custa R$ 46 e B custa R$ 44. Quando o frete muda, a melhor compra pode mudar.
+- **No computador** · A equipe já tem R$ 20 e guarda R$ 15 por semana. Avance 5 semanas e veja o saldo.
+  - Avançar as semanas: Em Banco, avance uma semana de cada vez até a semana 5.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. Vinte que já tinha mais 5 vezes 15 dá R$ 95. Quando um depósito é menor, a meta fica mais longe.
 
 ### 4 · Partes e mudanças de preço
 
@@ -123,22 +147,27 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 ### 5 · O tempo e os juros
 
 - Marque só os juros dos dois primeiros períodos.
-- **Laboratório obrigatório** · Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.
-  - Use + uma vez por período. Olhe de onde parte cada aumento.
-  - Aguarde o resultado antes do corte. Quando a base muda, muda também o rendimento.
+- **No computador** · R$ 100 rendem 10% por período. Avance 2 períodos e compare os juros simples com os compostos.
+  - Avançar 2 períodos: Comece com R$ 100 e avance 2 períodos, um de cada vez. Veja o valor mudar.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. No composto, os 10% do segundo período contam sobre R$ 110. Por isso ele rende R$ 1 a mais.
 
 ### 6 · Compromissos e preços
 
-- **Laboratório obrigatório** · Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.
-  - Só as parcelas entram na soma. A compra à vista é uma alternativa.
-  - Aguarde o resultado antes do corte. Quatro vezes 25 dá 100 reais. A diferença para 80 é de 20 reais.
+- **No computador** · A mochila custa R$ 80 à vista ou 4 parcelas de R$ 25. Passe as parcelas para a tabela, some e compare.
+  - Preencher a tabela: Passe o número de cada ficha para a linha com o mesmo nome.
+  - Somar as parcelas: Agora toque em Somar para ver o total das quatro.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. Quatro vezes R$ 25 dá R$ 100. São R$ 20 a mais do que à vista.
 - Encaixe quanto faltou para a cesta em cada mês. Um valor sobra.
 
 ### 7 · Notícias da economia
 
-- **Laboratório obrigatório** · No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?
-  - Leia os dois percentuais. Subtraia o antigo do atual.
-  - Aguarde o resultado antes do corte. A diferença entre as duas taxas é medida em pontos percentuais.
+- **No computador** · Compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa?
+  - Ler ontem: Abra a edição de ontem e leia a taxa.
+  - Ler hoje: Agora leia a edição de hoje.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. A taxa subiu 2 pontos percentuais, e o pão continuou a R$ 2. Um não muda o outro no mesmo dia.
 - Marque os produtos finais novos e os serviços feitos neste ano.
 
 ### 8 · Poupar com uma finalidade
@@ -163,16 +192,21 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 ### 12 · Ser sócio e a bolsa
 
-- **Laboratório obrigatório** · Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.
-  - A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.
-  - Aguarde o resultado antes do corte. Para achar a mudança no caixa, some as entradas e subtraia a compra.
+- **No computador** · Acompanhe a compra, o dividendo e a venda de uma ação. Termine na venda.
+  - Compra: Toque em Compra. Saem R$ 50 do caixa.
+  - Dividendo: Toque em Dividendo. Entram R$ 4 no caixa.
+  - Venda: Toque em Venda. Entram R$ 48 no caixa.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. Entraram 4 e 48, que são R$ 52. A compra custou R$ 50. O caixa ganhou R$ 2.
 - Monte o painel da feira. Encaixe o lugar, o placar e as duas lojas.
 
 ### 13 · Ler com calma e conferir
 
-- **Laboratório obrigatório** · No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.
-  - A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.
-  - Aguarde o resultado antes do corte. A custa R$ 50 com a entrega. B custa R$ 50.
+- **No computador** · Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.
+  - Ver o total de A: Toque no carrinho A para ver o total.
+  - Ver o total de B: Agora toque no carrinho B e compare os dois totais.
+  - Responder: Responda às duas perguntas, uma de cada vez.
+  - Aguarde o resultado antes do corte. Quarenta mais 15 menos 5 dá R$ 50, igual ao carrinho B. E senha nunca se troca por desconto.
 - Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.
 
 ## Matemática
@@ -408,9 +442,11 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 - Quantos livros o 4º ano leu em maio? Toque no número certo da tabela.
 - Monte o gráfico de figuras com os votos da tabela. Cada figura vale 5 votos.
-- **Laboratório obrigatório** · Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.
-  - As barras mostram os valores que você digitou. Compare o comprimento delas.
-  - Aguarde o resultado antes do corte. A barra mais comprida corresponde ao maior número.
+- **No computador** · Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.
+  - Preencher a tabela: Passe o número de cada ficha para a linha com o mesmo nome.
+  - Fazer o gráfico: Agora toque em Gráfico de barras e compare o tamanho delas.
+  - Responder: Olhe a tabela e responda embaixo.
+  - Aguarde o resultado antes do corte. A Robótica tem 60 crianças, a barra mais alta. O gráfico mostra o maior sem ler todos os números.
 
 ### 44 · Temperatura: a mais alta e a mais baixa
 
@@ -419,8 +455,9 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 ### 45 · Fazer uma pesquisa e contar o que descobriu
 
-- **Laboratório obrigatório** · No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.
-  - Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.
-  - Aguarde o resultado antes do corte. Cada criança entrou na contagem uma vez.
+- **No computador** · Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.
+  - Registrar as respostas: Leia cada resposta e registre na opção com o mesmo nome.
+  - Responder: Todas as respostas já estão nas barras. Responda embaixo.
+  - Aguarde o resultado antes do corte. Foram 7, 4, 2 e 3: 16 crianças. Cada resposta entrou uma vez só.
 - Monte o gráfico com os votos da turma.
 - Monte a frase que conta o que a pesquisa descobriu.

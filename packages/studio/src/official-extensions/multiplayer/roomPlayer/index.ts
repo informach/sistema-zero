@@ -21,7 +21,7 @@ import {
   roomCode,
 } from '../editorHost/labOnline'
 import { presentOnlineRoomGame } from '../editorHost/onlinePresentation'
-import { type RoomPythonRuntime, roomPythonFor } from './roomHost'
+import { type RoomProGame, type RoomPythonRuntime, roomProRuntime, roomPythonFor } from './roomHost'
 
 export type {
   OnlineAdmissionRequest,
@@ -30,7 +30,7 @@ export type {
 } from '../../../studio/multiplayer-online'
 export { PlayerSeal, playerSealColor } from '../editorHost/PlayerSeal'
 export { PublicationRoomSection } from './PublicationRoomSection'
-export { createRoomHost, type RoomPythonRuntime } from './roomHost'
+export { createRoomHost, type RoomProGame, type RoomPythonRuntime } from './roomHost'
 export { OnlineRoomRefusal }
 
 export type RoomPlayerState = OnlineLabState
@@ -58,6 +58,8 @@ export function createRoomPlayer(input: {
    * `python-runtime`.
    */
   readonly pythonRuntime?: RoomPythonRuntime
+  /** MP-50: o jogo Pro da sala pela rota do app; sem ele, o Pro que não monta aqui recusa. */
+  readonly proGame?: RoomProGame
 }): RoomPlayer {
   /** A sala em que a pessoa entrou (a geração vai junto no pedido do ambiente Python). */
   let entered: { roomId: string; generation: number } | null = null
@@ -82,6 +84,7 @@ export function createRoomPlayer(input: {
         signal,
         security,
         ...(python ? { python } : {}),
+        proRuntime: roomProRuntime(() => entered, input.proGame),
       })
     },
     unmount: () => input.screen()?.replaceChildren(),

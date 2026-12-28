@@ -80,6 +80,31 @@ describe('laboratório do Multiplayer: insumos', () => {
     })
   })
 
+  test('MP-50: o Pro com as cópias do Estúdio abre as quatro telas; o resto diz por quê', async () => {
+    const { proProject } = await import('../../../../tests/multiplayer/proTarget')
+    for (const engine of ['game-2d', 'game-2d-advanced', 'game-3d', 'game-3d-advanced'] as const)
+      expect(labSupport(await proProject('cooperative', engine))).toEqual({
+        ok: true,
+        engineId: engine,
+      })
+    // O Mundo 3D do Pro: a foto do mundo da partida ainda é do Clássico.
+    expect(labSupport(await proProject('cooperative', 'world-3d'))).toEqual({
+      ok: false,
+      code: 'pro-world',
+    })
+    const project = await proProject('cooperative', 'game-2d')
+    const copy = project.tree['public/sz-ext/game-2d.js']
+    if (copy?.kind !== 'file') throw new Error('Sem a cópia do motor.')
+    const altered = {
+      ...project,
+      tree: {
+        ...project.tree,
+        'public/sz-ext/game-2d.js': { kind: 'file', content: `${copy.content};` },
+      },
+    }
+    expect(labSupport(altered)).toEqual({ ok: false, code: 'pro' })
+  })
+
   test('no Python, o Turtle e o Pygame Zero clássicos abrem as quatro telas; os outros motores dizem por quê', () => {
     const multiplayer = { id: 'multiplayer', version: '1.0.0' }
     const python = (id: string, kind = 'classic') => ({

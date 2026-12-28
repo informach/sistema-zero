@@ -70,8 +70,8 @@ export function KidsBand({
     >
       <div
         className={cn(
-          // As margens de cima e de baixo acompanham a mesma régua das laterais.
-          'mx-auto w-full px-(--fx-margem) pt-[min(2.5rem,calc(var(--fx-margem)*0.8))] pb-[calc(var(--fx-margem)*1.2)]',
+          // No tablet e no celular, a margem de cima segue a medida própria da tela.
+          'kids-pagina mx-auto w-full px-(--fx-margem) pt-[var(--kids-respiro,min(2.5rem,calc(var(--fx-margem)*0.8)))] pb-[calc(var(--fx-margem)*1.2)]',
           larga ? 'max-w-[85rem]' : 'max-w-(--kids-content-width)',
           innerClassName,
         )}

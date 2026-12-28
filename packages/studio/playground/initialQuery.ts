@@ -63,6 +63,11 @@ export const PLAYGROUND_PREVIEW_SHELL_URL =
 // parâmetro, o playground se comporta como o Estúdio dos alunos. Ver `src/studio/multiplayer-lab.ts`.
 export const PLAYGROUND_MULTIPLAYER_LAB = initialQuery.get('multiplayer-lab') === '1'
 
+// `?pro-local=1`: o Pro sem o WebContainer, como nos apps (a prévia monta no navegador o que dá e
+// recusa o resto, sem compilador do servidor). O ensaio do laboratório do Pro (MP-50) usa isto: o
+// `npm install` do WebContainer gravaria o package-lock.json no projeto no meio da partida.
+export const PLAYGROUND_PRO_LOCAL = initialQuery.get('pro-local') === '1'
+
 // `?multiplayer-online=http://127.0.0.1:<porta>&pessoa=a` (junto com o laboratório; a pessoa tem
 // uma ou duas letras): o ensaio da sala online no navegador liga o editor ao BFF de teste
 // (`multiplayer/tests/e2e/online-stack.ts`) no lugar das rotas do app, como uma pessoa da equipe.

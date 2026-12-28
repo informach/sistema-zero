@@ -66,18 +66,24 @@ type Errors = { email?: string; password?: string; code?: string }
  */
 export function LoginForm({
   notice,
+  curso = false,
+  emailInicial = '',
+  senha = false,
   next = null,
 }: {
+  curso?: boolean
+  emailInicial?: string
+  senha?: boolean
   notice?: ReactNode
   /** O retorno já conferido pela página (`safeLoginNext`): a entrada das portas do funil. */
   next?: string | null
 }) {
-  const [mode, setMode] = useState<Mode>('password')
-  const [email, setEmail] = useState('')
+  const [mode, setMode] = useState<Mode>(curso && !senha ? 'otp' : 'password')
+  const [email, setEmail] = useState(emailInicial)
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [code, setCode] = useState('')
-  const [codeSent, setCodeSent] = useState(false)
+  const [codeSent, setCodeSent] = useState(Boolean(emailInicial))
   const [errors, setErrors] = useState<Errors>({})
   const [serverError, setServerError] = useState<ReactNode>(null)
   const [loading, setLoading] = useState(false)
@@ -198,11 +204,21 @@ export function LoginForm({
     <div className="flex flex-col gap-4 sm:gap-5">
       <div className="flex flex-col gap-1.5">
         <h1 className="sz-h1-sm text-[clamp(1.3rem,7vw,1.45rem)] sm:text-[1.7rem]">
-          {codeSent ? 'Confira seu e-mail' : 'Bom ver você de novo'}
+          {codeSent
+            ? 'Confira seu e-mail'
+            : curso
+              ? mode === 'otp'
+                ? 'Entre com o e-mail da compra'
+                : 'Entre com sua senha'
+              : 'Bom ver você de novo'}
         </h1>
         {!codeSent ? (
           <p className="text-[0.95rem] text-muted-foreground">
-            Entre com o seu e-mail. Cada adulto tem a própria conta.
+            {curso
+              ? mode === 'otp'
+                ? 'Vamos enviar um código de 6 números para você entrar sem criar uma senha.'
+                : 'Use a senha da sua conta do Família.'
+              : 'Entre com o seu e-mail. Cada adulto tem a própria conta.'}
           </p>
         ) : null}
       </div>
@@ -220,11 +236,11 @@ export function LoginForm({
           onClick={() => switchMode('password')}
         >
           <LockKeyhole aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
-          Com senha
+          {curso ? 'Já tenho senha' : 'Com senha'}
         </ModeButton>
         <ModeButton pressed={mode === 'otp'} disabled={loading} onClick={() => switchMode('otp')}>
           <Mail aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
-          Com código por e-mail
+          {curso ? 'Usar um código' : 'Com código por e-mail'}
         </ModeButton>
       </div>
 
@@ -237,7 +253,7 @@ export function LoginForm({
           }}
           className="flex flex-col gap-4"
         >
-          <Field id="email" label="E-mail" error={errors.email}>
+          <Field id="email" label={curso ? 'E-mail da compra' : 'E-mail'} error={errors.email}>
             <input
               id="email"
               type="email"
@@ -286,7 +302,7 @@ export function LoginForm({
           }}
           className="flex flex-col gap-4"
         >
-          <Field id="email" label="E-mail" error={errors.email}>
+          <Field id="email" label={curso ? 'E-mail da compra' : 'E-mail'} error={errors.email}>
             <input
               id="email"
               type="email"
@@ -321,14 +337,16 @@ export function LoginForm({
                 </Field>
               </div>
             </>
-          ) : (
+          ) : curso ? null : (
             <p className="text-muted-foreground text-xs">
               Vamos enviar um código de 6 números por e-mail. Se quiser, crie uma senha depois no
               seu perfil.
             </p>
           )}
           {serverError ? <AuthAlert tone="error">{serverError}</AuthAlert> : null}
-          <SubmitButton loading={loading}>{codeSent ? 'Entrar' : 'Enviar código'}</SubmitButton>
+          <SubmitButton loading={loading}>
+            {codeSent ? (curso ? 'Entrar no Família' : 'Entrar') : 'Enviar código'}
+          </SubmitButton>
           {codeSent ? (
             <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 text-xs">
               <TextButton onClick={() => sendCode(true)} disabled={loading}>
@@ -344,37 +362,51 @@ export function LoginForm({
 
       {/* As três linhas de ajuda à vista (prancha `Login`), com alvos de 44 px. "Criar a conta"
           aparece sempre: o `/criar-conta` funciona sem `next` (lote 7). */}
-      <div className="flex flex-col border-border border-t pt-2 text-muted-foreground text-xs sm:text-[0.9rem]">
-        {mode === 'password' ? (
-          <p className="m-0 flex flex-wrap items-center gap-x-1.5">
-            Comprou agora?
-            <button
-              type="button"
-              disabled={loading}
-              aria-label="Primeiro acesso com código por e-mail"
-              className="sz-link min-h-11"
-              onClick={() => {
-                focusAfter.current = 'email'
-                switchMode('otp')
-              }}
-            >
-              Primeiro acesso
-            </button>
+      {curso ? (
+        <details className="text-sm">
+          <summary className="sz-link cursor-pointer">Não tenho acesso a esse e-mail</summary>
+          <p className="mt-2">
+            Escreva para{' '}
+            <a className="sz-link" href="mailto:contato@sistemazero.com.br">
+              contato@sistemazero.com.br
+            </a>{' '}
+            e informe a data e o número do pedido. Não faça outra compra. Nunca envie senha, código
+            ou dados do cartão.
           </p>
-        ) : null}
-        <p className="m-0 flex flex-wrap items-center gap-x-1.5">
-          Não consegue entrar?
-          <Link href="/ajuda/entrar" className="sz-link inline-flex min-h-11 items-center">
-            Veja a ajuda para entrar
-          </Link>
-        </p>
-        <p className="m-0 flex flex-wrap items-center gap-x-1.5">
-          Ainda não tem conta?
-          <Link href={signupHref(next)} className="sz-link inline-flex min-h-11 items-center">
-            Criar a conta
-          </Link>
-        </p>
-      </div>
+        </details>
+      ) : (
+        <div className="flex flex-col border-border border-t pt-2 text-muted-foreground text-xs sm:text-[0.9rem]">
+          {mode === 'password' ? (
+            <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+              Comprou agora?
+              <button
+                type="button"
+                disabled={loading}
+                aria-label="Primeiro acesso com código por e-mail"
+                className="sz-link min-h-11"
+                onClick={() => {
+                  focusAfter.current = 'email'
+                  switchMode('otp')
+                }}
+              >
+                Primeiro acesso
+              </button>
+            </p>
+          ) : null}
+          <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+            Não consegue entrar?
+            <Link href="/ajuda/entrar" className="sz-link inline-flex min-h-11 items-center">
+              Veja a ajuda para entrar
+            </Link>
+          </p>
+          <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+            Ainda não tem conta?
+            <Link href={signupHref(next)} className="sz-link inline-flex min-h-11 items-center">
+              Criar a conta
+            </Link>
+          </p>
+        </div>
+      )}
       <LiveMessage message={announcement} />
     </div>
   )

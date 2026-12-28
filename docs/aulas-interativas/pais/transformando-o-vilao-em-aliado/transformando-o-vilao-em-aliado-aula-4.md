@@ -1,15 +1,23 @@
-# Aula 4. Programar não é um bicho de sete cabeças
+# Aula 4. Quando ele diz “vem ver esse vídeo”
 
-**Objetivo:** Entender que programar é um passo a passo para chegar a um objetivo e o que esse processo treina.
+Acompanhar o que a criança viu, encontrar uma abertura mesmo sem convite e perceber quando é hora de escutar.
 
-**Ideia central:** A programação já está no dia a dia. Com blocos coloridos, a criança pratica sequência, observação e mudança de rota.
+[Percorrer as cenas](producao-flat2d/ensaio.html#4)
 
-| Parte | O que a explicação desenvolve |
-| --- | --- |
-| 1. Programar não é um bicho de sete cabeças | Desmistificar a programação com a rotina visual e a regra da porta e da chave, e ligar isso à sequenciação. |
-| 2. Um passo a passo para chegar a um objetivo | Definir programação com o exemplo da bolinha e da estrela: instruir, observar, ajustar e tentar de novo. |
-| 3. O que esse vai e volta treina | Relacionar esse vai e volta à percepção do ambiente, à flexibilidade e à disposição para tentar de novo. |
+| Parte | O que você vai experimentar |
+|---|---|
+| 1. Olha o motor, pai | Demonstrar curiosidade genuína e deixar a criança ensinar inclusive por gestos. |
+| 2. Uma pausa que cabe na história | Experimentar uma previsão, recuperar uma pista e reconhecer uma recusa. |
+| 3. Quem ganha com essa indicação? | Distinguir interesse, opinião, evidência e anúncio. Escolher um conteúdo com um final claro. |
 
-**Formato:** vídeos com a Helena, com imagens de apoio e depoimentos de famílias inseridos na edição. Sem quiz nem tarefa.
+Apostila para baixar na aula 1. Pág. 6 • Assistir junto, sem interrogatório • Pág. 7 • Foi mostrado ou foi prometido?
 
-**Conclusão:** assistir aos vídeos desta aula e usar a navegação do curso.
+### Assiste comigo?
+
+Escolha um vídeo, uma história ou uma propaganda. Se seu filho quase nunca chama, comece por “Sem convite”.
+
+Veja o que ele quer mostrar. Comente uma coisa que chamou sua atenção e escute. Se ele quiser ouvir o vídeo, espere.
+
+[Experimentar a prática](index.html#4) · [Roteiro](transformando-o-vilao-em-aliado-aula-4.roteiro.md) · [Apostila](apostila.pdf)
+
+Para concluir, assista aos vídeos. A prática é opcional.

@@ -289,6 +289,124 @@ describe('mídia da sala: uma autorização por consulta e reconcile serializado
     expect(f.registry.leases.size).toBe(0)
   })
 
+  test('o pedido de entrada termina mesmo com novos heartbeats aguardando outra rodada', async () => {
+    const f = fixture()
+    f.seed(connection(caio, [resource(caio, '0', 'camera')]))
+    f.slow(25)
+    const first = f.provider.reconcile(occurrenceId)
+    const second = f.provider.reconcile(occurrenceId)
+    await first
+    const third = f.provider.reconcile(occurrenceId)
+    await second
+    await third
+    expect(f.calls.many).toBe(3)
+    expect(f.calls.maxInflight).toBe(1)
+    expect(f.registry.leases.size).toBe(0)
+  })
+
+  test('a troca de aparelho aguarda o fechamento de todas as conexões vencidas', async () => {
+    const f = fixture()
+    const expired = [caio, bia, teacher].map((owner) => {
+      const item = connection(owner, [resource(owner, '0', 'camera')])
+      item.leaseEndsAt = new Date(Date.now() - 1000).toISOString()
+      return item
+    })
+    f.seed(...expired)
+    await f.provider.reconcile(occurrenceId)
+    for (const owner of [caio, bia, teacher]) expect(f.state(owner).status).toBe('closed')
+    expect(f.registry.leases.size).toBe(0)
+  })
+
+  test('um aparelho já retirado sem mídias não bloqueia a turma nem duplica a limpeza', async () => {
+    const f = fixture()
+    const old = connection(caio, [])
+    old.status = 'retired'
+    old.cleanupPending = true
+    f.seed(old, connection(teacher, []))
+    let release!: () => void
+    const pending = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const attempts: string[] = []
+    f.provider.cleanup = async (id) => {
+      attempts.push(id)
+      await pending
+    }
+    try {
+      await f.provider.reconcile(occurrenceId)
+      await f.provider.reconcile(occurrenceId)
+      expect(f.calls.many).toBe(2)
+      expect(attempts).toEqual([old.id])
+      expect(f.state(caio).cleanupPending).toBe(true)
+    } finally {
+      release()
+    }
+  })
+
+  test('a limpeza de uma tentativa antiga e incerta não se repete a cada pulso da sala', async () => {
+    const f = fixture()
+    const old = connection(caio, [])
+    old.status = 'retired'
+    old.cleanupPending = true
+    old.uncertain = true
+    old.leaseEndsAt = new Date(0).toISOString()
+    f.seed(old, connection(bia, []))
+    const attempts: string[] = []
+    const cleanup = f.provider.cleanup.bind(f.provider)
+    f.provider.cleanup = async (id) => {
+      attempts.push(id)
+      if (id !== old.id) await cleanup(id)
+    }
+    await f.provider.reconcile(occurrenceId)
+    await Bun.sleep(1)
+    f.policy.set('bia', { ok: false, error: new LiveAccessError() })
+    await f.provider.reconcile(occurrenceId)
+    await Bun.sleep(1)
+    await f.provider.reconcile(occurrenceId)
+    expect(attempts.filter((id) => id === old.id)).toHaveLength(1)
+    expect(f.state(caio).cleanupPending).toBe(true)
+    expect(f.state(bia).status).toBe('closed')
+  })
+
+  test('entradas simultâneas revalidam a conexão em criação sem derrubá-la', async () => {
+    const f = fixture()
+    const starting = connection(caio, [])
+    starting.status = 'creating'
+    starting.sessionId = null
+    f.seed(starting)
+    await f.provider.reconcile(occurrenceId)
+    expect(f.calls.many).toBe(1)
+    expect(f.state(caio).status).toBe('creating')
+    f.policy.set('caio', { ok: false, error: new LiveAccessError() })
+    await f.provider.reconcile(occurrenceId)
+    expect(f.state(caio).status).toBe('retired')
+  })
+
+  test('a limpeza pendente de uma câmera retirada não atrasa a revogação de outra', async () => {
+    const f = fixture()
+    const old = connection(caio, [resource(caio, '0', 'camera')])
+    old.status = 'retired'
+    old.cleanupPending = true
+    f.seed(old, connection(bia, [resource(bia, '0', 'microphone')]))
+    f.policy.set('bia', { ok: false, error: new LiveAccessError() })
+    let release!: () => void
+    const pending = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const cleanup = f.provider.cleanup.bind(f.provider)
+    f.provider.cleanup = async (id) => {
+      if (id === old.id) await pending
+      return cleanup(id)
+    }
+    try {
+      await f.provider.reconcile(occurrenceId)
+      expect(f.state(caio).cleanupPending).toBe(true)
+      expect(f.state(bia).status).toBe('closed')
+    } finally {
+      release()
+    }
+  })
+
   test('com o lease de outra réplica o reconcile espera, desiste e não mexe em nada', async () => {
     const f = fixture(50)
     f.seed(connection(caio, [resource(caio, '0', 'microphone')]))

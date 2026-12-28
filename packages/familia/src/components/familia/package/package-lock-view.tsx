@@ -44,6 +44,7 @@ export interface PackageLockViewProps {
   courseOffer?: {
     offer: CommerceCatalogOffer
     courseSlug: string
+    firstQuestion?: string
     coverImageUrl: string | null
     /** O curso do adulto: o valor dele pode virar desconto na primeira cobrança do pacote. */
     creditoNoPacote?: boolean
@@ -109,15 +110,15 @@ export function PackageLockView({
               <CommercePurchaseButton
                 origin={{ kind: 'offer', offerRef: courseOffer.offer.slug }}
                 offer={courseOffer.offer}
-                label="Só este curso"
+                label={courseOffer.firstQuestion ? 'Comprar só este curso' : 'Só este curso'}
                 place="curso-fechado"
                 imageUrl={courseOffer.coverImageUrl ?? undefined}
                 // O `Button` do `ui` (variante cheia): o contorno da prancha só com `!`.
                 className="min-h-11 border! border-border! bg-card! px-4 font-bold! text-foreground! hover:bg-(--chao-2)!"
                 next={{
-                  href: `/cursos/${encodeURIComponent(courseOffer.courseSlug)}`,
-                  label: 'Começar o curso',
-                  text: `${courseTitle} já está em Aprender.`,
+                  href: `/cursos/${encodeURIComponent(courseOffer.courseSlug)}${courseOffer.firstQuestion ? '/comecar' : ''}`,
+                  label: courseOffer.firstQuestion ? 'Começar a primeira aula' : 'Começar o curso',
+                  text: courseOffer.firstQuestion ?? `${courseTitle} já está em Aprender.`,
                 }}
               />
             </>

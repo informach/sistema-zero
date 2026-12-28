@@ -8,6 +8,7 @@ import {
   type OpenableTrackItem,
   type PublishedBandTrack,
 } from '../../src/domain/band-tracks/band-tracks'
+import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { pedagogicalClassification } from '../support/pedagogical-classification'
 
 const ANA = '00000000-0000-4000-8000-000000000001'
@@ -73,7 +74,11 @@ const CONSTRUTOR = trilha('construtor', 'construtor', [
   }),
 ])
 
-function montar(band: AgeBand | null, overrides: Partial<LearnerTrackReader> = {}) {
+function montar(
+  band: AgeBand | null,
+  overrides: Partial<LearnerTrackReader> = {},
+  rights: EntitlementAggregate[] = [],
+) {
   const pedidos: { ids: readonly string[]; viewer: BandTrackAudience }[] = []
   const audiences: BandTrackAudience[] = []
   const reader: LearnerTrackReader = {
@@ -107,6 +112,8 @@ function montar(band: AgeBand | null, overrides: Partial<LearnerTrackReader> = {
       async resolve(actor) {
         return {
           actor,
+          kind: actor.kind,
+          financialOrigin: { accountId: CONTA, familyId: null, state: 'known' },
           identity:
             actor.kind === 'learner_profile'
               ? { kind: 'learner_profile', profileId: actor.actor.profileId }
@@ -117,6 +124,10 @@ function montar(band: AgeBand | null, overrides: Partial<LearnerTrackReader> = {
       },
     },
     reader,
+    journeyAccess: {
+      entitlements: { listActiveByUser: async () => rights },
+      inventory: { profileEvidence: async () => [] },
+    },
     bands: {
       async profileView(profileId, signal) {
         expect(profileId).toBe(ANA)
@@ -313,8 +324,8 @@ test('a etapa biblioteca inteira (Marco B): as atividades em ordem com o feito; 
   expect([feita.official[0]?.items[0]?.done, feita.official[0]?.done]).toEqual([true, 1])
 })
 
-test('Construtor mantém a parada concluída quando chegam os laboratórios, sem conceder estrela nova', async () => {
-  const extra = item('mapa', {
+test('as missões do computador contam na etapa como as outras paradas do mapa', async () => {
+  const mapa = item('mapa', {
     kind: 'library',
     ageBand: 'construtor',
     library: {
@@ -325,27 +336,22 @@ test('Construtor mantém a parada concluída quando chegam os laboratórios, sem
       ],
     },
   })
-  const { service } = montar('construtor', {
-    async published() {
-      return [trilha('construtor', 'construtor', [extra])]
-    },
-    async completedActivities() {
-      return new Set(['placar'])
-    },
-  })
-  const view = await service.forLearner(CRIANCA, KIDS)
-  expect(view.official[0]?.items[0]).toMatchObject({
-    done: true,
-    library: {
-      total: 1,
-      done: 1,
-      activities: [
-        { id: 'placar', done: true },
-        { id: 'extra', done: false },
-      ],
-    },
-  })
+  const etapa = async (...feitas: string[]) => {
+    const { service } = montar('construtor', {
+      async published() {
+        return [trilha('construtor', 'construtor', [mapa])]
+      },
+      async completedActivities() {
+        return new Set(feitas)
+      },
+    })
+    const { done, library } = (await service.forLearner(CRIANCA, KIDS)).official[0]?.items[0] ?? {}
+    return [done, library?.done, library?.total]
+  }
+  expect(await etapa('placar')).toEqual([false, 1, 2])
+  expect(await etapa('placar', 'extra')).toEqual([true, 2, 2])
 })
+
 test('as unidades da trilha (Marco B, B5): itens agrupados, andamento e o baú de cada unidade', async () => {
   const U1 = '00000000-0000-4000-8000-0000000000c1'
   const U2 = '00000000-0000-4000-8000-0000000000c2'
@@ -479,4 +485,71 @@ test('quem apresenta o curso (Mesa da família, lote 4): só o adulto vê, só q
   const farol = crianca.free[0]?.items[0]
   expect(farol?.id).toBe('farol')
   expect(farol !== undefined && 'presenterName' in farol).toBe(false)
+})
+
+describe('Jornada arquivada', () => {
+  const ago = new Date(Date.now() - 5000)
+  const grant = (slug: string, ms = 60000) =>
+    EntitlementAggregate.virtualCourse(CONTA, slug, ago, new Date(Date.now() + ms), 'family-course')
+  const lookup: Partial<LearnerTrackReader> = {
+    published: async () => [trilha('outra', null, [item('independente')])],
+    allAgesCourses: async () => [],
+    archivedJourney: async (audience, id) =>
+      id && id !== 'arquivo'
+        ? []
+        : [
+            trilha(
+              'arquivo',
+              null,
+              audience === 'kids' ? [item('farol'), item('nave')] : [item('farol-adulto')],
+            ),
+          ],
+  }
+  test('sem matrícula, vencida, revogada ou com chave geral não há trilha nem leitura por id', async () => {
+    const revoked = EntitlementAggregate.restore({
+      ...grant('farol').toSnapshot(),
+      status: 'revoked',
+      revokedAt: ago,
+    })
+    for (const rights of [
+      [],
+      [grant('farol', -1)],
+      [revoked],
+      [EntitlementAggregate.virtualAllCourses(CONTA, ago, 'kids')],
+      [grant('farol-adulto')],
+    ]) {
+      const { service } = montar('explorador', lookup, rights)
+      expect((await service.forLearner(CRIANCA, KIDS)).free.map((t) => t.id)).toEqual(['outra'])
+      await expect(service.track(CRIANCA, KIDS, 'arquivo')).rejects.toMatchObject({
+        code: 'BAND_TRACK_NOT_FOUND',
+      })
+    }
+  })
+  test('filtra antes de calcular progresso, unidades e total e preserva a ordem de duas matrículas', async () => {
+    for (const rights of [[grant('nave')], [grant('nave'), grant('farol')]]) {
+      const { service } = montar('faisca', lookup, rights)
+      const result = await service.track(CRIANCA, KIDS, 'arquivo')
+      expect(result.items.map((i) => i.slug)).toEqual(
+        rights.length === 1 ? ['nave'] : ['farol', 'nave'],
+      )
+      expect(result.total).toBe(rights.length)
+      expect(result.done).toBe(rights.length)
+      if (rights.length === 1) expect(JSON.stringify(result)).not.toContain('farol')
+    }
+  })
+  test('a cópia adulta só aparece com matrícula própria no Família', async () => {
+    const { service } = montar(null, lookup, [grant('farol-adulto')])
+    expect((await service.track(ADULTO, FAMILIA, 'arquivo')).items.map((i) => i.slug)).toEqual([
+      'farol-adulto',
+    ])
+    expect(
+      (await service.forLearner(ADULTO, { ...FAMILIA, app: 'escola', schoolStaff: true })).free.map(
+        (t) => t.id,
+      ),
+    ).toEqual(['outra'])
+    const kidsOnly = montar(null, lookup, [grant('farol')])
+    await expect(kidsOnly.service.track(ADULTO, FAMILIA, 'arquivo')).rejects.toMatchObject({
+      code: 'BAND_TRACK_NOT_FOUND',
+    })
+  })
 })

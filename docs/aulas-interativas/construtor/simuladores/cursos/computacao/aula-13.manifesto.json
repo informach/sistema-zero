@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O acampamento sem tomada\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p01\n\nDemonstração dentro da plataforma. Em Ajustes, desligue a internet. Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas. Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: O acampamento sem tomada\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quem pode mexer\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p02\n\nDemonstração dentro da plataforma. Em Arquivos, abra a Nuvem. Selecione Mapa e permita que as duas equipes editem o mesmo arquivo. Use Compartilhar. Leitura deixa ver. Edição também permite alterar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Quem pode mexer\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p02\n\nDemonstração dentro da plataforma. Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas. Sem internet, só dá para salvar em Este PC. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.\n\nDemonstração dentro da plataforma. As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo. Ler deixa ver. Mudar é outra permissão. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -25,22 +25,21 @@
           "momentos": [
             {
               "key": "como-no-video",
-              "title": "Notas sem rede",
-              "rever": "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
+              "title": "Três aves",
+              "rever": "Sem internet, só dá para salvar em Este PC.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.",
-                "hints": [
-                  "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo."
-                ],
+                "prompt": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas.",
+                "hints": ["Sem internet, só dá para salvar em Este PC."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-13-1",
                   "band": "construtor",
-                  "title": "Notas sem rede",
-                  "goal": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.",
-                  "help": "Em Texto, digite na área grande. Na caixa menor coloque o nome do arquivo.",
+                  "title": "Três aves",
+                  "goal": "Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas.",
+                  "help": "Sem internet, só dá para salvar em Este PC.",
                   "apps": ["Ajustes", "Texto", "Arquivos"],
                   "model": "desktop",
                   "data": [],
@@ -49,59 +48,105 @@
                   "pages": [],
                   "fields": [
                     {
-                      "id": "p0",
-                      "label": "Por que funcionou?",
-                      "choices": ["Enviei para a nuvem", "Gravei no aparelho"]
+                      "id": "fim",
+                      "label": "Por que funcionou sem internet?",
+                      "choices": ["Enviei para a Nuvem", "Gravei no aparelho"]
                     }
                   ],
-                  "id": "ct-0-13-1"
+                  "steps": [
+                    {
+                      "title": "Desligar a internet",
+                      "app": "Ajustes",
+                      "say": "Na mata não há sinal. Em Ajustes, desligue a internet.",
+                      "tip": "Procure Ajustes na barra do computador e toque na chave.",
+                      "done": [
+                        {
+                          "key": "net",
+                          "is": "off"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Escrever e salvar",
+                      "app": "Texto",
+                      "say": "Em Texto, escreva “Três aves”. Salve em Este PC com o nome Notas.",
+                      "tip": "O texto vai na folha grande. O nome do arquivo fica no pé da janela.",
+                      "done": [
+                        {
+                          "key": "texto:notas",
+                          "is": "Três aves"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "A nota foi salva! Lembre do lugar que você escolheu e responda embaixo.",
+                      "tip": "Pense no lugar que você escolheu ao salvar.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Notas da equipe",
+                    "name": "Notas"
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-13-1",
                   "rules": [
-                    {
-                      "key": "escreveuOffline",
-                      "accept": ["Três aves"],
-                      "hint": "Desligue a internet antes de salvar a observação."
-                    },
                     {
                       "key": "texto:notas",
                       "accept": ["Três aves"],
-                      "hint": "Confira o texto e o nome Notas."
+                      "hint": "A folha precisa dizer “Três aves”, e o arquivo se chama Notas."
                     },
                     {
-                      "key": "campo:p0",
+                      "key": "escreveuOffline",
+                      "accept": ["Três aves"],
+                      "hint": "Desligue a internet antes de salvar. É assim que vai ser na mata."
+                    },
+                    {
+                      "key": "campo:fim",
                       "accept": ["Gravei no aparelho"],
-                      "hint": "A nuvem precisa de conexão."
+                      "hint": "A Nuvem precisa de conexão. Ela estava ligada?",
+                      "when": [
+                        {
+                          "is": "Enviei para a Nuvem",
+                          "say": "Com a internet desligada, a Nuvem não recebe nada."
+                        }
+                      ]
                     }
                   ],
                   "example": [
                     ["net", "off"],
                     ["salvar:pc", "texto|Notas|Três aves"],
-                    ["campo:p0", "Gravei no aparelho"]
+                    ["campo:fim", "Gravei no aparelho"]
                   ],
-                  "explanation": "O editor gravou os dados no aparelho. Para gravar na nuvem seria preciso ter conexão.",
-                  "id": "ct-0-13-1"
+                  "explanation": "A nota ficou gravada no aparelho. Para chegar à Nuvem, ela vai precisar de internet."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Um único mapa",
-              "rever": "Use Compartilhar. Leitura deixa ver. Edição também permite alterar.",
+              "rever": "Ler deixa ver. Mudar é outra permissão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Arquivos, abra a Nuvem. Selecione Mapa e permita que as duas equipes editem o mesmo arquivo.",
-                "hints": ["Use Compartilhar. Leitura deixa ver. Edição também permite alterar."],
+                "prompt": "As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo.",
+                "hints": ["Ler deixa ver. Mudar é outra permissão."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-13-2",
                   "band": "construtor",
                   "title": "Um único mapa",
-                  "goal": "Em Arquivos, abra a Nuvem. Selecione Mapa e permita que as duas equipes editem o mesmo arquivo.",
-                  "help": "Use Compartilhar. Leitura deixa ver. Edição também permite alterar.",
-                  "apps": ["Arquivos"],
+                  "goal": "As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo.",
+                  "help": "Ler deixa ver. Mudar é outra permissão.",
+                  "apps": ["Arquivos", "Texto"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -109,32 +154,82 @@
                     {
                       "id": "mapa",
                       "name": "Mapa",
-                      "body": "Equipes da reserva",
+                      "body": "Norte: ponte. Sul: lago.",
+                      "folder": "nuvem",
+                      "kind": "texto"
+                    },
+                    {
+                      "id": "aviso",
+                      "name": "Aviso",
+                      "body": "Portão aberto às 8 horas.",
                       "folder": "nuvem",
                       "kind": "texto"
                     }
                   ],
                   "pages": [],
-                  "fields": [],
-                  "id": "ct-0-13-2"
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que a outra equipe vai ver?",
+                      "choices": ["O mapa com a mudança", "O mapa antigo", "Dois mapas diferentes"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Compartilhar",
+                      "app": "Arquivos",
+                      "say": "Abra a Nuvem, escolha Mapa e toque em Compartilhar. As duas equipes precisam mudar o mapa.",
+                      "tip": "Compartilhar só aparece para o que está na Nuvem.",
+                      "done": [
+                        {
+                          "key": "acesso:mapa"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "As duas equipes podem mudar o mapa. Pense no que cada uma vê e responda embaixo.",
+                      "tip": "Há um mapa só, na Nuvem, e as duas abrem o mesmo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-13-2",
                   "rules": [
                     {
                       "key": "acesso:mapa",
                       "accept": ["Edição"],
-                      "hint": "Quem vai mudar o mapa precisa de permissão para editar."
+                      "hint": "Falta compartilhar Mapa com a equipe.",
+                      "when": [
+                        {
+                          "is": "Leitura",
+                          "say": "Assim a equipe só lê. Escolha a opção em que ela pode mudar o mapa."
+                        },
+                        {
+                          "is": "Só eu",
+                          "say": "Assim ninguém mais abre o mapa. As duas equipes precisam dele."
+                        }
+                      ]
                     },
                     {
-                      "key": "local:mapa",
-                      "accept": ["nuvem"],
-                      "hint": "Deixe o mapa na nuvem."
+                      "key": "em:mapa:nuvem",
+                      "accept": ["sim"],
+                      "hint": "Deixe o mapa na Nuvem. É lá que as duas equipes se encontram."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O mapa com a mudança"],
+                      "hint": "As duas equipes abrem o mesmo arquivo."
                     }
                   ],
-                  "example": [["acesso:mapa", "Edição"]],
-                  "explanation": "O arquivo compartilhado continua na nuvem e as equipes podem editar a mesma versão.",
-                  "id": "ct-0-13-2"
+                  "example": [["acesso:mapa", "Edição"], ["campo:fim", "O mapa com a mudança"]],
+                  "explanation": "Um arquivo só na Nuvem, com permissão para mudar: as duas equipes trabalham no mesmo mapa."
                 }
               }
             }

@@ -10,14 +10,14 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quem leva o pedido\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p02\n\nDemonstração dentro da plataforma. Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave. Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Quem leva o pedido\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p02\n\nDemonstração dentro da plataforma. Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave. Fones ficam nos ouvidos de uma pessoa só. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -98,42 +98,87 @@
             {
               "key": "outro-caso",
               "title": "O som para a turma",
-              "rever": "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.",
+              "rever": "Fones ficam nos ouvidos de uma pessoa só.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
-                "hints": [
-                  "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente."
-                ],
+                "hints": ["Fones ficam nos ouvidos de uma pessoa só."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-7-2",
                   "band": "construtor",
                   "title": "O som para a turma",
                   "goal": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
-                  "help": "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.",
+                  "help": "Fones ficam nos ouvidos de uma pessoa só.",
                   "apps": ["Ajustes", "Arquivos"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
-                  "files": [],
+                  "files": [
+                    {
+                      "id": "canto",
+                      "name": "Canto da ave",
+                      "body": "",
+                      "folder": "pc",
+                      "kind": "som",
+                      "art": "passaro"
+                    }
+                  ],
                   "pages": [],
                   "fields": [],
-                  "id": "ct-0-7-2"
+                  "steps": [
+                    {
+                      "title": "Escolher a saída",
+                      "app": "Ajustes",
+                      "say": "Em Ajustes, escolha de onde sai o som. A turma toda precisa ouvir.",
+                      "tip": "São duas saídas. Uma fica nos ouvidos e a outra espalha o som pela sala.",
+                      "done": [
+                        {
+                          "key": "saida"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Tocar o canto",
+                      "app": "Arquivos",
+                      "say": "Agora toque Canto da ave em Arquivos para testar.",
+                      "tip": "Em Este PC, toque no arquivo e depois em Abrir.",
+                      "done": [
+                        {
+                          "key": "saida"
+                        },
+                        {
+                          "key": "abriu:canto"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-7-2",
                   "rules": [
                     {
                       "key": "saida",
                       "accept": ["Caixas"],
-                      "hint": "Escolha a saída para o grupo."
+                      "hint": "Falta escolher a saída do som em Ajustes.",
+                      "when": [
+                        {
+                          "is": "Fones",
+                          "say": "Com os fones, só uma pessoa ouve. Escolha a saída que enche a sala."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "abriu:canto",
+                      "accept": ["sim"],
+                      "hint": "Falta tocar Canto da ave para testar o som."
                     }
                   ],
-                  "example": [["saida", "Caixas"]],
-                  "explanation": "As caixas espalham o som pelo ambiente.",
-                  "id": "ct-0-7-2"
+                  "example": [["saida", "Caixas"], ["abrir", "canto"]],
+                  "explanation": "As caixas espalham o som pela sala, e a turma inteira ouve o canto."
                 }
               }
             }

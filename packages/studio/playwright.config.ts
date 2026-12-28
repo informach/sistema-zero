@@ -87,6 +87,8 @@ export default defineConfig({
         /multiplayer-adapter-game2d\.spec\.ts/,
         /multiplayer-editor-four\.spec\.ts/,
         /multiplayer-editor-lab\.spec\.ts/,
+        // MP-50: o laboratório de quatro telas com um projeto do modo Profissional.
+        /multiplayer-editor-lab-pro\.spec\.ts/,
         // MP-50: a cópia exportada com Multiplayer numa origem de outra pessoa.
         /export-multiplayer\.spec\.ts/,
       ],
@@ -132,6 +134,8 @@ export default defineConfig({
         /multiplayer-adapter-game2d\.spec\.ts/,
         /multiplayer-editor-four\.spec\.ts/,
         /multiplayer-editor-lab\.spec\.ts/,
+        // MP-50: o laboratório de quatro telas com um projeto do modo Profissional.
+        /multiplayer-editor-lab-pro\.spec\.ts/,
         // MP-50: a cópia exportada com Multiplayer numa origem de outra pessoa.
         /export-multiplayer\.spec\.ts/,
       ],

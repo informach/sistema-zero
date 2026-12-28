@@ -42,7 +42,15 @@ function Caminho() {
  * certificado; e, ao lado, os materiais, "Travou em algum ponto?" (a dúvida sobre o curso, que
  * vira conversa em Recados) e "Avaliar o curso". Só desenho: os dados chegam lidos (`readCurso`).
  */
-export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.ReactNode }) {
+export function CursoView({
+  data,
+  pratica,
+  entrada,
+}: {
+  entrada?: ReturnType<typeof import('@/lib/entrada-curso').entradaCurso>
+  data: CursoData
+  pratica?: React.ReactNode
+}) {
   const { course } = data
   const [saved, setSaved] = useState(data.saved)
   const next = nextLessonOf(course)
@@ -50,7 +58,7 @@ export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.
   const modulos = aulasDoCursoComEstado(course, aqui)
   const { progress } = course
   const concluido = isCourseDone(course)
-  const foto = course.presenterPhotoUrl ?? course.coverImageUrl ?? null
+  const foto = entrada?.cover ?? course.presenterPhotoUrl ?? course.coverImageUrl ?? null
   const fotoAlt = course.presenterPhotoUrl && course.presenterName ? course.presenterName : ''
   const nota = data.nota.state === 'ok' ? data.nota.value : null
   // A anotação aparece na aula em que foi feita; sem aula, na de continuar.
@@ -92,6 +100,7 @@ export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.
             <h1 className="sz-h1 text-[2.33rem] text-(--texto-claro) [overflow-wrap:anywhere] max-md:text-[1.75rem]">
               {course.title}
             </h1>
+            {entrada && <p>{entrada.intro}</p>}
             {linhaDeQuem ? <p className="text-(--texto-claro-2)">{linhaDeQuem}</p> : null}
             <CourseAccessNote
               reason={course.accessReason}
@@ -132,7 +141,9 @@ export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.
                   ? 'Rever o curso'
                   : progress.completedLessons > 0
                     ? 'Continuar de onde parei'
-                    : 'Começar o curso'}
+                    : entrada
+                      ? 'Começar a primeira aula'
+                      : 'Começar o curso'}
               </Link>
             ) : null}
             {saved !== null ? (
@@ -179,6 +190,11 @@ export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.
                     key={aula.lesson.id}
                     slug={course.slug}
                     title={aula.lesson.title}
+                    resumo={
+                      entrada
+                        ? (entrada.summaries as Record<string, string>)[aula.lesson.title]
+                        : undefined
+                    }
                     lessonId={aula.lesson.id}
                     number={aula.number}
                     estado={aula.estado}
@@ -251,7 +267,9 @@ export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.
               </ul>
             </section>
           ) : null}
-          <DuvidaDoCurso courseSlug={course.slug} />
+          <div id="duvidas">
+            <DuvidaDoCurso courseSlug={course.slug} />
+          </div>
           <section aria-labelledby="avaliar" className="sz-card flex flex-col gap-2.5 p-5">
             <h3 id="avaliar" className="sz-h3">
               Avaliar o curso
@@ -321,6 +339,7 @@ function LinhaDaAula({
   number,
   estado,
   nota,
+  resumo,
   explicaTrava,
 }: {
   slug: string
@@ -329,6 +348,7 @@ function LinhaDaAula({
   number: number
   estado: EstadoDaAula
   nota: string | null
+  resumo?: string
   explicaTrava: boolean
 }) {
   return (
@@ -364,6 +384,12 @@ function LinhaDaAula({
           Aula {number} · {title}
           {estado === 'travada' ? <span className="sr-only"> (ainda fechada)</span> : null}
         </b>
+        {resumo && (
+          <details className="my-1 text-sm">
+            <summary className="sz-link cursor-pointer">Resumo</summary>
+            <p>{resumo}</p>
+          </details>
+        )}
         {nota ? (
           <span className="text-[0.85rem] text-muted-foreground">Onde você parou: “{nota}”</span>
         ) : null}

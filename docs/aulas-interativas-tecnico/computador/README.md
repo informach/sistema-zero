@@ -1,0 +1,93 @@
+# O computador das atividades: guia de quem escreve missões
+
+O computador das atividades é uma mecânica só (`simulador`) com quinze programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
+
+A proposta visual está em `docs/propostas/computador-das-atividades-2026-12-28/`. O funcionamento por dentro está em `packages/member-shell/CLAUDE.md` e `packages/core/CLAUDE.md`.
+
+## Os comandos
+
+```sh
+bun docs/aulas-interativas-tecnico/computador/gerar.ts explorador      # escreve as bibliotecas da faixa
+bun docs/aulas-interativas-tecnico/computador/validar.ts explorador    # confere cada rodada
+bun packages/member-shell/playground/computador.mjs                    # monta a página de testes (tem de ser com o bun)
+node packages/member-shell/playground/computador-jogar.mjs 1280x800    # joga tudo tocando na tela
+node packages/member-shell/playground/computador-medir.mjs 390x844     # procura corte, rolagem e alvo pequeno
+```
+
+`docs/aulas-interativas-tecnico/qa/computador-das-atividades.test.ts` roda no CI: valida todas as faixas e reprova arquivo gerado que ficou para trás.
+
+## Onde ficam as missões
+
+`docs/aulas-interativas/<faixa>/simuladores/missoes/computacao.ts`, `matematica.ts` e `financas.ts`, que exportam `COMPUTACAO`, `MATEMATICA` e `FINANCAS`: três paradas, cada uma com três níveis de três rodadas. A do Construtor é o exemplo a seguir. Quando a missão se repete com outros dados, escreva uma função (`carrinhos`, `pix`, `votar`) e chame-a com os números.
+
+## Regras do texto
+
+- Frases curtas, com o nome que está no botão. Um passo, uma ação.
+- A dica diz o que olhar. Nunca diz a resposta, nem "a resposta é".
+- Cada engano que uma criança comete de verdade tem o seu recado: o que ela fez e o que falta olhar. Nunca culpa.
+- O `fim` conta o que se aprendeu, com os números da rodada.
+- Sem travessão, sem "pais", sem "fictício" na fala (dizer "de treino" quando for preciso).
+- Texto da Faísca é para ouvir: até duas frases, sem depender de ler. No Explorador, uma ação por vez.
+- Tudo acontece na tela. A pessoa faz sozinha, sem papel e sem adulto.
+- Pergunta com número tem `conta`: o validador refaz a conta pelos dados da missão.
+- As três rodadas de um nível sobem um degrau cada, e o nível seguinte não repete a mesma conta com outros números.
+
+## A missão
+
+`Missao` em [missao.ts](missao.ts):
+
+| Campo | O que é |
+| --- | --- |
+| `nome`, `fala`, `dica`, `fim` | Título, pedido inteiro, dica geral e o que se aprendeu. Até 220 letras. |
+| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira. |
+| `arquivos`, `paginas` | O que já está no computador e no acervo da busca (`arquivo()`, `pasta()`, `pagina()`, `dados()`). |
+| `painel` | O que o Laboratório, o Banco, o Mercado, o Jornal, a Planilha, os Slides ou os Investimentos mostram. |
+| `palavras`, `nomes` | Faísca e Explorador: buscas e nomes de arquivo prontos para tocar. |
+| `desenho`, `escrever`, `slides`, `recado` | O que cada editor pede. |
+| `passos` | `[título até 40, programa ou '', fala, dica, feito]`. `feito` junta chaves com ` + `; `chave=valor` pede um valor. |
+| `faz` | O caminho que resolve, ação por ação: `'copiar mapa'`, `'colar pc'`. |
+| `confere` | `[chave, valor ou valores, dica, enganos]`. A primeira que falta dá o recado. |
+| `perguntas` | `{texto, opcoes, certa, dica, enganos, conta}`. `dentro: true` = responde no próprio desenho; `desenhos` = respostas por figura. |
+
+O passo de responder é `['Responder', '', '…', dica, 'respondeu']`. As respostas das perguntas entram sozinhas no fim de `faz`.
+
+### Ações (`faz`)
+
+Arquivos: `abrir id`, `copiar id`, `recortar id`, `colar pasta`, `trocar pasta`, `mover:<pasta> id`, `nova:<pasta> nome`, `renomear:<id> nome`, `excluir id`, `restaurar id`, `versao:<id> qual`, `acesso:<id> Leitura` (só na nuvem). Os lugares são `pc`, `nuvem`, `lixo` ou o id de uma pasta. Arquivo novo ganha o id `novo-1`, `novo-2`…
+
+Navegador: `busca texto`, `pagina id`, `citar id`, `favorito id`, `baixar id`. Ajustes: `net off`, `saida Caixas`. Mensagens: `anexo id`, `enviar recado`.
+
+Editores: `rascunho:Texto …`, `nome Texto|nome`, `formato forte`, `bloco i`, `quadro:<n> i`, `traco HHc` (linha e coluna em um dígito cada, depois a cor), `salvar:<pasta> tipo|nome|conteúdo` (slides separados por `~`), `apresentar conteúdo`.
+
+Programas de conta: `lado n`, `altura n`, `teste sim`, `planta i`, `marca i`, `moeda n`, `nota i`, `voto i`, `porcento sim`, `linha i`, `produto i`, `quantidade n`, `contato i`, `pago n`, `pix n`, `outroPix`, `periodos n`, `mes i`, `cel:<linha> n`, `grafico 1`, `ordem sim`, `filtro sim`, `soma sim`, `media sim`, `campo:<id> resposta`.
+
+### Chaves (`feito` e `confere`)
+
+As chaves são as de `fatos`, em `packages/core/src/activity-games/explorador/simulador/conferencia.ts`. As mais usadas:
+
+- Arquivos: `em:<arquivo>:<lugar>`, `tem:<nome>:<lugar>`, `copiou:<arquivo>`, `pegou:<arquivo>`, `moveu:<arquivo>`, `abriu:<arquivo>`, `voltou:<arquivo>`, `versao:<arquivo>`, `acesso:<arquivo>`, `criou:pasta`, `net`, `semRede:<arquivo>`.
+- Navegador e recado: `viu:<página>`, `citar`, `fontes`, `independentes`, `anexoDe`, `enviadoDe`.
+- Editores: `escreveu`, `escreveu:<linha>`, `texto:<nome>`, `rabiscou`, `coloriu`, `cores`, `igual`, `pintou`, `exportou`, `frase`, `slide:<n>`, `apresentar`.
+- Conta: `area`, `volta`, `formato`, `testou:6x4` (o lado maior primeiro), `testes`, `plantou`, `marcou`, `guardou`, `separou`, `total`, `contou`, `votos:<i>`, `somou:<loja>`, `quantidade`, `contato`, `pago`, `pix`, `recebeu`, `periodos`, `mes:<n>`, `tabela`, `soma:usou`, `ordem:usou`, `filtro:usou`, `media:usou`, `linha:<n>`.
+
+Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fez nele.
+
+### Painéis
+
+`canteiro` (plantar ou medir), `clima` (figuras, semana ou faixas), `votos` (figuras ou barras), `compra`, `lojas`, `carrinhos`, `cofre`, `notas`, `pix`, `faltam`, `semanas`, `periodos`, `jornal`, `momentos`, `tabela` e `historia`. Os campos e os limites estão em `packages/core/src/activity-games/explorador/simulador/contrato.ts`.
+
+## O que muda de faixa para faixa
+
+| Faixa | A tela | O que a missão precisa dar |
+| --- | --- | --- |
+| Faísca | Um programa por vez, tudo por figura e voz | `palavras` com figura, respostas com `desenhos`, `dentro` quando a resposta é no desenho |
+| Explorador | Um programa por vez, dois comandos | `palavras` e `nomes` prontos, `recado.notes` prontas, `escrever.blocks`, `slides.choices` |
+| Construtor | Mesa com janelas, pastas e lixeira | Passos à vista, dica por passo |
+| Inventor | O mesmo, com detalhes do arquivo | `info` e `mark` quando a decisão depende deles |
+| Arquiteto | Lista com colunas e teclas à vista | `info` com tamanho e data; pedido com critério |
+| Visionário | Versões, quem mudou e tamanho | `versions`, fontes com `facts`, dados para interpretar |
+| Realizador | O mesmo, com situações do dia a dia | Pedido direto, com o prazo e o motivo |
+
+## Publicar
+
+O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Confira a prévia de cada missão alterada. O Admin compara o conteúdo mesmo com a mesma versão. Preserve a chave para manter o progresso e publique apenas as revisões esperadas.

@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ct.lab.1.0.0",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · Horta quadriculada",
-        "description": "No Laboratório, construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
+        "description": "Construir canteiros na malha e comparar a volta com a parte de dentro.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de Horta quadriculada.",
+            "observableResult": "Calcular área e contorno na malha e perceber que uma medida muda sem mudar a outra.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Uma horta na malha\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"A cerca da horta\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"Plantar alface\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -65,15 +65,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Perguntem juntos: com a mesma cerca, que formato de canteiro dá mais espaço para plantar?"
+        ],
         "professionalGuidance": [
-          "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
-          "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
-          "Mude uma medida de cada vez. Cada linha terá a mesma largura."
+          "Rodada 1: Uma horta na malha. Construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro. → São 2 linhas de 3 quadradinhos: 6 no total. A área conta a parte de dentro.",
+          "Rodada 2: A cerca da horta. Construa um canteiro de 5 quadradinhos de largura por 3 de altura. A equipe vai pôr uma cerca em volta dele. → 5 mais 3 mais 5 mais 3 dá 16. A volta soma os lados de fora; a área conta o que está dentro.",
+          "Rodada 3: Plantar alface. Construa um canteiro de 6 quadradinhos de largura por 4 de altura. Em cada quadradinho cabe 1 pé de alface. → Cabem 4 linhas de 6, que são 24 pés. Com 20 mudas, faltam 4."
         ],
         "variants": [
           {
@@ -86,14 +88,14 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -104,17 +106,18 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
-                    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+                    "prompt": "Construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
+                    "hints": ["Mude uma medida de cada vez e olhe a malha crescer."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-0-0",
                       "band": "construtor",
                       "title": "Uma horta na malha",
-                      "goal": "No Laboratório, construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
-                      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+                      "goal": "Construa um canteiro de 3 quadradinhos de largura por 2 de altura. Observe a volta e a parte de dentro.",
+                      "help": "Mude uma medida de cada vez e olhe a malha crescer.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "geometria",
+                      "model": "desktop",
                       "data": [],
                       "labels": [],
                       "files": [],
@@ -126,30 +129,85 @@
                           "choices": ["5", "6", "10"]
                         }
                       ],
-                      "id": "lab-1-0-0-0"
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 3 quadradinhos.",
+                          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 2 quadradinhos.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra linha igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "3"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Olhe o canteiro pronto e responda embaixo.",
+                          "tip": "Área é a parte de dentro. Conte os quadradinhos pintados, linha por linha.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-0-0",
                       "rules": [
                         {
                           "key": "lado",
                           "accept": ["3"],
-                          "hint": "Conte os quadrados na horizontal."
+                          "hint": "A largura precisa ter 3 quadradinhos."
                         },
                         {
                           "key": "altura",
                           "accept": ["2"],
-                          "hint": "Conte as linhas completas."
+                          "hint": "A altura precisa ter 2 quadradinhos."
                         },
                         {
                           "key": "campo:fim",
                           "accept": ["6"],
-                          "hint": "Multiplique o número de linhas pela largura."
+                          "hint": "Área é a parte de dentro. Conte os quadradinhos pintados, linha por linha.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Cinco é 3 mais 2, só a largura e a altura. Conte os quadradinhos de dentro."
+                            },
+                            {
+                              "is": "10",
+                              "say": "Dez é a volta, o lado de fora. A área é a parte de dentro."
+                            }
+                          ]
                         }
                       ],
                       "example": [["lado", "3"], ["altura", "2"], ["campo:fim", "6"]],
-                      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
-                      "id": "lab-1-0-0-0"
+                      "explanation": "São 2 linhas de 3 quadradinhos: 6 no total. A área conta a parte de dentro."
                     }
                   }
                 },
@@ -165,24 +223,25 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Uma horta na malha",
+                "title": "A cerca da horta",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, construa um canteiro de 5 quadradinhos de largura por 3 de altura. Observe a volta e a parte de dentro.",
-                    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+                    "prompt": "Construa um canteiro de 5 quadradinhos de largura por 3 de altura. A equipe vai pôr uma cerca em volta dele.",
+                    "hints": ["Mude uma medida de cada vez e olhe a malha crescer."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-0-1",
                       "band": "construtor",
-                      "title": "Uma horta na malha",
-                      "goal": "No Laboratório, construa um canteiro de 5 quadradinhos de largura por 3 de altura. Observe a volta e a parte de dentro.",
-                      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+                      "title": "A cerca da horta",
+                      "goal": "Construa um canteiro de 5 quadradinhos de largura por 3 de altura. A equipe vai pôr uma cerca em volta dele.",
+                      "help": "Mude uma medida de cada vez e olhe a malha crescer.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "geometria",
+                      "model": "desktop",
                       "data": [],
                       "labels": [],
                       "files": [],
@@ -190,34 +249,89 @@
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Qual é a área?",
+                          "label": "Quantos lados de quadradinho a cerca cobre?",
                           "choices": ["8", "15", "16"]
                         }
                       ],
-                      "id": "lab-1-0-0-1"
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 5 quadradinhos.",
+                          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 3 quadradinhos.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra linha igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "5"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Olhe o canteiro pronto e responda embaixo.",
+                          "tip": "A cerca vai em volta. Some os quatro lados: dois de 5 e dois de 3.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-0-1",
                       "rules": [
                         {
                           "key": "lado",
                           "accept": ["5"],
-                          "hint": "Conte os quadrados na horizontal."
+                          "hint": "A largura precisa ter 5 quadradinhos."
                         },
                         {
                           "key": "altura",
                           "accept": ["3"],
-                          "hint": "Conte as linhas completas."
+                          "hint": "A altura precisa ter 3 quadradinhos."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["15"],
-                          "hint": "Multiplique o número de linhas pela largura."
+                          "accept": ["16"],
+                          "hint": "A cerca vai em volta. Some os quatro lados: dois de 5 e dois de 3.",
+                          "when": [
+                            {
+                              "is": "8",
+                              "say": "Oito é um lado de 5 mais um lado de 3. A cerca dá a volta inteira."
+                            },
+                            {
+                              "is": "15",
+                              "say": "Quinze é a parte de dentro. A cerca fica do lado de fora."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["lado", "5"], ["altura", "3"], ["campo:fim", "15"]],
-                      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
-                      "id": "lab-1-0-0-1"
+                      "example": [["lado", "5"], ["altura", "3"], ["campo:fim", "16"]],
+                      "explanation": "5 mais 3 mais 5 mais 3 dá 16. A volta soma os lados de fora; a área conta o que está dentro."
                     }
                   }
                 },
@@ -233,24 +347,25 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Uma horta na malha",
+                "title": "Plantar alface",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, construa um canteiro de 6 quadradinhos de largura por 4 de altura. Observe a volta e a parte de dentro.",
-                    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+                    "prompt": "Construa um canteiro de 6 quadradinhos de largura por 4 de altura. Em cada quadradinho cabe 1 pé de alface.",
+                    "hints": ["Mude uma medida de cada vez e olhe a malha crescer."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-0-2",
                       "band": "construtor",
-                      "title": "Uma horta na malha",
-                      "goal": "No Laboratório, construa um canteiro de 6 quadradinhos de largura por 4 de altura. Observe a volta e a parte de dentro.",
-                      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+                      "title": "Plantar alface",
+                      "goal": "Construa um canteiro de 6 quadradinhos de largura por 4 de altura. Em cada quadradinho cabe 1 pé de alface.",
+                      "help": "Mude uma medida de cada vez e olhe a malha crescer.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "geometria",
+                      "model": "desktop",
                       "data": [],
                       "labels": [],
                       "files": [],
@@ -258,34 +373,89 @@
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Qual é a área?",
-                          "choices": ["10", "24", "20"]
+                          "label": "A equipe tem 20 mudas. Quantas faltam para encher o canteiro?",
+                          "choices": ["4", "10", "24"]
                         }
                       ],
-                      "id": "lab-1-0-0-2"
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 6 quadradinhos.",
+                          "tip": "A largura é o lado deitado. Toque no mais ou no menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 4 quadradinhos.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra linha igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "6"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Olhe o canteiro pronto e responda embaixo.",
+                          "tip": "Primeiro, descubra quantos pés cabem. Depois, compare com 20.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-0-2",
                       "rules": [
                         {
                           "key": "lado",
                           "accept": ["6"],
-                          "hint": "Conte os quadrados na horizontal."
+                          "hint": "A largura precisa ter 6 quadradinhos."
                         },
                         {
                           "key": "altura",
                           "accept": ["4"],
-                          "hint": "Conte as linhas completas."
+                          "hint": "A altura precisa ter 4 quadradinhos."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["24"],
-                          "hint": "Multiplique o número de linhas pela largura."
+                          "accept": ["4"],
+                          "hint": "Primeiro, descubra quantos pés cabem. Depois, compare com 20.",
+                          "when": [
+                            {
+                              "is": "10",
+                              "say": "Dez é 6 mais 4. Para saber quantos pés cabem, conte a parte de dentro."
+                            },
+                            {
+                              "is": "24",
+                              "say": "Vinte e quatro é o que cabe. A equipe já tem 20 mudas."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["lado", "6"], ["altura", "4"], ["campo:fim", "24"]],
-                      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
-                      "id": "lab-1-0-0-2"
+                      "example": [["lado", "6"], ["altura", "4"], ["campo:fim", "4"]],
+                      "explanation": "Cabem 4 linhas de 6, que são 24 pés. Com 20 mudas, faltam 4."
                     }
                   }
                 },
@@ -304,7 +474,7 @@
         ],
         "record": {
           "levels": {
-            "from": 4,
+            "from": 3,
             "to": 5
           },
           "suggestedAges": {
@@ -323,10 +493,12 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de Horta quadriculada.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Calcular área e contorno na malha e perceber que uma medida muda sem mudar a outra.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -340,7 +512,7 @@
           "trackKeys": [],
           "stage": "practice",
           "gradeRange": {
-            "from": 4,
+            "from": 3,
             "to": 5
           }
         }
@@ -349,21 +521,21 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ct.lab.1.0.1",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · Diário do clima",
-        "description": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+        "description": "Ler a temperatura mais baixa e a mais alta e comparar a variação entre dias e lugares.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de Diário do clima.",
+            "observableResult": "Calcular a variação da temperatura e usar o resultado para decidir.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"A maior variação\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -371,7 +543,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"O fim de semana\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -379,7 +551,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"O dia mais parado\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,20 +562,22 @@
         "curricularReferences": [
           {
             "framework": "BNCC",
-            "code": "EF04MA23",
+            "code": "EF04MA24",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Olhem a previsão do tempo de amanhã e calculem quantos graus a temperatura vai variar."
+        ],
         "professionalGuidance": [
-          "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
-          "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
-          "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+          "Rodada 1: A maior variação. Compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou. → A terça foi de 14 a 21 graus: variou 7. A quarta foi mais quente, mas mudou menos.",
+          "Rodada 2: O fim de semana. A equipe vai acampar. Descubra em que dia a temperatura mais muda e deixe esse dia aberto. → O domingo vai de 16 a 26 graus. Quando a variação é grande, a equipe se prepara para o frio e para o calor.",
+          "Rodada 3: O dia mais parado. A tinta da placa pede um dia em que a temperatura quase não muda. Ache o dia de menor variação e deixe esse dia aberto. → A quarta foi a mais quente e a que menos mudou: só 3 graus. A segunda mudou 9, que são 6 a mais."
         ],
         "variants": [
           {
@@ -416,14 +590,14 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -434,38 +608,130 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                    "prompt": "Compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
                     "hints": [
-                      "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+                      "Variação é quanto a temperatura andou: da mais baixa até a mais alta."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-1-0",
                       "band": "construtor",
                       "title": "A maior variação",
-                      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
-                      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+                      "goal": "Compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                      "help": "Variação é quanto a temperatura andou: da mais baixa até a mais alta.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "temperatura",
-                      "data": [16, 20, 14, 21, 22, 25],
-                      "labels": ["Segunda", "Terça", "Quarta"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
                       "files": [],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-1-0-1-0"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos graus a terça variou?",
+                          "choices": ["4", "7", "21"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada dia",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e veja a temperatura mais baixa, a mais alta e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Abra todos.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Comparar e responder",
+                          "say": "Deixe aberto o dia em que a temperatura mais variou. Depois, responda.",
+                          "tip": "A barra mais comprida é a da maior variação. Não é a que está mais no alto.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Segunda",
+                            "min": 16,
+                            "max": 20
+                          },
+                          {
+                            "nome": "Terça",
+                            "min": 14,
+                            "max": 21
+                          },
+                          {
+                            "nome": "Quarta",
+                            "min": 22,
+                            "max": 25
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-1-0",
                       "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Segunda para comparar."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Terça para comparar."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quarta para comparar."
+                        },
                         {
                           "key": "linha",
                           "accept": ["1"],
-                          "hint": "Compare as diferenças, e não só as máximas."
+                          "hint": "O nome aberto não é o da maior variação. Compare o tamanho das barras, e não a altura delas."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["7"],
+                          "hint": "Vá da mais baixa até a mais alta: de 14 até 21.",
+                          "when": [
+                            {
+                              "is": "4",
+                              "say": "Quatro foi a variação da segunda. Abra a terça."
+                            },
+                            {
+                              "is": "21",
+                              "say": "Vinte e um é a mais alta da terça. Quanto ela subiu desde 14?"
+                            }
+                          ]
                         }
                       ],
-                      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "1"]],
-                      "explanation": "O maior intervalo indica a maior variação.",
-                      "id": "lab-1-0-1-0"
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "1"],
+                        ["campo:fim", "7"]
+                      ],
+                      "explanation": "A terça foi de 14 a 21 graus: variou 7. A quarta foi mais quente, mas mudou menos."
                     }
                   }
                 },
@@ -481,45 +747,137 @@
               },
               {
                 "key": "rodada-2",
-                "title": "A maior variação",
+                "title": "O fim de semana",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                    "prompt": "A equipe vai acampar. Descubra em que dia a temperatura mais muda e deixe esse dia aberto.",
                     "hints": [
-                      "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+                      "Variação é quanto a temperatura andou: da mais baixa até a mais alta."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-1-1",
                       "band": "construtor",
-                      "title": "A maior variação",
-                      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
-                      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+                      "title": "O fim de semana",
+                      "goal": "A equipe vai acampar. Descubra em que dia a temperatura mais muda e deixe esse dia aberto.",
+                      "help": "Variação é quanto a temperatura andou: da mais baixa até a mais alta.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "temperatura",
-                      "data": [21, 24, 10, 14, 16, 26],
-                      "labels": ["Segunda", "Terça", "Quarta"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
                       "files": [],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-1-0-1-1"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que roupa levar no domingo?",
+                          "choices": ["Só casaco", "Só camiseta", "Casaco e camiseta"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada dia",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e veja a temperatura mais baixa, a mais alta e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Abra todos.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Comparar e responder",
+                          "say": "Deixe aberto o dia em que a temperatura mais variou. Depois, responda.",
+                          "tip": "A barra mais comprida é a da maior variação. Não é a que está mais no alto.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Sexta",
+                            "min": 21,
+                            "max": 24
+                          },
+                          {
+                            "nome": "Sábado",
+                            "min": 10,
+                            "max": 14
+                          },
+                          {
+                            "nome": "Domingo",
+                            "min": 16,
+                            "max": 26
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-1-1",
                       "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta para comparar."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sábado para comparar."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Domingo para comparar."
+                        },
                         {
                           "key": "linha",
                           "accept": ["2"],
-                          "hint": "Compare as diferenças, e não só as máximas."
+                          "hint": "O nome aberto não é o da maior variação. Compare o tamanho das barras, e não a altura delas."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Casaco e camiseta"],
+                          "hint": "No domingo faz 16 graus na parte fria e 26 na parte quente.",
+                          "when": [
+                            {
+                              "is": "Só casaco",
+                              "say": "À tarde chega a 26 graus. Só casaco vai dar calor."
+                            },
+                            {
+                              "is": "Só camiseta",
+                              "say": "De manhã faz 16 graus. Só camiseta vai dar frio."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "2"]],
-                      "explanation": "O maior intervalo indica a maior variação.",
-                      "id": "lab-1-0-1-1"
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "2"],
+                        ["campo:fim", "Casaco e camiseta"]
+                      ],
+                      "explanation": "O domingo vai de 16 a 26 graus. Quando a variação é grande, a equipe se prepara para o frio e para o calor."
                     }
                   }
                 },
@@ -535,45 +893,137 @@
               },
               {
                 "key": "rodada-3",
-                "title": "A maior variação",
+                "title": "O dia mais parado",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                    "prompt": "A tinta da placa pede um dia em que a temperatura quase não muda. Ache o dia de menor variação e deixe esse dia aberto.",
                     "hints": [
-                      "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+                      "Variação é quanto a temperatura andou: da mais baixa até a mais alta."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-1-2",
                       "band": "construtor",
-                      "title": "A maior variação",
-                      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
-                      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+                      "title": "O dia mais parado",
+                      "goal": "A tinta da placa pede um dia em que a temperatura quase não muda. Ache o dia de menor variação e deixe esse dia aberto.",
+                      "help": "Variação é quanto a temperatura andou: da mais baixa até a mais alta.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "temperatura",
-                      "data": [11, 20, 16, 21, 22, 25],
-                      "labels": ["Segunda", "Terça", "Quarta"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
                       "files": [],
                       "pages": [],
-                      "fields": [],
-                      "id": "lab-1-0-1-2"
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos graus a segunda variou a mais do que a quarta?",
+                          "choices": ["3", "6", "9"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada dia",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e veja a temperatura mais baixa, a mais alta e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Abra todos.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Comparar e responder",
+                          "say": "Deixe aberto o dia em que a temperatura menos variou. Depois, responda.",
+                          "tip": "Desta vez, procure a barra mais curta. Ela pode estar bem no alto.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Segunda",
+                            "min": 11,
+                            "max": 20
+                          },
+                          {
+                            "nome": "Terça",
+                            "min": 16,
+                            "max": 21
+                          },
+                          {
+                            "nome": "Quarta",
+                            "min": 22,
+                            "max": 25
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-1-2",
                       "rules": [
                         {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Segunda para comparar."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Terça para comparar."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quarta para comparar."
+                        },
+                        {
                           "key": "linha",
-                          "accept": ["0"],
-                          "hint": "Compare as diferenças, e não só as máximas."
+                          "accept": ["2"],
+                          "hint": "Este dia varia mais do que outro. Procure a barra mais curta."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["6"],
+                          "hint": "Ache a variação da segunda e a da quarta. Depois, compare as duas.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Três é a variação da quarta. Quanto falta para a da segunda?"
+                            },
+                            {
+                              "is": "9",
+                              "say": "Nove é a variação da segunda. Falta comparar com a da quarta."
+                            }
+                          ]
                         }
                       ],
-                      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "0"]],
-                      "explanation": "O maior intervalo indica a maior variação.",
-                      "id": "lab-1-0-1-2"
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "2"],
+                        ["campo:fim", "6"]
+                      ],
+                      "explanation": "A quarta foi a mais quente e a que menos mudou: só 3 graus. A segunda mudou 9, que são 6 a mais."
                     }
                   }
                 },
@@ -592,7 +1042,7 @@
         ],
         "record": {
           "levels": {
-            "from": 4,
+            "from": 3,
             "to": 5
           },
           "suggestedAges": {
@@ -611,10 +1061,12 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de Diário do clima.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Calcular a variação da temperatura e usar o resultado para decidir.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -628,7 +1080,7 @@
           "trackKeys": [],
           "stage": "practice",
           "gradeRange": {
-            "from": 4,
+            "from": 3,
             "to": 5
           }
         }
@@ -637,21 +1089,21 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ct.lab.1.0.2",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Laboratório · A pesquisa dos sabores",
-        "description": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+        "description": "Registrar respostas, montar tabelas e ler gráficos de barras.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Completar as três experiências de A pesquisa dos sabores.",
+            "observableResult": "Organizar dados em tabela e gráfico e tirar conclusões comparando os números.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1.",
+            "statement": "Resolver \"Uma resposta de cada vez\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -659,7 +1111,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2.",
+            "statement": "Resolver \"Os sucos da feira\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -667,7 +1119,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3.",
+            "statement": "Resolver \"As visitas do dia\".",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -683,15 +1135,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "startingInstructions": "Siga os passos no alto do computador. No fim, toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "homeGuidance": [
+          "Façam uma pesquisa curta com a família: cada um escolhe uma fruta, e a criança conta o resultado."
+        ],
         "professionalGuidance": [
-          "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
-          "As barras mostram os valores que você digitou. Compare o comprimento delas.",
-          "As barras mostram os valores que você digitou. Compare o comprimento delas."
+          "Rodada 1: Uma resposta de cada vez. Registre cada resposta na opção do sabor escolhido. No fim, conte quantas crianças responderam. → Foram 2 de coco, 3 de uva e 2 de manga: 7 crianças. Cada resposta entrou uma vez só.",
+          "Rodada 2: Os sucos da feira. Passe os números das fichas para a tabela. Depois, faça o gráfico e responda. → O coco vendeu 6 copos. No gráfico, a resposta aparece antes mesmo de ler os números.",
+          "Rodada 3: As visitas do dia. Passe para a tabela quantas visitas a reserva teve em cada turno. Faça o gráfico e compare. → De 12 até 21 são 9. A tarde teve 9 visitas a mais do que a manhã."
         ],
         "variants": [
           {
@@ -704,14 +1158,14 @@
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
-            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": ["Dica e controle para desfazer."],
-            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "supports": ["Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -722,44 +1176,117 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                    "prompt": "Registre cada resposta na opção do sabor escolhido. No fim, conte quantas crianças responderam.",
                     "hints": [
-                      "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra."
+                      "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra."
                     ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-2-0",
                       "band": "construtor",
                       "title": "Uma resposta de cada vez",
-                      "goal": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
-                      "help": "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
+                      "goal": "Registre cada resposta na opção do sabor escolhido. No fim, conte quantas crianças responderam.",
+                      "help": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
                       "apps": ["Laboratório", "Calculadora"],
-                      "model": "votos",
-                      "data": [0, 1, 2, 1, 0, 2, 1],
-                      "labels": ["Coco", "Uva", "Manga"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Quantas respostas?",
-                          "choices": ["5", "7", "8"]
+                          "label": "Quantas crianças responderam?",
+                          "choices": ["3", "7", "8"]
                         }
                       ],
-                      "id": "lab-1-0-2-0"
+                      "steps": [
+                        {
+                          "title": "Registrar as respostas",
+                          "app": "Laboratório",
+                          "say": "Leia cada resposta e registre na opção com o mesmo nome.",
+                          "tip": "A resposta de agora fica em destaque. Vá uma de cada vez até o fim.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Todas as respostas já estão nas barras. Responda embaixo.",
+                          "tip": "Some os números das três barras.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "barras",
+                        "opcoes": [
+                          {
+                            "nome": "Coco"
+                          },
+                          {
+                            "nome": "Uva"
+                          },
+                          {
+                            "nome": "Manga"
+                          }
+                        ],
+                        "ja": [],
+                        "fila": [
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 2
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 2
+                          },
+                          {
+                            "opcao": 1
+                          }
+                        ]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-2-0",
                       "rules": [
                         {
-                          "key": "total",
-                          "accept": ["7"],
-                          "hint": "Ainda há votos para registrar."
+                          "key": "contou",
+                          "accept": ["sim"],
+                          "hint": "Ainda há respostas para registrar."
                         },
                         {
                           "key": "campo:fim",
                           "accept": ["7"],
-                          "hint": "Some os números das barras."
+                          "hint": "Some os números das três barras.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Três é a quantidade de sabores, e também os votos da uva. Some todas as barras."
+                            },
+                            {
+                              "is": "8",
+                              "say": "Conte de novo: 2 de coco, 3 de uva e 2 de manga."
+                            }
+                          ]
                         }
                       ],
                       "example": [
@@ -772,8 +1299,7 @@
                         ["voto", "1"],
                         ["campo:fim", "7"]
                       ],
-                      "explanation": "Cada criança entrou na contagem uma vez.",
-                      "id": "lab-1-0-2-0"
+                      "explanation": "Foram 2 de coco, 3 de uva e 2 de manga: 7 crianças. Cada resposta entrou uma vez só."
                     }
                   }
                 },
@@ -789,66 +1315,135 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Oficina de dados",
+                "title": "Os sucos da feira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-                    "hints": [
-                      "As barras mostram os valores que você digitou. Compare o comprimento delas."
-                    ],
+                    "prompt": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+                    "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-2-1",
                       "band": "construtor",
-                      "title": "Oficina de dados",
-                      "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-                      "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
-                      "apps": ["Planilha", "Calculadora", "Arquivos"],
-                      "model": "tabela",
-                      "data": [6, 5, 2],
-                      "labels": ["Coco", "Uva", "Manga"],
+                      "title": "Os sucos da feira",
+                      "goal": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+                      "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Qual tem o maior valor?",
+                          "label": "Que sabor vendeu mais?",
                           "choices": ["Coco", "Uva", "Manga"]
                         }
                       ],
-                      "id": "lab-1-0-2-1"
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Agora toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão do gráfico fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Olhe a tabela e responda embaixo.",
+                          "tip": "Procure a barra mais alta.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Sucos vendidos",
+                        "colunas": ["Sabor", "Copos"],
+                        "linhas": [
+                          {
+                            "nome": "Coco",
+                            "valores": [6]
+                          },
+                          {
+                            "nome": "Uva",
+                            "valores": [5]
+                          },
+                          {
+                            "nome": "Manga",
+                            "valores": [2]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 1,
+                        "comandos": ["grafico", "ordem", "soma"]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-2-1",
                       "rules": [
                         {
                           "key": "cel:0",
                           "accept": ["6"],
-                          "hint": "Confira a linha de Coco."
+                          "hint": "Confira a linha Coco: o número não é o da ficha."
                         },
                         {
                           "key": "cel:1",
                           "accept": ["5"],
-                          "hint": "Confira a linha de Uva."
+                          "hint": "Confira a linha Uva: o número não é o da ficha."
                         },
                         {
                           "key": "cel:2",
                           "accept": ["2"],
-                          "hint": "Confira a linha de Manga."
+                          "hint": "Confira a linha Manga: o número não é o da ficha."
                         },
                         {
                           "key": "grafico",
                           "accept": ["2"],
-                          "hint": "Agora escolha o gráfico de barras."
+                          "hint": "Falta tocar em Gráfico de barras."
                         },
                         {
                           "key": "campo:fim",
                           "accept": ["Coco"],
-                          "hint": "Compare as barras a partir da mesma linha de início."
+                          "hint": "Procure a barra mais alta.",
+                          "when": [
+                            {
+                              "is": "Uva",
+                              "say": "A barra da uva chega a 5. Há uma mais alta."
+                            },
+                            {
+                              "is": "Manga",
+                              "say": "A manga tem a menor barra. A pergunta quer a maior."
+                            }
+                          ]
                         }
                       ],
                       "example": [
@@ -858,8 +1453,7 @@
                         ["grafico", "2"],
                         ["campo:fim", "Coco"]
                       ],
-                      "explanation": "A barra mais comprida corresponde ao maior número.",
-                      "id": "lab-1-0-2-1"
+                      "explanation": "O coco vendeu 6 copos. No gráfico, a resposta aparece antes mesmo de ler os números."
                     }
                   }
                 },
@@ -875,66 +1469,135 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Oficina de dados",
+                "title": "As visitas do dia",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-                    "hints": [
-                      "As barras mostram os valores que você digitou. Compare o comprimento delas."
-                    ],
+                    "prompt": "Passe para a tabela quantas visitas a reserva teve em cada turno. Faça o gráfico e compare.",
+                    "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
+                      "id": "lab-1-0-2-2",
                       "band": "construtor",
-                      "title": "Oficina de dados",
-                      "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-                      "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
-                      "apps": ["Planilha", "Calculadora", "Arquivos"],
-                      "model": "tabela",
-                      "data": [12, 21, 15],
-                      "labels": ["Manhã", "Tarde", "Noite"],
+                      "title": "As visitas do dia",
+                      "goal": "Passe para a tabela quantas visitas a reserva teve em cada turno. Faça o gráfico e compare.",
+                      "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
                       "files": [],
                       "pages": [],
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "Qual tem o maior valor?",
-                          "choices": ["Manhã", "Tarde", "Noite"]
+                          "label": "A tarde teve quantas visitas a mais do que a manhã?",
+                          "choices": ["9", "21", "33"]
                         }
                       ],
-                      "id": "lab-1-0-2-2"
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Agora toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão do gráfico fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Olhe a tabela e responda embaixo.",
+                          "tip": "Compare as duas barras: quanto a da tarde passa da outra?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Visitas de hoje",
+                        "colunas": ["Turno", "Visitas"],
+                        "linhas": [
+                          {
+                            "nome": "Manhã",
+                            "valores": [12]
+                          },
+                          {
+                            "nome": "Tarde",
+                            "valores": [21]
+                          },
+                          {
+                            "nome": "Noite",
+                            "valores": [15]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 1,
+                        "comandos": ["grafico", "ordem", "soma"]
+                      }
                     },
                     "solution": {
                       "mechanic": "simulador",
+                      "id": "lab-1-0-2-2",
                       "rules": [
                         {
                           "key": "cel:0",
                           "accept": ["12"],
-                          "hint": "Confira a linha de Manhã."
+                          "hint": "Confira a linha Manhã: o número não é o da ficha."
                         },
                         {
                           "key": "cel:1",
                           "accept": ["21"],
-                          "hint": "Confira a linha de Tarde."
+                          "hint": "Confira a linha Tarde: o número não é o da ficha."
                         },
                         {
                           "key": "cel:2",
                           "accept": ["15"],
-                          "hint": "Confira a linha de Noite."
+                          "hint": "Confira a linha Noite: o número não é o da ficha."
                         },
                         {
                           "key": "grafico",
                           "accept": ["2"],
-                          "hint": "Agora escolha o gráfico de barras."
+                          "hint": "Falta tocar em Gráfico de barras."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": ["Tarde"],
-                          "hint": "Compare as barras a partir da mesma linha de início."
+                          "accept": ["9"],
+                          "hint": "Compare as duas barras: quanto a da tarde passa da outra?",
+                          "when": [
+                            {
+                              "is": "21",
+                              "say": "Vinte e um é o total da tarde. A pergunta quer a diferença."
+                            },
+                            {
+                              "is": "33",
+                              "say": "Você juntou as duas. A pergunta quer saber quanto uma passa da outra."
+                            }
+                          ]
                         }
                       ],
                       "example": [
@@ -942,10 +1605,9 @@
                         ["cel:1", "21"],
                         ["cel:2", "15"],
                         ["grafico", "2"],
-                        ["campo:fim", "Tarde"]
+                        ["campo:fim", "9"]
                       ],
-                      "explanation": "A barra mais comprida corresponde ao maior número.",
-                      "id": "lab-1-0-2-2"
+                      "explanation": "De 12 até 21 são 9. A tarde teve 9 visitas a mais do que a manhã."
                     }
                   }
                 },
@@ -964,7 +1626,7 @@
         ],
         "record": {
           "levels": {
-            "from": 4,
+            "from": 3,
             "to": 5
           },
           "suggestedAges": {
@@ -983,10 +1645,12 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
-              "objective": "Completar as três experiências de A pesquisa dos sabores.",
-              "prerequisites": ["Usar os ícones da área de trabalho."],
-              "supports": ["Dicas na tela e opção de desfazer."],
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Organizar dados em tabela e gráfico e tirar conclusões comparando os números.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, voz do Zappy e o botão de desfazer."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1000,7 +1664,7 @@
           "trackKeys": [],
           "stage": "practice",
           "gradeRange": {
-            "from": 4,
+            "from": 3,
             "to": 5
           }
         }

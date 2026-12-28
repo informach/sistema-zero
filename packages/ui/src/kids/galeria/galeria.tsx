@@ -1,6 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { creatorToolIsOriginalForBand } from '@sistemazero/core/creator-tools/band-visual'
 import { clsx } from 'clsx'
 import {
   Archive,
@@ -15,13 +16,13 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import { type MouseEvent, type ReactNode, useEffect, useId, useRef } from 'react'
+import { type MouseEvent, type ReactNode, useContext, useEffect, useId, useRef } from 'react'
 import { AvisoCurto, AvisoDeFalha, Espera, Lembrete, Recado } from '../avisos'
 import { Placa } from '../biblioteca'
 import { Botao } from '../botao'
 import { CartaoDeCriacao, Grade } from '../cartao'
 import { Comeco, ContinuarCriacao } from '../comeco'
-import { ZappyDaCasa } from '../contexto'
+import { ApoiosDaGaleriaContexto, ZappyDaCasa } from '../contexto'
 import { Destaque } from '../destaque'
 import { Balao } from '../fala'
 import { FiguraDaFerramenta } from '../figura-da-ferramenta'
@@ -163,6 +164,11 @@ export function AltoDaGaleria({
   }, [focar])
   const { nome, cor, icone } = ASSUNTO[ferramenta]
   const dito = titulo ?? frasesDaGaleria(ferramenta).titulo
+  const apoiosDoPerfil = useContext(ApoiosDaGaleriaContexto)
+  const original = creatorToolIsOriginalForBand(
+    ferramenta === 'estudio' ? 'studio' : ferramenta,
+    faixa,
+  )
   return (
     <header ref={ref} tabIndex={focar ? -1 : undefined} className="kz-galeria__alto">
       <div className="kz-linha">
@@ -177,12 +183,12 @@ export function AltoDaGaleria({
             icone={icone}
           />
         )}
-        <Dizer frases={[!daCrianca && dito, ...frases]} />
+        <Dizer compacto={faixa !== 'faisca'} frases={[!daCrianca && dito, ...frases]} />
       </div>
       <div className="kz-galeria__lado">
         {acoes}
         {guardado}
-        {apoios}
+        {original ? (apoiosDoPerfil ?? apoios) : apoios}
       </div>
     </header>
   )
@@ -424,21 +430,25 @@ export function Galeria(props: PropsDaGaleria) {
       acoes={comecar('seguir', true)}
     />
   ) : null
-  const fecho = jovem ? (
-    <FechoDaGaleria
-      g={g}
-      ferramenta={ferramenta}
-      quantas={visiveis.length}
-      naConta={Boolean(alto?.account) && (!alto?.status || alto.status.tone === 'ok')}
-    >
-      {baixarVarias && !vazia ? (
-        <Botao papel="outro" icone={Check} onClick={() => g.selecionar(new Set())}>
-          Selecionar
-        </Botao>
-      ) : null}
-      {arquivos}
-    </FechoDaGaleria>
-  ) : null
+  // No Pensa vazio o próprio cartão já explica como criar e abrir uma cópia.
+  // A caixa e os comandos de arquivo continuam acessíveis quando existem.
+  const semRodape = ferramenta === 'pensa' && vazia && !g.caixa.guardadas.length && !arquivos
+  const fecho =
+    jovem && !semRodape ? (
+      <FechoDaGaleria
+        g={g}
+        ferramenta={ferramenta}
+        quantas={visiveis.length}
+        naConta={Boolean(alto?.account) && (!alto?.status || alto.status.tone === 'ok')}
+      >
+        {baixarVarias && !vazia ? (
+          <Botao papel="outro" icone={Check} onClick={() => g.selecionar(new Set())}>
+            Selecionar
+          </Botao>
+        ) : null}
+        {arquivos}
+      </FechoDaGaleria>
+    ) : null
 
   if (vazia) {
     if (!jovem) {

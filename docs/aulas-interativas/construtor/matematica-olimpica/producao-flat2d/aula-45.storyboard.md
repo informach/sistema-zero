@@ -25,7 +25,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-45-ideia-1 · O gráfico certo e a conclusão
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `corredor-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `corredor-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,11 +37,12 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Agora, a conclusão.” | detalhe | O cartaz se escreve: “Dos 22 colegas da turma, 9 vêm de ônibus”; o 22 e o 9 acendem. | só a voz da Helena | gráfico | escrever a conclusão |
 | 7 | “Repare: a conclusão diz quem respondeu e o que os números mostram.” | detalhe | No cartaz, “22 colegas da turma” ganha um contorno, e “9 vêm de ônibus”, outro. | só a voz da Helena | gráfico | nomear as partes |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Contar as respostas”, “Achar o total”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Qual é o total de cada sabor?” | conjunto | Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “No Laboratório, a turma já respondeu.” | detalhe | Mostre uma resposta de treino no alto do Laboratório. Desça até o sabor correspondente e toque uma vez. Espere a barra crescer e a resposta seguinte aparecer. | só a voz da Helena | nomes dos sabores | mostrar como registrar um voto |
+| 10 | “Quantas pessoas responderam?” | conjunto | Corte para o início da pesquisa da atividade, com a primeira resposta no alto e as colunas de morango, uva, coco e manga zeradas. Nenhum sabor marcado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Eu faço um gráfico de linha para tudo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** as respostas do jogo espalhadas, com as quatro colunas ainda vazias e o cartão do plano ao lado.
+**Último quadro:** a primeira resposta no alto do Laboratório e as quatro colunas vazias, sem destacar a escolha.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `corredor-da-escola`, objetos `grafico-de-colunas`, `grafico-de-linha`, `girassol`, `cartaz-da-conclusao`, `cartao-do-plano`, `respostas-do-jogo`. O que falta desenhar está no [README](README.md).
 
@@ -66,5 +67,3 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 **Último quadro:** Dedé, Debinha e Helena com os braços para cima, e o caminho das quarenta e cinco aulas aceso atrás deles.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `patio-da-escola`, objetos `grafico-de-colunas`, `mapa-do-brasil`, `cartaz-da-conclusao`, `medalha-do-caminho`. O que falta desenhar está no [README](README.md).
-
-**Na passagem para o Faça você.** Mostre uma resposta de treino e os sabores no Laboratório. Toque na coluna correspondente e espere a contagem mudar antes da próxima resposta. A pesquisa já vem com as respostas da turma fictícia.

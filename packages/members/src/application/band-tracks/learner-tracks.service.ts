@@ -36,33 +36,21 @@ import { LearningIdentityUnavailableError } from '../../domain/learning/learning
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import { canonicalJson } from '../../domain/shared/stable-json'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
+import { type JourneyAccess, visibleJourney } from './archived-journey'
 
 /** Quem aprende, já conferido pela autoridade da sessão. */
 type TrackLearner =
   | { readonly kind: 'learner_profile'; readonly profileId: string }
   | { readonly kind: 'adult_account'; readonly accountId: string }
 
-import { nomeDoLaboratorio } from '@sistemazero/core/activity-library/activity-title'
-
-// Quando um mapa ganha laboratórios de prática, cada um tem as próprias estrelas.
-// Mantemos a contagem das paradas para não reabrir etapas nem alterar baús conquistados.
-function paradas<T extends { title: string }>(
-  items: readonly T[],
-  band: OpenableTrackItem['ageBand'],
-) {
-  if (band !== 'construtor' || !items.some((x) => nomeDoLaboratorio(x.title))) return items
-  const base = items.filter((x) => !nomeDoLaboratorio(x.title))
-  return base.length ? base : items
-}
 function libraryDone(item: OpenableTrackItem, activities: ReadonlySet<string>): boolean {
-  const list = paradas(item.library?.activities ?? [], item.ageBand)
+  const list = item.library?.activities ?? []
   return list.length > 0 && list.every((activity) => activities.has(activity.id))
 }
 
 function libraryView(
   library: NonNullable<OpenableTrackItem['library']>,
   activityDone: (activityId: string) => boolean,
-  band: OpenableTrackItem['ageBand'],
 ): LearnerTrackLibraryView {
   const activities = library.activities.map((activity) => ({
     id: activity.id,
@@ -70,12 +58,11 @@ function libraryView(
     revisionId: activity.revisionId,
     done: activityDone(activity.id),
   }))
-  const base = paradas(activities, band)
   return {
     libraryId: library.libraryId,
     activities,
-    done: base.filter((activity) => activity.done).length,
-    total: base.length,
+    done: activities.filter((activity) => activity.done).length,
+    total: activities.length,
   }
 }
 
@@ -201,6 +188,7 @@ export class LearnerTracksService {
     private readonly deps: {
       actors: CurrentLearningActorAuthority
       reader: LearnerTrackReader
+      journeyAccess?: JourneyAccess
       bands: Pick<LearnerBandService, 'profileView'>
     },
   ) {}
@@ -290,6 +278,7 @@ export class LearnerTracksService {
       session,
       () => source.assertCurrent(),
       trackId,
+      source,
     )
   }
 
@@ -303,6 +292,7 @@ export class LearnerTracksService {
     session: CourseSession,
     assertCurrent: () => void,
     trackId?: string,
+    source?: CurrentLearningActorContext,
   ): Promise<Reading> {
     const audience: BandTrackAudience = learner.kind === 'learner_profile' ? 'kids' : 'adult'
     const serves = (item: OpenableTrackItem) =>
@@ -311,13 +301,22 @@ export class LearnerTracksService {
       ...track,
       items: track.items.filter(serves),
     })
-    const [band, published, allAgesRaw] = await Promise.all([
+    const { reader, journeyAccess } = this.deps
+    const [band, published, allAgesRaw, archive] = await Promise.all([
       bandRead,
       bandRead.then(({ band }) => {
         assertCurrent()
         return this.deps.reader.published(audience, { band, ...(trackId ? { trackId } : {}) })
       }),
       trackId ? [] : this.deps.reader.allAgesCourses(audience),
+      source &&
+      journeyAccess &&
+      reader.archivedJourney &&
+      session.app === (audience === 'kids' ? 'kids' : 'familia')
+        ? reader
+            .archivedJourney(audience, trackId)
+            .then((tracks) => visibleJourney(source, journeyAccess, tracks))
+        : [],
     ])
     const sections = learnerTrackSections(band.band, published)
     const byId = new Map(published.map((track) => [track.id, onlyServed(track)]))
@@ -327,7 +326,10 @@ export class LearnerTracksService {
         return track && track.items.length > 0 ? [track] : []
       })
     const official = pick(sections.official)
-    const free = pick(sections.free)
+    const free = [
+      ...pick(sections.free),
+      ...archive.map(onlyServed).filter((track) => track.items.length > 0),
+    ]
     const review = pick(sections.review)
     // A trilha desafio: as seguintes das oficiais, na ordem delas, só as da faixa seguinte à da
     // pessoa (uma trilha seguinte fora dessa regra não entra).
@@ -380,7 +382,7 @@ export class LearnerTracksService {
         lessons: lessonsOf(item),
         activity: item.activity,
         ...(item.kind === 'library' && item.library
-          ? { library: libraryView(item.library, activityDone, item.ageBand) }
+          ? { library: libraryView(item.library, activityDone) }
           : {}),
       }
     }

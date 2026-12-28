@@ -160,7 +160,8 @@ test('escrever conta como uma ação só, e Desfazer tira a última', () => {
 })
 
 test('Conferir antes de começar diz por onde a missão começa', () => {
-  const { config } = rodadas()[0] as Rodada
+  // Sem passos, quem manda é a ordem dos programas da missão.
+  const config = { ...(rodadas()[0] as Rodada).config, steps: undefined }
   expect(faltaNoExplorador({ ...config, apps: ['Arquivos', 'Texto'] } as FaiscaGameConfig)).toBe(
     'Falta começar. Abra Arquivos.',
   )

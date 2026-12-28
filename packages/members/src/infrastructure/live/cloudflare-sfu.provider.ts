@@ -39,7 +39,8 @@ const RECONCILE_LEASE_MS = 60_000
 export class CloudflareSfuMediaProvider {
   readonly controlLeaseMs = 15_000
   /** One reconcile per occurrence at a time in this process; later requests coalesce. */
-  private readonly reconciling = new Map<string, { again: boolean; done: Promise<void> }>()
+  private readonly reconciling = new Map<string, { done: Promise<void>; next?: Promise<void> }>()
+  private readonly retryingCleanup = new Set<string>()
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>()
   private readonly holder = crypto.randomUUID()
 
@@ -86,7 +87,12 @@ export class CloudflareSfuMediaProvider {
           old.id !== connection.id &&
           old.status === 'retired'
         ) {
-          await this.cleanup(old.id)
+          // Wait for a previous device that may still be sending. Once its
+          // supervised lease has expired, retry teardown without spending
+          // the new device's lease inspecting historical SFU sessions.
+          const expired = Date.parse(old.leaseEndsAt) <= this.now()
+          const maySend = old.resources.some((track) => track.state !== 'closed') || old.pending
+          if ((!expired && maySend) || !this.retryRetiredCleanup(old)) await this.cleanup(old.id)
         }
       }
       const response = await this.bounded(this.sfu.createSession(attemptId), async (late) => {
@@ -430,22 +436,17 @@ export class CloudflareSfuMediaProvider {
   async reconcile(occurrenceId: string): Promise<void> {
     const running = this.reconciling.get(occurrenceId)
     if (running) {
-      running.again = true
-      return running.done
+      // A caller waits for the pass covering its change, never for unrelated
+      // heartbeats queued after that pass started. Keep one follow-up per room.
+      const next = () => this.reconcile(occurrenceId)
+      running.next ??= running.done.then(next, next)
+      return running.next
     }
-    const state = { again: true, done: Promise.resolve() }
-    this.reconciling.set(occurrenceId, state)
-    state.done = (async () => {
-      try {
-        while (state.again) {
-          state.again = false
-          await this.reconcileExclusive(occurrenceId)
-        }
-      } finally {
-        this.reconciling.delete(occurrenceId)
-      }
-    })()
-    return state.done
+    const done = this.reconcileExclusive(occurrenceId).finally(() => {
+      this.reconciling.delete(occurrenceId)
+    })
+    this.reconciling.set(occurrenceId, { done })
+    return done
   }
 
   private async reconcileExclusive(occurrenceId: string): Promise<void> {
@@ -462,19 +463,58 @@ export class CloudflareSfuMediaProvider {
     }
   }
 
+  /**
+   * The first revocation is awaited in retire(). Only retries of already
+   * retired connections run independently of the next user's heartbeat.
+   * A provider timeout keeps cleanupPending and never counts as a closure.
+   */
+  private retryRetiredCleanup(connection: LiveMediaConnection): boolean {
+    if (connection.status !== 'retired' || !connection.cleanupPending) return false
+    if (!this.retryingCleanup.has(connection.id)) {
+      this.retryingCleanup.add(connection.id)
+      void this.supervisor
+        .retire(connection)
+        .catch(() => undefined)
+        .then(() => this.cleanup(connection.id))
+        .catch(() => undefined)
+        .finally(() => {
+          // Historical attempts can remain uncertain even after a successful
+          // sweep. Do not issue two upstream requests per attempt on every
+          // heartbeat. Initial revocation, late allocations and live leases
+          // bypass this cooldown. Never mark an uncertain session closed.
+          const id = connection.id
+          if (Date.parse(connection.leaseEndsAt) <= this.now()) {
+            const retry = setTimeout(() => this.retryingCleanup.delete(id), 30_000)
+            retry.unref?.()
+          } else {
+            this.retryingCleanup.delete(id)
+          }
+        })
+    }
+    return true
+  }
+
   private async reconcileOnce(occurrenceId: string): Promise<void> {
     const active: LiveMediaConnection[] = []
+    const expired: string[] = []
     for (const connection of await this.registry.list(occurrenceId)) {
-      if (connection.status === 'closed') continue
+      if (connection.status === 'closed' || this.retryRetiredCleanup(connection)) continue
       if (
-        connection.status !== 'active' ||
+        // A second participant may arrive while createSession is still in flight.
+        // Check the same authorization and expiry without retiring a valid join.
+        connection.status === 'retired' ||
         Date.parse(connection.leaseEndsAt) <= this.now() ||
         Date.parse(connection.hardEndsAt) <= this.now()
       ) {
-        await this.retire(connection.id).catch(() => undefined)
+        expired.push(connection.id)
         continue
       }
       active.push(connection)
+    }
+    // Each device has its own SFU session. Bound concurrent teardown and
+    // still await every revocation before returning to the caller.
+    for (let offset = 0; offset < expired.length; offset += 4) {
+      await Promise.allSettled(expired.slice(offset, offset + 4).map((id) => this.retire(id)))
     }
     if (!active.length) return
     let results: LiveMediaAuthorizationResult[]

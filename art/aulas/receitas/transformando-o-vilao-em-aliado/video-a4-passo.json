@@ -1,0 +1,990 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "julio",
+      "x": 488,
+      "y": 60,
+      "escala": 2.21,
+      "de": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 488,
+          "y": 60,
+          "escala": 2.21,
+          "de": {
+            "fala": "Ih, pai! Você vai lavar a louça de longe?",
+            "offset": -0.17,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+            "offset": -0.14,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1382,
+      "y": 116,
+      "escala": 2.06,
+      "de": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 1382,
+          "y": 116,
+          "escala": 2.06,
+          "de": {
+            "fala": "Ih, pai! Você vai lavar a louça de longe?",
+            "offset": -0.17,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+            "offset": -0.14,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "de": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+            "offset": -0.14,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Quantas setas você daria pro robô chegar até a pia agora?",
+            "offset": 5.27,
+            "fim": true
+          }
+        }
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "conversa-cap8",
+      "arte": "aliado-conversa-cap8",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "bancada",
+      "arte": "aliado-bancada",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala-r",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "bancada-r",
+      "arte": "aliado-bancada",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "brinca-espuma",
+      "arte": "aliado-brinca-espuma",
+      "x": 1189,
+      "y": 721,
+      "escala": 0.79,
+      "de": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo",
+      "arte": "aliado-brinca-robo",
+      "x": 444,
+      "y": 723,
+      "escala": 0.75,
+      "de": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-espuma-r",
+      "arte": "aliado-brinca-espuma",
+      "x": 1189,
+      "y": 721,
+      "escala": 0.79,
+      "de": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo-r",
+      "arte": "aliado-brinca-robo",
+      "x": 444,
+      "y": 723,
+      "escala": 0.75,
+      "de": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "a-pia",
+      "arte": "aliado-a-pia",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pra sorte do Júlio, por enquanto ele só precisa chegar até a pia de brinquedo. Olha o tabuleiro que a Debinha montou. Tem quatro casas. Esse robozinho aqui é o Júlio. Ele começa na primeira casa. A pia tá na quarta.",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "toalha",
+      "arte": "aliado-toalha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "piso-1",
+      "arte": "aliado-piso-1",
+      "x": 153,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-2",
+      "arte": "aliado-piso-2",
+      "x": 481,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-3",
+      "arte": "aliado-piso-3",
+      "x": 809,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-4",
+      "arte": "aliado-piso-4",
+      "x": 1137,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "robot-pia",
+      "arte": "aliado-robot-pia",
+      "x": 723,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Nessa brincadeira, cada seta manda o robô andar uma casa pra direita. A Debinha deu duas setas pro pai.",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-pia",
+      "arte": "aliado-brinca-pia",
+      "x": 1148,
+      "y": 290,
+      "escala": 0.96,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 164,
+      "y": 292,
+      "escala": 0.94,
+      "de": {
+        "fala": "Olha o tabuleiro",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+            "offset": 5.67,
+            "fim": false
+          },
+          "x": 492,
+          "y": 292,
+          "duracao": 0.71,
+          "arco": 99
+        },
+        {
+          "em": {
+            "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+            "offset": 7.88,
+            "fim": false
+          },
+          "x": 820,
+          "y": 292,
+          "duracao": 0.66,
+          "arco": 99
+        }
+      ]
+    },
+    {
+      "id": "anda-um",
+      "arte": "aliado-anda-um",
+      "x": 503,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Nessa brincadeira, cada seta manda o robô andar uma casa pra direita. A Debinha deu duas setas pro pai.",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Onde o robô vai parar com essas duas setas?",
+        "offset": -0.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "onde-para",
+      "arte": "aliado-onde-para",
+      "x": 514,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Onde o robô vai parar com essas duas setas?",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 0.35,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "anda-um-r",
+      "arte": "aliado-anda-um",
+      "x": 503,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 0.35,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 9.92,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "robot-faltou",
+      "arte": "aliado-robot-faltou",
+      "x": 574,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 9.92,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir",
+      "arte": "aliado-seta-dir",
+      "x": 756,
+      "y": 737,
+      "escala": 1,
+      "de": {
+        "fala": "Nessa brincadeira, cada seta manda o robô andar uma casa pra direita. A Debinha deu duas setas pro pai.",
+        "offset": 4.84,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 5.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 756,
+      "y": 737,
+      "escala": 1,
+      "de": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 5.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 6.52,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita",
+      "arte": "aliado-seta-dir-feita",
+      "x": 756,
+      "y": 737,
+      "escala": 1,
+      "de": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 6.52,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-r",
+      "arte": "aliado-seta-dir",
+      "x": 980,
+      "y": 737,
+      "escala": 1,
+      "de": {
+        "fala": "Nessa brincadeira, cada seta manda o robô andar uma casa pra direita. A Debinha deu duas setas pro pai.",
+        "offset": 5.46,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 7.43,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-acesa-r",
+      "arte": "aliado-seta-dir-acesa",
+      "x": 980,
+      "y": 737,
+      "escala": 1,
+      "de": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 7.43,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 8.8,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seta-dir-feita-r",
+      "arte": "aliado-seta-dir-feita",
+      "x": 980,
+      "y": 737,
+      "escala": 1,
+      "de": {
+        "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+        "offset": 8.8,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "toalha-r",
+      "arte": "aliado-toalha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "piso-1-r",
+      "arte": "aliado-piso-1",
+      "x": 153,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-2-r",
+      "arte": "aliado-piso-2",
+      "x": 481,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-3-r",
+      "arte": "aliado-piso-3",
+      "x": 809,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-4-r",
+      "arte": "aliado-piso-4",
+      "x": 1137,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "piso-5",
+      "arte": "aliado-piso-5",
+      "x": 1465,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": 3.63,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "brinca-robo-r-r-r",
+      "arte": "aliado-brinca-robo",
+      "x": 820,
+      "y": 292,
+      "escala": 0.94,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+            "offset": 0.66,
+            "fim": false
+          },
+          "x": 164,
+          "y": 292,
+          "duracao": 0.96,
+          "arco": 101
+        }
+      ]
+    },
+    {
+      "id": "brinca-pia-r",
+      "arte": "aliado-brinca-pia",
+      "x": 1148,
+      "y": 290,
+      "escala": 0.96,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+            "offset": 5.14,
+            "fim": false
+          },
+          "x": 1476,
+          "y": 290,
+          "duracao": 0.89,
+          "arco": 103
+        }
+      ]
+    },
+    {
+      "id": "robot-pia-r",
+      "arte": "aliado-robot-pia",
+      "x": 723,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quantas setas você daria pro robô chegar até a pia agora?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "quantas-setas",
+      "arte": "aliado-quantas-setas",
+      "x": 403,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "Quantas setas você daria pro robô chegar até a pia agora?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Agora eu sou o robô. Qual é a minha missão?",
+        "offset": 0.08,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.83
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Vai lavar a louça, pai!",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.39
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Vai lavar a louça, pai!",
+        "offset": 0.47,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 0.98
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": 0.26,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2.43
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Ih, pai! Você vai lavar a louça de longe?",
+        "offset": 1.33,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "em": "Pra sorte",
+      "pose": "cara-feliz",
+      "segundos": 2.21
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O robô da cozinha",
+      "ilustracao": "conversa-cap8"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "julio",
+      "fala": "Agora eu sou o robô. Qual é a minha missão?",
+      "tomada": "aliado-blocos-fala-29-3729d162255c"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Vai lavar a louça, pai!",
+      "tomada": "aliado-blocos-fala-30-b315f1128f9d"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Ih, pai! Você vai lavar a louça de longe?",
+      "tomada": "aliado-blocos-fala-35-cea734388b83"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+          "offset": 6.36,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.098
+      },
+      {
+        "em": {
+          "fala": "Na terceira. Olha só. Ele já começa na casa um. A primeira seta leva ele pra casa dois. A segunda, pra casa três. Ih, faltou um passo pra chegar até a pia!",
+          "offset": 8.64,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.098
+      },
+      {
+        "em": {
+          "fala": "Vamos voltar o robô pra primeira casa. Agora eu vou colocar mais uma casa e levar a pia lá pro fim.",
+          "offset": 4.09,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.1
+      }
+    ]
+  }
+}

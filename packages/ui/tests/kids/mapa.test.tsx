@@ -40,6 +40,12 @@ const DAS_OUTRAS = [
   [4, 4, 4, 4, 4, 4, 4, 4],
   [7, 7, 7, 7, 7],
 ]
+/** Os mapas da Faísca com a ilha do computador: Matemática, Educação financeira e Computação. */
+const COM_O_COMPUTADOR = [
+  ['matematica', [4, 4, 4, 1, 3]],
+  ['financas', [2, 2, 2, 2, 3, 1]],
+  ['computacao', [2, 2, 2, 3]],
+] as const
 const mapasDe = (banda: AgeBand) => (banda === 'faisca' ? [DA_FAISCA] : DAS_OUTRAS)
 const FINAL: FimDoMapa = { tipo: 'final', nome: 'Simulado final' }
 
@@ -75,6 +81,36 @@ describe('montarMapa', () => {
         }
   })
 
+  test('na Faísca, a ilha do computador entra sem cobrir nada, com o caminho na ordem', () => {
+    for (const [materia, grupos] of COM_O_COMPUTADOR)
+      for (const largura of LARGURAS)
+        for (const cena of materia === 'computacao'
+          ? ['<svg viewBox="0 0 1200 600"></svg>']
+          : [undefined]) {
+          const lugares = lugaresDe(grupos)
+          const mapa = montarMapa({ banda: 'faisca', materia, largura, lugares, cena, agora: 1 })
+          const caso = `${materia} em ${largura}`
+          const bola = mapa.medida?.parada ?? 44
+          const meios = mapa.paradas.map((p) => [p.x + p.largura / 2, p.y + bola / 2] as const)
+          expect({ caso, n: mapa.paradas.map((p) => p.parada.numero) }).toEqual({
+            caso,
+            n: lugares.flatMap((l) => l.paradas.map((p) => p.numero)),
+          })
+          const fora = meios.filter(
+            ([x, y]) =>
+              x < bola / 2 || x > largura - bola / 2 || y < bola / 2 || y + bola > mapa.altura,
+          )
+          expect({ caso, fora }).toEqual({ caso, fora: [] })
+          // Do meio de uma bola ao da outra cabem a bola, as estrelas e o nome.
+          const juntas = meios.flatMap(([x, y], i) =>
+            meios
+              .slice(i + 1)
+              .filter(([u, v]) => Math.abs(u - x) < bola * 1.4 && Math.abs(v - y) < bola * 1.4),
+          )
+          expect({ caso, juntas }).toEqual({ caso, juntas: [] })
+        }
+  })
+
   test('só uma parada é a de agora, e o Zappy espera ao lado dela, dentro da tela', () => {
     for (const banda of AGE_BANDS)
       for (const largura of LARGURAS) {
@@ -90,6 +126,27 @@ describe('montarMapa', () => {
         expect(zappy).not.toBeNull()
         expect((zappy?.x ?? -1) >= 0 && (zappy?.x ?? 0) + (zappy?.lado ?? 0) <= largura).toBe(true)
       }
+  })
+
+  test('a prova final cabe nas duas bordas da biblioteca com uma ilha por parada', () => {
+    for (const largura of [...LARGURAS, 412]) {
+      for (const quantidade of [7, 9, 11, 13]) {
+        const lugares = lugaresDe(Array(quantidade).fill(1)).map((l) => ({ ...l, nome: '' }))
+        const { fim } = montarMapa({
+          banda: 'arquiteto',
+          materia: 'computacao',
+          largura,
+          lugares,
+          agora: 'fim',
+          fim: FINAL,
+        })
+        expect(fim).not.toBeNull()
+        if (!fim) continue
+        expect(fim.largura).toBeGreaterThanOrEqual(100)
+        expect(fim.x - fim.largura / 2).toBeGreaterThanOrEqual(4)
+        expect(fim.x + fim.largura / 2).toBeLessThanOrEqual(largura - 4)
+      }
+    }
   })
 
   test('o personagem ao lado da prova final respeita a borda do celular', () => {

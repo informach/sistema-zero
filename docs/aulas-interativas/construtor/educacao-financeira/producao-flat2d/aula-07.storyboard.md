@@ -1,6 +1,6 @@
 # Aula 7 · Notícias da economia
 
-**Objetivo observável:** Separar um preço em reais de uma taxa em por cento ao ano, reconhecer o Copom e explicar o que o PIB conta e o que ele não mostra. · **BNCC:** EF05MA06, EF35LP03, EF05MA24 · **Faça você:** Como no vídeo: organizar a notícia com a meta anterior, a nova e a variação em pontos percentuais e dizer se a padaria é obrigada a mudar o preço. Agora outro caso: montar a produção final da cidade sem contar duas vezes e dizer que dado falta para saber quem ganhou mais.
+**Objetivo observável:** Separar um preço em reais de uma taxa em por cento ao ano, reconhecer o Copom e explicar o que o PIB conta e o que ele não mostra. · **BNCC:** EF05MA06, EF35LP03, EF05MA24 · **Faça você:** Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu? Depois, escolha o que entra na produção da cidade neste ano.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -43,11 +43,11 @@ Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 7 | “um número chamado PIB” | comparação | Uma caixa com o rótulo PIB recebe a barra do pão e o conserto. | sem gesto novo | rua | nomear |
 | 8 | “este ano a cidade produziu mais” | comparação | A caixa do PIB fica maior que a do ano passado. | Helena `pensar` | caixa do ano passado | comparar anos |
 | 9 | “dá para saber se cada família da cidade passou a ganhar mais?” | comparação | Casinhas com pontos de interrogação ao lado da caixa, sem divisão desenhada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
-| 10 | “Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu?” | conjunto | Alterne entre as duas edições do Jornal. Mantenha a taxa e o número da edição juntos no enquadramento. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 11 | “Depois, escolha o que entra na produção da cidade neste ano.” | conjunto | Ao lado, mostrar padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 10 | “Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu?” | conjunto | Alterne entre as duas edições do Jornal. Mantenha a taxa e o rótulo Ontem ou Hoje no mesmo enquadramento. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 11 | “Depois, escolha o que entra na produção da cidade neste ano.” | conjunto | Ao lado, mostrar a padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os dois casos na ordem da atividade. Primeiro, recorte do jornal com os três lugares vazios. Depois, padaria, oficina e bicicleta usada. O primeiro fica em destaque, sem solução.
+**Último quadro:** Primeira tarefa em foco, sem resposta selecionada.
 
 **Acervo usado:** elenco `helena`; cenário `rua-manha`; objetos `pao`, `barra-pao`, `saco-farinha`, `barra-farinha`, `bicicleta`, `caixa-pib`, `casas-interrogacao`, `figurante-padeiro`, `figurante-mecanico`, `figurantes-familias`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

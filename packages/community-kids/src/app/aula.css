@@ -612,23 +612,38 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 
-/* As alças da aula seguem a faixa do conteúdo. Em outras telas o menu mantém a alça comum. */
-.kids-shell-row:has(> [aria-controls="kids-lesson-outline"]) {
+.kids-shell-row:has(.kz-galeria[data-band="faisca"]) {
+  --montar-alca-topo: calc(100dvh - 4.875rem - env(safe-area-inset-bottom));
+}
+
+/* A aula, o personagem e o quarto usam a mesma alça por faixa. */
+.kids-shell-row:has(
+  > [aria-controls="kids-lesson-outline"],
+  .kz-montar,
+  .kz-galeria[data-band="faisca"]
+) {
   --aula-alca-altura: 3.5rem;
   --aula-alca-raio: 1rem;
   --aula-alca-menu: 1.875rem;
   --aula-alca-lista: 2rem;
   --aula-alca-icone: 1.25rem;
 }
-.kids-shell-row:has([data-band="faisca"] .kz-aula-alto) {
+.kids-shell-row:has([data-band="faisca"] .kz-aula-alto),
+[data-band="faisca"] .kids-shell-row:has(.kz-montar),
+.kids-shell-row:has(.kz-galeria[data-band="faisca"]) {
   --aula-alca-altura: 3.75rem;
   --aula-alca-raio: 1.125rem;
   --aula-alca-menu: 2.125rem;
   --aula-alca-lista: 2.125rem;
   --aula-alca-icone: 1.375rem;
 }
-.kids-shell-row:has(> [aria-controls="kids-lesson-outline"]) > [data-side] {
-  top: 7.375rem;
+.kids-shell-row:has(
+    > [aria-controls="kids-lesson-outline"],
+    .kz-montar,
+    .kz-galeria[data-band="faisca"]
+  )
+  > [data-side] {
+  top: var(--montar-alca-topo, 7.375rem);
   height: var(--aula-alca-altura);
   border: 0;
   /* O desenho estreito não diminui a área de toque. */
@@ -666,6 +681,10 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     outline: 3px solid var(--sz-action);
     outline-offset: 2px;
   }
+}
+
+[data-band]:not([data-band="faisca"]) .kids-shell-row:has(.kz-montar) {
+  --montar-alca-topo: 8rem;
 }
 
 /* ── A lista de aulas ──

@@ -396,6 +396,16 @@ describe('nav — papel Professor (Lote 16)', () => {
     const { canAccessSection, homeForRole, teachingMayOpen } = await import(
       '../src/components/admin/nav'
     )
+    const room = '/admin/professor/ao-vivo/11111111-1111-4111-8111-111111111111'
+    expect(canAccessSection('professor', room)).toBe(true)
+    for (const path of [
+      '/admin/professor/ao-vivo',
+      '/admin/professor/ao-vivo/invalido',
+      `${room}/editar`,
+      '/admin/professor/entregas',
+      '/admin/professor/recados',
+    ])
+      expect(canAccessSection('professor', path)).toBe(false)
     expect(homeForRole('professor')).toBe('/admin/hoje')
     for (const path of [
       '/admin/hoje',

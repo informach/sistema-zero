@@ -28,6 +28,7 @@ import {
   History,
   ListChecks,
   Monitor,
+  PackageOpen,
   PenLine,
   Play,
   RotateCcw,
@@ -491,7 +492,11 @@ function Pastas(tela: Tela) {
                   )
                 ) : (
                   <LugarVazio cheio>
-                    {pasta ? 'Esta pasta está vazia.' : `${nomeDoLugar(s, lugar)} está vazio.`}
+                    {pasta
+                      ? 'Esta pasta está vazia.'
+                      : lugar === 'pc'
+                        ? 'Este PC está vazio.'
+                        : `A ${nomeDoLugar(s, lugar)} está vazia.`}
                   </LugarVazio>
                 )}
                 {faixa === 'inventor' && um ? (
@@ -865,9 +870,21 @@ function CaixaDeDesenhos(tela: Tela) {
         tela={tela}
         titulo={caixa.name}
         comandos={
-          <Comando icone={ArrowLeft} onClick={() => entrar('')}>
-            Fechar a caixa
-          </Comando>
+          <>
+            <Comando icone={ArrowLeft} onClick={() => entrar('')}>
+              Fechar a caixa
+            </Comando>
+            {visto ? (
+              <Comando
+                icone={PackageOpen}
+                onClick={() => {
+                  if (act('mover:pc', visto.id, `${visto.name} voltou para a mesa.`)) entrar('')
+                }}
+              >
+                Tirar da caixa
+              </Comando>
+            ) : null}
+          </>
         }
       >
         {guardados.length ? (

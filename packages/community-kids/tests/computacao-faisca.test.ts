@@ -715,14 +715,12 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
     get: async () => view,
   }
   const session = await conectar(ids.library, [item], ctrl.signal, api, async (url, init) => {
-    if (String(url).includes('/acesso/'))
-      return Response.json({
-        title: 'Computação',
-        description: '',
-        libraryId: ids.library,
-        libraryLicenseId: ids.license,
-      })
+    expect(String(url)).not.toContain('/acesso/')
     if (init?.method !== 'POST') return Response.json([])
+    expect(JSON.parse(String(init.body)).origin).toEqual({
+      kind: 'current_library',
+      libraryId: ids.library,
+    })
     starts.push(String(init.body))
     if (starts.length === 1)
       return Response.json({ error: { code: 'ACTIVITY_UNAVAILABLE' } }, { status: 503 })

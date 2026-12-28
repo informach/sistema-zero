@@ -45,13 +45,37 @@ function app() {
     live,
     clock,
   )
+  const publishedReads: string[] = []
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const response = buildErrorResponse({ code, error, logger: silentLogger })
       set.status = response.status
       return response.body
     })
-    .use(liveRoutes({ live, internalToken: 'private-test-token', requireAdminEnabled: true }))
+    .use(
+      liveRoutes({
+        live,
+        internalToken: 'private-test-token',
+        requireAdminEnabled: true,
+        publishedLessons: {
+          readPublished: async (id) => {
+            publishedReads.push(id)
+            return {
+              revision: '1',
+              document: {
+                title: 'Publicada',
+                slug: 'aula',
+                estimatedMinutes: null,
+                blocks: [],
+                sections: [],
+                attachments: [],
+                plannedVideos: [],
+              },
+            }
+          },
+        },
+      }),
+    )
     .use(
       liveWorkspaceRoutes({
         workspace,
@@ -72,7 +96,17 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { live, send, courses, course, repository, sessions, guardians, lesson: lessons[0]! }
+  return {
+    publishedReads,
+    live,
+    send,
+    courses,
+    course,
+    repository,
+    sessions,
+    guardians,
+    lesson: lessons[0]!,
+  }
 }
 const cohortBody = {
   title: 'Turma',
@@ -101,6 +135,29 @@ async function openCohort(f: ReturnType<typeof app>) {
 }
 
 describe('HTTP das oficinas', () => {
+  test('prévia publicada só para o professor da turma e sem aceitar um id de aula avulso', async () => {
+    const f = app()
+    const { session, child } = await openCohort(f)
+    const path = `/members/live/sessions/${session.id}/published-lesson`
+    const teacher = { ...admin, 'x-auth-user-role': 'professor' }
+    for (const user of [
+      child,
+      { ...teacher, 'x-auth-user-id': randomUUID() },
+      { ...teacher, 'x-auth-impersonator-id': randomUUID() },
+    ]) {
+      expect([403, 404]).toContain((await f.send(path, user)).status)
+    }
+    expect(f.publishedReads).toEqual([])
+    const result = await f.send(`${path}?lessonId=${randomUUID()}`, teacher)
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toContain('no-store')
+    expect(await result.json()).toMatchObject({
+      lessonId: f.lesson.id,
+      document: { title: 'Publicada' },
+    })
+    expect(f.publishedReads).toEqual([f.lesson.id])
+  })
+
   test('a turma é de um curso ao vivo: uma data por aula publicada, só admin cria', async () => {
     const f = app()
     const path = `/members/admin/live/courses/${f.course.id}/cohorts`

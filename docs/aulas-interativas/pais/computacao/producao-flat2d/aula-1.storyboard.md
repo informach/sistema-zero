@@ -1,5 +1,7 @@
 # Aula 1 · Uma cópia para o caminho
 
+Na primeira fala da Helena no trecho exclusivo dos pais, depois dos dois vídeos compartilhados, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.
+
 **Parte 1, entender a ideia:** os dois vídeos da Computação do Realizador, sem nenhuma mudança (`computacao-realizador-a01-p01` e `computacao-realizador-a01-p02`, [storyboard](../../../realizador/computacao/producao-flat2d/aula-1.storyboard.md)), a leitura e o Faça você da Oficina do Bairro.
 
 **Parte 2, em família:** o clipe com a Debinha (crianças de 5 a 10 anos), o clipe com o Dedé (de 11 a 17), o texto Em família, a situação para discutir e a proposta sem tela.

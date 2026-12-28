@@ -1,6 +1,6 @@
 # Aula 8 · Onde ficou o arquivo?
 
-Objetivo observável: Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada. · BNCC: EF05CO06 · EF04CO06 · Faça você: Preparar o mapa de hoje para abrir sem rede; depois, corrigir o título no arquivo certo e entregar uma imagem.
+Objetivo observável: Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada. · BNCC: EF05CO06 · EF04CO06 · Faça você: Copie o mapa da Nuvem para Este PC e teste a cópia sem internet. Depois, desenhe uma seta para a placa da trilha. Salve o projeto e exporte a imagem.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -25,7 +25,7 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 
 **Voz da Debinha:** “Ah, não, parou bem no refrão!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena mostra o arquivo guardado antes da viagem. Na serra, a cópia toca com o sinal de rede apagado.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `van-da-expedicao`; objetos `van-da-expedicao`, `icone-de-sinal`, `celular-da-musica`, `notas-musicais`, `servidor-remoto`, `gaveta-do-celular`, `endereco-e-casa`, `musica-nova`.
 
@@ -44,10 +44,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 7 | “quem é a receita e quem é o bolo? Aponte.” | comparação | O projeto em folhas e a imagem única lado a lado, à frente do bolo e da receita; nada se liga. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | relacionar |
 | 8 | “o projeto é a receita, e a imagem é o bolo.” | comparação | Uma linha liga o projeto à receita, e outra liga a imagem ao bolo. | Helena `apresentar` | resto | confirmar o aquecimento |
 | 9 | “por que vale guardar os dois arquivos,” | comparação | Os dois arquivos lado a lado, parados, como dois ícones. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Abra Arquivos. Em um exemplo com outro mapa, mostre a cópia em Este PC e a abertura depois de desligar a rede em Ajustes. Passe a Desenho e destaque Salvar e Exportar imagem junto à grade. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Em Arquivos, mostre a Nuvem e Este PC. Com outro mapa, copie, cole, desligue a rede em Ajustes e espere a cópia abrir. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 11 | “Desenhe a seta da placa, salve o projeto e exporte a imagem.” | detalhe | Em Desenho, enquadre a grade e o campo do nome. Destaque Salvar o projeto e depois Exportar imagem. Espere aparecerem os dois arquivos. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Zappy:** “É só apagar a data da imagem com a borracha!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `convite-do-sapo`, `projeto-em-camadas`, `imagem-exportada`, `borracha`, `bolo-e-receita`, `tablet-e-servidor`, `cartaz-da-trilha`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `convite-do-sapo`, `projeto-em-camadas`, `imagem-exportada`, `borracha`, `bolo-e-receita`, `tablet-e-servidor`, `cartaz-da-trilha`, `computador-da-missao`.

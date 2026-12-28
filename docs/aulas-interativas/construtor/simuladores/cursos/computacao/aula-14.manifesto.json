@@ -10,14 +10,14 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Antes de publicar\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02\n\nDemonstração dentro da plataforma. Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo. A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Antes de publicar\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02\n\nDemonstração dentro da plataforma. Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito. Só vai ao boletim o que tem autorização. Repetição e ensaio não contam. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -74,37 +74,49 @@
             {
               "key": "outro-caso",
               "title": "A edição de hoje",
-              "rever": "A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4.",
+              "rever": "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.",
+                "prompt": "Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.",
                 "hints": [
-                  "A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4."
+                  "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam."
                 ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-14-2",
                   "band": "construtor",
                   "title": "A edição de hoje",
-                  "goal": "Em Mensagens, envie à equipe o desenho autorizado com um recado. Confira a contagem e dê o crédito abaixo.",
-                  "help": "A turma permitiu usar o desenho. A fotografia não tem autorização. Só valem os registros 1 e 4.",
-                  "apps": ["Arquivos", "Mensagens"],
+                  "goal": "Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.",
+                  "help": "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam.",
+                  "apps": ["Arquivos", "Texto", "Mensagens"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
                   "files": [
                     {
-                      "id": "foto",
-                      "name": "Foto sem permissão",
-                      "body": "foto privada",
+                      "id": "arte",
+                      "name": "Desenho da turma",
+                      "body": "",
                       "folder": "pc",
-                      "kind": "texto"
+                      "kind": "imagem",
+                      "art": "passaro",
+                      "note": "pode usar"
                     },
                     {
-                      "id": "arte",
-                      "name": "Desenho autorizado",
-                      "body": "arte da turma",
+                      "id": "foto",
+                      "name": "Foto da família",
+                      "body": "",
+                      "folder": "pc",
+                      "kind": "imagem",
+                      "art": "casa",
+                      "note": "sem autorização"
+                    },
+                    {
+                      "id": "registros",
+                      "name": "Registros",
+                      "body": "1. Garça no lago.\n2. Garça no lago (repetida).\n3. Ensaio com o boneco.\n4. Quati na trilha.",
                       "folder": "pc",
                       "kind": "texto"
                     }
@@ -112,45 +124,111 @@
                   "pages": [],
                   "fields": [
                     {
-                      "id": "p0",
-                      "label": "Manchete",
-                      "choices": ["4 observações", "2 observações"]
+                      "id": "fim",
+                      "label": "Que manchete vai no boletim?",
+                      "choices": [
+                        "4 observações na reserva",
+                        "3 observações na reserva",
+                        "2 observações na reserva"
+                      ]
                     },
                     {
                       "id": "p1",
-                      "label": "Crédito",
-                      "choices": ["Arte da turma", "Sem crédito"]
+                      "label": "Que crédito vai embaixo da imagem?",
+                      "choices": ["Arte da turma", "Sem crédito", "Arte do Zappy"]
                     }
                   ],
-                  "id": "ct-0-14-2"
+                  "steps": [
+                    {
+                      "title": "Ler os registros",
+                      "app": "Arquivos",
+                      "say": "Abra Registros e descubra quais observações valem.",
+                      "tip": "Procure a que está repetida e a que foi só um ensaio.",
+                      "done": [
+                        {
+                          "key": "abriu:registros"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Enviar a imagem",
+                      "app": "Mensagens",
+                      "say": "Em Mensagens, anexe a imagem autorizada e mande um recado à equipe.",
+                      "tip": "Em Arquivos, embaixo do nome, está escrito se pode usar.",
+                      "done": [
+                        {
+                          "key": "enviadoDe"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Falta fechar o boletim: escolha a manchete e o crédito, um de cada vez.",
+                      "tip": "A manchete leva o número de observações que valem.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "mail": {
+                    "to": "Equipe do boletim"
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-14-2",
                   "rules": [
                     {
-                      "key": "remessa",
-                      "accept": ["arte da turma"],
-                      "hint": "Veja qual imagem tem autorização antes de enviar."
+                      "key": "abriu:registros",
+                      "accept": ["sim"],
+                      "hint": "Falta abrir Registros para contar as observações."
                     },
                     {
-                      "key": "campo:p0",
-                      "accept": ["2 observações"],
-                      "hint": "Exclua o ensaio e a repetição."
+                      "key": "enviadoDe",
+                      "accept": ["arte"],
+                      "hint": "Falta enviar a imagem que a turma autorizou.",
+                      "when": [
+                        {
+                          "is": "foto",
+                          "say": "A foto da família não tem autorização. Troque o anexo e envie de novo."
+                        },
+                        {
+                          "is": "registros",
+                          "say": "Os registros são da equipe. O boletim precisa de uma imagem."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["2 observações na reserva"],
+                      "hint": "Tire o ensaio e a repetição.",
+                      "when": [
+                        {
+                          "is": "4 observações na reserva",
+                          "say": "Um registro é repetido e outro foi um ensaio. Eles não contam."
+                        },
+                        {
+                          "is": "3 observações na reserva",
+                          "say": "Ainda ficou um que não vale. Abra Registros e confira."
+                        }
+                      ]
                     },
                     {
                       "key": "campo:p1",
                       "accept": ["Arte da turma"],
-                      "hint": "Indique quem fez o desenho."
+                      "hint": "Crédito é o nome de quem fez."
                     }
                   ],
                   "example": [
+                    ["abrir", "registros"],
                     ["anexo", "arte"],
-                    ["enviar", "Segue a arte da turma."],
-                    ["campo:p0", "2 observações"],
+                    ["enviar", "Segue o desenho da turma."],
+                    ["campo:fim", "2 observações na reserva"],
                     ["campo:p1", "Arte da turma"]
                   ],
-                  "explanation": "O boletim traz duas observações verdadeiras e o crédito da turma.",
-                  "id": "ct-0-14-2"
+                  "explanation": "O boletim saiu com duas observações verdadeiras, uma imagem autorizada e o nome de quem fez."
                 }
               }
             }

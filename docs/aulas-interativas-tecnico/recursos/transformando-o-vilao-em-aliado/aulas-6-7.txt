@@ -1,0 +1,82 @@
+# Uma ideia que é dele|Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.|Ateliê de ideias|Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
+## Um assunto, três vontades|Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta.|sala|desenho
+>Situação|tela|Dinossauro de novo?|dino|Debinha
+e@m “Helena, meu filho só assiste. Ele nunca chega dizendo que quer criar alguma coisa.” Pode ser que ele já invente um monte de coisa longe da tela. Olha o que a Debinha fez com o dinossauro dela.|Debinha na mesa com papel e lápis. A tela ainda não entrou. Mostrar primeiro o desenho com asas, sem revelar para que servem.
+b@p Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.|Debinha mostra o desenho dela. Contorno irregular, seis manchas nas asas.
+j@p E com essa asa aí ele consegue voar?|Júlio olha o desenho na altura da filha.
+b@p Não. Ele abre pra assustar os grandões!|Ela abre os braços.
+w@m Uma outra criança talvez quisesse construir uma caverna pro boneco caber. Outra ia adorar gravar uma explicação sobre os dentes de um tiranossauro.|Mostrar cada possibilidade em separado, sem trocar o desenho original.
+?5@m Quando seu filho se interessa muito por um assunto, o que ele gosta de fazer com aquilo?|Voltar a Helena. Não exibir lista de respostas.
+>Resposta|faixa|Olhe o que ele faz|desenho|Helena
+i@m Se ela desenha no papel, você pode oferecer uma foto do desenho pra ela testar outra cor na tela, sem perder o original. Se gosta de montar coisas, pode girar um modelo digital pra ver o outro lado. E se adora explicar, que tal gravar a própria voz, só pra família?|Manter as asas originais no papel e colorir só a cópia digital. Trocar os exemplos em sequência, um por vez.
+w@m Agora, se a Debinha tá feliz pintando no papel, deixa pintar. Se bater a dúvida, aí sim eu posso oferecer. “Quer ver como fica com a asa azul antes de mexer nesse aqui?” E ela pode escolher ficar com a cor que já tinha.|Dois desenhos com o mesmo contorno e cores distintas. A menina decide se quer testar. Não exigir passagem para o digital.
+p@m No Ateliê de ideias, comece pelo assunto que ele adora. Depois, escolha uma coisa que ele já gosta de fazer. Se não souber, observe na próxima brincadeira. Na página dez tem sugestões pra experimentar até com papel e lápis.|Apoio 10. Mostrar uma das combinações, sem exigir conta.
+## Um recado que dá pra testar|Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza.|sala|mapa
+>Situação|tela|Cadê a entrada?|mapa|Dedé
+j@p Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!|Júlio segura o celular. Usar mapa fictício de dois portões, sem endereços.
+d@p Deixa eu ver, pai. Ah, você nem falou qual é o portão.|Dedé vê o desenho simplificado sem localização ou endereço.
+j@p É o azul. Dá pra entender isso aí?|Mostrar os dois portões sem seta.
+i@c O portão certo é o azul, do lado da árvore. O Dedé abriu no celular uma cópia do mapa do pai. Aqui, ó. Os dois portões aparecem. Quem nunca veio aqui vai saber por onde entrar?|Portão laranja à esquerda, azul à direita perto da árvore. Não desenhar seta antes da resposta.
+?5@c Se você pudesse acrescentar uma coisa nesse desenho, o que colocaria?|Nenhum portão selecionado.
+>Resposta|faixa|Testar com outra pessoa|mapa|Dedé
+d@p Vou pôr uma seta aqui. Ô, Debinha, por onde você entrava?|Dedé desenha uma seta entre os dois portões. Sem indicar a cor à irmã.
+b@p É o laranja?|Debinha aponta para o portão laranja à esquerda. A seta permanece no meio.
+d@p Ih, ficou no meio. Peraí, vou puxar mais pra cá.|Ele move a ponta sobre o portão azul. A irmã acompanha.
+b@p Ah, o do lado da árvore!|Árvore junto ao azul desde o início. Ela indica o azul.
+w@m O Dedé sabia qual era o portão. Pra ele, a seta tava ótima. Mas, quando a irmã apontou pro outro lado, ele conseguiu enxergar o mapa com os olhos dela.|Mostrar a primeira posição ambígua e depois a corrigida.
+i@m Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende fazendo algo que outra pessoa também pode experimentar. Aqui, a ideia do Dedé virou um desenho. E foi olhando a irmã usar o desenho que ele descobriu o que precisava mudar.|Crédito discreto. Seymour Papert e Idit Harel, 1991. Manter o mapa. Não exibir retratos, marcas ou citação literal.
+p@m Experimenta isso no Ateliê de ideias, na parte do mapa. Coloque a seta e, se tiver alguém por perto, passe o aparelho pra pessoa. Resista à vontade de explicar. Veja qual portão ela escolhe. Se estiver sozinho, dá pra testar também.|Exibir o botão para passar o aparelho e a opção de ensaiar sem outra pessoa. A tela do convidado omite destino e resposta.
+>Aplicação|faixa|E na escola?|livro|Helena
+c@m Se seu filho escreveu uma instrução pra um trabalho, experimente fazer o que você entendeu. Se achou que era pra recortar quando era pra dobrar, conte isso pra ele. Deixe que ele escolha qual palavra ou desenho quer mudar. Na página doze tem exemplos com texto, conta e pesquisa.|Apoio 12. Um papel inteiro e uma dobra, sem tesoura em movimento.
+## Um truque com o celular|Planejar uma sequência curta, rever o resultado e manter a experiência privada.|sala|celular
+>Situação|tela|O gato desapareceu|gato|Dedé
+w@m Lembra daquele vídeo do gato dentro do tênis? Imagina agora que o Dedé viu um truque. A pessoa estalava os dedos e um brinquedo desaparecia. Ele resolveu tentar com o gato de pelúcia dele.|Exibir só um gato de pelúcia no sofá e depois o mesmo sofá vazio. Sem pessoa no quadro.
+d@p Pai, segura o celular? Quero fazer o gato sumir.|Gato com gravata azul, celular apoiado em livros. Júlio segura o apoio.
+j@p Tá bom. O que eu faço primeiro?|Câmera parada, enquadrar só a almofada e a pelúcia.
+i@c Os dois querem gravar um truque sem mexer na câmera.|Manter o gato no sofá.
+?4@c Como você faria o gato sumir sem aparecer a mão de ninguém?|Sustentar a espera no mesmo plano, sem revelar o truque.
+>Resposta|faixa|Na primeira tentativa|gato|Dedé
+d@p Grava um pouquinho. Agora para que eu vou tirar ele.|Júlio pausa tarde. Um pedaço da mão aparece.
+j@p Olha o cantinho aqui.|Reprodução curta. Congelar quando a mão aparece.
+d@p Ah, eu tirei antes! Me avisa quando parar.|Dedé recoloca o gato no mesmo lugar.
+p@c Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar. Pronto! Se o aparelho não deixa pausar, façam duas fotos e passem de uma pra outra. O Dedé precisou decidir a ordem e depois segurar a vontade de tirar o gato antes do aviso.|Comparar a ordem. Manter enquadramento, iluminação e almofada.
+>Fechamento|faixa|Só pra vocês|coracao|Helena
+w@m Na página onze, tem o truque desenhado. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.|Apoio 11. Mostrar dois quadros em sequência e legenda de privacidade.
+e@m Desenhar, montar uma coisa em três dimensões ou gravar um truque já são projetos inteiros. Na próxima aula eu quero te mostrar uma criação que eu adoro ensinar. O que acontece quando quem inventou precisa esperar outra pessoa jogar?|Helena encerra com o desenho, o modelo e a foto no mesmo tamanho.
+# O que a criança descobre quando alguém joga?|Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.|O esconderijo do filhote|Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
+## A ideia nasceu de um interesse|Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica.|sala|caderno
+>Situação|tela|A vez de inventar|jogar|Helena
+w@m Quando o André era pequeno, gostava muito de jogar. Um dia, o Júlio e eu resolvemos ensinar ele a fazer os próprios jogos. O que eu mais lembro daquele primeiro jogo é a alegria dele de mostrar pra gente.|Helena conta a lembrança em primeira pessoa. Retomar uma experiência de autoria sem projetar resultados profissionais.
+i@m Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade. Só que agora a criança também decide as regras. Olha a brincadeira que a Debinha inventou.|Helena vira as quatro cartas para baixo.
+>Situação|faixa|Quatro lugares pra procurar|dino|Debinha
+b@p Pai, acha o filhote pela pista. Não vale chutar!|Debinha convida Júlio para uma brincadeira de esconder, situação ilustrativa distinta do relato de Helena.
+e@s Vamos jogar do jeito que a Debinha inventou? Tem quatro lugares. Uma árvore junto da água, outra longe da água, uma pedra junto da água e outra longe da água. O filhote tá escondido em um deles.|Grade fixa. Árvore e pedra na primeira linha, ambas com água. Mesma ordem embaixo, sem água. Filhote oculto.
+b@p Tá perto da água!|Ela dá a pista sem apontar.
+i@s Agora é a sua vez de olhar as quatro cartas.|Voltar à grade completa.
+?5@s Com essa pista, dá pra saber com certeza onde ele tá?|Segurar a grade completa, sem destaque, ao lado da menina.
+>Resposta|faixa|Duas respostas servem|agua|Debinha
+j@p Eu posso ir na pedra ou na árvore. As duas tão perto da água.|Marcar toda a linha de cima.
+b@p Ah, eu esqueci! Ele tá atrás de uma árvore!|Cruzar as cartas das árvores com as da água. Abrir só a de cima à esquerda.
+p@m Você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo. Chegou a uma resposta só. Agora olha a diferença entre o que você fez e o que a Debinha fez.|Helena ao lado do resultado, sem trocar cartas.
+## Mudar uma coisa e conferir|Contrastar acertar uma vez com testar se as pistas distinguem uma resposta.|sala|caderno
+>Impasse|tela|Ele acertou por sorte?|busca|Helena
+t@m Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido. Só que a Debinha quer que dê pra descobrir o esconderijo pelas pistas. Se o pai acerta de primeira por sorte, como é que ela vai perceber que faltou uma informação?|Mostrar por um instante as duas cartas válidas. A escolha da regra continua com a autora. Voltar à grade completa.
+i@s Agora você vai escolher uma pista. A primeira continua sendo “perto da água”. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.|Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade.
+?6@s O que você acrescenta? “Na fileira de cima” ou “atrás de uma árvore”?|Mostrar as duas opções equivalentes. Não antecipar a eliminação.
+>Resposta|faixa|O que a pista muda?|agua|Helena
+c@s A fileira de cima tem os mesmos dois lugares perto da água. Essa pista repete o que eu já sei. Atrás de uma árvore elimina a pedra. Sobra só um lugar. Dá pra conferir cobrindo com a mão as cartas que não combinam.|Mostrar os dois testes em sequência. Apagar a seleção anterior antes de cada teste.
+e@m Por isso eu gosto tanto de ensinar a criar jogos. Quem inventou sabe a resposta. Agora precisa imaginar o que o outro vai entender, esperar a jogada e, às vezes, mudar de ideia. Lembra da piscina que fechou? É a flexibilidade aparecendo de novo, agora na hora de rever uma regra.|Alternar planejar, esperar, rever. Um verbo por ação.
+>Aplicação|faixa|O teste no papel|livro|Helena
+i@m Na página treze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.|Apoio 13. Separar visão de autor da visão de jogador.
+## O que a tela acrescenta?|Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar.|sala|controle
+>Explicação|tela|Uma regra na tela|blocos|Helena
+c@m Na mesa, dá pra cobrir as cartas com a mão. Na tela, o computador pode fazer isso pra gente. Olha a regra que eu dei pra ele. A carta tem água? Se tem, ainda falta conferir uma coisa. Tem árvore também? Só fica à vista a carta que tem as duas.|Mostrar a mesma grade de quatro cartas. No bloco da água sobram as duas de cima. No bloco da árvore sobra a da esquerda em cima. Manter as posições e marcar o que saiu.
+t@m Quando você escreve as instruções que o computador vai seguir, você tá programando. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão antes de ver o resultado?|Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta.
+?4@m Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir?|Manter a grade, sem resultado.
+>Resposta|faixa|Nenhuma também ensina|dino|Helena
+p@m Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. Nenhuma das duas tem pedra. Qual pista você mudaria pra salvar a rodada?|As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis.
+w@m Na prática O esconderijo do filhote, tem um desafio pra quem inventa as pistas. Antes de passar a vez, diga quantas cartas você acha que vão sobrar. Se deu diferente, olha em que pista a carta saiu. É ali que você pode mexer e testar outra vez.|A previsão de quem inventa fica oculta enquanto o outro joga. Mostrar apenas a comparação com o resultado depois do palpite.
+>Fechamento|faixa|Quem decide o próximo teste?|fala|Helena
+i@m Numa aula da nossa plataforma Kids, por exemplo, a criança faz um passarinho sumir e aparecer. Se ele volta rápido demais, você pode dizer “Ué, eu nem vi ele sumir”.|Helena em quadro. O passarinho é só um exemplo oral. Sem logotipo, interface comercial ou convite. Crédito de autoria apenas na ficha interna.
+p@m Se eu falar “Aumenta o tempo”, eu já dei uma solução. Se digo “Nem vi ele sumir”, quem fez o jogo ainda pode pensar no que mudar. Nas cartas, é a mesma coisa. “Olha, eu ainda posso ir pra dois lugares.” Agora é a vez de quem inventou.|Voltar às duas cartas com água. Quem inventou escolhe se quer revisar.
+w@m Se ele quiser só jogar, jogue. Se preferir a conversa sobre aviões, você já sabe o quanto dá pra aproveitar ali. Agora vamos escolher uma coisa que caiba na sua semana.|Helena fecha com possibilidades de mesmo peso.

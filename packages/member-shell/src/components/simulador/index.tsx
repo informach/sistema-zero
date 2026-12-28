@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/activity-games/simulador'
 import { BarraDoComputador, Computador, ProgramasDaMesa } from '@sistemazero/ui/kids/computador'
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
 import { Botao, desde, Passos } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -22,7 +23,7 @@ import { Laboratorio } from './laboratorios'
 import { Navegador } from './navegador'
 import { PerguntasDaMissao } from './perguntas'
 import { Planilha } from './planilha'
-import { programaDe } from './programas'
+import { convitePara, programaDe } from './programas'
 import { cabe, comMaisUma, type JogadaDoComputador, pedidoDoPasso, semAUltima } from './registro'
 
 const PROGRAMAS: Record<AppDoComputador, ComponentType<Tela>> = {
@@ -113,6 +114,13 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
       preventScroll: true,
     })
   }, [emUso])
+  const duasJanelas = desde(faixa, 'construtor')
+  // Até o Explorador é uma ação por vez, sem a fila dos passos: fora do programa da vez, o Zappy
+  // diz qual abrir, e a barra o mostra.
+  const daVez = s && !duasJanelas && !disabled ? passosDaMissao(c, s).passo : undefined
+  const chamar = daVez?.app && daVez.app !== emUso ? daVez.app : undefined
+  const convite = chamar && daVez ? convitePara(faixa, chamar, daVez.title) : null
+  usePedidoDaVez(convite)
 
   if (!s)
     return (
@@ -158,18 +166,20 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
   }
 
   const { passos, atual, passo } = passosDaMissao(c, s)
-  const duasJanelas = desde(faixa, 'construtor')
   const soltas = desde(faixa, 'arquiteto')
   // Lado a lado na ordem em que abriram: trocar a janela em uso não as muda de lugar.
   const aVista = duasJanelas ? frente.slice(-2) : frente.slice(-1)
   const lados = abertos.filter((app) => aVista.includes(app))
   // A calculadora fica encostada ao lado da conta, também onde as janelas são soltas.
   const comCalculadora = aVista.length > 1 && aVista.includes('Calculadora')
-  const pedido = pedidoDoPasso(c, s)?.pergunta ?? c.goal
+  const pedido = convite ?? pedidoDoPasso(c, s)?.pergunta ?? c.goal
   const dito = recado || pedido
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
-      {passos.length > 1 ? <Passos nomes={passos.map((p) => p.title)} atual={atual} /> : null}
+      {/* Até o Explorador é uma ação por vez, dita pelo Zappy: a fila dos passos começa no Construtor. */}
+      {passos.length > 1 && duasJanelas ? (
+        <Passos nomes={passos.map((p) => p.title)} atual={atual} />
+      ) : null}
       <Computador
         faixa={faixa}
         ampliado={ampliado}
@@ -199,6 +209,7 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
             programas={programas}
             abertos={abertos}
             atual={emUso}
+            sugerido={emUso ? chamar : undefined}
             onAbrir={(app) => (soltas && app === emUso ? esconder(app) : abrir(app))}
             menuAberto={menu}
             onMenu={() => abrirMenu(!menu)}
@@ -258,7 +269,9 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
             )
           })}
         </div>
-        {menu ? <ProgramasDaMesa programas={programas} onAbrir={abrir} naJanela /> : null}
+        {menu ? (
+          <ProgramasDaMesa programas={programas} onAbrir={abrir} sugerido={chamar} naJanela />
+        ) : null}
       </Computador>
     </div>
   )

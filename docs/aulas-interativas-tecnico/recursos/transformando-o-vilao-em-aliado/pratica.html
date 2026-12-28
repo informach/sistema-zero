@@ -1,0 +1,92 @@
+<style>
+/*__FONT__*/
+html{scrollbar-gutter:stable}
+*{box-sizing:border-box}body{margin:0;padding:0;color:#0f1a33;background:white;font:600 1rem/1.5 Nunito,sans-serif}
+main{max-width:740px;padding:clamp(13px,3.8vw,30px);margin:auto;overflow-wrap:anywhere}
+h2,h3,p,fieldset{margin:0 0 12px}h2{font:800 clamp(1.48rem,5vw,2rem) "Baloo 2",sans-serif;line-height:1.13;letter-spacing:-.025em}
+h3,legend{font-weight:800;font-size:1.125rem;line-height:1.28}legend{padding:0 0 8px}fieldset{border:0;padding:0;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #d9e1ee;margin:0 0 16px}
+header .ator{flex:none;width:78px;height:78px;overflow:hidden;background:#e6f0ff;border-radius:50%;margin-bottom:12px}header img{display:block;width:128%;margin:-3% -14% 0}small{display:block;font-weight:700;letter-spacing:.12em;color:#0062d6;font-size:12px;margin-bottom:6px}
+button{font:inherit;line-height:1.28;min-height:46px;padding:10px 13px;border:1.5px solid #8c9cb6;border-radius:12px;font-weight:800;transition:background-color .15s,border-color .15s;background:white;color:inherit;text-align:left;cursor:pointer}
+button:focus-visible{outline:3px solid #012c73;outline-offset:3px}
+button[aria-pressed=true],button.acao{border-color:#1b5cf3;background:#1b5cf3;color:white}
+button[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+button:disabled{background:#eef3fa;color:#46536e;border-color:#d9e1ee;cursor:default}button:hover:enabled{border-color:#012c73}
+.op{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.lista{display:grid;gap:9px;margin-bottom:15px}.op button{flex:auto;text-align:center}
+.nota,.fala{padding:15px;border-left:4px solid #137a46;border-radius:12px;background:#e3f6eb;margin:12px 0}
+.fala{background:#e6f0ff;border-color:#0062d6}.nota p:last-child,.fala p:last-child{margin:0}
+.nota strong,.fala strong{display:block;margin-bottom:5px}.reset{color:#0062d6;background:none;border:0;text-decoration:underline;font-size:15px}
+.tab{width:100%;max-height:260px;display:block;border-radius:16px;margin:0 auto 12px}
+.fita{font-weight:700;letter-spacing:.04em;color:#012c73}
+@media(max-width:370px){header .ator{width:55px;height:55px}.op button{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+header>div:first-child{min-width:0}button,legend{max-width:100%;overflow-wrap:anywhere}
+.dupla{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,182px),1fr));margin-bottom:12px}
+.dupla>div{padding:12px 14px;border-radius:14px;background:#eef3fa}.dupla>div+div{background:#e2f5f2}
+.trilha{display:flex;gap:6px;margin:6px 0 18px}.trilha span{flex:1;height:7px;border-radius:8px;background:#dbe4f2}
+.trilha .agora{background:#1b5cf3}.trilha .feita{background:#137a46}
+#bilhete{user-select:all;padding:8px 0 18px}#bilhete p:first-child{font-weight:800;font-size:1.15rem;color:#012c73}
+.fita mark{background:#ffe4ae;color:#592500;border-radius:5px;padding:2px}
+.op button{min-width:0}.op button:disabled{cursor:default}
+.missao{padding:14px 16px;border-radius:14px;background:#f1edff;border:1px solid #d9cdf8;color:#34265c;margin-bottom:14px}
+.missao strong{display:block;font:800 1.15rem/1.3 "Baloo 2",sans-serif;margin-bottom:4px}
+.missao p:last-child{margin:0}.missao button{margin-top:8px}
+.dupla b,.dupla small{display:block}.dupla small{letter-spacing:.07em}
+.reparo{border-color:#a85700;background:#fff3db}
+details{background:#eef3fa;padding:6px 12px;border-radius:14px;margin:12px 0}
+summary{display:list-item;cursor:pointer;font-weight:800;color:#012c73;min-height:46px;padding:11px 0}
+summary:focus-visible,textarea:focus-visible{outline:3px solid #012c73;outline-offset:2px}
+textarea{width:100%;resize:vertical;padding:12px;border-radius:12px;border:1.5px solid #8c9cb6;color:inherit;font:inherit;display:block;margin:8px 0}
+#bilhete p{white-space:pre-wrap}#selecionar{margin-bottom:10px}
+/*__FAMILIA__*/
+#bolso select{display:block;border-radius:12px;width:100%;min-height:46px;padding:6px 10px;border:1px solid #536789;color:#132f60;background:white;font:inherit;margin:3px 0 10px}
+#bolso select:focus-visible{outline:3px solid #012c73;outline-offset:2px}
+main:has(#bolso[open]) :is(#area,#reset){display:none}
+#bolso[open] summary::after{content:" • Voltar à prática";color:#10439c}
+.pintura[aria-hidden] i{max-width:170px;width:42%}
+.pintura[aria-hidden] i svg{width:100%;height:auto}
+</style>
+<main>
+<header><div><small>EM FAMÍLIA · __NUM__ / 8</small><h2>__TITLE__</h2></div>
+<div class="ator"><img src="__ATOR__" alt=""></div></header>
+<div id="area"></div><div id="atualizacao" role="status" aria-atomic="true" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+<button type="button" class="reset" id="reset">Recomeçar esta prática</button>
+
+__BOLSO__
+</main>
+<script>
+(()=>{
+const desenhos=__OBJETOS__
+const n=__NUM__,area=document.getElementById('area'),main=document.querySelector('main')
+__ATIVIDADE__
+const fichas=__FICHAS__
+const [assunto,idade]=document.querySelectorAll('#bolso select')
+function guia(){
+ const [ico,t,a,b]=fichas[+assunto.value*3+(+idade.value)]
+ document.getElementById('exemplo').innerHTML=quadro(ico,t,a)+ajuda(b)
+}
+idade.onchange=assunto.onchange=guia
+document.getElementById('bolso').ontoggle=e=>{
+ const item=e.target.open?e.target:document.getElementById('area')
+ requestAnimationFrame(()=>item.scrollIntoView({block:'nearest'}))
+}
+guia()
+let resizeId=0,lastHeight=0
+function resize(){
+ if(resizeId)return
+ resizeId=requestAnimationFrame(()=>{
+   resizeId=0
+   const h=main.getBoundingClientRect().height
+   if(!h)return
+   const height=Math.max(180,Math.min(1600,Math.ceil(h)+6))
+   if(height===lastHeight&&Math.abs(innerHeight-height)<10)return
+   lastHeight=height
+   window.learning?.resize(height)
+ })
+}
+new ResizeObserver(resize).observe(main,{box:'border-box'})
+document.fonts.ready.then(resize)
+addEventListener('resize',resize)
+addEventListener('message',e=>{if(e.source===parent&&e.data==='medir-pratica')resize()})
+})()
+</script>

@@ -110,7 +110,20 @@ for c in CLIPES:
 if problemas:
     print('\n'.join(problemas))
     sys.exit(1)
-if not ESCREVER:
+CONFERIR = '--check' in sys.argv
+
+
+def emitir(arquivo, texto):
+    if not CONFERIR:
+        arquivo.write_text(texto, encoding='utf-8', newline='\n')
+        return
+    atual = arquivo.read_text(encoding='utf-8')
+    iguais = json.loads(atual) == json.loads(texto) if arquivo.suffix == '.json' else atual == texto
+    if not iguais:
+        sys.exit(f'Arquivo fora da fonte: {arquivo}')
+
+
+if not ESCREVER and not CONFERIR:
     sys.exit(0)
 
 por_aula = {}
@@ -163,7 +176,7 @@ for n, clipes in por_aula.items():
         natela += f' Plano a plano em [aula-{n}.storyboard.md](../producao-flat2d/aula-{n}.storyboard.md).'
         novas.append(f"## {c['titulo']}\n\n{c['id']}\n\n{c['fala']}\n\n**Na tela.** {natela}\n\n{m.group(5)}")
     assert k == len(clipes)
-    arq.write_text(''.join(novas), encoding='utf-8', newline='\n')
+    emitir(arq, ''.join(novas))
 
 # ---------------------------------------------------------------- manifestos
 zappy = []
@@ -188,7 +201,7 @@ for n, clipes in por_aula.items():
                 continue
             assert texto.count(velho) == 1, (arq.name, velho[:60], texto.count(velho))
             texto = texto.replace(velho, novo)
-    arq.write_text(texto, encoding='utf-8', newline='\n')
+    emitir(arq, texto)
     m = json.loads(texto)
     for mo in m['blocks'][-1]['content']['activity']['momentos']:
         i = mo['interaction']
@@ -199,10 +212,10 @@ for n, clipes in por_aula.items():
         zappy += [sol['ajuste'], sol['tente'], sol['explanation']]
 
 # ---------------------------------------------------------------- vozes
-(CURSO / 'vozes' / 'aulas-construtor.elevenlabs.txt').write_text(
-    '\n\n[long pause]\n\n'.join(c['fala'] for c in CLIPES) + '\n', encoding='utf-8', newline='\n')
-(CURSO / 'vozes' / 'zappy-atividades.elevenlabs.txt').write_text(
-    '\n\n'.join(zappy) + '\n', encoding='utf-8', newline='\n')
+emitir(CURSO / 'vozes' / 'aulas-construtor.elevenlabs.txt',
+    '\n\n[long pause]\n\n'.join(c['fala'] for c in CLIPES) + '\n')
+emitir(CURSO / 'vozes' / 'zappy-atividades.elevenlabs.txt',
+    '\n\n'.join(zappy) + '\n')
 
 # ---------------------------------------------------------------- storyboards e cenas.json
 PROD.mkdir(exist_ok=True)
@@ -241,9 +254,9 @@ for n, clipes in por_aula.items():
             'elenco': c['elenco'], 'cenario': c['cenario'], 'objetos': c['objetos'],
             'planos': planos, 'eventos': eventos, 'terminaEm': c['termina'],
         })
-    (PROD / f'aula-{n}.storyboard.md').write_text('\n'.join(out).rstrip('\n') + '\n', encoding='utf-8', newline='\n')
-(PROD / 'cenas.json').write_text(json.dumps(cenas, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    emitir(PROD / f'aula-{n}.storyboard.md', '\n'.join(out).rstrip('\n') + '\n')
+emitir(PROD / 'cenas.json', json.dumps(cenas, ensure_ascii=False, indent=2) + '\n')
 # Uma fala por bloco, um arquivo por personagem que fala nos vídeos (zappy_no_video.lotes).
 for arquivo, texto in lotes(cenas['clipes']).items():
-    (CURSO / 'vozes' / arquivo).write_text(texto, encoding='utf-8', newline='\n')
-print('escrito')
+    emitir(CURSO / 'vozes' / arquivo, texto)
+print('conferido' if CONFERIR else 'escrito')

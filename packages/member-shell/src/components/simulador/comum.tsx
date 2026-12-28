@@ -1,9 +1,10 @@
-import type {
-  AppDoComputador,
-  Machine,
-  MachineFile,
-  SimConfig,
-  VirtualFile,
+import {
+  type AppDoComputador,
+  type Machine,
+  type MachineFile,
+  marcaDe,
+  type SimConfig,
+  type VirtualFile,
 } from '@sistemazero/core/activity-games/simulador'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import {
@@ -32,7 +33,7 @@ export interface Tela {
   abrir: (app: AppDoComputador) => void
   /** Abre o arquivo no programa dele. `false`: ninguém nesta missão abre este tipo. */
   ler: (f: VirtualFile) => boolean
-  /** O que revisar, depois de Conferir: `campo:<id>`, `arquivo:<id>`. */
+  /** O que revisar, depois de Conferir: `marcaDe('campo', id)` ou `marcaDe('arquivo', id)`. */
   marcas: ReadonlySet<string>
   /** Os botões da janela, dados pelo computador. */
   janela: Pick<
@@ -121,7 +122,7 @@ export function naTela(tela: Tela, f: MachineFile, escolhidos: readonly string[]
     escolhido: escolhidos.includes(f.id),
     novo: s.values.chegou === f.id && f.folder !== 'lixo',
     naNuvem: f.folder === 'nuvem',
-    revisar: marcas.has(`arquivo:${f.origin}`),
+    revisar: marcas.has(marcaDe('arquivo', f.origin)),
   }
 }
 

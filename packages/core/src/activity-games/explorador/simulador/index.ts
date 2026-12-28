@@ -1,6 +1,6 @@
 import { defineExplorador, xnotYet, xok } from '../base'
 import { fatos, oQueFalta, passosDaMissao } from './conferencia'
-import { type SimConfig, simConfig, simPlay, simSolution } from './contrato'
+import { marcaDe, type SimConfig, simConfig, simPlay, simSolution } from './contrato'
 import { casasDoDesenho, coresDaMissao, iniciar, quantosSlides, reproduzir } from './maquina'
 import { painelDe } from './painel'
 
@@ -195,7 +195,7 @@ function marcasDoEngano(
   falta: NonNullable<ReturnType<typeof oQueFalta>>,
 ): string[] {
   const { key = '', tem } = falta
-  if (key.startsWith('campo:') && tem !== undefined) return [key]
+  if (key.startsWith('campo:') && tem !== undefined) return [marcaDe('campo', key.slice(6))]
   const v = fatos(c, s)
   // O arquivo aberto, copiado ou anexado no lugar do pedido.
   const mexido = v.enviadoDe ?? v.abertoDe ?? s.files.find((f) => f.id === v.chegou)?.origin
@@ -203,6 +203,6 @@ function marcasDoEngano(
     key,
   )
   return daMissao && mexido && c.files.some((f) => f.id === mexido) && !key.includes(`:${mexido}`)
-    ? [`arquivo:${mexido}`]
+    ? [marcaDe('arquivo', mexido)]
     : []
 }

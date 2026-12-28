@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Música sem sinal\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01\n\nDemonstração dentro da plataforma. Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia. Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Música sem sinal\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A receita e o bolo\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02\n\nDemonstração dentro da plataforma. Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem. Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: A receita e o bolo\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02\n\nDemonstração dentro da plataforma. Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia. O que está em Este PC abre mesmo sem sinal. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.\n\nDemonstração dentro da plataforma. Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem. O projeto continua dando para mudar. A imagem é para mostrar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,131 +26,133 @@
             {
               "key": "como-no-video",
               "title": "O mapa de hoje",
-              "rever": "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes.",
+              "rever": "O que está em Este PC abre mesmo sem sinal.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.",
-                "hints": [
-                  "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes."
-                ],
+                "prompt": "Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia.",
+                "hints": ["O que está em Este PC abre mesmo sem sinal."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-8-1",
                   "band": "construtor",
                   "title": "O mapa de hoje",
-                  "goal": "Em Arquivos, copie Mapa de hoje da Nuvem para Este PC. Desligue a internet em Ajustes e abra a cópia.",
-                  "help": "Abra Nuvem, selecione o mapa e copie. Entre em Este PC e cole. Minimize a janela para abrir Ajustes.",
-                  "apps": [
-                    "Arquivos",
-                    "Ajustes",
-                    "Lixeira",
-                    "Navegador",
-                    "Texto",
-                    "Desenho",
-                    "Slides",
-                    "Planilha",
-                    "Calculadora",
-                    "Mensagens"
-                  ],
+                  "goal": "Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia.",
+                  "help": "O que está em Este PC abre mesmo sem sinal.",
+                  "apps": ["Arquivos", "Ajustes", "Texto", "Lixeira"],
                   "model": "desktop",
-                  "data": [12, 4, 8],
-                  "labels": ["Aves", "Répteis", "Insetos"],
+                  "data": [],
+                  "labels": [],
                   "files": [
                     {
                       "id": "hoje",
                       "name": "Mapa de hoje",
-                      "body": "Trilha azul",
+                      "body": "Siga a trilha azul. A ponte está fechada.",
                       "folder": "nuvem",
-                      "kind": "texto"
+                      "kind": "texto",
+                      "note": "mudou hoje"
                     },
                     {
                       "id": "link",
                       "name": "Link do mapa",
-                      "body": "Endereço do servidor",
+                      "body": "Endereço do mapa na Nuvem",
                       "folder": "pc",
                       "kind": "link"
                     },
                     {
+                      "id": "fotos",
+                      "name": "Fotos",
+                      "body": "",
+                      "folder": "pc",
+                      "kind": "pasta",
+                      "note": "1 arquivo"
+                    },
+                    {
+                      "id": "ponte",
+                      "name": "Ponte",
+                      "body": "",
+                      "folder": "fotos",
+                      "kind": "imagem",
+                      "art": "ponte"
+                    },
+                    {
                       "id": "ontem",
                       "name": "Mapa de ontem",
-                      "body": "Trilha verde",
+                      "body": "Siga a trilha verde.",
                       "folder": "pc",
-                      "kind": "texto"
+                      "kind": "texto",
+                      "note": "mudou ontem"
                     }
                   ],
-                  "pages": [
-                    {
-                      "id": "blog",
-                      "title": "Ponte da reserva · Diário de viagem",
-                      "source": "viajante",
-                      "author": "Diário de viagem",
-                      "date": "Dia 7",
-                      "body": "Na minha visita a passagem estava aberta.",
-                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                      "ad": false
-                    },
-                    {
-                      "id": "aviso",
-                      "title": "Ponte da reserva · Equipe da reserva",
-                      "source": "reserva",
-                      "author": "Equipe da reserva",
-                      "date": "Dia 12",
-                      "body": "Fizemos a inspeção de hoje. Passagem fechada.",
-                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                      "ad": false
-                    },
-                    {
-                      "id": "copia",
-                      "title": "Ponte da reserva · Mural da vila",
-                      "source": "reserva",
-                      "author": "Mural da vila",
-                      "date": "Dia 12",
-                      "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
-                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                      "ad": false
-                    },
-                    {
-                      "id": "loja",
-                      "title": "Ponte da reserva · Loja de botas",
-                      "source": "loja",
-                      "author": "Loja de botas",
-                      "date": "Dia 12",
-                      "body": "Vem caminhar! Compre hoje com desconto.",
-                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                      "ad": true
-                    },
-                    {
-                      "id": "guarda",
-                      "title": "Ponte da reserva · Guarda ambiental",
-                      "source": "guarda",
-                      "author": "Guarda ambiental",
-                      "date": "Dia 12",
-                      "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
-                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
-                      "ad": false
-                    }
-                  ],
+                  "pages": [],
                   "fields": [],
-                  "id": "ct-0-8-1"
+                  "steps": [
+                    {
+                      "title": "Copiar da Nuvem",
+                      "app": "Arquivos",
+                      "say": "Abra a Nuvem e copie Mapa de hoje.",
+                      "tip": "Toque no mapa e depois em Copiar. O link não serve: ele só guarda o endereço.",
+                      "done": [
+                        {
+                          "key": "pegou:hoje"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Colar em Este PC",
+                      "app": "Arquivos",
+                      "say": "A cópia está na sua mão. Cole em Este PC.",
+                      "tip": "Toque em Este PC e depois em Colar aqui.",
+                      "done": [
+                        {
+                          "key": "em:hoje:pc"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Desligar a internet",
+                      "app": "Ajustes",
+                      "say": "O mapa já está em Este PC. Agora desligue a internet e veja se ele ainda abre.",
+                      "tip": "Procure Ajustes na barra do computador e toque na chave da internet.",
+                      "done": [
+                        {
+                          "key": "net",
+                          "is": "off"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Abrir a cópia",
+                      "app": "Arquivos",
+                      "say": "Sem internet, abra Mapa de hoje em Este PC.",
+                      "tip": "A da Nuvem fica esperando a internet. Abra a que está em Este PC.",
+                      "done": [
+                        {
+                          "key": "semRede:hoje"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-8-1",
                   "rules": [
                     {
-                      "key": "copiou",
-                      "accept": ["hoje"],
-                      "hint": "Copie o arquivo de hoje. Um link só guarda o endereço."
+                      "key": "em:hoje:pc",
+                      "accept": ["sim"],
+                      "hint": "Falta uma cópia de Mapa de hoje em Este PC. O link só guarda o endereço."
                     },
                     {
-                      "key": "local:hoje",
-                      "accept": ["nuvem"],
-                      "hint": "Mantenha o original na nuvem."
+                      "key": "em:hoje:nuvem",
+                      "accept": ["sim"],
+                      "hint": "O mapa saiu da Nuvem. Volte uma ação e use Copiar."
                     },
                     {
-                      "key": "offline",
-                      "accept": ["Trilha azul"],
-                      "hint": "Desligue a internet e abra o mapa de hoje em Este PC."
+                      "key": "semRede:hoje",
+                      "accept": ["sim"],
+                      "hint": "Desligue a internet e abra a cópia que está em Este PC."
                     }
                   ],
                   "example": [
@@ -159,29 +161,27 @@
                     ["net", "off"],
                     ["abrir", "novo-1"]
                   ],
-                  "explanation": "A cópia local abriu sem sinal. O arquivo da nuvem continuou guardado.",
-                  "id": "ct-0-8-1"
+                  "explanation": "A cópia de Este PC abriu sem sinal, e o arquivo da Nuvem continuou guardado."
                 }
               }
             },
             {
               "key": "outro-caso",
-              "title": "Duas versões",
-              "rever": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
+              "title": "A seta da trilha",
+              "rever": "O projeto continua dando para mudar. A imagem é para mostrar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
-                "hints": [
-                  "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura."
-                ],
+                "prompt": "Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.",
+                "hints": ["O projeto continua dando para mudar. A imagem é para mostrar."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-0-8-2",
                   "band": "construtor",
-                  "title": "Duas versões",
-                  "goal": "Em Desenho, pinte uma seta para o cartaz da trilha. Dê um nome. Salve o projeto em Este PC e exporte também uma imagem.",
-                  "help": "Escolha uma cor e toque nos quadrados. Salvar guarda o projeto. Exportar gera uma figura.",
+                  "title": "A seta da trilha",
+                  "goal": "Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.",
+                  "help": "O projeto continua dando para mudar. A imagem é para mostrar.",
                   "apps": ["Desenho", "Arquivos", "Lixeira"],
                   "model": "desktop",
                   "data": [],
@@ -190,45 +190,103 @@
                   "pages": [],
                   "fields": [
                     {
-                      "id": "p0",
-                      "label": "Para corrigir o título depois, qual arquivo você abre?",
+                      "id": "fim",
+                      "label": "Para mudar a cor da seta no Desenho, qual arquivo você abre?",
                       "choices": ["Imagem exportada", "Projeto editável"]
                     }
                   ],
-                  "id": "ct-0-8-2"
+                  "steps": [
+                    {
+                      "title": "Desenhar",
+                      "app": "Desenho",
+                      "say": "Escolha uma cor e toque nos quadradinhos. Desenhe uma seta para a placa da trilha do seu jeito.",
+                      "tip": "Errou um quadradinho? Use a borracha ou pinte por cima.",
+                      "done": [
+                        {
+                          "key": "rabiscou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar o projeto",
+                      "app": "Desenho",
+                      "say": "Dê um nome ao desenho e toque em Salvar o projeto.",
+                      "tip": "O nome fica no pé da janela. Seta é um bom nome.",
+                      "done": [
+                        {
+                          "key": "pintou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Exportar a imagem",
+                      "app": "Desenho",
+                      "say": "Agora toque em Exportar imagem. Ela sai igual ao projeto.",
+                      "tip": "Se você mudou o desenho depois de salvar, salve o projeto de novo antes de exportar.",
+                      "done": [
+                        {
+                          "key": "exportou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Você guardou dois arquivos do mesmo desenho. Compare os dois e responda embaixo.",
+                      "tip": "Um guarda os quadradinhos. O outro é só a figura pronta.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "draw": {
+                    "colors": ["verde", "laranja", "escuro"],
+                    "size": 8
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-0-8-2",
                   "rules": [
                     {
                       "key": "pintou",
                       "accept": ["sim"],
-                      "hint": "Pinte antes de salvar."
+                      "hint": "Pinte o desenho e salve o projeto em Este PC."
                     },
                     {
                       "key": "exportou",
                       "accept": ["sim"],
-                      "hint": "Mantenha o projeto e uma imagem do mesmo desenho."
+                      "hint": "Falta a imagem do mesmo desenho. Use Exportar imagem."
                     },
                     {
-                      "key": "campo:p0",
+                      "key": "campo:fim",
                       "accept": ["Projeto editável"],
-                      "hint": "Uma imagem exportada reúne as partes em uma figura só."
+                      "hint": "Qual dos dois guarda os quadradinhos para você pintar de novo?",
+                      "when": [
+                        {
+                          "is": "Imagem exportada",
+                          "say": "A imagem é a figura pronta. Para mudar uma parte, volte ao projeto."
+                        }
+                      ]
                     }
                   ],
                   "example": [
                     [
-                      "salvar:pc",
-                      "projeto|Arte|0000000000000000000000000111111000000000000000000000000000000000"
+                      "rascunho:Desenho",
+                      "0001000000110000011111111111111101111111001100000001000000000000"
                     ],
                     [
                       "salvar:pc",
-                      "imagem|Arte.png|0000000000000000000000000111111000000000000000000000000000000000"
+                      "projeto|Seta|0001000000110000011111111111111101111111001100000001000000000000"
                     ],
-                    ["campo:p0", "Projeto editável"]
+                    [
+                      "salvar:pc",
+                      "imagem|Seta.png|0001000000110000011111111111111101111111001100000001000000000000"
+                    ],
+                    ["campo:fim", "Projeto editável"]
                   ],
-                  "explanation": "Você pode abrir o projeto para mudar o desenho e enviar a imagem para alguém ver.",
-                  "id": "ct-0-8-2"
+                  "explanation": "O projeto guarda o desenho para você mudar depois. A imagem serve para mostrar e enviar."
                 }
               }
             }

@@ -15,6 +15,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[5] / 'docs/propostas/aulas-animadas-2026-12-21'))
 from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
+CONFERIR = '--check' in sys.argv
+
+
+def emitir(arquivo, texto):
+    if not CONFERIR:
+        arquivo.write_text(texto, encoding='utf-8', newline='\n')
+        return
+    atual = arquivo.read_text(encoding='utf-8')
+    iguais = json.loads(atual) == json.loads(texto) if arquivo.suffix == '.json' else atual == texto
+    if not iguais:
+        sys.exit(f'Arquivo fora da fonte: {arquivo}')
+
+
 SAIDA = Path(__file__).resolve().parent
 PASTA = SAIDA.parent
 curso = json.loads((PASTA / 'roteiros/curso.json').read_text(encoding='utf-8'))
@@ -151,7 +164,7 @@ AULAS = {
 3: dict(
     objetivo='Comparar ofertas pelo total com a entrega e prever quando uma meta fica pronta com aportes iguais.',
     bncc='EF04MA25 · EF04MA03 · EF04MA06',
-    faca='Como no vídeo: montar os totais com entrega das lojas A e B e dizer o que muda quando o frete de A cai. Agora outro caso: completar o cofrinho da meta de noventa e cinco reais e dizer quanto falta se um aporte for menor.',
+    faca='Agora, no Mercado, compare o preço do mesmo jogo de montar nas duas lojas, com a entrega. Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.',
     clipes={
     K + 'a03-p01': dict(
         elenco=['helena', 'dede-crianca'], cenario='computador-lojas',
@@ -226,7 +239,7 @@ AULAS = {
 5: dict(
     objetivo='Distinguir capital, juros e montante e comparar juros simples e compostos pela base de cada período.',
     bncc='EF05MA06 · EF05MA12 · EF04MA03',
-    faca='Como no vídeo: incluir só os juros dos dois primeiros períodos e dizer quanto do montante é juro. Agora outro caso: escolher o total de cada plano depois do segundo período e explicar de onde veio a diferença.',
+    faca='Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos. Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?',
     clipes={
     K + 'a05-p01': dict(
         elenco=['helena', 'dede-crianca'], cenario='banco-brincadeira',
@@ -262,7 +275,7 @@ AULAS = {
 6: dict(
     objetivo='Somar parcelas e comparar com o preço à vista, e reconhecer a perda de poder de compra quando muitos preços sobem.',
     bncc='EF04MA06 · EF04MA07 · EF04MA25',
-    faca='Como no vídeo: montar o total das quatro parcelas sem misturar o preço à vista e dizer o que os dois preços permitem concluir. Agora outro caso: mostrar o que falta para a cesta em cada mês e dizer se uma cesta só prova que todos os preços subiram.',
+    faca='Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista. Depois, compare o que faltou para a cesta em cada mês.',
     clipes={
     K + 'a06-p01': dict(
         elenco=['helena', 'debinha-crianca'], cenario='vitrine-mochila',
@@ -301,7 +314,7 @@ AULAS = {
 7: dict(
     objetivo='Separar um preço em reais de uma taxa em por cento ao ano, reconhecer o Copom e explicar o que o PIB conta e o que ele não mostra.',
     bncc='EF05MA06 · EF35LP03 · EF05MA24',
-    faca='Como no vídeo: organizar a notícia com a meta anterior, a nova e a variação em pontos percentuais e dizer se a padaria é obrigada a mudar o preço. Agora outro caso: montar a produção final da cidade sem contar duas vezes e dizer que dado falta para saber quem ganhou mais.',
+    faca='Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu? Depois, escolha o que entra na produção da cidade neste ano.',
     clipes={
     K + 'a07-p01': dict(
         elenco=['helena', 'zappy'], cenario='jornal-copom',
@@ -485,7 +498,7 @@ AULAS = {
 12: dict(
     objetivo='Calcular um resultado bruto de uma ação sem prometer ganho e separar a bolsa, o lugar, do Ibovespa, o número que resume.',
     bncc='EF05MA07 · EF05MA22 · EF05MA24',
-    faca='Como no vídeo: registrar compra, dividendo e venda sem o preço de depois e dizer o resultado se a venda fosse por quarenta e seis. Agora outro caso: separar a bolsa do índice e comparar duas lojas com o placar do grupo.',
+    faca='Abra Investimentos. Acompanhe a compra, o dividendo e a venda. Quanto mudou o dinheiro do Dedé? Depois, monte o painel da feira com o lugar, o placar e as duas lojas.',
     clipes={
     K + 'a12-p01': dict(
         elenco=['helena', 'dede-crianca'], cenario='sorveteria',
@@ -523,7 +536,7 @@ AULAS = {
 13: dict(
     objetivo='Comparar ofertas pelo total com frete e desconto, parar diante de um pedido de senha e achar a palavra que decide uma pergunta.',
     bncc='EF04MA25 · EF35LP03 · EF04MA03',
-    faca='Como no vídeo: montar o custo da loja A com frete e desconto e decidir o que fazer com a mensagem que pede senha. Agora outro caso: organizar capital, juros e montante de um empréstimo e corrigir quem marcou o total quando a pergunta pedia os juros.',
+    faca='Agora, no Mercado, a compra é um par de tênis. Compare os carrinhos com a entrega e o desconto. Depois, veja se a mensagem é segura. Por fim, descubra qual valor é o empréstimo, qual é o juro e qual é o total.',
     clipes={
     K + 'a13-p01': dict(
         elenco=['helena', 'debinha-crianca'], cenario='computador-casa',
@@ -541,9 +554,9 @@ AULAS = {
             L('as lojas empatam', 'comparação', 'Os totais 50 e 50 lado a lado, na mesma escala.', 'sem gesto novo', 'quadro', 'conferir', 'quadro-quatro-colunas', 'comparar lado a lado'),
             L('chega uma mensagem', 'próximo', 'Um balão de mensagem desenhado com um cadeado e a palavra senha, sem link, botão ou campo de dados.', 'Debinha `surpresa`', 'quadro', 'pressão', 'balao-mensagem', 'aparecer', plano_alvo='tela'),
             L('O certo é parar', 'conjunto', 'Debinha tira as mãos do teclado e se vira para a avó, que se aproxima.', 'Helena `apresentar`', 'tela', 'proteger os dados', 'figurante-avo', 'troca de estado', pose='apresentar'),
-            L('Agora é a sua vez', 'comparação', 'As duas lojas de volta, sem o total.', 'Helena `apresentar` e termina em `escuta`', 'tudo', 'passar a vez', 'pagina-loja', 'troca de estado', pose='escuta'),
+            ESCUTA('O que você faria se recebesse essa mensagem?', 'conjunto', 'A mensagem fica parada. Nenhum campo para digitar.', 3, 'pensar na própria decisão', 'balao-mensagem', atuacao='Helena em `escuta`'),
         ],
-        termina='As páginas das duas lojas lado a lado com preço e frete, sem o total montado.'),
+        termina='Debinha longe do teclado, a mensagem parada e Helena em escuta.'),
     K + 'a13-p02': dict(
         elenco=['helena', 'dede-crianca', 'zappy'], cenario='mesa-figurinhas',
         objetos=['balao-pergunta', 'figurinhas', 'icone-olho', 'icone-sublinhado', 'icone-lupa', 'icone-visto', 'cartao-questao', 'figurante-amigo'],
@@ -589,20 +602,52 @@ CASOS = {
     12: ('sorveteria e movimentos da conta de Dedé', 'B3, Ibovespa, sorveteria e loja de sucos em cartões soltos'),
     13: ('mochila e etiquetas da compra, sem soma', 'contrato com três espaços em branco'),
 }
+# Nas missões com computador, enquadrar o próprio aplicativo e esperar o resultado.
+TELAS = {
+    3: (
+        'Mostre o mesmo jogo de montar nos dois carrinhos do Mercado. Destaque a entrega e a linha do total.',
+        'Em Banco, mostre o saldo e o botão de mais ao lado de Semanas. Espere a mudança no saldo.',
+    ),
+    5: (
+        'Mostre o empréstimo e os dois campos de juros.',
+        'Destaque o botão de mais ao lado de Períodos, em Investimentos. Com outro valor inicial, avance uma vez e espere o saldo mudar.',
+    ),
+    6: (
+        'Mostre a ficha de parcelas ao lado da coluna B e localize o botão Somar.',
+        'Mostre a mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+    ),
+    7: (
+        'Alterne entre as duas edições do Jornal. Mantenha a taxa e o rótulo Ontem ou Hoje no mesmo enquadramento.',
+        'Ao lado, mostrar a padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+    ),
+    12: (
+        'Aproxime os três eventos do investimento fictício. Mostre a mudança no caixa em um exemplo e espere a barra se estabilizar.',
+        'Ao lado, mostrar B3, Ibovespa, sorveteria e loja de sucos em cartões soltos. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+    ),
+    13: (
+        'Mostre o mesmo par de tênis nos dois carrinhos. Aproxime o frete, o desconto e o total no Mercado. Mostre a pergunta sobre a mensagem sem selecionar uma resposta.',
+        'Ao lado, mostrar o contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+    ),
+}
 for numero, (primeiro, segundo) in CASOS.items():
     chave = K + f'a{numero:02}-p02'
     clipe = AULAS[numero]['clipes'][chave]
     fala = partes[chave][1]['script'].split('\n\n')[-1]
-    inicio, resto = fala.rsplit(' Depois, ', 1)
-    fim = 'Depois, ' + resto
+    separador = 'Por fim, ' if numero == 13 else 'Depois, '
+    inicio, resto = fala.rsplit(' ' + separador, 1)
+    fim = separador + resto
+    cena1, cena2 = TELAS.get(numero, (
+        f'Depois da pausa, voltar ao caso inicial. Mostrar {primeiro}. Dar tempo para reconhecer o cenário.',
+        f'Ao lado, mostrar {segundo}. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+    ))
     clipe['objetos'].extend(['caso-1', 'caso-2'])
     clipe['linhas'].extend([
-        L(inicio, 'conjunto', f'Depois da pausa, voltar ao caso inicial. Mostrar {primeiro}. Dar tempo para reconhecer o cenário.',
+        L(inicio, 'conjunto', cena1,
           'Helena apresenta o primeiro caso', 'objetos', 'retomar a primeira tarefa', 'caso-1', 'aparecer', pose='apresentar'),
-        L(fim, 'conjunto', f'Ao lado, mostrar {segundo}. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada.',
+        L(fim, 'conjunto', cena2,
           'Helena acompanha a troca com o olhar', 'primeiro caso', 'situar a segunda tarefa', 'caso-2', 'aparecer', pose='apresentar'),
     ])
-    clipe['termina'] = f'Os dois casos na ordem da atividade. Primeiro, {primeiro}. Depois, {segundo}. O primeiro fica em destaque, sem solução.'
+    clipe['termina'] = 'Primeira tarefa em foco, sem resposta selecionada.' if numero in TELAS else f'Os dois casos na ordem da atividade. Primeiro, {primeiro}. Depois, {segundo}. O primeiro fica em destaque, sem solução.'
 
 
 cenas = dict(curso='olitef-construtor-fundamentos', versao=1, clipes=[])
@@ -651,17 +696,17 @@ for n, aula in AULAS.items():
             elif l['pausa']:
                 raise ValueError('pausa sem pose: ' + chave)
         cenas['clipes'].append(dict(clipe=chave, aula=n, duracaoEstimadaS=seg, elenco=clipe['elenco'], cenario=clipe['cenario'], objetos=clipe['objetos'], planos=planos, eventos=eventos, terminaEm=clipe['termina']))
-    (SAIDA / f'aula-{n:02d}.storyboard.md').write_bytes(('\n'.join(md)).encode('utf-8'))
-(SAIDA / 'cenas.json').write_bytes((json.dumps(cenas, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+    emitir(SAIDA / f'aula-{n:02d}.storyboard.md', '\n'.join(md))
+emitir(SAIDA / 'cenas.json', json.dumps(cenas, ensure_ascii=False, indent=2) + '\n')
 # Um lote de voz por personagem que fala além da Helena (zappy_no_video.py).
 for arquivo, texto in lotes(cenas['clipes']).items():
-    (PASTA / 'vozes' / arquivo).write_bytes(texto.encode('utf-8'))
+    emitir(PASTA / 'vozes' / arquivo, texto)
 # O repositório formata JSON com o Biome; sem ele o cenas.json sai válido, só com outra quebra de linha.
 RAIZ = SAIDA.parents[4]
 biome = RAIZ / 'node_modules/.bin' / ('biome.exe' if sys.platform == 'win32' else 'biome')
 if not biome.exists():
     biome = RAIZ / 'node_modules/.bin/biome'
-if biome.exists():
+if not CONFERIR and biome.exists():
     subprocess.run([str(biome), 'format', '--write', (SAIDA / 'cenas.json').relative_to(RAIZ).as_posix()], cwd=RAIZ, check=True, capture_output=True, shell=sys.platform == 'win32')
 total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
 print(f"{len(cenas['clipes'])} clipes; duração total estimada {total} s; de {min(c['duracaoEstimadaS'] for c in cenas['clipes'])} a {max(c['duracaoEstimadaS'] for c in cenas['clipes'])} s por clipe.")

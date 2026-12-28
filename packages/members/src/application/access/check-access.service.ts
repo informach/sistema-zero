@@ -1,6 +1,6 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
-import { type Course, isCourseAccessible } from '../../domain/course/course'
+import { archivedCreatorJourney, type Course, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError, LiveLessonClosedError } from '../../domain/course/course.errors'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
@@ -25,6 +25,8 @@ function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean
 
 export interface CourseAccess {
   familyProofUntil?: number
+  /** Informação comercial adicional. Nunca autoriza a leitura. */
+  familyCatalogEndsAt?: string
   accessReason?: CourseAccessReason
   course: Course
   entitlement: EntitlementAggregate
@@ -158,8 +160,11 @@ export class CheckAccessService {
     if (isSchoolCourse(course)) return this.assertSchoolCourse(userId, course, session)
     if (familyAdultSession(session) && learnerId !== undefined && learnerId !== userId)
       throw new AccessDeniedError()
-    if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
+    if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey') {
+      // A compra adulta continua na própria cópia, sem abrir o original da criança.
+      if (archivedCreatorJourney(course)) throw new AccessDeniedError()
       return this.assertSharedJourneyAdult(userId, course, session)
+    }
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
     // uma criança não o abre. (O curso da criança pedido pela conta é recusado abaixo: a conta não
     // é um perfil admitido.)
@@ -177,8 +182,15 @@ export class CheckAccessService {
       userId,
       course.slug,
       this.clock(),
-      { masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
+      {
+        masterType: archivedCreatorJourney(course)
+          ? null
+          : course.audience === 'adult'
+            ? 'all_courses'
+            : 'all_kids_courses',
+      },
     )
+    if (archivedCreatorJourney(course) && !entitlement) throw new AccessDeniedError()
     if (
       !entitlement &&
       course.status === 'published' &&
@@ -190,9 +202,26 @@ export class CheckAccessService {
     }
     if (!entitlement)
       return this.requireRecordedCohortSeat(userId, course, learnerId ?? userId, scope)
-    const active = await this.entitlements.listActiveByUser(userId, this.clock())
+    // A validade da compra não representa toda a cobertura quando a conta também
+    // assina. Leia em paralelo, somente para a grade. Uma falha não trava o avulso.
+    const [active, coverage] = await Promise.all([
+      this.entitlements.listActiveByUser(userId, this.clock()),
+      parentsCourse &&
+      familyAdultSession(session) &&
+      course.status === 'published' &&
+      course.modality === 'recorded' &&
+      scope === 'course' &&
+      this.familyCourseAccess
+        ? this.displayCoverage(userId)
+        : null,
+    ])
     if (parentsCourse)
       return {
+        ...(coverage &&
+        coverage.validUntil > this.clock().getTime() &&
+        coverage.endsAt > this.clock().getTime()
+          ? { familyCatalogEndsAt: new Date(coverage.endsAt).toISOString() }
+          : {}),
         course,
         entitlement,
         accessReason: parentsCourseAccessReason(course.slug, active, this.clock()),
@@ -209,6 +238,22 @@ export class CheckAccessService {
     }
     // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
     return { course, entitlement, accessReason: directAccess ?? 'journey' }
+  }
+
+  private async displayCoverage(userId: string) {
+    let timeout: ReturnType<typeof setTimeout> | undefined
+    try {
+      return await Promise.race([
+        this.familyCourseAccess?.(userId),
+        new Promise<null>((resolve) => {
+          timeout = setTimeout(() => resolve(null), 650)
+        }),
+      ])
+    } catch {
+      return null
+    } finally {
+      clearTimeout(timeout)
+    }
   }
 
   private async familyCourse(

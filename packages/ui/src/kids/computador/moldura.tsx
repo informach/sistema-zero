@@ -3,7 +3,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { clsx } from 'clsx'
 import { LayoutGrid, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import { Desenho } from '../icone'
 import { fundoDoPalco, type LugarDoPalco } from '../jogo/fundos'
 import { Ladrilho } from '../ladrilho'
@@ -55,8 +55,9 @@ export function Computador({
   className?: string
 }) {
   const caixa = useRef<HTMLElement>(null)
-  // O `popover` põe o computador por cima de tudo sem tirá-lo do lugar: nada recomeça.
-  useEffect(() => {
+  // O `popover` põe o computador por cima de tudo sem tirá-lo do lugar: nada recomeça. Entra e sai
+  // antes de a tela ser pintada: depois, a volta mostrava por um instante a largura da tela inteira.
+  useLayoutEffect(() => {
     const el = caixa.current
     if (!el || !ampliado) return
     if (typeof el.showPopover === 'function') {
@@ -90,7 +91,7 @@ export function Computador({
             className="kz-computador__parede"
             aria-hidden
             // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `jogo/fundos`.
-            dangerouslySetInnerHTML={{ __html: fundoDoPalco(PAREDE[faixa]) }}
+            dangerouslySetInnerHTML={{ __html: fundoDoPalco(PAREDE[faixa], true) }}
           />
           <div className="kz-computador__area">{children}</div>
           {barra}
@@ -107,6 +108,7 @@ export function BarraDoComputador<T extends string>({
   programas,
   abertos,
   atual,
+  sugerido,
   onAbrir,
   menuAberto,
   onMenu,
@@ -119,6 +121,8 @@ export function BarraDoComputador<T extends string>({
   programas: readonly ProgramaDoComputador<T>[]
   abertos: readonly T[]
   atual: T | null
+  /** O programa do passo de agora, quando outro está na frente: fechado, quem chama é Programas. */
+  sugerido?: T
   onAbrir: (id: T) => void
   menuAberto: boolean
   onMenu: () => void
@@ -135,7 +139,13 @@ export function BarraDoComputador<T extends string>({
       className="kz-barra-do-pc"
       data-cheia={abertos.length > 4 || undefined}
     >
-      <button type="button" aria-expanded={menuAberto} onClick={onMenu} aria-label="Programas">
+      <button
+        type="button"
+        aria-expanded={menuAberto}
+        aria-label="Programas"
+        data-destaque={(!menuAberto && sugerido && !abertos.includes(sugerido)) || undefined}
+        onClick={onMenu}
+      >
         <Desenho icone={LayoutGrid} traco={2.8} />
         <span>Programas</span>
       </button>
@@ -148,6 +158,7 @@ export function BarraDoComputador<T extends string>({
             type="button"
             aria-label={p.nome}
             aria-current={id === atual || undefined}
+            data-destaque={id === sugerido || undefined}
             onClick={() => onAbrir(id)}
           >
             <Ladrilho icone={p.icone} cor={p.cor} />

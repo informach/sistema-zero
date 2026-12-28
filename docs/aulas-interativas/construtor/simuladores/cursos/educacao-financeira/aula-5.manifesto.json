@@ -10,14 +10,14 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A bola de neve dos juros\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p02\n\nDemonstração dentro da plataforma. Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo. Use + uma vez por período. Olhe de onde parte cada aumento. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: A bola de neve dos juros\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p02\n\nDemonstração dentro da plataforma. R$ 100 rendem 10% por período. Avance 2 períodos e compare os juros simples com os compostos. Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -63,31 +63,34 @@
             },
             {
               "key": "outro-caso",
-              "title": "O tempo passa",
-              "rever": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+              "title": "Juros sobre juros",
+              "rever": "Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
-                "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
+                "prompt": "R$ 100 rendem 10% por período. Avance 2 períodos e compare os juros simples com os compostos.",
+                "hints": [
+                  "Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-1-5-2",
                   "band": "construtor",
-                  "title": "O tempo passa",
-                  "goal": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
-                  "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+                  "title": "Juros sobre juros",
+                  "goal": "R$ 100 rendem 10% por período. Avance 2 períodos e compare os juros simples com os compostos.",
+                  "help": "Juros são o dinheiro a mais. Eles contam sobre o valor que está na conta.",
                   "apps": ["Investimentos", "Calculadora"],
-                  "model": "juros",
-                  "data": [100, 10],
+                  "model": "desktop",
+                  "data": [],
                   "labels": [],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Qual é o saldo na base atual?",
-                      "choices": ["R$ 100", "R$ 121", "R$ 110"]
+                      "label": "Quanto há no composto depois de 2 períodos?",
+                      "choices": ["R$ 110", "R$ 120", "R$ 121"]
                     },
                     {
                       "id": "p1",
@@ -99,25 +102,72 @@
                       ]
                     }
                   ],
-                  "id": "ct-1-5-2"
+                  "steps": [
+                    {
+                      "title": "Avançar 2 períodos",
+                      "app": "Investimentos",
+                      "say": "Comece com R$ 100 e avance 2 períodos, um de cada vez. Veja o valor mudar.",
+                      "tip": "A cada período entram 10% de juros. Dez por cento é uma parte de dez.",
+                      "done": [
+                        {
+                          "key": "periodos",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Responda às duas perguntas, uma de cada vez.",
+                      "tip": "Leia o valor do composto no período 2.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "periodos",
+                    "nome": "Períodos",
+                    "max": 6,
+                    "inicio": 100,
+                    "conta": {
+                      "tipo": "juro",
+                      "porcento": 10,
+                      "composto": true,
+                      "comparar": true
+                    },
+                    "rotulo": "Valor"
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-1-5-2",
                   "rules": [
                     {
                       "key": "periodos",
                       "accept": ["2"],
-                      "hint": "Confira a quantidade de períodos."
+                      "hint": "Avance até o período 2."
                     },
                     {
                       "key": "campo:fim",
                       "accept": ["R$ 121"],
-                      "hint": "Veja a barra do saldo depois de avançar."
+                      "hint": "Leia o valor do composto no período 2.",
+                      "when": [
+                        {
+                          "is": "R$ 110",
+                          "say": "Cento e dez é o valor do período 1. Avance mais um."
+                        },
+                        {
+                          "is": "R$ 120",
+                          "say": "Cento e vinte é o simples. O composto conta os juros sobre 110."
+                        }
+                      ]
                     },
                     {
                       "key": "campo:p1",
                       "accept": ["De juros sobre os primeiros juros"],
-                      "hint": "Olhe o que a base de cento e dez tem a mais."
+                      "hint": "Olhe o que a conta sobre 110 tem a mais que a conta sobre 100."
                     }
                   ],
                   "example": [
@@ -125,8 +175,7 @@
                     ["campo:fim", "R$ 121"],
                     ["campo:p1", "De juros sobre os primeiros juros"]
                   ],
-                  "explanation": "Quando a base muda, muda também o rendimento.",
-                  "id": "ct-1-5-2"
+                  "explanation": "No composto, os 10% do segundo período contam sobre R$ 110. Por isso ele rende R$ 1 a mais."
                 }
               }
             }

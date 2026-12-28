@@ -3,10 +3,13 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { Materia } from '@sistemazero/ui/kids/mapa'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useMemo, useState } from 'react'
+import Link from '@/components/kids/learning-link'
 import { MATERIAS } from './dados'
 import { type Desenho, lerDesenho } from './desenho'
 import { EstadoDoMapa } from './estado-do-mapa'
+import { type EstrelasDaBiblioteca, useEstrelas } from './estrelas'
+import { comLaboratorio, Laboratorios, paradasDoLaboratorio } from './ilha-do-laboratorio'
 import { MapaDasBibliotecas, type PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import type { NivelDoMapa } from './mapas'
 import { useVizinhas } from './vizinhas'
@@ -17,6 +20,8 @@ const NO_ENDERECO: Record<Materia, string> = {
   computacao: 'computacao',
 }
 
+const SEM_LABORATORIO: EstrelasDaBiblioteca = { jogos: [], ultimo: null }
+
 /** O nome da biblioteca para quem aprende: "Oficina dos Quebra-Cabeças". */
 export const nomeDoMapa = (materia: Materia, faixa: AgeBand, nivel: NivelDoMapa) =>
   libraryLearnerName(`${NO_ENDERECO[materia]}-${faixa}-${nivel}`)?.title ?? MATERIAS[materia].nome
@@ -24,10 +29,15 @@ export const nomeDoMapa = (materia: Materia, faixa: AgeBand, nivel: NivelDoMapa)
 /**
  * O mapa de uma biblioteca com o que ele precisa buscar: o desenho da faixa, os outros níveis que a
  * pessoa tem e a prova do fim. As estrelas e os simulados vêm de quem chama; até chegarem, a espera da faixa.
+ * As missões do computador entram aqui, depois dos jogos: elas são paradas como as outras, nos mapas de todas
+ * as matérias.
  */
 export function BibliotecaComMapa({
   libraryId,
   jogos,
+  ultimo = null,
+  terminou,
+  abrir,
   ...resto
 }: Omit<PropsDoMapaDasBibliotecas, 'titulo' | 'desenho' | 'cena' | 'niveis' | 'jogos'> & {
   libraryId: string
@@ -39,6 +49,17 @@ export function BibliotecaComMapa({
   // O quadro pode remontar a espera até receber as paradas. Os atalhos só
   // aparecem com os jogos e não devem disputar a rede com o início da partida.
   const vizinhas = useVizinhas(jogos ? libraryId : null)
+  const missoes = useContext(Laboratorios)
+  const doLaboratorio = useEstrelas(missoes.length ? libraryId : null, missoes, undefined, 'daIlha')
+  const laboratorio = missoes.length ? doLaboratorio : SEM_LABORATORIO
+  const quantos = jogos?.length ?? 0
+  const lugares = desenho && desenho !== 'falhou' ? desenho.desenho : null
+  const comIlha = useMemo(
+    () =>
+      lugares &&
+      comLaboratorio(lugares, { faixa, materia, jogos: quantos, missoes: missoes.length }),
+    [lugares, faixa, materia, quantos, missoes.length],
+  )
   // biome-ignore lint/correctness/useExhaustiveDependencies: `vez` é o "Tentar de novo"
   useEffect(() => {
     let vale = true
@@ -53,7 +74,7 @@ export function BibliotecaComMapa({
     }
   }, [faixa, materia, nivel, vez])
   const titulo = nomeDoMapa(materia, faixa, nivel)
-  if (desenho === 'falhou' || !desenho || !jogos)
+  if (desenho === 'falhou' || !desenho || !comIlha || !jogos || !laboratorio)
     return (
       <EstadoDoMapa
         titulo={titulo}
@@ -68,8 +89,15 @@ export function BibliotecaComMapa({
     <MapaDasBibliotecas
       {...resto}
       {...desenho}
+      desenho={comIlha}
       titulo={titulo}
-      jogos={jogos}
+      jogos={[...jogos, ...paradasDoLaboratorio(laboratorio.jogos, { faixa, materia })]}
+      ultimo={laboratorio.recente && laboratorio.ultimo ? quantos + laboratorio.ultimo : ultimo}
+      terminou={terminou && laboratorio.jogos.every(({ estrelas }) => estrelas === 3)}
+      abrir={(jogo) => {
+        const missao = missoes[jogo - quantos - 1]
+        return missao ? { como: Link, prefetch: false, href: missao.href } : abrir(jogo)
+      }}
       niveis={vizinhas.niveis}
       final={final ?? vizinhas.final}
     />

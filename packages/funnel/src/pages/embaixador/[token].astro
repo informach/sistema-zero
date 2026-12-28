@@ -11,6 +11,7 @@ import EmbaixadorCampanhas from '../../islands/EmbaixadorCampanhas'
 import EmbaixadorPainel from '../../islands/EmbaixadorPainel'
 import type { AmbassadorPageView } from '../../lib/gateway-client'
 import { comLinksCurtos } from '../../server/ambassador-links'
+import { commercialEnabled } from '../../server/commercial'
 import { getDeps } from '../../server/deps'
 export const prerender = false
 Astro.response.headers.set('cache-control', 'private, no-store')
@@ -31,7 +32,10 @@ if (/^[A-Za-z0-9_-]{16,64}$/.test(token)) {
 }
 if (!view) Astro.response.status = gatewayDown ? 503 : 404
 // Uma URL privada não entra em canonical nem og:url.
-const canonical = new URL('/kids/embaixadores', Astro.site ?? Astro.url).href
+const canonical = new URL(
+  commercialEnabled() ? '/embaixadores' : '/kids/embaixadores',
+  Astro.site ?? Astro.url,
+).href
 const primeiroNome = (view?.name ?? '').trim().split(/\s+/)[0] ?? ''
 const indisponivel = gatewayDown ? P.indisponivel.foraDoAr : P.indisponivel.naoEncontrado
 ---
@@ -45,7 +49,7 @@ const indisponivel = gatewayDown ? P.indisponivel.foraDoAr : P.indisponivel.naoE
           <h1 id="emb-titulo" class="emb-h1">{primeiroNome ? P.cabeca.titulo.replace('{{nome}}', primeiroNome) : P.cabeca.tituloSemNome}</h1>
           <p class="emb-lead">{P.cabeca.texto}</p>
         </div>
-        <EmbaixadorPainel client:load token={token} shareUrl={view.shareUrl} shareUrls={view.shareUrls} stats={view.stats} offers={view.offers ? comLinksCurtos(view.offers) : undefined} bonusCount={view.bonus?.items.length ?? 0} />
+        <EmbaixadorPainel familia={commercialEnabled()} client:load token={token} shareUrl={view.shareUrl} shareUrls={view.shareUrls} stats={view.stats} offers={view.offers ? comLinksCurtos(view.offers) : undefined} bonusCount={view.bonus?.items.length ?? 0} />
       </div>
     </section>
     {view.bonus && (

@@ -19,5 +19,7 @@ export interface AccessRightsRepository {
     selection: AccessSelection
     decision: AccessDecision
     at: Date
+    /** Uma leitura combinada sem uma segunda decisão para aguardar. Só sinalização interna. */
+    dispatch?: 'map_read'
   }): Promise<void>
 }
