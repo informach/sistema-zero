@@ -100,7 +100,9 @@ export function LibraryActivities({
   const daBiblioteca = { libraryId, voltar: saida, final, avaliacoes }
   // Recolher as duas leituras antes de useCataloguePage. A paginação troca o sinal
   // do acervo, mas não deve interromper o histórico enquanto o mapa está aberto.
-  const combinar = !!desenho
+  // Uma hidratação lenta pode vencer o documento. Mesmo no link avulso,
+  // renovar catálogo e progresso juntos, sem reaproveitar a leitura vencida.
+  const combinar = !!primeiraLeitura || (!!trilhaId && !!desenho)
   const primeira = useRef<Promise<Response> | undefined>(undefined)
   useEffect(() => {
     const saida = new AbortController()
@@ -112,11 +114,7 @@ export function LibraryActivities({
       performance.now(),
     )
     const clique = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
-    const inicial =
-      clique ??
-      (documento || (trilhaId && combinar)
-        ? lerMapa(libraryId, saida.signal, documento)
-        : undefined)
+    const inicial = clique ?? (combinar ? lerMapa(libraryId, saida.signal, documento) : undefined)
     inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
     const liberar = adiantar(libraryId, inicial?.history)

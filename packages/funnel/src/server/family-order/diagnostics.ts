@@ -8,6 +8,7 @@ import {
 } from './ports'
 
 const dependencies = {
+  referrals: 'Serviço de indicações indisponível.',
   'P1-02': 'Autoridade familiar indisponível.',
   'P1-10': 'Biblioteca publicada indisponível.',
   'P1-16': 'Ingressos indisponíveis.',

@@ -18,6 +18,7 @@ export const apps = [
   'Banco',
   'Jornal',
   'Investimentos',
+  'Digitação',
 ] as const
 /** As cores do Desenho. O número pintado é a posição na lista da missão, a partir do 1. */
 export const CORES_DO_DESENHO = [
@@ -334,7 +335,7 @@ const schema = z.strictObject({
   title: text,
   goal: text,
   help: text,
-  apps: z.array(app).min(1).max(15),
+  apps: z.array(app).min(1).max(apps.length),
   files: z.array(file).max(18),
   pages: z.array(page).max(16),
   fields: z.array(field).max(8),
@@ -358,6 +359,13 @@ const schema = z.strictObject({
   /** Os passos da missão, com a fala e a dica de cada um. Sem eles, vale o pedido inteiro. */
   steps: z.array(passo).min(1).max(6).optional(),
   panel: painel.optional(),
+  /** Nível e rodada da prática avaliada, ambos contados a partir de 1. */
+  typing: z
+    .strictObject({
+      level: z.number().int().min(1).max(4),
+      round: z.number().int().min(1).max(3),
+    })
+    .optional(),
   /** As palavras prontas da busca. Na Faísca, com a figura no lugar da palavra. */
   words: z.array(item).max(6).optional(),
   /** Os nomes prontos para um arquivo, onde a criança ainda digita pouco. */

@@ -1,11 +1,13 @@
 import { expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { OfertaDoEmbaixador } from '../../src/content/embaixador'
-import { cursosParaIndicar } from '../../src/content/indicacoes-familia'
+import { assinaturaParaIndicar, cursosParaIndicar } from '../../src/content/indicacoes-familia'
 import { type BonusItem, previsao } from '../../src/islands/EmbaixadorBonus'
 import EmbaixadorPainel, { linkDaEscolha } from '../../src/islands/EmbaixadorPainel'
 import { comLinksCurtos } from '../../src/server/ambassador-links'
-import { commercialDestination } from '../../src/server/commercial'
+import { commercialDestination, commercialLink } from '../../src/server/commercial'
+import { referralLinkRedirect } from '../../src/server/referral-link'
+import { createFakeGateway } from '../fakes/fake-gateway'
 
 const curso = (sku: string): OfertaDoEmbaixador => ({
   offerId: sku,
@@ -78,4 +80,45 @@ test('a conferência usa o instante da conversão em Brasília, sem prometer Pix
   expect(previsao(item)).toContain('05/01/2027, 03:46')
   expect(previsao({ ...item, status: 'paid' })).toBeNull()
   expect(previsao({ ...item, maturesAt: undefined })).toBeNull()
+})
+
+test('uma assinatura com três entradas, sem depender de um curso ou expor o painel', async () => {
+  const share = 'https://teste.invalid/bolsa/em-qa?token=secreto'
+  const pages = assinaturaParaIndicar('em-qa', share)
+  const { gateway } = createFakeGateway()
+  const deps = { gateway, secureCookie: true, family: async (code: string) => code === 'em-qa' }
+  expect(pages.map((p) => p.link)).toEqual(
+    ['inicio', 'familia', 'kids'].map((s) => 'https://teste.invalid/i/em-qa/' + s),
+  )
+  for (const [i, p] of pages.entries()) {
+    expect(p.checkoutLink).toBeNull()
+    const url = new URL(p.link + '?utm_source=chat&presente=nao')
+    const params = { code: 'em-qa', offer: url.pathname.split('/').pop() }
+    const res = await referralLinkRedirect(url, params, deps)
+    expect(res.status).toBe(302)
+    expect(res.headers.get('set-cookie')).toContain('c%3Aem-qa')
+    const dest = new URL(res.headers.get('location')!, url)
+    expect(dest.pathname).toBe(['/', '/familia', '/kids/familia'][i] ?? '')
+    expect(dest.searchParams.get('utm_source')).toBe('chat')
+    expect(dest.searchParams.has('presente')).toBeFalse()
+    for (const path of ['/', '/familia', '/kids/familia', '/familia/cursos/vilao-em-aliado'])
+      expect(commercialLink(path, dest)).toContain('indicacao=em-qa')
+    expect((await referralLinkRedirect(url, { ...params, code: 'inativo' }, deps)).status).toBe(404)
+    expect(
+      (await referralLinkRedirect(url, params, { ...deps, family: async () => null })).status,
+    ).toBe(502)
+  }
+  const html = renderToStaticMarkup(
+    <EmbaixadorPainel
+      familia
+      codigo="em-qa"
+      token="privado"
+      shareUrl={share}
+      stats={{ redemptionsCompleted: 0, invitesSent: 0 }}
+    />,
+  )
+  expect(html).toContain('https://teste.invalid/i/em-qa/inicio')
+  expect(html).not.toContain('privado')
+  expect(html).not.toContain('secreto')
+  expect(html).not.toContain('Ou mande o convite')
 })

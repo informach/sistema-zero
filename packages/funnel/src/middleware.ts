@@ -222,6 +222,14 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
       captureError(err)
     }
   }
+  // Os CTAs comerciais podem incluir a indicação do cookie deste navegador.
+  if (
+    method === 'GET' &&
+    (ctx.url.searchParams.has('indicacao') ||
+      ctx.request.headers.get('cookie')?.includes(ORIGIN_COOKIE + '='))
+  ) {
+    res.headers.set('cache-control', 'private, no-store')
+  }
   // API nunca é cacheável — default p/ handlers que não setam o próprio header
   // (alguns setam no-store explicitamente; nenhum quer cache compartilhado).
   if (ctx.url.pathname.startsWith('/api/') && !res.headers.has('cache-control')) {

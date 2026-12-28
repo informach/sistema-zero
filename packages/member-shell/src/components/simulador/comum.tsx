@@ -23,6 +23,7 @@ type PropsDaJanela = ComponentProps<typeof JanelaDoPrograma>
 
 /** O que cada programa recebe do computador. */
 export interface Tela {
+  bloqueada?: boolean
   c: SimConfig
   s: Machine
   faixa: AgeBand

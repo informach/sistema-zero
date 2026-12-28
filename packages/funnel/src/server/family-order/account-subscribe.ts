@@ -274,6 +274,7 @@ export function createAccountSubscribe(
         acceptances: body.acceptances.map((item) => ({ ...item, acceptedAt })),
         workshopRefs: [],
         courseCredit: body.courseCredit,
+        indicacao: body.indicacao,
         payer: { ...body.payer, email },
         // O cartão paga a mensalidade e o que for cobrado uma vez; o Pix, só o de 12 meses (a
         // mensal recusa com "A assinatura mensal exige cartão e dados do pagador.").

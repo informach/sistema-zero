@@ -6,6 +6,7 @@ import {
   type Command,
   confere,
   executar,
+  FAIXAS_DO_COMPUTADOR,
   fatos,
   iniciar,
   linhasDoCarrinho,
@@ -19,6 +20,7 @@ import {
   simLogica,
   simSolution,
   totalDoCarrinho,
+  treinos,
   valorNoPeriodo,
 } from '../src/activity-games/explorador/simulador'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
@@ -568,5 +570,40 @@ describe('o que o Explorador precisa', () => {
       ['fields'],
       'A pergunta de dentro do programa precisa de uma resposta por desenho.',
     ])
+  })
+})
+
+describe('digitação no computador', () => {
+  test('só a frase da rodada pedida cumpre a missão de cada faixa', () => {
+    for (const band of FAIXAS_DO_COMPUTADOR) {
+      for (const [i, treino] of treinos[band].entries()) {
+        for (const [j, frase] of treino.lines.entries()) {
+          const typing = { level: i + 1, round: j + 1 }
+          const c = config({ band, typing, apps: ['Digitação'] })
+          const example: Command[] = [['digitar', frase]]
+          const sol = solucao(
+            [{ key: 'digitou', accept: ['sim'], hint: 'Complete a frase.' }],
+            example,
+          )
+          expect(simLogica.configIssue?.(c)).toBeNull()
+          expect(simLogica.solutionIssue?.(c, sol)).toBeNull()
+          expect(conferir(c, sol, []).result).toBe('not_yet')
+          expect(reproduzir(c, [['digitar', frase.slice(1)]])).toBeNull()
+          expect(conferir(c, sol, example).result).toBe('passed')
+        }
+      }
+    }
+  })
+  test('o treino livre não resolve outra atividade ou aceita uma rodada inexistente', () => {
+    const typing = { level: 1, round: 1 }
+    const apps = ['Digitação']
+    expect(simLogica.configIssue?.(config({ typing }))?.[0]).toEqual(['apps'])
+    expect(reproduzir(config({ apps }), [['digitar', 'fui ver a horta']])).toBeNull()
+    expect(simConfig.safeParse({ ...base, apps, typing: { level: 5, round: 1 } }).success).toBe(
+      false,
+    )
+    expect(simConfig.safeParse({ ...base, apps, typing: { level: 4, round: 0 } }).success).toBe(
+      false,
+    )
   })
 })

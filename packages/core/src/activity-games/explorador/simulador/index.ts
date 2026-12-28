@@ -7,6 +7,7 @@ import { painelDe } from './painel'
 export * from './busca'
 export * from './conferencia'
 export * from './contrato'
+export * from './digitacao'
 export * from './maquina'
 export * from './painel'
 
@@ -93,6 +94,8 @@ export const simLogica = defineExplorador(
     configIssue(c) {
       if (new Set(c.apps).size !== c.apps.length || c.data.some((x) => !Number.isFinite(x)))
         return [['apps'], 'Revise os aplicativos.']
+      if (c.typing && !c.apps.includes('Digitação'))
+        return [['apps'], 'Inclua o aplicativo Digitação.']
       if (!c.panel) {
         if (
           c.model === 'temperatura' &&

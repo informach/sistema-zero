@@ -1,6 +1,6 @@
 # O computador das atividades: guia de quem escreve missões
 
-O computador das atividades é uma mecânica só (`simulador`) com quinze programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
+O computador das atividades é uma mecânica só (`simulador`) com dezesseis programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
 
 A proposta visual está em `docs/propostas/computador-das-atividades-2026-12-28/`. O funcionamento por dentro está em `packages/member-shell/CLAUDE.md` e `packages/core/CLAUDE.md`.
 
@@ -42,7 +42,7 @@ Do Inventor em diante, as formas que se repetem já estão em [moldes.ts](moldes
 | Campo | O que é |
 | --- | --- |
 | `nome`, `fala`, `dica`, `fim` | Título, pedido inteiro, dica geral e o que se aprendeu. Até 220 letras. |
-| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira. |
+| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira, Digitação. |
 | `arquivos`, `paginas` | O que já está no computador e no acervo da busca (`arquivo()`, `pasta()`, `pagina()`, `dados()`). |
 | `painel` | O que o Laboratório, o Banco, o Mercado, o Jornal, a Planilha, os Slides ou os Investimentos mostram. |
 | `palavras`, `nomes` | Faísca e Explorador: buscas e nomes de arquivo prontos para tocar. |
@@ -56,6 +56,24 @@ Do Inventor em diante, as formas que se repetem já estão em [moldes.ts](moldes
 O passo de responder é `['Responder', '', '…', dica, 'respondeu']`. As respostas das perguntas entram sozinhas no fim de `faz`.
 
 Para conferir um nome que a criança escreve, use `~`: `nome:<arquivo>` com `~passarinho|ave` aceita qualquer nome que tenha uma dessas palavras, mesmo com uma letra trocada. Para o desenho, `folha()` escreve a figura linha por linha e `pintar()` monta os toques do começo até ela.
+
+### Digitação
+
+O menu Programas oferece treino livre, sem registrar ações na missão aberta. O histórico de treino guarda no navegador os resultados por perfil e faixa. A conferência da atividade independe desse histórico.
+
+Para pedir uma rodada específica em uma aula ou biblioteca, inclua Digitação em `apps` e preencha `digitacao` (campo `typing` da configuração). Os níveis 1 a 4 são Básico, Intermediário, Avançado e Desafio final. Cada nível tem três rodadas. O texto vem de [treinos](../../../packages/core/src/activity-games/explorador/simulador/digitacao.ts) pela faixa, nível e rodada.
+
+Exemplo de campos para o Construtor
+
+```ts
+apps: 'Digitação',
+digitacao: { level: 1, round: 1 },
+passos: [['Digitar a frase', 'Digitação', 'Digite a frase da horta.', 'Observe o dedo indicado.', 'digitou']],
+faz: ['digitar fui ver a horta'],
+confere: [['digitou', 'sim', 'Complete a frase e volte à atividade.']],
+```
+
+Ao voltar à atividade, o programa envia uma ação `digitar` com a frase concluída. O motor compara o texto exato da rodada e registra `digitou=sim`. Erros, ritmo e teclas individuais ficam fora da tentativa.
 
 ### Ações (`faz`)
 
