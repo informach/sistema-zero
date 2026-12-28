@@ -28,7 +28,7 @@ export function NossaTurma({ turma }: { turma: Turma | null }) {
     />
   )
   const oficinas = (rotulo: string) => (
-    <Botao como={Link} papel="seguir" icone={CalendarDays} href="/oficinas" prefetch={false}>
+    <Botao como={Link} papel="seguir" grande icone={CalendarDays} href="/oficinas" prefetch={false}>
       {rotulo}
     </Botao>
   )

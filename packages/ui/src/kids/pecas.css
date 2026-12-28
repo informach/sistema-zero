@@ -201,6 +201,9 @@
       gap: 0.75rem;
       padding-inline: calc(var(--fx-toque-g) * 0.5);
     }
+    :where([data-band="faisca"]) .kz-ver-caminho {
+      --fx-icone: 1.875rem;
+    }
   }
   .kz-botao--cheio {
     width: 100%;
