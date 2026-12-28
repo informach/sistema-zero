@@ -154,12 +154,41 @@ const comprar = depois(
   janela,
 )
 const mudar = depois(mexer, tocar('Girar a peça'))
+/** A mesa larga reserva a cena 3D entre as duas fileiras. Na Faísca há só a de baixo. */
+async function conferirMesaDoQuarto(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const mesa = await page.locator('.kz-montar[data-montando="quarto"]').evaluate((raiz) => {
+    const caixa = (seletor) => raiz.querySelector(seletor)?.getBoundingClientRect()
+    const palco = caixa('.kz-montar__palco')
+    const painel = caixa('.kz-montar__painel')
+    const cima = caixa('.kz-montar__em-cima')
+    const baixo = caixa('.kz-montar__em-baixo')
+    const cartao = caixa('.kz-familias[data-grandes] > .kz-escolha')
+    return {
+      largura: raiz.clientWidth,
+      faisca: !!raiz.closest('[data-band="faisca"]'),
+      painel: painel.width,
+      pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
+      cartao: cartao && [cartao.width, cartao.height],
+      cenaLivre: cima?.height && baixo ? baixo.top - cima.bottom : null,
+      cabe: !baixo || (baixo.top >= palco.top && baixo.bottom <= palco.bottom + 1),
+    }
+  })
+  assert.ok(mesa.cabe, 'as ferramentas saíram da cena')
+  if (mesa.cenaLivre !== null) assert.ok(mesa.cenaLivre > 0, 'as ferramentas se sobrepõem')
+  if (mesa.faisca && mesa.largura >= 1216) {
+    assert.equal(mesa.painel, 440)
+    assert.equal(mesa.pronto, 84)
+    assert.deepEqual(mesa.cartao, [186, 172])
+  }
+}
+
 const QUARTO = [
   [
     'quarto',
     'cheia',
     'Quarto',
-    depois(noQuarto, async (page) => {
+    depois(noQuarto, conferirMesaDoQuarto, async (page) => {
       const paredes = page.getByRole('tab', { name: 'De pé' })
       if (!(await paredes.count())) return
       assert.equal(await paredes.getAttribute('aria-selected'), 'true')
@@ -177,7 +206,32 @@ const QUARTO = [
   ['quarto', 'cheia', 'QuartoLoja', depois(noQuarto, parte('Móveis'))],
   ['quarto', 'cheia', 'QuartoTema', depois(noQuarto, parte('Tema'))],
   ['quarto', 'cheia', 'QuartoConstruir', depois(noQuarto, parte('Construir'))],
-  ['quarto', 'cheia', 'QuartoLista', depois(noQuarto, parte('No quarto'))],
+  [
+    'quarto',
+    'cheia',
+    'QuartoLista',
+    depois(noQuarto, parte('No quarto'), async (page) => {
+      const lista = page.locator('.kz-montar__painel .kz-lista')
+      await lista.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      const linhas = await lista.locator('.kz-item').evaluateAll((itens) =>
+        itens.map((item) => {
+          const texto = item.querySelector('.kz-item__texto').getBoundingClientRect()
+          const acao = item.querySelector('button').getBoundingClientRect()
+          return {
+            largura: item.clientWidth,
+            sobra: item.scrollWidth - item.clientWidth,
+            desnivel: Math.abs(texto.top + texto.height / 2 - acao.top - acao.height / 2),
+          }
+        }),
+      )
+      assert.ok(linhas.length)
+      for (const linha of linhas) {
+        assert.equal(linha.sobra, 0, 'a peça ultrapassa a lista')
+        if (linha.largura >= 392) assert.ok(linha.desnivel < 1, 'a ação desceu na lista larga')
+      }
+    }),
+  ],
   ['quarto', 'cheia', 'QuartoPeca', depois(mexer, conferirPeca, (p) => p.waitForTimeout(600))],
   ['quarto', 'cheia', 'QuartoQuer', comprar],
   [

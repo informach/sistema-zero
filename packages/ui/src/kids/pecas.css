@@ -5827,6 +5827,34 @@
     padding: 0;
     border: 0;
   }
+  /* No quarto, a miniatura, o nome e Achar/Mexer dividem a linha da lista.
+     Abaixo de oito rem para o nome, a ação passa para a linha seguinte. */
+  .kz-montar[data-montando="quarto"] .kz-lista:has(.kz-item__peca) {
+    gap: 0.625rem;
+    & .kz-item {
+      gap: calc(var(--fx-vao) * 0.5);
+      padding: 0.4em 0.5em;
+      border-radius: var(--fx-raio);
+      background: var(--sz-ground);
+      box-shadow: none;
+    }
+    & .kz-item__peca {
+      width: var(--fx-ladrilho);
+      height: var(--fx-ladrilho);
+    }
+    & .kz-item[aria-current] {
+      box-shadow: inset 0 0 0 var(--fx-contorno) var(--kz-azul);
+    }
+    & .kz-item > .kz-item__texto {
+      flex-basis: 8rem;
+      min-width: min(100%, 8rem);
+      overflow-wrap: anywhere;
+    }
+    & .kz-item__texto > .kz-nome {
+      font: inherit;
+      font-weight: 900;
+    }
+  }
   /* A figura de uma peça ao lado do nome dela. */
   .kz-item__peca {
     flex: none;
@@ -6039,11 +6067,105 @@
       font-size: 0.875rem;
     }
   }
-  /* No quarto lado a lado, reserve o meio da cena para os móveis. Em telas baixas,
-     os controles ficam junto às bordas para deixar o centro livre. */
+  /* A vista 660 × 473 do Quarto mais um vão de 14 em cada ponta.
+     Só esse espaço encolhe quando as ferramentas quebram de linha. */
   @container kz-montar (width >= 56rem) {
+    .kz-montar[data-montando="quarto"] .kz-editor__nome {
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+    }
+    .kz-montar[data-montando="quarto"] .kz-editor__comeco,
+    .kz-montar[data-montando="quarto"] .kz-editor__comeco .kz-editor__guardado {
+      gap: calc(var(--fx-vao) * 0.45);
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__painel > .kz-filtro .kz-abas button {
+      min-height: 2.75rem;
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__em-cima {
+      gap: 0.5rem 1rem;
+    }
     .kz-montar[data-montando="quarto"] .kz-montar__palco {
-      padding-block: clamp(1.125rem, 25dvh - 9rem, 5.25rem);
+      justify-content: center;
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__palco::after {
+      content: "";
+      flex: 0 1 calc(29.5625rem + 2 * 0.875rem);
+    }
+    /* As duas primeiras faixas só têm a fileira de baixo. */
+    :is([data-band="faisca"], [data-band="explorador"])
+      .kz-montar[data-montando="quarto"]
+      .kz-montar__palco::after {
+      flex-basis: calc(29.5625rem + 0.875rem);
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__em-baixo {
+      order: 1;
+      margin-block-start: 0;
+    }
+    .kz-montar[data-montando="quarto"] .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
+      line-height: normal;
+    }
+    :is([data-band="explorador"], [data-band="faisca"])
+      .kz-montar[data-montando="quarto"]
+      .kz-editor__fim
+      > .kz-botao--figura
+      .kz-ladrilho {
+      --kz-lado: calc(var(--fx-toque) * 0.64);
+    }
+  }
+  /* A Faísca tem quatro escolhas ilustradas e o Pronto grande na mesa larga. */
+  @container kz-montar (width >= 76rem) {
+    [data-band="faisca"] .kz-montar[data-montando="quarto"] {
+      & .kz-barra {
+        padding: 1.25rem 2.5rem;
+        gap: 1.125rem;
+      }
+      & .kz-editor__comeco {
+        gap: 1.125rem;
+      }
+      & .kz-editor__nome {
+        font-size: 2.5rem;
+      }
+      & .kz-editor__fim {
+        gap: 1rem;
+      }
+      & .kz-editor__fim > .kz-botao--terminar {
+        --fx-icone: 2rem;
+        min-height: var(--fx-toque-g);
+        padding-inline: calc(var(--fx-toque-g) * 0.5);
+        font-size: var(--fx-letra-g);
+        border-radius: calc(var(--fx-raio) + 3px);
+        gap: 0.75rem;
+      }
+      & .kz-montar__mesa {
+        --kz-painel: 27.5rem;
+        padding: var(--fx-vao) 2.5rem 2.5rem;
+        gap: var(--fx-vao);
+      }
+      & .kz-montar__painel:has(> .kz-familias[data-grandes]) {
+        padding: 1.625rem;
+        gap: 1.25rem;
+      }
+      & .kz-montar__painel:has(> .kz-familias[data-grandes]) > .kz-linha {
+        gap: 0.875rem;
+      }
+      & .kz-montar__painel:has(> .kz-familias[data-grandes]) > .kz-linha > .kz-nome {
+        flex: 1;
+        font-size: 1.9375rem;
+      }
+      & .kz-familias[data-grandes] {
+        gap: 1rem;
+      }
+      & .kz-familias[data-grandes] > .kz-escolha.kz-em-pe {
+        padding: 1.25rem 0.625rem;
+        gap: 0.75rem;
+        font-size: 1.3125rem;
+        font-weight: 900;
+        line-height: 1.75rem;
+      }
+      & .kz-familias[data-grandes] .kz-ladrilho {
+        --kz-lado: 5.75rem;
+        border-radius: var(--fx-raio-carta);
+      }
     }
   }
   .kz-montar {
