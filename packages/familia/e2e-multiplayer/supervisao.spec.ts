@@ -176,9 +176,9 @@ test.describe
         .getByLabel('Motivo (vai para a Auditoria)')
         .fill('Jogo retirado no ensaio da equipe.')
       await dialog.getByRole('button', { name: 'Retirar do Mural' }).click()
-      await expect(
-        page.getByText('O post saiu do Mural. As salas da publicação fecham agora.'),
-      ).toBeVisible()
+      // O aviso do Admin sai pelo `Toaster` do layout, que o ensaio não monta: confere a linha,
+      // que a fila relê depois da decisão.
+      await expect(linha.getByText('Retirada do Mural')).toBeVisible()
       const depois = await estado(page)
       expect(depois.hub.decisions).toEqual([
         {
