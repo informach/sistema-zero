@@ -6,7 +6,11 @@ import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 
 // Não usar o Host da requisição para habilitar a revisão.
 export function commercialEnabled() {
-  return process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' && getEnv().FAMILY_COMMERCE_ENABLED
+  return (
+    (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+      process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
+    getEnv().FAMILY_COMMERCE_ENABLED
+  )
 }
 
 export const courses = {
