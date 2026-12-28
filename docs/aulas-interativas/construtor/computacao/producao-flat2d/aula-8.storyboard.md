@@ -44,7 +44,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 7 | “quem é a receita e quem é o bolo? Aponte.” | comparação | O projeto em folhas e a imagem única lado a lado, à frente do bolo e da receita; nada se liga. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | relacionar |
 | 8 | “o projeto é a receita, e a imagem é o bolo.” | comparação | Uma linha liga o projeto à receita, e outra liga a imagem ao bolo. | Helena `apresentar` | resto | confirmar o aquecimento |
 | 9 | “por que vale guardar os dois arquivos,” | comparação | Os dois arquivos lado a lado, parados, como dois ícones. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Abra Arquivos. Em um exemplo com outro mapa, mostre a cópia em Este PC e a abertura depois de desligar a rede em Ajustes. Passe a Desenho e destaque Salvar e Exportar imagem junto à grade. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Abra Arquivos. Em um exemplo com outro mapa, mostre a cópia em Este PC e a abertura depois de desligar a rede em Ajustes. Passe a Desenho e destaque Salvar o projeto e Exportar imagem junto à grade. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz do Zappy:** “É só apagar a data da imagem com a borracha!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

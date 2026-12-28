@@ -42,7 +42,7 @@ Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 | 8 | “Agora a turma tem uma meta maior” | comparação | Uma barra nova de noventa e cinco com o trecho de vinte preenchido e o resto vazio. | Helena sai do quadro | cofrinho | nova situação |
 | 9 | “Em que semana a turma chega lá?” | comparação | A faixa das semanas vazia e pulsando; nenhum bloco novo. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
 | 10 | “No Mercado, compare o preço da mesma caixa nas duas lojas, com a entrega.” | conjunto | Mostre os dois carrinhos no Mercado, com uma caixa em cada um. Destaque a entrega e a linha do total. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 11 | “Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.” | conjunto | Mostre a meta e o botão de avançar uma semana em Banco. Espere a mudança no saldo. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 11 | “Depois, abra Banco e acompanhe o dinheiro da turma, semana por semana.” | conjunto | Mostre a meta e o botão de mais ao lado de Semanas, em Banco. Espere a mudança no saldo. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Ih, ainda faltam os quarenta inteiros!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
