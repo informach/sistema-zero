@@ -11,13 +11,18 @@ import { resolve } from 'node:path'
 import { MULTIPLAYER_EXAMPLES_EDITOR_DATA } from '../../src/examples/multiplayer/__gen_editorData'
 import {
   buildMultiplayerExample,
+  exampleRules,
   hybridReferenceExamples,
   MULTIPLAYER_EXAMPLE_DEFINITIONS,
   multiplayerExamples,
   referenceExamples,
 } from '../../src/examples/multiplayer/catalog'
+import { SPACE_SENDS_FIRST_BUTTON } from '../../src/examples/multiplayer/programs'
 import { BOLHAS_QUE_SE_DIVIDEM_MEDIA } from '../../src/examples/python/bolhasQueSeDividem.media.generated'
 import { MULTIPLAYER_REFERENCE_INDEX } from '../../src/examples/serverExamples'
+import { GAME_2D_BUTTON_KEYS } from '../../src/official-extensions/multiplayer/adapters/game2dRuntimeBridge'
+import { LAB_PYTHON_ACTION_KEYS } from '../../src/official-extensions/multiplayer/editorHost/labPython'
+import { simulatorControls } from '../../src/official-extensions/multiplayer/simulator/rulesControls'
 import { type ReferenceRun, runReferenceExample } from './reference-examples'
 
 const failures = (run: ReferenceRun) =>
@@ -168,6 +173,35 @@ describe('o catálogo', () => {
         'competitive-action',
       ])
     }
+  })
+
+  test('o Espaço que já é botão do controle não pede a mesma ação de novo no programa', () => {
+    // Com `usePlayerControls`, o Espaço já manda a primeira ação sem valores das regras no Jogo 2D
+    // e nos motores Python (no editor e no pacote local). Se o programa também pedisse a ação no
+    // Espaço, cada aperto sairia como dois pedidos (achado do e2e da MP-51: uma marca virava duas).
+    const spaceButton = (engineId: string) =>
+      engineId.startsWith('python-')
+        ? LAB_PYTHON_ACTION_KEYS.indexOf(' ')
+        : engineId === 'game-2d'
+          ? GAME_2D_BUTTON_KEYS.indexOf(' ')
+          : -1
+    const engines = new Set(multiplayerExamples.map((example) => example.engineId))
+    expect([...engines].filter((engineId) => spaceButton(engineId) >= 0).sort()).toEqual(
+      [...SPACE_SENDS_FIRST_BUTTON].sort(),
+    )
+    let checked = 0
+    for (const example of multiplayerExamples) {
+      const index = spaceButton(example.engineId)
+      const rules = exampleRules(example.space, example.blueprint)
+      const action = index < 0 ? undefined : simulatorControls(rules).buttons[index]
+      if (!action) continue
+      checked++
+      const source = Object.values(example.project.files).join('\n')
+      expect(source.includes(`request_action("${action}"`), example.id).toBe(false)
+      expect(source.includes(`requestAction('${action}'`), example.id).toBe(false)
+    }
+    // O desenho do Turtle, as bandeiras do Jogo 2D, do Pygame Zero e do Raylib 3D.
+    expect(checked).toBe(4)
   })
 
   test('o Turtle desenha e se move: sem tiro em nenhum motor', () => {

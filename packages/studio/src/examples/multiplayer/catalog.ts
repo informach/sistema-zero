@@ -15,7 +15,12 @@ import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/com
 import { BOLHAS_QUE_SE_DIVIDEM_MEDIA } from '../python/bolhasQueSeDividem.media.generated'
 import { pgzeroGameAssets } from '../python/pgzeroGameAssets'
 import { MULTIPLAYER_ENGINE_VERSIONS } from './engineVersions'
-import { type ExampleScene, javascriptProgram, pythonProgram } from './programs'
+import {
+  type ExampleScene,
+  javascriptProgram,
+  pythonProgram,
+  SPACE_SENDS_FIRST_BUTTON,
+} from './programs'
 import {
   actionRules,
   cooperativeRules,
@@ -368,7 +373,14 @@ const JS_RULE_BLOCKS = ['multiplayer_configure', 'multiplayer_define_action_rule
 const PY_RULE_BLOCKS = ['sz_py_multiplayer_configure', 'sz_py_multiplayer_define_action_rule']
 
 /** Os blocos Multiplayer que o exemplo usa, pela forma das regras e da parte local. */
-export function requiredBlocksFor(language: 'javascript' | 'python', blueprint: ExampleBlueprint) {
+export function requiredBlocksFor(
+  language: 'javascript' | 'python',
+  blueprint: ExampleBlueprint,
+  engineId: EngineId,
+) {
+  // Marcar e pegar a bandeira são a ação sem valores: onde o Espaço já é o botão do controle do
+  // personagem, o programa não a pede de novo (`SPACE_SENDS_FIRST_BUTTON`).
+  const ownButton = !SPACE_SENDS_FIRST_BUTTON.has(engineId)
   const has = {
     objective: false,
     turn: false,
@@ -377,9 +389,9 @@ export function requiredBlocksFor(language: 'javascript' | 'python', blueprint: 
     shared: false,
   }
   if (blueprint.kind === 'cooperative' || blueprint.kind === 'drawing') has.objective = true
-  if (blueprint.kind === 'drawing') has.request = true
+  if (blueprint.kind === 'drawing') has.request = ownButton
   if (blueprint.kind === 'turns') has.turn = true
-  if (blueprint.kind === 'action' && blueprint.theme.kind === 'flag') has.request = true
+  if (blueprint.kind === 'action' && blueprint.theme.kind === 'flag') has.request = ownButton
   if (blueprint.kind === 'hybrid') {
     has.objective = true
     has.choice = true
@@ -393,11 +405,12 @@ export function requiredBlocksFor(language: 'javascript' | 'python', blueprint: 
     ...(has.turn ? ['submit_turn', 'is_my_turn'] : []),
     ...(has.choice ? ['submit_turn', 'team_score'] : []),
     ...(has.request ? ['request_action'] : []),
-    // Python: cada jogador ganha um objeto do motor ligado à partida, e o próprio recebe as setas
-    // (com a execução protegida, sem isso as setas não andam no editor nem no pacote local).
-    ...(language === 'python'
-      ? ['for_each_player', 'bind_player', 'my_player', 'use_player_controls']
-      : []),
+    // Cada jogador ganha um objeto do motor ligado à partida, e o próprio recebe as setas: só o
+    // objeto que o programa liga e pede recebe os controles (no editor, no Pro e no pacote local).
+    'for_each_player',
+    'bind_player',
+    'my_player',
+    'use_player_controls',
   ]
   const prefix = language === 'python' ? 'sz_py_multiplayer_' : 'multiplayer_'
   return [
@@ -452,7 +465,7 @@ export function buildMultiplayerExample(
     name,
     ...words,
     players: { min: 2, max: 4 },
-    requiredBlocks: requiredBlocksFor(language, blueprint),
+    requiredBlocks: requiredBlocksFor(language, blueprint, engineId),
     expectedChecks: checks,
     space,
     blueprint,

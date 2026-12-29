@@ -19,12 +19,21 @@ Este guia é para a equipe que prepara aulas e jogos com o Multiplayer do Estúd
   o desenho `jogador` que a galeria já tem (Bolhas que se Dividem), com um círculo da cor de cada
   vaga embaixo. "Usar este exemplo" acrescenta esse desenho ao projeto, e a criança troca pelo dela
   no Pinta.
-- **No Python, cada jogador tem o seu personagem na tela (29/12/2026):** quando a partida começa,
-  o programa cria um objeto do motor para cada jogador (a tartaruga no Turtle, o `Actor` no Pygame
-  Zero, o `Sprite` no pygame-ce, o `Vector2` no Raylib 2D e o `Vector3` no Raylib 3D), liga à
-  partida (`sz.bind_player`) e pede as setas para o seu (`sz.use_player_controls`). Sem isso as setas
-  não andam: no Python, a tela só manda as setas para o objeto que o programa ligou e pediu (o
-  e2e e a execução nativa da MP-51 acharam isso nos 16 exemplos Python).
+- **Cada jogador tem o seu personagem na tela (29/12/2026):** o programa cria um objeto do motor
+  para cada jogador, liga à partida e pede as setas para o seu. No Python isso acontece quando a
+  partida começa (`sz.bind_player` e `sz.use_player_controls`), com a tartaruga no Turtle, o
+  `Actor` no Pygame Zero, o `Sprite` no pygame-ce, o `Vector2` no Raylib 2D e o `Vector3` no
+  Raylib 3D. No JavaScript, o bloco "Para cada jogador" faz o mesmo (`mp.bindPlayer` e
+  `mp.usePlayerControls`): o sprite no Jogo 2D, o personagem no Jogo 2D Avançado, a caixa no Jogo
+  3D, um molde por cor que nasce quando o jogo entra em "jogando" no Jogo 3D Avançado (o menu passa
+  direto para o jogo) e a pessoa a pé no Mundo 3D. Sem isso as setas não andam: a tela só manda as
+  setas para o objeto que o programa ligou e pediu (o e2e e a execução nativa da MP-51 acharam isso
+  nos 33 exemplos).
+- **O Espaço já é um botão do controle no Jogo 2D e no Python:** com os controles do personagem, o
+  Espaço manda a primeira ação sem valores das regras (marcar um ponto, pegar a bandeira). Nesses
+  motores o programa não pede essa ação de novo, senão cada aperto viraria dois pedidos (o e2e da
+  MP-51 viu uma marca virar duas). Nos motores 3D o Espaço é o pulo, e o programa pede a ação no
+  Espaço como antes.
 - **De 2 a 4 pessoas** em todos os exemplos. O executor joga cada um com quatro pessoas e os de
   turnos e os híbridos também com duas.
 

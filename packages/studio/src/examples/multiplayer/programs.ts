@@ -31,7 +31,24 @@ interface Press {
   readonly key: { readonly flat: string; readonly codeName: string; readonly python: PythonKey }
   readonly javascript: string
   readonly python: string
+  /** O pedido é a ação sem valores das regras (marcar, pegar a bandeira): um botão do controle. */
+  readonly button?: true
 }
+
+/**
+ * Os motores em que os controles do personagem (`usePlayerControls`) já mandam, no Espaço, a
+ * primeira ação sem valores das regras: o Jogo 2D e todos os do Python (no editor e no pacote
+ * local). Neles o programa não pede essa ação de novo no Espaço, senão cada aperto sairia como dois
+ * pedidos (achado do e2e da MP-51: uma marca virava duas). Nos motores 3D o Espaço é o pulo.
+ */
+export const SPACE_SENDS_FIRST_BUTTON: ReadonlySet<EngineId> = new Set<EngineId>([
+  'game-2d',
+  'python-turtle',
+  'python-pgzero',
+  'python-pygame',
+  'python-raylib-2d',
+  'python-raylib-3d',
+])
 
 interface PythonKey {
   readonly turtle: string
@@ -127,7 +144,16 @@ interface LocalPlan {
 const quoteJs = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
 const quotePy = (text: string) => JSON.stringify(text)
 
-function plan(blueprint: ExampleBlueprint, scene: ExampleScene): LocalPlan {
+function plan(engineId: EngineId, blueprint: ExampleBlueprint, scene: ExampleScene): LocalPlan {
+  const local = modePlan(blueprint, scene)
+  if (!SPACE_SENDS_FIRST_BUTTON.has(engineId)) return local
+  for (const press of local.presses)
+    if (press.button && press.key !== KEYS.space)
+      throw new Error('O botão do controle de um exemplo sai no Espaço.')
+  return { ...local, presses: local.presses.filter((press) => !press.button) }
+}
+
+function modePlan(blueprint: ExampleBlueprint, scene: ExampleScene): LocalPlan {
   const started = { event: 'started' as const, message: scene.hint }
   const winnerJs =
     "(mp.roundResult() === null ? '' : ' Venceu o jogador ' + mp.roundResult().winner + '!')"
@@ -146,6 +172,7 @@ function plan(blueprint: ExampleBlueprint, scene: ExampleScene): LocalPlan {
                   key: KEYS.space,
                   javascript: "mp.requestAction('marcar', []);",
                   python: 'sz.request_action("marcar", [])',
+                  button: true,
                 },
               ]
             : [],
@@ -187,6 +214,7 @@ function plan(blueprint: ExampleBlueprint, scene: ExampleScene): LocalPlan {
                   key: KEYS.space,
                   javascript: "mp.requestAction('pegar-bandeira', []);",
                   python: 'sz.request_action("pegar-bandeira", [])',
+                  button: true,
                 },
               ]
             : [],
@@ -250,13 +278,47 @@ const indent = (text: string, spaces: string) =>
     .map((line) => (line ? `${spaces}${line}` : line))
     .join('\n')
 
+/**
+ * Os personagens da partida na tela da criança, em JavaScript (MP-51): um objeto do motor por
+ * jogador (`mp.forEachPlayer`), ligado à partida (`mp.bindPlayer`), e o do próprio jogador recebe
+ * as setas (`mp.usePlayerControls`). Sem o vínculo, as setas não andam: só o objeto que o programa
+ * liga e pede recebe os controles. `criar` faz o objeto do motor com a cor `CORES[jogador - 1]`.
+ */
+function jsCharacters(create: string, spaces = ''): string {
+  return [
+    'mp.forEachPlayer(function (jogador) {',
+    `  const personagem = ${create};`,
+    '  mp.bindPlayer(personagem, jogador);',
+    '  personagens[jogador] = personagem;',
+    '  if (jogador === mp.myPlayer()) {',
+    '    mp.usePlayerControls(personagem);',
+    '  }',
+    '});',
+  ]
+    .map((line) => spaces + line)
+    .join('\n')
+}
+
+/** As cores das vagas e o lugar de guardar o personagem de cada jogador. */
+const jsCharacterSlots = () =>
+  [
+    `const CORES = [${SLOT_COLORS.map((color) => quoteJs(color)).join(', ')}];`,
+    'const personagens = {};',
+  ].join('\n')
+
+/** Desenha o personagem de cada jogador (só nos motores 2D, que pedem o desenho a cada quadro). */
+const jsDrawCharacters = (draw: string, spaces: string) =>
+  [`${spaces}mp.forEachPlayer(function (jogador) {`, `${spaces}  ${draw};`, `${spaces}});`].join(
+    '\n',
+  )
+
 /** A parte local em JavaScript, no formato que a Ponte lê (como os exemplos oficiais). */
 export function javascriptProgram(
   engineId: EngineId,
   blueprint: ExampleBlueprint,
   scene: ExampleScene,
 ): string {
-  const local = plan(blueprint, scene)
+  const local = plan(engineId, blueprint, scene)
   const events = jsEvents(local)
   const intro = `let aviso = ${quoteJs(scene.hint)};`
   switch (engineId) {
@@ -275,12 +337,15 @@ export function javascriptProgram(
         `SZGame2D.setTextStyle(placar, 16, '#ffffff');`,
         `const ajuda = SZGame2D.createTextSprite(${quoteJs(scene.help)}, 12, 338);`,
         `SZGame2D.setTextStyle(ajuda, 14, '#ffffff');`,
+        jsCharacterSlots(),
+        jsCharacters('SZGame2D.createSprite({ w: 24, h: 24, color: CORES[jogador - 1] })'),
         intro,
         events,
         keys,
         'SZGame2D.gameLoop(function () {',
         '  SZGame2D.clear();',
         '  SZGame2D.drawSprite(ctx, chao);',
+        jsDrawCharacters('SZGame2D.drawSprite(ctx, personagens[jogador])', '  '),
         `  SZGame2D.setSpriteText(placar, ${local.hud.javascript});`,
         '  SZGame2D.drawSprite(ctx, placar);',
         '  SZGame2D.drawSprite(ctx, ajuda);',
@@ -300,11 +365,14 @@ export function javascriptProgram(
         `SZGameKit.setup({ width: 480, height: 270, background: ${quoteJs(scene.background)} });`,
         `const chao = SZGameKit.createCharacter({ w: 480, h: 16, color: ${quoteJs(scene.floor)} });`,
         'SZGameKit.placeCharacter(chao, 0, SZGameKit.height() - 16);',
+        jsCharacterSlots(),
+        jsCharacters('SZGameKit.createCharacter({ w: 16, h: 16, color: CORES[jogador - 1] })'),
         intro,
         events,
         ...(keys ? ['SZGameKit.onUpdate(function (dt) {', keys, '});'] : []),
         'SZGameKit.onDraw(function () {',
         '  SZGameKit.drawCharacter(chao);',
+        jsDrawCharacters('SZGameKit.drawCharacter(personagens[jogador])', '  '),
         '});',
         'SZGameKit.onDrawHud(function (ctx) {',
         `  SZGameKit.drawText(${quoteJs(scene.title)}, 16, 20, 16, '#ffffff');`,
@@ -329,6 +397,8 @@ export function javascriptProgram(
         "SZGame3D.addSunLight(cena, '#ffffff', 1);",
         `const chao = SZGame3D.createBlock(cena, { width: 24, height: 1, depth: 24, color: ${quoteJs(scene.floor)} });`,
         'SZGame3D.setPosition(chao, 0, -0.5, 0);',
+        jsCharacterSlots(),
+        jsCharacters('SZGame3D.createBox(cena, { size: 1, color: CORES[jogador - 1] })'),
         `SZGame3D.hudText('bottom-center', ${quoteJs(scene.help)});`,
         intro,
         events,
@@ -349,6 +419,19 @@ export function javascriptProgram(
         .join('\n')
       return [
         `SZGameKit3D.setup({ width: 480, height: 270, world: 30, sky: ${quoteJs(scene.background)}, ground: ${quoteJs(scene.floor)} });`,
+        // Um molde por cor de vaga: o personagem só nasce com a partida jogando.
+        ...SLOT_COLORS.map(
+          (color, index) =>
+            `SZGameKit3D.defineMold('jogador${index + 1}', { speed: 4 }, function () {\n  SZGameKit3D.part({ shape: 'box', color: ${quoteJs(color)}, w: 1, h: 1, d: 1, x: 0, y: 0.5, z: 0 });\n});`,
+        ),
+        jsCharacterSlots(),
+        // O menu passa direto para o jogo, e o personagem de cada jogador nasce uma vez só.
+        "SZGameKit3D.onEnterState('menu', function () {\n  SZGameKit3D.setState('jogando');\n});",
+        "SZGameKit3D.onEnterState('jogando', function () {",
+        '  if (!personagens[mp.myPlayer()]) {',
+        jsCharacters("SZGameKit3D.spawn('jogador' + jogador, 0, 0, 0)", '    '),
+        '  }',
+        '});',
         `SZGameKit3D.hudText('bottom-center', ${quoteJs(scene.help)});`,
         intro,
         events,
@@ -373,6 +456,8 @@ export function javascriptProgram(
         // A partida acontece no meio do mundo: a cratera rebaixa o chão e nada nasce ali.
         'SZWorld3D.crater(0, 0, 200, 12);',
         'SZWorld3D.clearArea(0, 0, 58);',
+        jsCharacterSlots(),
+        jsCharacters("SZWorld3D.person(CORES[jogador - 1], 'bone')"),
         `SZWorld3D.hudText('bottom-center', ${quoteJs(scene.help)});`,
         intro,
         events,
@@ -517,7 +602,7 @@ export function pythonProgram(
   blueprint: ExampleBlueprint,
   scene: ExampleScene,
 ): string {
-  const local = plan(blueprint, scene)
+  const local = plan(engineId, blueprint, scene)
   const usesWinner = local.hud.python.includes('vencedor()')
   const winner = usesWinner ? WINNER_PY : ''
   const intro = `aviso = ${quotePy(scene.hint)}\n\n\n`

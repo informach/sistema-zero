@@ -4,9 +4,9 @@
     "game-2d": {
       "browser": {
         "competitive-action": {
-          "evidence": "38c8fb51221704bda45b70c1c077eefc4e707c2fe7cf4880bbb05d64b9db02e6",
+          "evidence": "b8022b684066285efaa2c212d838517ec11f3dea2868e7b3caa79a7da84b87fe",
           "artifacts": {
-            "game-2d-adapter": "4f912f659bbf06f93fe13c335dd42ea6faf00d84167b4c552950189a0c83b33f",
+            "game-2d-adapter": "0199edfce66da67ecdb21feee802bad0fee2e46cceb9a41e99b8d5a9497b6979",
             "game-2d-runtime": "846fa2f96fb138c4e568018643eb1eb1572fff74f12ecbde6050cfd13c4e121f",
             "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
             "rules:competitive-action": "63111a6840832698ad77395beefe8141ece442a1726c9262ae3b0414103fa0f4",
@@ -16,9 +16,9 @@
           }
         },
         "cooperative": {
-          "evidence": "1cb7e848a588c792ac44e6b24f4a24303240950136e5c7ad2cf54c2f22e08f29",
+          "evidence": "995470d5500043f40c76415d4c8037b1282850146cc9b73586d25106a674695c",
           "artifacts": {
-            "game-2d-adapter": "4f912f659bbf06f93fe13c335dd42ea6faf00d84167b4c552950189a0c83b33f",
+            "game-2d-adapter": "0199edfce66da67ecdb21feee802bad0fee2e46cceb9a41e99b8d5a9497b6979",
             "game-2d-runtime": "846fa2f96fb138c4e568018643eb1eb1572fff74f12ecbde6050cfd13c4e121f",
             "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
             "rules:competitive-action": "63111a6840832698ad77395beefe8141ece442a1726c9262ae3b0414103fa0f4",
@@ -28,9 +28,9 @@
           }
         },
         "turn-based": {
-          "evidence": "9b8753c68575ad743d9d1bfea79b86bb7e2e678e6c3d0b908dcd518278a2b7be",
+          "evidence": "7264c1e60df327af644caaf73ae99a690b856df390615ec5d35833b16fc74f46",
           "artifacts": {
-            "game-2d-adapter": "4f912f659bbf06f93fe13c335dd42ea6faf00d84167b4c552950189a0c83b33f",
+            "game-2d-adapter": "0199edfce66da67ecdb21feee802bad0fee2e46cceb9a41e99b8d5a9497b6979",
             "game-2d-runtime": "846fa2f96fb138c4e568018643eb1eb1572fff74f12ecbde6050cfd13c4e121f",
             "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
             "rules:competitive-action": "63111a6840832698ad77395beefe8141ece442a1726c9262ae3b0414103fa0f4",

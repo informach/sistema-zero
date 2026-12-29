@@ -252,6 +252,9 @@ export async function andarSo(
     })
   // A tela só manda as setas depois que o programa pede os controles do personagem (no Python,
   // quando a partida começa): uma seta apertada antes disso não conta, e quem joga aperta de novo.
+  // O personagem pode girar antes de seguir a seta (a primeira passada sai torta): vale o lugar
+  // onde ele PAROU depois de soltar a seta, não um instante no meio do caminho.
+  let depois = antes
   for (let tentativa = 0; tentativa < 8; tentativa++) {
     await focar(page, vaga)
     await page.keyboard.down(seta)
@@ -259,18 +262,19 @@ export async function andarSo(
       await expect
         .poll(async () => andou(await sala(page)), { timeout: 4_000, intervals: [150] })
         .toBe(true)
-      break
     } catch {
       await semFalha(page)
     } finally {
       await page.keyboard.up(seta)
     }
+    // Parado: a posição fica (sem inércia).
+    await page.waitForTimeout(400)
+    depois = await sala(page)
+    if (andou(depois)) break
   }
-  if (!andou(await sala(page)))
+  if (!andou(depois))
     throw new Error(`o personagem do Jogador ${vaga} não andou com a seta da tela dele`)
-  // Parado: a posição fica (sem inércia) e nenhum outro personagem mexeu.
-  await page.waitForTimeout(400)
-  const depois = await sala(page)
+  // Nenhum outro personagem mexeu.
   for (const vista of VAGAS)
     for (const dono of VAGAS) {
       if (dono === vaga) continue
@@ -306,7 +310,11 @@ export async function levarAte(
   await focar(page, vaga)
   for (let passo = 0; passo < 160; passo++) {
     await semFalha(page)
-    const [x, y] = heroi(await sala(page), vaga, vaga, plano)
+    const atual = await sala(page)
+    // A rodada acabou (a corrida tem vencedor): a sala não aceita mais o andar, e o que a partida
+    // pedia já aconteceu. Quem confere o resultado é o passo seguinte do arquétipo.
+    if (atual.finished) return
+    const [x, y] = heroi(atual, vaga, vaga, plano)
     const dx = tx - x
     const dy = ty - y
     const distancia = Math.hypot(dx, dy)

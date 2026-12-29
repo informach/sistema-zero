@@ -309,11 +309,20 @@ Recibo: `docs/qa/multiplayer/MP-51-E2E-E-NATIVO-20261229.md`. O que não pode re
   exemplo sai do catálogo (`scripts/multiplayer/exemplos-de-referencia.ts`, também usado pelo
   pacote local). Job `multiplayer-exemplos` (três navegadores em duas partes) e
   `multiplayer-exemplos-nativo` (os zips Python baixados, nos três sistemas).
-- **Python: o personagem ligado.** Com a execução protegida, a tela só manda as setas para o
-  objeto que o programa liga (`sz.bind_player`) e pede (`sz.use_player_controls`); o pacote local
-  também (`Partida._controles`). Os exemplos Python criam um objeto do motor por jogador quando a
-  partida começa (`pyCharacter` em `programs.ts`) e o `requiredBlocks` exige os quatro blocos
-  (`for_each_player`, `bind_player`, `my_player`, `use_player_controls`). O Pygame Zero usa o
+- **O personagem ligado, nos 33.** A tela só manda as setas para o objeto que o programa liga
+  (`sz.bind_player`/`mp.bindPlayer`) e pede (`sz.use_player_controls`/`mp.usePlayerControls`); o
+  pacote local também (`Partida._controles`). Os exemplos Python criam um objeto do motor por
+  jogador quando a partida começa (`pyCharacter` em `programs.ts`); os JavaScript, no "Para cada
+  jogador" do começo do programa (`jsCharacters`; no Jogo 3D Avançado, quando o jogo entra em
+  "jogando", com um molde por cor, e o menu passa direto para o jogo, porque `spawn` só vale
+  jogando). O `requiredBlocks` exige os quatro blocos nas duas linguagens (`for_each_player`,
+  `bind_player`, `my_player`, `use_player_controls`).
+- **O Espaço é botão do controle no Jogo 2D e no Python** (`GAME_2D_BUTTON_KEYS`,
+  `LAB_PYTHON_ACTION_KEYS`): com os controles ligados, ele manda a primeira ação sem valores das
+  regras. Os exemplos desses motores não pedem marcar nem pegar a bandeira no programa
+  (`SPACE_SENDS_FIRST_BUTTON`), senão cada aperto viraria dois pedidos (o e2e viu uma marca do
+  Turtle virar duas no Firefox). O teste "o Espaço que já é botão do controle" amarra a lista às
+  teclas reais. O Pygame Zero usa o
   desenho `jogador` da galeria (Bolhas que se Dividem), que vai em `project.assets` e que a seção
   acrescenta ao projeto antes de trocar o `main.py` (`addAsset`).
 - **Um pedido por aperto.** O kernel confere `expectedRevision` e TODO comando processado (aceito
