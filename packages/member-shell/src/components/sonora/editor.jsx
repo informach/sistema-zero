@@ -1,8 +1,5 @@
 'use client'
 import { SONORA } from '@sistemazero/core/activity-games/sonora'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useFocusMode } from '../creator/focus-mode'
-import './editor.css'
 import {
   BarraDoEditor,
   Botao,
@@ -53,6 +50,8 @@ import {
   X,
   Zap,
 } from 'lucide-react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useFocusMode } from '../creator/focus-mode'
 import { Arte, Espaco, Foguete } from './arte'
 import { chaveSonora, lerGaleria } from './galeria'
 import {
