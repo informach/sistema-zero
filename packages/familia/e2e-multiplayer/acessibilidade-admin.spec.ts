@@ -59,7 +59,7 @@ async function violacoesSerias(
 /**
  * A janela aberta e PARADA: só uma no documento e sem animação de entrada correndo (o véu e a
  * janela entram com um esmaecer; no meio dele o texto ainda está translúcido e o contraste
- * medido não é o da tela). Animação sem fim (um ícone que pulsa) não conta.
+ * medido não é o da tela). Animação sem fim (um ícone que pulsa) não conta, e a cancelada já parou.
  */
 async function janelaParada(page: Page): Promise<void> {
   await expect(page.getByRole('dialog')).toHaveCount(1)
@@ -68,7 +68,8 @@ async function janelaParada(page: Page): Promise<void> {
       document
         .getAnimations()
         .filter((animacao) => animacao.effect?.getComputedTiming().iterations !== Infinity)
-        .map((animacao) => animacao.finished),
+        // Animação cancelada (a da janela que acabou de sair) rejeita com AbortError: já parou.
+        .map((animacao) => animacao.finished.catch(() => undefined)),
     ),
   )
 }
