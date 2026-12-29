@@ -173,11 +173,6 @@ export function world3dSceneWaterPlan(input: {
   }
 }
 
-/** Há algo a resgatar? Sem água e sem colisão, a regra não entra (as regras ficam como estavam). */
-export function world3dSceneWaterMatters(plan: World3dSceneWaterPlan): boolean {
-  return plan.sea !== null || plan.lakes.length > 0 || plan.rivers.length > 0 || plan.floor !== null
-}
-
 // ---- As expressões ----
 
 const BODY = 'agua-corpo'

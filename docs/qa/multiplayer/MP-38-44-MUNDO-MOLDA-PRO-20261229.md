@@ -133,10 +133,11 @@ apoia).
   o quadro escondido abre `srcdoc` ou `src` (`createHiddenWorldFrame`, `captureWorldPhoto`).
 - **A execução leve do Mundo 3D do Pro** (só ele):
   - o `three` e `three/addons/` OFICIAIS da mesma versão do `package.json` da conversão
-    (`PRO_WORLD_OFFICIAL_MODULES`, `0.184.0`): o mesmo módulo que o Clássico carrega em toda prévia
-    3D e que o studio-runtime serve da imagem na foto; o Vite empacota o mesmo arquivo da mesma
-    versão. A origem dele entra no `script-src` da página; outra versão ou outra biblioteca vai ao
-    compilador;
+    (`PRO_WORLD_OFFICIAL_MODULES`, `0.184.0`): os nomes ficam no código e o mapa de importação da
+    página os liga às MESMAS entradas do Clássico (`preview/coreImports.ts`: os addons importam o
+    `three` pelo nome), as que o studio-runtime serve da imagem na foto; o Vite empacota o mesmo
+    pacote da mesma versão. A origem entra no `script-src` da página; outra versão ou outra
+    biblioteca vai ao compilador;
   - o `script.js` com `defer` entra como um módulo em linha que roda o MESMO texto num script comum,
     no escopo global, na vez dele na lista dos adiados (antes do `DOMContentLoaded`);
   - os materiais do projeto convertido (os modelos do Molda da pessoa e dos amigos) entram pelo
@@ -169,6 +170,7 @@ patch, refeito depois); "depois", o código desta frente.
 | `multiplayer/compiler/moldaScene.test.ts` (o Mundo 3D compila com o chão do cenário, as mesmas peças do Jogo 3D e o mesmo hash duas vezes; a foto de outro cenário e o mundo que não abriu o cenário recusados; o cenário ausente recusado antes da foto) | 9/12 (os três casos novos reprovam) | 12/12 |
 | `multiplayer/compiler/world3d.test.ts` (o Mundo 3D sem o leitor falha fechado antes da foto, sem a frase de trocar o cenário) | 8/9 | 9/9 |
 | `world-3d/__tests__/multiplayerHost.test.ts` (as duas variantes; a troca sem cenário do Pro) | reprova (a troca do Pro não existe) | 13/13 |
+| `world-3d/__tests__/multiplayerScene.test.ts` (novo: a variante Multiplayer COMPLETA, runtime real, abre o cenário pelo `SZScene3D`, entrega a porta, a foto diz `scene: 'molda'` e a pose confirmada vale sobre o cenário) | passa também na staging (a composição da variante já existia; o que a staging recusava era aceitá-la na prévia, coberto acima) | 1/1 |
 | `world-3d/__tests__/multiplayerLoteD.test.ts` (a foto com cenário sem o cenário compilado) | 8/9 | 9/9 |
 | `multiplayer/server/savedProjectRules.test.ts` (o Mundo 3D com o cenário na sala com o hash do laboratório; o Mundo 3D do Pro abre a sala com as regras do Clássico e o documento da foto da árvore do Pro) | os dois casos novos reprovam | 31/31 |
 | `runtime/javascript/multiplayerDocument.test.ts` (o documento do Mundo 3D com o cenário) | (caso novo) | 1/1 do caso novo; o arquivo inteiro roda no CI |
