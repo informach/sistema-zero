@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some os preços das frutas e confira as moedas disponíveis."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-ex-1",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some os preços das frutas e confira as moedas disponíveis.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some os preços das frutas e confira as moedas disponíveis.",
                           "done": [
                             {
@@ -149,7 +149,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana"]],
@@ -176,7 +176,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some os preços das frutas e confira as moedas disponíveis."],
                     "config": {
                       "mechanic": "simulador",
@@ -184,7 +184,7 @@
                       "id": "of-ex-2",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some os preços das frutas e confira as moedas disponíveis.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -197,7 +197,7 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some os preços das frutas e confira as moedas disponíveis.",
                           "done": [
                             {
@@ -217,7 +217,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,banana"]],
@@ -244,7 +244,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some os preços das frutas e confira as moedas disponíveis."],
                     "config": {
                       "mechanic": "simulador",
@@ -252,7 +252,7 @@
                       "id": "of-ex-3",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some os preços das frutas e confira as moedas disponíveis.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -265,7 +265,7 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some os preços das frutas e confira as moedas disponíveis.",
                           "done": [
                             {
@@ -285,7 +285,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,uva"]],
@@ -403,7 +403,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -446,7 +446,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Escolha uma fruta. Quanto ainda falta para chegar ao total?"],
                     "config": {
                       "mechanic": "simulador",
@@ -454,7 +454,7 @@
                       "id": "of-ex-s10-1",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -467,7 +467,7 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
                           "done": [
                             {
@@ -488,7 +488,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,uva"]],
@@ -515,7 +515,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Escolha uma fruta. Quanto ainda falta para chegar ao total?"],
                     "config": {
                       "mechanic": "simulador",
@@ -523,7 +523,7 @@
                       "id": "of-ex-s10-2",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -536,7 +536,7 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
                           "done": [
                             {
@@ -557,7 +557,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "uva,uva"]],
@@ -584,7 +584,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Escolha uma fruta. Quanto ainda falta para chegar ao total?"],
                     "config": {
                       "mechanic": "simulador",
@@ -592,7 +592,7 @@
                       "id": "of-ex-s10-3",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -605,7 +605,7 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
                           "done": [
                             {
@@ -626,7 +626,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,uva"]],
@@ -744,7 +744,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -787,7 +787,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
                     "config": {
                       "mechanic": "simulador",
@@ -795,7 +795,7 @@
                       "id": "of-ex-s11-1",
                       "band": "explorador",
                       "title": "Iguais ou diferentes",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -808,7 +808,7 @@
                         {
                           "title": "Iguais ou diferentes",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
                           "done": [
                             {
@@ -829,7 +829,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,uva"]],
@@ -856,7 +856,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
                     "config": {
                       "mechanic": "simulador",
@@ -864,7 +864,7 @@
                       "id": "of-ex-s11-2",
                       "band": "explorador",
                       "title": "Iguais ou diferentes",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -877,7 +877,7 @@
                         {
                           "title": "Iguais ou diferentes",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
                           "done": [
                             {
@@ -898,7 +898,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã"]],
@@ -925,7 +925,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
                     "config": {
                       "mechanic": "simulador",
@@ -933,7 +933,7 @@
                       "id": "of-ex-s11-3",
                       "band": "explorador",
                       "title": "Iguais ou diferentes",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -946,7 +946,7 @@
                         {
                           "title": "Iguais ou diferentes",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
                           "done": [
                             {
@@ -967,7 +967,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana"]],

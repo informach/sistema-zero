@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque os juros de um mês, os de três meses e o valor final.",
+                "prompt": "Complete os juros de um mês, os de três meses e o total a pagar. Uma peça sobra.",
                 "hints": [
                   "Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
                   "Observe a base da taxa e a unidade do prazo."
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada saldo ao momento e ao caminho dele.",
+                "prompt": "Ligue cada saldo ao período e ao tipo de juros. Uma peça sobra.",
                 "hints": [
                   "Em cada caminho, ache a base do segundo período antes de somar.",
                   "Subtraia os dois acréscimos do segundo período."

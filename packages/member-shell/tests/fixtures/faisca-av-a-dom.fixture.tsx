@@ -36,7 +36,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
   // As marcas da conferência: como na tela de atividade, somem quando a criança mexe.
   let marks: ReadonlySet<string> = new Set()
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)

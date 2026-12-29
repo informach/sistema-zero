@@ -1662,8 +1662,19 @@
       width: 13rem;
     }
   }
+  /* A malha e as medidas precisam caber juntas na janela do programa. */
+  @container kz-janela (width < 38rem) {
+    .kz-bancada-do-pc {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .kz-bancada-do-pc > *,
+    .kz-bancada-do-pc > .kz-malha-do-pc {
+      flex: none;
+      max-width: none;
+    }
+  }
   @container kz-pc (width < 38rem) {
-    .kz-bancada-do-pc,
     .kz-mensagem-do-pc,
     .kz-pagina-do-pc,
     .kz-versoes,
@@ -1671,9 +1682,7 @@
       flex-direction: column;
       align-items: stretch;
     }
-    .kz-bancada-do-pc > *,
-    .kz-mensagem-do-pc > *,
-    .kz-bancada-do-pc > .kz-malha-do-pc {
+    .kz-mensagem-do-pc > * {
       flex: none;
       max-width: none;
     }

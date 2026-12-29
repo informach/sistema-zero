@@ -76,6 +76,7 @@ import { disallowedProjectExtensions } from './project-access'
 import { StudioRecordedSpeechProvider } from './recorded-speech'
 import { StudioRuntimeEnvironmentProvider } from './runtime-environment'
 import { StudioShareDisabledProvider, StudioShareProvider } from './share'
+import { StudioSonoraLibraryProvider } from './sonora-library'
 import { TaskGuidePanel } from './TaskGuidePanel'
 
 // A faixa "Minha ideia" do Pensa Faísca só chega com `?ideia=`: a arte pronta e o catálogo da
@@ -216,6 +217,7 @@ function StudioCoreBody({
   onEditCreation,
   pintaLibrary,
   moldaLibrary,
+  sonoraLibrary,
   teamLibrary,
   showExamples,
   multiplayerLab,
@@ -787,162 +789,170 @@ function StudioCoreBody({
                 <StudioEditCreationProvider value={editCreationValue}>
                   <StudioPintaLibraryProvider value={pintaLibraryValue}>
                     <StudioMoldaLibraryProvider value={moldaLibraryValue}>
-                      <StudioTeamLibraryProvider value={teamLibraryValue}>
-                        <StudioShareDisabledProvider value={shareDisabledReason ?? null}>
-                          <StudioExamplesVisibleProvider value={examplesVisible}>
-                            <StudioMultiplayerLabProvider value={multiplayerLabEnabled}>
-                              <StudioMultiplayerChildProvider value={multiplayerChildEnabled}>
-                                <StudioMultiplayerSchoolProvider value={multiplayerSchoolEnabled}>
-                                  <StudioMultiplayerOnlineProvider value={multiplayerOnlineValue}>
-                                    <StudioRecordedSpeechProvider
-                                      value={recordedSpeechAllowed === true}
-                                    >
-                                      <StudioGuidedProvider value={guidedValue}>
-                                        <StudioConfigProvider value={config}>
-                                          <StudioThemeProvider value={effectiveTheme}>
-                                            <StudioExecutionProvider
-                                              value={{
-                                                editingAccess: isObserver ? 'observer' : 'author',
-                                                autoRun,
-                                                originAdapter: previewOriginAdapter,
-                                                shellUrl:
-                                                  previewShellUrl ??
-                                                  hostPreviewShellUrl ??
-                                                  undefined,
-                                                requireIsolatedPreview,
-                                                muted: effectiveMuted,
-                                                soundControl: projectMuted === undefined,
-                                                writerEpoch,
-                                                [PRIVATE_REGIONAL_PROJECT]: regionalScope,
-                                              }}
-                                            >
-                                              <StudioProCandidatePreviewProvider>
-                                                <div
-                                                  ref={studioRootRef}
-                                                  data-editing-access={
-                                                    isObserver ? 'observer' : 'author'
-                                                  }
-                                                  data-sz-theme={effectiveTheme}
-                                                  // O editor no jeito da faixa Faísca (gavetas com ícone, aviso do tablet).
-                                                  data-sz-faisca={config.faisca ? '' : undefined}
-                                                  // E no jeito da faixa Explorador (gavetas com ícone e nome).
-                                                  data-sz-explorador={
-                                                    config.explorador ? '' : undefined
-                                                  }
-                                                  // E com as peças do design system do Kids.
-                                                  data-sz-kids={
-                                                    telaDoKids(config, kids) ? '' : undefined
-                                                  }
-                                                  // A régua do design system também onde a página não a põe (o admin).
-                                                  data-band={
-                                                    config.explorador ? 'explorador' : undefined
-                                                  }
-                                                  className={['h-full min-h-0', className]
-                                                    .filter(Boolean)
-                                                    .join(' ')}
-                                                  // `isolation` cerca os z-index INTERNOS do editor (o Blockly injeta
-                                                  // `.blocklyToolbox { z-index: 70 }`) — sem a cerca, a paleta vazava por
-                                                  // cima de modais do HOST (overlay `z-50` do Dialog, sem portal). O que
-                                                  // precisa flutuar sobre o host (menus da Topbar, dropdowns do Blockly)
-                                                  // é PORTALADO pro document.body — fora da cerca, segue intacto.
-                                                  style={{
-                                                    fontFamily: 'var(--font-family-sans)',
-                                                    isolation: 'isolate',
-                                                    ...style,
-                                                  }}
-                                                >
-                                                  {sanitized === null ? (
-                                                    <EstudioPreparando
-                                                      erro={preparationError}
-                                                      onExit={onExit}
-                                                    />
-                                                  ) : projectAccessBlocked ? (
-                                                    <EstudioBloqueado onExit={onExit} />
-                                                  ) : hasProject ? (
-                                                    <ErrorBoundary
-                                                      fallback={(p) => (
-                                                        <RootErrorFallback {...p} onExit={onExit} />
-                                                      )}
-                                                      resetKeys={[sanitizedId]}
-                                                      label="Studio"
-                                                    >
-                                                      <div
-                                                        inert={isObserver}
-                                                        className="flex h-full min-h-0 flex-col"
-                                                      >
-                                                        <div className="min-h-0 min-w-0 flex-1">
-                                                          <Shell
-                                                            key={observationViewVersion}
+                      <StudioSonoraLibraryProvider
+                        value={isObserver ? null : (sonoraLibrary ?? null)}
+                      >
+                        <StudioTeamLibraryProvider value={teamLibraryValue}>
+                          <StudioShareDisabledProvider value={shareDisabledReason ?? null}>
+                            <StudioExamplesVisibleProvider value={examplesVisible}>
+                              <StudioMultiplayerLabProvider value={multiplayerLabEnabled}>
+                                <StudioMultiplayerChildProvider value={multiplayerChildEnabled}>
+                                  <StudioMultiplayerSchoolProvider value={multiplayerSchoolEnabled}>
+                                    <StudioMultiplayerOnlineProvider value={multiplayerOnlineValue}>
+                                      <StudioRecordedSpeechProvider
+                                        value={recordedSpeechAllowed === true}
+                                      >
+                                        <StudioGuidedProvider value={guidedValue}>
+                                          <StudioConfigProvider value={config}>
+                                            <StudioThemeProvider value={effectiveTheme}>
+                                              <StudioExecutionProvider
+                                                value={{
+                                                  editingAccess: isObserver ? 'observer' : 'author',
+                                                  autoRun,
+                                                  originAdapter: previewOriginAdapter,
+                                                  shellUrl:
+                                                    previewShellUrl ??
+                                                    hostPreviewShellUrl ??
+                                                    undefined,
+                                                  requireIsolatedPreview,
+                                                  muted: effectiveMuted,
+                                                  soundControl: projectMuted === undefined,
+                                                  writerEpoch,
+                                                  [PRIVATE_REGIONAL_PROJECT]: regionalScope,
+                                                }}
+                                              >
+                                                <StudioProCandidatePreviewProvider>
+                                                  <div
+                                                    ref={studioRootRef}
+                                                    data-editing-access={
+                                                      isObserver ? 'observer' : 'author'
+                                                    }
+                                                    data-sz-theme={effectiveTheme}
+                                                    // O editor no jeito da faixa Faísca (gavetas com ícone, aviso do tablet).
+                                                    data-sz-faisca={config.faisca ? '' : undefined}
+                                                    // E no jeito da faixa Explorador (gavetas com ícone e nome).
+                                                    data-sz-explorador={
+                                                      config.explorador ? '' : undefined
+                                                    }
+                                                    // E com as peças do design system do Kids.
+                                                    data-sz-kids={
+                                                      telaDoKids(config, kids) ? '' : undefined
+                                                    }
+                                                    // A régua do design system também onde a página não a põe (o admin).
+                                                    data-band={
+                                                      config.explorador ? 'explorador' : undefined
+                                                    }
+                                                    className={['h-full min-h-0', className]
+                                                      .filter(Boolean)
+                                                      .join(' ')}
+                                                    // `isolation` cerca os z-index INTERNOS do editor (o Blockly injeta
+                                                    // `.blocklyToolbox { z-index: 70 }`) — sem a cerca, a paleta vazava por
+                                                    // cima de modais do HOST (overlay `z-50` do Dialog, sem portal). O que
+                                                    // precisa flutuar sobre o host (menus da Topbar, dropdowns do Blockly)
+                                                    // é PORTALADO pro document.body — fora da cerca, segue intacto.
+                                                    style={{
+                                                      fontFamily: 'var(--font-family-sans)',
+                                                      isolation: 'isolate',
+                                                      ...style,
+                                                    }}
+                                                  >
+                                                    {sanitized === null ? (
+                                                      <EstudioPreparando
+                                                        erro={preparationError}
+                                                        onExit={onExit}
+                                                      />
+                                                    ) : projectAccessBlocked ? (
+                                                      <EstudioBloqueado onExit={onExit} />
+                                                    ) : hasProject ? (
+                                                      <ErrorBoundary
+                                                        fallback={(p) => (
+                                                          <RootErrorFallback
+                                                            {...p}
                                                             onExit={onExit}
-                                                            onPromoteToPro={onPromoteToPro}
-                                                            canToggleTheme={theme === undefined}
-                                                            onRenderError={(area, error) =>
-                                                              onError?.({
-                                                                kind: 'render',
-                                                                area,
-                                                                message: error.message,
-                                                                ...(error.stack
-                                                                  ? { stack: error.stack }
-                                                                  : {}),
-                                                              })
-                                                            }
                                                           />
-                                                        </div>
-                                                        {/* Aberta, a missão vai para o lugar da ajuda; fechada, fica aqui embaixo. */}
-                                                        {sessaoDoGuia ? (
-                                                          <TaskGuidePanel
-                                                            session={
-                                                              isObserver
-                                                                ? {
-                                                                    ...sessaoDoGuia,
-                                                                    collapsed: true,
-                                                                  }
-                                                                : sessaoDoGuia
-                                                            }
-                                                          />
-                                                        ) : pensaIdea && ideaOpen ? (
-                                                          <Suspense fallback={null}>
-                                                            <IdeaStrip
-                                                              idea={pensaIdea}
-                                                              save={async () => {
-                                                                const project =
-                                                                  projectStoreApi.getState().project
-                                                                if (
-                                                                  project?.id !==
-                                                                  pensaIdea.projectId
-                                                                )
-                                                                  throw new Error('O jogo mudou')
-                                                                await persistence.save()
-                                                                await pensaIdea.sync?.()
-                                                                const latest =
-                                                                  projectStoreApi.getState()
-                                                                if (
-                                                                  latest.project?.id !==
-                                                                    pensaIdea.projectId ||
-                                                                  latest.isDirty
-                                                                )
-                                                                  throw new Error('O jogo mudou')
-                                                              }}
+                                                        )}
+                                                        resetKeys={[sanitizedId]}
+                                                        label="Studio"
+                                                      >
+                                                        <div
+                                                          inert={isObserver}
+                                                          className="flex h-full min-h-0 flex-col"
+                                                        >
+                                                          <div className="min-h-0 min-w-0 flex-1">
+                                                            <Shell
+                                                              key={observationViewVersion}
+                                                              onExit={onExit}
+                                                              onPromoteToPro={onPromoteToPro}
+                                                              canToggleTheme={theme === undefined}
+                                                              onRenderError={(area, error) =>
+                                                                onError?.({
+                                                                  kind: 'render',
+                                                                  area,
+                                                                  message: error.message,
+                                                                  ...(error.stack
+                                                                    ? { stack: error.stack }
+                                                                    : {}),
+                                                                })
+                                                              }
                                                             />
-                                                          </Suspense>
-                                                        ) : null}
-                                                      </div>
-                                                    </ErrorBoundary>
-                                                  ) : null}
-                                                </div>
-                                              </StudioProCandidatePreviewProvider>
-                                            </StudioExecutionProvider>
-                                          </StudioThemeProvider>
-                                        </StudioConfigProvider>
-                                      </StudioGuidedProvider>
-                                    </StudioRecordedSpeechProvider>
-                                  </StudioMultiplayerOnlineProvider>
-                                </StudioMultiplayerSchoolProvider>
-                              </StudioMultiplayerChildProvider>
-                            </StudioMultiplayerLabProvider>
-                          </StudioExamplesVisibleProvider>
-                        </StudioShareDisabledProvider>
-                      </StudioTeamLibraryProvider>
+                                                          </div>
+                                                          {/* Aberta, a missão vai para o lugar da ajuda; fechada, fica aqui embaixo. */}
+                                                          {sessaoDoGuia ? (
+                                                            <TaskGuidePanel
+                                                              session={
+                                                                isObserver
+                                                                  ? {
+                                                                      ...sessaoDoGuia,
+                                                                      collapsed: true,
+                                                                    }
+                                                                  : sessaoDoGuia
+                                                              }
+                                                            />
+                                                          ) : pensaIdea && ideaOpen ? (
+                                                            <Suspense fallback={null}>
+                                                              <IdeaStrip
+                                                                idea={pensaIdea}
+                                                                save={async () => {
+                                                                  const project =
+                                                                    projectStoreApi.getState()
+                                                                      .project
+                                                                  if (
+                                                                    project?.id !==
+                                                                    pensaIdea.projectId
+                                                                  )
+                                                                    throw new Error('O jogo mudou')
+                                                                  await persistence.save()
+                                                                  await pensaIdea.sync?.()
+                                                                  const latest =
+                                                                    projectStoreApi.getState()
+                                                                  if (
+                                                                    latest.project?.id !==
+                                                                      pensaIdea.projectId ||
+                                                                    latest.isDirty
+                                                                  )
+                                                                    throw new Error('O jogo mudou')
+                                                                }}
+                                                              />
+                                                            </Suspense>
+                                                          ) : null}
+                                                        </div>
+                                                      </ErrorBoundary>
+                                                    ) : null}
+                                                  </div>
+                                                </StudioProCandidatePreviewProvider>
+                                              </StudioExecutionProvider>
+                                            </StudioThemeProvider>
+                                          </StudioConfigProvider>
+                                        </StudioGuidedProvider>
+                                      </StudioRecordedSpeechProvider>
+                                    </StudioMultiplayerOnlineProvider>
+                                  </StudioMultiplayerSchoolProvider>
+                                </StudioMultiplayerChildProvider>
+                              </StudioMultiplayerLabProvider>
+                            </StudioExamplesVisibleProvider>
+                          </StudioShareDisabledProvider>
+                        </StudioTeamLibraryProvider>
+                      </StudioSonoraLibraryProvider>
                     </StudioMoldaLibraryProvider>
                   </StudioPintaLibraryProvider>
                 </StudioEditCreationProvider>

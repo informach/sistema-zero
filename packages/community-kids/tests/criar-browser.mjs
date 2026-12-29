@@ -24,11 +24,55 @@ const tocar = (nome) => (p) => p.getByRole('button', { name: nome, exact: true }
 async function conferirCapa(page) {
   const { searchParams } = new URL(page.url())
   const largura = { explorador: 400, construtor: 312, inventor: 280 }[searchParams.get('faixa')]
+  const faixa = searchParams.get('faixa')
+  const tela = page.viewportSize().width
+  await page.evaluate(() => document.fonts.ready)
+  if (faixa === 'faisca' && tela === 390) {
+    const medidas = await page.locator('.kz-criar-blocos .kz-comeco').evaluateAll((blocos) =>
+      blocos.map((bloco) => {
+        const { x, y, width, height } = bloco.getBoundingClientRect()
+        return [x, Math.round(y), width, height]
+      }),
+    )
+    assert.deepEqual(medidas, [
+      [16, 819, 171, 167],
+      [203, 819, 171, 167],
+      [16, 1002, 171, 167],
+      [203, 1002, 171, 167],
+    ])
+  }
+  if (['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+    const artes = page.locator('.kz-arte-ferramenta')
+    const lado = tela < 640 ? 52 : ['construtor', 'inventor'].includes(faixa) ? 68 : 64
+    const tamanhos = await artes.evaluateAll((itens) =>
+      itens.map((arte) => {
+        const { width, height } = arte.getBoundingClientRect()
+        return [width, height]
+      }),
+    )
+    assert.ok(tamanhos.length > 0)
+    for (const tamanho of tamanhos) assert.deepEqual(tamanho, [lado, lado])
+  }
+  if (faixa === 'construtor' && tela === 834) {
+    const molda = page.locator('.kz-escolha-projeto').filter({ hasText: 'Molda' })
+    assert.equal(Math.round((await molda.boundingBox()).height), 148)
+  }
+  if (['arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+    const cartao = page.locator('[aria-labelledby="criar-continuar"]')
+    const previa = await cartao.locator('.kz-foto').boundingBox()
+    if (tela === 834) assert.equal(previa.width, 150)
+    if (tela < 640) {
+      const texto = await cartao.locator('.kz-continuar__texto').boundingBox()
+      const botao = await cartao.locator('.kz-acoes').boundingBox()
+      assert.ok(Math.abs(previa.width - previa.height * 1.6) < 0.1)
+      assert.ok(botao.y > texto.y + texto.height)
+      assert.equal(botao.x, previa.x)
+    }
+  }
   if (!largura) return
   const arte = page.locator('.kz-continuar-na-cor .kz-destaque__arte')
   const img = arte.locator('img').first()
   await img.waitFor()
-  await page.evaluate(() => document.fonts.ready)
   if (
     searchParams.get('faixa') === 'explorador' &&
     [390, 834].includes(page.viewportSize().width)

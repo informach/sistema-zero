@@ -49,11 +49,16 @@ FECHOS = (
 )
 
 
-def montar(curso, numero, clipe, fala, doc):
+def demonstracoes(doc):
     bloco = next(b for b in doc['blocks'] if b['key'] == 'faca-voce')
     missoes = bloco['content']['activity']['momentos'][2:]
     video = next(b['plannedVideo'] for b in reversed(doc['blocks'][:doc['blocks'].index(bloco)]) if 'plannedVideo' in b)
     adicionais = re.findall(r'Reserve os dados do desafio para a tentativa individual\.\n([^\n]+)', video)
+    return missoes, adicionais
+
+
+def montar(curso, numero, clipe, fala, doc):
+    missoes, adicionais = demonstracoes(doc)
     if len(adicionais) != len(missoes) or not adicionais:
         raise ValueError(f'{curso} {numero} sem demonstração correspondente')
     if curso.name == 'educacao-financeira':
@@ -91,7 +96,7 @@ def montar(curso, numero, clipe, fala, doc):
     return para_gravar
 
 
-def compor(conferir):
+def compor(conferir, destino=BASE/'producao'):
     for nome, total in [('computacao',15), ('educacao-financeira',13), ('matematica-olimpica',32)]:
         curso = RAIZ/nome
         base = ler(curso/'producao-flat2d/cenas.json')
@@ -99,7 +104,7 @@ def compor(conferir):
         if len(todos) != len(base['clipes']):
             raise ValueError(f'{nome} tem falas divergentes')
         documentos = {int(re.search(r'\d+', p.name)[0]):p for p in (BASE/'cursos'/nome).glob('*.manifesto.json')}
-        saida = BASE/'producao'/nome
+        saida = destino/nome
         if not conferir:
             saida.mkdir(parents=True, exist_ok=True)
         for numero in range(1, total+1):
@@ -128,4 +133,7 @@ def compor(conferir):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
-    compor(parser.parse_args().check)
+    parser.add_argument('--destino', type=Path, default=BASE/'producao',
+                        help='Pasta de saída ou de comparação para --check')
+    args = parser.parse_args()
+    compor(args.check, args.destino)

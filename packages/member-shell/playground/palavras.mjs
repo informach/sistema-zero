@@ -123,7 +123,7 @@ await emLotes(aulas, 4, async (aula) => {
   const p = await contexto.newPage()
   p.on('pageerror', (e) => falhas.set(`erro: ${e.message.slice(0, 120)}`, [aula]))
   await p.goto(`${base}?${aula}`)
-  await p.waitForSelector(deMissoes ? '.kz-computador' : 'main button:visible')
+  await p.waitForSelector(deMissoes ? '.kz-computador, .kz-jogo' : 'main button:visible')
   await p.evaluate(() => document.fonts.ready)
   await p.waitForTimeout(150)
   telas++
@@ -138,3 +138,5 @@ await fechar()
 console.log(`${medida}: ${telas} atividades, ${falhas.size} palavras partidas`)
 for (const [oque, onde] of [...falhas].sort())
   console.log(`- ${oque} (${onde.length}x, ${onde[0]})`)
+
+if (falhas.size) process.exitCode = 1

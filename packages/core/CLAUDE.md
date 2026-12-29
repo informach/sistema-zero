@@ -3354,6 +3354,14 @@ sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [c
 - `conferencia.ts`: `rules[{key, accept, hint, when}]`. A `hint` diz o que olhar; `when` dá uma frase própria a cada resposta
   errada. As marcas (`campo:<id>`, `arquivo:<id>`, `ajustar`) destacam o lugar na tela.
 - `maquina.ts`: `executar(config, estado, ação)` devolve `''` ou a frase que explica por que não deu.
+- **Programa sozinho** (29/12/2026): com um `apps` só, Digitação ou Oficina de Ideias, `praticaDireta(config)` diz qual, e a
+  atividade abre sem mesa. A frase da rodada vem de `fraseDaDigitacao(faixa, typing)`, nunca da tela. Na Digitação a última
+  letra certa já decide a rodada (`decides`), e `hasCheckButton` é falso.
+- **A Oficina de Ideias** (29/12/2026): `oficina/rodada.ts` é a fonte de tudo o que a tela diz: `inicioDaOficina` (nenhum pedido
+  abre resolvido), `falaDaOficina` (o pedido, e o efeito de cada escolha), `combinadoDaOficina` (as linhas do pedido),
+  `dicaDaOficina` e `conferirOficina`, que devolve `{ certo, fala, rever }`. A conferência do servidor usa a mesma fala. Cada ação
+  `['oficina', valor]` leva o quadro inteiro, então errar, mexer e acertar é só a última ação. O teste
+  `oficina-empreendedorismo.test.ts` percorre toda escolha de todo pedido das sete faixas: pedido novo entra em `cenarios.ts`.
 - Limites: 240 ações, 7400 caracteres no registro, 36 arquivos.
 - **O conteúdo** não se escreve em JSON: as missões ficam em `docs/aulas-interativas/<faixa>/simuladores/missoes/*.ts`, e
   `docs/aulas-interativas-tecnico/computador/README.md` ensina a escrever, gerar e conferir. O título do manifesto é

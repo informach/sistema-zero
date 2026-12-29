@@ -9,6 +9,7 @@ import {
   quantosSlides,
   raizDe,
 } from './maquina'
+import { conferirOficina, diaDaOficina, inicioDaOficina } from './oficina'
 import { contagemDosVotos, painelDe } from './painel'
 
 const RABISCO = /^[0-9]+$/
@@ -207,11 +208,19 @@ export function oQueFalta(
   if (c.flow?.entradas.some((_, i) => v[`resultado:${i}`] === undefined))
     return { hint: 'Teste o programa com cada entrada e observe os resultados.' }
   const falta = rules.find((r) => !r.accept.some((vale) => confere(r.key, vale, v[r.key])))
-  // A rodada é obrigatória mesmo em uma missão com outras ações e perguntas.
-  if (!falta && typeof c.workshop === 'object' && v.oficina !== 'sim')
-    return { key: 'oficina', hint: 'Complete a rodada da Oficina de Ideias e volte à atividade.' }
+  // A rodada é obrigatória mesmo em uma missão com outras ações e perguntas, e quem diz o que rever
+  // são as escolhas da pessoa.
+  if (
+    typeof c.workshop === 'object' &&
+    v.oficina !== 'sim' &&
+    (!falta || falta.key === 'oficina')
+  ) {
+    const dia = diaDaOficina(c.workshop)
+    const { fala } = conferirOficina(c.band, dia, v.plano ?? inicioDaOficina(c.band, dia))
+    return { key: 'oficina', hint: fala.filter(Boolean).join(' ') }
+  }
   if (!falta && c.typing && v.digitou !== 'sim')
-    return { key: 'digitou', hint: 'Complete a rodada de digitação e volte à atividade.' }
+    return { key: 'digitou', hint: 'Digite o texto até a última letra.' }
   if (!falta) return undefined
   const tem = v[falta.key]
   const engano = falta.when?.find((w) => confere(falta.key, w.is, tem))

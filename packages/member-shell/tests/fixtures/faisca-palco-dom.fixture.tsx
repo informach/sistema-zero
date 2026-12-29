@@ -199,7 +199,7 @@ test('a Digitação retoma o teclado após Rever e Dica, e a dica mora no cartã
     await act(async () => {
       await import('../../src/components/simulador')
     })
-    const treino = el.querySelector('[data-treino-da-aula]')
+    const treino = el.querySelector('.kz-dig')
     expect(treino).not.toBeNull()
     for (const nome of ['Rever', 'Dica']) {
       const botao = [...el.querySelectorAll('button')].find(

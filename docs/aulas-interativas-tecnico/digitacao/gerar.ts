@@ -16,8 +16,8 @@ const area = 'pc-codigos-maquinas'
 const chaveRodada = (r: number) => `rodada-${r + 1}`
 const instrucao = (f: Faixa) =>
   f === 'faisca'
-    ? 'Toque na tecla igual. Volte e confira.'
-    : 'Copie o modelo e toque em Voltar à atividade. Depois, confira.'
+    ? 'Toque na tecla igual à letra.'
+    : 'Copie o modelo. A última letra já confere sozinha.'
 function rodadas(f: Faixa, p: Pratica, nivel: number, id: string, textos: Pratica['textos']) {
   return textos.map((phrase, i) =>
     montar(
@@ -37,7 +37,7 @@ function rodadas(f: Faixa, p: Pratica, nivel: number, id: string, textos: Pratic
           ],
         ],
         faz: [`digitar ${phrase}`],
-        confere: [['digitou', 'sim', 'Complete a sequência e volte à atividade.']],
+        confere: [['digitou', 'sim', 'Digite até a última letra.']],
         fim:
           i === 2 && p.conclusao
             ? p.conclusao
@@ -56,18 +56,15 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
   const ajuda =
     n === 1
       ? 'Você pode usar o teclado físico ou o da tela.'
-      : 'Ative Dicas para ver a próxima tecla. Pause para rever a orientação.'
+      : 'Toque em Dica para ver a próxima tecla. Vá no seu ritmo.'
   const titulo = 'Digitação'
-  const orientar =
-    f === 'faisca'
-      ? 'Toque na tecla igual. Conclua a rodada e confira.'
-      : 'Copie o modelo, toque em Concluir rodada e depois em Conferir.'
+  const orientar = instrucao(f)
   const pratica = rodadas(f, p, nivel, `a-${n}`, p.treino)
   const momentos = pratica.map((interaction, i) => ({
     key: chaveRodada(i),
     title: ['Para começar', 'Outra sequência', 'Última rodada'][i],
     rever: p.dica,
-    interaction: { ...interaction, prompt: orientar },
+    interaction,
   }))
   const exemplo =
     f === 'faisca' ? `Vamos começar com ${modelo}.` : `Comece com “${modelo}”. ${ajuda}`
@@ -75,7 +72,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
   const blocks = [
     {
       key: 'video-1',
-      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Demonstre “${modelo}” no teclado e mostre como concluir a rodada e conferir.`,
+      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Demonstre “${modelo}” no teclado e mostre que a última letra certa já confere a rodada.`,
     },
     {
       key: 'orientacao',
@@ -133,10 +130,7 @@ function atividade(f: Faixa, p: Pratica, j: number, i: number) {
   const desafio = j === 3
   const difficulty = niveis[j]![2]
   const series = rodadas(f, p, j, `b-${j + 1}-${i + 1}`, p.textos)
-  const supports = [
-    'Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.',
-    p.dica,
-  ]
+  const supports = ['Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.', p.dica]
   const levels = faixa.anos[0]
   const medio = ['realizador', 'visionario'].includes(f)
   return {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirAtalho } from './fixtures/medir-atalho.mjs'
 
 /**
  * O Início, o Aprender, a trilha, o curso e a aula das sete faixas no Chromium: cada tela aparece, as
@@ -20,29 +21,6 @@ const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.sp
 const so = valor('so')?.split(',')
 const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
-// A largura das letras varia entre os sistemas. Conferir o ícone, a letra, o
-// espaço e o ajuste ao texto renderizado em vez de fixar a soma em pixels.
-async function conferirAtalho(link, nome, fonte, icone, intervalo, borda) {
-  const medidas = await link.evaluate((a) => {
-    const palavra = a.querySelector('span')
-    const texto = palavra.getBoundingClientRect()
-    const svg = a.querySelector('svg').getBoundingClientRect()
-    return {
-      palavra: palavra.textContent.trim(),
-      fonte: getComputedStyle(palavra).fontSize,
-      icone: svg.width,
-      intervalo: Math.max(texto.left - svg.right, svg.left - texto.right),
-      livre: a.getBoundingClientRect().width - texto.width - svg.width,
-      cortado: palavra.scrollWidth > palavra.clientWidth,
-    }
-  })
-  assert.equal(medidas.palavra, nome)
-  assert.equal(medidas.fonte, fonte)
-  assert.equal(medidas.icone, icone)
-  assert.ok(Math.abs(medidas.intervalo - intervalo) < 0.1, JSON.stringify(medidas))
-  assert.ok(Math.abs(medidas.livre - intervalo - 2 * borda) < 0.1, JSON.stringify(medidas))
-  assert.equal(medidas.cortado, false)
-}
 
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
@@ -257,6 +235,40 @@ await runKidsComponentBrowser(
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
             }
+            if (
+              nome === 'Aprender' &&
+              ['construtor', 'inventor', 'arquiteto', 'visionario'].includes(faixa)
+            ) {
+              const desafio = page.locator('section[aria-labelledby^="aprender-desafio-"]').first()
+              const escala = await desafio.evaluate((cartao) => {
+                const estilo = (seletor) => getComputedStyle(cartao.querySelector(seletor))
+                const imagem = cartao.querySelector('.kz-figura').getBoundingClientRect()
+                return {
+                  titulo: Number.parseFloat(estilo('h2').fontSize),
+                  secao: Number.parseFloat(
+                    getComputedStyle(
+                      document.querySelector(
+                        'h2.kz-secao:not([id^="aprender-desafio-"]):not(.kz-destaque__titulo)',
+                      ),
+                    ).fontSize,
+                  ),
+                  conta: estilo('.kz-progresso__conta').fontWeight,
+                  quadrado: imagem.width === imagem.height,
+                  cortado: cartao.scrollWidth > cartao.clientWidth,
+                }
+              })
+              assert.ok(Math.abs(escala.titulo - escala.secao * 0.92) < 0.02)
+              assert.equal(escala.conta, '900')
+              assert.ok(escala.quadrado && !escala.cortado)
+            }
+            if (nome === 'Curso' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
+              const premios = page.locator('[aria-labelledby="curso-premios"]')
+              const [vertical, horizontal] = await premios.evaluate((el) => {
+                const css = getComputedStyle(el)
+                return [Number.parseFloat(css.paddingTop), Number.parseFloat(css.paddingLeft)]
+              })
+              assert.ok(vertical > 0 && Math.abs(vertical - horizontal * 0.75) < 0.01)
+            }
             if (nome === 'Aprender' || nome === 'Curso') {
               const capa = page.locator(
                 '.kz-destaque:is([data-lugar="aprender"], [data-lugar="curso"])',
@@ -323,6 +335,39 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Inicio' && !['faisca', 'explorador'].includes(faixa)) {
+              const titulos = page.locator(
+                '[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome:visible',
+              )
+              const medidas = await titulos.evaluateAll((lista) =>
+                lista.map((titulo) => {
+                  const coluna = titulo.parentElement
+                  const cartao = titulo.closest('.kz-cartaz')
+                  return {
+                    largura: titulo.getBoundingClientRect().width,
+                    disponivel: coluna.getBoundingClientRect().width,
+                    intervalo: parseFloat(getComputedStyle(coluna).rowGap),
+                    corpo: parseFloat(getComputedStyle(coluna).fontSize),
+                    vao: getComputedStyle(cartao).rowGap,
+                    borda: getComputedStyle(cartao).paddingTop,
+                  }
+                }),
+              )
+              assert.ok(medidas.length > 0)
+              for (const item of medidas) {
+                assert.equal(item.largura, item.disponivel)
+                assert.equal(item.intervalo, item.corpo / 2)
+                assert.equal(item.vao, item.borda)
+              }
+            }
+            if (nome === 'Inicio' && faixa === 'explorador' && largura === 1440) {
+              const capa = page.locator('.kz-destaque[data-lugar="inicio"]')
+              const selo = await capa.locator('.kz-destaque__placas .kz-selo').first().boundingBox()
+              const bola = await capa.locator('.kz-partes__bola').first().boundingBox()
+              assert.equal(Math.round(selo.height), 33)
+              assert.equal(bola.width, 44)
+              assert.equal(bola.height, 44)
+            }
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 390) {
               const ver = page.getByRole('link', { name: /^Ver o curso / }).first()
               const caixa = await ver.boundingBox()
@@ -349,6 +394,74 @@ await runKidsComponentBrowser(
                 assert.ok((await ouvir.boundingBox()).width > 1)
               }
             }
+            if (
+              ['Inicio', 'Aprender', 'Curso'].includes(nome) &&
+              ['explorador', 'construtor', 'inventor'].includes(faixa) &&
+              largura >= 640 &&
+              largura < 1024
+            ) {
+              const figura = page.locator('.kz-destaque[data-lugar] .kz-destaque__figura')
+              if (nome !== 'Curso' || (await figura.count())) {
+                const escala = await figura.first().evaluate((el) => {
+                  const regua = document.createElement('span')
+                  regua.style.cssText = 'position:absolute;width:var(--fx-zappy)'
+                  el.append(regua)
+                  const tamanho = regua.getBoundingClientRect().width
+                  regua.remove()
+                  return el.getBoundingClientRect().width / tamanho
+                })
+                assert.ok(Math.abs(escala - (nome === 'Inicio' ? 0.9 : 0.62)) < 0.001)
+              }
+            }
+            if (nome === 'Aprender' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
+              const etapas = page.locator('.kz-etapas-da-capa .kz-bolinhas')
+              const medidas = await etapas.evaluate((fila) => {
+                const regua = document.createElement('span')
+                regua.style.cssText = 'position:absolute;width:var(--fx-ladrilho)'
+                fila.append(regua)
+                const lado = regua.getBoundingClientRect().width
+                regua.remove()
+                const atual = fila.querySelector('[data-estado="agora"]')
+                return {
+                  lado,
+                  atual: atual.getBoundingClientRect().width,
+                  outra: fila.querySelector('i:not([data-estado="agora"])').getBoundingClientRect()
+                    .width,
+                  vao: getComputedStyle(fila).columnGap,
+                  cabe: fila.scrollWidth <= fila.clientWidth,
+                }
+              })
+              const base = medidas.lado * (largura < 1024 ? 0.74 : 1)
+              assert.ok(Math.abs(medidas.atual - base * 1.08) < 0.05)
+              assert.ok(Math.abs(medidas.outra - base * 0.84) < 0.05)
+              assert.equal(medidas.vao, largura < 1024 ? '3px' : '24px')
+              assert.ok(medidas.cabe)
+            }
+            if (nome === 'Aprender') {
+              const outras = page.locator('[aria-labelledby="aprender-outras"]')
+              const capa = outras.locator('.kz-outras-capa').first()
+              const medidas = await capa.evaluate((foto) => {
+                const estilo = getComputedStyle(foto)
+                const titulo = foto.nextElementSibling
+                const pontos = titulo.querySelector('.kz-bolinhas')
+                return {
+                  selo:
+                    Number.parseFloat(estilo.getPropertyValue('--fx-selo')) *
+                    Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
+                  largura: foto.getBoundingClientRect().width,
+                  topo: titulo.getBoundingClientRect().top - foto.getBoundingClientRect().top,
+                  ponto:
+                    pontos &&
+                    Number.parseFloat(getComputedStyle(pontos).getPropertyValue('--kz-lado')),
+                }
+              })
+              const faisca = faixa === 'faisca'
+              const escala = JOVENS.includes(faixa) ? 0.95 : 0.9
+              const esperado = faisca && largura >= 1024 ? 104 : medidas.selo * escala
+              assert.ok(Math.abs(medidas.largura - esperado) < 0.02, JSON.stringify(medidas))
+              if (!faisca) assert.equal(medidas.topo, 0)
+              if (!JOVENS.includes(faixa)) assert.equal(medidas.ponto, faisca ? 1.125 : 0.9375)
+            }
             if (nome === 'Aprender' && JOVENS.includes(faixa)) {
               const passos = page.locator('.kz-passos-aprender > li')
               assert.equal(await passos.count(), 3)
@@ -357,12 +470,40 @@ await runKidsComponentBrowser(
                 'none',
               )
             }
+            if (nome === 'Trilha') {
+              const icones = page.locator('.kz-trilha-troca .kz-abas button > svg')
+              const medidas = await icones.evaluateAll((itens) =>
+                itens.map((icone) => {
+                  const { width, height } = icone.getBoundingClientRect()
+                  return [width, height, Number.parseFloat(getComputedStyle(icone).fontSize)]
+                }),
+              )
+              assert.equal(medidas.length, 2)
+              for (const [w, h, fonte] of medidas) {
+                assert.equal(w, h)
+                assert.ok(Math.abs(w - 1.2 * fonte) < 0.02)
+              }
+            }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
+              const apoios = await page.locator('.kz-cabecalho .kz-ouvir--apoios').boundingBox()
+              assert.equal(Math.round(apoios.width), 142)
+              assert.equal(apoios.y, 94)
               const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
               const caminho = abas.getByRole('tab', { name: 'Caminho' })
               assert.equal(Math.round((await caminho.boundingBox()).width), 160)
             }
             if (nome === 'Aprender' && ['arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+              const progresso = page.locator('.kz-destaque .kz-progresso')
+              const conta = await progresso.evaluate((barra) => {
+                const texto = barra.querySelector('.kz-progresso__conta')
+                return {
+                  largura: barra.getBoundingClientRect().width,
+                  fonte: getComputedStyle(texto).fontSize,
+                  corpo: getComputedStyle(barra).fontSize,
+                }
+              })
+              assert.ok(conta.largura <= 420)
+              assert.equal(conta.fonte, conta.corpo)
               const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
               await ajuda.waitFor()
               const caixa = await ajuda.boundingBox()

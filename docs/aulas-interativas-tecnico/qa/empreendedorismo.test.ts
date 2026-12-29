@@ -54,8 +54,11 @@ for (const f of FAIXAS)
       const avaliar = (steps: [string, string][]) =>
         simLogica.evaluate(c, s, { mechanic: 'simulador', id: c.id, steps }, {} as never).result
       expect(avaliar([])).toBe('not_yet')
-      for (const invalida of ['', 'sim', '2,8', '1,1,2,3', 'banana,uva,maçã,banana', '999,5,0'])
+      for (const invalida of ['sim', '2,8', '1,1,2,3', 'banana,uva,maçã,banana', '999,5,0'])
         expect(reproduzir(c, [['oficina', invalida]])).toBeNull()
+      // A cesta vazia é um passo (a criança tirou tudo); nas outras faixas, nada escolhido não é ação.
+      if (f === 'faisca' || f === 'explorador') expect(avaliar([['oficina', '']])).toBe('not_yet')
+      else expect(reproduzir(c, [['oficina', '']])).toBeNull()
       expect(avaliar(s.example)).toBe('passed')
       ids.add(c.id)
       alvos.add(alvo)

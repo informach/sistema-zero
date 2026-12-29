@@ -1,10 +1,12 @@
 /**
  * A página solta do computador das atividades, com o CSS de verdade do Kids.
  * `bun playground/computador.mjs [arquivos.json...]`: escreve `.cache/computador/index.html`. Sem
- * arquivos, usa as bibliotecas do Construtor.
+ * arquivos, usa as bibliotecas do Construtor. Aceita também manifesto de aula e de desafio.
+ * `--pratica=<digitacao|empreendedorismo>`: as bibliotecas, as aulas e os desafios da matéria, nas sete faixas.
  *
  * `--aulas=<faixa>=<glob dos manifestos>` (pode repetir) monta, em `.cache/aulas`, uma página por
- * atividade do "Faça você" de qualquer curso: é o que o `palavras.mjs` percorre.
+ * atividade do "Faça você" de qualquer curso: é o que o `palavras.mjs` percorre. Com `--inteiras`, uma
+ * página por aula, com todas as rodadas, e `<faixa>/dois`: as duas primeiras aulas na mesma parte.
  */
 import { mkdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
@@ -17,18 +19,42 @@ const kids = resolve(pacote, '../community-kids')
 const deAulas = process.argv
   .filter((a) => a.startsWith('--aulas='))
   .map((a) => a.slice(8).split('='))
+const inteiras = process.argv.includes('--inteiras')
 const saida = resolve(pacote, deAulas.length ? '.cache/aulas' : '.cache/computador')
 await mkdir(saida, { recursive: true })
 const pedidos = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const pasta = resolve(pacote, '../../docs/aulas-interativas/construtor/simuladores/bibliotecas')
+const pratica = process.argv.find((a) => a.startsWith('--pratica='))?.slice(10)
+if (pratica !== undefined) {
+  if (!['digitacao', 'empreendedorismo'].includes(pratica)) throw Error('Prática desconhecida')
+  // O Glob do Bun não expande chaves aninhadas. Uma busca vazia não pode cair nas
+  // missões do Construtor e deixar as rodadas das outras faixas sem conferência.
+  const conteudo = resolve(pacote, '../../docs/aulas-interativas')
+  const arquivosDaPratica = [
+    `*/bibliotecas/${pratica}/{basico,intermediario,avancado}.json`,
+    `*/${pratica}/nativo/aula-*.manifesto.json`,
+    `*/${pratica}/avaliacoes/*-desafio-final.json`,
+  ].flatMap((padrao) => {
+    const parte = [...new Glob(padrao).scanSync(conteudo)]
+    if (!parte.length) throw Error(`Nenhum arquivo encontrado para ${padrao}`)
+    return parte
+  })
+  pedidos.push(...arquivosDaPratica.sort().map((a) => resolve(conteudo, a)))
+}
 const arquivos = pedidos.length
   ? pedidos.map((a) => resolve(a))
   : [...new Glob('*.json').scanSync(pasta)].map((a) => resolve(pasta, a))
 
 const missoes = []
 for (const arquivo of deAulas.length ? [] : arquivos) {
-  const { activities } = await Bun.file(arquivo).json()
-  for (const a of activities)
+  const { activities, blocks = [] } = await Bun.file(arquivo).json()
+  // As rodadas de uma aula entram soltas, como as da biblioteca.
+  const nome = arquivo.replaceAll('\\', '/').split('/').slice(-4).join('-').replace(/\..*$/, '')
+  for (const b of blocks)
+    for (const [i, { interaction }] of (b.content?.activity?.momentos ?? []).entries())
+      if (interaction.config?.mechanic === 'simulador')
+        missoes.push({ ...interaction, arquivo: nome, chave: b.key, rodada: i + 1 })
+  for (const a of activities ?? [])
     for (const variante of a.content.variants)
       for (const [i, passo] of variante.steps.entries()) {
         const { interaction } = passo.workspace ?? {}
@@ -55,6 +81,20 @@ for (const [faixa, glob] of deAulas)
   ].sort()) {
     const { title, blocks, sections } = await Bun.file(resolve(pacote, '../..', arquivo)).json()
     const curso = arquivo.replaceAll('\\', '/').replace('.manifesto.json', '').split('/').slice(-3)
+    if (inteiras) {
+      const b = blocks.find((x) => x.content?.activity?.momentos)
+      const parte = sections.findIndex((x) => x.blockKeys.includes(b?.key)) + 1
+      if (b)
+        aulas.push({
+          aula: `${faixa}/${curso.join('/')}`,
+          parte,
+          faixa,
+          title,
+          blocks: [b],
+          sections,
+        })
+      continue
+    }
     for (const b of blocks)
       for (const [i, momento] of (b.content?.activity?.momentos ?? []).entries()) {
         const parte = sections.findIndex((x) => x.blockKeys.includes(b.key)) + 1
@@ -66,7 +106,22 @@ for (const [faixa, glob] of deAulas)
         aulas.push({ aula, parte, faixa, title, blocks: [so], sections })
       }
   }
-for (const arquivo of deAulas.length
+if (inteiras)
+  for (const faixa of new Set(deAulas.map(([f]) => f))) {
+    const [a, b] = aulas.filter((x) => x.faixa === faixa)
+    if (!b) continue
+    const [um, dois] = [a.blocks[0], { ...b.blocks[0], key: `${b.blocks[0].key}-2` }]
+    const sections = [{ key: 'dois', title: a.title, blockKeys: [um.key, dois.key] }]
+    aulas.push({
+      aula: `${faixa}/dois`,
+      parte: 1,
+      faixa,
+      title: a.title,
+      blocks: [um, dois],
+      sections,
+    })
+  }
+for (const arquivo of deAulas.length || pratica
   ? []
   : [...new Glob('*/*.manifesto.json').scanSync(cursos)].sort()) {
   const { title, blocks, sections } = await Bun.file(resolve(cursos, arquivo)).json()
@@ -127,7 +182,10 @@ await Bun.write(
 <meta name="viewport" content="width=device-width" /><title>O computador das atividades</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="kids.css" />
-<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}</style>
+<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}
+.pagina-do-pc{display:flex;width:100%}.pagina-do-pc>main{flex:1;min-width:0}
+.pagina-do-pc>aside{width:var(--fx-menu);flex:none;background:#0f1a33}
+@media (width<64rem){.pagina-do-pc{display:block;padding-block:var(--kids-topo) var(--kids-barra);background:#0f1a33}.pagina-do-pc>aside{display:none}}</style>
 <script>window.process={env:{NODE_ENV:"production"}}</script>
 </head><body><div id="app" style="display:flex;flex-direction:column;min-height:100dvh"></div>
 <script src="missoes.js"></script><script type="module" src="computador-entry.js"></script></body></html>`,

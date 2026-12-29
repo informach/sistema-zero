@@ -689,7 +689,7 @@ const PROTO: Readonly<Record<string, Proto>> = {
     rever: 'No vídeo: a soma de todos é 45; as três linhas têm a mesma soma: 45 ÷ 3 = 15.',
     festa: 'Isso! Todas as linhas, colunas e diagonais somam 15.',
     plano: ['Somar todos', 'Repartir em 3', 'Completar'],
-    prever: 'A soma de cada linha passa de 10?',
+    prever: 'De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?',
     opcoes: ['Passa', 'Não passa'],
     previsao: 0,
     contexto:

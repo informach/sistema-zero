@@ -112,7 +112,10 @@ import {
   SectionGateError,
   SectionLockedError,
 } from '../../src/domain/learning/learning.errors'
-import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import {
+  LearningIdentityUnavailableError,
+  LearningProgressConfirmationExpiredError,
+} from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { sectionProgressRevision } from '../../src/domain/learning/section-progress-calculation'
@@ -12949,6 +12952,51 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(lessonEvidence)
         .where(eq(lessonEvidence.lessonId, fixture.lessonId)),
     ).toHaveLength(0)
+  })
+
+  test('rascunho: sinal de confirmação tardia só depois do COMMIT, nunca em rollback', async () => {
+    for (const confirmado of [false, true]) {
+      const { scope } = child()
+      const fixture = await activityFixture()
+      const db = current().db
+      let agora = base
+      const atrasado = new Proxy(db, {
+        get(target, property, receiver) {
+          if (property !== 'transaction') return Reflect.get(target, property, receiver)
+          return async (
+            work: Parameters<typeof db.transaction>[0],
+            options: Parameters<typeof db.transaction>[1],
+          ) => {
+            const result = await target.transaction(async (tx) => {
+              const value = await work(tx)
+              if (!confirmado) throw new LearningIdentityUnavailableError()
+              return value
+            }, options)
+            agora += 3000
+            return result
+          }
+        },
+      })
+      const repo = new DrizzleLearningActivityRepository(atrasado, () => new Date(agora))
+      const error = await rejected(() =>
+        repo.save(
+          scope,
+          { lessonId: fixture.lessonId, progress: fixture.progress },
+          fixture.publication,
+        ),
+      )
+      expect(error).toBeInstanceOf(LearningIdentityUnavailableError)
+      expect(error instanceof LearningProgressConfirmationExpiredError).toBe(confirmado)
+      const salvo = await new DrizzleLearningActivityRepository(db, clock).read(
+        scope,
+        fixture.lessonId,
+      )
+      expect(salvo.blocks.some((b) => b.blockId === fixture.videoId)).toBe(confirmado)
+      if (confirmado)
+        expect(salvo.blocks.find((b) => b.blockId === fixture.videoId)?.updatedAt).toBe(
+          fixture.progress.updatedAt,
+        )
+    }
   })
 
   test('navegação, vídeo, materiais e tentativas mantêm origem A com autores B/C e login A cercado', async () => {

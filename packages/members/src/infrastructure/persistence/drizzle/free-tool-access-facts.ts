@@ -38,7 +38,7 @@ export async function readFreeToolAccessFactsOn(
 ): Promise<FreeToolAccessFacts> {
   const commercialExempt = context.commercialExempt
   const payer = commercialExempt ? null : context.financialOrigin.accountId,
-    tool = selection.resource.tool,
+    tool = selection.resource.tool === 'sonora' ? 'studio' : selection.resource.tool,
     ref = creativeToolAccessRef(
       tool === 'studio' ? 'estudio-completo' : tool,
       selection.catalogAudience,
@@ -83,7 +83,11 @@ export async function readFreeToolAccessFactsOn(
   if ((byProfile || familyId) && context.identity.kind === 'learner_profile') {
     const coverage = await readProfileLicenseEvidenceOn(
       tx,
-      { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
+      {
+        profileId: context.identity.profileId,
+        resource: { ...selection.resource, tool },
+        action: 'start',
+      },
       () => window.assertCurrent(),
       budget,
       phase === 'commit',

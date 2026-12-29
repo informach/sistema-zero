@@ -99,7 +99,8 @@ export class FreeToolAccessService {
     if (source.kind === 'learner_profile' && result.view.mode === 'editor') {
       try {
         this.deps.shadow.observeTools(source.identity.profileId, {
-          [request.selection.resource.tool === 'studio'
+          [request.selection.resource.tool === 'studio' ||
+          request.selection.resource.tool === 'sonora'
             ? 'estudio-completo'
             : request.selection.resource.tool]: result.view.canReserve,
         })

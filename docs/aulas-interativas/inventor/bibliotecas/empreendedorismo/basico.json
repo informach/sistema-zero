@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Confira o que funcionou e mude só a parte que ainda precisa melhorar."
                     ],
@@ -118,7 +118,7 @@
                       "id": "of-iv-1",
                       "band": "inventor",
                       "title": "Laboratório de ideias",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira o que funcionou e mude só a parte que ainda precisa melhorar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Laboratório de ideias",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira o que funcionou e mude só a parte que ainda precisa melhorar.",
                           "done": [
                             {
@@ -151,7 +151,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,0"]],
@@ -178,7 +178,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Confira o que funcionou e mude só a parte que ainda precisa melhorar."
                     ],
@@ -188,7 +188,7 @@
                       "id": "of-iv-2",
                       "band": "inventor",
                       "title": "Laboratório de ideias",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira o que funcionou e mude só a parte que ainda precisa melhorar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -201,7 +201,7 @@
                         {
                           "title": "Laboratório de ideias",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira o que funcionou e mude só a parte que ainda precisa melhorar.",
                           "done": [
                             {
@@ -221,7 +221,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "2,1"]],
@@ -248,7 +248,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Confira o que funcionou e mude só a parte que ainda precisa melhorar."
                     ],
@@ -258,7 +258,7 @@
                       "id": "of-iv-3",
                       "band": "inventor",
                       "title": "Laboratório de ideias",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira o que funcionou e mude só a parte que ainda precisa melhorar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -271,7 +271,7 @@
                         {
                           "title": "Laboratório de ideias",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira o que funcionou e mude só a parte que ainda precisa melhorar.",
                           "done": [
                             {
@@ -291,7 +291,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
@@ -409,7 +409,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -452,7 +452,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Descubra como a pessoa percebe o sinal e quando precisa dele."],
                     "config": {
                       "mechanic": "simulador",
@@ -460,7 +460,7 @@
                       "id": "of-iv-s10-1",
                       "band": "inventor",
                       "title": "Um recado a tempo",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -473,7 +473,7 @@
                         {
                           "title": "Um recado a tempo",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
                           "done": [
                             {
@@ -494,7 +494,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
@@ -521,7 +521,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Descubra como a pessoa percebe o sinal e quando precisa dele."],
                     "config": {
                       "mechanic": "simulador",
@@ -529,7 +529,7 @@
                       "id": "of-iv-s10-2",
                       "band": "inventor",
                       "title": "Um recado a tempo",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -542,7 +542,7 @@
                         {
                           "title": "Um recado a tempo",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
                           "done": [
                             {
@@ -563,7 +563,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -590,7 +590,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Descubra como a pessoa percebe o sinal e quando precisa dele."],
                     "config": {
                       "mechanic": "simulador",
@@ -598,7 +598,7 @@
                       "id": "of-iv-s10-3",
                       "band": "inventor",
                       "title": "Um recado a tempo",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -611,7 +611,7 @@
                         {
                           "title": "Um recado a tempo",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
                           "done": [
                             {
@@ -632,7 +632,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "2,0"]],
@@ -750,7 +750,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -793,7 +793,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
                     ],
@@ -803,7 +803,7 @@
                       "id": "of-iv-s11-1",
                       "band": "inventor",
                       "title": "Cada coisa em seu lugar",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -816,7 +816,7 @@
                         {
                           "title": "Cada coisa em seu lugar",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                           "done": [
                             {
@@ -837,7 +837,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -864,7 +864,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
                     ],
@@ -874,7 +874,7 @@
                       "id": "of-iv-s11-2",
                       "band": "inventor",
                       "title": "Cada coisa em seu lugar",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -887,7 +887,7 @@
                         {
                           "title": "Cada coisa em seu lugar",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                           "done": [
                             {
@@ -908,7 +908,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "2,1"]],
@@ -935,7 +935,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
                     ],
@@ -945,7 +945,7 @@
                       "id": "of-iv-s11-3",
                       "band": "inventor",
                       "title": "Cada coisa em seu lugar",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -958,7 +958,7 @@
                         {
                           "title": "Cada coisa em seu lugar",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                           "done": [
                             {
@@ -979,7 +979,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,0"]],

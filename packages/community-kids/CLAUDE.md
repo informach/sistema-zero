@@ -258,6 +258,10 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 - **Diagnósticos e simulados** (`/bibliotecas/[libraryId]/avaliacoes`):
   `bibliotecas/lista-de-avaliacoes.tsx`. A frase de novidade é da faixa (`fraseDaNovidade`); o
   `ASSESSMENT_NOVELTY_TEXT` do core é o texto do adulto, na Família.
+- **Digitação e Oficina de Ideias na biblioteca** (29/12/2026): a matéria, o nível e a parada saem de `lugarDaPratica`
+  (`bibliotecas/catalogo-praticas.ts`), pelo título; é dele a placa, o desafio final das sete faixas e a "Próxima parada"
+  (`praticaDepois`). Atividade nova ou renomeada entra nesse catálogo, senão a placa diz Matemática e o fim só volta ao mapa.
+  Prévia: `tests/visual/serve-activity-interactive-preview.ts`, `?jogo=1&materia=digitacao&perfil=visionario&nivel=avancado`.
 - **Desafio final da Faísca** (`jogos/na-trilha.tsx`, `desafio`): o jogo de perguntas ou de escolhas
   que fecha a trilha. Placa escura com o troféu, histórias numeradas (`Rodadas historias`), acerto no
   balão com "Próxima história" no pé e "Você venceu o desafio final!" no fim. O nome vem do título.

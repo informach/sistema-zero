@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque o total de cada pedido de 60 adesivos no lugar dele.",
+                "prompt": "Compare 60 adesivos. Monte os totais de A sem frete, de A com frete e de B com entrega. Uma peça sobra.",
                 "hints": [
                   "Quantos pacotes de cada loja fazem sessenta adesivos? Veja como cada loja cobra a entrega.",
                   "Quanto A economiza em produtos? Compare esse valor ao frete único."
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque o saldo do fim de cada semana marcada.",
+                "prompt": "Complete o saldo no fim das semanas 2, 3 e 5. Uma peça sobra.",
                 "hints": [
                   "Parta dos R$ 60 e some semana a semana. A terceira semana é diferente.",
                   "Quanto falta para a meta no fim da quinta semana? Procure o ajuste que cobre exatamente isso."

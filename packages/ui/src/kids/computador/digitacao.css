@@ -1,1376 +1,985 @@
-/* Peças do treino de digitação, medidas na janela do programa, inclusive no modo ampliado. */
+/* A rodada de digitação: a frase, a linha do dedo e o teclado. As medidas são da própria peça, porque
+   ela mora em lugares de tamanhos diferentes: a biblioteca, o cartão da aula e a janela do programa. */
 @layer components {
-  @keyframes kz-dt-voo {
-    50% {
-      transform: translateY(-5px) rotate(-3deg);
+  .kz-dig {
+    --dig-tecla: clamp(2.75rem, 5.35dvh, 3rem);
+    --dig-letra: 2.55rem;
+    --dig-mao: 7rem;
+    --dig-chao: #cfdcf3;
+    container: kz-dig / inline-size;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    font-weight: 800;
+    outline: none;
+  }
+  .kz-dig[data-faixa="explorador"] {
+    --dig-tecla: clamp(2.75rem, 6.6dvh, 3.75rem);
+    --dig-letra: 3.35rem;
+    --dig-mao: 8rem;
+  }
+  .kz-missao-na-aula .kz-dig[data-faixa="explorador"] {
+    --dig-tecla: clamp(2.75rem, 5.8dvh, 3.25rem);
+  }
+  .kz-dig[data-faixa="inventor"] {
+    --dig-letra: 2.45rem;
+    --dig-mao: 6.5rem;
+  }
+  .kz-dig[data-sobria] {
+    --dig-tecla: clamp(2.75rem, 6.2dvh, 3.5rem);
+    --dig-letra: 2.35rem;
+    --dig-mao: 6.5rem;
+    --dig-chao: #dfe6f1;
+  }
+  .kz-dig[data-no-programa] {
+    --dig-tecla: clamp(2.75rem, 5dvh, 3rem);
+    --dig-mao: 5.75rem;
+    &[data-faixa="explorador"] {
+      --dig-letra: 2.75rem;
     }
   }
-  .kz-digitacao {
-    line-height: 1.3;
-    font-weight: 800;
-    :where(button:not(.kz-botao, .kz-programa__botoes button, .kz-ouvir)) {
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+  .kz-dig-palco {
+    min-height: 0;
+    /* Na Faísca o chão do ateliê fica à vista, e as letras continuam no meio. */
+    > .kz-palco__frente[data-no-chao] {
+      justify-content: center;
     }
-    button:disabled {
-      cursor: default;
+  }
+  /* A rodada desenha o próprio lugar: o palco dos jogos em volta dela não aparece. */
+  .kz-palco:has(.kz-dig) {
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-palco__frente:has(.kz-dig) > .fg-stage {
+    display: flex;
+    flex: 1;
+  }
+  .kz-dig-mesa,
+  .kz-dig-palco > .kz-palco__frente {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.875rem;
+    justify-content: center;
+    min-width: 0;
+  }
+  .kz-dig-palco > .kz-palco__frente:not([data-solto]) {
+    padding: calc(var(--fx-vao) * 0.7);
+  }
+
+  /* ── A folha: as mãos, a frase e a linha do dedo ── */
+  .kz-dig-folha {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 0.375rem;
+    justify-content: center;
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 0.35);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+  /* Sem lugar desenhado, a folha ocupa o que sobra em cima do teclado. */
+  .kz-dig-mesa > .kz-dig-folha {
+    flex: 1 1 auto;
+    max-height: 23.75rem;
+  }
+  .kz-dig-folha__alto {
+    display: flex;
+    flex: 1;
+    gap: 0.625rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kz-dig .kz-dig-mao {
+    flex: none;
+    width: var(--dig-mao);
+    height: auto;
+  }
+  .kz-dig-frase {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.375rem 0;
+    justify-content: center;
+    min-width: 0;
+    color: var(--sz-ink-muted);
+    font: 800 var(--dig-letra) / 1 var(--font-display);
+  }
+  .kz-dig-palavra {
+    display: flex;
+    gap: 0.09em;
+    white-space: nowrap;
+  }
+  .kz-dig-letra {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0.78em;
+    height: 1.5em;
+    padding-inline: 0.05em;
+    border-radius: 0.28em;
+    &[data-fina] {
+      min-width: 0.5em;
     }
-    button:focus-visible {
-      outline: 3px solid var(--kz-azul);
-      outline-offset: 3px;
+    &[data-estado="feita"] {
+      color: var(--kz-certo-texto);
     }
-    :where(svg.lucide) {
+    &[data-estado="agora"] {
+      background: var(--kz-quase-suave);
+      box-shadow: inset 0 -5px 0 var(--kz-amarelo);
+      color: var(--sz-ink);
+    }
+    /* O espaço é um lugar vazio com o fundo desenhado: dá para contar e para ver que é a vez dele. */
+    &[data-espaco]:is([data-estado="agora"], .kz-dig[data-faixa="explorador"] &)::after {
+      content: "";
+      width: 0.5em;
+      height: 0.16em;
+      margin-top: 0.75em;
+      border: 3px solid;
+      border-top: 0;
+      border-radius: 0 0 5px 5px;
+    }
+    &[data-espaco][data-estado="feita"]::after {
+      visibility: hidden;
+    }
+  }
+  .kz-dig-guia {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+    min-height: 3rem;
+    font-size: var(--fx-texto);
+  }
+  .kz-dig-guia__lado {
+    display: flex;
+    flex: 1;
+    gap: 0.875rem;
+    align-items: center;
+    min-width: 0;
+    &:last-child {
+      justify-content: flex-end;
+    }
+  }
+  .kz-dig-guia__meio {
+    display: grid;
+    flex: none;
+    place-items: center;
+    max-width: 100%;
+    font-weight: 900;
+  }
+  .kz-dig-dedo,
+  .kz-dig-fim,
+  .kz-dig-numero {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .kz-dig-kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.125rem;
+    height: 2.125rem;
+    padding-inline: 0.5em;
+    border-radius: 0.5625rem;
+    background: var(--kz-amarelo);
+    box-shadow: 0 3px 0 #d99400;
+    color: #0f1a33;
+    font: inherit;
+  }
+  .kz-dig-curto {
+    display: none;
+    text-decoration: none;
+  }
+  .kz-dig-espera {
+    color: var(--sz-ink-muted);
+  }
+  .kz-dig-fim {
+    white-space: normal;
+    > svg {
+      flex: none;
+      width: 1.4em;
+      height: 1.4em;
+      color: var(--kz-certo-texto);
+    }
+    &:not([data-treinar]) {
+      color: var(--kz-certo-texto);
+    }
+  }
+  .kz-dig-numero {
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio, 0.9em);
+    > svg {
       width: 1.3em;
       height: 1.3em;
-      stroke-width: 2.6;
-      flex: none;
-    }
-    h1,
-    h2,
-    p {
-      margin: 0;
-    }
-    h1,
-    h2,
-    .kz-dt-title,
-    .kz-dt-phrase,
-    kbd {
-      font: 800 1.8rem / 1.1 var(--font-display, "Baloo 2", sans-serif);
-    }
-    .kz-programa__dentro {
-      padding: 0;
-      gap: 0;
-    }
-    & > header {
-      background: var(--sz-over-action);
-      padding: 6px 10px 6px 18px;
-      position: relative;
-      border-bottom: 2px solid color-mix(in srgb, var(--sz-action) 20%, white);
-    }
-    .kz-programa__nome {
-      display: flex;
-      align-items: center;
-    }
-    .kz-dt-title {
-      font-size: calc(var(--fx-apoio) * 1.48);
-    }
-    & > header > .kz-ladrilho {
-      --kz-lado: 34px;
-    }
-    nav {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      justify-content: center;
-    }
-    header nav {
-      position: absolute;
-      inset: 0 auto 0 50%;
-      transform: translateX(-50%);
-    }
-    nav button,
-    .kz-dt-square,
-    .kz-dt-subbtn,
-    .kz-dt-mission,
-    .kz-dt-stats,
-    .kz-dt-stats > div,
-    .kz-dt-settings,
-    .kz-dt-coach,
-    .kz-dt-top,
-    .kz-dt-bottom,
-    .kz-dt-guide,
-    .kz-dt-sub,
-    .kz-dt-stars,
-    .kz-dt-actions,
-    .kz-dt-summary,
-    .kz-dt-results > div,
-    .kz-dt-choices button {
-      display: flex;
-      align-items: center;
-    }
-    nav button,
-    .kz-dt-square,
-    .kz-dt-subbtn {
-      justify-content: center;
-      font: 900 var(--fx-apoio) / 1 var(--font-nunito, Nunito, sans-serif);
-      gap: 8px;
-      border-radius: 13px;
-      min-height: 40px;
-      padding: 0 16px;
-      color: var(--sz-ink-muted);
-    }
-    nav button[aria-current] {
       color: var(--sz-action);
-      background: white;
-      box-shadow: 0 2px 0 color-mix(in srgb, var(--sz-action) 25%, white);
     }
-    nav button:hover,
-    .kz-programa__botoes button:hover {
-      background: #ffffffb8;
-    }
-    .kz-dt-mobileNav {
-      display: none;
-    }
-    .kz-dt-train {
-      display: flex;
-      flex: 1;
-      min-height: min-content;
-      width: min(100%, 1160px);
-      margin: 0 auto;
-      padding: clamp(12px, 2.3vh, 24px) 3.6% 1.4%;
-      justify-content: space-evenly;
-      gap: clamp(12px, 2vh, 23px);
-      --keyH: clamp(37px, 5.85vh, 61px);
-    }
-    .kz-dt-train,
-    .kz-dt-guide,
-    .kz-dt-stats span,
-    .kz-dt-panel,
-    dialog[open] {
-      flex-direction: column;
-    }
-    .kz-dt-top,
-    .kz-dt-bottom {
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .kz-dt-mission {
-      gap: 14px;
-      flex: 1;
-    }
-    .kz-dt-mission .kz-ladrilho,
-    .kz-dt-choices .kz-ladrilho {
-      --kz-lado: 50px;
-    }
-    .kz-dt-mission h1 {
-      font-size: clamp(1.4rem, 2.6cqw, 2rem);
-    }
-    .kz-dt-sub {
-      font-size: var(--fx-apoio);
-      color: var(--sz-ink-muted);
-      gap: 8px;
-      font-weight: 800;
-    }
-    .kz-dt-sub b {
-      color: var(--sz-field);
-    }
-    .kz-dt-stats {
-      gap: 24px;
-    }
-    .kz-dt-stats > div {
-      gap: 8px;
-    }
-    .kz-dt-stats span {
-      font-size: calc(var(--fx-apoio) * 0.85);
-      line-height: 1.1;
-      display: flex;
-      color: var(--sz-ink-muted);
-      font-weight: 800;
-    }
-    .kz-dt-stats strong {
-      font-size: calc(var(--fx-apoio) * 1.19);
-      font-weight: 1000;
-      line-height: 1.35;
+    > b {
       color: var(--sz-ink);
+      font-size: 1.12em;
       font-variant-numeric: tabular-nums;
     }
-    .kz-dt-stats small {
-      font-size: 0.75em;
-    }
-    .kz-dt-stats svg {
-      color: var(--sz-action);
-      width: 1.55em;
-      height: 1.55em;
-    }
-    .kz-dt-stats > div:last-child svg {
-      color: var(--kz-amarelo-degrau);
-      fill: var(--kz-amarelo);
-    }
-    .kz-dt-settings {
-      gap: 12px;
-      padding-left: 22px;
-      border-left: 2px solid var(--sz-line);
-      margin-left: 5px;
-    }
-    .kz-dt-square,
-    .kz-dt-subbtn {
-      min-height: 44px;
-      background: white;
-      border: 2px solid var(--sz-line);
-      box-shadow: 0 3px var(--sz-card-step);
-      color: var(--sz-ink);
-    }
-    .kz-dt-square {
-      width: 46px;
-      padding: 0;
-    }
-    .kz-dt-square:hover,
-    .kz-dt-subbtn:hover,
-    .kz-dt-choices button:hover {
-      background: var(--sz-surface-2);
-      border-color: var(--sz-card-step);
-    }
-    .kz-dt-square:active,
-    .kz-dt-subbtn:active,
-    .kz-dt-choices button:active {
-      transform: translateY(3px);
-      box-shadow: none;
-    }
-    .kz-dt-scene {
-      position: relative;
-      isolation: isolate;
-      background: color-mix(in srgb, var(--sz-action-light) 13%, var(--sz-card));
-      height: clamp(125px, 20dvh, 198px);
-      flex: none;
-      border-radius: var(--fx-raio-carta);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 1.5%;
-      margin-bottom: 4px;
-      box-shadow: 0 3px var(--kz-verde);
-    }
-    .kz-dt-garden {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: inherit;
-      z-index: -2;
-    }
-    .kz-dt-zappy {
-      position: absolute;
-      height: 83%;
-      max-width: 17%;
-      object-fit: contain;
-      left: 5%;
-      top: 7%;
-      filter: drop-shadow(0 5px 0 #10356914);
-      animation: kz-dt-voo 4s ease-in-out infinite;
-    }
+  }
 
-    .kz-dt-prompt {
-      text-align: center;
-      text-wrap: balance;
-      font-size: clamp(1rem, 1.65cqw, 1.2rem);
-      font-weight: 900;
-      color: var(--sz-ink-muted);
+  /* ── O teclado ── */
+  .kz-dig-teclado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4375rem;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    background: var(--dig-chao);
+  }
+  .kz-dig-fileira {
+    display: flex;
+    /* Uma fileira pode ocupar duas linhas sem encolher a área de toque. */
+    flex-wrap: wrap;
+    gap: 0.4375rem;
+    justify-content: center;
+  }
+  /* A barra de espaço sozinha na fileira não precisa da largura toda. */
+  .kz-dig-fileira[data-so-espaco] > .kz-dig-tecla {
+    max-width: 28.75rem;
+  }
+  .kz-dig[data-faixa="explorador"] .kz-dig-fileira {
+    &[data-recuo="3"] {
+      padding-inline: 2.2%;
     }
-    .kz-dt-phrase {
-      font-size: min(4.4cqw, 3.2rem);
-      letter-spacing: 0.025em;
-      line-height: 1.2;
-      white-space: pre;
-      display: flex;
-      align-items: center;
-      gap: 0.025em;
-      margin-top: 7px;
+    &[data-recuo="2"] {
+      padding-inline: 6%;
     }
-    .kz-dt-phrase.kz-dt-long {
-      font-size: min(3.8cqw, 2.8rem);
-    }
-    .kz-dt-word {
-      display: flex;
-      gap: inherit;
-    }
-    .kz-dt-word > span {
-      min-width: 0.33em;
-      text-align: center;
-    }
-    .kz-dt-typed {
-      color: var(--kz-verde);
-    }
-    .kz-dt-phrase .kz-dt-cursor {
-      background: var(--sz-action);
-      color: white;
-      min-width: 0.78em;
-      padding: 0 0.06em;
-      border-radius: 0.22em;
-      box-shadow: 0 0.075em 0 var(--sz-action-step);
-    }
-    .kz-dt-wrong .kz-dt-cursor {
-      background: var(--kz-vermelho);
-      box-shadow: 0 0.075em var(--kz-vermelho-degrau);
-    }
-    .kz-dt-wrong .kz-dt-prompt {
-      color: var(--kz-vermelho-degrau);
-    }
-    .kz-dt-progress {
-      position: absolute;
-      bottom: -5px;
-      left: 1%;
-      width: 98%;
-      height: 13px;
-      border-radius: 16px;
-      background: white;
-      border: 2px solid #b5d4be;
-      overflow: hidden;
-    }
-    .kz-dt-progress div {
-      height: 100%;
-      background: var(--kz-verde);
-      transition: width 0.18s;
-      border-radius: inherit;
-    }
-    .kz-dt-goalstar.lucide {
-      position: absolute;
-      right: -0.6%;
-      bottom: -12px;
-      color: var(--kz-amarelo-degrau);
-      fill: var(--kz-amarelo);
-      width: 34px;
-      height: 34px;
-      stroke-width: 1.8;
-      filter: drop-shadow(0 2px white) drop-shadow(0 -2px white);
-    }
-    .kz-dt-keyboard {
-      margin: 4px auto 0;
-      background: var(--sz-ground);
-      border-radius: var(--fx-raio-carta);
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      --g: clamp(4px, 0.64cqw, 9px);
-      padding: clamp(8px, 1.25cqw, 16px);
-      padding-bottom: calc(clamp(8px, 1.25cqw, 16px) + 3px);
-      gap: calc(var(--g) + 3px);
-      box-shadow: 0 4px 0 var(--sz-card-step);
-      border: 2px solid var(--sz-line);
-      user-select: none;
-    }
-    .kz-dt-row {
-      display: flex;
-      gap: var(--g);
-    }
-    .kz-dt-key {
-      background: color-mix(in srgb, var(--finger) 22%, white);
-      border-radius: clamp(7px, 1cqw, 12px);
-      box-shadow:
-        0 4px 0 color-mix(in srgb, var(--finger) 59%, var(--sz-line)),
-        inset 0 0 0 1.5px color-mix(in srgb, var(--finger) 43%, white);
-      height: var(--keyH);
-      min-width: 0;
-      display: grid;
-      place-items: center;
-      font: 950 clamp(16px, 2cqw, 25px) / 1 var(--font-nunito, Nunito, sans-serif);
-      position: relative;
-      color: var(--sz-ink);
-    }
-    .kz-dt-key.kz-dt-special,
-    .kz-dt-r4 .kz-dt-key {
-      background: var(--sz-card);
-      box-shadow:
-        0 4px 0 var(--sz-card-step),
-        inset 0 0 0 1.5px var(--sz-line);
-      font-size: clamp(13px, 1.48cqw, 18px);
-      color: var(--sz-ink-muted);
-    }
-    .kz-dt-key i {
-      position: absolute;
-      bottom: 10%;
-      width: 33%;
-      height: 3px;
-      border-radius: 2px;
-      background: currentColor;
-      opacity: 0.58;
-    }
-    .kz-dt-key.kz-dt-held {
-      background: var(--kz-quase-suave);
-      box-shadow: 0 4px 0 var(--kz-amarelo-degrau);
-    }
-    .kz-dt-key.kz-dt-next {
-      color: white;
-      background: var(--sz-action);
-      box-shadow:
-        0 4px 0 var(--sz-action-step),
-        0 0 0 2px white,
-        0 1px 0 4px var(--sz-action);
-      z-index: 1;
-    }
-    .kz-dt-key:hover:not(:disabled) {
-      filter: brightness(0.96);
-    }
-    .kz-dt-key:active:not(:disabled),
-    .kz-dt-key.kz-dt-flash:not(.kz-dt-next) {
-      transform: translateY(3px);
-      box-shadow: inset 0 0 0 2px var(--sz-field);
-    }
-    .kz-dt-bottom {
-      min-height: 70px;
-      margin-top: 3px;
-    }
-    .kz-dt-subbtn {
-      padding: 0 14px;
-    }
-    .kz-dt-tips i {
-      border-radius: 18px;
-      background: var(--sz-field);
-      width: 36px;
-      height: 22px;
-      padding: 3px;
-    }
-    .kz-dt-tips i:after {
+  }
+  .kz-dig-tecla {
+    position: relative;
+    display: flex;
+    flex: var(--largura, 1) 1 0;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    height: var(--dig-tecla);
+    padding: 0;
+    border: 0;
+    border-radius: 0.6875rem;
+    background: #fff;
+    box-shadow: 0 3px 0 #aab9d3;
+    color: #0f1a33;
+    font: 900 calc(var(--dig-tecla) * 0.4) / 1 var(--font-sans, inherit);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    /* A cor do dedo: uma faixa embaixo da letra ou, do Arquiteto em diante, um pontinho. */
+    &::before {
       content: "";
-      width: 16px;
-      height: 16px;
-      background: white;
-      display: block;
-      border-radius: 100%;
-      transition: translate 0.15s;
+      position: absolute;
+      inset: auto 0.5625rem 0.25rem;
+      height: 4px;
+      border-radius: 9px;
+      background: var(--dedo);
     }
-    .kz-dt-tips[aria-pressed="true"] i {
-      background: var(--kz-verde);
+    > svg {
+      width: 1.25rem;
+      height: 1.25rem;
     }
-    .kz-dt-tips[aria-pressed="true"] i:after {
-      translate: 14px;
-    }
-    .kz-dt-tips[aria-pressed="true"] svg {
-      color: var(--kz-amarelo-degrau);
-      fill: var(--kz-amarelo);
-    }
-    .kz-dt-coach {
-      justify-content: center;
-      gap: 1.4cqw;
-      flex: 1;
-    }
-    .kz-dt-hand {
-      width: min(10.5cqw, 13vh, 127px);
-      overflow: visible;
-    }
-    .kz-dt-guide {
-      gap: 6px;
-      text-align: center;
-      font-size: clamp(14px, 1.6cqw, 19px);
-      min-width: 19cqw;
-    }
-    .kz-dt-guide strong {
-      font-weight: 900;
-    }
-    .kz-dt-guide kbd {
-      font-size: calc(var(--fx-apoio) * 1.4);
-      padding: 3px 11px;
-      border-radius: 10px;
-      min-width: 40px;
-      background: var(--sz-over-action);
-      border: 2px solid var(--sz-action);
-      color: var(--sz-action-step);
-      box-shadow: 0 2px 0 var(--sz-action-step);
-    }
-    .kz-dt-panel {
-      display: flex;
-      align-items: center;
-      width: min(90%, 780px);
-      margin: auto;
-      text-align: center;
-      padding: 30px 0;
-      gap: 18px;
-    }
-    .kz-dt-panel h1 {
-      font-size: calc(var(--fx-apoio) * 2.3);
-    }
-    .kz-dt-panel p,
-    dialog p {
-      color: var(--sz-ink-muted);
-    }
-    .kz-dt-choices,
-    .kz-dt-results {
-      width: 100%;
-      display: grid;
-      gap: 14px;
-    }
-    .kz-dt-choices button,
-    .kz-dt-results > div {
-      text-align: left;
-      border: 2px solid var(--sz-line);
-      border-radius: var(--fx-raio);
-      gap: 18px;
-      padding: 16px 22px;
-      width: 100%;
-    }
-    .kz-dt-choices button {
-      box-shadow: 0 4px 0 var(--sz-card-step);
-    }
-    .kz-dt-choices small,
-    .kz-dt-choices button div .kz-dt-skill {
-      font-size: var(--fx-apoio);
-      color: var(--sz-ink-muted);
-    }
-    .kz-dt-choices h2 {
-      font-size: calc(var(--fx-apoio) * 1.4);
-    }
-    .kz-dt-stars {
-      gap: 4px;
-      margin-left: auto;
-      color: var(--sz-card-step);
-    }
-    .kz-dt-stars .kz-dt-lit {
-      fill: var(--kz-amarelo);
-      stroke: var(--kz-amarelo-degrau);
-    }
-    .kz-dt-summary {
-      gap: 24px;
-    }
-    .kz-dt-summary img {
-      width: 110px;
-    }
-    .kz-dt-summary h2 {
-      margin-bottom: 12px;
-    }
-    .kz-dt-results > div {
-      padding: 8px 14px;
-      font-weight: 900;
-    }
-    .kz-dt-results {
-      gap: 8px;
-    }
-    dialog {
-      margin: auto;
-      max-height: 92dvh;
-      overflow: auto;
-      border: none;
-      background: white;
-      border-radius: var(--fx-raio-janela);
-      color: inherit;
-      padding: 28px;
-      width: min(92%, 490px);
-      box-shadow: 0 6px var(--sz-card-step);
-    }
-    dialog[open] {
-      display: flex;
-      text-align: center;
-      align-items: center;
-      gap: 16px;
-    }
-    dialog[open] img {
-      width: 118px;
-    }
-    dialog::backdrop {
-      background: rgb(15 26 51 / 0.53);
-      backdrop-filter: blur(3px);
-    }
-    dialog h2 {
-      font-size: calc(var(--fx-apoio) * 2);
-    }
-    dialog .kz-dt-stars {
-      margin: 0;
-      font-size: calc(var(--fx-apoio) * 1.55);
-    }
-    .kz-dt-actions {
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-block: 6px;
-    }
-    .kz-botao {
+    &:is(button) {
       cursor: pointer;
     }
-    @container kz-janela (max-width: 800px) {
-      header nav {
+    &:focus-visible {
+      outline: 3px solid var(--kz-azul);
+      outline-offset: 2px;
+      z-index: 2;
+    }
+    &[data-tecla="Shift"],
+    &.kz-dig-tecla--espaco,
+    &.kz-dig-tecla--quieta {
+      font-size: 0.9375rem;
+    }
+    &.kz-dig-tecla--quieta,
+    &[data-tecla="Shift"] {
+      &::before {
         display: none;
-      }
-      .kz-dt-mobileNav {
-        display: block;
-        border-bottom: 2px solid var(--sz-line);
-        padding: 7px 0;
-      }
-      .kz-dt-mobileNav button[aria-current] {
-        background: var(--sz-over-action);
-        box-shadow: none;
-      }
-      .kz-dt-train {
-        padding-inline: 2.5%;
-      }
-      .kz-dt-top {
-        gap: 10px;
-      }
-      .kz-dt-stats {
-        gap: 13px;
-      }
-      .kz-dt-mission {
-        gap: 10px;
-      }
-      .kz-dt-mission .kz-ladrilho {
-        --kz-lado: 38px;
-      }
-      .kz-dt-settings {
-        gap: 8px;
-        padding: 0;
-        border: 0;
-        margin: 0;
-      }
-      .kz-dt-subbtn {
-        padding: 0 10px;
-      }
-      .kz-dt-subbtn span {
-        display: none;
-      }
-      .kz-dt-coach {
-        gap: 10px;
-      }
-      .kz-dt-guide {
-        min-width: 165px;
-      }
-      .kz-dt-keyboard {
-        --g: 4px;
-        padding-inline: 7px;
-      }
-      .kz-dt-key.kz-dt-special {
-        font-size: calc(var(--fx-apoio) * 0.75);
-      }
-      .kz-dt-hand {
-        width: 11cqw;
       }
     }
-    @container kz-janela (max-width: 610px) {
-      .kz-dt-top {
-        flex-wrap: wrap;
-        row-gap: 8px;
-      }
-      .kz-dt-mission {
-        flex: auto;
-      }
-      .kz-dt-settings {
-        order: 1;
-      }
-      .kz-dt-stats {
-        order: 2;
-      }
-      .kz-dt-top .kz-dt-stats {
-        width: 100%;
-        justify-content: center;
-        gap: 24px;
-      }
-      .kz-dt-top .kz-dt-stats span {
-        flex-direction: row-reverse;
-        align-items: center;
-        gap: 6px;
-        font-size: calc(var(--fx-apoio) * 0.85);
-      }
-      .kz-dt-top .kz-dt-stats strong {
-        font-size: calc(var(--fx-apoio) * 0.9);
-      }
-      .kz-dt-stats svg {
-        width: 20px;
-        height: 20px;
-      }
-      .kz-dt-top .kz-dt-stats > div {
-        gap: 4px;
-      }
-      .kz-dt-title {
-        font-size: calc(var(--fx-apoio) * 1.25);
-      }
-      .kz-dt-mission h1 {
-        font-size: calc(var(--fx-apoio) * 1.17);
-      }
-      .kz-dt-sub {
-        font-size: calc(var(--fx-apoio) * 0.83);
-        gap: 5px;
-      }
-      .kz-dt-mission .kz-ladrilho {
+    &.kz-dig-tecla--quieta {
+      background: #e9eef7;
+      color: var(--sz-ink-muted);
+      cursor: default;
+    }
+    &[data-ligada] {
+      background: #d7e4ff;
+      box-shadow: 0 0 0 3px var(--kz-azul);
+      color: #0f1a33;
+      z-index: 1;
+    }
+    &[data-tocada] {
+      translate: 0 2px;
+      box-shadow: 0 1px 0 #aab9d3;
+    }
+    &[data-errada] {
+      background: #ffe2c4;
+      box-shadow: 0 0 0 3px #e07b00;
+      color: #7a3e00;
+      z-index: 1;
+      &::before {
         display: none;
       }
-      .kz-dt-square {
-        width: 39px;
-        min-height: 38px;
+    }
+    &[data-da-vez] {
+      background: var(--kz-amarelo);
+      box-shadow:
+        0 0 0 3px #d99400,
+        0 6px 0 3px #d99400;
+      color: #0f1a33;
+      z-index: 1;
+      &::before {
+        display: none;
       }
-      .kz-dt-mobileNav button {
-        padding: 0 8px;
-        font-size: calc(var(--fx-apoio) * 0.86);
-        gap: 4px;
-        min-height: 36px;
+      &[data-ligada] {
+        box-shadow: 0 0 0 3px var(--kz-azul);
+        translate: 0 3px;
       }
-      .kz-dt-mobileNav nav {
-        gap: 2px;
+    }
+  }
+  .kz-dig[data-sobria] .kz-dig-tecla::before {
+    inset: 0.4375rem 0.4375rem auto auto;
+    width: 7px;
+    height: 7px;
+  }
+  .kz-dig-tecla__relevo {
+    position: absolute;
+    bottom: 0.6875rem;
+    width: 1rem;
+    height: 3px;
+    border-radius: 9px;
+    background: currentColor;
+  }
+  .kz-dig[data-sobria] .kz-dig-tecla__relevo,
+  [data-da-vez] > .kz-dig-tecla__relevo {
+    bottom: 0.375rem;
+  }
+  .kz-dig-tecla__cima {
+    position: absolute;
+    top: 0.3125rem;
+    left: 0.5rem;
+    color: var(--sz-ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1;
+    [data-pede-shift] > & {
+      color: #0f1a33;
+    }
+  }
+
+  /* ── Faísca: a letra grande e as cinco teclas, direto no ateliê ── */
+  .kz-dig-inicio {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-evenly;
+    .kz-dig-frase {
+      --dig-quadro: clamp(5.5rem, 13.8dvh, 7.75rem);
+      flex: none;
+      gap: 0.75rem 1.125rem;
+      font-size: calc(var(--dig-quadro) * 0.68);
+    }
+    .kz-dig-palavra {
+      gap: 1.125rem;
+    }
+    .kz-dig-letra {
+      width: calc(var(--dig-quadro) * 1.05);
+      height: calc(var(--dig-quadro) * 1.12);
+      border-radius: 1.5rem;
+      background: rgb(255 255 255 / 0.72);
+      box-shadow: 0 0 0 3px #b9c6dc;
+      &[data-estado="agora"] {
+        background: #fff;
+        box-shadow: 0 0 0 5px var(--kz-amarelo);
       }
-      .kz-dt-train {
-        padding: 14px 3%;
-        gap: 14px;
-        --keyH: clamp(36px, 5.2vh, 48px);
+      &[data-estado="feita"] {
+        background: var(--kz-certo-suave);
+        box-shadow: 0 0 0 3px var(--kz-certo-texto);
       }
-      .kz-dt-scene {
-        height: clamp(120px, 18vh, 155px);
+    }
+    .kz-dig-letra__certa {
+      position: absolute;
+      top: -0.75rem;
+      right: 0;
+      display: grid;
+      place-items: center;
+      width: 2.125rem;
+      height: 2.125rem;
+      border-radius: 99px;
+      background: var(--kz-certo-texto);
+      color: #fff;
+      > svg {
+        width: 1.75rem;
+        height: 1.75rem;
       }
-      .kz-dt-garden {
-        height: 62%;
-        top: auto;
+    }
+    .kz-dig-teclado {
+      padding: 0;
+      background: none;
+      max-width: 100%;
+    }
+    .kz-dig-fileira {
+      gap: 1.25rem;
+    }
+    .kz-dig-tecla {
+      --dig-tecla: clamp(5.25rem, 14.2dvh, 8rem);
+      flex: none;
+      width: calc(var(--dig-tecla) * 1.12);
+      border-radius: 1.5rem;
+      font: 800 calc(var(--dig-tecla) * 0.5) / 1 var(--font-display);
+      box-shadow:
+        0 0 0 2px var(--sz-line),
+        0 8px 0 2px var(--sz-card-step);
+      &::before {
+        display: none;
       }
-      .kz-dt-zappy {
-        max-width: 19%;
-        top: auto;
-        bottom: 9%;
-        left: 1%;
-      }
-      .kz-dt-prompt {
-        font-size: calc(var(--fx-apoio) * 0.95);
-        max-width: 92%;
-        text-align: center;
-        position: relative;
-        top: -8%;
-      }
-      .kz-dt-phrase {
-        font-size: 6.6cqw;
-        letter-spacing: 0;
-        margin-left: 3%;
-      }
-      .kz-dt-phrase.kz-dt-long {
-        font-size: 5.65cqw;
-      }
-      .kz-dt-goalstar.lucide {
-        width: 26px;
-        height: 26px;
-      }
-      .kz-dt-progress {
-        height: 10px;
-      }
-      .kz-dt-keyboard {
-        --g: 3px;
-        padding: 6px 5px 9px;
-        border-radius: 14px;
-      }
-      .kz-dt-key {
-        border-radius: 5px;
-        font-size: clamp(12px, 3.8cqw, 18px);
-      }
-      .kz-dt-key.kz-dt-special,
-      .kz-dt-r4 .kz-dt-key {
-        font-size: clamp(10px, 2.95cqw, 14px);
-      }
-      .kz-dt-key.kz-dt-next {
+      &[data-errada] {
+        background: var(--kz-quase-suave);
         box-shadow:
-          0 3px 0 var(--sz-action-step),
-          0 0 0 1px white,
-          0 0 0 2px var(--sz-action);
+          0 0 0 4px #e07b00,
+          0 8px 0 4px #e07b00;
+        color: var(--kz-quase-texto);
       }
-      .kz-dt-key:disabled {
+      &[data-da-vez] {
+        box-shadow:
+          0 0 0 4px #d99400,
+          0 8px 0 4px #d99400;
+      }
+      &[data-tocada] {
+        translate: 0 4px;
+      }
+    }
+    .kz-dig-sons {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+  .kz-dig[data-no-programa] .kz-dig-inicio {
+    --dig-quadro: 6.5rem;
+    min-height: 20rem;
+    padding: 0.75rem;
+    border-radius: var(--fx-raio);
+    background: #fdf1dc;
+    .kz-dig-sons {
+      top: 0.75rem;
+      right: 0.75rem;
+    }
+  }
+
+  /* ── Tablet: os números descem para a segunda linha ── */
+  @container kz-dig (width < 54rem) {
+    .kz-dig-guia:has(.kz-dig-numero) {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.375rem 1rem;
+      padding-block-end: 0.25rem;
+      .kz-dig-guia__lado {
+        display: contents;
+      }
+      .kz-dig-guia__meio {
+        grid-area: 1 / 1 / 2 / 4;
+        justify-self: center;
+      }
+      .kz-dig-sons {
+        grid-area: 1 / 3;
+        justify-self: end;
+      }
+      .kz-dig-guia__lado:first-child > .kz-dig-numero {
+        grid-area: 2 / 1;
+        justify-self: end;
+      }
+      .kz-dig-guia__lado:last-child > .kz-dig-numero {
+        grid-area: 2 / 3;
+      }
+    }
+    .kz-dig-frase {
+      --dig-letra: 2.65rem;
+    }
+    .kz-dig[data-comprida="muito"] .kz-dig-frase {
+      --dig-letra: 1.95rem;
+    }
+    /* Em pé sobra altura: a tecla cresce para o dedo. */
+    .kz-dig-teclado {
+      --dig-tecla: clamp(2.75rem, 5.8dvh, 4.25rem);
+    }
+    .kz-dig[data-faixa="explorador"] .kz-dig-teclado {
+      --dig-tecla: clamp(2.75rem, 6.4dvh, 4.75rem);
+    }
+    .kz-dig[data-sobria] .kz-dig-teclado {
+      --dig-tecla: clamp(2.75rem, 5.4dvh, 4rem);
+    }
+    .kz-dig[data-no-programa] .kz-dig-teclado {
+      --dig-tecla: clamp(2.75rem, 4.9dvh, 3.75rem);
+    }
+    .kz-dig[data-comprida] .kz-dig-mao {
+      display: none;
+    }
+    .kz-dig-tecla[data-tecla="Shift"] .kz-dig-tecla__nome {
+      display: none;
+    }
+    .kz-dig-inicio .kz-dig-fileira {
+      gap: 0.875rem;
+    }
+    .kz-dig-inicio .kz-dig-tecla {
+      --dig-tecla: min(8rem, 15cqi);
+    }
+  }
+
+  /* Sem largura para as teclas dos lados, elas saem: antes, o Enter caía sozinho numa linha inteira. */
+  @container kz-dig (width < 47rem) {
+    .kz-dig-tecla[data-extra] {
+      display: none;
+    }
+  }
+
+  /* ── Celular: sem mãos e sem números, e só as teclas que a frase pede ── */
+  @container kz-dig (width < 38rem) {
+    .kz-dig-mesa,
+    .kz-dig-palco > .kz-palco__frente {
+      gap: 0.75rem;
+    }
+    /* Só a Faísca guarda o ateliê; nas outras, a folha e o teclado usam a largura toda. */
+    .kz-dig:not([data-faixa="faisca"]) .kz-dig-palco {
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      > .kz-palco__lugar {
         display: none;
       }
-      .kz-dt-keyboard:not([data-reduzido]) .kz-dt-r0 .kz-dt-key[data-key="-"],
-      .kz-dt-r1 .kz-dt-key:last-of-type,
-      .kz-dt-r1 .kz-dt-key:nth-last-of-type(2),
-      .kz-dt-r2 .kz-dt-key:nth-last-of-type(2),
-      .kz-dt-r3 .kz-dt-key:nth-of-type(2) {
-        display: none;
+      > .kz-palco__frente {
+        padding: 0;
       }
-      .kz-dt-bottom {
-        gap: 8px;
-        flex-wrap: wrap;
+    }
+    .kz-dig-mao,
+    .kz-dig-numero,
+    .kz-dig-inteiro,
+    .kz-dig-tecla__cima {
+      display: none;
+    }
+    .kz-dig-curto {
+      display: inline;
+    }
+    .kz-dig-guia {
+      min-height: 2.75rem;
+    }
+    .kz-dig-fim {
+      white-space: normal;
+    }
+    .kz-dig-guia__meio {
+      flex: 0 1 auto;
+    }
+    .kz-dig-guia__lado:last-child {
+      flex: 1 0 auto;
+    }
+    /* A linha do meio nunca passa por baixo do botão dos sons. */
+    .kz-dig-guia:has(.kz-dig-numero) {
+      grid-template-columns: minmax(0, 1fr) auto minmax(auto, 1fr);
+      gap: 0.375rem;
+      padding-block-end: 0;
+      .kz-dig-guia__meio {
+        grid-area: 1 / 2;
+      }
+    }
+    .kz-dig-folha {
+      padding: 0.625rem 0.5rem 0.25rem;
+    }
+    .kz-dig-dedo[data-com-shift] .kz-dig-dedo__nome {
+      display: none;
+    }
+    .kz-dig-frase {
+      --dig-letra: 2.1rem;
+    }
+    .kz-dig[data-comprida] .kz-dig-frase {
+      --dig-letra: 1.6rem;
+    }
+    .kz-dig[data-comprida="muito"] .kz-dig-frase {
+      --dig-letra: 1.35rem;
+    }
+    .kz-dig-teclado {
+      gap: 0.375rem;
+      padding: 0.5rem 0.3125rem;
+      border-radius: 0.875rem;
+    }
+    .kz-dig-fileira {
+      gap: 0.25rem;
+      &[data-recuo] {
+        padding-inline: 0;
+      }
+    }
+    .kz-dig-tecla {
+      --dig-tecla: 2.875rem;
+      border-radius: 0.5rem;
+      font-size: 1.1875rem;
+      &::before {
+        inset-inline: 0.25rem;
+      }
+    }
+    .kz-dig-tecla--espaco {
+      flex: none;
+      width: min(14.5rem, 68%);
+    }
+    /* A tecla é estreita: o pontinho do dedo fica em cima da letra, e não ao lado. */
+    .kz-dig[data-sobria] .kz-dig-tecla:not(.kz-dig-tecla--espaco)::before {
+      inset: 0.25rem auto auto calc(50% - 3px);
+      width: 6px;
+      height: 6px;
+    }
+    .kz-dig[data-sobria] .kz-dig-tecla {
+      padding-top: 0.25rem;
+    }
+    .kz-dig-inicio {
+      gap: 1rem;
+      .kz-dig-frase {
+        --dig-quadro: 4.875rem;
+        /* O botão dos sons fica acima da sequência. Até quatro cartões cabem
+           entre as bordas do ateliê, com os três espaços e as marcas de acerto. */
+        padding-block-start: 4.5rem;
+        &:has(.kz-dig-letra:nth-child(3)) {
+          --dig-quadro: min(4.5rem, calc((100cqi - 4.5rem) / 4.2));
+        }
+      }
+      .kz-dig-palavra {
+        gap: 0.625rem;
+      }
+      .kz-dig-teclado {
+        width: 100%;
+        padding: 0;
+      }
+      .kz-dig-fileira {
+        gap: 0.5rem;
+      }
+      .kz-dig-tecla {
+        --dig-tecla: 5.375rem;
+        flex: 1;
+        width: auto;
+        max-width: 6.25rem;
+        border-radius: 1.25rem;
+        font-size: 2.5rem;
+      }
+    }
+  }
+
+  /* ── Na aula, na biblioteca e no Meu Computador: a rodada inteira numa tela só ── */
+  .kz-missao-na-aula .kz-dig-teclado {
+    scroll-margin-block: 0.75rem
+      calc(var(--sz-lesson-nav-height, 0px) + var(--sz-lesson-tabs-height, 0px) + 5.25rem);
+  }
+  @media (52rem <= height < 60rem) and (width >= 40rem) {
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo)
+      .kz-dig[data-faixa="explorador"]:not([data-no-programa]) {
+      --dig-mao: 5.5rem;
+      --dig-letra: 2.7rem;
+      .kz-dig-palco > .kz-palco__frente {
+        gap: 0.625rem;
+        padding: 0.875rem;
+      }
+    }
+  }
+  @media (height < 52rem) and (width >= 40rem) {
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo, .kz-programa) .kz-dig {
+      --dig-mao: 4.25rem;
+      .kz-dig-palco > .kz-palco__frente {
+        gap: 0.5rem;
+        padding: 0.625rem;
+      }
+      .kz-dig-mesa {
+        gap: 0.5rem;
+      }
+      .kz-dig-folha {
+        gap: 0.125rem;
+        min-height: 0;
+        padding: 0.375rem 0.75rem 0.3125rem;
+      }
+      .kz-dig-frase {
+        --dig-letra: 2.1rem;
+      }
+      &[data-comprida] .kz-dig-frase {
+        --dig-letra: 1.75rem;
+      }
+      .kz-dig-guia {
+        min-height: 2.75rem;
+      }
+      .kz-dig-teclado {
+        gap: 0.3125rem;
+        padding: 0.5rem;
+      }
+      .kz-dig-inicio {
+        gap: 0.75rem;
+        min-height: 0;
+        .kz-dig-frase {
+          --dig-quadro: 4.5rem;
+        }
+        .kz-dig-tecla {
+          --dig-tecla: 5.25rem;
+        }
+        .kz-dig-teclado {
+          padding: 0;
+        }
+      }
+    }
+    .kz-missao-na-aula:not([data-cheia]):has(.kz-dig),
+    .kz-missao-na-aula:not([data-cheia]):has(.kz-dig) .kz-missao-corpo {
+      gap: calc(var(--fx-vao) * 0.4);
+    }
+  }
+  /* As teclas do Explorador são maiores: ali o dedo da vez já vai para o lado da palavra. */
+  @media (height < 52rem) and (width >= 64rem) {
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo, .kz-programa)
+      .kz-dig[data-faixa="explorador"] {
+      .kz-dig-folha {
+        flex-direction: row;
+        gap: 1.25rem;
+        align-items: center;
+      }
+      .kz-dig-guia__lado {
+        flex: none;
+      }
+    }
+  }
+  @media (width < 40rem) {
+    :is(.kz-missao-na-aula, .kz-jogo) .kz-dig:not([data-no-programa], [data-faixa="faisca"]) {
+      .kz-dig-mesa,
+      .kz-dig-palco > .kz-palco__frente {
+        gap: 0.5rem;
+      }
+      .kz-dig-folha {
+        padding-block: 0.375rem 0.1875rem;
+      }
+      .kz-dig-teclado {
+        gap: 0.25rem;
+        padding-block: 0.375rem;
+      }
+      .kz-dig-tecla {
+        --dig-tecla: 2.75rem;
+      }
+    }
+  }
+  /* Janela muito baixa: a frase e o dedo da vez dividem a mesma linha. */
+  @media (height < 46rem) and (width >= 64rem) {
+    /* Na janela do Meu Computador, a fala e o que ela explica também. */
+    .kz-programa:has(.kz-dig) .kz-balao__texto {
+      flex-flow: row wrap;
+      gap: 0 0.6em;
+      align-items: baseline;
+    }
+    .kz-programa .kz-dig .kz-dig-tecla {
+      --dig-tecla: 2.75rem;
+    }
+    .kz-programa .kz-dig .kz-dig-inicio .kz-dig-tecla {
+      --dig-tecla: 5.25rem;
+    }
+    :is(.kz-missao-na-aula, .kz-jogo, .kz-programa) .kz-dig {
+      .kz-dig-folha {
+        flex-direction: row;
+        align-items: center;
         justify-content: space-between;
       }
-      .kz-dt-coach {
-        flex-basis: 100%;
-        order: -1;
-      }
-      .kz-dt-hand {
-        width: 18cqw;
-      }
-      .kz-dt-guide {
-        font-size: calc(var(--fx-apoio) * 0.812);
-        min-width: 0;
-        flex: 1;
-      }
-      .kz-dt-guide kbd {
-        font-size: var(--fx-apoio);
-        min-width: 32px;
-      }
-      .kz-dt-subbtn {
-        min-height: 39px;
-        font-size: calc(var(--fx-apoio) * 0.875);
-      }
-      .kz-dt-subbtn span {
-        display: inline;
-      }
-      .kz-dt-panel {
-        padding: 20px 0;
-        gap: 14px;
-      }
-      .kz-dt-panel h1 {
-        font-size: calc(var(--fx-apoio) * 1.6);
-      }
-      .kz-dt-panel p,
-      .kz-dt-choices button div .kz-dt-skill,
-      .kz-dt-choices small,
-      .kz-dt-results > div {
-        font-size: calc(var(--fx-apoio) * 0.85);
-      }
-      .kz-dt-choices button,
-      .kz-dt-results > div {
-        gap: 8px;
-        padding: 12px 9px;
-      }
-      .kz-dt-choices h2,
-      .kz-dt-summary h2 {
-        font-size: calc(var(--fx-apoio) * 1.1);
-      }
-      .kz-dt-choices .kz-ladrilho,
-      .kz-dt-results .kz-ladrilho {
-        --kz-lado: 30px;
-      }
-      .kz-dt-choices .kz-dt-stars,
-      .kz-dt-results .kz-dt-stars {
-        font-size: calc(var(--fx-apoio) * 0.66);
-        gap: 1px;
-      }
-      .kz-dt-choices button > svg {
+      .kz-dig-mao,
+      .kz-dig-numero {
         display: none;
       }
-      .kz-dt-summary img {
-        width: 65px;
-      }
-      .kz-dt-summary {
-        gap: 8px;
-      }
-      .kz-dt-stats strong {
-        font-size: var(--fx-apoio);
-      }
-      & > header {
-        padding: 2px 5px 2px 12px;
+      .kz-dig-guia,
+      .kz-dig-guia__lado {
+        flex: none;
       }
     }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none;
-        transition: none;
-      }
-    }
-    /* A altura disponível depende da barra, do modo ampliado e da navegação compacta. */
-    .kz-programa__dentro {
-      container: treino / size;
-    }
-    @container treino (min-width: 611px) {
-      .kz-dt-train {
-        padding-block: clamp(9px, 2cqh, 21px);
-        gap: clamp(10px, 2cqh, 21px);
-        --keyH: clamp(32px, 6.93cqh, 62px);
-      }
-      .kz-dt-keyboard {
-        --g: clamp(4px, 1cqh, 8px);
-        padding: clamp(6px, 1.6cqh, 16px) 1.15% clamp(9px, 2.1cqh, 19px);
-      }
-      .kz-dt-scene {
-        height: clamp(100px, 23cqh, 198px);
-      }
-      .kz-dt-hand {
-        width: min(11cqw, 13.6cqh, 117px);
-      }
-      .kz-dt-guide {
-        min-width: 19cqw;
-      }
-    }
-    @container treino (max-height: 610px) and (min-width: 611px) {
-      .kz-dt-train {
-        --keyH: clamp(31px, 6.88cqh, 42px);
-        padding-block: 9px;
-        gap: 11px;
-      }
-      .kz-dt-scene {
-        height: clamp(96px, 22cqh, 137px);
-      }
-      .kz-dt-mission .kz-ladrilho {
-        --kz-lado: 41px;
-      }
-      .kz-dt-mission h1 {
-        font-size: calc(var(--fx-apoio) * 1.45);
-      }
-      .kz-dt-bottom {
-        min-height: 0;
-      }
-      .kz-dt-guide kbd {
-        font-size: var(--fx-apoio);
-      }
-      .kz-dt-guide {
-        gap: 4px;
-      }
-      .kz-dt-phrase,
-      .kz-dt-phrase.kz-dt-long {
-        font-size: min(4cqw, 7cqh);
-      }
-      .kz-dt-keyboard {
-        --g: 5px;
-      }
-    }
-    @container treino (max-width: 800px) and (min-width: 611px) {
-      .kz-dt-train {
-        --keyH: clamp(30px, calc(7cqh - 4px), 55px);
-      }
-      .kz-dt-scene {
-        height: clamp(85px, calc(23cqh - 18px), 155px);
-      }
-      .kz-dt-stats span {
-        font-size: calc(var(--fx-apoio) * 0.8);
-      }
-      .kz-dt-stats strong {
-        font-size: var(--fx-apoio);
-      }
-      .kz-dt-mission h1 {
-        font-size: calc(var(--fx-apoio) * 1.22);
-      }
-      .kz-dt-sub {
-        font-size: calc(var(--fx-apoio) * 0.86);
-      }
-      .kz-dt-hand {
-        width: min(11cqw, 11cqh);
-      }
-      .kz-dt-bottom {
-        min-height: 0;
-      }
-      .kz-dt-guide kbd {
-        font-size: var(--fx-apoio);
-      }
-      .kz-dt-keyboard {
-        --g: 4px;
-      }
-    }
-    @container treino (max-width: 610px) {
-      .kz-dt-train {
-        --keyH: clamp(30px, 6.05cqh, 48px);
-        gap: clamp(9px, 1.85cqh, 16px);
-        padding-block: clamp(7px, 1.85cqh, 17px);
-      }
-      .kz-dt-scene {
-        height: clamp(90px, 20cqh, 154px);
-      }
-      .kz-dt-bottom {
-        row-gap: 12px;
-      }
-    }
-    @container treino (max-width: 610px) and (max-height: 665px) {
-      .kz-dt-mobileNav {
-        padding: 3px 0;
-      }
-      .kz-dt-mobileNav button {
-        min-height: 32px;
-      }
-      .kz-dt-train {
-        --keyH: clamp(27px, 5.85cqh, 42px);
-        gap: 10px;
-        padding-block: 7px 10px;
-      }
-      .kz-dt-scene {
-        height: clamp(83px, 17.8cqh, 115px);
-      }
-      .kz-dt-top {
-        row-gap: 6px;
-      }
-      .kz-dt-keyboard {
-        padding-block: 4px 7px;
-        --g: 2.7px;
-      }
-      .kz-dt-hand {
-        width: min(17cqw, 10.6cqh);
-      }
-      .kz-dt-bottom {
-        row-gap: 7px;
-      }
-      .kz-dt-guide {
-        gap: 3px;
-      }
-      .kz-dt-guide kbd {
-        font-size: calc(var(--fx-apoio) * 0.93);
-        padding-block: 1px;
-      }
-      .kz-dt-subbtn {
-        min-height: 33px;
-        font-size: calc(var(--fx-apoio) * 0.8);
-      }
-      .kz-dt-prompt {
-        font-size: calc(var(--fx-apoio) * 0.83);
-      }
-    }
-    @container treino (max-width: 335px) {
-      .kz-dt-top {
-        gap: 4px;
-      }
-      .kz-dt-settings {
-        gap: 4px;
-      }
-      .kz-dt-mission h1 {
-        font-size: calc(var(--fx-apoio) * 1.03);
-      }
-      .kz-dt-square {
-        width: 34px;
-        min-height: 33px;
-      }
-      nav button {
-        font-size: 0.77rem;
-        padding-inline: 6px;
-      }
-    }
+  }
 
-    dialog:focus {
-      outline: none;
+  /* ── No Meu Computador ── */
+  .kz-abas-do-programa {
+    flex: 1;
+  }
+  .kz-programa .kz-balao > .kz-figura {
+    --kz-vezes: 0.8;
+  }
+  /* A janela já é branca: a fala fica no cinza do fundo da plataforma. */
+  .kz-programa .kz-balao__caixa:not([data-resposta]) {
+    background: var(--sz-ground);
+  }
+  .kz-pe-no-programa {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin: auto calc(var(--fx-vao) * -0.55) calc(var(--fx-vao) * -0.55);
+    padding: 0.625rem calc(var(--fx-vao) * 0.65);
+    border-top: 2px solid var(--sz-line);
+    background: var(--sz-card);
+    > :last-child:not(.kz-botao--branco) {
+      margin-inline-start: auto;
     }
-    .kz-dt-keyboard .kz-dt-key svg {
-      width: 1.25em;
-      height: 1.25em;
+  }
+  /* Em tela baixa o miolo rola, e o próximo passo continua à vista, também na janela do tablet. */
+  @container kz-janela (width >= 32rem) {
+    .kz-pe-no-programa {
+      position: sticky;
+      z-index: 2;
+      bottom: calc(var(--fx-vao) * -0.55);
     }
-    .kz-dt-stats strong {
-      min-width: 3.25em;
-    }
-    .kz-dt-stats > div:last-child strong {
-      min-width: 4.75em;
-    }
-    .kz-dt-hand {
-      pointer-events: none;
-    }
-    @container treino (max-width: 610px) {
-      .kz-dt-stats strong,
-      .kz-dt-stats > div:last-child strong {
-        min-width: auto;
+  }
+  .kz-dig-missoes {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+    align-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    > li {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+      gap: 0.75rem 0.875rem;
+      align-items: center;
+      padding: calc(var(--fx-vao) * 0.6);
+      > .kz-ladrilho {
+        --fx-ladrilho: 3rem;
       }
-      .kz-dt-scene.kz-dt-wrong .kz-dt-prompt {
-        font-size: calc(var(--fx-apoio) * 0.812);
-      }
-      .kz-dt-guide strong {
-        line-height: 1.14;
-      }
-    }
-    @container treino (max-width: 800px) and (min-width: 611px) {
-      .kz-dt-stats {
-        gap: 8px;
-      }
-      .kz-dt-top .kz-dt-stats > div {
-        gap: 4px;
-      }
-      .kz-dt-stats strong,
-      .kz-dt-stats > div:last-child strong {
-        min-width: auto;
-      }
-      .kz-dt-top .kz-dt-stats svg {
-        width: 20px;
-        height: 20px;
-      }
-      .kz-dt-settings {
-        gap: 6px;
-      }
-    }
-    @media (max-width: 480px) {
-      dialog[open] {
-        padding: 22px 14px;
-      }
-      .kz-dt-actions {
-        flex-direction: column-reverse;
-      }
-      .kz-dt-actions button {
-        width: 100%;
-      }
-    }
-
-    @container treino (max-width: 345px) {
-      .kz-dt-mobileNav button svg,
-      .kz-dt-subbtn > span,
-      .kz-dt-choices .kz-ladrilho,
-      .kz-dt-results .kz-ladrilho {
-        display: none;
-      }
-      .kz-dt-mobileNav button {
-        font-size: 0.83rem;
-        padding-inline: 7px;
-      }
-      .kz-dt-top .kz-dt-stats {
-        gap: 10px;
-      }
-      .kz-dt-top .kz-dt-stats svg {
-        display: none;
-      }
-      .kz-dt-choices button,
-      .kz-dt-results > div {
-        overflow-wrap: anywhere;
-      }
-    }
-    /* Em notebooks baixos a linha das mãos precisa caber junto do teclado. */
-    @container treino (min-width: 611px) and (max-height: 490px) {
-      .kz-dt-train {
-        --keyH: clamp(25px, 6.6cqh, 32px);
-        gap: 8px;
-        padding-block: 6px 8px;
-      }
-      .kz-dt-keyboard {
-        --g: 3px;
-        padding-block: 4px 7px;
-      }
-      .kz-dt-scene {
-        height: clamp(70px, 19cqh, 91px);
-        padding-bottom: 4px;
-      }
-      .kz-dt-phrase,
-      .kz-dt-phrase.kz-dt-long {
-        margin-top: 2px;
-        font-size: min(4cqw, 6.4cqh);
-      }
-      .kz-dt-mission h1 {
-        font-size: 1.18rem;
-      }
-      .kz-dt-sub,
-      .kz-dt-prompt,
-      .kz-dt-guide {
-        font-size: 0.9rem;
-      }
-      .kz-dt-hand {
-        width: 10cqh;
-      }
-      .kz-dt-key {
-        font-size: 1.05rem;
-      }
-      .kz-dt-square,
-      .kz-dt-subbtn {
-        min-height: 36px;
-      }
-    }
-    @container treino (max-width: 610px) and (max-height: 510px) {
-      .kz-dt-keyboard {
-        padding-block: 3px 5px;
-        --g: 2px;
-      }
-      .kz-dt-bottom {
-        min-height: 0;
-      }
-
-      .kz-dt-top {
-        flex-wrap: nowrap;
-      }
-      .kz-dt-top .kz-dt-stats,
-      .kz-dt-hand,
-      .kz-dt-subbtn > span,
-      .kz-dt-tips i {
-        display: none;
-      }
-      .kz-dt-mission {
-        min-width: 0;
-      }
-      .kz-dt-mission h1 {
-        font-size: 0.95rem;
-      }
-      .kz-dt-sub {
-        font-size: 0.75rem;
-        display: block;
-      }
-      .kz-dt-sub b {
-        margin-inline: 3px;
-      }
-      .kz-dt-train {
-        gap: 7px;
-        padding-block: 5px 8px;
-      }
-      .kz-dt-bottom {
-        flex-wrap: nowrap;
-        gap: 4px;
-      }
-      .kz-dt-coach {
-        order: 0;
-        flex: 1;
-      }
-      .kz-dt-guide kbd {
-        font-size: 0.8rem;
-      }
-      .kz-dt-guide strong {
-        font-size: 0.76rem;
-      }
-      .kz-dt-square {
-        width: 32px;
-      }
-      .kz-dt-scene {
-        height: clamp(68px, 16cqh, 82px);
-      }
-      .kz-dt-prompt {
-        top: 0;
-      }
-      .kz-dt-phrase {
-        margin-top: 3px;
-      }
-      .kz-dt-phrase.kz-dt-long {
-        font-size: 5.35cqw;
-      }
-    }
-    /* No celular deitado, a frase fica à esquerda e as cinco fileiras à direita. */
-    @media (orientation: landscape) and (max-height: 500px) {
-      @container kz-janela (max-width: 800px) {
-        header nav {
-          display: flex;
-          gap: 2px;
-        }
-        header nav button {
-          padding-inline: 6px;
-          font-size: 0.85rem;
-          min-height: 32px;
-        }
-        .kz-programa__nome:has(nav) .kz-dt-title,
-        .kz-dt-mobileNav {
-          display: none;
-        }
-        .kz-dt-top .kz-dt-sub {
-          display: none;
-        }
-      }
-      @container treino (max-width: 630px) {
-        .kz-dt-train .kz-dt-top {
-          justify-content: center;
-        }
-        .kz-dt-top:has(.kz-dt-settings > :nth-child(3)) .kz-dt-mission {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-          clip-path: inset(50%);
-        }
-        .kz-dt-train .kz-dt-guide {
-          flex-direction: row;
-          align-items: center;
-        }
-        .kz-dt-top .kz-dt-mission h1 {
-          font-size: 0.76rem;
-          overflow-wrap: anywhere;
-        }
-      }
-      & > header {
-        padding-block: 1px;
-      }
-      .kz-dt-mobileNav {
-        padding: 0;
-      }
-      .kz-dt-mobileNav button {
-        min-height: 30px;
-      }
-      .kz-dt-train {
+      > div {
         display: grid;
-        grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto;
-        align-items: center;
-        gap: 4px 12px;
-        padding: 4px 10px 7px;
-        --keyH: clamp(24px, calc(19cqh - 11px), 42px);
+        grid-column: 2 / -1;
       }
-      .kz-dt-top {
-        grid-column: 1;
-        gap: 4px;
-        flex-wrap: nowrap;
+      > .kz-estrelas {
+        grid-column: 1 / 3;
+        justify-self: start;
       }
-      .kz-dt-top .kz-dt-stats,
-      .kz-dt-top .kz-ladrilho,
-      .kz-dt-hand,
-      .kz-dt-subbtn > span,
-      .kz-dt-tips i,
-      .kz-dt-zappy,
-      .kz-dt-garden,
-      .kz-dt-goalstar {
-        display: none;
+      > .kz-botao {
+        justify-self: end;
       }
-      .kz-dt-mission h1 {
-        font-size: 0.88rem;
+    }
+  }
+  .kz-dig-missoes > li,
+  .kz-dig-evolucao section {
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+  .kz-dig-evolucao {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0.875rem;
+    align-content: center;
+    > div {
+      display: grid;
+      gap: 0.875rem;
+      align-content: start;
+    }
+    section {
+      padding: calc(var(--fx-vao) * 0.6);
+    }
+    h2 {
+      margin: 0 0 0.4em;
+      font: 800 var(--fx-letra) / 1.15 var(--font-display);
+    }
+    ul,
+    dl,
+    p {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li,
+    dl > div {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.45em;
+      border-top: 2px solid var(--sz-ground-alt);
+    }
+    dl > div:first-child {
+      border-top: 0;
+    }
+    dt {
+      color: var(--sz-ink-muted);
+    }
+    dd {
+      margin: 0;
+      font-weight: 900;
+      text-align: end;
+    }
+  }
+  .kz-dig-teclas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    > kbd {
+      display: grid;
+      place-items: center;
+      min-width: 4rem;
+      height: 4rem;
+      padding-inline: 0.75rem;
+      border-radius: 0.875rem;
+      background: #fff;
+      box-shadow:
+        0 0 0 2px var(--sz-line),
+        0 5px 0 2px var(--sz-card-step);
+      color: var(--sz-ink);
+      font: 900 1.75rem / 1 inherit;
+    }
+  }
+  @container kz-janela (width < 40rem) {
+    .kz-dig-missoes,
+    .kz-dig-evolucao {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+    .kz-abas-do-programa {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      > button {
+        flex-direction: column;
+        gap: 0.125rem;
+        padding-inline: 0.25rem;
       }
-      .kz-dt-sub {
-        font-size: 0.72rem;
-        display: block;
+    }
+    .kz-dig-missoes > li {
+      gap: 0.75rem 0.5rem;
+      > .kz-botao {
+        gap: 0.4rem;
+        padding-inline: 0.75rem;
       }
-      .kz-dt-sub b {
-        margin-inline: 3px;
+    }
+    /* No fim da frase, o que vem depois fica à vista mesmo com o teclado inteiro na tela. */
+    .kz-programa:has(.kz-dig[data-fim]) .kz-pe-no-programa {
+      position: sticky;
+      bottom: calc(var(--fx-vao) * -0.55);
+      z-index: 2;
+    }
+    .kz-pe-no-programa {
+      flex-wrap: wrap;
+      justify-content: center;
+      > .kz-botao {
+        flex: 1;
       }
-      .kz-dt-settings {
-        padding: 0;
-        border: none;
-        gap: 3px;
-        margin: 0;
-      }
-      .kz-dt-square,
-      .kz-dt-subbtn {
-        min-height: 31px;
-        width: 32px;
-        padding: 0;
-      }
-      .kz-dt-scene {
-        grid-column: 1;
-        height: 100%;
-        min-height: 62px;
-        padding: 2px 2px 5px;
-      }
-      .kz-dt-prompt {
-        font-size: 0.78rem;
-        top: 0;
-        text-align: center;
-      }
-      .kz-dt-phrase,
-      .kz-dt-phrase.kz-dt-long {
-        font-size: 2.55cqw;
-        max-width: 100%;
-        row-gap: 3px;
-        flex-wrap: wrap;
+      > :last-child:not(.kz-botao--branco) {
+        flex: 1 1 100%;
         justify-content: center;
-        margin: 3px 0 0;
-      }
-      .kz-dt-bottom {
-        grid-column: 1;
-        flex-wrap: nowrap;
-        gap: 3px;
-      }
-      .kz-dt-coach {
-        order: 0;
-        flex: 1;
-      }
-      .kz-dt-guide {
-        min-width: 0;
-        font-size: 0.75rem;
-      }
-      .kz-dt-guide kbd {
-        font-size: 0.78rem;
-        min-width: 0;
-      }
-      .kz-dt-keyboard {
-        grid-area: 1 / 2 / 4;
-        --g: 3px;
         margin: 0;
-        padding: 4px 4px 7px;
-      }
-      .kz-dt-key {
-        font-size: 1rem;
-      }
-      .kz-dt-key.kz-dt-special,
-      .kz-dt-r4 .kz-dt-key {
-        font-size: 0.7rem;
-      }
-      dialog[open] {
-        gap: 8px;
-        padding: 12px;
-      }
-      dialog[open] img {
-        display: none;
-      }
-    }
-    .kz-dt-train:focus {
-      outline: none;
-    }
-    .kz-dt-keyboard[data-reduzido] {
-      width: min(90%, 36rem);
-      padding: var(--fx-raio);
-      & .kz-dt-key {
-        display: grid;
-        height: var(--fx-toque-g);
-        font-size: var(--fx-secao);
       }
     }
   }
-  @media (max-height: 610px) {
-    .kz-computador[data-ampliado]:has(.kz-digitacao[data-em-uso="true"]:not([hidden])) {
-      min-height: 0;
-      padding: 3px;
-      --pc-borda: 4px;
+  @media (prefers-reduced-motion: no-preference) {
+    .kz-dig-tecla {
+      transition:
+        translate 80ms,
+        background-color 120ms;
     }
-  }
-  .kz-computador[data-band="faisca"] .kz-dt-phrase {
-    font-size: clamp(25px, min(7cqh, 10cqw), var(--fx-titulo));
-  }
-  .kz-computador:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .kz-dt-scene {
-    background: var(--sz-surface-2);
-    box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
-  }
-  [data-sz-reduced-motion="true"] .kz-digitacao .kz-dt-zappy {
-    animation: none;
   }
 }

@@ -25,7 +25,7 @@ bun test docs/aulas-interativas-tecnico/qa/{empreendedorismo,oficina,nomes-das-b
 
 Se usar um Chromium instalado no sistema, defina `CHROMIUM` com o caminho do executável. Ao mudar o nome de uma parada, atualize também o catálogo em `packages/community-kids/src/components/kids/bibliotecas/catalogo-praticas.ts`. O mapa só é reconhecido pelo conjunto completo de três títulos da faixa e do nível.
 
-No Meu Computador, a partida livre permanece com três rodadas. Na aula, a Oficina abre no cartão **Faça você**. Nas bibliotecas e no desafio, a atividade abre diretamente e devolve a resposta ao botão **Conferir**. O campo opcional `workshop.scenario` distingue aulas (1 a 9), paradas adicionais (10 a 17) e desafio (18). Sem esse campo, valem os pedidos originais. O servidor recalcula a decisão da criança, aceitando qualquer solução válida.
+No Meu Computador, a partida livre permanece com três rodadas. Na aula, a Oficina abre no cartão **Faça você**. Nas bibliotecas e no desafio, a atividade abre diretamente e tem um botão **Conferir** só. O pedido, o efeito de cada escolha e a resposta aparecem no balão do Zappy, e saem de `packages/core/src/activity-games/explorador/simulador/oficina/rodada.ts`. O campo opcional `workshop.scenario` distingue aulas (1 a 9), paradas adicionais (10 a 17) e desafio (18). Sem esse campo, valem os pedidos originais. O servidor recalcula a decisão da criança, aceitando qualquer solução válida.
 
 ## Cadastro em staging
 

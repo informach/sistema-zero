@@ -58,7 +58,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     href: FAMILIA_ROUTES.criar,
     label: 'Criar',
     icon: Sparkles,
-    match: ['/estudio', '/pinta', '/molda', '/pensa'],
+    match: ['/estudio', '/pinta', '/molda', '/pensa', '/sonora', '/meu-computador'],
   },
   {
     href: FAMILIA_ROUTES.comunidade,

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O C de laço. Localizar o Ç no teclado. Mostre o bloco Faça você. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C. Demonstre “laço” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: O C de laço. Localizar o Ç no teclado. Mostre o bloco Faça você. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C. Demonstre “laço” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C. Comece com “laço”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C. Comece com “laço”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                 "config": {
                   "mechanic": "simulador",
@@ -42,7 +42,7 @@
                   "id": "dg-ex-a-7-1",
                   "band": "explorador",
                   "title": "O C de laço",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -55,7 +55,7 @@
                     {
                       "title": "Ache o Ç perto do L",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "done": [
                         {
@@ -77,7 +77,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "laço"]],
@@ -92,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                 "config": {
                   "mechanic": "simulador",
@@ -100,7 +100,7 @@
                   "id": "dg-ex-a-7-2",
                   "band": "explorador",
                   "title": "O C de laço",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Ache o Ç perto do L",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "done": [
                         {
@@ -135,7 +135,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "poço"]],
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                 "config": {
                   "mechanic": "simulador",
@@ -158,7 +158,7 @@
                   "id": "dg-ex-a-7-3",
                   "band": "explorador",
                   "title": "O C de laço",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,7 +171,7 @@
                     {
                       "title": "Ache o Ç perto do L",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "done": [
                         {
@@ -193,7 +193,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "praça"]],

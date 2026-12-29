@@ -72,6 +72,7 @@ export type CreationTool =
   | 'studio'
   | 'pinta'
   | 'molda'
+  | 'sonora'
   | 'lesson-studio'
   | 'lesson-pinta'
   | 'lesson-molda'
