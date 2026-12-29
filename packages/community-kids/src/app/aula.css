@@ -734,6 +734,20 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
     line-height: 1.08;
   }
 }
+/* Até duas linhas de título cabem ao lado de Fechar. Títulos maiores
+   continuam inteiros, e o Construtor mantém as duas linhas da proposta. */
+:is(
+    [data-band="explorador"],
+    [data-band="inventor"],
+    [data-band="arquiteto"],
+    [data-band="visionario"],
+    [data-band="realizador"]
+  )
+  .kz-lista-de-aulas__alto
+  > .kz-secao {
+  text-wrap: balance;
+  line-height: min(1.08em, calc(var(--fx-toque) * 0.5));
+}
 .kz-lista-de-aulas li {
   display: flex;
   align-items: center;
@@ -1892,6 +1906,14 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
     padding: 0.75rem;
   }
 }
+/* Ao girar o aparelho, o nome e os controles precisam mudar de lugar no
+   mesmo quadro. Até a duração mínima de "Menos movimento" pode adiar o recuo. */
+.sz-live-stage-labels,
+.sz-live-stage-enlarge,
+.sz-live-stage-camera,
+.sz-live-stage-peers {
+  transition-property: none;
+}
 .sz-live-stage-labels {
   right: var(--espaco-ampliar);
 }
@@ -2214,4 +2236,35 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
 .kz-gravacao__tempo progress::-moz-progress-bar {
   border-radius: 999px;
   background: var(--kz-azul);
+}
+
+/* Botão inicial do Vimeo na aula. A barra nativa e a tela cheia ficam livres. */
+.kz-aula-iniciar-video {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: calc(var(--fx-toque-g) * 1.2);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sz-ink);
+  color: var(--sz-card);
+  box-shadow: 0 0 0 5px var(--sz-card);
+  cursor: pointer;
+}
+.kz-aula-iniciar-video > svg {
+  width: 46%;
+  height: 46%;
+}
+[data-band="faisca"] .kz-aula-iniciar-video {
+  top: 50%;
+  width: 6.5rem;
+  box-shadow: 0 0 0 6px var(--sz-card);
+}
+.kz-aula-iniciar-video:is(:hover, :focus-visible) {
+  background: var(--sz-action);
 }

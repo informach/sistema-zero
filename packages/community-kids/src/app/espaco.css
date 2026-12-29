@@ -1901,3 +1901,21 @@
     }
   }
 }
+
+/* As amostras de tinta usam a altura da cor, sem a moldura reservada aos móveis 3D. */
+.kz-montar .kz-prateleira:has(.kz-peca__cor) {
+  row-gap: calc(var(--fx-vao) * 0.4);
+}
+.kz-montar .kz-peca:has(.kz-peca__cor) {
+  padding-inline: 0.2em;
+  gap: 0.25em;
+  justify-content: center;
+  line-height: normal;
+  border-radius: calc(var(--fx-raio) + 2px);
+  & .kz-peca__figura {
+    height: auto;
+  }
+  & .kz-peca__estado {
+    margin-block-start: 0;
+  }
+}

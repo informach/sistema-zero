@@ -76,3 +76,84 @@
     }
   }
 }
+
+/* Na primeira visita da Faísca as quatro ferramentas ficam acima do convite. */
+@media (width >= 80rem) {
+  [data-band="faisca"] .kz-balao:has(+ section > .kz-primeira-criacao) {
+    width: 100%;
+    max-width: 51.25rem;
+    & .kz-balao__caixa {
+      flex: 1;
+      gap: 1rem;
+      padding: 1rem 1rem 1rem 1.625rem;
+      font-size: 1.5rem;
+    }
+    & .kz-balao__texto > [role="status"]:empty {
+      display: none;
+    }
+  }
+  [data-band="faisca"] .kz-primeira-criacao {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    & .kz-comeco {
+      min-height: 13.125rem;
+      padding: 1.375rem 1.5rem 1.5rem;
+      gap: 0.875rem;
+      justify-content: center;
+    }
+    & .kz-comeco .kz-comeco__arte {
+      width: 5.75rem;
+      height: 5.75rem;
+      border-radius: 1.75rem;
+      margin-block: auto;
+    }
+    & .kz-comeco .kz-comeco__pe {
+      padding: 0;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    & .kz-comeco .kz-nome {
+      font-size: 1.9375rem;
+      line-height: 1.08;
+    }
+    & .kz-comeco .kz-comeco__mao {
+      --kz-lado: 3.5rem;
+      align-self: center;
+    }
+    & .kz-comeco .kz-apoio {
+      display: none;
+    }
+  }
+  [data-band="faisca"] section:has(> .kz-primeira-criacao) + #acervo > .kz-recado {
+    flex: 1;
+    min-height: 32.5rem;
+    padding: 3.25rem 2.5rem;
+    gap: 1.625rem;
+    & .kz-figura {
+      width: 11.875rem;
+      height: 11.875rem;
+    }
+    & .kz-recado__texto {
+      gap: 1.625rem;
+    }
+    & .kz-linha {
+      gap: 1rem;
+    }
+    & .kz-secao {
+      font-size: 2.625rem;
+      line-height: 1.08;
+    }
+    & p {
+      font-size: 1.5rem;
+      max-width: 30ch;
+      line-height: 1.35;
+      text-wrap: balance;
+      font-weight: 800;
+    }
+  }
+  [data-band="explorador"] .kz-grade .kz-comeco__arte {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    min-height: 100%;
+  }
+}

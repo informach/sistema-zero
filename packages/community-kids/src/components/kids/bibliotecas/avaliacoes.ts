@@ -1,17 +1,15 @@
 import { ActivityAssessmentCandidatesSchema } from '@sistemazero/core/activity-learning/candidates'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import type { MapaInicial } from './documento-inicial'
 
 /** Só para o atalho. A página de simulados sempre consulta as provas atuais. */
 export async function verificarAvaliacoes(
   libraryId: string,
   signal: AbortSignal,
-  documento?: MapaInicial['dados'],
+  indicador?: Promise<boolean | undefined>,
 ): Promise<boolean> {
-  const dados = documento === undefined ? undefined : await documento
+  const tem = indicador === undefined ? undefined : await indicador
   signal.throwIfAborted()
-  if (dados === null) return false
-  if (dados && 'page' in dados && dados.hasAssessments !== undefined) return dados.hasAssessments
+  if (tem !== undefined) return tem
   const resposta = await sessionFetch(
     `/api/bibliotecas/avaliacoes?${new URLSearchParams({ libraryId })}`,
     {
