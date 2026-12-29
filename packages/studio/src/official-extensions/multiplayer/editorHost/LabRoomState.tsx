@@ -11,7 +11,12 @@ import { type JSX, useState } from 'react'
 import { PlayerBadge } from '../simulator/PlayerWindow'
 import { simulatorCopy } from '../simulator/panelCopy'
 import type { RoomSnapshot } from '../simulator/roomProtocol'
-import { PLAYER_SLOTS, type PlayerSlot, type PlayerViewState } from '../simulator/types'
+import {
+  type LocalActionStatus,
+  PLAYER_SLOTS,
+  type PlayerSlot,
+  type PlayerViewState,
+} from '../simulator/types'
 
 const t = simulatorCopy('pt-BR')
 
@@ -23,7 +28,7 @@ export interface LabRoomView {
   /** Os últimos pedidos desta tela e o que a sala respondeu (aceito, recusado e o motivo). */
   readonly actions: readonly {
     readonly action: string
-    readonly state: string
+    readonly state: LocalActionStatus['state']
     readonly code: string | null
   }[]
 }
