@@ -1,67 +1,56 @@
 import Link from 'next/link'
+import { entradaCurso } from '@/lib/entrada-curso'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import type { StudyCourseItem } from '@/lib/home-data'
 import type { CapaDeCurso } from '@/lib/inicio'
+import { CursoFamilia } from './curso-familia'
 import { CapasDeCurso } from './para-voce'
 
-function OutrosCursos() {
-  return (
-    <Link
-      className="sz-btn-outline self-start max-sm:w-full"
-      href={`${FAMILIA_ROUTES.aprender}#todos-os-cursos`}
-      prefetch={false}
-    >
-      Conhecer outros cursos
-    </Link>
-  )
-}
-
-/**
- * "Escolha o seu próximo curso" (prancha InicioSemCurso), no lugar do "Continue de onde parou"
- * quando a pessoa não tem curso em andamento: três capas na ordem das trilhas (`proximosCursos`).
- * ⚠️ A prancha diz qual curso terminou, quando, e oferece "Ver o certificado": Meus cursos não
- * traz a data da conclusão nem se o curso tem certificado, então essa frase e o botão só entram
- * quando o dado existir (não inventar).
- */
 export function ProximoCurso({
   capas,
-  avulso,
+  cursos,
+  avulso = false,
+  revisao = false,
 }: {
   capas: readonly CapaDeCurso[]
+  cursos: readonly StudyCourseItem[]
   avulso?: boolean
+  revisao?: boolean
 }) {
-  const first = capas[0]
-  if (!first) return null
-  if (avulso && capas.length === 1) {
-    return (
-      <section
-        aria-labelledby="proximo-curso"
-        className="sz-card flex flex-col items-start gap-4 p-5"
-      >
-        <span className="sz-h4 text-muted-foreground">Seu curso</span>
-        <h2 id="proximo-curso" className="sz-h2">
-          {first.title}
-        </h2>
-        <div className="flex flex-wrap items-center gap-3">
-          <Link className="sz-btn max-sm:w-full" href={first.href} prefetch={false}>
-            Começar o curso
-          </Link>
-          <OutrosCursos />
-        </div>
-      </section>
-    )
-  }
+  if (!capas.length) return null
+  const destaque =
+    capas.length <= 2 && (avulso || revisao || capas.every((c) => entradaCurso(c.courseSlug)))
+  const titulo = revisao
+    ? 'Volte às suas aulas'
+    : avulso
+      ? capas.length === 1
+        ? 'Seu curso'
+        : 'Seus cursos'
+      : 'Escolha o seu próximo curso'
   return (
-    <section aria-labelledby="proximo-curso" className="sz-card flex flex-col gap-4 p-5">
-      <div className="flex flex-col gap-1">
-        <h2 id="proximo-curso" className="sz-h2">
-          {avulso ? 'Seus cursos' : 'Escolha o seu próximo curso'}
-        </h2>
-        <span className="text-[0.85rem] text-muted-foreground">
-          Você pode começar por qualquer um destes cursos.
-        </span>
-      </div>
-      <CapasDeCurso capas={capas} />
-      {avulso ? <OutrosCursos /> : null}
+    <section aria-labelledby="proximo-curso" className="flex min-w-0 flex-col gap-3">
+      <h2 id="proximo-curso" className={destaque && capas.length === 1 ? 'sr-only' : 'sz-h2'}>
+        {titulo}
+      </h2>
+      {destaque ? (
+        <div className={capas.length === 1 ? 'grid min-w-0' : 'grid gap-4 lg:grid-cols-2'}>
+          {capas.map((capa) => (
+            <CursoFamilia
+              key={capa.courseId}
+              capa={capa}
+              unico={capas.length === 1}
+              item={cursos.find((c) => c.courseId === capa.courseId)}
+            />
+          ))}
+        </div>
+      ) : (
+        <CapasDeCurso capas={capas} />
+      )}
+      {avulso && capas.length > 1 ? (
+        <Link href={FAMILIA_ROUTES.aprender} prefetch={false} className="sz-btn-quiet self-start">
+          Ver todos os cursos
+        </Link>
+      ) : null}
     </section>
   )
 }
