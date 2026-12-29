@@ -2184,8 +2184,12 @@
   }
 }
 @media (width < 23rem) {
-  [data-band="faisca"] .kz-grade .kz-porta--mao .kz-porta__texto > .kz-nome {
-    font-size: calc(var(--fx-secao) * 0.85);
+  [data-band="faisca"] .kz-grade .kz-porta--mao {
+    padding-inline: calc(var(--fx-vao) * 0.6);
+    & .kz-porta__texto > .kz-nome {
+      font-size: calc(var(--fx-secao) * 0.85);
+      overflow-wrap: anywhere;
+    }
   }
 }
 

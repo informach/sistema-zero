@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados, conferirOuvirNaJanela } from './fixtures/medir-apoios.mjs'
 
 /**
  * A moldura do Kids nas sete faixas: o menu do lado, o alto e a barra do celular e a conta, medidos
@@ -335,7 +336,15 @@ await runKidsComponentBrowser(
           )
         assert.deepEqual(cortados, [], `${faixa} ${nome}: nome cortado na barra`)
         await foto(nome)
-        if (nome === 'celular-pequeno') continue
+        if (nome === 'celular-pequeno') {
+          if (faixa === 'faisca') {
+            await conta.click()
+            await janela.waitFor()
+            await comApoiosAmpliados(page, () => conferirOuvirNaJanela(page))
+            await page.keyboard.press('Escape')
+          }
+          continue
+        }
         await conta.click()
         await janela.waitFor()
         await conferirNomes(janela.locator('.kz-menu__nome'))

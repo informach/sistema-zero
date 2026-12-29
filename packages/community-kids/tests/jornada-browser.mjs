@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados } from './fixtures/medir-apoios.mjs'
 import { conferirAtalho } from './fixtures/medir-atalho.mjs'
 
 /**
@@ -556,6 +557,17 @@ await runKidsComponentBrowser(
                 page.locator('.kz-aula-reproduzir').boundingBox(),
                 page.locator('.kz-aula-reproduzir__icone').boundingBox(),
               ])
+              if (altura < 480) {
+                await comApoiosAmpliados(page, async () => {
+                  const tocar = page.locator('.kz-aula-reproduzir__icone')
+                  const barra = page.locator('.sz-lesson-nav-immersive')
+                  const botao = await tocar.boundingBox()
+                  const pe = await barra.boundingBox()
+                  assert.ok(botao.y + botao.height <= pe.y, 'A barra encobre o vídeo')
+                  await barra.scrollIntoViewIfNeeded()
+                  await peDaAula.locator('.sz-lesson-nav-help').click({ trial: true })
+                })
+              }
               if (largura === 1440 || largura === 834 || largura === 390) {
                 const margem = largura === 1440 ? 60 : largura === 834 ? 28 : 16
                 const especial = pequena && largura === 1440
@@ -1049,6 +1061,7 @@ await runKidsComponentBrowser(
           const page = await novaPagina()
           try {
             page.setDefaultTimeout(8000)
+            page.setDefaultNavigationTimeout(30000)
             await conferir(page, faixa, roteiros.slice(i, i + porPagina))
           } finally {
             await page.context().close()

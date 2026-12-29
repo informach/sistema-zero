@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { studioGate } from '../src/server/studio-gate'
-import { studioToolsForSession } from '../src/server/studio-preview'
+import { studioGalleryOptions, studioToolsForSession } from '../src/server/studio-preview'
 import { kidsTools } from './learner-tools-fixtures'
 
 test('a prévia só muda o Estúdio em staging, com prova do Members e sem suporte', async () => {
@@ -50,6 +50,16 @@ test('a prévia só muda o Estúdio em staging, com prova do Members e sem supor
       capabilities: ['pinta', 'studio', 'bridge', 'pro'],
     })
     expect(studioGate(result, null)).toMatchObject({ kind: 'open', tier: { pro: true } })
+    expect(studioGalleryOptions(result, staff.role, [])).toEqual({
+      showExamples: true,
+      multiplayerLab: true,
+      showPythonCreation: true,
+    })
+    expect(studioGalleryOptions(learner, staff.role, []).showPythonCreation).toBe(false)
+    expect(studioGalleryOptions(result, 'customer', []).showPythonCreation).toBe(false)
+    expect(studioGalleryOptions(learner, 'customer', ['sz_py_pass']).showPythonCreation).toBe(true)
+    process.env.RAILWAY_ENVIRONMENT_NAME = 'production'
+    expect(studioGalleryOptions(result, staff.role, []).showPythonCreation).toBe(false)
     expect(learner.catalog).toBe('earned')
     expect(learner.capabilities).toEqual(['pinta'])
   } finally {
