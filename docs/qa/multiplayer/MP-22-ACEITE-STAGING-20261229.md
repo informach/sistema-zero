@@ -232,6 +232,11 @@ Não há "antes" comparável na staging (a prova de 25/12 não mediu a abertura)
    `catalog === 'all'`, que a sessão de estudante nunca tem (`learner-tools.ts:50`), e o Família o
    desliga sempre. Se a conferência da seção 6 da MP-38/44 é para a equipe fazer na staging, falta
    o caminho.
+
+   **Correção dos itens 1 e 2:** na staging pelo `72a7e5923a` (prévia no editor e no `/estudio`) e
+   completada em [PREVIA-EQUIPE-KIDS-20261229.md](PREVIA-EQUIPE-KIDS-20261229.md) (a sala segue a
+   resposta do editor, Python no "Novo projeto", o Estúdio do jogo e a gravação selada); aceite
+   pela tela depois do deploy.
 3. **Controle até o estado confirmado com cauda longa** na sala do Jogo 2D: p50 120 a 212 ms, mas p95
    1,3 a 1,75 s e máximo 4,9 a 6,2 s, nas duas jogadoras e sem queda (o mesmo padrão da prova de
    25/12, p95 1,7 s). Não é regressão destas releases, mas fica registrado.
