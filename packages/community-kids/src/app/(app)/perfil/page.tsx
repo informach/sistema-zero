@@ -1,10 +1,8 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { desde, Grade, Porta } from '@sistemazero/member-shell/components/kids'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
-import { drawersForBlocks } from '@sistemazero/member-shell/server/studio-unlocks'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { Award, Palette, Trophy, Users } from 'lucide-react'
 import { cookies } from 'next/headers'
@@ -21,7 +19,6 @@ import { DiarioCurto } from '@/components/kids/espaco/diario'
 import { FogoNaFaisca } from '@/components/kids/espaco/dias'
 import { DoMeuJeitoNaFaisca } from '@/components/kids/espaco/do-meu-jeito'
 import { MinhasFaixas } from '@/components/kids/espaco/faixas'
-import { MinhasGavetas } from '@/components/kids/espaco/ferramentas'
 import { Percurso } from '@/components/kids/espaco/percurso'
 import { Portas } from '@/components/kids/espaco/portas'
 import { QuemEuSou, QuemEuSouNaFaisca } from '@/components/kids/espaco/quem-eu-sou'
@@ -39,21 +36,19 @@ import { rankingShownFor } from '@/lib/gamification-label'
 import { knownTier, tierInfo } from '@/lib/league-info'
 import { meuFogo } from '@/lib/meu-fogo'
 import { minhasFaixas } from '@/lib/minhas-faixas'
-import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
   ageBandsReadonly,
   bandTracksReadonly,
-  checkStudioAccessReadonly,
   getAvatarReadonly,
   getGamificationReadonly,
   getLeagueReadonly,
   getRankingReadonly,
-  getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { BlocosDoPerfil, lerBlocosDoPerfil } from './blocos'
 import { FraseDasCriacoes, FraseDosCertificados } from './frases'
 
 export const dynamic = 'force-dynamic'
@@ -70,15 +65,14 @@ export default async function MeuEspacoPage() {
   const naFaisca = faixa === 'faisca'
   const comPercurso = desde(faixa, 'construtor')
 
-  const [perfil, gam, avatar, catalogo, ligaLida, trilhas, blocos, estudio] = await Promise.all([
+  const leitura = naFaisca ? lerBlocosDoPerfil() : null
+  const [perfil, gam, avatar, catalogo, ligaLida, trilhas] = await Promise.all([
     shell.auth.getMyProfileReadonly(),
     getGamificationReadonly({ withRanking: true }),
     getAvatarReadonly(),
     ageBandsReadonly().catch(() => null),
     getLeagueReadonly().catch(() => null),
     naFaisca || comPercurso ? bandTracksReadonly().catch(() => null) : null,
-    naFaisca ? getStudioUnlocksReadonly().catch(() => null) : null,
-    naFaisca ? checkStudioAccessReadonly().catch(() => null) : null,
   ])
   const meu = perfil.status === 200 ? perfil.body.profile : null
   // A sessão da conta (sem perfil) ou um perfil que sumiu volta para a entrada do aluno.
@@ -123,8 +117,6 @@ export default async function MeuEspacoPage() {
 
   if (naFaisca) {
     const cursos = cursosDasTrilhas(trilhas)
-    const temEstudio =
-      estudio?.status === 200 && estudio.body?.access?.['estudio-completo'] === true
     const somenteLeitura = isReadonlyImpersonation(session)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
@@ -188,11 +180,10 @@ export default async function MeuEspacoPage() {
             ) : null}
           </Grade>
         </nav>
-        {temEstudio ? (
-          <MinhasGavetas
-            gavetas={drawersForBlocks(blocos?.status === 200 ? (blocos.body?.blocks ?? []) : [])}
-            abreOEstudio={canOpenFreeStudio(true, learnerTools(gamification), blocos)}
-          />
+        {leitura ? (
+          <Suspense fallback={null}>
+            <BlocosDoPerfil faixa={faixa} leitura={leitura} gamification={gamification} />
+          </Suspense>
         ) : null}
         {gamification && comDias ? (
           <FogoNaFaisca fogo={meuFogo(gamification.streak)} somenteLeitura={somenteLeitura} />
