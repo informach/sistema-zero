@@ -134,6 +134,36 @@ describe('a biblioteca sem mapa', () => {
     await screen.findByRole('heading', { level: 2, name: 'Acervo atual' })
   })
 
+  test('ao vencer a leitura, o link avulso recupera mapa e indicador de simulados em um GET', async () => {
+    const chamadas: string[] = []
+    responder((url) => {
+      chamadas.push(url)
+      return Response.json({
+        page: { items: [atividade(2, 'Acervo atual')], hasMore: false, nextCursor: null },
+        progress: [],
+        hasAssessments: true,
+      })
+    })
+    render(
+      <LibraryActivities
+        libraryId={LIB}
+        subjectKey="ana"
+        comAvaliacoes
+        primeiraLeitura={{
+          libraryId: LIB,
+          subjectKey: 'ana',
+          sessionId: 'sessao-anterior',
+          dados: Promise.resolve(null),
+        }}
+      />,
+      { wrapper: naFaixa('construtor') },
+    )
+    await screen.findByRole('heading', { level: 2, name: 'Acervo atual' })
+    await screen.findByRole('link', { name: 'Simulados' })
+    expect(chamadas).toHaveLength(1)
+    expect(chamadas[0]).toContain('withProgress=true&withAssessmentHint=true')
+  })
+
   test('os cartões têm o nome da matéria no alto e botões brancos; a prova ganha a página dela', async () => {
     responder((url) =>
       url.includes('/acervo/')

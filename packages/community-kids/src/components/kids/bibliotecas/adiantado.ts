@@ -24,43 +24,55 @@ const daIlha = (libraryId: string) => `${tentativas(libraryId)}#ilha`
 export const oQueJaFez = { tentativas, daIlha }
 
 /** O início só será autorizado e auditado quando a criança pedir uma partida. */
-export function lerMapa(libraryId: string, signal: AbortSignal, documento?: MapaInicial['dados']) {
-  if (!documento) return buscarMapa(libraryId, signal)
-  // O then do React Flight não encadeia. A promessa nativa compartilha uma
-  // eventual recuperação entre o mapa e o progresso, mesmo se ambos montarem juntos.
-  const indisponivel = () => new Response(null, { status: 503 })
-  const leitura = Promise.resolve(documento).then((r) => {
-    signal.throwIfAborted()
-    if (r && 'retryCatalog' in r) return buscarMapa(libraryId, signal)
-    return {
-      data: r ? Response.json(r.page) : indisponivel(),
-      history: r ? Response.json(r.progress) : indisponivel(),
-    }
-  })
+export function lerMapa(
+  libraryId: string,
+  signal: AbortSignal,
+  documento?: MapaInicial['dados'],
+  comAvaliacoes = false,
+) {
+  const buscar = () => buscarMapa(libraryId, signal, comAvaliacoes)
+  // Uma só promessa nativa também quando o React Flight entregou uma leitura
+  // transitória. Consultar o indicador não deve disparar uma segunda recuperação.
+  const leitura = documento
+    ? Promise.resolve(documento).then((r) => {
+        signal.throwIfAborted()
+        if (r && 'retryCatalog' in r) return buscar()
+        if (!r) return falhaDoMapa(new Response(null, { status: 503 }))
+        return {
+          data: Response.json(r.page),
+          history: Response.json(r.progress),
+          hasAssessments: r.hasAssessments,
+        }
+      })
+    : buscar()
   return {
     data: leitura.then((r) => r.data),
     history: leitura.then((r) => r.history),
+    simulados: () => leitura.then((r) => r.hasAssessments),
   }
 }
 
-function buscarMapa(libraryId: string, signal: AbortSignal) {
+function falhaDoMapa(resposta: Response) {
+  return { data: resposta, history: resposta.clone(), hasAssessments: false }
+}
+
+async function buscarMapa(libraryId: string, signal: AbortSignal, comAvaliacoes: boolean) {
   const query = libraryItemsPageQuery(null)
-  const combinado = sessionFetch(
-    `/api/bibliotecas/acervo/${libraryId}?${query}&withProgress=true`,
-    {
-      cache: 'no-store',
-      signal,
-    },
-  ).then(async (resposta) => {
-    if (!resposta.ok) return { data: resposta, history: resposta.clone() }
-    // Os dois consumidores ainda validam seus próprios esquemas. Não guardar entre navegações.
-    const { page, progress } = await resposta.json()
-    if (!page || !Array.isArray(progress)) throw new Error('Mapa incompleto.')
-    return { data: Response.json(page), history: Response.json(progress) }
-  })
+  const url = `/api/bibliotecas/acervo/${libraryId}?${query}&withProgress=true`
+  const opcoes = { cache: 'no-store', signal } as const
+  let resposta = await sessionFetch(comAvaliacoes ? `${url}&withAssessmentHint=true` : url, opcoes)
+  // Uma aba nova pode encontrar o BFF anterior durante a troca do deploy.
+  if (comAvaliacoes && resposta.status === 400 && !resposta.headers.has('retry-after')) {
+    signal.throwIfAborted()
+    resposta = await sessionFetch(url, opcoes)
+  }
+  if (!resposta.ok) return falhaDoMapa(resposta)
+  const { page, progress, hasAssessments } = await resposta.json()
+  if (!page || !Array.isArray(progress)) throw new Error('Mapa incompleto.')
   return {
-    data: combinado.then((r) => r.data),
-    history: combinado.then((r) => r.history),
+    data: Response.json(page),
+    history: Response.json(progress),
+    hasAssessments: typeof hasAssessments === 'boolean' ? hasAssessments : undefined,
   }
 }
 

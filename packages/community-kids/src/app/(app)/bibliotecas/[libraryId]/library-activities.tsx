@@ -118,15 +118,17 @@ export function LibraryActivities({
       pageSessionId(),
       performance.now(),
     )
+    const clique = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
+    const mapa =
+      !clique && combinar ? lerMapa(libraryId, saida.signal, documento, comAvaliacoes) : undefined
+    const inicial = clique ?? mapa
     if (comAvaliacoes) {
-      void verificarAvaliacoes(libraryId, saida.signal, documento)
+      void verificarAvaliacoes(libraryId, saida.signal, mapa?.simulados())
         .then((tem) => {
           if (!saida.signal.aborted) setComProvas(tem ? libraryId : null)
         })
         .catch(() => undefined)
     }
-    const clique = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
-    const inicial = clique ?? (combinar ? lerMapa(libraryId, saida.signal, documento) : undefined)
     inicial?.data.catch(() => undefined)
     primeira.current = inicial?.data
     const liberar = adiantar(libraryId, inicial?.history)
@@ -200,7 +202,13 @@ export function LibraryActivities({
     )
   if (computacao && !catalog.page?.hasMore)
     return map(
-      <MapaComputacao {...daBiblioteca} items={computacao} subject={subjectKey} jogo={jogo} />,
+      <MapaComputacao
+        {...daBiblioteca}
+        items={computacao}
+        subject={subjectKey}
+        jogo={jogo}
+        niveisDaTrilha={niveisDaTrilha}
+      />,
     )
   if (pending) return <EsperaDaFaixa ferramenta="mapa" />
   if (

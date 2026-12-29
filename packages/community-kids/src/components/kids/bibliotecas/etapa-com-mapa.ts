@@ -147,15 +147,21 @@ export function etapaTemMapa(atividades: readonly Atividade[]): boolean {
 }
 
 /** Dentro da trilha, a troca de nível mantém o caminho de volta e só oferece etapas dela. */
-export function niveisDaDigitacao(
+export function niveisDaEtapa(
   trilha: { id: string; items: readonly LearnerTrackItemView[] },
-  faixa: AgeBand,
+  { materia, faixa }: Pick<DesenhoDaEtapa, 'materia' | 'faixa'>,
 ) {
+  if (materia !== 'digitacao' && materia !== 'computacao') return
+  // A trilha já trouxe o catálogo visível. Não consultar e auditar as mesmas
+  // bibliotecas outra vez só para montar links. Cada destino valida o acesso.
   return trilha.items.flatMap(({ library }) => {
     if (!library) return []
-    const mapa = ordemDaDigitacao(library.activities)
-    if (!mapa || mapa.desenho.faixa !== faixa) return []
-    const id = mapa.desenho.nivel
+    const desenho =
+      materia === 'digitacao'
+        ? ordemDaDigitacao(library.activities)?.desenho
+        : desenhoDeComputacao(separarLaboratorios(library.activities).paradas)
+    if (!desenho || desenho.faixa !== faixa) return []
+    const id = desenho.nivel
     return [{ id, nome: NOME_DO_NIVEL[id], href: libraryStepHref(trilha.id, library.libraryId) }]
   })
 }

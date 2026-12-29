@@ -1906,6 +1906,14 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
     padding: 0.75rem;
   }
 }
+/* Ao girar o aparelho, o nome e os controles precisam mudar de lugar no
+   mesmo quadro. Até a duração mínima de "Menos movimento" pode adiar o recuo. */
+.sz-live-stage-labels,
+.sz-live-stage-enlarge,
+.sz-live-stage-camera,
+.sz-live-stage-peers {
+  transition-property: none;
+}
 .sz-live-stage-labels {
   right: var(--espaco-ampliar);
 }

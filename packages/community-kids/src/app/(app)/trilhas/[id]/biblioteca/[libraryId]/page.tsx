@@ -3,7 +3,7 @@ import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-a
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
 import {
   mapaDaEtapa,
-  niveisDaDigitacao,
+  niveisDaEtapa,
   provaDaEtapa,
 } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { ArteDoDocumento } from '@/components/kids/bibliotecas/mapas/arte-do-documento'
@@ -64,11 +64,7 @@ export default async function EtapaBibliotecaPage({
         desenho={mapa.desenho}
         libraryId={libraryId}
         trilhaId={track.id}
-        niveisDaTrilha={
-          mapa.desenho.materia === 'digitacao'
-            ? niveisDaDigitacao(track, mapa.desenho.faixa)
-            : undefined
-        }
+        niveisDaTrilha={niveisDaEtapa(track, mapa.desenho)}
         final={provaDaEtapa(track, item)}
         semMapa={lista}
       />
