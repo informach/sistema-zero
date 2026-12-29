@@ -85,7 +85,7 @@ function inicial(b, chave, missao) {
     return { lista: [{ ...missao.arranjo, band: b, id: missao.id, nome: 'Sonora' }], versoes: {} }
   try {
     const db = lerGaleria(chave, b)
-    if (db) return db
+    if (db) return { ...db, lida: true }
   } catch {
     // A gravação é bloqueada abaixo para preservar o original.
     return { lista: [criar(b, 'Minha música')], versoes: {}, bloqueada: true }
@@ -959,19 +959,26 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
     aviso('')
     abrir(nome)
   }
+  // A galeria é imutável. Reabrir o projeto atual não exige serializar seu histórico.
+  const persistida = useRef(db.lida ? db : null)
+  const gravar = useCallback(
+    (base) => {
+      if (missao || base.bloqueada) return false
+      if (persistida.current === base) return true
+      try {
+        const { lista, versoes } = base
+        localStorage.setItem(chave, JSON.stringify({ lista, versoes }))
+        persistida.current = base
+        return true
+      } catch {
+        return false
+      }
+    },
+    [chave, missao],
+  )
   useLayoutEffect(() => {
-    if (missao) return
-    if (db.bloqueada) {
-      salvo('falhou')
-      return
-    }
-    try {
-      localStorage.setItem(chave, JSON.stringify(db))
-      salvo('guardado')
-    } catch {
-      salvo('falhou')
-    }
-  }, [db, chave, missao])
+    if (!missao) salvo(gravar(db) ? 'guardado' : 'falhou')
+  }, [db, gravar, missao])
   useLayoutEffect(() => {
     const el = root.current
     const ro = new ResizeObserver(() => largura(el.clientWidth))
@@ -1035,6 +1042,7 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
     setNova('')
   }
   function entrar(obj) {
+    if (obj === p) return abrirProjeto(db)
     abrirProjeto({
       ...db,
       lista: [obj, ...db.lista.filter((x) => x.id !== obj.id)],
@@ -1122,13 +1130,18 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
   }
   function versao() {
     const vs = db.versoes[p.id] || []
-    guardar({
+    const proxima = {
       ...db,
       versoes: {
         ...db.versoes,
         [p.id]: [{ data: Date.now(), p }, ...vs].slice(0, 12),
       },
-    })
+    }
+    if (!gravar(proxima)) {
+      notify('Não foi possível guardar esta versão. Confira o espaço e as permissões do navegador.')
+      return
+    }
+    guardar(proxima)
     notify('Versão guardada neste navegador.')
   }
   useEffect(() => {
