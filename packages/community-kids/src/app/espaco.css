@@ -606,6 +606,9 @@
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
+  [data-band="faisca"] .kz-dias-parte > .kz-botao--terminar {
+    border-radius: calc(var(--fx-raio) + 3px);
+  }
   .kz-quantos > .kz-escolha {
     border-radius: calc(var(--fx-raio) + 2px);
     justify-content: center;
