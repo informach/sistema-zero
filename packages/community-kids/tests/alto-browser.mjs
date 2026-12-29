@@ -129,8 +129,13 @@ await runKidsComponentBrowser(
       for (const width of [320, 360, 375, 390, 412]) {
         await page.setViewportSize({ width, height: 844 })
         for (const ampliado of [false, true]) {
-          await page.evaluate((ativo) => {
+          await page.evaluate(async (ativo) => {
             document.documentElement.dataset.szLargeControls = String(ativo)
+            // Ao mudar a largura e os botões, a consulta de contêiner ainda pode
+            // medir a linha da configuração anterior até o próximo quadro.
+            await new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            )
           }, ampliado)
           const linhas = await titulo.evaluate((el) =>
             Math.round(el.offsetHeight / Number.parseFloat(getComputedStyle(el).lineHeight)),
