@@ -434,6 +434,31 @@ await runKidsComponentBrowser(
               assert.equal(medidas.vao, largura < 1024 ? '3px' : '24px')
               assert.ok(medidas.cabe)
             }
+            if (nome === 'Aprender') {
+              const outras = page.locator('[aria-labelledby="aprender-outras"]')
+              const capa = outras.locator('.kz-outras-capa').first()
+              const medidas = await capa.evaluate((foto) => {
+                const estilo = getComputedStyle(foto)
+                const titulo = foto.nextElementSibling
+                const pontos = titulo.querySelector('.kz-bolinhas')
+                return {
+                  selo:
+                    Number.parseFloat(estilo.getPropertyValue('--fx-selo')) *
+                    Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
+                  largura: foto.getBoundingClientRect().width,
+                  topo: titulo.getBoundingClientRect().top - foto.getBoundingClientRect().top,
+                  ponto:
+                    pontos &&
+                    Number.parseFloat(getComputedStyle(pontos).getPropertyValue('--kz-lado')),
+                }
+              })
+              const faisca = faixa === 'faisca'
+              const escala = JOVENS.includes(faixa) ? 0.95 : 0.9
+              const esperado = faisca && largura >= 1024 ? 104 : medidas.selo * escala
+              assert.ok(Math.abs(medidas.largura - esperado) < 0.02, JSON.stringify(medidas))
+              if (!faisca) assert.equal(medidas.topo, 0)
+              if (!JOVENS.includes(faixa)) assert.equal(medidas.ponto, faisca ? 1.125 : 0.9375)
+            }
             if (nome === 'Aprender' && JOVENS.includes(faixa)) {
               const passos = page.locator('.kz-passos-aprender > li')
               assert.equal(await passos.count(), 3)
