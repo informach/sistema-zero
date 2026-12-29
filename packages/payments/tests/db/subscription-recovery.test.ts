@@ -1060,6 +1060,30 @@ describe.skipIf(!databaseUrl)('Casos de regularização — PostgreSQL real', ()
     }
   })
 
+  test('família grava o fim pago, envia o prazo certo e agenda D3 mesmo com aviso tardio', async () => {
+    const paidThrough = '2026-10-23T03:00:00.000Z'
+    source = {
+      ...source,
+      audience: 'adult',
+      policy: { version: 1, program: 'family', paidThrough, windowDays: 7, reminderDays: [3] },
+    }
+    const lease = await ownedCase()
+    const harness = noticeHarness()
+    expect(await harness.service.ensure(lease, 'INITIAL')).toBe('ACCEPTED')
+    expect(harness.requests[0]?.templateKey).toBe('recovery-family-initial')
+    expect(harness.requests[0]?.variables.prazo).toContain('30 de outubro de 2026')
+    expect(harness.requests[0]?.variables.prazo).toContain('00:00')
+    expect(harness.requests[0]?.variables.link).toContain('/conta/compras?')
+    await repository.saveOwned(lease, now)
+    const day3 = new Date('2026-10-26T03:00:00Z')
+    const [again] = await repository.claimDue({ now: day3, leaseMs: 10000, limit: 1 })
+    expect(again?.item.toSnapshot().deadlineAt).toEqual(new Date('2026-10-30T03:00:00Z'))
+    harness.at(day3)
+    expect(await harness.service.ensure(again!, 'REMINDER', 3)).toBe('ACCEPTED')
+    expect(harness.requests[1]?.variables.prazo).toBe(harness.requests[0]?.variables.prazo)
+    await repository.saveOwned(again!, day3)
+  })
+
   test('duas réplicas abrem só um caso e reentrega não reinicia sua identidade', async () => {
     const candidates = [
       SubscriptionRecoveryCase.open(source),

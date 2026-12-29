@@ -1,4 +1,5 @@
 import type { GrantSource } from '@sistemazero/core/access-rights'
+import { familyGraceAccessEnd } from '@sistemazero/core/family-commerce'
 import { confirmarHref } from '@/lib/confirmar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
@@ -326,4 +327,29 @@ export function erroDaExtra(code: string | null, message: string | null): string
   if (code === 'FAMILY_EXTRA_LIMIT') return 'O pacote já tem o máximo de crianças extras.'
   if (code === 'FAMILY_EXTRA_QUOTE_EXPIRED') return 'O valor venceu. Confira o valor novo.'
   return message && message.length <= 200 ? message : 'Não deu para incluir agora. Tente de novo.'
+}
+
+/** O fim pago é comprovado. A ausência da próxima confirmação, por si só, não prova recusa. */
+export function prazoDaRenovacao(sub: AssinaturaNaTela | null, agora: number) {
+  const fim = sub?.billing?.paidPeriod?.endsAt
+  if (
+    !sub?.minha ||
+    !sub.daFamilia ||
+    sub.status !== 'ACTIVE' ||
+    sub.cancelRequestedAt ||
+    sub.intervalMonths !== 1 ||
+    !fim ||
+    !Number.isFinite(Date.parse(fim)) ||
+    agora < Date.parse(fim)
+  )
+    return null
+  const prazo = new Date(familyGraceAccessEnd(fim))
+  return {
+    encerrada: agora >= prazo.getTime(),
+    data: new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      dateStyle: 'long',
+      timeStyle: 'short',
+    }).format(prazo),
+  }
 }

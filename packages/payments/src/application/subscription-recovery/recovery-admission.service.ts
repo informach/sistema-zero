@@ -8,7 +8,10 @@ import type {
   RecoveryAdmissionRepository,
 } from '../../domain/subscription-recovery/recovery-admission.port'
 import { SubscriptionRecoveryCase } from '../../domain/subscription-recovery/recovery-case'
-import { recoveryPolicyForSubscription } from '../../domain/subscription-recovery/recovery-policy'
+import {
+  recoveryDue,
+  recoveryPolicyForSubscription,
+} from '../../domain/subscription-recovery/recovery-policy'
 import type { SubscriptionRecoveryRepository } from '../../domain/subscription-recovery/recovery-repository.port'
 import type { ReviewedAdmissionRepository } from '../../domain/subscription-recovery/reviewed-admission.port'
 import type { RecoverySourceService } from './recovery-source.service'
@@ -116,11 +119,27 @@ export class RecoveryAdmissionService {
     if (proof.paymentOperationPending) return this.admissions.retry(lease, this.clock())
     // Re-read and validate the failed source in the case repository's transaction.
     // A crash between create and complete is recovered above through the same case.
-    const created = await this.cases.create(candidate)
+    const snapshot = candidate.toSnapshot()
+    if (
+      snapshot.policy.program === 'family' &&
+      (!proof.paidThrough ||
+        proof.hasLaterCharge ||
+        recoveryDue({ ...snapshot.policy, paidThrough: proof.paidThrough }, now) <= this.clock())
+    )
+      return finish('REVIEW', 'PROVIDER_DIVERGENCE')
+    const item =
+      snapshot.policy.program === 'family'
+        ? SubscriptionRecoveryCase.open({
+            ...snapshot,
+            policy: { ...snapshot.policy, paidThrough: proof.paidThrough },
+            now,
+          })
+        : candidate
+    const created = await this.cases.create(item)
     if (!created) return this.admissions.retry(lease, this.clock())
     await this.admissions.complete(
       lease,
-      { state: 'ADMITTED', reason: null, caseId: candidate.id },
+      { state: 'ADMITTED', reason: null, caseId: item.id },
       this.clock(),
     )
   }

@@ -16,6 +16,7 @@ import {
   type SubscriptionOperationRepository,
   type SubscriptionRetryTerms,
 } from '../../domain/subscription/subscription-operation'
+import { isFamilyOrderSubscription } from '../../domain/subscription-recovery/billing-audience'
 import type { HandleSubscriptionNotificationService } from '../handle-subscription-notification/handle-subscription-notification.service'
 import {
   type PendingSubscriptionOperationView,
@@ -295,10 +296,24 @@ export class RetrySubscriptionChargeService {
         throw new ValidationError('Preço da renovação ainda precisa de confirmação na fonte')
     }
     const charge = await this.gateway.getCardCharge(chargeId)
-    const proof = await this.periods.resolve(subscription, chargeId, {
-      source,
-      observedAt: started,
-    })
+    // The same evidence is checked when preparing and immediately before executing.
+    // First charges and older products keep their exact-date rule.
+    const familyRenewal =
+      subscription.intervalMonths === 1 &&
+      subscription.cyclesCompleted > 0 &&
+      isFamilyOrderSubscription(subscription.metadata) &&
+      subscription.billingOrigin?.identity.chargeId !== chargeId
+    const { access: proof } = await this.periods.resolveEvidence(
+      subscription,
+      chargeId,
+      {
+        source,
+        observedAt: started,
+      },
+      familyRenewal ? this.payments : undefined,
+      familyRenewal,
+    )
+    const target = source.charges.filter((entry) => entry.chargeId === chargeId)
     const now = this.clock()
     if (
       source.status !== 'ACTIVE' ||
@@ -313,19 +328,39 @@ export class RetrySubscriptionChargeService {
           entry.chargeId !== chargeId &&
           (!entry.createdAt || entry.createdAt >= new Date(proof.period.startsAt)),
       ) ||
-      !source.charges.some((entry) => entry.chargeId === chargeId && entry.status === 'FAILED') ||
+      target.length !== 1 ||
+      target[0]?.status !== 'FAILED' ||
+      (familyRenewal &&
+        (!target[0].createdAt ||
+          source.charges.some(
+            (entry) =>
+              entry.chargeId !== chargeId &&
+              (!entry.createdAt ||
+                saoPauloDayKey(entry.createdAt) >=
+                  saoPauloDayKey(new Date(Date.parse(proof.period.startsAt) - 1))),
+          ))) ||
       !source.nextExecution
     )
       throw new ValidationError('Cobrança exige conferência antes de regularizar')
     const terms = readRetryTerms({ period: proof.period, nextExecution: source.nextExecution })
+    const endsAt = new Date(terms.period.endsAt)
+    const startsAt = Date.parse(terms.period.startsAt)
+    const eve = (instant: number) => saoPauloDayKey(new Date(instant - 1))
+    const createdOnEve =
+      familyRenewal &&
+      target[0]?.createdAt &&
+      saoPauloDayKey(target[0].createdAt) === eve(startsAt) &&
+      target[0].createdAt <= now
+    // Preserve the actual execution date in the consent. Never invent a later date.
     if (
-      Date.parse(terms.period.startsAt) > now.getTime() ||
+      (startsAt > now.getTime() && !createdOnEve) ||
       Date.parse(terms.period.endsAt) <= now.getTime() ||
       terms.nextExecution <= saoPauloDayKey(now) ||
-      terms.nextExecution !== saoPauloDayKey(new Date(terms.period.endsAt))
+      (terms.nextExecution !== saoPauloDayKey(endsAt) &&
+        !(familyRenewal && terms.nextExecution === eve(endsAt.getTime())))
     )
       throw new ValidationError(
-        'Período anterior encerrado; uma nova contratação exige confirmação separada',
+        'Não foi possível confirmar as datas desta cobrança. Confira sua assinatura antes de tentar novamente.',
       )
     const fresh = await this.subscriptions.findById(subscription.id)
     const local = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)

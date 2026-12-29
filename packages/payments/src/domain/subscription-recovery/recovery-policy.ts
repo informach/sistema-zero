@@ -12,6 +12,8 @@ export interface RecoveryPolicy {
    * os `recovery-family-*`. Ausente = regra das assinaturas de antes.
    */
   program?: 'family'
+  /** Immutable end of the previous verified period. Absent on pre-cutover cases. */
+  paidThrough?: string
 }
 
 export const INITIAL_RECOVERY_POLICY: RecoveryPolicy = Object.freeze({
@@ -37,6 +39,12 @@ export function snapshotRecoveryPolicy(policy: RecoveryPolicy): RecoveryPolicy {
         day >= policy.windowDays ||
         (index > 0 && day <= all[index - 1]!),
     ) ||
+    (policy.paidThrough !== undefined &&
+      (policy.program !== 'family' ||
+        policy.windowDays !== FAMILY_SUBSCRIPTION_RULES.graceDays ||
+        typeof policy.paidThrough !== 'string' ||
+        !Number.isFinite(Date.parse(policy.paidThrough)) ||
+        new Date(policy.paidThrough).toISOString() !== policy.paidThrough)) ||
     (policy.program !== undefined && policy.program !== 'family')
   ) {
     throw new ValidationError('Política de regularização inválida')
@@ -79,4 +87,10 @@ export function recoveryPolicyForSubscription(
   subscriptionMetadata: Record<string, unknown>,
 ): RecoveryPolicy {
   return isFamilyOrderSubscription(subscriptionMetadata) ? familyRecoveryPolicy(base) : base
+}
+
+/** Existing cases retain the terms already communicated when the first notice was accepted. */
+export function recoveryDue(policy: RecoveryPolicy, acceptedAt: Date, day = policy.windowDays) {
+  const start = policy.paidThrough ? Date.parse(policy.paidThrough) : acceptedAt.getTime()
+  return new Date(start + day * DAY_MS)
 }

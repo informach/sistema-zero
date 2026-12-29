@@ -48,6 +48,7 @@ export function ComprasView({
   escola?: ReactNode
   escolaDepois?: ReactNode
 }) {
+  const [revisao, atualizar] = useState(0)
   const [destaque, setDestaque] = useState<AssinaturaNaTela | null>(null)
   const onDestaque = useCallback((item: AssinaturaNaTela | null) => setDestaque(item), [])
 
@@ -67,6 +68,7 @@ export function ComprasView({
         <p className="sz-lead">Consulte seus pagamentos, cursos avulsos e assinaturas.</p>
       </header>
       <SubscriptionsSection
+        key={revisao}
         criancas={criancas}
         lerFamilia={contaPropria !== null}
         onDestaque={onDestaque}
@@ -104,7 +106,10 @@ export function ComprasView({
       ) : (
         <PendingPurchases />
       )}
-      <PurchasesClient familia={contaPropria !== null} />
+      <PurchasesClient
+        onRegularizada={() => atualizar((n) => n + 1)}
+        familia={contaPropria !== null}
+      />
       {escolaDepois}
     </div>
   )
