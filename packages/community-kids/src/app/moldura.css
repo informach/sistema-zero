@@ -64,12 +64,16 @@
   }
   .kz-lateral[data-band="faisca"] .kz-lateral__miolo {
     padding-inline: 1.125rem;
+    padding-block-end: 1.375rem;
   }
   .kz-lateral[data-band="faisca"] .kz-lateral__logo {
     min-height: 3.75rem;
   }
-  .kz-lateral[data-band="faisca"] .kz-lateral__lista {
+  .kz-lateral[data-band="faisca"] .kz-menu__lista {
     gap: 0.5rem;
+  }
+  .kz-lateral[data-band="faisca"] .kz-menu__item--pessoa {
+    margin-top: 0.625rem;
   }
   .kz-lateral__logo {
     display: block;
