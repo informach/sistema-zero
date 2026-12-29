@@ -160,11 +160,15 @@ export function desafio(f: FaixaProjeto, dia: number): Desafio {
       testar: (a, b) => {
         const dias = Math.ceil(n / [20, 30, 40][b]!),
           tempo = dias + (a === 0 ? 1 : 0)
-        const custo = n * (material + a) + dias * [35, 55, 85][b]!
+        const papel = n * (material + a)
+        const equipe = dias * [35, 55, 85][b]!
+        const custo = papel + equipe
         const lucro = receita - custo
         return {
           dados: [
-            ['Prazo total', `${tempo} dias`],
+            ['Prazo total', tempo === 1 ? '1 dia' : `${tempo} dias`],
+            ['Material', dinheiro(papel)],
+            ['Equipe', dinheiro(equipe)],
             ['Custo total', dinheiro(custo)],
             ['Lucro previsto', dinheiro(lucro)],
           ],
@@ -182,7 +186,7 @@ export function desafio(f: FaixaProjeto, dia: number): Desafio {
     dia < 3 ? servicos[dia]! : proposta(dia)
   return {
     titulo: nome,
-    pedido: `O cliente aceita até ${dinheiro(teto)} e pode adiantar até ${maxEntrada}%. Você tem ${dinheiro(caixa)} em caixa. Os custos são ${dinheiro(antes)} no início e ${dinheiro(depois)} na entrega.`,
+    pedido: `O cliente aceita até ${dinheiro(teto)} e ${maxEntrada ? `pode adiantar até ${maxEntrada}%` : 'só paga na entrega'}. Você tem ${dinheiro(caixa)} em caixa. Os custos são ${dinheiro(antes)} no início e ${dinheiro(depois)} na entrega.`,
     meta: `Cubra os gastos iniciais e tenha lucro de pelo menos ${dinheiro(lucro)}. O restante do preço será pago na entrega.`,
     grupos: ['Preço do serviço', 'Entrada na assinatura'],
     opcoes: [
@@ -197,6 +201,7 @@ export function desafio(f: FaixaProjeto, dia: number): Desafio {
       return {
         dados: [
           ['Entrada', dinheiro(entrada)],
+          ['A receber na entrega', dinheiro(preco - entrada)],
           ['Caixa após o início', dinheiro(saldo)],
           ['Lucro previsto', dinheiro(resultado)],
         ],

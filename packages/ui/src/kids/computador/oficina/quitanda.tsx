@@ -13,6 +13,18 @@ import { Feira, Fruta } from './arte'
 import { Avancar } from './pecas'
 import type { Rodada } from './tipos'
 
+export function lerPedido(pedido: string[]) {
+  const tipos = [...new Set(pedido)]
+  if (tipos.length === 3) return 'Quero uma fruta de cada tipo!'
+  const partes = tipos.map((fruta) => {
+    const n = pedido.filter((t) => t === fruta).length
+    if (fruta === 'uva')
+      return n === 1 ? 'um cacho de uvas' : n === 2 ? 'dois cachos de uvas' : 'três cachos de uvas'
+    return n === 1 ? `uma ${fruta}` : `${n === 2 ? 'duas' : 'três'} ${fruta}s`
+  })
+  return `Quero ${partes.join(' e ')}!`
+}
+
 export function Quitanda({ dados, faixa, atualiza, bip, ouvir, imagens, proximo, tarefa }: Rodada) {
   const [arrastando, arrastar] = useState('')
   const [erro, avisar] = useState('')
@@ -21,14 +33,7 @@ export function Quitanda({ dados, faixa, atualiza, bip, ouvir, imagens, proximo,
   const compra = faixa === 'explorador' ? compraPedida(dia) : undefined
   const pedido = cestaPedida(dia)
   const quantidade = compra?.quantidade ?? pedido.length
-  const pedidoTexto =
-    compra?.texto ??
-    [
-      'Quero duas maçãs!',
-      'Uma banana e um cacho de uvas, por favor!',
-      'Quero uma fruta de cada tipo!',
-    ][dia] ??
-    'Quero ' + pedido.map((t) => (t === 'uva' ? 'um cacho de uvas' : 'uma ' + t)).join(', ') + '.'
+  const pedidoTexto = compra?.texto ?? lerPedido(pedido)
   const fala =
     erro ||
     (acertou

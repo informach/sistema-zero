@@ -85,6 +85,8 @@ export function leitura(v: boolean, r: Resultado) {
     return r.lucro === 0
       ? 'Você cobriu os custos. Para ter lucro, a receita precisa superar os gastos.'
       : 'A receita ficou abaixo do custo. Teste um lote menor ou um preço que cubra os gastos.'
+  if (!r.meta && r.vendas === r.procura && !r.sobra && v && !r.divulgar)
+    return 'Todos os copos foram alugados, mas faltou atingir a meta. Compare o custo de divulgar o evento com o de reduzir o preço e ajuste a capacidade.'
   if (r.sobra)
     return v
       ? 'Parte do lote ficou parada. Reduza a capacidade ou atraia mais clientes para aproveitar melhor os recursos.'
