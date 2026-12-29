@@ -27,6 +27,7 @@
       "!packages/studio/src/examples/jogoD.generated.ts",
       "!packages/studio/src/export/multiplayerPythonPackage.generated.ts",
       "!packages/multiplayer-python/pacote/sistemazero_multiplayer/versao.json",
+      "!packages/multiplayer-python/testes/deltas-do-core.generated.json",
       "!packages/multiplayer-python/pacote/sistemazero_multiplayer/DEPENDENCIAS.json",
       "!packages/multiplayer-sim/native/licencas-das-dependencias.json",
       "!packages/multiplayer-sim/releases/*.json",

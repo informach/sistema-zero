@@ -26,6 +26,7 @@ LIMITES = {
     'maxUint32': 4294967295,
     'playersPerRoom': 4,
     'reconnectMs': 60000,
+    'referenceSnapshotHz': 1,
 }
 
 # Os limites do `sz` do navegador (PYTHON_MULTIPLAYER_LIMITS do Estúdio).
