@@ -472,7 +472,11 @@ export function SubscriptionsSection({
                   ? 'A renovação foi cancelada. A primeira cobrança ainda está em análise. Acompanhe o resultado no histórico abaixo.'
                   : 'Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no histórico abaixo antes de tentar assinar de novo.'}
               </p>
-              <Link prefetch={false} className="sz-btn-quiet min-h-11" href={FAMILIA_ROUTES.ajuda}>
+              <Link
+                prefetch={false}
+                className="sz-btn-quiet min-h-11"
+                href="/ajuda?canal=financeiro#falar"
+              >
                 Preciso de ajuda com a cobrança
               </Link>
             </div>
