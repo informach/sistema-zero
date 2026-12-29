@@ -936,3 +936,21 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Nas propostas compactas, o selo da matéria acompanha a figura e o texto.
+   O selo não é um botão e não precisa reservar o toque mínimo de Ouvir. */
+@media (width < 64rem) {
+  [data-band]:not([data-band="faisca"])
+    .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+    .kz-destaque__titulo {
+    line-height: 1.12;
+  }
+  [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
+  }
+}
