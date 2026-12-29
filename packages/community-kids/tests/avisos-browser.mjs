@@ -168,9 +168,13 @@ await runKidsComponentBrowser(
             const titulo = await page
               .locator('.kz-ajuda--aula .kz-janela__titulo .kz-secao')
               .boundingBox()
-            assert.deepEqual(
-              [titulo.x, titulo.y, titulo.width, titulo.height].map(Math.round),
-              [470, 221, 454, 39],
+            assert.deepEqual([titulo.x, titulo.y, titulo.height].map(Math.round), [470, 221, 39])
+            // Com a mesma fonte, a largura do texto no Chromium arredonda para 454
+            // ou 455 conforme o sistema. A posição e a altura de uma linha são fixas.
+            const larguraDoTexto = Math.round(titulo.width)
+            assert.ok(
+              larguraDoTexto === 454 || larguraDoTexto === 455,
+              `Largura inesperada do título da ajuda: ${titulo.width}px`,
             )
           }
           await page.screenshot({ path: join(artifacts, `${faixa}-${tela}-${largura}.png`) })
