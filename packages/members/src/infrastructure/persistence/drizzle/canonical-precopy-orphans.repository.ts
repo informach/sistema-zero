@@ -13,7 +13,7 @@ import type { Database } from './db'
 type SubjectKind = 'adult_account' | 'learner_profile'
 type Subject = { kind: SubjectKind; subject: string; creator: string }
 const isFreeTool = (tool: string): tool is ProductCreationTool =>
-  tool === 'studio' || tool === 'pinta' || tool === 'molda'
+  tool === 'studio' || tool === 'pinta' || tool === 'molda' || tool === 'sonora'
 
 /**
  * Virada, lote V8: o item de um destino da pré-cópia das ferramentas livres, pela mesma régua do
@@ -200,7 +200,7 @@ async function maintenanceOpen(tx: Tx, activatedBefore: Date) {
  * do corte ativado, sem linha canônica que aponte para ele, fora das filas e sem recibo.
  */
 function orphanPrecopy() {
-  return sql`p.tool::text in ('studio','pinta','molda')
+  return sql`p.tool::text in ('studio','pinta','molda','sonora')
     and p.target_storage_key like 'subject-creations/v1/%'
     and not ${subjectClosedSql(sql.raw('p.subject_kind'), sql.raw('p.subject_id'), sql.raw('p.creator_account_snapshot_id'))}
     and not exists(select 1 from members.creation_source_import_objects i

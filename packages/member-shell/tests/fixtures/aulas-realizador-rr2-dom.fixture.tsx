@@ -55,7 +55,7 @@ async function mount(item: AulaFaiscaMomento) {
   let marks: ReadonlySet<string> = new Set()
   let passou = false
   let pendente = false
-  const said: string[] = []
+  const said: (string | null)[] = []
   const falas: string[] = []
   const container = document.createElement('div')
   document.body.append(container)
@@ -248,7 +248,7 @@ async function situacao(game: Jogo, item: AulaFaiscaMomento, prevista: string) {
 const espera = (ms: number) => act(async () => new Promise((fim) => setTimeout(fim, ms)))
 /** Espera o ponteiro parar depois da fala `desde` (cada `act` deixa a volta andar um passo). */
 async function ateParar(game: Jogo, desde: number) {
-  const parou = () => game.said.slice(desde).some((fala) => fala.startsWith('Parou!'))
+  const parou = () => game.said.slice(desde).some((fala) => fala?.startsWith('Parou!'))
   for (let k = 0; k < 80 && !parou(); k++) await espera(150)
 }
 
@@ -467,7 +467,8 @@ test('R25 M2: prevê “Iguais”; diferença 0; 8 volta; 4; a situação', asyn
   const item = momento(25, 2)
   const game = await mount(item)
   await preve(game, item, 'Iguais')
-  await game.tap('Tirar a diferença')
+  await game.tap('Comparar barras')
+  expect(game.fala()).toBe('A diferença é 0. As barras são iguais. Quanto vale cada uma?')
   await game.digita(8)
   expect(game.fala()).toBe('8 é a soma dos dois.')
   await game.digita(4)

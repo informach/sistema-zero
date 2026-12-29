@@ -43,7 +43,7 @@ async function mount(item: AulaFaiscaMomento) {
   let marks: ReadonlySet<string> = new Set()
   let passou = false
   let pendente = false
-  const said: string[] = []
+  const said: (string | null)[] = []
   const falas: string[] = []
   const container = document.createElement('div')
   document.body.append(container)

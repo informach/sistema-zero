@@ -592,7 +592,11 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
   // R60 ← V42 · O quadrado mágico: 1 a 9 → cada linha 15; 2 a 10 → 18.
   60: par(60, AULAS_VISIONARIO_BASE, 42, [
     {
-      prever: { perg: 'A soma de cada linha passa de 10?', ops: ['Passa', 'Não passa'], certo: 0 },
+      prever: {
+        perg: 'De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?',
+        ops: ['Passa', 'Não passa'],
+        certo: 0,
+      },
       situacao: {
         contexto:
           '9 volumes de 1 a 9 kg, um de cada peso, vão em 3 viagens com o mesmo peso. Quantos kg leva cada viagem?',
