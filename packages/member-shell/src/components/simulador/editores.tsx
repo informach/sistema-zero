@@ -34,7 +34,7 @@ import {
 } from 'lucide-react'
 import { type ChangeEvent, Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Campo, CampoDeLista, desde, Desenho as Icone, Numero } from '../kids'
-import { Janela, semInternet, type Tela, tintasDe, useAtalhos } from './comum'
+import { abertoEm, Janela, semInternet, type Tela, tintasDe, useAtalhos } from './comum'
 import { Figura } from './figura'
 
 type NomeDoEditor = 'Texto' | 'Desenho' | 'Slides'
@@ -52,7 +52,8 @@ function useSalvar(tela: Tela, editor: NomeDoEditor, body: string, sugerido = ''
       .map((f) => ({ id: f.id, nome: f.name, icone: Folder })),
   ]
   // Quem abriu um arquivo guarda de volta no lugar dele.
-  const aberto = s.files.find((f) => f.id === s.values.aberto && f.kind === TIPO[editor])
+  const meu = s.values[`aberto:${editor}`] ?? s.values.aberto
+  const aberto = s.files.find((f) => f.id === meu && f.kind === TIPO[editor])
   const lugar =
     lugares.find((l) => l.id === (escolhido || aberto?.folder)) ??
     (lugares[0] as (typeof lugares)[number])
@@ -201,7 +202,7 @@ export function Texto(tela: Tela) {
     )
   }
 
-  const lendo = s.files.find((f) => f.id === s.values.aberto && soParaLer(c, f))
+  const lendo = abertoEm(s, 'lendo:Texto')
   // Um arquivo de outra pessoa pode não ter os começos: aí a folha é uma só.
   const linhas = body.split('\n')
   const emLinhas =

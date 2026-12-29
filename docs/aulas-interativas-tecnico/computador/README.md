@@ -96,7 +96,7 @@ As chaves são as de `fatos`, em `packages/core/src/activity-games/explorador/si
 
 Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fez nele.
 
-Quando a missão pede um texto por partes (`escrever.lines`), abrir outro texto não troca o que a pessoa está escrevendo: ele aparece em uma ficha ao lado, só para ler. Os botões de citar fonte só aparecem quando algum passo pede (`citar`, `fontes` ou `independentes`).
+Quando a missão pede um texto por partes (`escrever.lines`), abrir outro texto não troca o que a pessoa está escrevendo: ele aparece em uma ficha ao lado, só para ler. O texto (`body`) de uma tabela aparece na Planilha, com cada frase numa linha, e o de um som aparece embaixo do nome. Cada programa lembra o arquivo que abriu: a pessoa compara um texto com uma tabela sem perder nenhum dos dois. Os botões de citar fonte só aparecem quando algum passo pede (`citar`, `fontes` ou `independentes`).
 
 No `carrinhos`, a porcentagem conta sempre sobre a primeira linha. Para um desconto em cima do outro, escreva o segundo em reais.
 

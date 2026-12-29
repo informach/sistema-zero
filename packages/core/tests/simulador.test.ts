@@ -536,6 +536,23 @@ describe('o que o Explorador precisa', () => {
     expect(fim(config(), ['abrir', 'velho']).v['rascunho:Texto']).toBeDefined()
   })
 
+  test('cada programa lembra o arquivo que abriu, para a criança comparar dois', () => {
+    const c = config({
+      write: { title: 'Diário', lines: ['O que vimos:', 'Como sabemos:'] },
+      files: [
+        ...config().files,
+        { id: 'dados', name: 'Dados', folder: 'pc', kind: 'tabela', body: 'Norte 85 g. Sul 30 g.' },
+      ],
+    })
+    const dois = fim(c, ['abrir', 'velho'], ['abrir', 'dados'])
+    expect(dois.recusas).toEqual(['', ''])
+    expect([dois.v['lendo:Texto'], dois.v['aberto:Planilha'], dois.v.aberto]).toEqual([
+      'velho',
+      'dados',
+      'dados',
+    ])
+  })
+
   test('"nao" vale quando o que o pedido proíbe não aconteceu', () => {
     expect(confere('em:senhas:nuvem', 'nao', undefined)).toBe(true)
     expect(confere('em:senhas:nuvem', 'nao', 'sim')).toBe(false)

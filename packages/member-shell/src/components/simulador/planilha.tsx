@@ -1,4 +1,8 @@
-import { type PainelDe, painelDoTipo } from '@sistemazero/core/activity-games/simulador'
+import {
+  type MachineFile,
+  type PainelDe,
+  painelDoTipo,
+} from '@sistemazero/core/activity-games/simulador'
 import {
   BarrasDoPc,
   Comando,
@@ -19,7 +23,7 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { BotaoDeDesenho, desde } from '../kids'
-import { escrito, Janela, type Tela, useAtalhos } from './comum'
+import { abertoEm, escrito, Janela, type Tela, useAtalhos } from './comum'
 import { Figura, Figuras } from './figura'
 
 const NUMERO = /^-?\d{0,6}([.,]\d{0,2})?$/
@@ -27,7 +31,8 @@ const valorDe = (t: string | undefined) => Number((t ?? '').replace(',', '.')) |
 
 export function Planilha(tela: Tela) {
   const p = painelDoTipo(tela.c, 'tabela')
-  if (!p) return <Rascunho {...tela} />
+  const aberta = abertoEm(tela.s, 'aberto:Planilha')
+  if (!p) return aberta ? <Aberta tela={tela} f={aberta} /> : <Rascunho {...tela} />
   return p.preencher === 'contar' ? <Contar tela={tela} p={p} /> : <Dados tela={tela} p={p} />
 }
 
@@ -268,6 +273,33 @@ function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
         ) : p.comandos.includes('grafico') ? (
           <LugarVazio cheio>O gráfico aparece aqui.</LugarVazio>
         ) : null}
+      </div>
+    </Janela>
+  )
+}
+
+/** A tabela que a criança abriu em Arquivos, só para ler: cada frase dela numa linha. */
+function Aberta({ tela, f }: { tela: Tela; f: MachineFile }) {
+  return (
+    <Janela tela={tela} titulo={`Planilha, ${f.name}`}>
+      <div className="kz-planilha-do-pc" data-lendo>
+        <table>
+          <thead>
+            <tr>
+              <th aria-hidden />
+              <th scope="col">A</th>
+            </tr>
+          </thead>
+          <tbody>
+            {f.body.split(/(?<=[.!?])\s+|[~\n]/).map((t, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a célula.
+              <tr key={i}>
+                <th scope="row">{i + 1}</th>
+                <td>{t}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </Janela>
   )

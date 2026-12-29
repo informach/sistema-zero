@@ -107,6 +107,10 @@ export const nomeDoLugar = (s: Machine, k: string) =>
         ? 'Lixeira'
         : (s.files.find((f) => f.id === k)?.name ?? 'Este PC')
 
+/** O arquivo que um programa mostra. O que foi para a Lixeira some dele também. */
+export const abertoEm = (s: Machine, onde: string) =>
+  s.files.find((f) => f.id === s.values[onde] && f.folder !== 'lixo')
+
 export function naTela(tela: Tela, f: MachineFile, escolhidos: readonly string[]): ArquivoNaTela {
   const { s, faixa, marcas } = tela
   const dentro = (arquivos: readonly { folder: string }[]) =>

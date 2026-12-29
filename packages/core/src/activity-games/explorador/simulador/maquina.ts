@@ -189,6 +189,11 @@ function acoesDe(c: SimConfig, s: Machine) {
       v.abertoDe = a.origin
       v[`abriu:${a.origin}`] = 'sim'
       const editor = a.kind === 'imagem' ? undefined : EDITOR[a.kind]
+      // Cada programa lembra o seu: abrir a tabela não tira do Texto o que a criança estava lendo.
+      if (editor) {
+        delete v[`lendo:${editor}`]
+        v[`${soParaLer(c, a) ? 'lendo' : 'aberto'}:${editor}`] = a.id
+      }
       // Quem escreve em partes abre outro texto para ler: ele não ocupa a folha dela.
       if (editor && editor !== 'Planilha' && !soParaLer(c, a)) {
         v[`nomeEditor:${editor}`] = a.name
