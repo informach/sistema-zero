@@ -115,6 +115,28 @@ const naFaixa = (band: string, lista: ReactNode) => (
 )
 
 describe('ProjectList: a galeria sem faixa é a do Realizador', () => {
+  it('a prévia do Mundo 3D exige a indicação do host e a extensão liberada', async () => {
+    const lista = (preview: boolean, allowed: string[]) => (
+      <ProjectList
+        onOpenProject={() => {}}
+        theme="light"
+        previewWorld3D={preview}
+        allowedExtensions={allowed}
+      />
+    )
+    const extensions = ['game-2d', 'game-3d', 'world-3d']
+    const view = render(lista(false, extensions))
+    await novoProjeto()
+    const dialog = within(await screen.findByRole('dialog', { name: 'Novo projeto' }))
+    expect(dialog.getByText('Jogo 3D')).toBeTruthy()
+    expect(dialog.queryByText('Mundo 3D')).toBeNull()
+    view.rerender(lista(true, ['game-2d', 'game-3d']))
+    expect(dialog.queryByText('Mundo 3D')).toBeNull()
+    view.rerender(lista(true, extensions))
+    fireEvent.click(dialog.getByText('Mundo 3D'))
+    expect(dialog.getByText('Mundo 3D')).toBeTruthy()
+  })
+
   it('abre a criação sob demanda e recomeça o formulário ao cancelar e abrir novamente', async () => {
     render(<ProjectList onOpenProject={() => {}} theme="light" />)
     expect(screen.queryByRole('dialog') === null).toBe(true)

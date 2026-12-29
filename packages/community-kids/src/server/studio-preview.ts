@@ -54,11 +54,11 @@ export function studioGalleryOptions(
   blocks: readonly string[],
 ) {
   const team = tools.catalog === 'all' && isPrivilegedRole(role)
+  const preview = team && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
   return {
+    previewWorld3D: preview,
     showExamples: team,
     multiplayerLab: team,
-    showPythonCreation:
-      (team && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging') ||
-      canShowPythonCreation(undefined, blocks),
+    showPythonCreation: preview || canShowPythonCreation(undefined, blocks),
   }
 }

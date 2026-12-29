@@ -121,6 +121,7 @@ export function StudioFullClient({
   tier,
   showExamples = false,
   multiplayerLab = false,
+  previewWorld3D = false,
   multiplayerRooms,
   exampleFilesBaseUrl,
   showPythonCreation = false,
@@ -164,6 +165,7 @@ export function StudioFullClient({
   showExamples?: boolean
   /** Laboratório do Multiplayer, só para a equipe interna (a página deriva de `session.role`). */
   multiplayerLab?: boolean
+  previewWorld3D?: boolean
   /**
    * MP-45: `'child'` liga a aba "Jogar junto" da criança (a página do Kids decide no servidor: o
    * Multiplayer aberto para as famílias e a chave "Abrir salas com os jogos que criou").
@@ -999,6 +1001,7 @@ export function StudioFullClient({
                           cenaVivaOtherGames={tier.cenaVivaOtherGames === true}
                           allowedExtensions={tier.allowedExtensions}
                           extensionPresentation={extensionPresentation}
+                          previewWorld3D={multiplayerLab && previewWorld3D}
                           grantedBlockIds={tier.allowBlocks}
                           showExamples={showExamples}
                           exampleFilesBaseUrl={exampleFilesBaseUrl}

@@ -128,6 +128,8 @@ export interface ProjectListProps {
    * mantém o "criar do zero".
    */
   showExamples?: boolean
+  /** Só amplia a apresentação da galeria clássica da equipe, sem conceder a extensão. */
+  previewWorld3D?: boolean
   /**
    * Onde a galeria busca os arquivos dos exemplos GRANDES que moram fora do pacote (o jogo E, 20
    * MB): uma rota do próprio host, no mesmo domínio. Sem ela, esses cards não aparecem.
@@ -165,6 +167,7 @@ export interface ProjectListSection {
 
 /** As extensões de jogo que viram ponto de partida no "Criar um jogo novo" (D5, 11/2026). */
 const JS_STARTING_EXTENSIONS = ['game-2d', 'game-3d'] as const
+const PREVIEW_ENGINES = [...JS_STARTING_EXTENSIONS, 'world-3d'] as const
 
 export function ProjectList({
   onOpenProject,
@@ -182,6 +185,7 @@ export function ProjectList({
   grantedBlockIds,
   theme: themeProp,
   showExamples = false,
+  previewWorld3D = false,
   exampleFilesBaseUrl,
   sections,
   gameMarks,
@@ -694,7 +698,9 @@ export function ProjectList({
               existingNames={existingNames}
               javascriptStartingExtensions={(extensionPresentation
                 ? JAVASCRIPT_CREATION_ENGINES
-                : JS_STARTING_EXTENSIONS
+                : previewWorld3D && allowedExtensions?.includes('world-3d')
+                  ? PREVIEW_ENGINES
+                  : JS_STARTING_EXTENSIONS
               ).filter((id) => !allowedExtensions || allowedExtensions.includes(id))}
               defaultStartingExtensions={initialExtensions}
               extensionPresentation={extensionPresentation}
