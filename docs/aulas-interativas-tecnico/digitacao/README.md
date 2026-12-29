@@ -40,3 +40,9 @@ bun scripts/cursos/trilha-por-faixa.ts inspecionar --ambiente staging --ator "$A
 ```
 
 5. Confira as cinco etapas em **Faixas e trilhas** e publique em staging. O campo `challenge` fica falso nas cinco etapas, pois controla a oferta para a faixa anterior. Confira com um perfil da faixa o acesso pelo Aprender, o retorno à atividade e o progresso após recarregar.
+
+## Edição de homologação de 29/12/2026
+
+As sete trilhas foram publicadas em staging. O mapa de cada nível reconhece a combinação completa dos três títulos e conserva os identificadores das revisões. Ao renomear uma prática, confira também o catálogo de títulos do Kids e rode `bun test tests/bibliotecas/digitacao.test.ts` na pasta `packages/community-kids`.
+
+Para o teste, as 63 aulas usam o mesmo [vídeo provisório de dois segundos](../recursos/video-provisorio/README.md), com uma única miniatura. Os roteiros e as capas individuais continuam disponíveis para a gravação definitiva. A primeira aula de cada faixa oferece o passo a passo em PDF no cartão **Consulte**, sem prévia de livro. Confira os [resultados e as ressalvas antes da promoção](../../qa/2026-12-29-aulas-e-mapas.md).

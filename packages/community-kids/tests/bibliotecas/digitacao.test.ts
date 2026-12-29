@@ -31,7 +31,16 @@ for (const faixa of AGE_BANDS)
       expect(mapaDaEtapa(items)?.desenho).toEqual(pedido)
       expect(desenhoDoDocumento({ items, hasMore: false })).toEqual(pedido)
       expect(desenhoDoDocumento({ items, hasMore: true })).toBeUndefined()
-      expect(ordemDaDigitacao(items)?.items).toEqual(atividades)
+      // O desempate do catálogo usa o id. Cada posição precisa manter a revisão e o link
+      // da atividade certa nas seis ordens possíveis de chegada.
+      for (const ordem of ['012', '021', '102', '120', '201', '210']) {
+        const recebidas = Object.freeze([...ordem].map((i) => atividades[Number(i)]!))
+        const ordenadas = ordemDaDigitacao(recebidas)
+        expect(ordenadas?.desenho).toEqual(pedido)
+        atividades.forEach((atividade, i) => {
+          expect(ordenadas?.items[i]).toBe(atividade)
+        })
+      }
       expect(ordemDaDigitacao(items.slice(1))).toBeNull()
       expect(ordemDaDigitacao([items[0]!, items[1]!, items[0]!])).toBeNull()
       const { desenho } = await lerDesenho(pedido)

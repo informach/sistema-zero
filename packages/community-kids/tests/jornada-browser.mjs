@@ -207,7 +207,12 @@ await runKidsComponentBrowser(
     artifacts: 'jornada',
     sessionId: '11111111-1111-4111-8111-111111111111',
     emPartes: true,
-    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
+    api: (req, url, send) => {
+      // A barra do Kids consulta os recados mesmo nas páginas de aula e trilha.
+      if (req.method === 'GET' && url.pathname === '/api/members/teacher-threads/unread-count')
+        return send({ count: 0 })
+      return send({ error: { code: 'NOT_USED' } }, 404)
+    },
   },
   async ({ novaPagina, origin, artifacts }) => {
     const falhas = []
