@@ -227,3 +227,59 @@ test('nenhuma ordem de comandos permite pricing ou assinatura divergirem da orig
     SubscriptionAggregate.restore(subscription.toSnapshot()).billingOrigin?.identity.chargeId,
   ).toBe('first')
 })
+
+for (const [anchor, early, start, end] of [
+  ['2026-12-28', '2027-01-27', '2027-01-28', '2027-02-28'],
+  ['2026-12-01', '2026-12-31', '2027-01-01', '2027-02-01'],
+  ['2027-01-31', '2027-02-27', '2027-02-28', '2027-03-31'],
+  ['2028-01-30', '2028-02-28', '2028-02-29', '2028-03-30'],
+] as const)
+  test(`antecipação de um dia civil em ${early} preserva a vigência contratada`, () => {
+    const input = proof(`${anchor}T12:00:00.000Z`, `${early}T23:59:00.000Z`)
+    const previous = {
+      chargeId: 'first',
+      period: { startsAt: `${anchor}T03:00:00.000Z`, endsAt: `${start}T03:00:00.000Z` },
+    }
+    const expected = { startsAt: previous.period.endsAt, endsAt: `${end}T03:00:00.000Z` }
+    const resolved = resolveBillingCycle({ ...input, paidCycles: [previous] })
+    expect(resolved.access).toEqual({ version: 1, kind: 'VERIFIED_PERIOD', period: expected })
+    expect(resolved.origin.calendar?.anchorDay).toBe(anchor)
+    // Uma análise de retentativa, sem prova do pagamento, continua estrita.
+    for (const paidCycles of [
+      undefined,
+      [],
+      [{ ...previous, chargeId: 'different' }],
+      [previous, { chargeId: 'other', period: expected }],
+    ]) {
+      expect(resolveBillingCycle({ ...input, paidCycles }).access.kind).toBe('REVIEW_REQUIRED')
+    }
+  })
+
+test('a janela antecipada não aceita datas ambíguas, futuras, meses ausentes ou outro intervalo', () => {
+  const input = proof('2026-12-28T12:00:00.000Z', '2027-01-28T02:59:59.000Z')
+  const paidCycles = [
+    {
+      chargeId: 'first',
+      period: { startsAt: '2026-12-28T03:00:00.000Z', endsAt: '2027-01-28T03:00:00.000Z' },
+    },
+  ]
+  expect(resolveBillingCycle({ ...input, paidCycles }).access.kind).toBe('VERIFIED_PERIOD')
+  for (const replaced of [
+    { ...input, observedAt: new Date('2027-01-27T10:00:00Z') },
+    ...['2027-01-26', '2027-01-29', '2027-02-27'].map((day) =>
+      proof('2026-12-28T12:00:00.000Z', `${day}T12:00:00.000Z`),
+    ),
+    proof('2026-12-28T12:00:00.000Z', '2027-03-27T12:00:00.000Z', 3),
+    ...['2027-01-27', '2027-01-28'].map((day) => ({
+      ...input,
+      source: {
+        ...input.source,
+        charges: [
+          ...input.source.charges,
+          { chargeId: 'other', createdAt: `${day}T12:00:00.000Z` },
+        ],
+      },
+    })),
+  ])
+    expect(resolveBillingCycle({ ...replaced, paidCycles }).access.kind).toBe('REVIEW_REQUIRED')
+})

@@ -123,7 +123,7 @@ export class HandleSubscriptionNotificationService {
     }
     if (charge.status === 'PAID' && charge.amountInCents === chargeAmount.amountInCents) {
       try {
-        access = await this.periods.resolve(subscription, chargeId)
+        access = await this.periods.resolvePaid(subscription, chargeId, this.payments)
         const checkedAt = this.clock()
         if (checkedAt < observedAt || checkedAt.getTime() - observedAt.getTime() > 60_000)
           access = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }

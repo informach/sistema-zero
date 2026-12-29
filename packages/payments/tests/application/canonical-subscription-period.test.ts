@@ -56,8 +56,15 @@ function fixture() {
     silentLogger,
   )
   const inbox = new InMemoryWebhookInbox()
-  const cycles = () =>
-    new HandleSubscriptionNotificationService(subscriptions, payments, gateway, inbox, silentLogger)
+  const cycles = (clock?: () => Date) =>
+    new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      gateway,
+      inbox,
+      silentLogger,
+      clock,
+    )
   const command = {
     consumerId: 'funnel',
     idempotencyKey: crypto.randomUUID(),
@@ -181,4 +188,87 @@ test('backstop genérico exige liquidação recorrente e não chama markPaid sem
   expect(saved?.cycleAccess?.kind).toBe('VERIFIED_PERIOD')
   expect(f.payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
   expect((await f.subscriptions.findById(result.view.id))?.cyclesCompleted).toBe(1)
+})
+
+async function earlyFixture() {
+  const f = fixture()
+  const result = await f.paid()
+  const source = f.gateway.subscriptionBillingSources.get(result.providerId)
+  if (!source) throw Error('Missing source')
+  const renewal = { subscriptionId: result.providerId, chargeId: 'renewal' }
+  source.charges.unshift({ chargeId: renewal.chargeId, createdAt: '2026-12-30T13:00:00.000Z' })
+  f.gateway.overrideAmountInCents = 9700n
+  const now = () => new Date('2026-12-30T13:05:00Z')
+  const cycles = f.cycles(now)
+  const current = () => f.payments.findByProviderPaymentId('EFI', renewal.chargeId)
+  return {
+    ...f,
+    result,
+    source,
+    renewal,
+    cycles,
+    cyclesAt: (at: Date) => f.cycles(() => at),
+    current,
+    now,
+  }
+}
+
+test('primeira renovação antecipada: reentrega é idempotente e outra cobrança não ocupa o mesmo mês', async () => {
+  const f = await earlyFixture()
+  f.gateway.subscriptionNextExecution = '2027-01-30'
+  await f.cycles.handleCycle(f.renewal)
+  await f.cycles.handleCycle(f.renewal)
+  expect((await f.current())?.cycleAccess).toEqual({
+    version: 1,
+    kind: 'VERIFIED_PERIOD',
+    period: {
+      startsAt: '2026-12-31T03:00:00.000Z',
+      endsAt: '2027-01-31T03:00:00.000Z',
+    },
+  })
+  expect((await f.subscriptions.findById(f.result.view.id))?.cyclesCompleted).toBe(2)
+  expect(f.payments.outbox.filter((x) => x.eventName === 'payment.paid')).toHaveLength(2)
+  f.source.charges.push({ chargeId: 'duplicate', createdAt: '2026-12-31T10:00:00.000Z' })
+  await f
+    .cyclesAt(new Date('2026-12-31T11:00:00Z'))
+    .handleCycle({ ...f.renewal, chargeId: 'duplicate' })
+  const other = await f.payments.findByProviderPaymentId('EFI', 'duplicate')
+  expect(other?.status).toBe('PAID')
+  expect(other?.cycleAccess?.kind).toBe('REVIEW_REQUIRED')
+})
+
+test('conciliação de renovação paga em revisão confirma só o período sem repetir o pagamento', async () => {
+  const f = await earlyFixture()
+  f.gateway.available = false
+  await f.cycles.handleCycle(f.renewal)
+  const before = await f.current()
+  if (!before) throw Error('Missing renewal')
+  expect(before.cycleAccess?.kind).toBe('REVIEW_REQUIRED')
+  f.gateway.available = true
+  const repair = new ConfirmSubscriptionPeriodService(f.payments, f.subscriptions, f.gateway, f.now)
+  expect(await repair.executeObserved(before.id)).toBe(true)
+  expect(await repair.executeObserved(before.id)).toBe(false)
+  expect((await f.current())?.cycleAccess?.kind).toBe('VERIFIED_PERIOD')
+  expect((await f.current())?.paidAt).toEqual(before.paidAt)
+  expect(
+    f.payments.outbox.filter((x) => x.aggregateId === before.id && x.eventName === 'payment.paid'),
+  ).toHaveLength(1)
+  expect(
+    f.payments.outbox.filter(
+      (x) => x.aggregateId === before.id && x.eventName === 'payment.subscription_period_confirmed',
+    ),
+  ).toHaveLength(1)
+})
+
+test('antecipação com valor divergente ou ainda em análise não libera o próximo mês', async () => {
+  const f = await earlyFixture()
+  f.gateway.overrideAmountInCents = 9701n
+  await f.cycles.handleCycle(f.renewal)
+  expect(await f.current()).toBeNull()
+  f.gateway.overrideAmountInCents = 9700n
+  f.gateway.cardStatus = 'PENDING'
+  await f.cycles.handleCycle(f.renewal)
+  expect((await f.current())?.status).toBe('PENDING')
+  expect((await f.current())?.cycleAccess).toBeNull()
+  expect((await f.subscriptions.findById(f.result.view.id))?.cyclesCompleted).toBe(1)
 })

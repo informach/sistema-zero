@@ -1,5 +1,5 @@
-import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
-import { saoPauloDayKey, saoPauloMidnight } from '@sistemazero/core/time'
+import type { BillingPeriod, SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import { saoPauloDayKey, saoPauloMidnight, saoPauloNextMidnight } from '@sistemazero/core/time'
 import { z } from 'zod'
 import { ValidationError } from '../shared/errors'
 
@@ -109,12 +109,37 @@ function boundary(anchorDay: string, months: number): string {
   return `${targetYear}-${String(targetMonth).padStart(2, '0')}-${String(targetDay).padStart(2, '0')}`
 }
 
+export type VerifiedCycle = { chargeId: string; period: BillingPeriod }
+
+export function conflictsWithVerifiedCycle(
+  cycles: readonly VerifiedCycle[],
+  chargeId: string | null,
+  period: BillingPeriod,
+): boolean {
+  return cycles.some(
+    (c) =>
+      c.chargeId !== chargeId &&
+      c.period.startsAt < period.endsAt &&
+      c.period.endsAt > period.startsAt,
+  )
+}
+
+function monthsSince(anchor: string, day: string) {
+  return (
+    (Number(day.slice(0, 4)) - Number(anchor.slice(0, 4))) * 12 +
+    Number(day.slice(5, 7)) -
+    Number(anchor.slice(5, 7))
+  )
+}
+
 /** Money remains paid when calendar evidence is missing. This function never observes paidAt. */
 export function resolveBillingCycle(input: {
   origin: BillingOrigin
   source: SubscriptionBillingSource | undefined
   providerPaymentId: string
   observedAt: Date
+  /** Only after checking the paid charge ID and amount. Never supplied for a debit/retry. */
+  paidCycles?: readonly VerifiedCycle[]
 }): { origin: BillingOrigin; access: SubscriptionCycleAccess } {
   const origin = readBillingOrigin(input.origin, input.origin)
   if (!origin) throw new ValidationError('Identidade da primeira cobrança ausente')
@@ -165,24 +190,53 @@ export function resolveBillingCycle(input: {
   if (!calendar) return result(review('PERIOD_UNAVAILABLE'))
   try {
     const currentDay = saoPauloDayKey(currentCreated)
-    const months =
-      (Number(currentDay.slice(0, 4)) - Number(calendar.anchorDay.slice(0, 4))) * 12 +
-      Number(currentDay.slice(5, 7)) -
-      Number(calendar.anchorDay.slice(5, 7))
+    const anchor = calendar.anchorDay
+    let months = monthsSince(anchor, currentDay)
+    const early = currentDay !== boundary(anchor, months)
+    if (early) {
+      // Only one civil day early. The next midnight can fall in another month/year.
+      if (origin.intervalMonths !== 1 || !input.paidCycles)
+        return result(review('SOURCE_DIVERGENCE'))
+      const tomorrow = saoPauloDayKey(saoPauloNextMidnight(currentCreated))
+      months = monthsSince(anchor, tomorrow)
+      if (months < 1 || boundary(anchor, months) !== tomorrow)
+        return result(review('SOURCE_DIVERGENCE'))
+      // A second charge on either date makes this advance ambiguous.
+      for (const charge of source.charges) {
+        if (charge.chargeId === current.chargeId) continue
+        const day = saoPauloDayKey(new Date(charge.createdAt))
+        if (day === currentDay || day === tomorrow) return result(review('SOURCE_DIVERGENCE'))
+      }
+    }
     if (
       months < 0 ||
       months % origin.intervalMonths !== 0 ||
-      currentDay !== boundary(calendar.anchorDay, months) ||
       (input.providerPaymentId === origin.identity.chargeId) !== (months === 0)
     )
       return result(review('SOURCE_DIVERGENCE'))
-    const start = saoPauloMidnight(boundary(calendar.anchorDay, months))
-    const end = saoPauloMidnight(boundary(calendar.anchorDay, months + origin.intervalMonths))
+    const start = saoPauloMidnight(boundary(anchor, months))
+    const end = saoPauloMidnight(boundary(anchor, months + origin.intervalMonths))
     if (end <= start) return result(review('PERIOD_UNAVAILABLE'))
+    const period = { startsAt: start.toISOString(), endsAt: end.toISOString() }
+    const cycles = input.paidCycles ?? []
+    if (conflictsWithVerifiedCycle(cycles, current.chargeId, period))
+      return result(review('SOURCE_DIVERGENCE'))
+    if (early) {
+      const previousStart = saoPauloMidnight(boundary(anchor, months - 1)).toISOString()
+      const preceding = cycles.filter(
+        (c) => c.chargeId !== current.chargeId && c.period.endsAt === period.startsAt,
+      )
+      if (
+        preceding.length !== 1 ||
+        preceding[0]?.period.startsAt !== previousStart ||
+        (months === 1 && preceding[0].chargeId !== origin.identity.chargeId)
+      )
+        return result(review('SOURCE_DIVERGENCE'))
+    }
     return result({
       version: 1,
       kind: 'VERIFIED_PERIOD',
-      period: { startsAt: start.toISOString(), endsAt: end.toISOString() },
+      period,
     })
   } catch {
     return result(review('PERIOD_UNAVAILABLE'))
