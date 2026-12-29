@@ -180,6 +180,13 @@ await runKidsComponentBrowser(
         // Medir só depois que a página também cobrir a navegação e ampliar o quadro.
         const cobertura = page.locator('.kz-atras-da-janela')
         await cobertura.waitFor()
+        // O véu já está no DOM quando o documento do jogo ainda mede a altura
+        // entre as barras. Espere o resize dentro do iframe antes de medir a ficha.
+        if (!largo) {
+          const frame = await (await quadro.elementHandle()).contentFrame()
+          assert.ok(frame, onde)
+          await frame.waitForFunction((h) => innerHeight === h, altura, { timeout: 5000 })
+        }
         const ficha = await painel.boundingBox()
         assert.equal(Math.round(ficha.x + ficha.width), largura, onde)
         assert.equal(Math.round(ficha.y + ficha.height), altura, onde)
