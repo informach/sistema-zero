@@ -498,7 +498,14 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
     // O Jogador 1 andou para a esquerda: a seta da direita é o contrário.
     if (vaga === 1) direita = [-vetor[0], -vetor[1]]
   }
-  const cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
+  let cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
+  // No Python as setas seguem o contrato fixo das portas (x para a direita; para cima é +y no
+  // plano e −z no 3D). Medir a direção pela passada não serve ali: no WebKit, com quatro telas
+  // Python, a primeira passada podia sair torta e o Jogador 1 seguia para o lado errado.
+  if (plano.linguagem === 'python') {
+    direita = [1, 0]
+    cima = plano.dimensao === '3d' ? [0, -1] : [0, 1]
+  }
   const alcance = plano.alcance
   switch (plano.tipo) {
     case 'cooperacao': {
