@@ -1615,6 +1615,13 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   line-height: normal;
 }
 
+/* Nos encontros sem botão, o selo de prazo também desce antes de espremer o título. */
+.kz-agenda-encontros .kz-item:not(:has(> .kz-botao)) {
+  flex-wrap: wrap;
+  & > .kz-item__texto {
+    min-width: min(100%, 10rem);
+  }
+}
 .kz-agenda-encontros .kz-item > .kz-ladrilho {
   --kz-lado: calc(var(--fx-ladrilho) * 1.3);
 }
