@@ -12,23 +12,14 @@
         "aula": 20,
         "titulo": "Dois chutes no simulado",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "folha-de-respostas",
-          "tabela-de-casos",
-          "notacao",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["folha-de-respostas", "tabela-de-casos", "notacao", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "No simulado do Enem, o tempo acabou e o Dedé chutou duas questões de cinco alternativas.",
@@ -208,11 +199,7 @@
         "aula": 20,
         "titulo": "A tabela ou a árvore do primeiro dado",
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -381,22 +368,14 @@
         "aula": 20,
         "titulo": "Prova ou contraexemplo: o quarto da viagem",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "planta-do-hotel",
-          "prova-em-linhas",
-          "notacao"
-        ],
+        "objetos": ["planta-do-hotel", "prova-em-linhas", "notacao"],
         "planos": [
           {
             "ancora": "Na viagem de formatura, cada pessoa sorteia um dos três quartos do hotel.",

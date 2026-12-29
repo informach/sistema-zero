@@ -12,23 +12,14 @@
         "aula": 42,
         "titulo": "A soma antes do primeiro número",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "quarto-do-dede-visionario",
-        "objetos": [
-          "monitor",
-          "grade-tres-por-tres",
-          "formula-com-legenda",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["monitor", "grade-tres-por-tres", "formula-com-legenda", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
@@ -188,11 +179,7 @@
         "aula": 42,
         "titulo": "Somar tudo de novo ou usar o centro",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",

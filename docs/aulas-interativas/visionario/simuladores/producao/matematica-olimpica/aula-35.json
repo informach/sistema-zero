@@ -12,23 +12,14 @@
         "aula": 35,
         "titulo": "As vans da viagem de formatura",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "planilha-da-viagem",
-          "vans-em-fila",
-          "notacao-divisao",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["planilha-da-viagem", "vans-em-fila", "notacao-divisao", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito.",
@@ -183,11 +174,7 @@
         "aula": 35,
         "titulo": "Múltiplos em fila ou divisão com resto",
         "duracaoEstimadaS": 83,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

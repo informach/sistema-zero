@@ -995,6 +995,28 @@ await runKidsComponentBrowser(
               // Na aula o pé e a resposta ficam presos à janela, como a criança vê.
               fullPage: !['aula', 'lista', 'retomada'].includes(tela),
             })
+          if (nome === 'AulaGaveta' && faixa !== 'faisca') {
+            const painel = page.getByRole('dialog', { name: 'Aulas do curso' })
+            await painel.waitFor()
+            const focoNaLista = () => painel.evaluate((el) => el.contains(document.activeElement))
+            assert.ok(await focoNaLista(), 'o foco deve entrar na lista de aulas')
+            await page.keyboard.press('Shift+Tab')
+            assert.ok(await focoNaLista(), 'Shift+Tab saiu da lista de aulas')
+            await page.keyboard.press('Tab')
+            assert.ok(await focoNaLista(), 'Tab saiu da lista de aulas')
+            const avaliar = painel.getByRole('button', { name: 'Avalie este curso' })
+            await avaliar.click()
+            const avaliacao = page.locator('dialog[open]')
+            await avaliacao.waitFor()
+            await page.keyboard.press('Escape')
+            await avaliacao.waitFor({ state: 'hidden' })
+            assert.ok(await focoNaLista(), 'ao fechar a avaliação, o foco deve voltar à lista')
+            await page.keyboard.press('Escape')
+            await painel.waitFor({ state: 'hidden' })
+            await page.waitForFunction(
+              () => document.activeElement?.getAttribute('aria-controls') === 'kids-lesson-outline',
+            )
+          }
           if (nome === 'Avaliar') {
             try {
               await avaliarCurso(page, faixa, (passo) =>

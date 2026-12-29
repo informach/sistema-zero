@@ -16,6 +16,8 @@ from conferir_entrega_explorador import conferir_midia, sha
 FAIXA = "Arquiteto" if os.getenv("EDISVG_SOMENTE_ARQUITETO") == "1" else "Inventor"
 if os.getenv("EDISVG_SOMENTE_VISIONARIO") == "1":
     FAIXA = "Visionário"
+if os.getenv("EDISVG_SOMENTE_REALIZADOR") == "1":
+    FAIXA = "Realizador"
 SLUG = FAIXA.lower().replace("á","a")
 CURSO = "computacao-" + SLUG
 FONTES = (

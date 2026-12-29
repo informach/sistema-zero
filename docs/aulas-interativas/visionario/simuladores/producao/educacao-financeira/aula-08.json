@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a08-p01",
         "aula": 8,
         "duracaoEstimadaS": 129,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "quarto-debinha-extrato",
         "objetos": [
           "extrato-debinha",
@@ -144,10 +141,7 @@
         "clipe": "olitef-visionario-fundamentos-a08-p02",
         "aula": 8,
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "calendario-matricula",
         "objetos": [
           "boleto-matricula",

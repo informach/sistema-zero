@@ -1,0 +1,607 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "andre",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-10-2-00",
+      "id": "oficina-10-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "a barra parou em 99 por cento há vinte minutos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-01",
+      "id": "oficina-10-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a barra parou em 99 por cento há vinte minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dá para ter certeza de que travou?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-02",
+      "id": "oficina-10-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dá para ter certeza de que travou?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não dá.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-03",
+      "id": "oficina-10-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não dá.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "alguns sistemas usam um limite de tempo:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-04",
+      "id": "oficina-10-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "alguns sistemas usam um limite de tempo:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Põe um programa para vigiar o outro e avisar se travou!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-05",
+      "id": "oficina-10-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Muita gente já pensou nisso, Zappy.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não existe um vigia que acerte sempre,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-06",
+      "id": "oficina-10-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "não existe um vigia que acerte sempre,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "mesmo sabendo que ele pode cortar um programa que ia terminar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-07",
+      "id": "oficina-10-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "mesmo sabendo que ele pode cortar um programa que ia terminar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou acompanhar uma entrada com Um passo e conferir a saída",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-08",
+      "id": "oficina-10-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou acompanhar uma entrada com Um passo e conferir a saída",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conferir a saída",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-10-2-09",
+      "id": "oficina-10-2-09",
+      "x": 1134,
+      "y": 802,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou acompanhar uma entrada com Um passo e conferir a saída",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conferir a saída",
+        "offset": 0
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Vou acompanhar uma entrada com Um passo e conferir a saída",
+            "offset": 0.24,
+            "vez": 1
+          },
+          "x": 1070,
+          "y": 754,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "oficina-10-2-10",
+      "id": "oficina-10-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "conferir a saída",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Com início em dois e fim em três, meu gerador escreve dois comandos de emissão",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-11",
+      "id": "oficina-10-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com início em dois e fim em três, meu gerador escreve dois comandos de emissão",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só quando executo",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-10-2-12",
+      "id": "oficina-10-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Só quando executo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Vou mudar o intervalo",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-10-2-13",
+      "id": "oficina-10-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou mudar o intervalo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-2-14",
+      "id": "oficina-10-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-10-2-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a barra parou em 99 por cento há vinte minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dá para ter certeza de que travou?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "alguns sistemas usam um limite de tempo:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Põe um programa para vigiar o outro e avisar se travou!",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Põe um programa para vigiar o outro e avisar se travou!",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Muita gente já pensou nisso, Zappy.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": ["helena", "andre"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "não existe um vigia que acerte sempre,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "mesmo sabendo que ele pode cortar um programa que ia terminar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou acompanhar uma entrada com Um passo e conferir a saída",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conferir a saída",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-10",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "conferir a saída",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Com início em dois e fim em três, meu gerador escreve dois comandos de emissão",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-11",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com início em dois e fim em três, meu gerador escreve dois comandos de emissão",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só quando executo",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-12",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Só quando executo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Vou mudar o intervalo",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-2-13",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou mudar o intervalo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Dá para ter certeza de que travou?",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Muita gente já pensou nisso, Zappy.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Dá para ter certeza de que travou? Pense e responda.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "mesmo sabendo que ele pode cortar um programa que ia terminar?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Travou ou está demorando?",
+      "ilustracao": "oficina-10-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Põe um programa para vigiar o outro e avisar se travou!",
+      "tomada": "fala-5bc68daada9fabda0e044b72"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

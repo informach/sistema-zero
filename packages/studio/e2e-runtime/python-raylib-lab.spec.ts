@@ -213,7 +213,23 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
     // Pausar para a sala: o teclado não move ninguém até Continuar.
     await page.getByRole('button', { name: 'Pausar', exact: true }).click()
     await expect(status(page)).toHaveAttribute('data-phase', 'paused')
-    const paused = (await centroid(two, 1))!
+    // pause() faz um último passo no worker antes de parar. A Tela 2 pode
+    // pintar esse passo depois de o painel já mostrar “Pausado”. Confirme
+    // a posição parada antes de pressionar a tecla, sem tolerar movimento depois.
+    let lastX = Number.NaN
+    const paused = { x: Number.NaN }
+    await expect
+      .poll(
+        async () => {
+          const current = await centroid(two, 1)
+          const previous = lastX
+          lastX = current?.x ?? Number.NaN
+          paused.x = lastX
+          return Math.abs(lastX - previous)
+        },
+        { intervals: [150], timeout: 5000 },
+      )
+      .toBeLessThan(1)
     await one
       .locator('canvas')
       .first()

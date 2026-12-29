@@ -12,10 +12,7 @@
         "aula": 4,
         "titulo": "A barra que guarda a relação",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
@@ -187,11 +184,7 @@
         "aula": 4,
         "titulo": "Tentar valores ou desenhar a barra",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -363,22 +356,14 @@
         "aula": 4,
         "titulo": "Conferir a solução: o aluguel dividido",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "contrato-do-aluguel",
-          "solucao-em-linhas",
-          "barra-do-total"
-        ],
+        "objetos": ["contrato-do-aluguel", "solucao-em-linhas", "barra-do-total"],
         "planos": [
           {
             "ancora": "O aluguel do apartamento é mil quinhentos e sessenta reais.",

@@ -243,11 +243,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-inventor",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-inventor", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -273,11 +269,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-inventor",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-inventor", "zappy"],
           "ocultar": true,
           "firme": true
         }

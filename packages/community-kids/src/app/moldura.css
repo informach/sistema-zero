@@ -760,7 +760,8 @@
       gap: calc(var(--fx-vao) * 0.5);
     }
     .kz-ajuda--aula .kz-janela__miolo .kz-janela__titulo {
-      row-gap: 0.25rem;
+      /* O X é maior que o rosto e o Ouvir, sobretudo com os botões ampliados. */
+      row-gap: max(0.25rem, var(--fx-toque) - var(--fx-ouvir) + 0.25rem);
     }
     .kz-ajuda--aula .kz-ajuda__rosto {
       width: var(--fx-ouvir);
@@ -1271,11 +1272,14 @@
 .kz-porta-galeria[data-band="faisca"] .kz-recado > .kz-foto > img {
   object-position: 74% center;
 }
-@media (width < 40rem) {
-  /* O editor precisa de 34rem. Enquanto abre, a espera cabe entre o menu e as abas. */
-  main > div:has(> .kz-porta-galeria) {
+/* A altura mínima de 34rem é do editor. Na galeria, a área rolável
+   termina acima da barra medida pelo MainContainer, mesmo com a tela deitada. */
+@media (width < 64rem) {
+  :is(main, main .overflow-hidden):has(.kz-galeria, .mcn-raiz .sz-tool-bands) {
     min-height: 0;
   }
+}
+@media (width < 40rem) {
   .kz-porta-galeria .kz-recado--pagina {
     min-height: fit-content;
   }
@@ -1902,17 +1906,22 @@
   }
   @media (22.5rem <= width < 30rem) {
     [data-band]:not([data-band="faisca"])
-      .kz-janela--apoios
-      .kz-janela__miolo[data-alinhado]
-      > .kz-janela__titulo:first-child {
-      padding-inline: 0 calc(var(--fx-toque) + 0.5rem);
-      flex-wrap: nowrap;
-      & > .kz-secao {
-        min-width: 0;
-        flex: 0 1 auto;
-        order: 0;
-        overflow-wrap: anywhere;
-        text-wrap: wrap;
+      .kz-janela--apoios:not([data-sz-large-controls="true"] *) {
+      container: apoios / inline-size;
+    }
+    /* O espaço útil desconta margens e a barra de rolagem. No Explorador,
+       cabem duas palavras por linha. Com botões ampliados, o título fica abaixo. */
+    @container apoios (width >= 19.5rem) {
+      .kz-janela--apoios .kz-janela__miolo[data-alinhado] > .kz-janela__titulo:first-child {
+        padding-inline: 0 calc(var(--fx-toque) + 0.5rem);
+        flex-wrap: nowrap;
+        & > .kz-secao {
+          min-width: 0;
+          flex: 0 1 auto;
+          order: 0;
+          overflow-wrap: anywhere;
+          text-wrap: wrap;
+        }
       }
     }
   }

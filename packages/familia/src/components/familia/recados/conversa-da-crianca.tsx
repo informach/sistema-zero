@@ -3,8 +3,10 @@
 import type { GuardianConversation } from '@sistemazero/core/support-routing'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { Eye } from 'lucide-react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { BackLink } from '@/components/community/page'
 import { ChildAvatar, ChildTone } from '@/components/familia/child-tone'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
@@ -16,10 +18,12 @@ import {
   fraseDoPedido,
   notaDeQuemEscreve,
   podeCancelar,
+  quemAtende,
   type RecadoItem,
   ROTULO_DO_ASSUNTO,
 } from '@/lib/recados'
 import { AVISO_DO_CANCELAMENTO, cancelarEntregue } from './acoes'
+import { CancelarPedido, useCaixa } from './caixa'
 
 const QUANDO = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/Sao_Paulo',
@@ -48,13 +52,15 @@ export function ConversaDaCrianca({
   inicial: GuardianConversation
 }) {
   const router = useRouter()
+  const caixa = useCaixa()
   const [conversa, setConversa] = useState(inicial)
   const [lendo, setLendo] = useState<'antigas' | 'cancelar' | 'reler' | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
-  const [falhou, setFalhou] = useState(false)
+  const [falhou, setFalhou] = useState<'antigas' | 'reler' | null>(null)
   const base = `/api/familia/children/${encodeURIComponent(crianca.id)}/recados/${encodeURIComponent(conversa.conversation.id)}`
   const item: RecadoItem = { kind: 'crianca', childId: crianca.id, conversa: conversa.conversation }
-  const titulo = conversa.conversation.title ?? ROTULO_DO_ASSUNTO[conversa.conversation.contextType]
+  const titulo =
+    conversa.conversation.title?.trim() || ROTULO_DO_ASSUNTO[conversa.conversation.contextType]
   const onde = [conversa.conversation.courseTitle, conversa.conversation.lessonLabel]
     .filter(Boolean)
     .join(' · ')
@@ -62,7 +68,7 @@ export function ConversaDaCrianca({
   async function antigas() {
     if (!conversa.nextCursor) return
     setLendo('antigas')
-    setFalhou(false)
+    setFalhou(null)
     try {
       const older = await apiGet<GuardianConversation>(
         `${base}?before=${encodeURIComponent(conversa.nextCursor)}`,
@@ -75,18 +81,19 @@ export function ConversaDaCrianca({
         ],
       }))
     } catch {
-      setFalhou(true)
+      setFalhou('antigas')
     } finally {
       setLendo(null)
     }
   }
 
   async function reler() {
+    setFalhou(null)
     setLendo('reler')
     try {
       setConversa(await apiGet<GuardianConversation>(base))
     } catch {
-      setFalhou(true)
+      setFalhou('reler')
     } finally {
       setLendo(null)
     }
@@ -112,7 +119,11 @@ export function ConversaDaCrianca({
 
   return (
     <div className="flex flex-col gap-4">
-      <BackLink href={FAMILIA_ROUTES.recados} label="Recados" className="lg:hidden" />
+      <BackLink
+        href={caixa?.lista ?? FAMILIA_ROUTES.recados}
+        label="Recados"
+        className="lg:hidden"
+      />
       <ChildTone
         as="section"
         band={crianca.band}
@@ -133,7 +144,7 @@ export function ConversaDaCrianca({
             </div>
           </div>
           {conversa.conversation.workflowStatus === 'waiting_teacher' ? (
-            <span className="sz-tag sz-tag-atencao">Aguardando a equipe</span>
+            <span className="sz-tag sz-tag-atencao">Aguardando {quemAtende(item)}</span>
           ) : conversa.conversation.workflowStatus === 'resolved' ? (
             <span className="sz-tag sz-tag-ok">Resolvido</span>
           ) : (
@@ -149,14 +160,17 @@ export function ConversaDaCrianca({
             <button
               type="button"
               className="sz-btn-quiet min-h-11 self-center"
-              disabled={lendo === 'antigas'}
+              disabled={lendo !== null}
               onClick={() => void antigas()}
             >
               {lendo === 'antigas' ? 'Lendo…' : 'Carregar mensagens anteriores'}
             </button>
           ) : null}
           {falhou ? (
-            <NaoDeuParaLer onRetry={() => void reler()} retrying={lendo === 'reler'} />
+            <NaoDeuParaLer
+              onRetry={() => void (falhou === 'antigas' ? antigas() : reler())}
+              retrying={lendo !== null}
+            />
           ) : null}
           {conversa.messages.length === 0 ? (
             <p className="m-0 text-muted-foreground">Ainda não há mensagens nesta conversa.</p>
@@ -168,14 +182,17 @@ export function ConversaDaCrianca({
                   <li
                     key={message.id}
                     className={cn(
-                      'flex max-w-[78%] flex-col gap-1.5 break-words rounded-2xl px-4 py-3.5',
+                      'flex max-w-[90%] md:max-w-[82%] [overflow-wrap:anywhere] flex-col gap-1.5 break-words rounded-2xl px-4 py-3.5',
                       daCrianca
                         ? 'self-end border border-transparent bg-(--parte-suave)'
                         : 'self-start border border-border bg-card',
                     )}
                   >
                     <span className="flex flex-wrap items-center gap-2 font-extrabold text-[0.85rem] text-muted-foreground">
-                      {daCrianca ? crianca.name : (message.authorName ?? 'Equipe Sistema Zero')}
+                      {daCrianca
+                        ? crianca.name
+                        : (message.authorName ??
+                          (quemAtende(item) === 'a escola' ? 'Escola' : 'Equipe Sistema Zero'))}
                       {quando(message.createdAt) ? ` · ${quando(message.createdAt)}` : ''}
                       {message.spoken ? <span className="sz-tag">falado</span> : null}
                     </span>
@@ -194,26 +211,26 @@ export function ConversaDaCrianca({
           {podeCancelar(item) ? (
             <>
               <p className="m-0 text-[0.9rem]">{fraseDoPedido(item, crianca.name)}</p>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <button
-                  type="button"
-                  className="sz-btn-outline min-h-11"
-                  disabled={lendo === 'cancelar'}
-                  aria-busy={lendo === 'cancelar' || undefined}
-                  onClick={() => void cancelar()}
-                >
-                  {lendo === 'cancelar' ? 'Cancelando…' : 'Cancelar o pedido'}
-                </button>
-                <span className="text-[0.85rem] text-muted-foreground">
-                  Se já resolveu sem ajuda
-                </span>
-              </div>
+              <CancelarPedido nome={crianca.name} ocupado={lendo !== null} onConfirmar={cancelar} />
             </>
-          ) : (
-            <p className="m-0 text-[0.85rem] text-muted-foreground">
-              Só a família e a equipe veem esta conversa.
+          ) : null}
+          <div className="sz-flat sz-parte-familia flex flex-col gap-2 bg-(--parte-suave) p-4">
+            <h3 className="sz-h3">Para conversar com {crianca.name}</h3>
+            <p>
+              {conversa.conversation.workflowStatus === 'waiting_teacher'
+                ? '“Quer me mostrar o que você já tentou?” Deixe a criança explicar antes de sugerir o próximo passo.'
+                : conversa.conversation.contextType === 'studio_submission'
+                  ? '“O que você gostaria de mudar na próxima versão?” Peça para ver uma parte da criação que deu trabalho.'
+                  : '“Que ideia você quer testar agora?” Convide a criança a mostrar o que descobriu do jeito dela.'}
             </p>
-          )}
+            <Link
+              href={childHref(crianca.id)}
+              prefetch={false}
+              className="sz-link min-h-11 inline-flex items-center self-start"
+            >
+              Ver perfil de {crianca.name}
+            </Link>
+          </div>
           {aviso ? (
             <p role="status" className="m-0 font-bold text-[0.9rem]">
               {aviso}

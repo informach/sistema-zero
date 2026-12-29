@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a06-p01",
         "aula": 6,
         "duracaoEstimadaS": 146,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "loja-celular",
         "objetos": [
           "celular-quebrado",
@@ -170,18 +167,9 @@
         "clipe": "olitef-visionario-fundamentos-a06-p02",
         "aula": 6,
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "cozinha-debinha",
-        "objetos": [
-          "cesta-mes",
-          "blocos-grupos",
-          "balanca-pesos",
-          "mapa-ipca",
-          "cesta-caso"
-        ],
+        "objetos": ["cesta-mes", "blocos-grupos", "balanca-pesos", "mapa-ipca", "cesta-caso"],
         "planos": [
           {
             "ancora": "Debinha divide com a mãe as contas da casa",

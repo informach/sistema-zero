@@ -120,6 +120,34 @@ await runKidsComponentBrowser(
             clip: { x: 0, y: 0, width: largura, height: Math.min(altura, 420) },
           })
         }
+    if (faixas.includes('explorador')) {
+      await page.goto(`${origin}/?faixa=explorador&alto=inicio`)
+      await page.getByRole('button', { name: 'Apoios', exact: true }).click()
+      const titulo = page.locator('.kz-janela--apoios .kz-janela__titulo .kz-secao')
+      await titulo.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      for (const width of [320, 360, 375, 390, 412]) {
+        await page.setViewportSize({ width, height: 844 })
+        for (const ampliado of [false, true]) {
+          await page.evaluate(async (ativo) => {
+            document.documentElement.dataset.szLargeControls = String(ativo)
+            // Ao mudar a largura e os botões, a consulta de contêiner ainda pode
+            // medir a linha da configuração anterior até o próximo quadro.
+            await new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            )
+          }, ampliado)
+          const linhas = await titulo.evaluate((el) =>
+            Math.round(el.offsetHeight / Number.parseFloat(getComputedStyle(el).lineHeight)),
+          )
+          assert.ok(
+            linhas > 0 && linhas <= 2,
+            `Apoios em ${width}px tem ${linhas} linhas (ampliado=${ampliado})`,
+          )
+          if (width === 390 && !ampliado) assert.equal(linhas, 2)
+        }
+      }
+    }
   },
 )
 console.log(`Alto das páginas conferido no navegador: ${faixas.join(', ')}.`)

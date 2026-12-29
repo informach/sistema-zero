@@ -12,11 +12,7 @@
         "aula": 13,
         "titulo": "O que dá para remixar?",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "quarto-do-dede",
         "objetos": [
           "edicao-do-video",
@@ -254,10 +250,7 @@
         "aula": 13,
         "titulo": "Uma publicação acessível",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "geladeira-solidaria",
         "objetos": [
           "video-da-campanha",

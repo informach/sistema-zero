@@ -1,0 +1,542 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debora",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-12-2-00",
+      "id": "oficina-12-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "A Débora, da diretoria, trabalha no turno da noite",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-01",
+      "id": "oficina-12-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Débora, da diretoria, trabalha no turno da noite",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "qualquer pessoa com o link pode editar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-02",
+      "id": "oficina-12-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "qualquer pessoa com o link pode editar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "um parágrafo sumiu.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-03",
+      "id": "oficina-12-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "um parágrafo sumiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem consegue mudar a ata?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-04",
+      "id": "oficina-12-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quem consegue mudar a ata?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Qualquer pessoa com o link,",
+        "offset": 0.24,
+        "vez": 2
+      }
+    },
+    {
+      "arte": "oficina-12-2-05",
+      "id": "oficina-12-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qualquer pessoa com o link,",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Colaborar num documento é combinar três coisas:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-06",
+      "id": "oficina-12-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Colaborar num documento é combinar três coisas:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "inclusive para quem não usa mouse.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-07",
+      "id": "oficina-12-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "inclusive para quem não usa mouse.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Como a Débora revisa a ata no turno dela,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-08",
+      "id": "oficina-12-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Como a Débora revisa a ata no turno dela,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para outra pessoa da equipe corrigir a escala, ela precisa editar",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-09",
+      "id": "oficina-12-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para outra pessoa da equipe corrigir a escala, ela precisa editar",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou verificar também",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-12-2-10",
+      "id": "oficina-12-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou verificar também",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "A revisão da equipe chegou enquanto eu editava a escala",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-11",
+      "id": "oficina-12-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A revisão da equipe chegou enquanto eu editava a escala",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Antes de aceitar tudo",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-12-2-12",
+      "id": "oficina-12-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Antes de aceitar tudo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na simulação",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-12-2-13",
+      "id": "oficina-12-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na simulação",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-2-14",
+      "id": "oficina-12-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-12-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "qualquer pessoa com o link pode editar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "um parágrafo sumiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "um parágrafo sumiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem consegue mudar a ata?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Qualquer pessoa com o link,",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Colaborar num documento é combinar três coisas:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "inclusive para quem não usa mouse.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Como a Débora revisa a ata no turno dela,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Para outra pessoa da equipe corrigir a escala, ela precisa editar",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou verificar também",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-10",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou verificar também",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "A revisão da equipe chegou enquanto eu editava a escala",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-11",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A revisão da equipe chegou enquanto eu editava a escala",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Antes de aceitar tudo",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-2-12",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Antes de aceitar tudo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na simulação",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Colaborar num documento é combinar três coisas:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quem consegue mudar a ata? Pense e responda.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Como a Débora revisa a ata no turno dela, sem que ninguém perca o que ela sugeriu?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Revisar sem estar na reunião",
+      "ilustracao": "oficina-12-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

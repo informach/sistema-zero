@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a12-p01",
         "aula": 12,
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "tela-acoes",
         "objetos": [
           "credor-socio",
@@ -135,10 +132,7 @@
         "clipe": "olitef-realizador-fundamentos-a12-p02",
         "aula": 12,
         "duracaoEstimadaS": 148,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "bolsa-placar",
         "objetos": [
           "mercado-bolsa",

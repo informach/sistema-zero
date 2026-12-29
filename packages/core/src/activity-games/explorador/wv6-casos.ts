@@ -627,7 +627,8 @@ export const CASOS_WV6: CasosDoVisionario = {
         explanation: 'A mediana ficou 12. A média foi de 9 para 16 e passou da mediana.',
       },
       prever: {
-        pergunta: 'O maior dos três valores é 13. Os outros dois somam 14. Se o maior subir para 34, a média...',
+        pergunta:
+          'O maior dos três valores é 13. Os outros dois somam 14. Se o maior subir para 34, a média...',
         opcoes: ['Passa da mediana', 'Continua abaixo'],
         certo: 0,
       },

@@ -12,17 +12,9 @@
         "aula": 6,
         "titulo": "O caminho de um pedido",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "cenario": "sala-da-debora",
-        "objetos": [
-          "sala-da-debora",
-          "caminho-do-pedido",
-          "rede-da-oficina"
-        ],
+        "objetos": ["sala-da-debora", "caminho-do-pedido", "rede-da-oficina"],
         "planos": [
           {
             "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
@@ -214,10 +206,7 @@
         "aula": 6,
         "titulo": "Quando o serviço cai",
         "duracaoEstimadaS": 85,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "feira-de-rua",
         "objetos": [
           "barraca-da-feira",

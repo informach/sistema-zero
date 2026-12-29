@@ -12,11 +12,7 @@
         "aula": 15,
         "titulo": "O inteiro muda a cada passo",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -184,11 +180,7 @@
         "aula": 15,
         "titulo": "O que sobra acompanha o total",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -360,22 +352,14 @@
         "aula": 15,
         "titulo": "Conferir a solução: de quem é a metade",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "nota-do-cliente",
-          "solucao-em-linhas",
-          "barra-da-conta"
-        ],
+        "objetos": ["nota-do-cliente", "solucao-em-linhas", "barra-da-conta"],
         "planos": [
           {
             "ancora": "Um cliente da loja fechou uma compra de duzentos e setenta reais.",

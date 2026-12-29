@@ -12,12 +12,7 @@
         "aula": 26,
         "titulo": "Quantas pirâmides enchem o prisma",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -197,11 +192,7 @@
         "aula": 26,
         "titulo": "Mudar só a base",
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",

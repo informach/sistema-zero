@@ -12,23 +12,14 @@
         "aula": 27,
         "titulo": "Duas baterias e um controle",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "laboratorio-de-robotica-visionario",
-        "objetos": [
-          "balanca-de-pratos",
-          "bateria",
-          "notacao-algebrica",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["balanca-de-pratos", "bateria", "notacao-algebrica", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
@@ -195,11 +186,7 @@
         "aula": 27,
         "titulo": "A pista que tem um símbolo só",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

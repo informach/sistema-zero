@@ -12,11 +12,7 @@
         "aula": 46,
         "titulo": "O que uma regra com todo garante",
         "duracaoEstimadaS": 121,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -202,11 +198,7 @@
         "aula": 46,
         "titulo": "A volta da regra",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -389,22 +381,14 @@
         "aula": 46,
         "titulo": "Conferir a solução: a volta usada como regra",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "sala-do-cursinho",
-        "objetos": [
-          "edital-do-concurso",
-          "solucao-em-linhas",
-          "conjunto-do-grupo"
-        ],
+        "objetos": ["edital-do-concurso", "solucao-em-linhas", "conjunto-do-grupo"],
         "planos": [
           {
             "ancora": "No mural do cursinho, uma nota sobre o concurso: todo aprovado na primeira fase fez a inscrição até o dia dez.",

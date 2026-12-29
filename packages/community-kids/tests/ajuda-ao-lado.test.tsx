@@ -191,3 +191,12 @@ test('sem lugar marcado pela ferramenta, a coluna abre ao lado dela inteira', ()
   const painel = screen.getByRole('complementary', { name: 'Me ajuda' })
   expect(painel.closest('.kz-com-painel > .kz-lugar-do-painel') !== null).toBe(true)
 })
+
+test('o leitor dos assuntos vem com o assunto, e não com a ferramenta', async () => {
+  // Ele traz o player de vídeo e o catálogo das aulas: na abertura, atrasa todas as ferramentas.
+  const fonte = await Bun.file(
+    new URL('../../member-shell/src/components/creator/ajuda-ao-lado.tsx', import.meta.url),
+  ).text()
+  expect(fonte).toContain("import('../help-tutorial-view')")
+  expect(fonte).not.toContain("from '../help-tutorial-view'")
+})

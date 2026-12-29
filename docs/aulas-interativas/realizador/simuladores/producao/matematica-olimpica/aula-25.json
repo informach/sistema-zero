@@ -12,10 +12,7 @@
         "aula": 25,
         "titulo": "Dois pedidos, uma diferença",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -186,11 +183,7 @@
         "aula": 25,
         "titulo": "Testar valores ou somar as equações",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -362,21 +355,14 @@
         "aula": 25,
         "titulo": "Conferir a solução: as duas turmas do cursinho",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "sala-do-cursinho",
-        "objetos": [
-          "lista-das-turmas",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["lista-das-turmas", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "A Débora ajuda a coordenação do cursinho a dividir as salas.",

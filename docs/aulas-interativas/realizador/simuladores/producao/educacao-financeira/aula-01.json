@@ -11,11 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a01-p01",
         "aula": 1,
         "duracaoEstimadaS": 164,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "cenario": "estudio-debora",
         "objetos": [
           "abertura-curso",
@@ -225,10 +221,7 @@
         "clipe": "olitef-realizador-fundamentos-a01-p02",
         "aula": 1,
         "duracaoEstimadaS": 163,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "distribuidora",
         "objetos": [
           "cracha-distribuidora",

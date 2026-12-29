@@ -12,10 +12,7 @@
         "aula": 14,
         "titulo": "A hora tem sessenta minutos",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -180,11 +177,7 @@
         "aula": 14,
         "titulo": "Pela hora cheia ou desde a meia-noite",
         "duracaoEstimadaS": 135,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -368,22 +361,14 @@
         "aula": 14,
         "titulo": "Conferir a solução: a vírgula da planilha",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "planilha-de-horas",
-          "solucao-em-linhas",
-          "relogio"
-        ],
+        "objetos": ["planilha-de-horas", "solucao-em-linhas", "relogio"],
         "planos": [
           {
             "ancora": "No escritório, a Débora lança as horas extras de um cliente no sistema de ponto.",

@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a02-p01",
         "aula": 2,
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "quarto-debinha",
         "objetos": [
           "notebook",
@@ -136,10 +133,7 @@
         "clipe": "olitef-visionario-fundamentos-a02-p02",
         "aula": 2,
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "escrivaninha-dede",
         "objetos": [
           "orcamento-mes",

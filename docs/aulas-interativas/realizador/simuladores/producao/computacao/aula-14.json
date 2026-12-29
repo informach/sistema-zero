@@ -6,23 +6,15 @@
   "praticarDepoisDaParte": 2,
   "partes": [
     {
-      "voz": "[engaging, energetic, conversational voice] A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. [confident, clear, unhurried voice] Pego a foto da busca e escrevo imagem da internet embaixo. [curious] Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. [short pause] [pleased, lively voice] Não autoriza. Crédito não é permissão. [engaging, energetic, conversational voice] Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez. [thoughtful] Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? [short pause] [upbeat, encouraging voice] Para o aviso da oficina, a origem da imagem importa tanto quanto a mensagem.",
+      "voz": "[engaging, energetic, conversational voice] A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. [confident, clear, unhurried voice] Pego a foto da busca e escrevo imagem da internet embaixo. [curious] Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. [short pause] [pleased, lively voice] Não autoriza. Crédito não é permissão. [engaging, energetic, conversational voice] Confira a licença e as condições para esse uso. Por exemplo, uma licença Creative Commons de atribuição permite usar a foto com o devido crédito. Guarde o nome de quem fez a foto, a fonte e o link da licença. Se alterar a foto, indique a mudança. [thoughtful] Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? [short pause] [upbeat, encouraging voice] Para o aviso da oficina, a origem da imagem importa tanto quanto a mensagem.",
       "cena": {
         "clipe": "computacao-realizador-a14-p01",
         "aula": 14,
         "titulo": "Crédito não é permissão",
-        "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "duracaoEstimadaS": 64,
+        "elenco": ["helena", "debora"],
         "cenario": "salao-da-igreja",
-        "objetos": [
-          "cartaz-do-bazar",
-          "foto-da-busca",
-          "tres-licencas",
-          "aviso-da-oficina"
-        ],
+        "objetos": ["cartaz-do-bazar", "foto-da-busca", "tres-licencas", "aviso-da-oficina"],
         "planos": [
           {
             "ancora": "A Débora organiza um bazar beneficente na igreja",
@@ -49,11 +41,11 @@
             "alvo": "foto-da-busca"
           },
           {
-            "ancora": "Toda obra tem autor,",
+            "ancora": "Confira a licença",
             "plano": "comparacao"
           },
           {
-            "ancora": "desde que você cite a obra, o autor e a licença.",
+            "ancora": "Guarde o nome de quem fez a foto,",
             "plano": "detalhe",
             "alvo": "tres-licencas"
           },
@@ -130,25 +122,25 @@
             "expressao": "satisfeita"
           },
           {
-            "ancora": "Toda obra tem autor,",
+            "ancora": "Confira a licença",
             "alvo": "tres-licencas",
             "mecanismo": "aparecer",
             "detalhe": "A cena vira esquema: três fotos lado a lado, cada uma com um selo de forma diferente (um cadeado fechado, um selo CC e um selo de casa)"
           },
           {
-            "ancora": "Toda obra tem autor,",
+            "ancora": "Confira a licença",
             "alvo": "helena",
             "pose": "apresentar",
             "expressao": "descoberta"
           },
           {
-            "ancora": "desde que você cite a obra, o autor e a licença.",
+            "ancora": "Guarde o nome de quem fez a foto,",
             "alvo": "tres-licencas",
             "mecanismo": "contorno-progressivo",
             "detalhe": "Sob a foto do selo CC, uma ficha com três linhas vazias se contorna: obra, autor e licença"
           },
           {
-            "ancora": "desde que você cite a obra, o autor e a licença.",
+            "ancora": "Guarde o nome de quem fez a foto,",
             "alvo": "helena",
             "pose": "apontar-d",
             "expressao": "atencao"
@@ -184,9 +176,7 @@
         "aula": 14,
         "titulo": "Uma correção que chega a todos",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "grupos-do-bairro",
         "objetos": [
           "folheto-da-vacinacao",

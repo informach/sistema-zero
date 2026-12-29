@@ -1,0 +1,434 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-08-1-00",
+      "id": "oficina-08-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "confere a ocupação no fim de cada hora.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-01",
+      "id": "oficina-08-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "confere a ocupação no fim de cada hora.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-02",
+      "id": "oficina-08-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Entram 18 pessoas",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-08-1-03",
+      "id": "oficina-08-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Entram 18 pessoas",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quantas pessoas ficam no restaurante no fim dessa hora?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-04",
+      "id": "oficina-08-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quantas pessoas ficam no restaurante no fim dessa hora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Doze.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-05",
+      "id": "oficina-08-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Doze.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "À uma, chegam mais 15,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-06",
+      "id": "oficina-08-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "À uma, chegam mais 15,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No fim da hora, sobram 7,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-07",
+      "id": "oficina-08-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No fim da hora, sobram 7,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "havia 27 pessoas para 25 cadeiras.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-08",
+      "id": "oficina-08-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "havia 27 pessoas para 25 cadeiras.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-09",
+      "id": "oficina-08-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E que outra decisão do dono ficaria errada,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-10",
+      "id": "oficina-08-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E que outra decisão do dono ficaria errada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para dimensionar a sala, preste atenção ao momento de maior movimento.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-1-11",
+      "id": "oficina-08-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para dimensionar a sala, preste atenção ao momento de maior movimento.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-08-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Entram 18 pessoas",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Entram 18 pessoas",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quantas pessoas ficam no restaurante no fim dessa hora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Doze.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "À uma, chegam mais 15,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "À uma, chegam mais 15,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No fim da hora, sobram 7,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No fim da hora, sobram 7,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "havia 27 pessoas para 25 cadeiras.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-1-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "havia 27 pessoas para 25 cadeiras.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E que outra decisão do dono ficaria errada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E que outra decisão do dono ficaria errada, se ele olhasse só o número do fim da hora?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O momento mais cheio",
+      "ilustracao": "oficina-08-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

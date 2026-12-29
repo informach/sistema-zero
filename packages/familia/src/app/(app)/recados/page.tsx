@@ -13,7 +13,7 @@ export default function RecadosPage() {
       </span>
       <p className="m-0 sz-h3">Escolha uma conversa para ler</p>
       <p className="m-0 max-w-md text-muted-foreground">
-        As conversas com a equipe ficam guardadas aqui: as suas e as das crianças.
+        Abra um recado da lista para ver as mensagens e o que você pode fazer em seguida.
       </p>
     </div>
   )

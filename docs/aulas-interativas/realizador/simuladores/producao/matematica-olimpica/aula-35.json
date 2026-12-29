@@ -12,10 +12,7 @@
         "aula": 35,
         "titulo": "Entrada, saída e empate",
         "duracaoEstimadaS": 129,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
@@ -192,11 +189,7 @@
         "aula": 35,
         "titulo": "A distância que encolhe",
         "duracaoEstimadaS": 132,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -380,22 +373,14 @@
         "aula": 35,
         "titulo": "Conferir a solução: quem começa mais barato",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "mesa-de-estudo",
-        "objetos": [
-          "folhetos-dos-cursinhos",
-          "solucao-em-linhas",
-          "grafico-das-retas"
-        ],
+        "objetos": ["folhetos-dos-cursinhos", "solucao-em-linhas", "grafico-das-retas"],
         "planos": [
           {
             "ancora": "O André vai fazer dez meses de cursinho para o Enem e compara dois.",

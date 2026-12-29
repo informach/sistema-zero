@@ -12,21 +12,13 @@
         "aula": 8,
         "titulo": "A escala antes da conta",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "grafico-de-horas",
-          "escala-de-cinco",
-          "notacao-mediana",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["grafico-de-horas", "escala-de-cinco", "notacao-mediana", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "A Débora precisa mandar ao gerente as horas extras de três semanas do escritório.",
@@ -180,11 +172,7 @@
         "aula": 8,
         "titulo": "A média da planilha e a medida do centro",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -374,22 +362,14 @@
         "aula": 8,
         "titulo": "Conferir a solução: as vendas que dobraram",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "grafico-de-vendas",
-          "eixo-que-comeca-em-400",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["grafico-de-vendas", "eixo-que-comeca-em-400", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório.",

@@ -12,11 +12,7 @@
         "aula": 7,
         "titulo": "Só o que a finalidade pede",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "patio-da-escola",
         "objetos": [
           "formulario-do-gremio",
@@ -223,11 +219,7 @@
         "aula": 7,
         "titulo": "Uma vaga que pede demais",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "quarto-do-dede",
         "objetos": [
           "mensagem-da-vaga",

@@ -12,10 +12,7 @@
         "aula": 13,
         "titulo": "Uma piada que fere",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "intervalo-do-trabalho",
         "objetos": [
           "grupo-do-trabalho",
@@ -181,10 +178,7 @@
         "aula": 13,
         "titulo": "Nem tudo é para agora",
         "duracaoEstimadaS": 70,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "quarto-do-andre",
         "objetos": [
           "quarto-do-andre",

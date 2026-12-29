@@ -7,11 +7,7 @@
       "aula": 1,
       "titulo": "Que tipo de dado é esse?",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "maquete-lua-7",
@@ -347,10 +343,7 @@
       "aula": 1,
       "titulo": "A pergunta do aplicativo",
       "duracaoEstimadaS": 71,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "cantina-da-escola",
       "objetos": [
         "balcao-da-cantina",
@@ -591,11 +584,7 @@
       "aula": 2,
       "titulo": "O caminho por mensagem",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "escada",
@@ -788,11 +777,7 @@
       "aula": 2,
       "titulo": "Carteira por carteira",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "sala-de-aula",
       "objetos": [
         "fileira-de-carteiras",
@@ -1011,11 +996,7 @@
       "aula": 3,
       "titulo": "Contar não é somar",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "quadra-da-escola",
       "objetos": [
         "bola",
@@ -1214,12 +1195,7 @@
       "aula": 3,
       "titulo": "Barrada aos 12",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1455,11 +1431,7 @@
       "aula": 4,
       "titulo": "Pão de queijo para a equipe",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1634,11 +1606,7 @@
       "aula": 4,
       "titulo": "Quanto sobra no cartão",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "ponto-de-onibus",
       "objetos": [
         "ponto-de-onibus",
@@ -1851,10 +1819,7 @@
       "aula": 5,
       "titulo": "A ficha certa",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2056,11 +2021,7 @@
       "aula": 5,
       "titulo": "A fonte de cura",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2270,11 +2231,7 @@
       "aula": 6,
       "titulo": "O vídeo da feira",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2478,11 +2435,7 @@
       "aula": 6,
       "titulo": "Uma rotina, duas turmas",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2685,11 +2638,7 @@
       "aula": 7,
       "titulo": "Os rádios da gincana",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "patio-da-escola",
       "objetos": [
         "radio-de-mao",
@@ -2866,11 +2815,7 @@
       "aula": 7,
       "titulo": "Quando uma ligação cai",
       "duracaoEstimadaS": 78,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "patio-da-escola",
       "objetos": [
         "quadro-branco",
@@ -3077,12 +3022,7 @@
       "aula": 8,
       "titulo": "Cachorro come pizza",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "cartao-cachorro",
@@ -3294,11 +3234,7 @@
       "aula": 8,
       "titulo": "O cartão repetido",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "cartoes-recebidos",
@@ -3503,11 +3439,7 @@
       "aula": 9,
       "titulo": "Cartaz final de verdade",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -3704,10 +3636,7 @@
       "aula": 9,
       "titulo": "Nove bandeirinhas em três grupos",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "patio-festa-junina",
       "objetos": [
         "varal-de-bandeirinhas",
@@ -3912,10 +3841,7 @@
       "aula": 10,
       "titulo": "A mensagem com pressa",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "banco-do-corredor",
@@ -4100,11 +4026,7 @@
       "aula": 10,
       "titulo": "Só o acesso necessário",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -4306,11 +4228,7 @@
       "aula": 11,
       "titulo": "Duas músicas para o vídeo",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -4499,11 +4417,7 @@
       "aula": 11,
       "titulo": "Quando não é discordância",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "caso-um",
@@ -4717,10 +4631,7 @@
       "aula": 12,
       "titulo": "O controle que anda sozinho",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "cenario": "sala-de-casa",
       "objetos": [
         "controle-de-videogame",
@@ -4954,11 +4865,7 @@
       "aula": 12,
       "titulo": "O notebook sem conserto",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "notebook-antigo",
@@ -5176,12 +5083,7 @@
       "aula": 13,
       "titulo": "A chuva no modelo",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "horta-da-escola",
       "objetos": [
         "horta",
@@ -5378,10 +5280,7 @@
       "aula": 13,
       "titulo": "O que o modelo não mostra",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "debinha-inventor"],
       "cenario": "horta-da-escola",
       "objetos": [
         "lista-da-semana",
@@ -5579,11 +5478,7 @@
       "aula": 14,
       "titulo": "O Pega-Pipoca",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5788,12 +5683,7 @@
       "aula": 14,
       "titulo": "A fase mais longa",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "tela-do-pega-pipoca",
@@ -6001,11 +5891,7 @@
       "aula": 15,
       "titulo": "O jogo sem manual",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "sala-de-aula",
       "objetos": [
         "tablet-da-sala",
@@ -6173,11 +6059,7 @@
       "aula": 15,
       "titulo": "Antes de mostrar para a escola",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",

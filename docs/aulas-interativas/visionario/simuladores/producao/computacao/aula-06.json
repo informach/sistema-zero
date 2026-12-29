@@ -12,10 +12,7 @@
         "aula": 6,
         "titulo": "O caminho da consulta",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "ponto-de-onibus",
         "objetos": [
           "celular-do-dede",
@@ -258,11 +255,7 @@
         "aula": 6,
         "titulo": "Hora de pico",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "auditorio-da-escola",
         "objetos": [
           "transmissao-da-formatura",

@@ -12,11 +12,7 @@
         "aula": 6,
         "titulo": "Os trajetos que passam pela esquina",
         "duracaoEstimadaS": 128,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
@@ -207,11 +203,7 @@
         "aula": 6,
         "titulo": "Listar os trajetos ou somar as entradas",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -383,22 +375,14 @@
         "aula": 6,
         "titulo": "Conferir a solução: a esquina em obra",
         "duracaoEstimadaS": 84,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "mapa-do-bairro",
-          "esquina-em-obra",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["mapa-do-bairro", "esquina-em-obra", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "A Débora leva documentos do escritório ao banco toda semana: quatro quadras a leste e uma ao norte.",

@@ -12,10 +12,7 @@
         "aula": 57,
         "titulo": "Os cantos do canteiro",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -185,11 +182,7 @@
         "aula": 57,
         "titulo": "Desenhar ou usar a fórmula",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

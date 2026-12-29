@@ -12,10 +12,7 @@
         "aula": 47,
         "titulo": "Uma prova que outra pessoa confere",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
@@ -193,11 +190,7 @@
         "aula": 47,
         "titulo": "Testar ou provar",
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -365,22 +358,14 @@
         "aula": 47,
         "titulo": "Conferir a solução: três testes não provam nunca",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "caixas-de-parafusos",
-          "solucao-em-linhas",
-          "prova-da-paridade"
-        ],
+        "objetos": ["caixas-de-parafusos", "solucao-em-linhas", "prova-da-paridade"],
         "planos": [
           {
             "ancora": "Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa.",

@@ -7270,7 +7270,7 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
 - **Onde a música está** (`conta.ts`, `EstadoSonora`): `guardado`, `guardando`, `aqui` (ainda não subiu, e "Guardar na conta" tenta de
   novo) e `soAqui` (a conta não guarda músicas: adulto sem o Estúdio, ou perfil sem licença). Em `soAqui` a tela diz que as músicas
   ficam neste computador e **não** oferece "Guardar na conta", que seria recusado.
-- **Tirar:** a criança marca, e a música volta por 30 dias (`marcas.ts`); a música tirada some também dos sons que o Estúdio oferece. O
+- **Tirar:** a criança marca (`SONORA_SONG_MARKS_API`, `/api/criacoes/musicas-do-sonora`), e a música volta por 30 dias (`marcas.ts`); a música tirada some também dos sons que o Estúdio oferece. O
   adulto não tem marcas: a tela pergunta antes e apaga de vez.
 - **Tamanho:** toda casa e toda peça tem 44 px (no celular, dentro da aula, a casa fica com 40 de largura e 44 de altura). Num notebook
   de 1366x650 o Tocar e a última linha da grade cabem sem rolar, nas cinco abas.

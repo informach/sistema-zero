@@ -1,0 +1,495 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-08-2-00",
+      "id": "oficina-08-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "o caixa atende 20 pessoas a cada meia hora,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-01",
+      "id": "oficina-08-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o caixa atende 20 pessoas a cada meia hora,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-02",
+      "id": "oficina-08-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e 50 chegam logo na abertura.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-03",
+      "id": "oficina-08-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e 50 chegam logo na abertura.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quantas ficam na fila depois da primeira meia hora?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-04",
+      "id": "oficina-08-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quantas ficam na fila depois da primeira meia hora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Trinta.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-05",
+      "id": "oficina-08-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Trinta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem ficou na fila entra na conta da meia hora seguinte,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-06",
+      "id": "oficina-08-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quem ficou na fila entra na conta da meia hora seguinte,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a fila depende de como as chegadas se distribuem no tempo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-07",
+      "id": "oficina-08-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a fila depende de como as chegadas se distribuem no tempo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que dado, além do total do dia,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-08",
+      "id": "oficina-08-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que dado, além do total do dia,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na planilha, vou comparar o início do atendimento com o turno completo",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-09",
+      "id": "oficina-08-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na planilha, vou comparar o início do atendimento com o turno completo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se a fila cresce",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-08-2-10",
+      "id": "oficina-08-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a fila cresce",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-11",
+      "id": "oficina-08-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou acrescentar um exemplo",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-08-2-12",
+      "id": "oficina-08-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou acrescentar um exemplo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-08-2-13",
+      "id": "oficina-08-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-08-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e 50 chegam logo na abertura.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "quantas ficam na fila depois da primeira meia hora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Trinta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Trinta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem ficou na fila entra na conta da meia hora seguinte,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a fila depende de como as chegadas se distribuem no tempo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que dado, além do total do dia,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na planilha, vou comparar o início do atendimento com o turno completo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se a fila cresce",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-2-10",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Se a fila cresce",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-08-2-12",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou acrescentar um exemplo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quem ficou na fila entra na conta da meia hora seguinte,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quantas ficam na fila depois da primeira meia hora? Diga o número.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que dado, além do total do dia, você pediria para prever a fila de amanhã?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O mesmo total, outra fila",
+      "ilustracao": "oficina-08-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

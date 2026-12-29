@@ -12,23 +12,14 @@
         "aula": 25,
         "titulo": "O drone e o teto de segurança",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "laboratorio-de-robotica-visionario",
-        "objetos": [
-          "drone",
-          "eixos-tridimensionais",
-          "notacao-algebrica",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["drone", "eixos-tridimensionais", "notacao-algebrica", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
@@ -201,11 +192,7 @@
         "aula": 25,
         "titulo": "Mudar o número do plano",
         "duracaoEstimadaS": 128,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",

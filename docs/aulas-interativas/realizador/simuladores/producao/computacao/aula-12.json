@@ -12,10 +12,7 @@
         "aula": 12,
         "titulo": "O que a automação muda no trabalho",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "mesa-do-andre",
         "objetos": [
           "fechamento-do-mes",
@@ -189,10 +186,7 @@
         "aula": 12,
         "titulo": "Revisar sem estar na reunião",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "sede-da-associacao",
         "objetos": [
           "ata-da-associacao",

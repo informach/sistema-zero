@@ -12,12 +12,7 @@
         "aula": 1,
         "titulo": "Uma função, quatro metas",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "cenario": "quarto-da-debinha",
         "objetos": [
           "aplicativos-do-dia-a-dia",
@@ -362,11 +357,7 @@
         "aula": 1,
         "titulo": "Do objetivo às etapas",
         "duracaoEstimadaS": 80,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "quarto-da-debinha",
         "objetos": [
           "planilha-de-estudos",

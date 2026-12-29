@@ -105,7 +105,7 @@ _Pausa de 7 s._
 
 ### 2 · O lugar que não existia
 
-**Helena** · A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha nunca recusou ninguém. Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda.
+**Helena** · A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha aceitou todos os pedidos daquele grupo. Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda.
 
 _Pausa de 4 s._
 
@@ -175,11 +175,11 @@ _Pausa de 7 s._
 
 ### 1 · Quando a lista dobra
 
-**Helena** · A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com todos os outros. Com dez nomes, são cem comparações. E se a lista dobrar para vinte nomes? Diga quantas comparações.
+**Helena** · A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição. Com dez nomes, são cem comparações. E se a lista dobrar para vinte nomes? Diga quantas comparações.
 
 _Pausa de 4 s._
 
-**Helena** · Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos?
+**Helena** · Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: são vinte nomes lidos e dezenove pares de vizinhos. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos?
 
 _Pausa de 7 s._
 
@@ -301,7 +301,7 @@ _Pausa de 7 s._
 
 ### 1 · O momento mais cheio
 
-**Helena** · O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras. O dono anota, de hora em hora, quantas pessoas entraram e quantas saíram, e confere a ocupação no fim de cada hora. Ao meio-dia, entram 18 e saem 6. Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número.
+**Helena** · O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras. O dono anota, de hora em hora, quantas pessoas entraram e quantas saíram, e confere a ocupação no fim de cada hora. Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6. Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número.
 
 _Pausa de 4 s._
 
@@ -313,7 +313,7 @@ _Pausa de 7 s._
 
 ### 2 · O mesmo total, outra fila
 
-**Helena** · Na lotérica do bairro, o caixa atende 20 pessoas a cada meia hora, e 80 pessoas aparecem na manhã de quinta. Se elas chegarem espalhadas, 20 em cada meia hora, ninguém espera. Mas quinta é dia de pagamento, e 50 chegam logo na abertura. Se 50 chegam juntas e o caixa atende 20, quantas ficam na fila depois da primeira meia hora? Diga o número.
+**Helena** · Na lotérica do bairro, o caixa atende 20 pessoas a cada meia hora, e 80 pessoas aparecem na manhã de quinta. Se elas chegarem espalhadas, 20 em cada meia hora, a fila zera ao fim de cada intervalo. Mas quinta é dia de pagamento, e 50 chegam logo na abertura. Se 50 chegam juntas e o caixa atende 20, quantas ficam na fila depois da primeira meia hora? Diga o número.
 
 _Pausa de 4 s._
 
@@ -391,7 +391,7 @@ _Pausa de 7 s._
 
 ### 1 · Um programa que cria alarmes
 
-**Helena** · O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No celular, ela abriu o aplicativo de lembretes, informou o horário da primeira dose, o intervalo e os dias, e ele criou sozinho a lista de alarmes. Quem toca, depois, é o relógio do celular, seguindo essa lista. De 8 em 8 horas, por 2 dias, quantos alarmes o aplicativo precisa criar? Diga o número.
+**Helena** · O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No celular, ela abriu o aplicativo de lembretes, informou o horário da primeira dose, o intervalo e os dias, e ele criou sozinho a lista de alarmes. Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular, seguindo essa lista. De 8 em 8 horas, por 2 dias, quantos alarmes o aplicativo precisa criar? Diga o número.
 
 _Pausa de 4 s._
 
@@ -407,7 +407,7 @@ _Pausa de 7 s._
 
 _Pausa de 4 s._
 
-**Helena** · Não dá. Pode estar só demorando. Por isso os sistemas usam um limite de tempo: passou do limite, interrompem. Mas parar no limite não prova que o programa nunca terminaria.
+**Helena** · Não dá. Pode estar só demorando. Por isso alguns sistemas usam um limite de tempo: passou do limite, interrompem. Mas parar no limite não prova que o programa nunca terminaria.
 
 **Zappy** · Põe um programa para vigiar o outro e avisar se travou!
 
@@ -566,7 +566,7 @@ _Pausa de 7 s._
 
 _Pausa de 4 s._
 
-**Helena** · Não autoriza. Crédito não é permissão. Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez. Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela?
+**Helena** · Não autoriza. Crédito não é permissão. Confira a licença e as condições para esse uso. Por exemplo, uma licença Creative Commons de atribuição permite usar a foto com o devido crédito. Guarde o nome de quem fez a foto, a fonte e o link da licença. Se alterar a foto, indique a mudança. Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela?
 
 _Pausa de 7 s._
 

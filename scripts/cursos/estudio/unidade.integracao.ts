@@ -10,6 +10,13 @@ import { adjust, changePose, previewFrame, timeline } from './revisao'
 import { assemble, captions, group } from './unidade'
 
 const all = catalog()
+test('A legenda usa os nomes de André e Débora sem alterar o texto nem o relógio', () => {
+  const vtt =
+    'WEBVTT\n\n00:00:00.000 --> 00:00:01.000\n[andre] Oi!\n\n00:00:01.000 --> 00:00:02.000\n[debora] Oi, André!'
+  expect(captions([{ frames: 60, vtt }])).toBe(
+    vtt.replace('[andre]', '[André]').replace('[debora]', '[Débora]') + '\n',
+  )
+})
 test('Diário separa correção e autoria e impede aprovação de mídia alheia', () => {
   const e = { ...all[0]!, curso: 'teste-' + crypto.randomUUID() }
   register(e, { tipo: 'autoria', segundos: 70 })

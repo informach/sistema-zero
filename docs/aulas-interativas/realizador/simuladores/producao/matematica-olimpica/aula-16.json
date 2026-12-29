@@ -12,10 +12,7 @@
         "aula": 16,
         "titulo": "A volta inteira não muda nada",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -184,11 +181,7 @@
         "aula": 16,
         "titulo": "De quatro em quatro ou pela divisão",
         "duracaoEstimadaS": 121,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -389,22 +382,14 @@
         "aula": 16,
         "titulo": "Conferir a solução: o resto zero",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "quadro-do-rodizio",
-          "solucao-em-linhas",
-          "roda-do-rodizio"
-        ],
+        "objetos": ["quadro-do-rodizio", "solucao-em-linhas", "roda-do-rodizio"],
         "planos": [
           {
             "ancora": "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",

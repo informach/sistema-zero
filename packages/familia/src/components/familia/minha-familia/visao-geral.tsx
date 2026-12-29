@@ -79,17 +79,19 @@ export function VisaoGeralFamilia({ visao }: { visao: VisaoGeral }) {
             <TempoLivreDoArquipelago nomes={juntarNomes(criancas.map((item) => item.name))} />
           ) : null}
           <PendingRemovals />
-          <p className="px-1 text-[0.85rem] text-muted-foreground">
-            As conversas das crianças com a equipe estão em{' '}
-            <Link
-              href={RECADOS_DAS_CRIANCAS_HREF}
-              prefetch={false}
-              className="font-bold text-(--link) underline-offset-4 hover:underline"
-            >
-              Recados das crianças
-            </Link>
-            .
-          </p>
+          {criancas.some((c) => c.permissoes.lista.includes('communicate')) ? (
+            <p className="px-1 text-[0.85rem] text-muted-foreground">
+              As conversas das crianças com a equipe estão em{' '}
+              <Link
+                href={RECADOS_DAS_CRIANCAS_HREF}
+                prefetch={false}
+                className="font-bold text-(--link) underline-offset-4 hover:underline"
+              >
+                Recados das crianças
+              </Link>
+              .
+            </p>
+          ) : null}
         </div>
       </div>
     </div>
@@ -345,6 +347,15 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
               className="sz-btn-outline self-start min-h-11 text-[0.85rem]"
             >
               {aparelho === 'none' ? 'Autorizar outro aparelho' : 'Conferir aparelhos'}
+            </Link>
+          ) : null}
+          {crianca.permissoes.lista.includes('communicate') && !crianca.pendente ? (
+            <Link
+              className="sz-link inline-flex min-h-11 items-center self-start text-[0.9rem]"
+              href={`${RECADOS_DAS_CRIANCAS_HREF}?de=${encodeURIComponent(crianca.id)}`}
+              prefetch={false}
+            >
+              Ver recados de {crianca.name}
             </Link>
           ) : null}
           <ul

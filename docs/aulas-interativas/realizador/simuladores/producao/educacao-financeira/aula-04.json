@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a04-p01",
         "aula": 4,
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "cozinha-andre",
         "objetos": [
           "contracheque",
@@ -133,11 +130,7 @@
         "clipe": "olitef-realizador-fundamentos-a04-p02",
         "aula": 4,
         "duracaoEstimadaS": 133,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "cenario": "estudio-debora",
         "objetos": [
           "etiqueta-internet",

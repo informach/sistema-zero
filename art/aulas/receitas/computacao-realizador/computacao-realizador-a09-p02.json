@@ -1,0 +1,509 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debora",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-09-2-00",
+      "id": "oficina-09-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "diz que a conta vence no dia 15.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-01",
+      "id": "oficina-09-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "diz que a conta vence no dia 15.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Escreveu tão bem que deve estar certo, não?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-02",
+      "id": "oficina-09-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não necessariamente, Zappy.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "gera o texto mais provável a partir de muitos exemplos,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-03",
+      "id": "oficina-09-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "gera o texto mais provável a partir de muitos exemplos,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "qual é a fonte da data?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-04",
+      "id": "oficina-09-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "qual é a fonte da data?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A conta.",
+        "offset": 0.24,
+        "vez": 3
+      }
+    },
+    {
+      "arte": "oficina-09-2-05",
+      "id": "oficina-09-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A conta.",
+        "offset": 0.24,
+        "vez": 3
+      },
+      "ate": {
+        "fala": "com uma ferramenta, e conferido por quem.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-06",
+      "id": "oficina-09-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "com uma ferramenta, e conferido por quem.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-07",
+      "id": "oficina-09-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No navegador da aula, o mesmo aviso aparece em duas páginas",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-08",
+      "id": "oficina-09-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No navegador da aula, o mesmo aviso aparece em duas páginas",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou procurar um registro",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-09-2-09",
+      "id": "oficina-09-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou procurar um registro",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Um classificador separa registros por categoria",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-10",
+      "id": "oficina-09-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um classificador separa registros por categoria",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um gerador de texto",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-09-2-11",
+      "id": "oficina-09-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um gerador de texto",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Vou conferir os dois",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-09-2-12",
+      "id": "oficina-09-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou conferir os dois",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-09-2-13",
+      "id": "oficina-09-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-09-2-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "diz que a conta vence no dia 15.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Escreveu tão bem que deve estar certo, não?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Escreveu tão bem que deve estar certo, não?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não necessariamente, Zappy.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": ["helena", "debora"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-09-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A conta.",
+        "offset": 0.24,
+        "vez": 3
+      },
+      "ate": {
+        "fala": "com uma ferramenta, e conferido por quem.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-09-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No navegador da aula, o mesmo aviso aparece em duas páginas",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou procurar um registro",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-09-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou procurar um registro",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Um classificador separa registros por categoria",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-09-2-11",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Um gerador de texto",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Vou conferir os dois",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-09-2-12",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou conferir os dois",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debora", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "qual é a fonte da data? Pense e responda.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um texto bonito e errado",
+      "ilustracao": "oficina-09-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Escreveu tão bem que deve estar certo, não?",
+      "tomada": "fala-17a81edb3fb7d9b8c90f1b92"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "dce26f9f1d47ae7f345f85c84d610443505484eb7e86b2e0a441898d7aac5e5e",
+    "tempos": [[30.32, 30.32], [30.62, 30.87], [30.65, 31.24], [31.35, 31.35]]
+  }
+}

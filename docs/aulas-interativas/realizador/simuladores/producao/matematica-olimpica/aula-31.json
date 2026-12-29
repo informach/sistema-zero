@@ -12,10 +12,7 @@
         "aula": 31,
         "titulo": "Casos com a mesma chance",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -174,11 +171,7 @@
         "aula": 31,
         "titulo": "A caixinha que muda",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -350,22 +343,14 @@
         "aula": 31,
         "titulo": "Conferir a solução: a segunda chance que não mudou",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "caixa-de-disjuntores",
-          "solucao-em-linhas",
-          "caixa-atualizada"
-        ],
+        "objetos": ["caixa-de-disjuntores", "solucao-em-linhas", "caixa-atualizada"],
         "planos": [
           {
             "ancora": "No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver.",

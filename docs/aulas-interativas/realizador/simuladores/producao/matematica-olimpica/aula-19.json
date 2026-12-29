@@ -12,10 +12,7 @@
         "aula": 19,
         "titulo": "A etiqueta do lote",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -174,11 +171,7 @@
         "aula": 19,
         "titulo": "A volta da regra",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -355,20 +348,13 @@
         "aula": 19,
         "titulo": "Conferir a solução: o domingo que paga mais",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "app-de-entregas",
-          "caderno-de-corridas",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["app-de-entregas", "caderno-de-corridas", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "No fim de semana, o André faz entregas de bicicleta por aplicativo.",

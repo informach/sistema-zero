@@ -12,11 +12,7 @@
         "aula": 1,
         "titulo": "O valor de cada casa",
         "duracaoEstimadaS": 163,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -280,11 +276,7 @@
         "aula": 1,
         "titulo": "Quanto muda quando um algarismo sobe",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -456,22 +448,14 @@
         "aula": 1,
         "titulo": "Conferir a solução: o menor código",
         "duracaoEstimadaS": 85,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "computador-do-caixa",
-          "plaquinhas-de-algarismo",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["computador-do-caixa", "plaquinhas-de-algarismo", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "No computador do caixa, o André cadastra os sacos de areia.",

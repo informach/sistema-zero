@@ -12,10 +12,7 @@
         "aula": 7,
         "titulo": "Dois aplicativos, um empate",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -158,12 +155,7 @@
         "aula": 7,
         "titulo": "Onde a tabela termina",
         "duracaoEstimadaS": 128,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -388,22 +380,14 @@
         "aula": 7,
         "titulo": "Prova ou contraexemplo: a poupança que sempre ganha",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "planilha-da-poupanca",
-          "prova-em-linhas",
-          "reta-numerica"
-        ],
+        "objetos": ["planilha-da-poupanca", "prova-em-linhas", "reta-numerica"],
         "planos": [
           {
             "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",

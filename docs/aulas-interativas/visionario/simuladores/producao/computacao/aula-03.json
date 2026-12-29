@@ -12,11 +12,7 @@
         "aula": 3,
         "titulo": "Código ou etiqueta?",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "quadra-da-escola",
         "objetos": [
           "gerador-de-treino",
@@ -238,11 +234,7 @@
         "aula": 3,
         "titulo": "Tamanho certo, treino errado",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "quadra-da-escola",
         "objetos": [
           "gerador-de-treino",

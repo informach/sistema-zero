@@ -232,10 +232,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-visionario"
-          ],
+          "ids": ["helena", "dede-visionario"],
           "ocultar": true,
           "firme": true
         }

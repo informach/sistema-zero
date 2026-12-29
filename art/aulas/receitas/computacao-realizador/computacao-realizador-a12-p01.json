@@ -1,0 +1,337 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "andre",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-12-1-00",
+      "id": "oficina-12-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "separa por tipo em 5 minutos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-01",
+      "id": "oficina-12-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "separa por tipo em 5 minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A planilha classificou sozinha, pode mandar para o contador assim.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-02",
+      "id": "oficina-12-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "classificou como venda o Pix da irmã dele,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quanto leva o fechamento agora?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-03",
+      "id": "oficina-12-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quanto leva o fechamento agora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vinte minutos.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-04",
+      "id": "oficina-12-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vinte minutos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A automação mudou o trabalho do André:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-05",
+      "id": "oficina-12-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A automação mudou o trabalho do André:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em que tipo de lançamento você não deixaria a planilha decidir sozinha?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-06",
+      "id": "oficina-12-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Em que tipo de lançamento você não deixaria a planilha decidir sozinha?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na oficina, há dez pedidos para registrar. Que rotina cabe no tempo disponível?",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-12-1-07",
+      "id": "oficina-12-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na oficina, há dez pedidos para registrar. Que rotina cabe no tempo disponível?",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-12-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "separa por tipo em 5 minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A planilha classificou sozinha, pode mandar para o contador assim.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "andre",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A planilha classificou sozinha, pode mandar para o contador assim.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "classificou como venda o Pix da irmã dele,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["andre"],
+          "dx": -718.0,
+          "dy": -127.0,
+          "escala": 1.0
+        },
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "classificou como venda o Pix da irmã dele,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quanto leva o fechamento agora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-12-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vinte minutos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A automação mudou o trabalho do André:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "andre"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A automação mudou o trabalho do André:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "andre",
+      "em": {
+        "fala": "A planilha classificou sozinha, pode mandar para o contador assim.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quanto leva o fechamento agora? Diga o número.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Em que tipo de lançamento você não deixaria a planilha decidir sozinha?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O que a automação muda no trabalho",
+      "ilustracao": "oficina-12-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "andre",
+      "fala": "A planilha classificou sozinha, pode mandar para o contador assim.",
+      "tomada": "fala-c12acfab6cfbb1d8ef0b5ec8"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

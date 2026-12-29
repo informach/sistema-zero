@@ -12,10 +12,7 @@
         "aula": 6,
         "titulo": "Os cristais dos dois baús",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario"
@@ -157,11 +154,7 @@
         "aula": 6,
         "titulo": "A raiz que não volta",
         "duracaoEstimadaS": 133,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -351,22 +344,14 @@
         "aula": 6,
         "titulo": "Prova ou contraexemplo: o placar que não existe",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "sumula-da-gincana",
-          "prova-em-linhas",
-          "notacao-sistema"
-        ],
+        "objetos": ["sumula-da-gincana", "prova-em-linhas", "notacao-sistema"],
         "planos": [
           {
             "ancora": "Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais.",

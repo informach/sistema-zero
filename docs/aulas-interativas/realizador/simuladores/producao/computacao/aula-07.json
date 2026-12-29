@@ -12,16 +12,9 @@
         "aula": 7,
         "titulo": "Cada dado com uma finalidade",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "praca-da-caminhada",
-        "objetos": [
-          "praca-da-caminhada",
-          "colunas-da-ficha",
-          "link-aberto",
-          "ficha-da-oficina"
-        ],
+        "objetos": ["praca-da-caminhada", "colunas-da-ficha", "link-aberto", "ficha-da-oficina"],
         "planos": [
           {
             "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
@@ -182,10 +175,7 @@
         "aula": 7,
         "titulo": "Um pedido com pressa",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "ponto-de-onibus",
         "objetos": [
           "mensagem-do-sobrinho",

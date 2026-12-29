@@ -12,10 +12,7 @@
         "aula": 45,
         "titulo": "Pelo menos um: conte o contrário",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -192,11 +189,7 @@
         "aula": 45,
         "titulo": "As somas de dois dados",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -375,22 +368,14 @@
         "aula": 45,
         "titulo": "Conferir a solução: somar chances que se sobrepõem",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "raspadinhas",
-          "solucao-em-linhas",
-          "notacao-contrario"
-        ],
+        "objetos": ["raspadinhas", "solucao-em-linhas", "notacao-contrario"],
         "planos": [
           {
             "ancora": "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.",

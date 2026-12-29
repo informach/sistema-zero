@@ -12,10 +12,7 @@
         "aula": 37,
         "titulo": "O esquadro da trena",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -186,11 +183,7 @@
         "aula": 37,
         "titulo": "Tirar quadrados, não lados",
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -373,22 +366,14 @@
         "aula": 37,
         "titulo": "Conferir a solução: a cerca do lote",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "planta-do-lote",
-          "solucao-em-linhas",
-          "esquadro"
-        ],
+        "objetos": ["planta-do-lote", "solucao-em-linhas", "esquadro"],
         "planos": [
           {
             "ancora": "A tia do André comprou um lote triangular e quer cercar o fundo.",

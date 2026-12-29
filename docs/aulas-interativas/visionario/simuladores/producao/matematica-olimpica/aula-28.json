@@ -12,24 +12,14 @@
         "aula": 28,
         "titulo": "O tempo típico do aplicativo",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "celular",
-          "barra-de-medida",
-          "notacao-algebrica",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["celular", "barra-de-medida", "notacao-algebrica", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos.",
@@ -195,11 +185,7 @@
         "aula": 28,
         "titulo": "O vídeo que viralizou",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

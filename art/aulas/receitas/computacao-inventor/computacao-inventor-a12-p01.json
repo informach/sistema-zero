@@ -265,10 +265,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-inventor"
-          ],
+          "ids": ["helena", "dede-inventor"],
           "ocultar": true,
           "firme": true
         }
@@ -329,11 +326,6 @@
   },
   "tratamentoVoz": {
     "sha256": "1ed5846a1cbf80bb6471b8aa86a30a31c211e4c35f34655b3839e422e60b7999",
-    "silenciar": [
-      [
-        5.78,
-        6.22
-      ]
-    ]
+    "silenciar": [[5.78, 6.22]]
   }
 }

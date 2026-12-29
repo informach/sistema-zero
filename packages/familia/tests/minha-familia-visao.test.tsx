@@ -64,6 +64,9 @@ describe('a visão geral com decisões', () => {
     expect(precisa.textContent).toContain('ainda não tem aparelho autorizado')
     expect(precisa.textContent).toContain('Publicação de criações')
     const theo = screen.getByRole('article', { name: 'Theo' })
+    expect(
+      within(theo).getByRole('link', { name: 'Ver recados de Theo' }).getAttribute('href'),
+    ).toBe(`/recados?de=${THEO}`)
     const etiquetas = within(theo).getByRole('list', { name: 'Como está' })
     expect(etiquetas.textContent).toContain('Sem aparelho autorizado')
     expect(etiquetas.textContent).toContain('Limite de 1 h 30 por dia')
@@ -166,6 +169,7 @@ test('quem acompanha pela guarda nova: sem vaga paga, sem Arquipélago e só as 
   arquipelagoVe = true
   render(<VisaoGeralFamilia visao={visaoDeExemplo('guarda')} />)
   const lua = screen.getByRole('article', { name: 'Lua' })
+  expect(within(lua).queryByRole('link', { name: /Ver recados/ })).toBeNull()
   expect(within(lua).getByRole('link', { name: 'Lua' }).getAttribute('href')).toBe(
     `/minha-familia/crianca/${LUA_GUARDADA.profileId}`,
   )

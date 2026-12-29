@@ -12,10 +12,7 @@
         "aula": 34,
         "titulo": "O painel de azulejos da Debinha",
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -156,11 +153,7 @@
         "aula": 34,
         "titulo": "A calculadora ou os quadrados vizinhos",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

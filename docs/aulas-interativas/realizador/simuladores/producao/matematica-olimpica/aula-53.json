@@ -12,11 +12,7 @@
         "aula": 53,
         "titulo": "As duas listas de clientes",
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -220,11 +216,7 @@
         "aula": 53,
         "titulo": "O desenho e a conta das vendas",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",

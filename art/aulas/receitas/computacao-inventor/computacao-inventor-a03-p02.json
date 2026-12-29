@@ -366,12 +366,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-inventor",
-            "debinha-inventor",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -397,12 +392,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-inventor",
-            "debinha-inventor",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
           "ocultar": true,
           "firme": true
         }

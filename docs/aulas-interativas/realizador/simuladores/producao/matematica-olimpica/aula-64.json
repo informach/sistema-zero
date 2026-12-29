@@ -12,19 +12,13 @@
         "aula": 64,
         "titulo": "Escolhas que revelam a regra",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "tabela-de-lotes",
-          "formula-com-legenda"
-        ],
+        "objetos": ["tabela-de-lotes", "formula-com-legenda"],
         "planos": [
           {
             "ancora": "No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote.",
@@ -147,11 +141,7 @@
         "aula": 64,
         "titulo": "Somar um de cada vez ou dobrar",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

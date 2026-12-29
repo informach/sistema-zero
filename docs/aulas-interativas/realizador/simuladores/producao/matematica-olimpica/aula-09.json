@@ -12,21 +12,13 @@
         "aula": 9,
         "titulo": "A balança do rejunte",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "balanca-da-loja",
-          "sacos-de-rejunte",
-          "notacao-ax-b-c",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["balanca-da-loja", "sacos-de-rejunte", "notacao-ax-b-c", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Na balança da loja, o André pesou três sacos iguais de rejunte junto com um balde de quatro quilos: deu vinte e dois quilos.",
@@ -174,11 +166,7 @@
         "aula": 9,
         "titulo": "Tentar valores ou desfazer a conta",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -344,22 +332,14 @@
         "aula": 9,
         "titulo": "Conferir a solução: a mensalidade do curso de inglês",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "sala-do-cursinho",
-        "objetos": [
-          "folheto-do-curso",
-          "solucao-em-linhas",
-          "conferencia-na-conta"
-        ],
+        "objetos": ["folheto-do-curso", "solucao-em-linhas", "conferencia-na-conta"],
         "planos": [
           {
             "ancora": "No cursinho, o André viu o folheto de um curso de inglês: a matrícula e quatro mensalidades iguais somam setecentos reais, e a matrícula custa cem.",
