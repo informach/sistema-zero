@@ -9,7 +9,10 @@ export interface StudioSonoraItem {
   audio: () => Blob
 }
 export interface StudioSonoraLibraryAdapter {
-  list: () => Promise<StudioSonoraItem[]>
+  list: (options?: {
+    signal?: AbortSignal
+    onIncomplete?: () => void
+  }) => Promise<StudioSonoraItem[]>
   open: () => void
 }
 const SonoraContext = createContext<StudioSonoraLibraryAdapter | null>(null)
