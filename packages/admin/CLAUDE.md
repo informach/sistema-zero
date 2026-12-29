@@ -22,6 +22,17 @@ Admin-Uso). Três abas em rotas: `/admin/conteudo/multiplayer` (Salas), `/denunc
   dizem a ação; nenhum fecha sala.
 - O nome do jogo não viaja até o Admin (a sala guarda só o id do projeto): a coluna mostra
   "Jogo de <autor>" e o motor. A busca filtra a página carregada (até 100 salas, "Carregar mais").
+- **28/12/2026 (fechamento MP-47/48):** abas **Encerradas** (`/encerradas`: as salas fechadas nos
+  últimos 30 dias, com a causa do fim escrita pelo código gravado, `CLOSE_REASON_LABELS` em
+  `lib/multiplayer-admin.ts`, um `Record` sobre `ROOM_CLOSE_REASONS`: código novo no Core sem frase
+  reprova o typecheck) e **Publicações** (`/publicacoes`: as salas de jogos publicados com o estado
+  da revisão do post no Mural, lido no Hub, e as ações Aprovar e Retirar do Mural, com motivo e
+  `operationId`), e a janela **Direito** (o gravado na sala e o que o Members resolve agora). O BFF
+  ganhou `rooms/:id/rights` (GET), `publications` (GET, `origin=publication` sempre) e
+  `publications/:postId/approve|withdraw` (POST, só para `/hub/admin/threads/:id/approve|hide`,
+  rotas explícitas da borda com `audit`). O Axe dessas telas roda no ensaio do Família
+  (`familia/e2e-multiplayer/acessibilidade-admin.spec.ts`, três navegadores) com a folha de
+  estilos de verdade do Admin (`globals.css` compilado pelo Tailwind do Admin no ensaio).
 
 ## "Para quem cria" e o trabalho da faixa nas entregas (18/12/2026, Visionário)
 

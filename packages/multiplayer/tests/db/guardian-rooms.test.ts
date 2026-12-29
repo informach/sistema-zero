@@ -10,6 +10,10 @@ import {
 } from '../../src/application/supervision/guardian-rooms.service'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
+import {
+  type HostingRightsReader,
+  HostingRightsUnavailable,
+} from '../../src/domain/ports/hosting-rights.port'
 import { type PlayPeople, PlayPeopleUnavailable } from '../../src/domain/ports/play-people.port'
 import { roomBlocks, rooms } from '../../src/infrastructure/persistence/drizzle/schema'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
@@ -104,7 +108,7 @@ function people() {
   return { source, nicknames, guardians, state }
 }
 
-async function setup() {
+async function setup(options: { rights?: HostingRightsReader } = {}) {
   const rig = await createMultiplayerRig()
   rigs.push(rig)
   const rules = policy()
@@ -123,6 +127,7 @@ async function setup() {
     db: rig.db.orm,
     clock: rig.clock.now,
     people: directory.source,
+    ...(options.rights ? { rights: options.rights } : {}),
     notify: {
       locate: async (roomId) => ({
         closed: async () => {
@@ -266,6 +271,44 @@ dbTest(
     expect(await refusalCode(supervision.view(noSession, leo.subjectId))).toBe('SPACE_FORBIDDEN')
   },
 )
+
+// MP-47 (28/12/2026): o cartão leva o direito da criança como o Members resolve, só depois da
+// guarda conferida; com o Members fora, as salas saem sem prazo (nunca um prazo inventado).
+dbTest('o direito da criança vem do Members só para o responsável dela', async () => {
+  const asked: string[] = []
+  let down = false
+  const rights: HostingRightsReader = {
+    async rightsOf(subject) {
+      asked.push(`${subject.audience}:${subject.profileId}`)
+      if (down) throw new HostingRightsUnavailable('fora')
+      return {
+        state: 'ended',
+        endedAt: '2027-01-10T15:00:00.000Z',
+        saveUntil: '2027-02-09T15:00:00.000Z',
+        openUntil: '2027-04-10T15:00:00.000Z',
+        sources: ['family-plan'],
+      }
+    },
+  }
+  const { supervision, ana, guardian } = await setup({ rights })
+  const stranger = adult()
+  expect(await refusalCode(supervision.view(stranger, ana.subjectId))).toBe('INVITE_INVALID')
+  expect(asked).toEqual([])
+  const view = await supervision.view(guardian, ana.subjectId)
+  expect(GuardianRoomsSchema.parse(view)).toEqual(view)
+  expect(view.rights).toEqual({
+    state: 'ended',
+    endedAt: '2027-01-10T15:00:00.000Z',
+    saveUntil: '2027-02-09T15:00:00.000Z',
+    openUntil: '2027-04-10T15:00:00.000Z',
+    sources: ['family-plan'],
+  })
+  expect(asked).toEqual([`kids:${ana.subjectId.toLowerCase()}`])
+  down = true
+  const without = await supervision.view(guardian, ana.subjectId)
+  expect(without.rights).toBeNull()
+  expect(without.hosting.rooms.length).toBe(1)
+})
 
 dbTest('sem a fonte da guarda, indisponível (nunca liberado)', async () => {
   const { supervision, ana, guardian, directory } = await setup()

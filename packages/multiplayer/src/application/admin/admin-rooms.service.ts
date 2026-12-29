@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import {
+  ADMIN_CLOSED_ROOMS_DAYS,
   AdminEngineIdSchema,
   type AdminReport,
   type AdminReportDecisionInput,
@@ -8,16 +9,24 @@ import {
   type AdminReportsQuery,
   type AdminRoom,
   type AdminRoomParticipant,
+  type AdminRoomRights,
+  type AdminRoomRowState,
   type AdminRoomState,
   type AdminRoomsPage,
   type AdminRoomsQuery,
   type AdminUsage,
   type AdminUsageQuery,
 } from '@sistemazero/core/multiplayer/admin-rooms'
+import { TEAM_PREVIEW_HOSTING_POLICY_VERSION } from '@sistemazero/core/multiplayer/hosting-decision'
+import type { HostingRights } from '@sistemazero/core/multiplayer/hosting-rights'
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { and, asc, desc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
+import {
+  type HostingRightsReader,
+  HostingRightsUnavailable,
+} from '../../domain/ports/hosting-rights.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import {
   admissionRequests,
@@ -86,13 +95,31 @@ export class AdminRoomsService {
       clock: () => Date
       notify?: AdminRoomsNotifier
       onNotifyFailed?: (error: unknown) => void
+      /**
+       * MP-48 (28/12): o direito de quem abriu, resolvido pelo Members agora (fonte, prazo e
+       * carências). Sem ele, ou fora do ar, a tela mostra só o que a sala gravou.
+       */
+      rights?: HostingRightsReader
     },
   ) {}
 
+  /**
+   * As salas abertas agora (padrão) ou, com `status: 'closed'` (MP-48, 28/12), as encerradas nos
+   * últimos `ADMIN_CLOSED_ROOMS_DAYS` dias, da mais recente para a mais antiga, com o código do
+   * fim que o serviço gravou. `origin` filtra pela origem do jogo (a fila das publicações).
+   */
   async listRooms(actor: MultiplayerActor, query: AdminRoomsQuery): Promise<AdminRoomsPage> {
     this.assertTeam(actor, 'read')
     const now = this.deps.clock()
-    const filters: SQL[] = [this.openNow(now)]
+    const closed = query.status === 'closed'
+    // A ordem e o cursor: a criação nas abertas; o fim nas encerradas.
+    const orderAt = closed ? rooms.closedAt : rooms.createdAt
+    const filters: SQL[] = [
+      closed
+        ? sql`(${rooms.status} = 'closed' and ${rooms.closedAt} >= ${new Date(now.getTime() - ADMIN_CLOSED_ROOMS_DAYS * 86_400_000).toISOString()}::timestamptz)`
+        : this.openNow(now),
+    ]
+    if (query.origin !== 'all') filters.push(eq(rooms.originKind, query.origin))
     if (query.state !== 'all') filters.push(inArray(rooms.status, [...STATE_STATUSES[query.state]]))
     if (query.engine !== 'all')
       filters.push(sql`${rooms.manifest}->'engine'->>'engineId' = ${query.engine}`)
@@ -105,13 +132,13 @@ export class AdminRoomsService {
     const after = cursorOf(query.cursor)
     if (after)
       filters.push(
-        sql`(${rooms.createdAt} < ${after.at}::timestamptz or (${rooms.createdAt} = ${after.at}::timestamptz and ${rooms.id} < ${after.id}::uuid))`,
+        sql`(${orderAt} < ${after.at}::timestamptz or (${orderAt} = ${after.at}::timestamptz and ${rooms.id} < ${after.id}::uuid))`,
       )
     const page = await this.deps.db
       .select()
       .from(rooms)
       .where(and(...filters))
-      .orderBy(desc(rooms.createdAt), desc(rooms.id))
+      .orderBy(desc(orderAt), desc(rooms.id))
       .limit(query.limit + 1)
     const shown = page.slice(0, query.limit)
     const ids = shown.map((room) => room.id)
@@ -136,13 +163,72 @@ export class AdminRoomsService {
           hostProfileId: room.hostProfileId,
           players: players.get(room.id) ?? 0,
           capacity: 4,
-          state: stateOf(room) ?? 'waiting',
+          state: rowStateOf(room),
           openedAt: room.createdAt.toISOString(),
           openReports: reportsOpen.get(room.id) ?? 0,
+          origin: {
+            kind: room.originKind,
+            publicationId: room.publicationId,
+            revision: room.revision,
+          },
+          closedAt: room.status === 'closed' ? (room.closedAt?.toISOString() ?? null) : null,
+          closeReason: room.status === 'closed' ? room.closeReason : null,
         }),
       ),
       total: counted?.total ?? 0,
-      nextCursor: page.length > query.limit && last ? cursorFor(last.createdAt, last.id) : null,
+      nextCursor:
+        page.length > query.limit && last
+          ? cursorFor((closed ? last.closedAt : last.createdAt) ?? last.createdAt, last.id)
+          : null,
+    }
+  }
+
+  /**
+   * MP-48 (28/12/2026): o direito de quem abriu a sala, só leitura. O que a sala gravou (o fim do
+   * direito, a próxima reconferência, a versão da regra, a época e a origem do jogo) e o que o
+   * Members resolve AGORA para o autor (fonte, prazo e carências). A sala da turma (o direito é
+   * da escola) e a prévia da equipe não perguntam ao Members.
+   */
+  async roomRights(actor: MultiplayerActor, rawRoomId: string): Promise<AdminRoomRights> {
+    this.assertTeam(actor, 'read')
+    const roomId = this.idOf(rawRoomId)
+    const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
+    if (!room) return refuse('INVITE_INVALID')
+    const school = room.schoolClassId !== null || room.originKind === 'school-lesson-draft'
+    const preview = room.policyVersion === TEAM_PREVIEW_HOSTING_POLICY_VERSION
+    const skipped = school ? 'school' : preview ? 'team-preview' : null
+    let current: HostingRights | null = null
+    if (!skipped && this.deps.rights)
+      try {
+        current = await this.deps.rights.rightsOf({
+          audience: room.audience,
+          profileId: room.authorProfileId,
+        })
+      } catch (error) {
+        // O Members fora do ar: só o que a sala gravou. Outro erro sobe.
+        if (!(error instanceof HostingRightsUnavailable)) throw error
+        current = null
+      }
+    return {
+      roomId: room.id,
+      code: room.id.slice(0, 8),
+      author: {
+        profileId: room.authorProfileId,
+        accountId: room.authorAccountId,
+        audience: room.audience,
+      },
+      open: room.status !== 'closed',
+      recorded: {
+        accessEnd: room.accessEnd?.toISOString() ?? null,
+        recheckAt: room.rightsRecheckAt?.toISOString() ?? null,
+        policyVersion: room.policyVersion,
+        rightsEpoch: room.rightsEpoch,
+        origin: room.originKind,
+        space: room.spaceKind,
+        school,
+      },
+      current,
+      currentSkipped: skipped,
     }
   }
 
@@ -606,6 +692,12 @@ export class AdminRoomsService {
     if (!parsed.success) return refuse('RULES_INVALID')
     return parsed.data.toLowerCase()
   }
+}
+
+/** O estado de uma linha da lista: o da sala aberta, ou encerrada. */
+function rowStateOf(room: Room): AdminRoomRowState {
+  if (room.status === 'closed') return 'closed'
+  return stateOf(room) ?? 'waiting'
 }
 
 function stateOf(room: Room): AdminRoomState | null {

@@ -4,6 +4,10 @@ import {
   type GuardianRooms,
   GuardianRoomsSchema,
 } from '@sistemazero/core/multiplayer/guardian-rooms'
+import type {
+  HostingRights,
+  HostingRightsSource,
+} from '@sistemazero/core/multiplayer/hosting-rights'
 import { GuardianStudioGamesSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { diaPorExtenso, horaCurta } from './multiplayer-responsavel'
 
@@ -136,4 +140,77 @@ export function fraseDoEncerrar(sala: GuardianHostedRoom, crianca: string): stri
         ? 'Quem está na sala sai da partida agora.'
         : 'A sala fecha agora.'
   return `${saem} O jogo de ${crianca} continua guardado e ${crianca} pode abrir outra sala depois.`
+}
+
+/** "31/03/2027", no fuso de São Paulo. */
+function dataCompleta(iso: string): string {
+  return new Intl.DateTimeFormat('pt-BR', {
+    timeZone: FUSO,
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(new Date(iso))
+}
+
+/** "10/01", no fuso de São Paulo. */
+function diaEMes(iso: string): string {
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit' })
+    .format(new Date(iso))
+    .replace(/\s/g, '')
+}
+
+/** De onde vem o direito da criança, como o Members diz (nunca a compra nem quem pagou). */
+export const ORIGEM_DO_DIREITO: Readonly<Record<HostingRightsSource, string>> = {
+  'family-plan': 'pelo plano da família',
+  school: 'pela escola',
+  invite: 'por um convite',
+  scholarship: 'pela bolsa do Sistema Zero',
+  team: 'por uma liberação da equipe do Sistema Zero',
+}
+
+/** "pelo plano da família", "pelo plano da família e pela escola"; sem fonte, `null`. */
+export function origemDoDireito(sources: readonly HostingRightsSource[]): string | null {
+  const partes = sources.map((source) => ORIGEM_DO_DIREITO[source])
+  if (!partes.length) return null
+  if (partes.length === 1) return partes[0] ?? null
+  return `${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}`
+}
+
+/**
+ * MP-47 (28/12/2026): as frases do prazo de abrir salas, com as datas que o Members decidiu (a
+ * regra da MP-11; a tela só formata, nunca calcula prazo).
+ *
+ * - Com o direito: "Pode abrir salas até 31/03/2027, pelo plano da família." Sem prazo, só a
+ *   origem: "Pode abrir salas pelo plano da família."
+ * - Depois do fim: "Salas encerradas em 10/01. Os jogos ficam guardados até 10/04." e, enquanto
+ *   der, "Até 09/02, Ana ainda pode salvar mudanças nos jogos." (as carências T + 30 e T + 90).
+ * - Sem fonte nenhuma, ou o Members fora do ar: nada.
+ */
+export function frasesDoDireito(
+  rights: HostingRights | null | undefined,
+  crianca: string,
+  agora: Date = new Date(),
+): string[] {
+  if (!rights || rights.state === 'none') return []
+  const origem = origemDoDireito(rights.sources)
+  if (rights.state === 'covered') {
+    const prazo = rights.accessEnd ? `até ${dataCompleta(rights.accessEnd)}` : null
+    const partes = [prazo, origem].filter((parte): parte is string => parte !== null)
+    if (!partes.length) return []
+    return [`Pode abrir salas ${partes.join(', ')}.`]
+  }
+  const agoraMs = agora.getTime()
+  const guardados =
+    agoraMs < Date.parse(rights.openUntil)
+      ? `Os jogos ficam guardados até ${diaEMes(rights.openUntil)}.`
+      : `Os jogos ficaram guardados até ${diaEMes(rights.openUntil)}.`
+  const frases = [`Salas encerradas em ${diaEMes(rights.endedAt)}. ${guardados}`]
+  if (agoraMs < Date.parse(rights.saveUntil))
+    frases.push(
+      `Até ${diaEMes(rights.saveUntil)}, ${crianca} ainda pode salvar mudanças nos jogos.`,
+    )
+  else if (agoraMs < Date.parse(rights.openUntil))
+    frases.push(`Desde ${diaEMes(rights.saveUntil)}, os jogos abrem só para ver e baixar.`)
+  if (origem) frases.push(`O direito vinha ${origem}.`)
+  return frases
 }

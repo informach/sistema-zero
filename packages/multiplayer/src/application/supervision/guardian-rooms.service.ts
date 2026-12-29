@@ -3,10 +3,15 @@ import {
   type GuardianPlayingRoom,
   type GuardianRooms,
 } from '@sistemazero/core/multiplayer/guardian-rooms'
+import type { HostingRights } from '@sistemazero/core/multiplayer/hosting-rights'
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { and, asc, desc, eq, inArray, isNull, ne } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
+import {
+  type HostingRightsReader,
+  HostingRightsUnavailable,
+} from '../../domain/ports/hosting-rights.port'
 import { type PlayPeople, PlayPeopleUnavailable } from '../../domain/ports/play-people.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import {
@@ -65,6 +70,11 @@ export class GuardianRoomsService {
       clock: () => Date
       /** Guarda e apelido público (Members). Sem ela, a supervisão fica indisponível. */
       people?: PlayPeople
+      /**
+       * MP-47 (28/12): o direito da criança de abrir salas, resolvido pelo Members (prazo, fonte e
+       * carências). Sem ele, ou fora do ar, o cartão sai sem prazo (`rights: null`).
+       */
+      rights?: HostingRightsReader
       notify?: GuardianRoomsNotifier
       onNotifyFailed?: (error: unknown) => void
     },
@@ -116,11 +126,13 @@ export class GuardianRoomsService {
     const otherAuthors = playing
       .filter((row) => entries.get(row.room.id)?.via !== 'same_family')
       .map((row) => row.room.authorProfileId)
-    const names = otherAuthors.length
-      ? await this.nicknames(otherAuthors)
-      : new Map<string, string | null>()
+    const [names, rights] = await Promise.all([
+      otherAuthors.length ? this.nicknames(otherAuthors) : new Map<string, string | null>(),
+      this.rightsOf(profileId),
+    ])
     return {
       profileId,
+      rights,
       hosting: {
         limit: GUARDIAN_ROOMS_HOSTING_LIMIT,
         rooms: hosted.slice(0, GUARDIAN_ROOMS_HOSTING_LIMIT).map((room) => ({
@@ -153,6 +165,21 @@ export class GuardianRoomsService {
           },
         }
       }),
+    }
+  }
+
+  /**
+   * O direito da criança de abrir salas, como o Members resolve, só DEPOIS da guarda conferida.
+   * Em melhor esforço: fora do ar, `null` (a tela mostra as salas sem prazo, nunca inventa um).
+   */
+  private async rightsOf(profileId: string): Promise<HostingRights | null> {
+    if (!this.deps.rights) return null
+    try {
+      return await this.deps.rights.rightsOf({ audience: 'kids', profileId })
+    } catch (error) {
+      // O Members fora do ar: as salas sem prazo. Outro erro sobe.
+      if (error instanceof HostingRightsUnavailable) return null
+      throw error
     }
   }
 

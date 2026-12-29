@@ -902,7 +902,8 @@ test('Famílias e Escolas, lote 17: as rotas do mural na config real e no módul
     // As vizinhas continuam onde estavam.
     ['GET', '/hub/my-threads', 'hub-my-threads'],
     ['GET', `/hub/threads/${id}`, 'hub-thread-get'],
-    ['POST', `/hub/admin/threads/${id}/hide`, 'hub-admin-write'],
+    // MP-48 (28/12): esconder um post pelo Admin tem rota própria, auditada.
+    ['POST', `/hub/admin/threads/${id}/hide`, 'hub-admin-thread-hide'],
     ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
   ] as const)
     expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)

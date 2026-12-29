@@ -57,6 +57,14 @@ export function deriveConsole(id: Palette = DEFAULT_PALETTE): Record<string, str
   // O selo de sucesso é TEXTO sobre um véu claro (`bg-success/15`): precisa do verde escurecido,
   // não do sólido. 6:1 é a mesma folga que o `--pen-ok-texto` da comunidade tem.
   const verdeTexto = escurecerAte(hexToOklch(verde)[2], 0.14, p.card, 6)
+  // O botão `destructive` do Button e o selo `destructive` do Badge são TEXTO vermelho sobre um
+  // véu do próprio vermelho (`bg-destructive/10` e `/15`, as variantes suaves da referência): com
+  // o vermelho sólido, o texto pequeno ficava em ~4,1:1 sobre o véu e o Axe do Admin reprovava
+  // (MP-48, 28/12/2026). Escurecido até 7:1 sobre o cartão, o texto fica acima de 5:1 sobre o
+  // véu, também quando o véu está sobre uma linha selecionada. O sólido continua no gráfico e no
+  // `--sz-hot`.
+  const [, cromaDoVermelho, matizDoVermelho] = hexToOklch(vermelho)
+  const vermelhoTexto = escurecerAte(matizDoVermelho, cromaDoVermelho, p.card, 7)
 
   return {
     background: p.ground,
@@ -87,7 +95,7 @@ export function deriveConsole(id: Palette = DEFAULT_PALETTE): Record<string, str
     success: verdeTexto,
     'success-foreground': verdeTexto,
 
-    destructive: vermelho,
+    destructive: vermelhoTexto,
     'destructive-foreground': p['on-action'],
 
     border: p.line,
