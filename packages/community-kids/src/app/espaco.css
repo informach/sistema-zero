@@ -1346,9 +1346,16 @@
       text-overflow: ellipsis;
     }
   }
-  /* As categorias do Quarto e do personagem têm o mesmo raio em todas as telas. */
-  .kz-montar .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
+  /* Na Faísca as partes do personagem usam o raio do botão. Os desenhos
+     grandes do Quarto seguem o raio de cartão da faixa. */
+  :root:not([data-band="faisca"])
+    .kz-montar
+    .kz-familias:not([data-grandes])
+    > .kz-escolha.kz-em-pe {
     border-radius: calc(var(--fx-raio) + 2px);
+  }
+  [data-band="faisca"] .kz-montar[data-montando="quarto"] .kz-familias[data-grandes] > .kz-escolha {
+    border-radius: var(--fx-raio-carta);
   }
   /* Quarto em pé: a Grade fica por extenso embaixo das paredes. Os controles
      de câmera continuam só com os ícones. Durante o guia, reservar a linha da dica. */
