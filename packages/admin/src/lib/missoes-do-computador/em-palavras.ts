@@ -3,14 +3,11 @@ import {
   type Command,
   decisao,
   eixos,
-  estudos,
   executar,
   iniciar,
   lerRede,
-  lerVersao,
   type Machine,
   painelDe,
-  projeto,
   type RegraDaMissao,
   rotulosFluxo,
   type SimConfig,
@@ -161,8 +158,6 @@ export function regraEmPalavras(c: SimConfig, regra: RegraDaMissao, s: Machine |
       return nao ? `Não abriu ${n.arquivo(a)}` : `Abriu ${n.arquivo(a)}`
     case 'aberto':
       return `${n.arquivo(v)} está aberto`
-    case 'copiaLocal':
-      return `Abriu a cópia de ${n.arquivo(a)} em Este PC com a internet desligada`
     case 'semRede':
       return `Abriu ${n.arquivo(a)} com a internet desligada`
     case 'baixou':
@@ -295,10 +290,6 @@ export function regraEmPalavras(c: SimConfig, regra: RegraDaMissao, s: Machine |
       return `Lista ${Number(a) + 1} produz [${v}]`
     case 'estado':
       return `Estado final na entrada ${Number(a) + 1} igual a ${v}`
-    case 'revisou':
-      return c.estudo && projeto(c.estudo)
-        ? 'Enviou uma revisão que atende ao pedido'
-        : 'Salvou uma revisão que atende ao pedido'
     case 'oficina':
       return 'Cumpriu o pedido da Oficina de Ideias'
     case 'caminhos':
@@ -332,23 +323,6 @@ const EM_GRUPO: Record<string, (n: number) => string> = {
   tecla: () => 'Completar a rodada de digitação',
 }
 
-/** O registro no laboratório, com os nomes dos botões e dos controles da tela. */
-function registro(c: SimConfig, s: Machine, dado: string) {
-  const versao = c.estudo && lerVersao(c.estudo, dado)
-  if (!c.estudo || !versao) return 'Registrar no laboratório'
-  const revisao = !!s.values.referencia
-  const botao = projeto(c.estudo)
-    ? `Enviar a ${revisao ? 'revisão' : 'proposta'}`
-    : revisao
-      ? 'Salvar a revisão'
-      : 'Registrar o início'
-  const valores = estudos[c.estudo].controles.map(
-    ({ nome, opcoes }, i) => `${nome} em ${opcoes?.[versao.dados[i] ?? 0] ?? versao.dados[i]}`,
-  )
-  const escrito = curto(versao.texto.split('\n')[0] ?? '')
-  return `${botao} · ${valores.join(', ')}${escrito ? ` · “${escrito}”` : ''}`
-}
-
 function acao(c: SimConfig, s: Machine, [chave, v]: Command): string {
   const n = nomes(c, s)
   const [tipo = '', a = ''] = chave.split(':')
@@ -358,8 +332,6 @@ function acao(c: SimConfig, s: Machine, [chave, v]: Command): string {
   switch (tipo) {
     case 'campo':
       return `Responder “${v}”`
-    case 'documentar':
-      return registro(c, s, v)
     case 'prever':
       return 'Registrar uma hipótese inicial sem nota'
     case 'investigar':
