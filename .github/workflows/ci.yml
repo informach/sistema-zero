@@ -2203,8 +2203,20 @@ jobs:
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 
-  # O check obrigatório conserva o nome existente e exige sucesso das duas partes.
+  # O check obrigatório conserva o nome existente e exige sucesso de todas as partes de cada navegador.
   # Falha, cancelamento ou skip da matriz nunca se tornam aprovação.
+  studio-e2e-webkit-required:
+    name: studio-e2e-webkit
+    needs: [studio-e2e-webkit]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Exigir sucesso de todas as partes WebKit
+        env:
+          WEBKIT_RESULT: ${{ needs.studio-e2e-webkit.result }}
+        run: test "$WEBKIT_RESULT" = success
+
   studio-e2e-firefox-required:
     name: studio-e2e-firefox
     needs: [studio-e2e-firefox]
@@ -2984,7 +2996,7 @@ jobs:
     # MP-60: as provas do Multiplayer que a produção exige (`productionMultiplayerProofs`) também
     # seguram a staging: navegador, modos, Python e aparelhos entram ao lado do pacote local (e do
     # botão Baixar, da rede de casa e do Raylib com janela no Mac, MP-49 simulado).
-    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, multiplayer-exemplos, multiplayer-exemplos-nativo, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
+    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, multiplayer-exemplos, multiplayer-exemplos-nativo, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, studio-e2e-webkit-required, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pacotesDaTela } from '../src/components/kids/computacao/arquivos'
+import { arquivosDoPacote } from '../src/components/kids/computacao/arquivos'
 import { niveisDeComputacao } from '../src/components/kids/computacao/catalogo'
 import { jogoPublico, molduraPublica } from '../src/components/kids/computacao/recursos-publicos'
 
@@ -26,17 +26,35 @@ async function dados(endereco: string) {
 export async function gerarMapas(destino = raiz) {
   const feitos = new Set<string>()
   const { signal } = new AbortController()
+  let imagensComuns: string | undefined
   for (const nivel of niveisDeComputacao) {
-    const { moldura, jogo } = pacotesDaTela(nivel)
-    await mkdir(dirname(join(destino, jogo)), { recursive: true })
-    if (!feitos.has(moldura)) {
-      await writeFile(
-        join(destino, moldura),
-        JSON.stringify(await molduraPublica(nivel, signal, dados, texto)),
-      )
-      feitos.add(moldura)
+    const caminhos = arquivosDoPacote(nivel)
+    const legado = arquivosDoPacote(nivel, true)
+    const jogo = await jogoPublico(nivel, dados, texto)
+    const mudou = caminhos.jogo !== legado.jogo
+    await mkdir(dirname(join(destino, caminhos.jogo)), { recursive: true })
+    // A aba anterior ainda lê v1. A nova edição da Faísca transmite os cinco
+    // retratos uma vez por faixa, sem outro pedido nem recursos de outra idade.
+    if (mudou) {
+      await mkdir(dirname(join(destino, legado.jogo)), { recursive: true })
+      await writeFile(join(destino, legado.jogo), JSON.stringify(jogo))
+      const imagens = JSON.stringify(jogo.images)
+      imagensComuns ??= imagens
+      if (imagens !== imagensComuns) throw Error('As imagens dos níveis da Faísca divergiram.')
     }
-    await writeFile(join(destino, jogo), JSON.stringify(await jogoPublico(nivel, dados, texto)))
+    if (!feitos.has(caminhos.moldura)) {
+      const comum = await molduraPublica(nivel, signal, dados, texto)
+      if (mudou) await writeFile(join(destino, legado.moldura), JSON.stringify(comum))
+      await writeFile(
+        join(destino, caminhos.moldura),
+        JSON.stringify(mudou ? { ...comum, retratos: jogo.images } : comum),
+      )
+      feitos.add(caminhos.moldura)
+    }
+    await writeFile(
+      join(destino, caminhos.jogo),
+      JSON.stringify(mudou ? { ...jogo, images: [] } : jogo),
+    )
   }
 }
 

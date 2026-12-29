@@ -24,15 +24,21 @@
   max-height: min(32vh, 360px);
 }
 
-/* Nenhuma palavra partida no meio. Nas folhas acima, use `overflow-wrap: break-word`, nunca `anywhere`: assim a
-   palavra inteira conta na largura mínima, e a peça desce para a linha de baixo. */
+/* A largura mínima considera a palavra inteira. Se faltar espaço, a peça passa para a próxima linha. */
+.ea,
+.ix-clube button,
+.mt-estacao button {
+  overflow-wrap: break-word;
+}
 .ix-clube .ix-pecas {
   flex-wrap: wrap;
 }
-.mt-comandos button {
-  min-width: min-content;
-}
+
 @container (min-width: 660px) {
+  /* Sem escolhas ao lado (mapa, lista, pixels, peças), o painel tem os controles e fica maior. */
+  .mt-corpo:not(:has(.mt-grupos)) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
   /* A coluna dos comandos fica estreita: um botão embaixo do outro, para o nome caber inteiro. */
   .mt-corpo:not(:has(.mt-grupos)) .mt-comandos {
     flex-direction: column;

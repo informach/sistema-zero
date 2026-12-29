@@ -100,8 +100,11 @@ function setup(
     evidence?: GrantEvidence[] | 'down'
     familyPackage?: { startsAt: string; endsAt: string | null }[]
     now?: Date
+    /** MP-47 (29/12): os nomes guardados (`source_id` → primeiro nome) ou o banco fora. */
+    inviters?: Record<string, string> | 'down'
   } = {},
 ) {
+  const namesAsked: { userId: string; sourceIds: readonly string[] }[] = []
   const now = options.now ?? NOW
   const asked: string[] = []
   const hostedPlay = new HostedPlayService({
@@ -138,9 +141,19 @@ function setup(
         return options.registry ?? [{ userId: CHILD, accountId: FAMILY }]
       },
     },
+    inviters: {
+      async firstNamesOf(userId, sourceIds) {
+        namesAsked.push({ userId, sourceIds })
+        if (options.inviters === 'down') throw new Error('banco fora')
+        const names = options.inviters ?? {}
+        return new Map(
+          sourceIds.flatMap((id) => (names[id] ? [[id, names[id]] as [string, string]] : [])),
+        )
+      },
+    },
     clock: () => now,
   })
-  return { service, asked }
+  return { service, asked, namesAsked }
 }
 
 const kids = { audience: 'kids', profileId: CHILD }
@@ -255,6 +268,96 @@ describe('MP-47: o direito da criança, resolvido pelo Members', () => {
     expect((await child.service.answer({ audience: 'adult', profileId: CHILD })).rights).toEqual({
       state: 'none',
     })
+  })
+})
+
+describe('MP-47 (29/12): o primeiro nome de quem convidou', () => {
+  const convite = (id: string, over: Partial<EntitlementState> = {}) =>
+    entitlement({ sourceKind: 'manual', sourceId: `scholarship:${id}`, ...over })
+
+  test('o convite que vale agora leva o nome guardado com a concessão', async () => {
+    const { service, namesAsked } = setup({
+      entitlements: [convite('r1', { expiresAt: new Date('2027-09-01T00:00:00.000Z') })],
+      inviters: { 'scholarship:r1': 'Pedro' },
+    })
+    const answer = HostingRightsResponseSchema.parse(await service.answer(kids))
+    expect(answer.rights).toEqual({
+      state: 'covered',
+      accessEnd: '2027-09-01T00:00:00.000Z',
+      sources: ['invite'],
+      inviterFirstName: 'Pedro',
+    })
+    // O nome é lido da conta que recebeu o presente (a família), pela origem do convite.
+    expect(namesAsked).toEqual([{ userId: FAMILY, sourceIds: ['scholarship:r1'] }])
+  })
+
+  test('depois do fim, o nome do convite que acabou em T', async () => {
+    const end = new Date('2027-05-20T00:00:00.000Z')
+    const { service } = setup({
+      entitlements: [convite('r1', { expiresAt: end })],
+      inviters: { 'scholarship:r1': 'Ana' },
+    })
+    expect((await service.answer(kids)).rights).toEqual({
+      state: 'ended',
+      endedAt: end.toISOString(),
+      saveUntil: new Date(end.getTime() + 30 * DAY).toISOString(),
+      openUntil: new Date(end.getTime() + 90 * DAY).toISOString(),
+      sources: ['invite'],
+      inviterFirstName: 'Ana',
+    })
+  })
+
+  test('concessão antiga sem nome, nome fora da régua ou sem convite: sem nome', async () => {
+    const semNome = setup({ entitlements: [convite('r1')] })
+    expect((await semNome.service.answer(kids)).rights).toEqual({
+      state: 'covered',
+      accessEnd: null,
+      sources: ['invite'],
+    })
+    for (const ruim of ['', '   ', 'Pe\u0000dro', '\u202ePedro']) {
+      const { service } = setup({
+        entitlements: [convite('r1')],
+        inviters: { 'scholarship:r1': ruim },
+      })
+      const rights = HostingRightsResponseSchema.parse(await service.answer(kids)).rights
+      expect(rights.state === 'covered' && rights.inviterFirstName === undefined).toBe(true)
+    }
+    // Sem a fonte do convite, o nome nem é procurado.
+    const plano = setup({ entitlements: [entitlement()], inviters: { 'scholarship:r1': 'Pedro' } })
+    expect((await plano.service.answer(kids)).rights).toEqual({
+      state: 'covered',
+      accessEnd: null,
+      sources: ['family-plan'],
+    })
+    expect(plano.namesAsked).toEqual([])
+  })
+
+  test('com dois convites, o do que vai mais longe; o que já acabou não conta', async () => {
+    const { service } = setup({
+      entitlements: [
+        convite('velho', { expiresAt: new Date('2027-03-01T00:00:00.000Z') }),
+        convite('curto', { expiresAt: new Date('2027-07-01T00:00:00.000Z') }),
+        convite('longo', { expiresAt: new Date('2027-12-01T00:00:00.000Z') }),
+      ],
+      inviters: {
+        'scholarship:velho': 'Rui',
+        'scholarship:curto': 'Bia',
+        'scholarship:longo': 'Leo',
+      },
+    })
+    const rights = (await service.answer(kids)).rights
+    expect(rights.state === 'covered' && rights.inviterFirstName).toBe('Leo')
+  })
+
+  test('os nomes fora do ar: indisponível, como as outras leituras', async () => {
+    expect(
+      await setup({ entitlements: [convite('r1')], inviters: 'down' })
+        .service.answer(kids)
+        .then(
+          () => null,
+          (error: unknown) => error,
+        ),
+    ).toBeInstanceOf(HostedPlayUnavailableError)
   })
 })
 

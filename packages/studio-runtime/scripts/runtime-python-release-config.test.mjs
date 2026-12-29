@@ -225,3 +225,20 @@ test('Raylib 2D and Raylib 3D open in the match exactly when the reviewed entry 
     prove(fixture(objectives), 'production', false, { ...objectives, multiplayerRaylib2d: true }),
   )
 })
+
+test('a Escola acrescenta apenas sua origem exata, sem retirar a das famílias', () => {
+  const schoolOrigin = 'https://escola-production-05542496.up.railway.app'
+  const release = { ...objectives, schoolOrigin }
+  const sample = fixture()
+  sample.current.parentOrigins.push(schoolOrigin)
+  assert.doesNotThrow(() => prove(sample, 'production', false, release))
+  assert.throws(() => prove(sample))
+  assert.throws(() =>
+    prove(sample, 'production', false, { ...release, schoolOrigin: `${schoolOrigin}.invalid` }),
+  )
+  sample.current.parentOrigins.shift()
+  assert.throws(() => prove(sample, 'production', false, release))
+  sample.current.parentOrigins.unshift('https://kids.test')
+  sample.current.parentOrigins.push('https://unknown.test')
+  assert.throws(() => prove(sample, 'production', false, release))
+})

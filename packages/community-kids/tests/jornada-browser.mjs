@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirAtalho } from './fixtures/medir-atalho.mjs'
 
 /**
  * O Início, o Aprender, a trilha, o curso e a aula das sete faixas no Chromium: cada tela aparece, as
@@ -20,29 +21,6 @@ const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.sp
 const so = valor('so')?.split(',')
 const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
-// A largura das letras varia entre os sistemas. Conferir o ícone, a letra, o
-// espaço e o ajuste ao texto renderizado em vez de fixar a soma em pixels.
-async function conferirAtalho(link, nome, fonte, icone, intervalo, borda) {
-  const medidas = await link.evaluate((a) => {
-    const palavra = a.querySelector('span')
-    const texto = palavra.getBoundingClientRect()
-    const svg = a.querySelector('svg').getBoundingClientRect()
-    return {
-      palavra: palavra.textContent.trim(),
-      fonte: getComputedStyle(palavra).fontSize,
-      icone: svg.width,
-      intervalo: Math.max(texto.left - svg.right, svg.left - texto.right),
-      livre: a.getBoundingClientRect().width - texto.width - svg.width,
-      cortado: palavra.scrollWidth > palavra.clientWidth,
-    }
-  })
-  assert.equal(medidas.palavra, nome)
-  assert.equal(medidas.fonte, fonte)
-  assert.equal(medidas.icone, icone)
-  assert.ok(Math.abs(medidas.intervalo - intervalo) < 0.1, JSON.stringify(medidas))
-  assert.ok(Math.abs(medidas.livre - intervalo - 2 * borda) < 0.1, JSON.stringify(medidas))
-  assert.equal(medidas.cortado, false)
-}
 
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
@@ -357,6 +335,31 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Inicio' && !['faisca', 'explorador'].includes(faixa)) {
+              const titulos = page.locator(
+                '[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome:visible',
+              )
+              const medidas = await titulos.evaluateAll((lista) =>
+                lista.map((titulo) => {
+                  const coluna = titulo.parentElement
+                  const cartao = titulo.closest('.kz-cartaz')
+                  return {
+                    largura: titulo.getBoundingClientRect().width,
+                    disponivel: coluna.getBoundingClientRect().width,
+                    intervalo: parseFloat(getComputedStyle(coluna).rowGap),
+                    corpo: parseFloat(getComputedStyle(coluna).fontSize),
+                    vao: getComputedStyle(cartao).rowGap,
+                    borda: getComputedStyle(cartao).paddingTop,
+                  }
+                }),
+              )
+              assert.ok(medidas.length > 0)
+              for (const item of medidas) {
+                assert.equal(item.largura, item.disponivel)
+                assert.equal(item.intervalo, item.corpo / 2)
+                assert.equal(item.vao, item.borda)
+              }
+            }
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 1440) {
               const capa = page.locator('.kz-destaque[data-lugar="inicio"]')
               const selo = await capa.locator('.kz-destaque__placas .kz-selo').first().boundingBox()
@@ -434,6 +437,31 @@ await runKidsComponentBrowser(
               assert.equal(medidas.vao, largura < 1024 ? '3px' : '24px')
               assert.ok(medidas.cabe)
             }
+            if (nome === 'Aprender') {
+              const outras = page.locator('[aria-labelledby="aprender-outras"]')
+              const capa = outras.locator('.kz-outras-capa').first()
+              const medidas = await capa.evaluate((foto) => {
+                const estilo = getComputedStyle(foto)
+                const titulo = foto.nextElementSibling
+                const pontos = titulo.querySelector('.kz-bolinhas')
+                return {
+                  selo:
+                    Number.parseFloat(estilo.getPropertyValue('--fx-selo')) *
+                    Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
+                  largura: foto.getBoundingClientRect().width,
+                  topo: titulo.getBoundingClientRect().top - foto.getBoundingClientRect().top,
+                  ponto:
+                    pontos &&
+                    Number.parseFloat(getComputedStyle(pontos).getPropertyValue('--kz-lado')),
+                }
+              })
+              const faisca = faixa === 'faisca'
+              const escala = JOVENS.includes(faixa) ? 0.95 : 0.9
+              const esperado = faisca && largura >= 1024 ? 104 : medidas.selo * escala
+              assert.ok(Math.abs(medidas.largura - esperado) < 0.02, JSON.stringify(medidas))
+              if (!faisca) assert.equal(medidas.topo, 0)
+              if (!JOVENS.includes(faixa)) assert.equal(medidas.ponto, faisca ? 1.125 : 0.9375)
+            }
             if (nome === 'Aprender' && JOVENS.includes(faixa)) {
               const passos = page.locator('.kz-passos-aprender > li')
               assert.equal(await passos.count(), 3)
@@ -442,7 +470,24 @@ await runKidsComponentBrowser(
                 'none',
               )
             }
+            if (nome === 'Trilha') {
+              const icones = page.locator('.kz-trilha-troca .kz-abas button > svg')
+              const medidas = await icones.evaluateAll((itens) =>
+                itens.map((icone) => {
+                  const { width, height } = icone.getBoundingClientRect()
+                  return [width, height, Number.parseFloat(getComputedStyle(icone).fontSize)]
+                }),
+              )
+              assert.equal(medidas.length, 2)
+              for (const [w, h, fonte] of medidas) {
+                assert.equal(w, h)
+                assert.ok(Math.abs(w - 1.2 * fonte) < 0.02)
+              }
+            }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
+              const apoios = await page.locator('.kz-cabecalho .kz-ouvir--apoios').boundingBox()
+              assert.equal(Math.round(apoios.width), 142)
+              assert.equal(apoios.y, 94)
               const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
               const caminho = abas.getByRole('tab', { name: 'Caminho' })
               assert.equal(Math.round((await caminho.boundingBox()).width), 160)

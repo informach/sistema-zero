@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-turtle-native-adoption.spec.ts',
   workers: 1,

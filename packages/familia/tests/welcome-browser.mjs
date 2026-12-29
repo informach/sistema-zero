@@ -8,6 +8,23 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 const posts = []
 const prefs = []
 
+async function conferirEspacos(page) {
+  const [primeiro, segundo, terceiro] = await page
+    .locator('form section.sz-card')
+    .evaluateAll((cards) =>
+      cards.map((card) => {
+        const { top, bottom } = card.getBoundingClientRect()
+        return { top, bottom }
+      }),
+    )
+  const referencia = segundo.top - primeiro.bottom
+  const espaco = terceiro.top - segundo.bottom
+  assert(
+    referencia > 0 && Math.abs(espaco - referencia) < 1,
+    `Os três passos devem ter o mesmo espaçamento. Medidas de ${referencia}px e ${espaco}px.`,
+  )
+}
+
 await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/welcome-browser.tsx',
@@ -48,6 +65,7 @@ await runFamiliaComponentBrowser(
     await page.goto(`${origin}/boas-vindas`)
     await page.getByRole('heading', { name: 'Boas-vindas!' }).waitFor()
     await assertFonts()
+    await conferirEspacos(page)
     await page.screenshot({ path: join(artifacts, 'boas-vindas-1280.png'), fullPage: true })
 
     // Sem apelido: o erro fica preso ao campo e nada vai ao servidor.
@@ -76,6 +94,7 @@ await runFamiliaComponentBrowser(
     )
 
     await page.setViewportSize({ width: 390, height: 844 })
+    await conferirEspacos(page)
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       true,

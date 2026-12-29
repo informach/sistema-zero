@@ -1749,6 +1749,8 @@
     --kz-logo: 13.25rem;
   }
   /* A mesma entrelinha no menu lateral, na conta e na barra inferior. */
+  .kids-menu.kz-lateral .kz-menu__nome,
+  .kz-menu--aberto .kz-menu__nome,
   .kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome,
   .kids-menu .kz-menu__item,
   .kids-menu .kz-menu__quadrado {
@@ -2431,6 +2433,26 @@
   }
 }
 
+/* O título da trilha fica na capa. No alto há espaço para o nome do botão. */
+@media (width < 40rem) {
+  [data-band="faisca"] .kz-cabecalho:has(+ .kz-trilha) {
+    & .kz-cabecalho__apoios {
+      align-self: center;
+    }
+    & .kz-ouvir--apoios {
+      width: auto;
+      padding-inline: 1em;
+    }
+    & .kz-ouvir--apoios > span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      overflow: visible;
+    }
+  }
+}
+
 /* No desktop, o primeiro acervo e o ranking desligado usam o mesmo recado da Faísca. */
 @media (width >= 80rem) {
   .kids-pagina:has(> .kz-ranking-desligado) {
@@ -2467,5 +2489,131 @@
       text-wrap: balance;
       font-weight: 800;
     }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-mural-mostrar {
+    --fx-icone: 1.875rem;
+  }
+}
+
+.kz-recados-acoes .kz-item__texto > .kz-apoio {
+  font-weight: 400;
+  line-height: normal;
+}
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-janela--apoios .kz-secao {
+    line-height: 1.08;
+  }
+}
+
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz {
+  gap: calc(var(--fx-vao) * 0.4);
+}
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz__pe {
+  padding-block-end: 0.3em;
+}
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto {
+  gap: 0.5em;
+}
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome {
+  align-self: stretch;
+}
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-chame-adulto .kz-janela__titulo .kz-ouvir {
+    line-height: normal;
+  }
+}
+@media (width >= 88rem) {
+  [data-band="explorador"] .kz-assuntos-com-equipe > .kz-escolha:last-child > span:last-child {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    min-width: 0;
+    font: 800 1.375rem / 1.1 var(--font-display, "Baloo 2", sans-serif);
+    & .kz-apoio {
+      font: 400 var(--fx-apoio) / normal var(--font-body, "Nunito", sans-serif);
+    }
+  }
+}
+
+/* Na régua da Faísca o símbolo ocupa 56% do ladrilho, arredondado em pixels inteiros. */
+[data-band="faisca"] {
+  & .kz-ladrilho > :where(svg.lucide) {
+    stroke-width: 2.5;
+  }
+  &
+    :where(.kids-menu, .kz-carta, .kz-comeco, .kz-botao, .kz-topo)
+    .kz-ladrilho
+    > :where(svg.lucide) {
+    width: round(nearest, 56%, 1px);
+    height: round(nearest, 56%, 1px);
+  }
+  & .kz-quadrado > svg {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 3.2;
+  }
+  & .kz-janela__fechar > svg {
+    stroke-width: 3.4;
+  }
+  & .kz-botao--branco:not(.kz-botao--em-pe-no-celular) > svg {
+    stroke-width: 2.8;
+  }
+  &
+    :is(.kz-novidade-acoes, .kz-solto, .kz-ferramentas__alto, .kz-conta__adultos)
+    > .kz-botao:is(.kz-botao--branco, .kz-botao--adulto)
+    > svg,
+  &
+    .kz-montar
+    :is(.kz-montar__pe, .kz-montar__painel, .kz-linha.justify-center)
+    > .kz-botao--branco
+    > svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+  & :is(.kz-destaque__acoes, .kz-acoes) > :is(.kz-botao--seguir, .kz-botao--adulto) > svg,
+  & .kz-carta > .kz-botao--terminar.kz-botao--cheio > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  /* Manter a caixa do botão, inclusive quando o desenho é menor. */
+  & :is(.kz-novidade-acoes, .kz-montar__painel .kz-linha.justify-center) > .kz-botao--branco > svg {
+    margin-inline: 1px;
+  }
+  & .kz-montar__pe .kz-ladrilho > svg {
+    width: 1.5625rem;
+    height: 1.5625rem;
+  }
+  @media (width < 40rem) {
+    & .sz-lesson-nav-next > svg {
+      margin-inline: 0.5px;
+    }
+    & .kz-eu-faisca__botoes .kz-botao--branco > svg {
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+    & .kz-cabecalho:not(:has(.kz-quadrado)) .kz-ouvir--apoios > svg,
+    & .sz-lesson-nav-next > svg {
+      width: 1.6875rem;
+      height: 1.6875rem;
+    }
+  }
+}
+.kz-grade .kz-ver:not(.kz-botao) > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (width < 40rem) {
+  :is([data-band="faisca"], [data-band="explorador"]) .sz-lesson-nav-help .kz-ladrilho > svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+    stroke-width: 3;
   }
 }

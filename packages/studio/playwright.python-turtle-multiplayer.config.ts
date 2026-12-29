@@ -16,6 +16,7 @@ const bench = process.env.MP39_BENCH_PORT ?? '5299'
 const probeBun = process.env.STUDIO_PYTHON_PROBE_BUN ?? 'bun'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-turtle-multiplayer.spec.ts',
   fullyParallel: false,

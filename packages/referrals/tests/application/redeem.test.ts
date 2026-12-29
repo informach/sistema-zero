@@ -141,6 +141,8 @@ describe('RedeemScholarshipService', () => {
         accessPolicy: { mode: 'fixed', durationValue: 7, durationUnit: 'days' },
         audience: 'kids',
         deliveryId: `scholarship:offer:${KIDS_GIFT_OFFER.offerId}:${r.id}`,
+        // MP-47 (29/12): o primeiro nome de quem convidou (a "Vó Cida" do código).
+        inviter: { firstName: 'Vó' },
       } satisfies GrantManualOfferInput,
     ])
     expect(gateway.callsOf('grantManualCourse')).toHaveLength(0)
@@ -280,6 +282,56 @@ describe('RedeemScholarshipService', () => {
     expect(email.variables.prazo).toBe('sem prazo para terminar')
   })
 
+  test('MP-47 (29/12): a concessão leva só o primeiro nome de quem convidou', async () => {
+    expect((await service.execute(input)).kind).toBe('completed')
+    const grant = gateway.callsOf('grantManualOffer')[0]!.input as GrantManualOfferInput
+    // Embaixador sem conta: só o primeiro nome, sem conta, e-mail ou sobrenome.
+    expect(grant.inviter).toEqual({ firstName: 'Vó' })
+    expect(JSON.stringify(grant).includes('cida@example.com')).toBe(false)
+    expect(JSON.stringify(grant).includes('Cida')).toBe(false)
+  })
+
+  test('MP-47 (29/12): embaixador com conta leva a conta dele (para a exclusão)', async () => {
+    const ACCOUNT = '00000000-0000-4000-8000-0000000000aa'
+    const created = await repo.createAmbassadorWithCode({
+      name: '  Pedro Alves Souza ',
+      email: 'pedro@example.com',
+      pageToken: 'p'.repeat(43),
+      code: 'pedro-a1b2',
+      accountUserId: ACCOUNT,
+    })
+    if (created.kind !== 'created') throw new Error('seed falhou')
+    expect((await service.execute({ ...input, code: 'pedro-a1b2' })).kind).toBe('completed')
+    const grant = gateway.callsOf('grantManualOffer')[0]!.input as GrantManualOfferInput
+    expect(grant.inviter).toEqual({ firstName: 'Pedro', accountId: ACCOUNT })
+  })
+
+  test('MP-47: contato no nome não identifica quem convidou nem impede o presente', async () => {
+    const created = await repo.createAmbassadorWithCode({
+      name: 'contato@example.invalid',
+      email: 'origem@example.invalid',
+      pageToken: 'd'.repeat(43),
+      code: 'contato-a1b2',
+    })
+    if (created.kind !== 'created') throw new Error('seed falhou')
+    expect((await service.execute({ ...input, code: 'contato-a1b2' })).kind).toBe('completed')
+    const grant = gateway.callsOf('grantManualOffer')[0]!.input as GrantManualOfferInput
+    expect('inviter' in grant).toBe(false)
+  })
+
+  test('MP-47 (29/12): nome que não vale (caractere de controle) não vai', async () => {
+    const created = await repo.createAmbassadorWithCode({
+      name: 'Pe\u0007dro',
+      email: 'controle@example.com',
+      pageToken: 'c'.repeat(43),
+      code: 'ctrl-a1b2',
+    })
+    if (created.kind !== 'created') throw new Error('seed falhou')
+    expect((await service.execute({ ...input, code: 'ctrl-a1b2' })).kind).toBe('completed')
+    const grant = gateway.callsOf('grantManualOffer')[0]!.input as GrantManualOfferInput
+    expect('inviter' in grant).toBe(false)
+  })
+
   test('Catálogo fora do ar ou oferta padrão ausente bloqueia antes da conta', async () => {
     catalog.fail = true
     expect((await service.execute(input)).kind).toBe('upstream_error')
@@ -352,12 +404,15 @@ describe('RedeemScholarshipService', () => {
       new Date(redemption.createdAt.getTime() + 7 * DAY_MS).toISOString(),
     )
     expect(grant.deliveryId).toBe(`scholarship:course:cade-todo-mundo:${redemption.id}`)
+    // MP-47 (29/12): o caminho antigo também leva o primeiro nome de quem convidou.
+    expect(grant.inviter).toEqual({ firstName: 'Vó' })
     expect(gateway.callsOf('grantMuralTrial')[0]?.input).toEqual({
       userId: redemption.userId,
       sourceId: `scholarship:${redemption.id}`,
       deliveryId: `scholarship:mural-trial:${redemption.id}`,
       courseRef: 'cade-todo-mundo',
       expiresAt: grant.expiresAt,
+      inviter: { firstName: 'Vó' },
     })
     const email = gateway.callsOf('sendEmail')[0]!.input as SendEmailInput
     expect(email.templateKey).toBe('referrals-scholarship-welcome-mural-trial')

@@ -1895,12 +1895,22 @@
       .kz-dias-parte .kz-ladrilho {
         --kz-lado: 4.5rem;
       }
+      #vou-viajar {
+        flex: 1;
+      }
+      #vou-viajar-pergunta {
+        font-size: 1.4375rem;
+      }
       .kz-quantos {
         gap: 0.75rem;
       }
       .kz-quantos .kz-escolha {
         min-height: 4.5rem;
         font-size: 1.875rem;
+        line-height: 1.08;
+        font-family: var(--font-display, "Baloo 2", sans-serif);
+        font-weight: 800;
+        border-radius: 1.375rem;
       }
       .kz-dias-parte .kz-botao {
         min-height: var(--fx-toque-g);
@@ -1926,5 +1936,113 @@
   }
   & .kz-peca__estado {
     margin-block-start: 0;
+  }
+}
+
+:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+  .kz-jeito__bloco
+  .kz-escolhas:not(.kz-escolhas--figura)
+  > .kz-escolha {
+  font-weight: 900;
+}
+[data-band="faisca"] .kz-jeito__bloco .kz-chaves--lado .kz-nome {
+  font-weight: 900;
+}
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-jeito__bloco .kz-chaves--lado .kz-nome {
+    font-size: 1.4375rem;
+    line-height: normal;
+  }
+  [data-band="faisca"] .kz-grade .kz-porta--mao .kz-porta__texto > .kz-nome {
+    font-size: 1.9375rem;
+    line-height: 1.08;
+  }
+}
+
+/* Com o palco acima da lista, só uma peça em prova pede ações presas à janela. */
+@container kz-montar (width < 56rem) {
+  [data-montando="personagem"] .kz-montar__pe:not([data-preso]) {
+    position: static;
+    padding-block: 0;
+  }
+}
+
+.kz-grade .kz-porta__seta > svg {
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+}
+[data-band="faisca"] .kz-grade .kz-porta--mao {
+  & > .kz-porta__arte > .kz-ladrilho > svg {
+    width: 4.625rem;
+    height: 4.625rem;
+  }
+  & > .kz-ladrilho > svg {
+    width: 1.9375rem;
+    height: 1.9375rem;
+  }
+}
+[data-band="faisca"] .kz-jeito__bloco .kz-ladrilho > svg {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+@media (width < 40rem) {
+  [data-band="faisca"] .kz-jeito__bloco .kz-chaves .kz-ladrilho > svg {
+    width: 1.6875rem;
+    height: 1.6875rem;
+  }
+}
+
+[data-band="explorador"] [data-montando="personagem"] .kz-prateleira {
+  row-gap: calc(var(--fx-vao) * 0.4);
+  & .kz-peca:has(.kz-peca__figura > img) {
+    padding-inline: 0.2em;
+    justify-content: center;
+    gap: 0.25em;
+    line-height: normal;
+    border-radius: calc(var(--fx-raio) + 2px);
+    & .kz-peca__figura {
+      height: 5.25rem;
+    }
+    & .kz-peca__figura > img {
+      max-height: 5.25rem;
+    }
+    & .kz-peca__estado {
+      margin-block-start: 0;
+    }
+  }
+}
+@container kz-montar (40rem <= width < 56rem) {
+  [data-band="explorador"] [data-montando="personagem"] .kz-prateleira[data-colunas="3"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (width >= 64rem) {
+  [data-band="explorador"] .kz-quantos > .kz-escolha {
+    line-height: normal;
+  }
+  [data-band="faisca"] [data-montando="quarto"] .kz-familias > .kz-escolha.kz-em-pe {
+    line-height: normal;
+    & .kz-ladrilho > svg {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+  }
+}
+
+@media (width < 40rem) {
+  :is(
+      [data-band="construtor"],
+      [data-band="inventor"],
+      [data-band="arquiteto"],
+      [data-band="visionario"],
+      [data-band="realizador"]
+    )
+    .kz-montar__em-baixo
+    .kz-montar__ferramentas
+    > .kz-botao--branco
+    > svg {
+    width: calc(var(--fx-toque) * 0.46);
+    height: calc(var(--fx-toque) * 0.46);
+    color: var(--sz-ink);
   }
 }

@@ -4,6 +4,10 @@ const auth = '8c57d71d-3a8e-48f1-9627-63f1528b9a48'
 
 /** Only these already provisioned production services may opt into a first deployment. */
 export const initialProductionApplicationIds = Object.freeze({
+  institutions: '3c791a84-6eff-49a1-b282-8953447eab9b',
+  multiplayer: 'b17a9c56-af5d-47d6-b931-b68270c9fd16',
+  escola: '0c0ccb7c-53d7-4ab2-804f-66c904eac954',
+  ai: 'f8d45a72-17da-4c04-aef5-ffa2baf2e770',
   'live-recorder': 'a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd',
   'arquipelago-api': 'ee19a264-7708-471a-adf9-c9db1cfdb9a2',
 })
@@ -57,8 +61,21 @@ export const sharedApplicationIds = Object.freeze({
 
 /** Existing application identities; optional deployment waves never create services. */
 export function productionApplicationIds(env) {
+  if (
+    env.PRODUCTION_PLATFORM_ID &&
+    (env.PRODUCTION_PLATFORM_ID !== initialProductionApplicationIds.multiplayer ||
+      env.MULTIPLAYER_SERVICE_ID !== env.PRODUCTION_PLATFORM_ID)
+  )
+    throw new Error('Identidade da plataforma de produção divergente')
   const ids = {
     ...sharedApplicationIds,
+    ...(env.PRODUCTION_PLATFORM_ID
+      ? {
+          escola: initialProductionApplicationIds.escola,
+          ai: initialProductionApplicationIds.ai,
+          institutions: initialProductionApplicationIds.institutions,
+        }
+      : {}),
     helpdesk: env.HELPDESK_SERVICE_ID,
     'helpdesk-app': env.HELPDESK_APP_SERVICE_ID,
     'live-recorder': env.LIVE_RECORDER_SERVICE_ID,

@@ -51,7 +51,7 @@ export function Limonada({
           />
           <span className="kz-ofi-clima">
             <Desenho icone={Clima} />
-            {clima}
+            <span>{clima}</span>
           </span>
         </div>
         {resultado ? (

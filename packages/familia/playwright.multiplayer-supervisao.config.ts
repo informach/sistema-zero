@@ -10,6 +10,7 @@ const port = Number(process.env.MP_SUPERVISION_STACK_PORT ?? 5420)
 const baseURL = `http://127.0.0.1:${port}`
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-multiplayer',
   testMatch: 'supervisao.spec.ts',
   outputDir: process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/multiplayer-supervisao-results',

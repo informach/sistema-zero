@@ -344,98 +344,100 @@ export function WelcomeClient({
         ) : null}
       </Passo>
 
-      <details open={!curso} className={curso ? 'grid gap-4' : 'contents'}>
+      <details open={!curso} className={curso ? 'grid gap-4' : undefined}>
         <summary className={curso ? 'sz-link cursor-pointer py-3' : 'hidden'}>
           Personalizar minha experiência · opcional
         </summary>
-        <Passo
-          numero={2}
-          titulo="O que você quer fazer por aqui?"
-          tituloId={`${ids}-proposito`}
-          grupo
-        >
-          <p id={`${ids}-proposito-dica`} className="m-0 text-muted-foreground text-xs">
-            Marque quantas quiser. Você pode estudar sem cadastrar uma criança e mudar de ideia
-            depois.
-          </p>
-          <div className="grid gap-3.5 md:grid-cols-3">
-            {PURPOSES.map(({ value, icon: Icon, label, text, parte }) => {
-              const checked = purposes.has(value)
-              return (
-                <label
-                  key={value}
-                  className={cn(
-                    parte,
-                    'flex cursor-pointer flex-col gap-2.5 rounded-[18px] border-2 bg-(--parte-suave) p-4 transition-colors',
-                    'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-offset-2',
-                    checked ? 'border-(--parte)' : 'border-transparent',
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    name={`${ids}-purpose`}
-                    value={value}
-                    checked={checked}
-                    onChange={() => toggle(value)}
-                    aria-describedby={`${ids}-proposito-dica`}
-                    className="peer sr-only"
-                  />
-                  <span className="flex items-center justify-between gap-3">
-                    <span aria-hidden="true" className="sz-ico sz-ico-forte">
-                      <Icon />
+        <div className="flex flex-col gap-7">
+          <Passo
+            numero={2}
+            titulo="O que você quer fazer por aqui?"
+            tituloId={`${ids}-proposito`}
+            grupo
+          >
+            <p id={`${ids}-proposito-dica`} className="m-0 text-muted-foreground text-xs">
+              Marque quantas quiser. Você pode estudar sem cadastrar uma criança e mudar de ideia
+              depois.
+            </p>
+            <div className="grid gap-3.5 md:grid-cols-3">
+              {PURPOSES.map(({ value, icon: Icon, label, text, parte }) => {
+                const checked = purposes.has(value)
+                return (
+                  <label
+                    key={value}
+                    className={cn(
+                      parte,
+                      'flex cursor-pointer flex-col gap-2.5 rounded-[18px] border-2 bg-(--parte-suave) p-4 transition-colors',
+                      'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-offset-2',
+                      checked ? 'border-(--parte)' : 'border-transparent',
+                    )}
+                  >
+                    <input
+                      type="checkbox"
+                      name={`${ids}-purpose`}
+                      value={value}
+                      checked={checked}
+                      onChange={() => toggle(value)}
+                      aria-describedby={`${ids}-proposito-dica`}
+                      className="peer sr-only"
+                    />
+                    <span className="flex items-center justify-between gap-3">
+                      <span aria-hidden="true" className="sz-ico sz-ico-forte">
+                        <Icon />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'grid size-6 shrink-0 place-items-center rounded-[7px] border-2',
+                          checked
+                            ? 'border-(--parte) bg-(--parte) text-(--pen-cartao)'
+                            : 'border-input bg-card',
+                        )}
+                      >
+                        {checked ? <Check className="size-4" strokeWidth={3} /> : null}
+                      </span>
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'grid size-6 shrink-0 place-items-center rounded-[7px] border-2',
-                        checked
-                          ? 'border-(--parte) bg-(--parte) text-(--pen-cartao)'
-                          : 'border-input bg-card',
-                      )}
-                    >
-                      {checked ? <Check className="size-4" strokeWidth={3} /> : null}
-                    </span>
-                  </span>
-                  <span className="sz-h4 text-foreground">{label}</span>
-                  <span className="text-foreground text-xs">{text}</span>
-                </label>
-              )
-            })}
-          </div>
-          {purposes.has('acompanhar') ? (
-            <fieldset className="grid gap-1">
-              <legend className="font-bold">Quando quer cadastrar a criança?</legend>
-              {([false, true] as const).map((depois) => (
-                <label
-                  key={String(depois)}
-                  className="flex min-h-11 cursor-pointer items-center gap-3"
-                >
-                  <input
-                    type="radio"
-                    name={`${ids}-quando`}
-                    checked={later === depois}
-                    disabled={busy}
-                    onChange={() => setLater(depois)}
-                  />
-                  {depois ? 'Mais tarde, quero começar por mim' : 'Agora'}
-                </label>
-              ))}
-            </fieldset>
-          ) : null}
-        </Passo>
+                    <span className="sz-h4 text-foreground">{label}</span>
+                    <span className="text-foreground text-xs">{text}</span>
+                  </label>
+                )
+              })}
+            </div>
+            {purposes.has('acompanhar') ? (
+              <fieldset className="grid gap-1">
+                <legend className="font-bold">Quando quer cadastrar a criança?</legend>
+                {([false, true] as const).map((depois) => (
+                  <label
+                    key={String(depois)}
+                    className="flex min-h-11 cursor-pointer items-center gap-3"
+                  >
+                    <input
+                      type="radio"
+                      name={`${ids}-quando`}
+                      checked={later === depois}
+                      disabled={busy}
+                      onChange={() => setLater(depois)}
+                    />
+                    {depois ? 'Mais tarde, quero começar por mim' : 'Agora'}
+                  </label>
+                ))}
+              </fieldset>
+            ) : null}
+          </Passo>
 
-        <Passo numero={3} titulo="Como você prefere usar" tituloId={`${ids}-uso`}>
-          <p className="m-0 text-muted-foreground text-xs">
-            Vale em todas as telas e nas aulas. Ligue só o que ajudar.
-          </p>
-          <PreferenciasDeUsoCampos
-            opcoes={PREFERENCIAS}
-            valores={prefs}
-            onChange={trocarPreferencia}
-            disabled={busy}
-            variante="caixas"
-          />
-        </Passo>
+          <Passo numero={3} titulo="Como você prefere usar" tituloId={`${ids}-uso`}>
+            <p className="m-0 text-muted-foreground text-xs">
+              Vale em todas as telas e nas aulas. Ligue só o que ajudar.
+            </p>
+            <PreferenciasDeUsoCampos
+              opcoes={PREFERENCIAS}
+              valores={prefs}
+              onChange={trocarPreferencia}
+              disabled={busy}
+              variante="caixas"
+            />
+          </Passo>
+        </div>
       </details>
 
       <div className="flex flex-col gap-3">

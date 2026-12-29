@@ -254,10 +254,14 @@ export class HostedPlayService {
       ...entitlements
         .filter((entry) => entitlementInStudioScope(entry, audience))
         .flatMap((entry) =>
-          entitlementInterval(entry, now).map((interval) => ({
-            interval,
-            source: entitlementSource(entry),
-          })),
+          entitlementInterval(entry, now).map((interval) => {
+            const source = entitlementSource(entry)
+            // MP-47 (29/12): a concessão do convite leva a origem dela, para achar o nome de
+            // quem convidou (`invite_gift_inviters`).
+            return source === 'invite'
+              ? { interval, source, inviteSourceId: entry.sourceId }
+              : { interval, source }
+          }),
         ),
       ...evidence
         .filter(evidenceInStudioScope)
@@ -300,6 +304,8 @@ export class HostedPlayService {
 export interface SourcedRightsInterval {
   readonly interval: RightsInterval
   readonly source: HostingRightsSource
+  /** Só no convite: o `source_id` da matrícula (`scholarship:<resgate>`). */
+  readonly inviteSourceId?: string
 }
 
 /**

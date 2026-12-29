@@ -20,6 +20,7 @@ const outputDir =
 const computador = { width: 1440, height: 1000 }
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   testMatch: 'multiplayer-online-dispositivos.spec.ts',
   outputDir,

@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 const port = Number(process.env.LESSON_LAYOUT_PORT ?? 5203)
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-lesson-layout',
   testMatch: ['lesson-layout.spec.ts', 'workspace-lifetime.spec.ts', 'edge-opening.spec.ts'],
   outputDir: './.cache/lesson-layout-results',

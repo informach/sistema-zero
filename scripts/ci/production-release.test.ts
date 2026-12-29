@@ -1179,3 +1179,30 @@ describe('MP-60: Multiplayer na lista fechada de produção, depois do Members',
     expect(fixture.order).not.toContain('POST-api-gateway')
   })
 })
+
+test('a primeira publicação da plataforma exige ids de produção e seleção explícita', () => {
+  const id = 'b17a9c56-af5d-47d6-b931-b68270c9fd16'
+  const qualified = productionApplicationIds({
+    ...env,
+    PRODUCTION_PLATFORM_ID: id,
+    MULTIPLAYER_SERVICE_ID: id,
+  })
+  expect(() => productionApplicationIds({ ...env, PRODUCTION_PLATFORM_ID: id })).toThrow(
+    'divergente',
+  )
+  const services = selectProductionServices(
+    'members,auth,institutions,ai,multiplayer,escola',
+    qualified,
+  )
+  expect(selectInitialProductionApplications(false, services, false, true)).toEqual([
+    'institutions',
+    'ai',
+    'multiplayer',
+    'escola',
+  ])
+  expect(selectInitialProductionApplications(false, services, false, false)).toEqual([])
+  expect(() => selectInitialProductionApplications(false, ['community'], false, true)).toThrow(
+    'sem serviço',
+  )
+  expect(() => selectProductionServices('palco-gravacao', qualified)).toThrow('desconhecido')
+})

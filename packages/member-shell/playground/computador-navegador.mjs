@@ -15,15 +15,18 @@ const TIPOS = {
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.webp': 'image/webp',
+  '.json': 'application/json',
 }
 
 export async function abrir(raiz = PASTA) {
   const servidor = createServer((q, r) => {
     const nome = normalize(new URL(q.url, 'http://x').pathname).replace(/^[\\/]+/, '')
-    // As figuras do Zappy vêm do Kids.
-    const arquivo = [raiz, resolve(aqui, '../../community-kids/public')]
-      .map((pasta) => join(pasta, nome || 'index.html'))
-      .find((a) => existsSync(a))
+    // As figuras vêm do Kids. As do Zappy animado são copiadas para lá só no build: aqui saem da origem.
+    const arquivo = [
+      join(raiz, nome || 'index.html'),
+      join(resolve(aqui, '../../community-kids/public'), nome),
+      join(resolve(aqui, '../../edisvg/assets'), nome.replace(/^edisvg[\\/]/, '')),
+    ].find((a) => existsSync(a) && statSync(a).isFile())
     if (!arquivo) return r.writeHead(404).end()
     r.writeHead(200, {
       'content-type': TIPOS[extname(arquivo)] ?? 'application/octet-stream',

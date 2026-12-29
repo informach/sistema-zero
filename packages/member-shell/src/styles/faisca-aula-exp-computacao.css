@@ -35,7 +35,6 @@
   transition:
     background 0.15s,
     transform 0.15s;
-  overflow-wrap: break-word;
 }
 .ix-clube button:disabled {
   cursor: default;

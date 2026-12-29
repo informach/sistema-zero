@@ -18,6 +18,8 @@ import { createStudioRuntimePolicy } from '../../members/src/domain/studio/runti
 import { loadStudioAuthoringPolicy } from '../../members/src/infrastructure/config/studio-authoring-policy'
 import { documentFixture } from '../../studio/src/state/fixtures/projectDocuments'
 
+let phase = 'configuration'
+
 /** Hosted internal transport + canonical services. Identity/reference ports below
  * are synthetic QA authority, not a Members HTTP login or learner database test.
  * Every compile, SDK lease and execution uses the deployed Worker and immutable
@@ -56,6 +58,7 @@ async function main() {
   assert.equal(selected.length, 1)
   const selection = selected[0]!.runtime
   assert.equal(selection.manifestSha256, descriptor.runtimeManifestSha256)
+  phase = 'deployment'
   const response = await fetch(
     new URL(studioPythonDeploymentRoute(selection.manifestSha256), runtimeUrl),
     { signal: AbortSignal.timeout(15000) },
@@ -67,6 +70,7 @@ async function main() {
   const baseline = JSON.parse(
     await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
   )
+  phase = 'history'
   let previousSdksVerified = 0
   for (const original of baseline.worker.deployments) {
     const hash = original.deployment.release.manifestSha256
@@ -90,6 +94,7 @@ async function main() {
     assert.equal(createHash('sha256').update(bytes).digest('hex'), frame.sha256)
     previousSdksVerified += 1
   }
+  phase = 'policy'
   const hosts = configuration.catalog.releases
     .filter((release) => release.manifest.programmingLanguage === 'python')
     .map((release) => ({
@@ -156,6 +161,7 @@ async function main() {
       },
     },
   ]
+  phase = 'fixture'
   const scope = `qa-hosted-objectives-${randomUUID()}`
   const model = documentFixture('python', 'pro')
   assert(model.programmingLanguage === 'python' && model.kind === 'pro')
@@ -194,6 +200,7 @@ async function main() {
       },
     })
     const started = performance.now()
+    phase = correct ? 'valid-project' : 'invalid-project'
     const result = await checker.grade({
       userId: scope,
       accountId: null,
@@ -213,6 +220,7 @@ async function main() {
       totalMs: Math.round(performance.now() - started),
     })
   }
+  phase = 'cleanup'
   assert(observedExecutions >= 2)
   assert.equal(cleanupFailures, 0)
   await mkdir('output/hosted-objectives', { recursive: true })
@@ -239,6 +247,7 @@ async function main() {
 try {
   await main()
 } catch {
+  console.error(`[hosted-stage:${phase}]`)
   // Never print provider bodies, bearer headers, snapshots or exception objects.
   console.error(
     'Prova hospedada não concluída. Nenhum dado de aluno foi utilizado; confira o estado remoto antes de repetir.',

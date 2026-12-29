@@ -54,6 +54,8 @@ const medir = async (pg, peca, faixa) => {
     for (const e of raiz.querySelectorAll('b,span,small,dt,dd,h3,p,output,li')) {
       const texto = e.innerText?.trim().slice(0, 30)
       if (!texto || e.closest('.sr-only, .kz-so-leitor')) continue
+      // O texto que fica só para o leitor de tela não aparece, e por isso não corta.
+      if (getComputedStyle(e).clipPath === 'inset(50%)') continue
       const r = e.getBoundingClientRect()
       if (e.scrollWidth - e.clientWidth > 2 && getComputedStyle(e).display !== 'inline')
         achados.add(`corta "${texto}"`)

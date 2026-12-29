@@ -41,6 +41,18 @@ async function conferirCapa(page) {
       [203, 1002, 171, 167],
     ])
   }
+  if (['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+    const artes = page.locator('.kz-arte-ferramenta')
+    const lado = tela < 640 ? 52 : ['construtor', 'inventor'].includes(faixa) ? 68 : 64
+    const tamanhos = await artes.evaluateAll((itens) =>
+      itens.map((arte) => {
+        const { width, height } = arte.getBoundingClientRect()
+        return [width, height]
+      }),
+    )
+    assert.ok(tamanhos.length > 0)
+    for (const tamanho of tamanhos) assert.deepEqual(tamanho, [lado, lado])
+  }
   if (faixa === 'construtor' && tela === 834) {
     const molda = page.locator('.kz-escolha-projeto').filter({ hasText: 'Molda' })
     assert.equal(Math.round((await molda.boundingBox()).height), 148)

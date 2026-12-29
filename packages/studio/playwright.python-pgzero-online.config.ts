@@ -15,6 +15,7 @@ const stackPort = process.env.MP_ONLINE_STACK_PORT ?? '5411'
 const bench = `http://127.0.0.1:${benchPort}`
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-pgzero-online.spec.ts',
   fullyParallel: false,

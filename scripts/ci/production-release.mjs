@@ -220,8 +220,13 @@ export function selectProductionServices(csv, ids) {
   return selected
 }
 
-/** A first deployment is deliberate and closed to the already provisioned recorder. */
-export function selectInitialProductionApplications(value, services, gameValue = false) {
+/** A first deployment is deliberate and closed to explicitly provisioned services. */
+export function selectInitialProductionApplications(
+  value,
+  services,
+  gameValue = false,
+  platform = false,
+) {
   const result = []
   for (const [choice, service] of [
     [value, 'live-recorder'],
@@ -232,6 +237,19 @@ export function selectInitialProductionApplications(value, services, gameValue =
       throw new Error('Inicialização explícita exige o serviço selecionado')
     result.push(service)
   }
+  if (platform === true || platform === 'true') {
+    const requested = services.filter((name) =>
+      ['institutions', 'ai', 'multiplayer', 'escola'].includes(name),
+    )
+    if (!requested.length) throw new Error('Inicialização da plataforma sem serviço novo')
+    result.push(...requested)
+  } else if (
+    platform !== undefined &&
+    platform !== false &&
+    platform !== '' &&
+    platform !== 'false'
+  )
+    throw new Error('Inicialização da plataforma inválida')
   return result
 }
 
@@ -243,6 +261,7 @@ export async function runProductionRelease(input, ports) {
     input.initializeRecorder,
     services,
     input.initializeArquipelago,
+    input.initializePlatform,
   )
   validateProductionRolloutPlan(input.plan)
   const deadline = ports.now() + 175 * 60 * 1000
@@ -309,7 +328,7 @@ export async function runProductionRelease(input, ports) {
   // Queue, build, healthcheck and retirement share this budget, as in staging.
   // Keep the whole-wave deadline authoritative even after a long backend barrier.
   const appDeadline = Math.min(deadline, ports.now() + PRODUCTION_APPLICATION_TIMEOUT_MS)
-  const commercialBackends = new Set(['catalog', 'payments', 'referrals'])
+  const commercialBackends = new Set(['catalog', 'payments', 'referrals', 'institutions', 'ai'])
   // MP-60: o serviço de salas lê o Members novo (quem hospeda, direitos, avisos) e a borda e os apps
   // novos falam com ele: sobe depois da barreira do Members e é retirado antes deles.
   const roomServices = new Set(['multiplayer'])
@@ -387,6 +406,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         process.env.INITIALIZE_RECORDER,
         selected,
         process.env.INITIALIZE_ARQUIPELAGO,
+        process.env.INITIALIZE_PLATFORM,
       )
       const plan = JSON.parse(readFileSync(planPath, 'utf8'))
       validateProductionRolloutPlan(plan)
@@ -435,6 +455,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           plan,
           initializeRecorder: process.env.INITIALIZE_RECORDER,
           initializeArquipelago: process.env.INITIALIZE_ARQUIPELAGO,
+          initializePlatform: process.env.INITIALIZE_PLATFORM,
         },
         {
           ids,
