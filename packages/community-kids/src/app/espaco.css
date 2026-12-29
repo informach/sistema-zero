@@ -2346,3 +2346,20 @@
     }
   }
 }
+/* Os controles ampliados conservam o tamanho de toque. O texto de Pronto
+   tem prioridade sobre o visto quando não há espaço ao lado de Desfazer. */
+@container kz-montar (width < 27rem) {
+  [data-sz-large-controls="true"] .kz-montar .kz-editor__fim > .kz-botao:last-child {
+    padding-inline: 0.35em;
+    gap: 0.25em;
+  }
+}
+@container kz-montar (width < 23rem) {
+  [data-band="faisca"][data-sz-large-controls="true"]
+    .kz-montar
+    .kz-editor__fim
+    > .kz-botao:last-child
+    > svg {
+    display: none;
+  }
+}
