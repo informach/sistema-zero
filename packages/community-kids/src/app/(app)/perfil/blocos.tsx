@@ -1,6 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { MeusBlocos } from '@/components/kids/espaco/ferramentas'
+import { NaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { GamificationMeView } from '@/lib/types'
 import { checkCreativeToolsAccessReadonly, getStudioUnlocksReadonly } from '@/server/members'
@@ -24,13 +25,14 @@ export async function BlocosDoPerfil({
   leitura: ReturnType<typeof lerBlocosDoPerfil>
 }) {
   const [estudio, blocos] = await leitura
-  if (
-    estudio?.status !== 200 ||
-    estudio.body?.access?.['estudio-completo'] !== true ||
-    blocos?.status !== 200 ||
-    !blocos.body?.blocks?.length
+  // A indisponibilidade temporária não significa que a criança perdeu os blocos.
+  const falha = (
+    <NaoAbriu titulo="Os blocos não abriram agora" frase="Seus blocos continuam guardados." />
   )
-    return null
+  if (!estudio || estudio.status >= 500) return falha
+  if (estudio.status !== 200 || estudio.body?.access?.['estudio-completo'] !== true) return null
+  if (!blocos || blocos.status >= 500) return falha
+  if (blocos.status !== 200 || !blocos.body?.blocks?.length) return null
   return (
     <MeusBlocos
       faixa={faixa}
