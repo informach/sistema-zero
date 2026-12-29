@@ -87,7 +87,7 @@ export default async function EstudioProPage({
     <StudioProClient
       viewerId={session?.id ?? null}
       projectId={id}
-      sonoraBand={tools.band}
+      sonoraBand={tools.band ?? undefined}
       taskId={taskId}
       // Num quadro por cima do jogo (lacunas, 01/11/2026): ao sair, avisa o jogo.
       incorporadoNoArquipelago={query?.embed === 'arquipelago'}

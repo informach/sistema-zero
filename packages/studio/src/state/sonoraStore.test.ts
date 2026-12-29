@@ -14,7 +14,7 @@ function som(n: number) {
     'hex',
   )
   wav[44] = n
-  return 'data:audio/wav;base64,' + wav.toString('base64')
+  return `data:audio/wav;base64,${wav.toString('base64')}`
 }
 for (const kind of ['classic', 'pro'] as const)
   test(`Sonora em ${kind} conserva o som e o nome ao atualizar e reabrir`, async () => {
@@ -38,6 +38,7 @@ for (const kind of ['classic', 'pro'] as const)
       }
       expect(store.getState().addAsset(input)).toBeNull()
       const first = store.getState().project?.assets?.[0]
+      if (!first) throw Error('Som ausente')
       expect(first?.kind).toBe('audio')
       expect(store.getState().addAsset({ ...input, dataUrl: 'invalido' })).toBeTruthy()
       expect(store.getState().addAsset({ ...input, name: 'outro', dataUrl: som(2) })).toBeNull()

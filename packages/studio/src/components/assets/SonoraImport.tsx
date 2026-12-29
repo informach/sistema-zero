@@ -37,6 +37,7 @@ export function SonoraItems({
     }
     show('')
   }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Atualizar relê a galeria editada em outra aba.
   useEffect(() => {
     if (!library) return
     const ctl = new AbortController()
@@ -137,7 +138,7 @@ export function SonoraItems({
         ) : null}
         <Button
           size="sm"
-          variant={filter === 'music' ? 'primary' : 'secondary'}
+          variant={filter === 'music' ? 'primary' : 'subtle'}
           aria-pressed={filter === 'music'}
           icone={Music}
           onClick={() => {
@@ -149,7 +150,7 @@ export function SonoraItems({
         </Button>
         <Button
           size="sm"
-          variant={filter === 'sound' ? 'primary' : 'secondary'}
+          variant={filter === 'sound' ? 'primary' : 'subtle'}
           aria-pressed={filter === 'sound'}
           onClick={() => {
             stop()

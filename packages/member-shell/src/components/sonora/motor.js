@@ -200,6 +200,7 @@ export function onda(p, unico = null) {
   }
   return out
 }
+/** @param {number[] | null} solo */
 export function wav(p, solo = null, paraJogo = false) {
   const tracks = onda(p, solo),
     // Só as faixas longas passam para 22,05 kHz, ainda em estéreo, para caber no limite do Estúdio.

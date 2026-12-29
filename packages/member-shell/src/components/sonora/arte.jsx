@@ -151,6 +151,7 @@ export function Arte({ n = 0 }) {
 export function Zappy({ playing = false }) {
   return (
     <div className={`bee ${playing ? 'dance' : ''}`} aria-hidden="true">
+      {/* biome-ignore lint/performance/noImgElement: WebP local compartilhado entre os hosts do editor. */}
       <img src={playing ? festa : happy} alt="" />
       <svg aria-hidden="true" viewBox="0 0 384 384" fill="none">
         <path d="M89 182C78 18 306 18 295 182" stroke="#19265f" strokeWidth="26" />
