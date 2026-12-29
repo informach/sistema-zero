@@ -16,6 +16,7 @@ const missoes = await inicio.evaluate(() =>
     arquivo,
     chave,
     rodada,
+    faixa: config.band,
     apps: config.apps,
   })),
 )
@@ -55,6 +56,31 @@ const medir = () => {
 
 const falhas = new Map()
 const anotar = (o, onde) => falhas.set(o, [...(falhas.get(o) ?? []), onde])
+// A mesa livre não aparece quando a missão abre um programa diretamente.
+// O ícone e a legenda precisam manter o eixo da coluna mesmo com nomes de larguras diferentes.
+for (const { arquivo, chave, rodada, faixa } of new Map(
+  missoes.map((m) => [m.faixa, m]),
+).values()) {
+  const p = await contexto.newPage()
+  await p.goto(`${base}?${new URLSearchParams({ m: arquivo, a: chave, r: rodada, livre: '1' })}`)
+  await p.waitForSelector('.kz-programas')
+  await p.evaluate(() => document.fonts.ready)
+  const fora = await p.locator('.kz-programas > li').evaluateAll((itens) => {
+    function centro(elemento) {
+      const r = elemento.getBoundingClientRect()
+      return r.left + r.width / 2
+    }
+    return itens
+      .filter((item) =>
+        [...item.querySelectorAll('.kz-ladrilho, b')].some(
+          (alvo) => Math.abs(centro(item) - centro(alvo)) > 1,
+        ),
+      )
+      .map((item) => item.textContent)
+  })
+  for (const nome of fora) anotar(`atalho desalinhado: ${nome}`, faixa)
+  await p.close()
+}
 let telas = 0
 await emLotes(missoes, 6, async ({ arquivo, chave, rodada, apps }) => {
   const p = await contexto.newPage()
