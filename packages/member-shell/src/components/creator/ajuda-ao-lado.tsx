@@ -27,7 +27,6 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { apiGet } from '../../lib/api'
-import { HelpTutorialView } from '../help-tutorial-view'
 import {
   AvisoDeFalha,
   Botao,
@@ -413,24 +412,38 @@ function PainelDaAjuda({
   )
 }
 
+/**
+ * O leitor traz o player de vídeo e o catálogo das aulas: vem com o assunto, e não com a ferramenta,
+ * que abriria mais devagar por uma ajuda fechada.
+ */
+const lerAssunto = async (slug: string) => {
+  const [tutorial, { HelpTutorialView: Leitor }] = await Promise.all([
+    apiGet<Tutorial>(`/api/ajuda/assuntos/${encodeURIComponent(slug)}`),
+    import('../help-tutorial-view'),
+  ])
+  return { tutorial, Leitor }
+}
+
 function UmAssunto({ slug, marca }: { slug: string; marca: string | null }) {
   const [tentativa, setTentativa] = useState(0)
-  const [tutorial, setTutorial] = useState<Tutorial | 'falhou' | null>(null)
+  const [assunto, setAssunto] = useState<Awaited<ReturnType<typeof lerAssunto>> | 'falhou' | null>(
+    null,
+  )
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só pede a leitura de novo.
   useEffect(() => {
     let vale = true
-    setTutorial(null)
-    apiGet<Tutorial>(`/api/ajuda/assuntos/${encodeURIComponent(slug)}`).then(
-      (lido) => vale && setTutorial(lido),
-      () => vale && setTutorial('falhou'),
+    setAssunto(null)
+    lerAssunto(slug).then(
+      (lido) => vale && setAssunto(lido),
+      () => vale && setAssunto('falhou'),
     )
     return () => {
       vale = false
     }
   }, [slug, tentativa])
 
-  if (tutorial === null) return <EsperaCurta>Buscando</EsperaCurta>
-  if (tutorial === 'falhou')
+  if (assunto === null) return <EsperaCurta>Buscando</EsperaCurta>
+  if (assunto === 'falhou')
     return (
       <>
         <AvisoDeFalha>Esta ajuda não veio agora.</AvisoDeFalha>
@@ -439,5 +452,5 @@ function UmAssunto({ slug, marca }: { slug: string; marca: string | null }) {
         </Botao>
       </>
     )
-  return <HelpTutorialView tutorial={tutorial} watermark={marca} headingLevel={3} />
+  return <assunto.Leitor tutorial={assunto.tutorial} watermark={marca} headingLevel={3} />
 }
