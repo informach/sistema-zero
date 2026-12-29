@@ -35,6 +35,7 @@ import {
   Play,
   Plus,
   Redo2,
+  RefreshCw,
   Repeat2,
   RotateCcw,
   Shuffle,
@@ -53,6 +54,7 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useFocusMode } from '../creator/focus-mode'
 import { Arte, Espaco, Foguete } from './arte'
+import { ContaSonora } from './conta'
 import { chaveSonora, lerGaleria } from './galeria'
 import {
   AudioSonora,
@@ -911,13 +913,21 @@ function Lateral({
     </aside>
   )
 }
-export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
+export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado }) {
   const root = useRef(null)
   const [audio] = useState(() => new AudioSonora())
   const chave = chaveSonora(perfil, b)
   const [db, guardar] = useState(() => inicial(b, chave, missao)),
     p = db.lista[0]
-  const [saved, salvo] = useState('guardado')
+  const [local, salvo] = useState('guardado')
+  const [estadoConta, situacao] = useState('guardando')
+  const saved = !conta || local === 'falhou' ? local : estadoConta
+  const [conflito, informarCopia] = useState(false)
+  const sincronizador = useRef(null)
+  const editando = useRef(false)
+  const falhaLocal = useRef(false)
+  const relerGaleria = useRef(null)
+  const exemplo = useRef(conta && !db.lida && !db.bloqueada ? p.id : null)
   const [modal, abrir] = useState(''),
     [msg, aviso] = useState(''),
     [volume, nivel] = useState(audio.volume)
@@ -959,24 +969,84 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
     abrir(nome)
   }
   // A galeria é imutável. Reabrir o projeto atual não exige serializar seu histórico.
-  const persistida = useRef(db.lida ? db : null)
+  const persistida = useRef(db.lida || conta ? db : null)
+  useLayoutEffect(() => {
+    editando.current = !galeria
+    if (galeria) relerGaleria.current?.()
+  }, [galeria])
+  useLayoutEffect(() => {
+    if (!conta || !livre || persistida.current?.bloqueada) return
+    function receber(base, duplicada) {
+      if (falhaLocal.current) return
+      if (duplicada) informarCopia(true)
+      const id = atual.current.id
+      const mudouId = duplicada?.original === id
+      // Não trocar a música aberta por uma atualização de outra aba ou de outro projeto.
+      if (editando.current && !mudouId) return
+      const primeiro =
+        base.lista.find((x) => x.id === (mudouId ? duplicada.nova : id)) ?? base.lista[0]
+      const nova = { ...base, lista: [primeiro, ...base.lista.filter((m) => m.id !== primeiro.id)] }
+      persistida.current = nova
+      atual.current = primeiro
+      guardar(nova)
+    }
+    const sync = new ContaSonora(b, conta, receber, situacao, () =>
+      editando.current ? atual.current.id : undefined,
+    )
+    sincronizador.current = sync
+    const atualizar = () => {
+      void sync.atualizar()
+    }
+    const reler = () => {
+      if (!editando.current) {
+        try {
+          const dados = sync.ler()
+          if (dados) receber(dados)
+        } catch {
+          situacao('aqui')
+        }
+      }
+      atualizar()
+    }
+    relerGaleria.current = reler
+    window.addEventListener('online', atualizar)
+    window.addEventListener('focus', reler)
+    const intervalo = setInterval(() => {
+      if (!document.hidden && !editando.current) reler()
+    }, 60000)
+    atualizar()
+    return () => {
+      clearInterval(intervalo)
+      window.removeEventListener('online', atualizar)
+      window.removeEventListener('focus', reler)
+      relerGaleria.current = null
+      sincronizador.current = null
+      sync.fechar()
+    }
+  }, [b, conta, livre])
   const gravar = useCallback(
     (base) => {
       if (missao || base.bloqueada) return false
       if (persistida.current === base) return true
       try {
         const { lista, versoes } = base
-        localStorage.setItem(chave, JSON.stringify({ lista, versoes }))
+        if (conta) {
+          if (!sincronizador.current) return false
+          sincronizador.current.guardar(base, persistida.current)
+          exemplo.current = null
+        } else localStorage.setItem(chave, JSON.stringify({ lista, versoes }))
         persistida.current = base
         return true
       } catch {
         return false
       }
     },
-    [chave, missao],
+    [chave, missao, conta],
   )
   useLayoutEffect(() => {
-    if (!missao) salvo(gravar(db) ? 'guardado' : 'falhou')
+    if (missao) return
+    falhaLocal.current = !gravar(db)
+    salvo(falhaLocal.current ? 'falhou' : 'guardado')
   }, [db, gravar, missao])
   useLayoutEffect(() => {
     const el = root.current
@@ -1018,7 +1088,7 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
     if (!from.length) return
     play.parar()
     to.push(atual.current)
-    projetar(from.pop())
+    projetar({ ...from.pop(), id: atual.current.id })
   }
   function abrirProjeto(base) {
     play.parar()
@@ -1037,7 +1107,7 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
   }
   function novo() {
     const obj = criar(b, nova.trim() || `Minha música ${db.lista.length + 1}`)
-    abrirProjeto({ ...db, lista: [obj, ...db.lista] })
+    abrirProjeto({ ...db, lista: [obj, ...db.lista.filter((m) => m.id !== exemplo.current)] })
     setNova('')
   }
   function entrar(obj) {
@@ -1141,7 +1211,7 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
       return
     }
     guardar(proxima)
-    notify('Versão guardada neste navegador.')
+    notify(conta ? 'Versão adicionada à música.' : 'Versão guardada neste navegador.')
   }
   useEffect(() => {
     const tecla = (e) => {
@@ -1211,7 +1281,12 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
       />
     </>
   )
-  const status = <Guardado estado={saved} naBarra />
+  const status =
+    exemplo.current === p.id && saved !== 'falhou' ? (
+      <span>Exemplo · Edite para guardar</span>
+    ) : (
+      <Guardado estado={saved} naBarra />
+    )
   function sair() {
     play.parar()
     abrir('')
@@ -1238,7 +1313,27 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
               Nova música
             </Botao>
           </div>
-          <p>{tituloFaixa} · Projetos deste navegador</p>
+          <div className="between">
+            <p>
+              {tituloFaixa} · {conta ? 'Minhas músicas' : 'Projetos deste navegador'}
+            </p>
+            {conta && (
+              <div className="between">
+                {status}
+                <Btn
+                  icone={RefreshCw}
+                  rotulo="Sincronizar músicas"
+                  title="Sincronizar músicas"
+                  onClick={() => sincronizador.current?.atualizar()}
+                />
+              </div>
+            )}
+          </div>
+          {conflito && (
+            <p role="status">
+              A música mudou em outro lugar. Guardamos as duas versões como músicas separadas.
+            </p>
+          )}
           <div className="records">
             {db.lista.map((o) => (
               <article key={o.id} className="card">
@@ -1419,7 +1514,8 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
               {galeria ? (
                 <p>
                   Abra uma criação ou escolha Nova música para começar do zero. Cada faixa tem sua
-                  própria galeria neste navegador.
+                  própria galeria. Quando aparecer “Guardado”, você pode continuar em outro
+                  dispositivo com o mesmo perfil.
                 </p>
               ) : (
                 <>
@@ -1464,7 +1560,13 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
               <p>
                 {saved === 'falhou'
                   ? 'Seu navegador não conseguiu guardar a música. Baixe o áudio antes de sair.'
-                  : 'Sua criação está guardada neste navegador. No Estúdio, abra Materiais → Sons → Trazer do Sonora.'}
+                  : exemplo.current === p.id
+                    ? 'Edite o exemplo para guardar sua música.'
+                    : !conta || saved === 'aqui'
+                      ? 'Sua criação está neste navegador. Volte à galeria para sincronizar.'
+                      : saved === 'guardando'
+                        ? 'Guardando na sua conta. Você pode acompanhar o envio na galeria.'
+                        : 'Sua criação está guardada na sua conta. No Estúdio, abra Materiais → Sons → Trazer do Sonora.'}
               </p>
               <Botao papel="terminar" icone={FolderOpen} onClick={sair}>
                 Minhas músicas

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada pista ao papel dela na gravação de hoje.",
+                "prompt": "Ligue cada pista ao papel que ela tinha antes de o cabo emprestado chegar.",
                 "hints": [
                   "O que impede o som de chegar ao gravador?",
                   "Com o cabo emprestado, ainda falta alguma coisa para gravar?"
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 3,
-                  "depois": "Por que o empréstimo muda a prioridade?",
+                  "depois": "Se o clube conseguir um cabo emprestado, por que a compra pode esperar?",
                   "titulo": "Estúdio de som",
                   "consulta": "A gravação é hoje. O único cabo quebrou. O clube já tem microfone. Um anúncio de luzes diz “últimos minutos”.",
                   "painel": {
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o caixa de abril.",
+                "prompt": "Selecione as entradas e saídas de abril para descobrir o saldo final.",
                 "hints": [
                   "O valor inicial já está no painel. Confira em que mês cada lançamento acontece.",
                   "Compare o que já existia no primeiro dia com o que entrou menos o que saiu."

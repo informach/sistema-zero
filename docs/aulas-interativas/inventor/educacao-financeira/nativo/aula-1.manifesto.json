@@ -39,7 +39,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Marque os gastos de uma tiragem sem extras. A reserva precisa ficar no caixa.",
+                "prompt": "Marque papel, tinta e uma encadernação. Deixe a reserva no caixa e não inclua extras.",
                 "hints": [
                   "Olhe a lista do que o clube precisa. Depois veja quanto sobra.",
                   "Troque só a encadernação e compare as duas sobras."
@@ -89,7 +89,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o saldo de hoje do clube.",
+                "prompt": "Selecione só os movimentos que mudaram o saldo do clube hoje.",
                 "hints": [
                   "Pergunte de cada linha: já aconteceu hoje? O dinheiro é mesmo do clube?",
                   "Parta do saldo de hoje. O que muda amanhã? O limite é dinheiro do clube?"

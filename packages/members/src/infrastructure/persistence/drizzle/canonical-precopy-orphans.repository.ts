@@ -212,6 +212,8 @@ function orphanPrecopy() {
       where o.object_key = p.target_storage_key)
     and not exists(select 1 from members.learning_studio_sealed_objects o
       where o.object_key = p.target_storage_key)
+    and not exists(select 1 from members.learning_sonora_objects o
+      where o.object_key = p.target_storage_key)
     and not exists(select 1 from members.learning_molda_objects o
       where o.object_key = p.target_storage_key)
     and not exists(select 1 from members.canonical_creation_retirement_receipts r

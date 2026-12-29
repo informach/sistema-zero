@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Divida a prestação: juros, parte que abate e dívida que sobra.",
+                "prompt": "Separe os juros e a parte que reduz a dívida. Indique quanto ainda falta pagar. Uma peça sobra.",
                 "hints": [
                   "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
                   "A prestação tem duas funções. Some suas duas partes."
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue o orçamento novo, o preço novo e o que falta.",
+                "prompt": "Compare o novo orçamento com o novo preço e indique quanto falta. Uma peça sobra.",
                 "hints": [
                   "Calcule cada aumento sobre os R$ 200 de antes. Depois compare os dois.",
                   "Compare o que a verba consegue comprar antes e depois."

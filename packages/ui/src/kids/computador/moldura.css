@@ -1594,13 +1594,17 @@
       width: 11.5rem;
     }
   }
-  @container kz-pc (width < 34rem) {
-    /* No celular, o título comprido continua inteiro, em duas linhas. */
+  /* Duas janelas no tablet podem ter menos espaço que uma janela no celular. */
+  @container kz-janela (width < 34rem) {
     .kz-programa__nome {
+      min-width: 0;
       overflow: visible;
+      overflow-wrap: anywhere;
       line-height: 1.4;
       white-space: normal;
     }
+  }
+  @container kz-pc (width < 34rem) {
     .kz-computador__moldura {
       padding: min(var(--pc-borda), 8px);
       border-radius: min(var(--pc-canto), 20px);

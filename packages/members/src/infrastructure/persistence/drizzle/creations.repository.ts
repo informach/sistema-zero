@@ -628,7 +628,9 @@ class CreationSqlStore implements CreationsRepository {
     return (
       this.selection.kind === 'canonical' &&
       !this.lessonOrigin() &&
-      (tool === 'molda' || (tool === 'pinta' && itemId !== PALETTE_LIBRARY_ITEM_ID))
+      (tool === 'molda' ||
+        tool === 'sonora' ||
+        (tool === 'pinta' && itemId !== PALETTE_LIBRARY_ITEM_ID))
     )
   }
   private numberedContext() {
@@ -655,7 +657,7 @@ class CreationSqlStore implements CreationsRepository {
     )
   }
   getNumberedIntent(input: {
-    tool: 'pinta' | 'molda'
+    tool: 'pinta' | 'molda' | 'sonora'
     itemId: string
     operationId: string
   }): Promise<NumberedCreationIntentView> {
@@ -1745,7 +1747,7 @@ class CreationSqlStore implements CreationsRepository {
           !paletteTicket
         ) {
           const tool = input.tool
-          if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda')
+          if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda' && tool !== 'sonora')
             throw new LearningConflictError()
           await trackCanonicalNumberedReservation(
             tx,
@@ -2252,7 +2254,7 @@ class CreationSqlStore implements CreationsRepository {
             : lessonSeal.storageRef
       if (this.selection.kind === 'canonical' && !lessonOrigin) {
         const tool = input.tool
-        if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda')
+        if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda' && tool !== 'sonora')
           throw new LearningConflictError()
         const locator = {
           userId: input.userId,
@@ -2439,7 +2441,7 @@ class CreationSqlStore implements CreationsRepository {
       }
       if (this.selection.kind === 'canonical') {
         const tool = input.tool
-        if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda')
+        if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda' && tool !== 'sonora')
           throw new LearningConflictError()
         await retireCanonicalCreationReferences(
           tx,
@@ -2708,7 +2710,7 @@ class CreationSqlStore implements CreationsRepository {
         }
       }
       if (this.selection.kind === 'canonical') {
-        if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda')
+        if (tool !== 'pinta' && tool !== 'studio' && tool !== 'molda' && tool !== 'sonora')
           throw new LearningConflictError()
         await retireCanonicalCreationReferences(
           tx,

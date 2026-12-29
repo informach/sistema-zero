@@ -6,7 +6,7 @@ const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const positive = z.number().int().positive().max(2_147_483_647)
 const bytes = positive.max(40 * 1024 * 1024)
 const itemId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/)
-const tool = z.enum(['pinta', 'molda'])
+const tool = z.enum(['pinta', 'molda', 'sonora'])
 const partHash = z.strictObject({ hash, gzipSha256: hash })
 const unique = (parts: readonly { hash: string }[]) =>
   new Set(parts.map((p) => p.hash)).size === parts.length

@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-10-coordenadas",
-  "title": "Pontos e movimentos no plano",
+  "title": "Caminhos e distâncias na malha",
   "blocks": [
     {
       "key": "video-10-ideia",
@@ -50,7 +50,7 @@
                   "plano": ["Andar até B", "Os dois lados", "A reta AB"],
                   "tema": "#0b7a54",
                   "previsao": {
-                    "pergunta": "A reta AB é menor que 12 + 16?",
+                    "pergunta": "São 12 para o lado e 16 para cima. O caminho reto de A a B é menor que 28?",
                     "opcoes": ["Menor", "Igual", "Maior"]
                   },
                   "porque": {

@@ -76,6 +76,8 @@ export const CREATION_ACCESS_REF: Readonly<Record<ProductCreationTool, string>> 
   studio: 'estudio-completo',
   pinta: 'pinta',
   molda: 'molda',
+  // O Sonora compartilha a licença do Estúdio, mas tem índice e objetos próprios.
+  sonora: 'estudio-completo',
 }
 
 /** Nome da ferramenta nos recados (403 de posse). */
@@ -83,6 +85,7 @@ export const CREATION_TOOL_NAMES: Readonly<Record<ProductCreationTool, string>> 
   studio: 'Estúdio Completo',
   pinta: 'Pinta',
   molda: 'Molda',
+  sonora: 'Sonora',
 }
 
 /**

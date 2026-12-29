@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-31-calendario",
-  "title": "Semanas, meses e intervalos de tempo",
+  "title": "Quanto tempo passa da hora marcada?",
   "blocks": [
     {
       "key": "video-31-ideia",
@@ -57,10 +57,10 @@
                     "opcoes": ["Mais de 1 hora", "Menos"]
                   },
                   "porque": {
-                    "pergunta": "Por que 120?",
+                    "pergunta": "Por que passam 120 minutos das 9h?",
                     "itens": [
                       "Dos 150 minutos, 30 ficam antes das 9h: 150 − 30.",
-                      "Porque o ensaio acaba às 11h.",
+                      "Porque o ensaio começa às 9h e dura 2 horas.",
                       "Porque 150 − 60 = 90."
                     ]
                   }
@@ -99,7 +99,7 @@
                     "certo": 0,
                     "falas": [
                       "Isso! 30 minutos até as 9h. Depois das 9h: 150 − 30 = 120 minutos.",
-                      "11h é a hora do fim. A pergunta é quantos minutos passam das 9h.",
+                      "O ensaio começa às 8h30. Que parte dos 150 minutos já passou às 9h?",
                       "Antes das 9h faltam 30, não 60."
                     ]
                   }
