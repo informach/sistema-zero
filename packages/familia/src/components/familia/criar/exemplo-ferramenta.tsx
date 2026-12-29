@@ -8,10 +8,10 @@ const exemplos: Record<FerramentaDeCriar, readonly [arquivo: string, descricao: 
   pinta: ['bd70473837c5ad76', 'Um cenário de praia com sol e estrela feito com formas simples.'],
   molda: ['8e9b839d809e653f', 'Uma casa em três dimensões montada peça por peça.'],
   estudio: ['6853576ed4a4d4f8', 'Blocos que movimentam um gato na praia para coletar estrelas.'],
-  sonora: ['8ad40e0277142819', 'Uma melodia no sintetizador, com uma nota em cada passo.'],
+  sonora: ['ed0895aab330b72b', 'Uma melodia no sintetizador, com uma nota em cada passo.'],
   'meu-computador': [
-    '483041b831279516',
-    'A mesa do computador com os programas para abrir e um deles em uso.',
+    '97e8db2037f5e405',
+    'O programa Arquivos aberto, com os documentos deste computador.',
   ],
 }
 export function ExemploFerramenta({ tipo }: { tipo: FerramentaDeCriar }) {
