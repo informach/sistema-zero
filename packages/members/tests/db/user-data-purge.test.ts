@@ -252,10 +252,10 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     expect(left.map((row) => row.source_id)).toEqual([deOutraPessoa])
     // A família que recebeu o presente pede a exclusão: o nome guardado com ela também sai.
     await purge(outraFamilia)
-    const [{ count }] = await conn.sql<{ count: number }[]>`
+    const [remaining] = await conn.sql<{ count: number }[]>`
       select count(*)::int as count from members.invite_gift_inviters
       where source_id = ${deOutraPessoa}`
-    expect(count).toBe(0)
+    expect(remaining?.count).toBe(0)
   })
 
   test('espera reservas em voo no mesmo lock antes de instalar a cerca e apagar o índice', async () => {
