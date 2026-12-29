@@ -1126,7 +1126,7 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   padding: 0;
 }
 
-/* O cartão Pratique identifica o computador. "Faça você" e "Atividade
+/* O cartão já identifica a prática. O título original e "Atividade
    obrigatória" ficam para o leitor de tela. */
 .kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-missao-na-aula) {
   max-width: 69rem;

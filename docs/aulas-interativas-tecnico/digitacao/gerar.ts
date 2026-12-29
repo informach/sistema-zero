@@ -75,7 +75,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
   const blocks = [
     {
       key: 'video-1',
-      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Pratique. ${p.dica} Demonstre “${modelo}” no teclado e mostre como concluir a rodada e conferir.`,
+      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Demonstre “${modelo}” no teclado e mostre como concluir a rodada e conferir.`,
     },
     {
       key: 'orientacao',

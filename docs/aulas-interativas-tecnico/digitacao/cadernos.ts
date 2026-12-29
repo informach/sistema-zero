@@ -110,7 +110,7 @@ try {
         })
       }
       const dicas = [
-        'No bloco Pratique, ative Dicas para ver a próxima tecla.',
+        'No bloco Faça você, ative Dicas para ver a próxima tecla.',
         'Pause para rever a dica. Se errar, tente outra vez no seu ritmo.',
         'Quando terminar, toque em Concluir rodada e depois em Conferir.',
       ]

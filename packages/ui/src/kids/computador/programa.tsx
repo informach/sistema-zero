@@ -450,7 +450,7 @@ export function ValorDoPc({
   )
 }
 
-// A atividade de aula usa a barra do próprio bloco Pratique, sem abrir um diálogo.
+// A atividade de aula usa a barra do próprio bloco Faça você, sem abrir um diálogo.
 export function PraticaNaAula({
   programa,
   className,

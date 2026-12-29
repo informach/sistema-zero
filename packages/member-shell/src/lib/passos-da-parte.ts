@@ -38,6 +38,8 @@ interface Bloco {
   blockRevision?: string
 }
 
+export const FACA_VOCE = { icone: Hand, cor: 'verde', nome: 'Faça você' } as const
+
 const ENVIAR: Rosto = { icone: Send, cor: 'azul', nome: 'Envie' }
 
 /** O desenho, a cor e a palavra do bloco na tela: a criança acha embaixo o que viu em cima. */
@@ -58,7 +60,7 @@ const ROSTOS: Partial<Record<SectionPendingKind, Rosto>> = {
 
 function rostoDe(passo: SectionStep, bloco: Bloco | undefined): Rosto | undefined {
   const { activity } = (bloco?.content ?? {}) as { activity?: { type?: string } }
-  if (activity?.type === 'faisca-game') return { icone: Hand, cor: 'verde', nome: 'Faça você' }
+  if (activity?.type === 'faisca-game') return FACA_VOCE
   if (bloco?.kind === 'ebook') return { icone: BookOpenText, cor: 'azul', nome: 'Leia o livro' }
   return ROSTOS[passo.kind]
 }

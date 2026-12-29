@@ -19,7 +19,7 @@ import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
 import { Botao, BotaoComFigura } from './kids'
 import { OficinaDePratica } from './oficinas-de-pratica'
-import { BlocoPratique } from './simulador/na-aula'
+import { BlocoFacaVoce } from './simulador/na-aula'
 import { praticaDireta } from './simulador/programas'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
@@ -408,9 +408,9 @@ export function FaiscaGameMomentos({
   )
   const config = momento.interaction.config
   return config.mechanic === 'simulador' ? (
-    <BlocoPratique programa={praticaDireta(config)} faixa={config.band} concluiu={ultimo && passou}>
+    <BlocoFacaVoce programa={praticaDireta(config)} faixa={config.band} concluiu={ultimo && passou}>
       {conteudo}
-    </BlocoPratique>
+    </BlocoFacaVoce>
   ) : (
     conteudo
   )

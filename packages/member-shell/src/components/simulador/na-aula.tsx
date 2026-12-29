@@ -2,7 +2,6 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
-import { Keyboard, Lightbulb, Monitor } from 'lucide-react'
 import {
   type ComponentProps,
   createContext,
@@ -15,13 +14,14 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
+import { FACA_VOCE } from '../../lib/passos-da-parte'
 import { AcoesDaAtividade } from '../atividade/acoes'
 import { Balao, RotuloDaAtividade, usePecasDoKids } from '../kids'
 
 // Fora do bloco a prática é independente. Na aula a mesa tem dois tamanhos.
 export const DentroDoBloco = createContext<boolean | null>(null)
 
-export function BlocoPratique({
+export function BlocoFacaVoce({
   programa,
   faixa,
   concluiu,
@@ -34,7 +34,7 @@ export function BlocoPratique({
 }) {
   const kids = usePecasDoKids()
   const nome = programa ?? 'Meu Computador'
-  const Icone = programa === 'Digitação' ? Keyboard : programa ? Lightbulb : Monitor
+  const { icone: Icone, cor, nome: rotulo } = FACA_VOCE
   const [cheia, ampliar] = useState(false)
   useEffect(() => {
     if (concluiu) ampliar(false)
@@ -74,8 +74,8 @@ export function BlocoPratique({
       <header ref={barra}>
         <div>
           {kids ? (
-            <RotuloDaAtividade icone={Icone} cor="roxo">
-              Pratique
+            <RotuloDaAtividade icone={Icone} cor={cor}>
+              {rotulo}
             </RotuloDaAtividade>
           ) : (
             <Icone aria-hidden />
@@ -142,9 +142,9 @@ export function MissaoNaAula({
   )
   // O ensaio avulso também usa o bloco, sem a linha de momentos do curso.
   return cheia === null ? (
-    <BlocoPratique faixa={faixa} programa={programa}>
+    <BlocoFacaVoce faixa={faixa} programa={programa}>
       {missao}
-    </BlocoPratique>
+    </BlocoFacaVoce>
   ) : (
     missao
   )
