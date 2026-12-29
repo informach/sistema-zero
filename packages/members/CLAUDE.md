@@ -159,6 +159,9 @@ nome novo espera a criança.
   .../removed`, `POST .../:markId/resolve`; responsável `GET
   /members/parents/children/:profileId/molda-models`, `POST .../:gameId/restore`, `PUT|DELETE
   .../:gameId/name`.
+- **Sonora (migration 0355, 29/12/2026):** igual ao Molda (`new DrizzleStudioGameMarksRepository(db, clock, 'sonora')`), só do lado
+  da criança: `GET /members/sonora-song-marks`, `POST .../removed`, `POST .../:markId/resolve`. O responsável ainda não vê as
+  músicas na página da criança. Guardar música pede a licença do Estúdio (`sonora` usa a régua de `studio`).
 - **Pensa:** as ideias moram em `pensa_boards`, fora das criações. `DrizzlePensaIdeasGuardianReader`
   (`pensa-ideas-guardian.reader.ts`, implementa `GuardianPensaIdeasReader`) lê os quadros vivos do
   perfil na GERAÇÃO ATUAL (`subject_generation` = `creation_subject_generations.auth_created_at`

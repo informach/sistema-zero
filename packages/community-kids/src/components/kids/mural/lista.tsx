@@ -98,7 +98,7 @@ export function JogosParaJogar({ estado }: { estado: EstadoDoEspaco }) {
 
 function Filtros({ feed }: { feed: EstadoDoEspaco['feed'] }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="kz-ordem-mural flex flex-wrap items-center justify-between gap-3">
       <Filtro
         rotulo="Ordem dos jogos"
         opcoes={muralSortsFor(feed.turma).map(({ value, label }) => ({ id: value, nome: label }))}

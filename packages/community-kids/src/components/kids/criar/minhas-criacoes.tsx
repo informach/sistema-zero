@@ -1,6 +1,5 @@
 'use client'
 
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import {
   Botao,
   Filtro,
@@ -20,23 +19,24 @@ import { ArrowRight, ChevronDown, Cloud, Download, Image, Layers, Pencil } from 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import type { FerramentaComCriacoes } from '@/lib/ferramentas-do-criar'
 import type { AcervoItem } from '@/lib/home-data-read'
 import { tamanhoLegivel } from '@/lib/tamanho-legivel'
 import { useFaixa } from '../moldura/faixa'
 import { NaoAbriu } from '../moldura/nao-abriu'
 import { CartaoDaCriacao, FotoDaCriacao, ferramentaDe } from './cartao-da-criacao'
-import { abreAqui, FERRAMENTA, ORDEM } from './ferramentas'
+import { abreAqui, COM_CRIACOES, FERRAMENTA } from './ferramentas'
 
-export type FiltroDeFerramenta = 'todas' | CreativeToolId
+export type FiltroDeFerramenta = 'todas' | FerramentaComCriacoes
 
-/** Todas, Estúdio, Pinta, Molda, Pensa: só as ferramentas que têm alguma criação. */
+/** Todas, Estúdio, Pinta, Molda, Pensa, Sonora: só as ferramentas que têm alguma criação. */
 export function FiltroPorFerramenta({
   presentes,
   aberta,
   onAbrir,
   todas = 'Todas',
 }: {
-  presentes: readonly CreativeToolId[]
+  presentes: readonly FerramentaComCriacoes[]
   aberta: FiltroDeFerramenta
   onAbrir: (id: FiltroDeFerramenta) => void
   todas?: string
@@ -48,7 +48,7 @@ export function FiltroPorFerramenta({
       onAbrir={onAbrir}
       opcoes={[
         { id: 'todas', nome: todas },
-        ...ORDEM.filter((id) => presentes.includes(id)).map((id) => ({
+        ...COM_CRIACOES.filter((id) => presentes.includes(id)).map((id) => ({
           id,
           nome: FERRAMENTA[id].nome,
         })),
@@ -242,7 +242,7 @@ const VAZIO: Partial<Record<string, readonly [string, string?]>> = {
 VAZIO.inventor = VAZIO.construtor
 
 /**
- * Minhas criações, em Criar: da mais nova para a mais antiga, as quatro ferramentas juntas. A Faísca
+ * Minhas criações, em Criar: da mais nova para a mais antiga, todas as ferramentas juntas. A Faísca
  * e o Explorador veem cartões; o Construtor e o Inventor, a lista com a situação de cada uma; o
  * Arquiteto, a grade com filtro. Do Visionário em diante é uma parte por ferramenta (`PorFerramenta`).
  */
@@ -268,7 +268,7 @@ export function MinhasCriacoes({
   const todas = criacoes ?? []
   const falhou = !todas.length && (criacoes === null || !completo)
   const vistas = filtro === 'todas' ? todas : todas.filter((item) => item.tool === filtro)
-  const presentes = ORDEM.filter((id) => todas.some((item) => item.tool === id))
+  const presentes = COM_CRIACOES.filter((id) => todas.some((item) => item.tool === id))
   const comFiltro = !crianca && presentes.length > 1
   const [nomeDoVazio, fraseDoVazio] = VAZIO[faixa ?? 'arquiteto'] ?? VAZIO.arquiteto!
 

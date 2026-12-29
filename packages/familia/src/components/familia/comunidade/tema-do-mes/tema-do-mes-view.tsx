@@ -22,7 +22,7 @@ import {
 } from '@/lib/tema-do-mes'
 
 const CONVITE =
-  'Participar não é obrigatório: é um convite para quem quiser criar com um ponto de partida.'
+  'Use o tema para inventar um jogo ou explore as soluções de outras pessoas. Participar é opcional.'
 
 /** O cartão de um jogo da prateleira: a capa (ou o ladrilho), o título e "autor · jogadas". */
 function JogoDaPrateleira({ jogo }: { jogo: JogoDoTema }) {
@@ -180,7 +180,7 @@ function ComoParticipar({ dados }: { dados: TemaDados }) {
             prefetch={false}
             className="sz-btn min-h-11"
           >
-            Ver o pacote da família
+            Conhecer a assinatura
           </Link>
         </div>
       ) : (

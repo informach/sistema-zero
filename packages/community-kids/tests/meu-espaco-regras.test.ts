@@ -3,15 +3,11 @@ import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band
 import { badgeColor } from '../src/components/kids/badges'
 import { fraseDoPeriodo, periodoDeFerias } from '../src/components/kids/espaco/dias'
 import { problemaDoApelido } from '../src/components/kids/espaco/mudar-nome'
-import {
-  fraseDoAcervo,
-  lerAcervoDoExplorador,
-  type RotaDoAcervo,
-  somarAoAcervo,
-} from '../src/lib/acervo-explorador'
+import { fraseDoAcervo, lerAcervoDoExplorador, somarAoAcervo } from '../src/lib/acervo-explorador'
 import { assuntosDaAjuda, tutoriaisDoInicio } from '../src/lib/ajuda'
 import { completedTracks } from '../src/lib/band-tracks'
 import { andamentoDa, CONQUISTAS, faltaPoucoPara, lerConquistas } from '../src/lib/conquistas'
+import type { RotaDoIndice } from '../src/lib/ferramentas-do-criar'
 import { minhasFaixas } from '../src/lib/minhas-faixas'
 
 const criacao = (itemId: string, itemUpdatedAt: string, extra = {}) => ({
@@ -20,7 +16,7 @@ const criacao = (itemId: string, itemUpdatedAt: string, extra = {}) => ({
   itemUpdatedAt,
   ...extra,
 })
-const ler = (paginas: Partial<Record<RotaDoAcervo, unknown>>, abertas: string[]) =>
+const ler = (paginas: Partial<Record<RotaDoIndice, unknown>>, abertas: string[]) =>
   lerAcervoDoExplorador({
     indice: async (rota) => ({ status: paginas[rota] ? 200 : 503, body: paginas[rota] ?? null }),
     ideias: async () => ({ items: [], complete: true }),
@@ -39,13 +35,14 @@ describe('as criações da pessoa', () => {
           ],
         },
         molda: { items: [criacao('modelo', '2026-12-15T00:00:00Z')] },
+        sonora: { items: [criacao('canção', '2026-12-01T00:00:00Z')] },
       },
-      ['estudio-completo', 'pinta'],
+      ['estudio-completo', 'pinta', 'sonora'],
     )
-    expect(acervo.itens.map((item) => item.titulo)).toEqual(['desenho', 'modelo', 'jogo'])
+    expect(acervo.itens.map((item) => item.titulo)).toEqual(['desenho', 'modelo', 'jogo', 'canção'])
     expect(acervo.cursores).toEqual({ studio: 'mais' })
     expect(acervo.falhou).toBe(false)
-    expect(fraseDoAcervo(acervo)).toBe('Mais de 3 guardadas')
+    expect(fraseDoAcervo(acervo)).toBe('Mais de 4 guardadas')
     // A Molda não abre para esta criança: o cartão aparece sem levar a nada.
     expect(acervo.itens[1]?.href).toBeNull()
     expect(acervo.itens[0]?.href).toContain('desenho=desenho')

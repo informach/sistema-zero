@@ -72,7 +72,7 @@ export function PorOndeSeguir({
               <h3 className="sz-h3">{titulo}</h3>
               <p className="flex-1 text-[0.85rem] text-muted-foreground">
                 {comunidadeFechada && titulo === 'Comunidade' ? (
-                  'Veja como funciona o espaço de troca de experiências entre famílias.'
+                  'Conheça as conversas da assinatura sobre rotina, uso de telas e criação em família.'
                 ) : canal && titulo === 'Comunidade' ? (
                   <>
                     Veja como outras famílias lidam com desafios do dia a dia.{' '}
@@ -86,7 +86,7 @@ export function PorOndeSeguir({
                 )}
               </p>
               <span className="font-extrabold text-(--parte) text-[0.85rem]">
-                {comunidadeFechada && titulo === 'Comunidade' ? 'Conferir acesso' : acao}
+                {comunidadeFechada && titulo === 'Comunidade' ? 'Conhecer a Comunidade' : acao}
               </span>
             </Link>
           </li>

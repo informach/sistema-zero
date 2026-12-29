@@ -17,7 +17,6 @@ import { Orientacao } from './orientacao'
 const PRIMEIRA = 'Aqui você cria do seu jeito. Escolha uma e faça a primeira!'
 const PONTE =
   'Novo na sua faixa: a Ponte! No Estúdio, troque Blocos por Ponte. Cada bloco aparece ao lado da linha que faz a mesma coisa. Você usa se quiser, e os blocos continuam valendo.'
-const QUANTAS = ['', 'delas', 'das duas', 'das três', 'das quatro'] as const
 
 /**
  * O Ouvir lê a página inteira até o Explorador. Depois, lê o título e a frase, e o Criar
@@ -37,7 +36,7 @@ export function falaDoCriar(
     ...escolhas.map((escolha) => {
       const { faisca, explorador } = FERRAMENTA[escolha.id]
       const abre = escolha.estado === 'abre'
-      if (faixa === 'faisca') return faisca
+      if (faixa === 'faisca') return faisca.titulo
       return `${explorador.titulo}. ${abre ? `${explorador.frase}.` : motivo(escolha, faixa)}`
     }),
     'Minhas criações',
@@ -45,8 +44,8 @@ export function falaDoCriar(
 }
 
 /**
- * Criar, nas sete faixas: a última criação para continuar, as quatro ferramentas e Minhas criações. O
- * botão amarelo é o Continuar; sem criação nenhuma, é o de criação nova.
+ * Criar, nas sete faixas: a última criação para continuar, as ferramentas da faixa e Minhas
+ * criações. O botão amarelo é o Continuar; sem criação nenhuma, é o de criação nova.
  */
 export function Criar({
   frase,
@@ -137,7 +136,7 @@ export function Criar({
       ) : null}
       {porFerramenta ??
         (faixa === 'faisca' && primeiraVez ? (
-          <PrimeiraCriacao quantas={escolhas.length} />
+          <PrimeiraCriacao />
         ) : (
           <MinhasCriacoes criacoes={criacoes} completo={completo} etiquetas={etiquetas} />
         ))}
@@ -170,9 +169,9 @@ export function Criar({
 }
 
 /** A primeira vez da Faísca: o lugar das criações já diz o que fazer. */
-function PrimeiraCriacao({ quantas }: { quantas: number }) {
+function PrimeiraCriacao() {
   const titulo = 'Ainda não tem criação aqui'
-  const frase = `Escolha uma ${QUANTAS[quantas] ?? 'delas'} e faça a primeira!`
+  const frase = 'Escolha uma e faça a primeira!'
   return (
     <section id="acervo" aria-label="Minhas criações">
       <Recado titulo={titulo} pose="happy" ouvir={[`${titulo}.`, frase]}>

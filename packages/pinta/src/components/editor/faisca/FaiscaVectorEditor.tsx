@@ -50,7 +50,7 @@ import {
   LadoDaFerramenta,
 } from '@sistemazero/ui/kids'
 import { ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
-import { Eye } from 'lucide-react'
+import { Blocks, Eye, Scan } from 'lucide-react'
 import {
   type JSX,
   type PointerEvent,
@@ -354,6 +354,7 @@ function CartaDeOpcoes({
   onForma,
   onPeca,
   onMexer,
+  onTudo,
 }: {
   levar: boolean
   tool: TrilhoTool
@@ -366,6 +367,7 @@ function CartaDeOpcoes({
   onForma: (forma: FaiscaForma) => void
   onPeca: (peca: FaiscaPeca) => void
   onMexer: (acao: FaiscaMexerAcao) => void
+  onTudo?: () => void
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'apagar')
     return (
@@ -417,6 +419,14 @@ function CartaDeOpcoes({
   if (tool === 'mexer')
     return (
       <Ajustes nome={COPY.faisca.change}>
+        {onTudo ? (
+          <Ajuste
+            nome={COPY.faisca.selectAll}
+            jeito="embaixo"
+            desenho={<Scan />}
+            onClick={onTudo}
+          />
+        ) : null}
         {MEXER_ACOES.map(({ acao, label }) => (
           <Ajuste
             key={acao}
@@ -777,6 +787,7 @@ function EditorDasFaixas({
     adoptStyle,
     updateSelected,
     currentShapes,
+    selectAll,
     commitShapes,
     duplicateSelected,
     moveOrder,
@@ -1574,6 +1585,7 @@ function EditorDasFaixas({
             band === 'faisca' && applyDrawingToPlan ? (
               <Botao
                 papel="projeto"
+                icone={Blocks}
                 ocupado={usingInPlan && 'Levando…'}
                 disabled={closing || pronto.finishing || usingInPlan}
                 onClick={() => void applyToPlan()}
@@ -1666,6 +1678,14 @@ function EditorDasFaixas({
               onForma={(item) => inserir([construirForma(item, doc, cor)])}
               onPeca={(peca) => inserir(construirPeca(peca, doc))}
               onMexer={mexer}
+              onTudo={
+                applyDrawingToPlan
+                  ? () => {
+                      setLevar(false)
+                      selectAll()
+                    }
+                  : undefined
+              }
             />
           )}
         </div>

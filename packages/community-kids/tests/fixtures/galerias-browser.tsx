@@ -16,8 +16,8 @@ import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { Providers } from '../../src/components/providers'
 
 /**
- * A galeria comum das quatro ferramentas, com criações de mentira:
- * `?faixa=<faixa>&ferramenta=<estudio|pinta|molda|pensa>&cena=<cheia|vazia|falha|sumiu|espera|caixa>`.
+ * A galeria comum das cinco ferramentas, com criações de mentira:
+ * `?faixa=<faixa>&ferramenta=<estudio|pinta|molda|pensa|sonora>&cena=<cheia|vazia|falha|sumiu|espera|caixa>`.
  */
 const params = new URLSearchParams(location.search)
 const pedida = params.get('faixa')
@@ -52,6 +52,12 @@ const CRIACOES: Record<FerramentaDeCriar, readonly (readonly [string, string, st
       ['O foguete', 'p-foguete', '', ''],
       ['O cachorro sumiu', 'p-cao', '', ''],
       ['O gato e a lua', 'p-gato', '', ''],
+    ],
+    sonora: [
+      ['Festa na lua', 's-xilofone', 'Doce', 'Doce'],
+      ['Banda da praia', 's-xilofone', 'Brilho', 'Brilho'],
+      ['Ninar do gato', 's-xilofone', 'Flauta', 'Flauta'],
+      ['Voo do besouro', 's-xilofone', 'Digital', 'Digital'],
     ],
   }
 const DO_JOGO = {
@@ -118,6 +124,10 @@ const COMECOS: Record<FerramentaDeCriar, readonly (readonly [string, string, str
   pensa: [
     ['Do começo', 'Três quadros: começo, meio e fim', 'p-sapo'],
     ['Mudar uma pronta', 'A história já tem começo', 'p-foguete'],
+  ],
+  sonora: [
+    ['Começar do zero', 'Você escolhe cada som', 's-xilofone'],
+    ['Mudar uma pronta', 'Troque as notas e o som', 's-xilofone'],
   ],
 }
 const nada = () => {}

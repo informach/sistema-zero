@@ -10,10 +10,12 @@ import { CriarView } from '../../src/components/familia/criar/criar-view'
 import type {
   AcessoDaFerramenta,
   CriarDados,
+  FerramentaComCriacoes,
   FerramentaDeCriar,
   ItemCriado,
   ResumoDaFerramenta,
 } from '../../src/lib/criar'
+import { hrefCriacao } from '../../src/lib/criar'
 import { FALHOU, lido, type Read } from '../../src/lib/home-data'
 import type { TemaDoMesRead } from '../../src/lib/tema-do-mes'
 
@@ -50,7 +52,7 @@ const atras = (dias: number, hora = 14, minuto = 20) => {
   return at.toISOString()
 }
 const item = (
-  ferramenta: FerramentaDeCriar,
+  ferramenta: FerramentaComCriacoes,
   n: number,
   nome: string,
   mudouEm: string,
@@ -59,7 +61,10 @@ const item = (
   id: `${ferramenta}-${n}`,
   nome,
   mudouEm,
-  href: ferramenta === 'estudio' ? `/estudio?projeto=${ferramenta}-${n}` : `/${ferramenta}`,
+  href:
+    ferramenta === 'pensa'
+      ? `/pensa?plano=pensa-${n}`
+      : hrefCriacao(ferramenta, `${ferramenta}-${n}`),
 })
 const resumo = (itens: ItemCriado[], extra: Partial<ResumoDaFerramenta> = {}) =>
   lido({ total: itens.length, mais: false, itens, ...extra })
@@ -69,9 +74,64 @@ const ABERTAS: Record<FerramentaDeCriar, AcessoDaFerramenta> = {
   pinta: { kind: 'aberta' },
   molda: { kind: 'aberta' },
   estudio: { kind: 'aberta' },
+  sonora: { kind: 'aberta' },
+  'meu-computador': { kind: 'aberta' },
 }
 
+const familia =
+  variacao === 'familia' || !variacao || variacao === 'fechado' || variacao === 'falha'
+const planos = {
+  vivi: '/cursos/como-ajudar-seu-filho-autista-nas-frustracoes',
+  helena: '/cursos/transformando-o-vilao-em-aliado',
+}
 function criar(): CriarDados {
+  if (
+    variacao &&
+    ['avulso', 'helena', 'rotina', 'familia', 'vivi', 'salvo', 'casa', 'blocos', 'chave'].includes(
+      variacao,
+    )
+  ) {
+    const bloqueio = { kind: 'fechada', motivo: 'plan' } as const
+    const avulso = variacao === 'avulso' || variacao === 'helena'
+    return {
+      acesso: avulso
+        ? { ...ABERTAS, pensa: bloqueio, pinta: bloqueio, molda: bloqueio, estudio: bloqueio }
+        : variacao === 'blocos'
+          ? { ...ABERTAS, estudio: { kind: 'fechada', motivo: 'no-blocks' } }
+          : ABERTAS,
+      ideia:
+        variacao === 'vivi'
+          ? 'vivi'
+          : variacao === 'rotina'
+            ? 'rotina'
+            : variacao === 'casa'
+              ? 'casa'
+              : variacao === 'blocos' || variacao === 'chave'
+                ? 'helena'
+                : null,
+      cursos:
+        variacao === 'avulso'
+          ? { vivi: planos.vivi }
+          : variacao === 'helena'
+            ? { helena: planos.helena }
+            : planos,
+      resumos: {
+        pensa: resumo([]),
+        pinta: resumo(
+          variacao === 'salvo' ? [item('pinta', 1, 'Nossa manhã em três cenas', atras(0))] : [],
+        ),
+        molda: resumo([]),
+        estudio: resumo([]),
+        sonora: resumo([], avulso ? { soNoAparelho: true } : {}),
+      },
+      trilha: null,
+      experimentos: familia ? lido([]) : null,
+      mural: avulso ? null : lido([]),
+      acessoFalhou: false,
+      muralDoCurso: false,
+    }
+  }
+
   if (variacao === 'falha')
     return {
       acesso: {
@@ -79,8 +139,16 @@ function criar(): CriarDados {
         pinta: { kind: 'consultando' },
         molda: { kind: 'consultando' },
         estudio: { kind: 'consultando' },
+        sonora: { kind: 'aberta' },
+        'meu-computador': { kind: 'aberta' },
       },
-      resumos: { pensa: FALHOU, pinta: FALHOU, molda: FALHOU, estudio: FALHOU },
+      resumos: {
+        pensa: FALHOU,
+        pinta: FALHOU,
+        molda: FALHOU,
+        estudio: FALHOU,
+        sonora: FALHOU,
+      },
       trilha: null,
       experimentos: FALHOU,
       mural: FALHOU,
@@ -95,8 +163,9 @@ function criar(): CriarDados {
         pinta: resumo([]),
         molda: resumo([]),
         estudio: resumo([], { publicados: 0 }),
+        sonora: resumo([]),
       },
-      trilha: { href: '/aprender/trilhas/criacao-de-jogos' },
+      trilha: null,
       experimentos: null,
       mural: lido([]),
       acessoFalhou: false,
@@ -117,6 +186,7 @@ function criar(): CriarDados {
   return {
     acesso: fechado
       ? {
+          ...ABERTAS,
           pensa: { kind: 'fechada', motivo: 'plan' },
           pinta: { kind: 'fechada', motivo: 'plan' },
           molda: { kind: 'fechada', motivo: 'plan' },
@@ -138,6 +208,10 @@ function criar(): CriarDados {
         ],
         { publicados: 1 },
       ),
+      sonora: resumo([
+        item('sonora', 1, 'Festa na lua', atras(1, 9, 40)),
+        item('sonora', 2, 'Banda da praia', atras(6)),
+      ]),
     },
     trilha: fechado ? null : { href: '/aprender/trilhas/criacao-de-jogos' },
     experimentos: lido([
@@ -268,11 +342,15 @@ function Fixture() {
           <CommunityFrame
             user={user}
             banner={null}
-            temCrianca
-            criancas={[
-              { id: THEO, name: 'Theo', band: 'explorador' },
-              { id: SOFIA, name: 'Sofia', band: 'construtor' },
-            ]}
+            temCrianca={familia}
+            criancas={
+              familia
+                ? [
+                    { id: THEO, name: 'Theo', band: 'explorador' },
+                    { id: SOFIA, name: 'Sofia', band: 'construtor' },
+                  ]
+                : []
+            }
             nickname="Lua Criadora"
           >
             <Tela />

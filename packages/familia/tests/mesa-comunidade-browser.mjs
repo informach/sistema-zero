@@ -112,7 +112,17 @@ const TELAS_DA_PROVA = [
   ['conversas-vazio', '/comunidade?variacao=vazio', 'Comunidade'],
   ['conversas-falha', '/comunidade?variacao=falha', 'Comunidade'],
   ['conversas-falha-lista', '/comunidade?variacao=falha-lista', 'Comunidade'],
-  ['conversas-fechado', '/comunidade?variacao=fechado', 'Comunidade'],
+  ['conversas-fechado', '/comunidade?variacao=fechado&solo=1&de=vivi', 'Comunidade'],
+  ['conversas-vivi', '/comunidade?canal=dia-a-dia-em-casa&de=vivi&solo=1', 'Comunidade'],
+  ['conversas-helena', '/comunidade?canal=telas-e-aparelhos&de=helena&solo=1', 'Comunidade'],
+  ['conversas-criar', '/comunidade?canal=criando-jogos&de=criar-helena', 'Comunidade'],
+  [
+    'conversas-sem-canal',
+    '/comunidade?canal=criando-jogos&de=criar-projeto&variacao=sem-canal-do-convite',
+    'Comunidade',
+  ],
+  ['conversas-aceite', '/comunidade?canal=dia-a-dia-em-casa&de=vivi&nova=1&solo=1', 'Comunidade'],
+  ['conversas-avulso', '/comunidade?variacao=fechado&solo=1', 'Comunidade'],
   ['conversas-visitante', '/comunidade?variacao=visitante', 'Comunidade'],
   ['conversa-nova', '/comunidade?nova=1', 'Comunidade'],
   ['conversa', '/comunidade/conversas/t1', 'Como vocês combinam o fim do tempo de tela sem briga?'],
@@ -313,8 +323,13 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     let fontes = false
     for (const [nome, caminho, titulo] of TELAS_DA_PROVA) {
-      for (const largura of [1440, 390]) {
-        aceito = nome === 'conversa-nova'
+      for (const largura of [1440, 390, 320]) {
+        aceito = [
+          'conversa-nova',
+          'conversas-vivi',
+          'conversas-helena',
+          'conversas-criar',
+        ].includes(nome)
         muralFechado = nome === 'mural-adultos-fechado'
         await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
         await page.goto(`${origin}${caminho}`)
@@ -428,21 +443,64 @@ await runFamiliaComponentBrowser(
           await main.getByRole('navigation', { name: 'Canais' }).waitFor()
           assert.equal(await main.getByText(/Nenhuma conversa/).count(), 0)
         }
-        if (nome === 'conversas-fechado') {
+        if (nome === 'conversas-sem-canal') {
+          await main.getByText('O canal desse convite não está aberto aqui.').waitFor()
+          assert.equal(
+            await main.getByRole('link', { name: 'Voltar à ideia em Criar' }).getAttribute('href'),
+            '/criar?ideia=projeto',
+          )
+          assert.equal(await main.getByRole('link', { name: 'Escrever sobre isso' }).count(), 0)
+          const href = await main.getByRole('link', { name: 'Nova conversa' }).getAttribute('href')
+          assert.equal(href, '/comunidade?canal=geral&nova=1')
+        }
+        if (nome === 'conversas-aceite') {
+          await main.getByRole('button', { name: 'Usar como título' }).click()
+          assert.match(
+            await main.getByRole('textbox', { name: 'Título' }).inputValue(),
+            /brincadeira/,
+          )
+          const publicar = main.getByRole('button', { name: 'Publicar conversa' })
+          assert.equal(await publicar.isDisabled(), true)
+          await main.getByRole('combobox').selectOption('c4')
+          assert.match(
+            await main.getByRole('textbox', { name: 'Título' }).inputValue(),
+            /brincadeira/,
+          )
+          await main.getByRole('combobox').selectOption('c2')
+          assert.equal(await main.getByRole('button', { name: 'Usar como título' }).count(), 0)
+        }
+        if (['conversas-vivi', 'conversas-helena', 'conversas-criar'].includes(nome)) {
+          const de = new URL(origin + caminho).searchParams.get('de')
+          const volta = await main
+            .getByRole('link', { name: /Voltar (ao curso|à ideia)/ })
+            .getAttribute('href')
+          assert.equal(
+            volta,
+            de === 'vivi'
+              ? '/cursos/como-ajudar-seu-filho-autista-nas-frustracoes'
+              : de === 'helena'
+                ? '/cursos/transformando-o-vilao-em-aliado'
+                : '/criar?ideia=helena',
+          )
+          const link = new URL(
+            await main.getByRole('link', { name: 'Escrever sobre isso' }).getAttribute('href'),
+            origin,
+          )
+          assert.equal(link.searchParams.get('de'), de)
+          assert.equal(link.searchParams.get('nova'), '1')
+        }
+        if (nome === 'conversas-fechado' || nome === 'conversas-avulso') {
           await main
-            .getByRole('heading', { name: 'A Comunidade ainda não está aberta para a sua conta' })
+            .getByRole('heading', { name: 'E depois da aula, como foi na prática?' })
             .waitFor()
           assert.equal(
-            await main.getByRole('link', { name: 'Ver o pacote da família' }).getAttribute('href'),
+            await main.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href'),
             '/pacote?de=comunidade',
           )
           assert.equal(await main.getByRole('navigation', { name: 'Canais' }).count(), 0)
         }
         if (nome === 'conversas-visitante') {
-          await main
-            .getByRole('note')
-            .filter({ hasText: 'Você pode ver e jogar o Mural' })
-            .waitFor()
+          await main.getByRole('note').filter({ hasText: 'Você pode ler as conversas' }).waitFor()
           assert.equal(await main.getByRole('link', { name: 'Nova conversa' }).count(), 0)
           assert.equal(await main.getByRole('checkbox').count(), 0)
         }
@@ -490,7 +548,7 @@ await runFamiliaComponentBrowser(
           await main.getByRole('button', { name: 'Mais ações: editar ou apagar' }).waitFor()
           assert.equal(await main.getByRole('button', { name: /^Ajudou/ }).count(), 4)
           await main.getByRole('heading', { level: 2, name: 'Sua resposta' }).waitFor()
-          await main.getByPlaceholder('Conte como é na sua casa').waitFor()
+          await main.getByPlaceholder('O que você já tentou? O que aprendeu com isso?').waitFor()
           await main.getByText('Fotos e anexos não são aceitos aqui.', { exact: false }).waitFor()
           if (largura === 1440) {
             await page.screenshot({
@@ -527,7 +585,9 @@ await runFamiliaComponentBrowser(
             // Responder a uma resposta: o `replyToId` vai junto.
             await main.getByRole('button', { name: /^Responder.*Céu de Abril/ }).click()
             await main.getByText('Respondendo a').waitFor()
-            await main.getByPlaceholder('Conte como é na sua casa').fill('Vou testar aqui em casa.')
+            await main
+              .getByPlaceholder('O que você já tentou? O que aprendeu com isso?')
+              .fill('Vou testar aqui em casa.')
             await main.getByRole('button', { name: 'Publicar resposta' }).click()
             await main.getByText('Vou testar aqui em casa.').waitFor()
             await main.getByText('Em resposta a Céu de Abril').waitFor()
@@ -639,9 +699,16 @@ await runFamiliaComponentBrowser(
             .waitFor()
           assert.equal(await main.getByRole('link', { name: 'Publicar um jogo meu' }).count(), 0)
         }
-        if (largura === 390) await semRolagemLateral(page, onde)
+        await semRolagemLateral(page, onde)
         await alvosDeToque(page, onde)
         await letraMinima(page, onde)
+        if (largura < 768) {
+          await page.setViewportSize({
+            width: largura,
+            height: await page.evaluate(() => document.documentElement.scrollHeight),
+          })
+          await page.evaluate(() => window.scrollTo(0, 0))
+        }
         const foto = join(artifacts, `${nome}-${largura}.png`)
         if (!(largura === 1440 && ['conversas', 'conversa', 'mural-familia'].includes(nome)))
           await page.screenshot({ path: foto, fullPage: true })

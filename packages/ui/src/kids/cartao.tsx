@@ -147,6 +147,7 @@ export function CartaoDeCriacao({
   tipo,
   corDoTipo = 'noite',
   foto,
+  sobreAFoto,
   abrir,
   opcoes,
   quem,
@@ -165,6 +166,8 @@ export function CartaoDeCriacao({
   /** O link ou botão que abre, com a foto dentro. */
   abrir: (foto: ReactNode, classe: string, rotulo: string) => ReactNode
   foto: ReactNode
+  /** Um botão no canto da foto, fora do que abre: o fone das músicas. */
+  sobreAFoto?: ReactNode
   /** Abre o menu "Mais opções". */
   opcoes?: { aberto?: boolean; onAbrir: () => void }
   /** No Mural: o rosto de quem fez, antes do nome. */
@@ -176,19 +179,27 @@ export function CartaoDeCriacao({
   children?: ReactNode
   className?: string
 }) {
+  const capa = abrir(
+    <>
+      {foto}
+      {tipo ? (
+        <span className="kz-criacao__tipo" style={tinta(corDoTipo)}>
+          {tipo}
+        </span>
+      ) : null}
+    </>,
+    'kz-criacao__foto',
+    `Abrir ${nome}`,
+  )
   return (
     <article className={clsx('kz-carta kz-criacao', className)}>
-      {abrir(
-        <>
-          {foto}
-          {tipo ? (
-            <span className="kz-criacao__tipo" style={tinta(corDoTipo)}>
-              {tipo}
-            </span>
-          ) : null}
-        </>,
-        'kz-criacao__foto',
-        `Abrir ${nome}`,
+      {sobreAFoto ? (
+        <div className="kz-com-tocar">
+          {capa}
+          {sobreAFoto}
+        </div>
+      ) : (
+        capa
       )}
       <div className="kz-criacao__pe">
         {quem}

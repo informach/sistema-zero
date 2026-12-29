@@ -73,13 +73,10 @@ const LUGARES: Readonly<Record<string, Lugar>> = {
   '/criar': lugar('roxo', Sparkles, 'O Criar'),
   '/estudio': lugar('azul', Blocks, 'O Estúdio', { titulo: 'Estúdio' }),
   '/pinta': lugar('roxo', Palette, 'O Pinta', { titulo: 'Pinta' }),
-  '/sonora': lugar('amarelo', Music, 'O Sonora', { titulo: 'Sonora', dentroDe: '/criar' }),
-  '/meu-computador': lugar('azul', Monitor, 'O Meu Computador', {
-    titulo: 'Meu Computador',
-    dentroDe: '/criar',
-  }),
   '/molda': lugar('teal', Box, 'O Molda', { titulo: 'Molda' }),
   '/pensa': lugar('laranja', Lightbulb, 'O Pensa', { titulo: 'Pensa' }),
+  '/sonora': lugar('rosa', Music, 'O Sonora', { titulo: 'Sonora' }),
+  '/meu-computador': lugar('verde', Monitor, 'O Meu Computador', { titulo: 'Meu Computador' }),
   '/comunidade': lugar('rosa', Users, 'A Comunidade', {
     titulo: (faixa) => (!faixa || desde(faixa, 'arquiteto') ? 'Comunidade' : 'Nossa turma'),
   }),

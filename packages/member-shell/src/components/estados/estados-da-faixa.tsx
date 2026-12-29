@@ -10,7 +10,14 @@ import { EsperaSimples, type RetomarAulaProps, RetomarAulaSobria } from './carta
  * se desenha o jeito dela ou o `padrao` que o member-shell já tinha. Sem o contexto (o Família, o
  * Escola, os testes), o `padrao` de sempre.
  */
-export type FerramentaDoEstado = 'pinta' | 'molda' | 'cenarios' | 'pensa' | 'estudio' | 'jogo'
+export type FerramentaDoEstado =
+  | 'pinta'
+  | 'molda'
+  | 'cenarios'
+  | 'pensa'
+  | 'estudio'
+  | 'sonora'
+  | 'jogo'
 
 /** Tudo o que a plataforma espera: as ferramentas e os outros momentos (24/12/2026). */
 export type MomentoDaEspera =
@@ -31,6 +38,7 @@ export const FRASE_DA_ESPERA: Readonly<Record<MomentoDaEspera, string>> = {
   cenarios: 'Abrindo os cenários',
   pensa: 'Abrindo o Pensa',
   estudio: 'Abrindo o Estúdio',
+  sonora: 'Abrindo o Sonora',
   jogo: 'Abrindo o jogo',
   atividade: 'Abrindo a atividade',
   mapa: 'Abrindo o mapa',

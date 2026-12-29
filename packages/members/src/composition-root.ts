@@ -1294,6 +1294,8 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     tool: 'molda',
   })
+  // As músicas do Sonora (29/12/2026): só o lado da criança, na mesma tabela.
+  const sonoraSongMarks = new DrizzleStudioGameMarksRepository(db, clock, 'sonora')
   const pensaIdeaMarks = new DrizzleStudioGameMarksRepository(db, clock, 'pensa')
   const pensaIdeasReader = new DrizzlePensaIdeasGuardianReader(db)
   const guardianPensaIdeas = new GuardianStudioGamesService({
@@ -2372,6 +2374,7 @@ export async function createApplication(env: Env): Promise<Application> {
       studioGameMarks: new StudioGameMarksService({ marks: studioGameMarks }),
       pintaDrawingMarks: new StudioGameMarksService({ marks: pintaDrawingMarks }),
       moldaModelMarks: new StudioGameMarksService({ marks: moldaModelMarks }),
+      sonoraSongMarks: new StudioGameMarksService({ marks: sonoraSongMarks }),
       pensaIdeaMarks: new PensaIdeaMarksService({
         marks: pensaIdeaMarks,
         boards: pensaBoardsService,

@@ -20,6 +20,7 @@ export default async function ComunidadePage({
   searchParams,
 }: {
   searchParams: Promise<{
+    de?: string | string[]
     canal?: string | string[]
     filtro?: string | string[]
     nova?: string | string[]
@@ -29,6 +30,11 @@ export default async function ComunidadePage({
   const filtro = filtroDaConversa(um(query.filtro))
   const dados = await readConversas({ canal: um(query.canal), filtro })
   return (
-    <ComunidadeConversas dados={dados} viewerId={session?.id ?? ''} nova={um(query.nova) === '1'} />
+    <ComunidadeConversas
+      dados={dados}
+      origem={um(query.de)}
+      viewerId={session?.id ?? ''}
+      nova={um(query.nova) === '1'}
+    />
   )
 }

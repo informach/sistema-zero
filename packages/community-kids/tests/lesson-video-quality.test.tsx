@@ -155,7 +155,10 @@ test('só na aula Kids o botão central inicia o Vimeo uma vez e libera a imagem
   const comando = { name: 'Reproduzir vídeo' }
   expect(view.queryByRole('button', comando)).toBeNull()
   view.rerender(<VimeoPlayer kidsLesson vimeoId="13" />)
-  fireEvent.click(await view.findByRole('button', comando))
+  const iniciar = await view.findByRole('button', comando)
+  expect(iniciar.classList.contains('kz-aula-iniciar-video')).toBe(true)
+  expect(iniciar.parentElement?.classList.contains('border')).toBe(false)
+  fireEvent.click(iniciar)
   expect(reproducoes).toBe(1)
   expect(view.queryByRole('button', comando)).toBeNull()
   view.rerender(<VimeoPlayer kidsLesson vimeoId="14" />)

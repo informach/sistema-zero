@@ -110,7 +110,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await reader.document(profileId, id)).toBeNull()
     })
 
-    for (const tool of ['studio', 'pinta', 'molda', 'pensa'] as const) {
+    for (const tool of ['studio', 'pinta', 'molda', 'pensa', 'sonora'] as const) {
       test(`${tool} só apaga a partir dos 30 dias e de forma idempotente`, async () => {
         let now = at(0).getTime()
         const clock = () => new Date(now)

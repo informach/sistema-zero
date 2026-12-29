@@ -95,20 +95,20 @@ const notice = (tool: CreativeToolKey, value: ToolAccessState) =>
   renderToStaticMarkup(<ToolNotice tool={tool} lock={toolLock(tool, value)} />)
 
 describe('ToolNotice por motivo', () => {
-  test('plano com a ferramenta na faixa: volta a abrir com a assinatura', () => {
+  test('plano sem a ferramenta orienta sobre a assinatura e o curso', () => {
     const html = notice('estudio', state({ access: {} }))
     expect(html).toContain(
-      'Criar à vontade no Estúdio faz parte do pacote da família. Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.',
+      'O uso livre do Estúdio faz parte da assinatura. Você pode continuar estudando os cursos que já tem em Aprender.',
     )
     expect(html).toContain('>Ver o pacote<')
-    expect(html).toContain('Esta ferramenta faz parte do pacote da família')
+    expect(html).toContain('Crie seus próprios projetos com a assinatura')
     expect(html).toMatch(/R\$\s297 por mês/)
   })
 
   test('plano sem a ferramenta na faixa: o pacote e o botão para o cadeado do pacote', () => {
     const html = notice('pinta', state({ access: {}, tools: tools(['studio']) }))
     expect(html).toContain(
-      'Criar à vontade no Pinta faz parte do pacote da família. Com ele, a ferramenta abre na sua conta.',
+      'O uso livre do Pinta faz parte da assinatura. Você pode continuar estudando os cursos que já tem em Aprender.',
     )
     expect(html).not.toContain('Com a assinatura, ele')
     expect(html).toContain('href="/pacote?ferramenta=pinta"')
@@ -125,7 +125,7 @@ describe('ToolNotice por motivo', () => {
   test('faixa: a ferramenta não está liberada para o Realizador, sem oferta', () => {
     const html = notice('molda', state({ tools: tools(['studio']) }))
     expect(html).toContain(
-      'O Molda não está liberado para a faixa Realizador agora. Fale com a equipe se precisar dele.',
+      'O Molda está indisponível para o seu perfil. Se precisar de ajuda, fale com a equipe.',
     )
     expect(html).not.toContain('>Ver o pacote<')
   })
@@ -133,7 +133,7 @@ describe('ToolNotice por motivo', () => {
   test('sem blocos: os cursos dão os primeiros, com o atalho para os cursos', () => {
     const html = notice('estudio', state({ tier: { hasPalette: false, pro: true } }))
     expect(html).toContain(
-      'O Estúdio usa os blocos que você conquista nos cursos. Termine um curso para ganhar os primeiros.',
+      'Você ainda precisa liberar blocos para usar o Estúdio. Confira as atividades de programação disponíveis em Aprender.',
     )
     expect(html).toContain('href="/aprender"')
     expect(html).not.toContain('jornada')

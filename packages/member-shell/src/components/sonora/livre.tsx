@@ -1,0 +1,73 @@
+'use client'
+
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import { useEffect, useState } from 'react'
+import { ComAjudaAoLado, useAjudaAoLado } from '../creator/ajuda-ao-lado'
+import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from '../creator/embedded-app-loading'
+import { ExploradorHostDaFerramenta } from '../creator/explorador-host'
+import { useFocusMode } from '../creator/focus-mode'
+import type { Conta } from './conta'
+import { Editor } from './editor'
+import { GaleriaDeMusicas } from './galeria-de-musicas'
+
+const MOLDURA = `${EMBEDDED_APP_FRAME} h-full`
+
+/** O Sonora livre: "Minhas músicas" e a mesa. As aulas e as bibliotecas usam só a mesa. */
+export function SonoraLivre({
+  faixa,
+  conta,
+  musica,
+  voz = false,
+  semVoltar = false,
+}: {
+  faixa: AgeBand
+  conta: Conta
+  /** A música escolhida em Criar: abre direto nela. */
+  musica?: string
+  /** O "Falar" do nome, com a fala ligada pela família. */
+  voz?: boolean
+  /** A página já mostra a volta por cima. */
+  semVoltar?: boolean
+}) {
+  // Não ler a galeria local antes da hidratação.
+  const [pronto, mostrar] = useState(false)
+  useEffect(() => mostrar(true), [])
+  const [naMesa, aoAbrirMesa] = useState(false)
+  const { setWorkspaceActive } = useFocusMode()
+  useEffect(() => {
+    setWorkspaceActive(naMesa)
+    return () => setWorkspaceActive(false)
+  }, [naMesa, setWorkspaceActive])
+  const { askHelp, ajuda } = useAjudaAoLado('sonora', faixa, naMesa, conta.viewerId)
+  if (!pronto)
+    return (
+      <div className={MOLDURA}>
+        <EmbeddedAppLoadingBody label="Carregando o Sonora…" ferramenta="sonora" />
+      </div>
+    )
+  return (
+    <ExploradorHostDaFerramenta
+      viewerId={conta.viewerId}
+      enabled={conta.audience === 'kids'}
+      voice={voz}
+      context="Sonora: o nome da minha música"
+    >
+      <div className={MOLDURA}>
+        <ComAjudaAoLado ajuda={ajuda}>
+          <div className="min-h-0 flex-1 overflow-auto">
+            <Editor
+              key={`${conta.audience}:${conta.viewerId}:${faixa}`}
+              faixa={faixa}
+              conta={conta}
+              musica={musica}
+              ajuda={askHelp}
+              semVoltar={semVoltar}
+              aoAbrirMesa={aoAbrirMesa}
+              Galeria={GaleriaDeMusicas}
+            />
+          </div>
+        </ComAjudaAoLado>
+      </div>
+    </ExploradorHostDaFerramenta>
+  )
+}

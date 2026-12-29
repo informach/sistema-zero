@@ -10,7 +10,7 @@ import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 
-/** Acesso por endereço, sem entrada no catálogo do Criar. */
+/** O computador de treino. A faixa vem do perfil, nunca da URL. */
 export default async function MeuComputadorPage() {
   const session = await getSession()
   if (!session) redirect('/login/aluno')

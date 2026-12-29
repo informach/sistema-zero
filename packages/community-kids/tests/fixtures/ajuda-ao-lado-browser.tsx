@@ -23,7 +23,7 @@ import { Providers } from '../../src/components/providers'
 
 /**
  * A ajuda e a missão ao lado do trabalho:
- * `?faixa=<faixa>&ferramenta=<estudio|pinta|molda|pensa>&lugar=nao&missao=<aberta|pronta|fechada>`. A
+ * `?faixa=<faixa>&ferramenta=<estudio|pinta|molda|pensa|sonora>&lugar=nao&missao=<aberta|pronta|fechada>`. A
  * barra, o painel e as frases são os do app; a mesa de trabalho e a lista de assuntos são de mentira.
  */
 const params = new URLSearchParams(location.search)

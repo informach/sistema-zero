@@ -368,7 +368,10 @@ await runFamiliaComponentBrowser(
 
         if (nome === 'fechado') {
           await main
-            .getByRole('heading', { name: 'Esta ferramenta faz parte do pacote da família' })
+            .getByRole('heading', {
+              level: 2,
+              name: 'Crie seus próprios projetos com a assinatura',
+            })
             .waitFor()
           await main.getByText(/R\$\s297 por mês/).waitFor()
           assert.match(

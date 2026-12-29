@@ -77,7 +77,7 @@ test('consulta o acervo próprio mesmo sem licença para uma nova criação', as
       .find((item) => item.title === 'Desenho guardado')?.bytes,
   ).toBe(4321)
   expect(result.sources.availableTools.map((tool) => tool.title)).toEqual(['Molda'])
-  expect(calls.filter((call) => call.path.startsWith('/members/creations/'))).toHaveLength(3)
+  expect(calls.filter((call) => call.path.startsWith('/members/creations/'))).toHaveLength(4)
   expect(calls.every((call) => call.opts?.timeoutMs === 1500)).toBe(true)
   expect(calls.some((call) => /blob|download|reserve|open/.test(call.path))).toBe(false)
 })

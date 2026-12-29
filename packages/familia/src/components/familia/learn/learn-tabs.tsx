@@ -27,5 +27,5 @@ export function LearnTabs({
 }) {
   const tabs =
     temCrianca || current === 'bibliotecas' ? TABS : TABS.filter((tab) => tab.key !== 'bibliotecas')
-  return <PageTabs label="Aprender" tabs={tabs} current={current} />
+  return <PageTabs wrap label="Aprender" tabs={tabs} current={current} />
 }

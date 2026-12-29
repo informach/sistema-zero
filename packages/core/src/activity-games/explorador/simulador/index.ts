@@ -9,6 +9,7 @@ export * from './busca'
 export * from './conferencia'
 export * from './contrato'
 export * from './digitacao'
+export * from './estudos'
 export * from './experimentos'
 export * from './fluxograma'
 export * from './laboratorios'
@@ -100,6 +101,16 @@ export const simLogica = defineExplorador(
       home: 'Use os controles da missão e compare as tentativas.',
     },
     configIssue(c) {
+      if (
+        c.estudo &&
+        (c.apps[0] !== 'Laboratório' ||
+          c.apps.length !== 1 ||
+          c.lab ||
+          c.flow ||
+          c.workshop ||
+          c.model !== 'desktop')
+      )
+        return [['estudo'], 'O estudo requer uma janela exclusiva do Laboratório.']
       if (new Set(c.apps).size !== c.apps.length || c.data.some((x) => !Number.isFinite(x)))
         return [['apps'], 'Revise os aplicativos.']
       if (
@@ -114,6 +125,8 @@ export const simLogica = defineExplorador(
         return [['flow'], 'Inclua o programa e as entradas do fluxograma juntos.']
       if (typeof c.workshop === 'object' && c.workshop.round > 3 && c.band !== 'arquiteto')
         return [['workshop'], 'Pedido exclusivo do Arquiteto.']
+      if (c.comparacaoOrientada && !c.lab)
+        return [['comparacaoOrientada'], 'A comparação exige um laboratório.']
       if (c.lab && (c.flow || c.workshop))
         return [['lab'], 'Escolha apenas um ambiente por missão.']
       if (c.typing && !c.apps.includes('Digitação'))
@@ -241,3 +254,5 @@ function marcasDoEngano(
     ? [marcaDe('arquivo', mexido)]
     : []
 }
+
+export * from './realizador'

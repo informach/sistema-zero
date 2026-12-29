@@ -276,7 +276,7 @@ export function VimeoPlayer({
   return (
     <div
       ref={containerRef}
-      className="group/player relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-black"
+      className={`group/player relative aspect-video w-full overflow-hidden rounded-lg bg-black ${kidsLesson ? '' : 'border border-border'}`}
     >
       {/* Host do iframe do SDK (o title/allow do iframe vêm do oEmbed). */}
       <div ref={hostRef} className="h-full w-full [&>iframe]:h-full [&>iframe]:w-full" />

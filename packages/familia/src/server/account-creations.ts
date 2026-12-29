@@ -6,12 +6,12 @@ import { getCreativeToolsState } from './creative-tools'
 import { homeRequest } from './home-request'
 
 /**
- * A mesma fonte das três galerias. A lista antiga pode responder 200 e zero
+ * A mesma fonte das galerias das ferramentas. A lista antiga pode responder 200 e zero
  * itens depois da migração. Só a leitura de acesso da sessão decide a fonte.
  */
 export async function readAccountCreations(
   session: SessionUser | null,
-  tool: 'pinta' | 'molda' | 'studio',
+  tool: 'pinta' | 'molda' | 'studio' | 'sonora',
 ) {
   const state = await getCreativeToolsState()
   if (

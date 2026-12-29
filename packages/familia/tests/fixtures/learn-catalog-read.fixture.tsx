@@ -15,6 +15,20 @@ mock.module('next/navigation', () => ({
   },
 }))
 let mode: 'failed' | 'throws' | 'empty' | 'started' = 'failed'
+mock.module('@/server/session', () => ({ getSession: async () => null }))
+let plano = 'none'
+let feitas = 0
+mock.module('@/server/shell-context', () => ({
+  shell: {
+    members: {},
+    familyPlans: {
+      readFamilyPlan: async () => {
+        if (plano === 'falhou') throw new Error('indisponível')
+        return { state: plano }
+      },
+    },
+  },
+}))
 let aoLerFamilia: (() => void) | undefined
 let esperaDoCatalogo: Promise<void> | undefined
 mock.module('@/server/family-children', () => ({
@@ -45,7 +59,9 @@ mock.module('@/server/members', () => ({
           ? [
               {
                 ...course,
-                progress: { completedLessons: 0, totalLessons: 4, percent: 0 },
+                accessReason: 'direct-purchase',
+                access: { expiresAt: '2027-05-05T19:00:00Z' },
+                progress: { completedLessons: feitas, totalLessons: 4, percent: feitas * 25 },
                 continueLessonId: 'first-lesson',
               },
             ]
@@ -88,6 +104,19 @@ test('retomada conserva a primeira aula acessada ao casar Meus cursos com catál
     aoLerFamilia = resolve
   })
   const html = renderToStaticMarkup(await CatalogPage())
-  expect(html).toContain('Continue assistindo')
+  expect(html).toContain('Continue de onde parou')
+  expect(html).toContain('/cursos/curso/aulas/first-lesson')
   expect(html).toContain('Meu primeiro jogo')
+  expect(html).toContain('05/05/2027, 16:00')
+  expect(html).not.toContain('Conhecer a assinatura')
+})
+test('convite após a primeira aula depende da confirmação de ausência de plano', async () => {
+  mode = 'started'
+  feitas = 1
+  for (const state of ['active', 'falhou', 'none']) {
+    plano = state
+    const html = renderToStaticMarkup(await CatalogPage())
+    expect(html.includes('Conhecer a assinatura')).toBe(state === 'none')
+    expect(html).toContain('05/05/2027, 16:00')
+  }
 })

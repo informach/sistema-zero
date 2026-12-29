@@ -80,14 +80,14 @@ test('a preparação do standalone carrega layouts e páginas sem executar os co
       globalThis.entries = []
       if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging') assert.equal(load, undefined)
       else load(process.env.AREA).then(() => {
-        assert.deepEqual(globalThis.entries, ['layout', process.env.PAGE, 'layout', 'page'])
+        assert.deepEqual(globalThis.entries, ['layout', process.env.PAGE, 'layout', 'page', 'layout', process.env.EXTRA])
       })`,
     )
-    for (const [area, page] of [
-      ['kids', 'trilhas/page'],
-      ['familia', 'minha-familia/criancas/page'],
+    for (const [area, page, extra] of [
+      ['kids', 'trilhas/page', 'perfil/page'],
+      ['familia', 'minha-familia/criancas/page', 'criar/page'],
     ] as const) {
-      for (const entry of [page, 'page']) {
+      for (const entry of [page, 'page', extra]) {
         const file = join(dir, '.next/server/app/(app)', `${entry}.js`)
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(
@@ -102,21 +102,26 @@ test('a preparação do standalone carrega layouts e páginas sem executar os co
         )
       }
       for (const stage of ['production', 'staging']) {
-        const result = spawnSync('node', [launcher], {
-          encoding: 'utf8',
-          env: {
-            PATH: process.env.PATH,
-            NODE_ENV: 'production',
-            RAILWAY_ENVIRONMENT_NAME: stage,
-            GATEWAY_URL: 'https://gateway.invalid',
-            JWT_JWKS_URL: 'https://gateway.invalid/jwks',
-            JWT_ISSUER: 'teste',
-            JWT_AUDIENCE: 'teste',
-            MEMBER_SHELL_HMAC_SECRET: 'teste-de-inicializacao',
-            AREA: area,
-            PAGE: page,
+        const result = spawnSync(
+          'node',
+          [launcher, `--app=@sistemazero/${area === 'kids' ? 'community-kids' : 'familia'}`],
+          {
+            encoding: 'utf8',
+            env: {
+              PATH: process.env.PATH,
+              NODE_ENV: 'production',
+              RAILWAY_ENVIRONMENT_NAME: stage,
+              GATEWAY_URL: 'https://gateway.invalid',
+              JWT_JWKS_URL: 'https://gateway.invalid/jwks',
+              JWT_ISSUER: 'teste',
+              JWT_AUDIENCE: 'teste',
+              MEMBER_SHELL_HMAC_SECRET: 'teste-de-inicializacao',
+              AREA: area,
+              PAGE: page,
+              EXTRA: extra,
+            },
           },
-        })
+        )
         expect(result.status, result.stderr).toBe(0)
       }
     }

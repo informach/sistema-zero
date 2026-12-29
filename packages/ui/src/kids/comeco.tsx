@@ -74,6 +74,7 @@ export function ContinuarCriacao({
   frase,
   capa,
   figura,
+  sobreAFoto,
   ouvir,
   acoes,
 }: {
@@ -86,6 +87,8 @@ export function ContinuarCriacao({
   capa: string | null | undefined
   /** De quando ainda não há capa: a imagem da ferramenta. */
   figura: ReactNode
+  /** No canto da foto, quando ela vem em linha: o fone das músicas. */
+  sobreAFoto?: ReactNode
   ouvir?: ReactNode
   acoes: ReactNode
 }) {
@@ -104,9 +107,17 @@ export function ContinuarCriacao({
         {frase ? <p>{frase}</p> : null}
       </Destaque>
     )
+  const foto = <Foto src={capa} figura={figura} />
   return (
     <section aria-labelledby={id} className="kz-carta kz-continuar">
-      <Foto src={capa} figura={figura} />
+      {sobreAFoto ? (
+        <div className="kz-com-tocar">
+          {foto}
+          {sobreAFoto}
+        </div>
+      ) : (
+        foto
+      )}
       <div className="kz-continuar__texto">
         <h2 id={id} className="kz-secao">
           {nome}

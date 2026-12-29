@@ -35,6 +35,8 @@ describe('o que o menu oferece', () => {
       'Pinta',
       'Pensa',
       'Molda',
+      'Sonora',
+      'Meu Computador',
     ])
   })
 

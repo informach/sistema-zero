@@ -170,15 +170,23 @@ test('o acento vem antes da letra', () => {
   expect(alvoDe('ã', '´').tecla).toBe('~')
 })
 
-const teclado = (faixa: AgeBand, frase: string, letra: string, acesa = true) =>
+const teclado = (faixa: AgeBand, frase: string, letra: string, acesa = true, shift = false) =>
   renderToStaticMarkup(
     <TecladoDoPc
       fileiras={fileirasDa(faixa, frase)}
       alvo={alvoDe(letra)}
       acesa={acesa}
+      shift={shift}
       onTecla={() => {}}
     />,
   )
+
+test('Shift mostra o símbolo na tecla principal mesmo sem a legenda pequena do celular', () => {
+  const tela = teclado('realizador', 'oi!', '!', false, true)
+  expect(tela).toContain('aria-label="Tecla !"')
+  expect(tela).toContain('>1</small>!</button>')
+  expect(teclado('realizador', 'oi!', '!', false)).toContain('>!</small>1</button>')
+})
 
 test('a Faísca só vê as vogais ou os três números, com uma tecla acesa', () => {
   for (const [frase, n] of [
@@ -197,6 +205,7 @@ test('a Faísca mostra as duas mãos e marca só o dedo da tecla atual, inclusiv
     renderToStaticMarkup(
       <RodadaDeDigitacao
         faixa="faisca"
+        nivel={1}
         frase={frase}
         ativo
         noPrograma={noPrograma}
@@ -230,6 +239,30 @@ test('a Faísca mostra as duas mãos e marca só o dedo da tecla atual, inclusiv
     expect(fim).not.toContain('data-da-vez')
     expect(fim).not.toContain('data-dedo-ativo')
   }
+})
+
+test('as duas mãos permanecem em todas as faixas, a pista inicial depende do nível', () => {
+  for (const faixa of FAIXAS)
+    for (const nivel of [1, 2, 3, 4])
+      for (const ajuda of [false, true]) {
+        const tela = renderToStaticMarkup(
+          <RodadaDeDigitacao
+            faixa={faixa}
+            nivel={nivel}
+            frase="eu"
+            ativo
+            ajuda={ajuda}
+            som={() => {}}
+            onPedido={() => {}}
+            onResposta={() => {}}
+            onFim={() => {}}
+          />,
+        )
+        expect(tela.match(/class="kz-dig-mao"/g)).toHaveLength(2)
+        expect(tela.includes('data-dedo-ativo="2"')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('data-da-vez')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('Médio')).toBe(nivel === 1 || ajuda)
+      }
 })
 
 test('cada faixa vê o teclado que a frase pede', () => {

@@ -69,8 +69,8 @@ function Missao({ missao, comConta }: { missao: MissionView; comConta: boolean }
   return (
     <li className="kz-linha">
       <Ladrilho icone={feita ? Check : icone} cor={feita ? 'verde' : cor} />
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span>{nome}</span>
+      <span className={comConta ? 'min-w-0 flex-1' : 'flex min-w-0 flex-1 flex-col gap-1'}>
+        <span className="block">{nome}</span>
         {!comConta ? (
           !feita && missao.target > 1 && <span className="kz-apoio">{conta}</span>
         ) : feita ? (
@@ -187,7 +187,8 @@ export function SeuDia({ faixa, dia }: Pick<DadosDoInicio, 'faixa' | 'dia'>) {
                 />
                 <p>
                   Você está em {liga.myPosition}º lugar.
-                  <span className="kz-apoio block">Termina no domingo.</span>
+                  <br />
+                  <span className="kz-apoio">Termina no domingo.</span>
                 </p>
               </div>
             </Bloco>

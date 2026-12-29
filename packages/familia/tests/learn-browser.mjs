@@ -43,6 +43,12 @@ await runFamiliaComponentBrowser(
     assert.equal(await pacote.getAttribute('href'), '/pacote?curso=tecnologia-avulso')
     await page.screenshot({ path: join(artifacts, 'aprender-1280.png'), fullPage: true })
 
+    // O botão muda antes da resposta. Aguarde também a confirmação da escrita.
+    const gravacao = (method) =>
+      page.waitForResponse(
+        (r) => r.url().endsWith('/saved') && r.request().method() === method && r.ok(),
+      )
+    const guardou = gravacao('PUT')
     // Guardar pelo marcador da capa: o PUT no caminho do curso e a "Minha lista" ganha o curso.
     await main
       .getByRole('button', { name: 'Guardar Transformando o vilão em aliado na Minha lista' })
@@ -52,9 +58,11 @@ await runFamiliaComponentBrowser(
       .getByRole('button', { name: 'Tirar Transformando o vilão em aliado da Minha lista' })
       .first()
       .waitFor()
+    await guardou
     assert.deepEqual(writes, [{ slug: 'transformando-o-vilao-em-aliado', method: 'PUT' }])
     await lista.getByText('Transformando o vilão em aliado').first().waitFor()
 
+    const tirou = gravacao('DELETE')
     // Tirar: o DELETE, e o curso sai da lista.
     await main
       .getByRole('button', { name: 'Tirar Educação financeira da Minha lista' })
@@ -64,6 +72,7 @@ await runFamiliaComponentBrowser(
       .getByRole('button', { name: 'Guardar Educação financeira na Minha lista' })
       .first()
       .waitFor()
+    await tirou
     assert.deepEqual(writes.at(-1), { slug: 'educacao-financeira', method: 'DELETE' })
 
     // O filtro "Na minha lista" mora na URL e deixa na tabela só o que está guardado.

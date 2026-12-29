@@ -11,6 +11,7 @@ import { SaveCourseButton } from '@/components/familia/learn/save-course-button'
 import { apiSend } from '@/lib/api'
 import { aulasDoCursoComEstado, type CursoData, type EstadoDaAula } from '@/lib/aprender-cursos'
 import { cn } from '@/lib/cn'
+import { conviteHref } from '@/lib/convite-comunidade'
 import { courseKicker, isCourseDone } from '@/lib/course-levels'
 import { lessonCountLabel, nextLessonOf } from '@/lib/course-outline'
 import { cursoHref, FAMILIA_ROUTES, recadoHref } from '@/lib/familia-routes'
@@ -58,8 +59,10 @@ export function CursoView({
   const modulos = aulasDoCursoComEstado(course, aqui)
   const { progress } = course
   const concluido = isCourseDone(course)
+  const iniciado = progress.completedLessons > 0 || !!course.continueLessonId
   const foto = entrada?.cover ?? course.presenterPhotoUrl ?? course.coverImageUrl ?? null
-  const fotoAlt = course.presenterPhotoUrl && course.presenterName ? course.presenterName : ''
+  const fotoAlt =
+    !entrada && course.presenterPhotoUrl && course.presenterName ? course.presenterName : ''
   const nota = data.nota.state === 'ok' ? data.nota.value : null
   // A anotação aparece na aula em que foi feita; sem aula, na de continuar.
   const notaEm = nota ? (nota.lessonId ?? aqui) : null
@@ -90,7 +93,9 @@ export function CursoView({
         <div className="flex flex-col justify-between gap-4 bg-(--escuro) p-8 text-(--texto-claro) max-md:p-5">
           <div className="flex flex-wrap gap-2">
             <span className="sz-tag bg-(--pen-cartao) text-(--escuro)">
-              {courseKicker({ ...course, forParents: data.parents })}
+              {entrada
+                ? `Curso com a ${entrada.name}`
+                : courseKicker({ ...course, forParents: data.parents })}
             </span>
             <span className="sz-tag bg-(--topo-vidro) text-(--texto-claro)">
               {lessonCountLabel(progress.totalLessons)}
@@ -100,8 +105,10 @@ export function CursoView({
             <h1 className="sz-h1 text-[2.33rem] text-(--texto-claro) [overflow-wrap:anywhere] max-md:text-[1.75rem]">
               {course.title}
             </h1>
-            {entrada && <p>{entrada.intro}</p>}
-            {linhaDeQuem ? <p className="text-(--texto-claro-2)">{linhaDeQuem}</p> : null}
+            {entrada && <p>{entrada.chamada}</p>}
+            {!entrada && linhaDeQuem ? (
+              <p className="text-(--texto-claro-2)">{linhaDeQuem}</p>
+            ) : null}
             <CourseAccessNote
               reason={course.accessReason}
               className="text-(--texto-claro-2) text-[0.85rem]"
@@ -139,7 +146,7 @@ export function CursoView({
                 <Play className="fill-current" aria-hidden />
                 {concluido
                   ? 'Rever o curso'
-                  : progress.completedLessons > 0
+                  : iniciado
                     ? 'Continuar de onde parei'
                     : entrada
                       ? 'Começar a primeira aula'
@@ -159,7 +166,14 @@ export function CursoView({
         </div>
         {foto ? (
           <div className="relative min-h-80 bg-(--parte-aprender-suave) max-lg:min-h-56">
-            <img src={foto} alt={fotoAlt} className="absolute inset-0 size-full object-cover" />
+            <img
+              src={foto}
+              alt={fotoAlt}
+              className={cn(
+                'absolute inset-0 size-full',
+                entrada ? 'object-contain p-4' : 'object-cover',
+              )}
+            />
           </div>
         ) : null}
       </header>
@@ -198,6 +212,7 @@ export function CursoView({
                     lessonId={aula.lesson.id}
                     number={aula.number}
                     estado={aula.estado}
+                    comecar={aula.estado === 'aqui' && !iniciado}
                     nota={nota && notaEm === aula.lesson.id ? nota.text : null}
                     explicaTrava={aula.lesson.id === primeiraTravada}
                   />
@@ -205,8 +220,34 @@ export function CursoView({
               </ol>
             </div>
           ))}
+          {entrada && (iniciado || concluido) ? (
+            <aside className="sz-cartao-parte sz-parte-criar mt-3 flex flex-col items-start gap-2 p-4">
+              <b>Experimente uma ideia do curso</b>
+              <p className="text-[0.9rem]">
+                {entrada.name === 'Vivi'
+                  ? 'Desenhe o que acontece agora e o que vem depois para preparar uma mudança de atividade.'
+                  : 'Invente uma porta que só abre com a chave e teste a regra. Até onde o personagem chega sem ela?'}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link
+                  href={`${FAMILIA_ROUTES.criar}?ideia=${entrada.name === 'Vivi' ? 'vivi' : 'helena'}`}
+                  prefetch={false}
+                  className="sz-btn-outline min-h-11"
+                >
+                  Ver a ideia em Criar
+                </Link>
+                <Link
+                  href={conviteHref(entrada.name === 'Vivi' ? 'vivi' : 'helena')}
+                  className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
+                  prefetch={false}
+                >
+                  Levar o assunto à Comunidade
+                </Link>
+              </div>
+            </aside>
+          ) : null}
           {course.hasCertificate ? (
-            <div className="sz-flat mt-2 flex items-center gap-3.5 p-4">
+            <div className="sz-flat mt-2 flex flex-wrap items-center gap-3.5 p-4 max-sm:flex-col max-sm:items-start">
               <span className="sz-ico bg-(--estrela-suave) text-(--aviso-texto)">
                 <Award aria-hidden />
               </span>
@@ -214,8 +255,8 @@ export function CursoView({
                 <b>Certificado do curso</b>
                 <span className="text-[0.85rem] text-muted-foreground">
                   {concluido
-                    ? 'Pronto, com o seu nome completo.'
-                    : `Fica pronto quando você concluir ${progress.totalLessons === 1 ? 'a aula' : `as ${progress.totalLessons} aulas`}, com o seu nome completo.`}
+                    ? 'Você concluiu as aulas. Confira a emissão em Certificados.'
+                    : `Para receber o certificado com seu nome completo, conclua ${progress.totalLessons === 1 ? 'a aula' : `as ${progress.totalLessons} aulas`}.`}
                 </span>
               </div>
               {concluido ? (
@@ -338,6 +379,7 @@ function LinhaDaAula({
   title,
   number,
   estado,
+  comecar,
   nota,
   resumo,
   explicaTrava,
@@ -347,6 +389,7 @@ function LinhaDaAula({
   title: string
   number: number
   estado: EstadoDaAula
+  comecar: boolean
   nota: string | null
   resumo?: string
   explicaTrava: boolean
@@ -404,14 +447,16 @@ function LinhaDaAula({
             Concluída
           </span>
         ) : null}
-        {estado === 'aqui' ? <span className="sz-tag sz-tag-azul">Continue aqui</span> : null}
+        {estado === 'aqui' ? (
+          <span className="sz-tag sz-tag-azul">{comecar ? 'Comece aqui' : 'Continue aqui'}</span>
+        ) : null}
         {estado === 'travada' ? null : (
           <Link
             href={cursoHref(slug, lessonId)}
             prefetch={false}
             className={cn(estado === 'aqui' ? 'sz-btn' : 'sz-btn-quiet', BOTAO_PEQUENO)}
           >
-            {ACAO_DA_AULA[estado]}
+            {comecar ? 'Começar' : ACAO_DA_AULA[estado]}
             <span className="sr-only">: aula {number}</span>
           </Link>
         )}

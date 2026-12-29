@@ -1,24 +1,20 @@
-import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { z } from 'zod'
 import { creationThumb } from './creation-thumb'
+import {
+  COM_INDICE_NA_CONTA,
+  type FerramentaComCriacoes,
+  type RotaDoIndice,
+} from './ferramentas-do-criar'
 import type { HomeCreationRead } from './home-model'
-import { TOOL_SIGNATURE } from './tool-signature'
 
 /**
- * As criações das quatro ferramentas juntas (Explorador, prancha Acervo): os três índices da conta
- * (Estúdio, Pinta e Molda, cada um com o seu cursor) e as ideias do Pensa, da mais nova para a mais
- * antiga. Só metadados. O "Ver mais" pede a próxima página de cada índice que ainda tem.
+ * As criações de todas as ferramentas juntas (Explorador, prancha Acervo): os índices da conta
+ * (Estúdio, Pinta, Molda e Sonora, cada um com o seu cursor) e as ideias do Pensa, da mais nova para
+ * a mais antiga. Só metadados. O "Ver mais" pede a próxima página de cada índice que ainda tem.
  */
-export const FERRAMENTAS_DO_ACERVO = [
-  { id: 'estudio-completo', rota: 'studio', parametro: 'projeto' },
-  { id: 'pinta', rota: 'pinta', parametro: 'desenho' },
-  { id: 'molda', rota: 'molda', parametro: 'criacao' },
-] as const
-export type RotaDoAcervo = (typeof FERRAMENTAS_DO_ACERVO)[number]['rota']
-
 export interface CriacaoDoAcervo {
   chave: string
-  ferramenta: CreativeTool
+  ferramenta: FerramentaComCriacoes
   titulo: string
   capa: string | null
   /** `null`: a ferramenta não abre agora para a criança; o cartão aparece, sem levar a nada. */
@@ -28,7 +24,7 @@ export interface CriacaoDoAcervo {
 
 export interface AcervoDoExplorador {
   itens: CriacaoDoAcervo[]
-  cursores: Partial<Record<RotaDoAcervo, string>>
+  cursores: Partial<Record<RotaDoIndice, string>>
   /** Alguma ferramenta não respondeu. */
   falhou: boolean
 }
@@ -55,11 +51,11 @@ const doMaisNovo = (a: CriacaoDoAcervo, b: CriacaoDoAcervo) =>
   Date.parse(b.quando) - Date.parse(a.quando)
 
 export function itensDaPagina(
-  rota: RotaDoAcervo,
+  rota: RotaDoIndice,
   pagina: z.infer<typeof PaginaDoAcervo>,
   abre: boolean,
 ): CriacaoDoAcervo[] {
-  const ferramenta = FERRAMENTAS_DO_ACERVO.find((item) => item.rota === rota)
+  const ferramenta = COM_INDICE_NA_CONTA.find((item) => item.rota === rota)
   if (!ferramenta) return []
   return pagina.items.flatMap((item) =>
     'name' in item && !item.deletedAt
@@ -69,9 +65,7 @@ export function itensDaPagina(
             ferramenta: ferramenta.id,
             titulo: item.name,
             capa: creationThumb(item.thumb),
-            href: abre
-              ? `${TOOL_SIGNATURE[ferramenta.id].href}?${ferramenta.parametro}=${encodeURIComponent(item.itemId)}`
-              : null,
+            href: abre ? ferramenta.abre + encodeURIComponent(item.itemId) : null,
             quando: item.itemUpdatedAt,
           },
         ]
@@ -83,7 +77,7 @@ export function itensDaPagina(
 export function somarAoAcervo(
   itens: readonly CriacaoDoAcervo[],
   novos: readonly CriacaoDoAcervo[],
-  recomecou?: RotaDoAcervo,
+  recomecou?: RotaDoIndice,
 ): CriacaoDoAcervo[] {
   const base = recomecou ? itens.filter((item) => !item.chave.startsWith(`${recomecou}:`)) : itens
   return [...new Map([...base, ...novos].map((item) => [item.chave, item])).values()].sort(
@@ -97,15 +91,15 @@ export async function lerAcervoDoExplorador({
   abertas,
   limite = 24,
 }: {
-  indice: (rota: RotaDoAcervo, limite: number) => Promise<{ status: number; body: unknown }>
+  indice: (rota: RotaDoIndice, limite: number) => Promise<{ status: number; body: unknown }>
   /** As ideias e os planos do Pensa (o mesmo leitor da grade do Criar). */
   ideias: () => Promise<HomeCreationRead>
-  abertas: ReadonlySet<CreativeTool>
+  abertas: ReadonlySet<FerramentaComCriacoes>
   limite?: number
 }): Promise<AcervoDoExplorador> {
   const [pensa, ...paginas] = await Promise.all([
     ideias().catch((): HomeCreationRead => ({ items: [], complete: false })),
-    ...FERRAMENTAS_DO_ACERVO.map(async ({ id, rota }) => {
+    ...COM_INDICE_NA_CONTA.map(async ({ id, rota }) => {
       const lida = await indice(rota, limite).catch(() => null)
       const pagina = PaginaDoAcervo.safeParse(lida?.status === 200 ? lida.body : null)
       return pagina.success

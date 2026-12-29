@@ -182,7 +182,8 @@ export const CASOS_WV5: CasosDoVisionario = {
         explanation: 'Isso! A regra vale para todo triângulo: esse cartão é liso.',
       },
       prever: {
-        pergunta: 'A regra fala de todo triângulo. Ela diz algo dos quadrados?',
+        pergunta:
+          'Uma regra descreve a textura de todos os triângulos. Ela determina a textura dos quadrados?',
         opcoes: ['Diz', 'Não diz'],
         certo: 1,
       },
@@ -231,7 +232,7 @@ export const CASOS_WV5: CasosDoVisionario = {
         explanation: 'Não precisa! Um liso pode ser de outra forma e respeitar a regra.',
       },
       prever: {
-        pergunta: 'Um cartão liso precisa ser quadrado?',
+        pergunta: 'A única regra é que todo quadrado é liso. Um cartão liso precisa ser quadrado?',
         opcoes: ['Precisa', 'Não precisa'],
         certo: 1,
       },

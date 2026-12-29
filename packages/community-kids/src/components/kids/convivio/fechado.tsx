@@ -18,11 +18,13 @@ import { MURAL } from '../mural/enderecos'
  * plano: a pessoa lê o que acontece com os jogos dela e para onde pode ir.
  */
 function Fechado({
+  semVoltar = false,
   titulo,
   frase,
   arte,
   children,
 }: {
+  semVoltar?: boolean
   titulo: string
   frase: string
   arte: ArteDaFamilia
@@ -35,7 +37,7 @@ function Fechado({
       <AltoDaPagina
         titulo={alto.titulo}
         fala={[`${alto.titulo}.`, `${titulo}.`]}
-        voltar={alto.voltar}
+        voltar={semVoltar ? null : alto.voltar}
       />
       <Recado
         daPagina
@@ -81,6 +83,7 @@ function AindaNaoAbre({ lugar }: { lugar: 'Mural' | 'Clube' }) {
   const jovem = useJovem()
   return (
     <Fechado
+      semVoltar={faisca && lugar === 'Clube'}
       arte={jovem ? 'brincar' : 'adulto'}
       titulo={`O ${lugar} ainda não abre para você`}
       frase={

@@ -92,6 +92,7 @@
   }
   .kz-dig-folha__alto {
     display: flex;
+    min-width: 0;
     flex: 1;
     gap: 0.625rem;
     align-items: center;
@@ -116,6 +117,10 @@
     display: flex;
     gap: 0.09em;
     white-space: nowrap;
+  }
+  .kz-dig-folha .kz-dig-palavra {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
   .kz-dig-letra {
     position: relative;
@@ -508,7 +513,7 @@
   }
 
   /* ── Tablet: os números descem para a segunda linha ── */
-  @container kz-dig (width < 54rem) {
+  @container kz-dig (38rem <= width < 54rem) {
     .kz-dig-guia:has(.kz-dig-numero) {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -533,6 +538,8 @@
         grid-area: 2 / 3;
       }
     }
+  }
+  @container kz-dig (width < 54rem) {
     .kz-dig-frase {
       --dig-letra: 2.65rem;
     }
@@ -552,8 +559,8 @@
     .kz-dig[data-no-programa] .kz-dig-teclado {
       --dig-tecla: clamp(2.75rem, 4.9dvh, 3.75rem);
     }
-    .kz-dig[data-comprida] .kz-dig-mao {
-      display: none;
+    .kz-dig-folha__alto {
+      --dig-mao: clamp(4rem, 10cqi, 5.25rem);
     }
     .kz-dig-tecla[data-tecla="Shift"] .kz-dig-tecla__nome {
       display: none;
@@ -573,7 +580,7 @@
     }
   }
 
-  /* Celular: só a Faísca mantém as mãos, na linha do botão de som. */
+  /* Celular: na Faísca as mãos ocupam a linha do botão de som. */
   @container kz-dig (width < 38rem) {
     .kz-dig-modelo {
       --dig-mao: min(4.5rem, 22cqi);
@@ -612,7 +619,6 @@
         padding: 0;
       }
     }
-    .kz-dig-folha .kz-dig-mao,
     .kz-dig-numero,
     .kz-dig-inteiro,
     .kz-dig-tecla__cima {
@@ -621,29 +627,60 @@
     .kz-dig-curto {
       display: inline;
     }
-    .kz-dig-guia {
-      min-height: 2.75rem;
+    /* A frase tem toda a primeira linha até o som. Na segunda, as mãos ladeiam a pista. */
+    .kz-dig-folha {
+      --dig-mao: clamp(3rem, 17cqi, 4.75rem);
+      display: grid;
+      grid-template-columns: var(--dig-mao) minmax(0, 1fr) var(--dig-mao);
+      grid-template-rows: auto auto;
+      gap: 0.25rem;
+      align-items: center;
+      padding: 0.5rem;
     }
-    .kz-dig-fim {
-      white-space: normal;
+    .kz-dig-folha__alto,
+    .kz-dig-guia,
+    .kz-dig-guia__lado {
+      display: contents;
     }
-    .kz-dig-guia__meio {
-      flex: 0 1 auto;
+    .kz-dig-folha__alto {
+      --dig-mao: inherit;
     }
-    .kz-dig-guia__lado:last-child {
-      flex: 1 0 auto;
+    .kz-dig-folha .kz-dig-frase {
+      grid-area: 1 / 1 / 2 / 4;
+      align-items: center;
+      padding-right: 3.75rem;
     }
-    /* A linha do meio nunca passa por baixo do botão dos sons. */
-    .kz-dig-guia:has(.kz-dig-numero) {
-      grid-template-columns: minmax(0, 1fr) auto minmax(auto, 1fr);
-      gap: 0.375rem;
-      padding-block-end: 0;
-      .kz-dig-guia__meio {
-        grid-area: 1 / 2;
+    /* Reserve espaço para o som sem deixar a última letra do e-mail sozinha. */
+    .kz-dig-folha .kz-dig-palavra:has(.kz-dig-letra:nth-child(10)) {
+      gap: 0.04em;
+      font-size: clamp(1rem, (100cqi - 5rem) / 12, 1em);
+      .kz-dig-letra {
+        min-width: 0.65em;
       }
     }
-    .kz-dig-folha {
-      padding: 0.625rem 0.5rem 0.25rem;
+    .kz-dig-folha .kz-dig-sons {
+      grid-area: 1 / 3;
+      justify-self: end;
+    }
+    .kz-dig-folha .kz-dig-mao {
+      grid-area: 2 / 1;
+      &:last-child {
+        grid-column: 3;
+      }
+    }
+    .kz-dig-folha .kz-dig-guia__meio {
+      grid-area: 2 / 2;
+      min-width: 0;
+      text-align: center;
+    }
+    .kz-dig-dedo,
+    .kz-dig-fim,
+    .kz-dig-espera {
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      justify-content: center;
+      max-width: 100%;
+      white-space: normal;
     }
     .kz-dig-dedo[data-com-shift] .kz-dig-dedo__nome {
       display: none;
@@ -854,9 +891,11 @@
         align-items: center;
         justify-content: space-between;
       }
-      .kz-dig-folha .kz-dig-mao,
       .kz-dig-numero {
         display: none;
+      }
+      .kz-dig-folha__alto {
+        --dig-mao: 3.625rem;
       }
       .kz-dig-guia,
       .kz-dig-guia__lado {
@@ -894,6 +933,19 @@
       position: sticky;
       z-index: 2;
       bottom: calc(var(--fx-vao) * -0.55);
+    }
+  }
+  /* O teclado ocupa várias linhas na janela estreita. A folha fica à vista quando
+     ainda sobra altura para tocar nas teclas abaixo dela. */
+  .kz-dig-folha[data-fixa] {
+    position: sticky;
+    top: 0.25rem;
+    z-index: 3;
+  }
+  @container kz-dig (width < 23rem) {
+    .kz-dig[data-no-programa] .kz-dig-folha .kz-dig-frase {
+      --dig-letra: clamp(1.125rem, 7.5cqi, 1.625rem);
+      gap: 0.125rem 0;
     }
   }
   .kz-dig-missoes {

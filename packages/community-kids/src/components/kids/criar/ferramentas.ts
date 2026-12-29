@@ -1,23 +1,25 @@
 import { type AgeBand, ageBandIndex } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import type { CorDeFuncao, Icone } from '@sistemazero/ui/kids'
-import { Blocks, Box, Lightbulb, Palette } from 'lucide-react'
+import { Blocks, Box, Lightbulb, Monitor, Music, Palette } from 'lucide-react'
+import type { FerramentaComCriacoes, FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import type { HomeCreation } from '@/lib/home-model'
 import type { KidsCreativeTool } from '@/server/creative-tools'
 
 /**
- * As quatro ferramentas em Criar: a cor, o desenho e as palavras de cada uma, por faixa. Os títulos
- * da Faísca são os do botão grande da galeria que cada escolha abre.
+ * As seis entradas de Criar: a cor, o desenho e as palavras de cada uma, por faixa. Os títulos da
+ * Faísca são os do botão grande da galeria que cada escolha abre.
  */
-type Ferramenta = {
+type Entrada = {
   nome: string
   href: string
   icone: Icone
   cor: CorDeFuncao
   /** O que se faz nela: na Faísca e no Explorador ela aparece pelo verbo. */
-  faisca: string
+  faisca: { titulo: string; frase: string }
   explorador: { titulo: string; frase: string; arte: string }
+}
+type Ferramenta = Entrada & {
   /** Até o Explorador, a plaquinha da criação diz o que ela é, e não o nome da ferramenta. */
   tipo: string
   /** O título do cartão dela em Minhas criações, por ferramenta. */
@@ -27,13 +29,14 @@ type Ferramenta = {
   mexeu: 'nele' | 'nela'
 }
 
-export const FERRAMENTA: Record<CreativeToolId, Ferramenta> = {
+export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
+  Record<'meu-computador', Entrada> = {
   'estudio-completo': {
     nome: 'Estúdio',
     href: '/estudio',
     icone: Blocks,
     cor: 'azul',
-    faisca: 'Criar um jogo',
+    faisca: { titulo: 'Criar um jogo', frase: 'no Estúdio' },
     explorador: { titulo: 'Criar um jogo', frase: 'No Estúdio, com blocos', arte: 'c-sapo2' },
     tipo: 'Jogo',
     criacoes: 'Jogos do Estúdio',
@@ -45,7 +48,7 @@ export const FERRAMENTA: Record<CreativeToolId, Ferramenta> = {
     href: '/pinta',
     icone: Palette,
     cor: 'roxo',
-    faisca: 'Desenhar',
+    faisca: { titulo: 'Desenhar', frase: 'no Pinta' },
     explorador: { titulo: 'Desenhar', frase: 'No Pinta', arte: 'd-gatoheroi' },
     tipo: 'Desenho',
     criacoes: 'Desenhos do Pinta',
@@ -57,7 +60,7 @@ export const FERRAMENTA: Record<CreativeToolId, Ferramenta> = {
     href: '/molda',
     icone: Box,
     cor: 'teal',
-    faisca: 'Montar',
+    faisca: { titulo: 'Montar', frase: 'no Molda' },
     explorador: { titulo: 'Montar em 3D', frase: 'No Molda, com peças', arte: 'm-castelo' },
     tipo: 'Modelo',
     criacoes: 'Criações do Molda',
@@ -69,18 +72,64 @@ export const FERRAMENTA: Record<CreativeToolId, Ferramenta> = {
     href: '/pensa',
     icone: Lightbulb,
     cor: 'laranja',
-    faisca: 'Nova ideia',
+    faisca: { titulo: 'Nova ideia', frase: 'no Pensa' },
     explorador: { titulo: 'Planejar uma ideia', frase: 'No Pensa, com figuras', arte: 'p-sapo' },
     tipo: 'Ideia',
     criacoes: 'Ideias do Pensa',
     galeria: 'Abrir minhas ideias',
     mexeu: 'nela',
   },
+  sonora: {
+    nome: 'Sonora',
+    href: '/sonora',
+    icone: Music,
+    cor: 'rosa',
+    faisca: { titulo: 'Fazer música', frase: 'no Sonora' },
+    explorador: { titulo: 'Fazer uma música', frase: 'No Sonora, com cores', arte: 's-xilofone' },
+    tipo: 'Música',
+    criacoes: 'Músicas do Sonora',
+    galeria: 'Abrir galeria',
+    mexeu: 'nela',
+  },
+  'meu-computador': {
+    nome: 'Meu Computador',
+    href: '/meu-computador',
+    icone: Monitor,
+    cor: 'verde',
+    faisca: { titulo: 'Computador', frase: 'Meu Computador' },
+    explorador: {
+      titulo: 'Usar o computador',
+      frase: 'No Meu Computador',
+      arte: 't-computador',
+    },
+  },
 }
 
 /** A ordem do Explorador em diante. A Faísca começa pelo desenho. */
-export const ORDEM: readonly CreativeToolId[] = ['estudio-completo', 'pinta', 'molda', 'pensa']
-const ORDEM_DA_FAISCA: readonly CreativeToolId[] = ['pinta', 'molda', 'estudio-completo', 'pensa']
+export const ORDEM: readonly FerramentaDoCriar[] = [
+  'estudio-completo',
+  'pinta',
+  'molda',
+  'pensa',
+  'sonora',
+  'meu-computador',
+]
+const ORDEM_DA_FAISCA: readonly FerramentaDoCriar[] = [
+  'pinta',
+  'molda',
+  'estudio-completo',
+  'pensa',
+  'sonora',
+  'meu-computador',
+]
+/** As que têm criações na conta, na ordem do filtro. */
+export const COM_CRIACOES: readonly FerramentaComCriacoes[] = [
+  'estudio-completo',
+  'pinta',
+  'molda',
+  'pensa',
+  'sonora',
+]
 
 /**
  * `abre`: leva à ferramenta. `cursos`: o Estúdio ainda sem blocos. `acesso`: fora do acesso da
@@ -88,7 +137,7 @@ const ORDEM_DA_FAISCA: readonly CreativeToolId[] = ['pinta', 'molda', 'estudio-c
  */
 export type EstadoDaEscolha = 'abre' | 'cursos' | 'acesso' | 'faixa' | 'falhou'
 export type Escolha = {
-  id: CreativeToolId
+  id: FerramentaDoCriar
   estado: EstadoDaEscolha
   /** Só em `faixa`: o nome da faixa em que ela chega. */
   chega?: string
@@ -104,7 +153,8 @@ function estado(tool: KidsCreativeTool): EstadoDaEscolha {
 
 /**
  * As escolhas da página, na ordem da faixa. A de outra faixa só aparece do Arquiteto em diante, e a
- * que a conta não tem não aparece no Construtor nem no Inventor.
+ * que a conta não tem não aparece no Construtor nem no Inventor. O Sonora e o Meu Computador abrem
+ * para todo perfil com faixa.
  */
 export function escolhasDoCriar(
   tools: readonly KidsCreativeTool[],
@@ -117,6 +167,7 @@ export function escolhasDoCriar(
       ? lugar >= ageBandIndex('arquiteto')
       : qual !== 'acesso' || (faixa !== 'construtor' && faixa !== 'inventor')
   return (faixa === 'faisca' ? ORDEM_DA_FAISCA : ORDEM).flatMap((id): Escolha[] => {
+    if (id === 'sonora' || id === 'meu-computador') return faixa ? [{ id, estado: 'abre' }] : []
     const tool = tools.find((item) => item.id === id)
     if (!tool) return []
     const qual = estado(tool)
@@ -156,13 +207,19 @@ const NO_CORE = {
   pensa: 'pensa',
 } as const
 
-const DO_CONSTRUTOR: Record<CreativeToolId, string> = {
+const DO_CONSTRUTOR: Record<FerramentaDoCriar, string> = {
   'estudio-completo': 'Monte jogos com blocos: regras, valores e fases.',
   pinta: 'Desenhe com camadas, quadros e mapas.',
   molda: 'Modele em 3D com vistas e materiais.',
   pensa: 'Planeje com o quadro.',
+  sonora: 'Monte músicas e sons para os seus jogos.',
+  'meu-computador': 'Treine arquivos, digitação e programas.',
 }
-const DO_ARQUITETO: Record<CreativeToolId, { frase: string; etiquetas: readonly string[] }> = {
+const DO_INVENTOR = {
+  sonora: 'Combine melodia, ritmo e efeitos em duas partes.',
+  'meu-computador': 'Organize arquivos, escreva textos e treine a digitação.',
+} as const
+const DO_ARQUITETO: Record<FerramentaDoCriar, { frase: string; etiquetas: readonly string[] }> = {
   'estudio-completo': {
     frase: 'Jogos com blocos, Ponte e código no Estúdio Pro.',
     etiquetas: ['Blocos', 'Ponte', 'Pro'],
@@ -176,30 +233,41 @@ const DO_ARQUITETO: Record<CreativeToolId, { frase: string; etiquetas: readonly 
     frase: 'Planos, critérios, fontes e decisões do projeto.',
     etiquetas: ['Decisões', 'Versões'],
   },
+  sonora: { frase: 'Melodia, ritmo e baixo em três partes.', etiquetas: ['Partes', 'Baixo'] },
+  'meu-computador': {
+    frase: 'Pastas, textos, mensagens e digitação para treinar.',
+    etiquetas: ['Arquivos', 'Digitação'],
+  },
 }
-const DAS_MAIORES: Record<CreativeToolId, string> = {
+const DAS_MAIORES: Record<FerramentaDoCriar, string> = {
   'estudio-completo': 'Monte jogos com blocos.',
   pinta: 'Desenhe personagens e cenários.',
   molda: 'Monte peças em 3D.',
   pensa: 'Registre e organize suas ideias.',
+  sonora: 'Crie músicas e efeitos.',
+  'meu-computador': 'Treine programas e digitação.',
 }
 
 /** O que a ferramenta faz e o nível dela, do Construtor em diante. */
 export function sobreAFerramenta(
-  id: CreativeToolId,
+  id: FerramentaDoCriar,
   faixa: AgeBand | null,
   comZappy: boolean,
 ): { frase: string; etiquetas: readonly string[] } {
   if (faixa === 'construtor' || faixa === 'inventor') {
-    const nivel: Record<CreativeToolId, string | null> = {
+    const nivel: Record<FerramentaDoCriar, string | null> = {
       'estudio-completo': faixa === 'inventor' ? 'Jogo 2D e 3D' : 'Jogo 2D',
       pinta: 'Completo',
       molda: 'Intermediário',
       pensa: comZappy ? 'Com o Zappy' : null,
+      sonora: faixa === 'inventor' ? 'Duas partes' : 'Melodia e ritmo',
+      'meu-computador': 'Treino',
     }
     const frase =
       faixa === 'inventor'
-        ? creatorPedagogicalPresentation(NO_CORE[id], 'inventor').help
+        ? id === 'sonora' || id === 'meu-computador'
+          ? DO_INVENTOR[id]
+          : creatorPedagogicalPresentation(NO_CORE[id], 'inventor').help
         : id === 'pensa' && comZappy
           ? 'Planeje com o quadro e o Zappy.'
           : DO_CONSTRUTOR[id]

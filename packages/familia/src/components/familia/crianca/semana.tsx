@@ -23,6 +23,7 @@ import { cn } from '@/lib/cn'
 import { conversa } from '@/lib/conversa'
 import type { CriancaPagina, JogosDaCrianca, NotaDaAula, SemanaDaCrianca } from '@/lib/crianca-data'
 import { barrasDaSemana, hojeDeLimite, periodoDaSemana, proximoEnvio } from '@/lib/crianca-tempo'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
 import { diaDaAnotacao, naDia } from '@/lib/inicio'
 import type { ParentReportPrefsView } from '@/lib/types'
@@ -286,7 +287,11 @@ function Praticou({
     <Secao
       id="praticou"
       titulo="Praticou nesta semana"
-      apoio={`Mostra o que ${name} fez, e não mede o quanto sabe.`}
+      apoio={
+        praticou.length
+          ? `Veja as habilidades que ${name} praticou nas atividades. Este registro não mede o quanto sabe.`
+          : 'O registro mostra o que a criança praticou nas atividades e não mede o quanto sabe.'
+      }
       className={className}
     >
       {praticou.length ? (
@@ -502,7 +507,12 @@ function ParaConversar({
     ...(especifica ? [maiuscula(especifica.pergunta)] : []),
     ...(publicou ? SOBRE_O_JOGO : []),
   ]
-  if (!perguntas.length) return null
+  if (!perguntas.length) {
+    if (!painel) return null
+    perguntas.push(
+      'Se você pudesse inventar uma atividade para a gente fazer junto, como ela seria?',
+    )
+  }
   return (
     <section
       aria-labelledby="para-conversar"
@@ -514,9 +524,33 @@ function ParaConversar({
       {especifica ? (
         <span className="text-[0.85rem] text-muted-foreground">{especifica.origem}</span>
       ) : null}
-      {perguntas.map((pergunta) => (
-        <p key={pergunta}>{pergunta}</p>
-      ))}
+      <p className="text-[0.9rem]">
+        Escolha uma pergunta e dê tempo para {pagina.crianca.name} explicar, desenhar ou mostrar
+        como pensou.
+      </p>
+      <ul className="flex list-disc flex-col gap-2 pl-5">
+        {perguntas.map((pergunta) => (
+          <li key={pergunta} className="font-bold [overflow-wrap:anywhere]">
+            {pergunta}
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/criar?ideia=juntos"
+        prefetch={false}
+        className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
+      >
+        Experimentar uma ideia juntos
+      </Link>
+      {pagina.permissoes.organiza && !pagina.crianca.pendente ? (
+        <Link
+          href={FAMILIA_ROUTES.bibliotecas}
+          prefetch={false}
+          className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
+        >
+          Escolher uma atividade em Aprender
+        </Link>
+      ) : null}
     </section>
   )
 }

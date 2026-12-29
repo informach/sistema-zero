@@ -1,12 +1,12 @@
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import type { z } from 'zod'
 import type { PaginaDoAcervo } from './acervo-explorador'
 import { creationThumb } from './creation-thumb'
+import type { FerramentaComCriacoes } from './ferramentas-do-criar'
 
 export type CriacaoCurta = { id: string; nome: string; capa: string | null }
 
 export type ParteDaFerramenta = {
-  id: CreativeToolId
+  id: FerramentaComCriacoes
   /** `null`: a leitura falhou. */
   itens: readonly CriacaoCurta[] | null
   cursor: string | null
