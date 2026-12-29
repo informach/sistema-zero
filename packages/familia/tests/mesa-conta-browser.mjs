@@ -420,7 +420,7 @@ await runFamiliaComponentBrowser(
               `${onde}: o conteúdo deve caber dentro de cada caixa`,
             )
           }
-          await main.getByText('1 · Acompanhar uma criança').waitFor()
+          await main.getByText('1 · Acompanhar no Kids').waitFor()
           await main.getByText('2 · Criar').waitFor()
           await main.getByRole('link', { name: 'Mudar as respostas' }).waitFor()
           await main.getByRole('heading', { name: 'Indicações' }).waitFor()

@@ -1,3 +1,5 @@
+import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalone-courses'
+
 const cursos = {
   'transformando-o-vilao-em-aliado': {
     name: 'Helena',
@@ -84,6 +86,15 @@ export function entradaCurso(slug: string) {
 }
 export function cursoDeRetorno(next: string | null) {
   return Object.keys(cursos).find(
-    (slug) => next === '/cursos/' + slug || next === '/cursos/' + slug + '/comecar',
+    (slug) => next === `/cursos/${slug}` || next === `/cursos/${slug}/comecar`,
   )
+}
+
+/** Só os dados públicos da capa. A permissão para estudar continua na página do curso. */
+export function boasVindasCurso(next: string | null) {
+  const slug = cursoDeRetorno(next)
+  if (!slug) return null
+  const curso = entradaCurso(slug)
+  const oferta = standaloneFamilyCourse(slug)
+  return curso && oferta ? { nome: curso.name, capa: curso.cover, titulo: oferta.title } : null
 }

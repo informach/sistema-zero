@@ -251,30 +251,35 @@ async function verificar(page, nome, largura, onde) {
     )
   }
   if (nome.startsWith('boas-vindas')) {
-    await page.getByRole('heading', { level: 1, name: 'Boas-vindas!' }).waitFor()
-    await page.getByText('Leva uns dois minutos. Dá para mudar tudo depois, em Conta.').waitFor()
+    await page.getByRole('heading', { level: 1, name: 'Boas-vindas, Mariana!' }).waitFor()
+    if (largura >= 640)
+      await page.getByText('Suas preferências podem ser alteradas em Conta.').waitFor()
     for (const passo of [
-      'Passo 1: Como você se chama',
-      'Passo 2: O que você quer fazer por aqui?',
-      'Passo 3: Como você prefere usar',
+      'Passo 1: Seu nome e seu apelido',
+      'Passo 2: Por onde você quer começar?',
+      'Passo 3: Leitura e vídeos',
     ])
       await page.getByRole('heading', { level: 2, name: passo }).waitFor()
     await page.getByRole('switch', { name: /Texto maior/ }).waitFor()
-    await page.getByRole('button', { name: 'Começar' }).waitFor()
-    const frase = page.getByText(/o próximo passo é cadastrar o perfil dela/)
+    await page
+      .getByRole('button', {
+        name: nome === 'boas-vindas-acompanhar' ? 'Ir para o cadastro no Kids' : 'Ir para o Início',
+      })
+      .waitFor()
+    const frase = page.getByText(/Na próxima tela, você pode conferir o acesso ao Kids/)
     assert.equal(
       await frase.count(),
       nome === 'boas-vindas-acompanhar' ? 1 : 0,
-      `${onde}: a frase de "Acompanhar uma criança"`,
+      `${onde}: a frase de "Acompanhar no Kids"`,
     )
     if (nome === 'boas-vindas' && largura === 1440) {
       // Marcar "Acompanhar" põe a frase do próximo passo; a cor da caixa segue a parte.
-      const caixa = page.getByRole('checkbox', { name: /Acompanhar uma criança/ })
+      const caixa = page.getByRole('checkbox', { name: /Acompanhar no Kids/ })
       // O cartão inteiro é o rótulo: clica-se nele, como a pessoa faz.
-      await page.getByText('Acompanhar uma criança', { exact: true }).click()
+      await page.getByText('Acompanhar no Kids', { exact: true }).click()
       await frase.waitFor()
       assert.equal(await caixa.isChecked(), true)
-      await page.getByText('Acompanhar uma criança', { exact: true }).click()
+      await page.getByText('Acompanhar no Kids', { exact: true }).click()
       assert.equal(await frase.count(), 0)
     }
   }

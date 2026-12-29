@@ -250,9 +250,7 @@ await runFamiliaComponentBrowser(
       await semRolagemLateral(page, 'agora')
       await page.screenshot({ path: join(artifacts, `agora-${largura}.png`), fullPage: true })
       await page.goto(`${origin}/?variacao=adiar`)
-      await page
-        .getByText('Primeiro: Criar jogos eu mesmo · Acompanhar uma criança mais tarde')
-        .waitFor()
+      await page.getByText('Primeiro: Criar um projeto · Acompanhar no Kids mais tarde').waitFor()
       assert.equal(await page.getByText('Seu plano tem vaga para crianças').count(), 0)
       assert.ok(await page.locator('a[href="/minha-familia"]').count())
       await semRolagemLateral(page, 'adiar')
