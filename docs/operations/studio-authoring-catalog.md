@@ -53,6 +53,18 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
 
 ## Catálogos empacotados
 
+- **Release Python de staging com o SDK de 28/12/2026 (MP-22)**. A política
+  `d03d85039b6e6402f6ef2dbf1ccbabffaf7a4c90a8ae9b8e85d974197cb78665`
+  declara a versão `2026-12-28-multiplayer-sdk-1`, com os mesmos cinco motores do Multiplayer
+  (Turtle, Pygame Zero, pygame-ce, Raylib 2D e Raylib 3D) sobre a distribuição
+  `a2885bf484bf86e03b22d97f4d3d71198904ec152d98cc48c7b4245ccf236a08`. O Worker usa o seletor
+  `a070f74ed4502d3ff68e69304cb9c62574348384fb912302e3a68310cd0795f3`.
+  Mantenha os onze hosts para abrir também os projetos salvos com as dez versões anteriores.
+  A política anterior é `8320724a3bed1a7421bdad769b134b0f84725073e68eecf2dfc9c89480240a88`.
+  Consulte o [recibo com a ativação e a reversão](../qa/multiplayer/MP-22-RELEASE-STAGING-20261228.md),
+  a [imagem](https://github.com/informach/sistema-zero/actions/runs/52375807743) e o
+  [plano de staging](https://github.com/informach/sistema-zero/actions/runs/52402824992).
+
 - **Raylib 2D e 3D, pygame-ce, Pygame Zero e Turtle online em staging (24/12/2026)**. A política
   `8320724a3bed1a7421bdad769b134b0f84725073e68eecf2dfc9c89480240a88`
   inclui os 47 blocos de Multiplayer da versão `2026-12-24-multiplayer-raylib-1`. O Worker usa

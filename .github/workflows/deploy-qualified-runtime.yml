@@ -121,7 +121,9 @@ jobs:
         run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json
       - name: Empacotar o publicador R2 no runtime Node compatível com Wrangler
         if: inputs.target == 'qualification' || inputs.target == 'staging'
-        run: bun build packages/studio-runtime/scripts/publish-objectives-python-runtime.ts --target=node --external wrangler --outfile packages/studio-runtime/.publish-objectives-python-runtime.mjs
+        run: |
+          bun build packages/studio-runtime/scripts/publish-objectives-python-runtime.ts --target=node --external wrangler --outfile packages/studio-runtime/.publish-objectives-python-runtime.mjs
+          bun build packages/studio-runtime/scripts/restore-objectives-python-sdk.ts --target=node --external wrangler --outfile packages/studio-runtime/.restore-objectives-python-sdk.mjs
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.gameplay_run != '' && 'studio-runtime-image' || 'runtime-performance-image' }}-${{ inputs.qualification_sha }}
@@ -200,12 +202,21 @@ jobs:
           assert.equal(readFileSync(`${process.env.RUNTIME_IMAGE_DIRECTORY}/python-distribution-sha.txt`,'utf8').trim(),d.distributionSha256,'The selected image must have qualified these exact SDK bytes')
           JS
       - uses: actions/download-artifact@v4
-        if: inputs.target == 'qualification'
+        if: inputs.target == 'qualification' && steps.sdk.outputs.origin == 'artifact'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.sdk.outputs.run }}
           name: studio-runtime-image-${{ steps.sdk.outputs.sha }}
           path: .cache/qualified-public-sdk
+      - name: Restaurar do bucket de staging os bytes já publicados do SDK fixado, quando o artefato venceu
+        if: inputs.target == 'qualification' && steps.sdk.outputs.origin == 'bucket'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+          QUALIFICATION_RUN: ${{ steps.sdk.outputs.run }}
+          QUALIFICATION_SHA: ${{ steps.sdk.outputs.sha }}
+          PINNED_SDK_DIRECTORY: .cache/qualified-public-sdk
+        run: node packages/studio-runtime/.restore-objectives-python-sdk.mjs
       - name: Disponibilizar somente o SDK qualificado no bucket de staging antes da prova isolada
         if: inputs.target == 'qualification'
         env:
@@ -240,12 +251,21 @@ jobs:
           for(const file of ['source-sha.txt','python-distribution-sha.txt']) copyFileSync(root+'/'+file,'qualified/public/'+file)
           JS
       - uses: actions/download-artifact@v4
-        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha
+        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha && steps.staging_sdk.outputs.origin == 'artifact'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.staging_sdk.outputs.run }}
           name: studio-runtime-image-${{ steps.staging_sdk.outputs.sha }}
           path: qualified/public
+      - name: Restaurar do bucket de staging os bytes já publicados do SDK fixado, quando o artefato venceu
+        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha && steps.staging_sdk.outputs.origin == 'bucket'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+          QUALIFICATION_RUN: ${{ steps.staging_sdk.outputs.run }}
+          QUALIFICATION_SHA: ${{ steps.staging_sdk.outputs.sha }}
+          PINNED_SDK_DIRECTORY: qualified/public
+        run: node packages/studio-runtime/.restore-objectives-python-sdk.mjs
       - name: Publicar o SDK, marcador e catálogo imutáveis antes de selecionar a versão de staging
         if: inputs.target == 'staging'
         env:
