@@ -349,6 +349,30 @@ await runKidsComponentBrowser(
                 assert.ok((await ouvir.boundingBox()).width > 1)
               }
             }
+            if (nome === 'Aprender' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
+              const etapas = page.locator('.kz-etapas-da-capa .kz-bolinhas')
+              const medidas = await etapas.evaluate((fila) => {
+                const regua = document.createElement('span')
+                regua.style.cssText = 'position:absolute;width:var(--fx-ladrilho)'
+                fila.append(regua)
+                const lado = regua.getBoundingClientRect().width
+                regua.remove()
+                const atual = fila.querySelector('[data-estado="agora"]')
+                return {
+                  lado,
+                  atual: atual.getBoundingClientRect().width,
+                  outra: fila.querySelector('i:not([data-estado="agora"])').getBoundingClientRect()
+                    .width,
+                  vao: getComputedStyle(fila).columnGap,
+                  cabe: fila.scrollWidth <= fila.clientWidth,
+                }
+              })
+              const base = medidas.lado * (largura < 1024 ? 0.74 : 1)
+              assert.ok(Math.abs(medidas.atual - base * 1.08) < 0.05)
+              assert.ok(Math.abs(medidas.outra - base * 0.84) < 0.05)
+              assert.equal(medidas.vao, largura < 1024 ? '3px' : '24px')
+              assert.ok(medidas.cabe)
+            }
             if (nome === 'Aprender' && JOVENS.includes(faixa)) {
               const passos = page.locator('.kz-passos-aprender > li')
               assert.equal(await passos.count(), 3)
