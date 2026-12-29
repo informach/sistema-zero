@@ -127,3 +127,51 @@ test('production and pull-request refs cannot use the staging source gate', asyn
   for (const ref of ['refs/heads/main', 'refs/pull/12/merge'])
     await assert.rejects(resolveStagingRuntimeSource(sha, ref, fixture().get))
 })
+test('o Worker de staging não espera jobs que não provam o runtime; a produção continua inteira', async () => {
+  const { productionCiJobs } = await import('./production-release.mjs')
+  const { stagingRuntimeExcludedCiJobs } = await import('./staging-runtime-source.mjs')
+  for (const name of [...stagingRuntimeExcludedCiJobs, 'typecheck-1', 'community-kids-telas-1'])
+    assert(!stagingRuntimeCiJobs.includes(name), name)
+  // Sem o agregador, cada parte do `ci` que alcança o runtime é exigida por nome.
+  for (const name of [
+    'ci-estudio',
+    'ci-sandbox',
+    'ci-demais',
+    'ci-banco',
+    'ci-multiplayer',
+    'multiplayer-kernel',
+    'studio-e2e-chromium-1',
+    'studio-e2e-webkit-4',
+    'studio-e2e-firefox-webgl',
+    'multiplayer-python-browser',
+    'multiplayer-rede-de-casa',
+    'studio-python-extensions',
+    'molda-cenarios-e2e',
+  ])
+    assert(stagingRuntimeCiJobs.includes(name), name)
+  // Todo job de produção fica exigido no staging, menos os que só não provam o runtime.
+  for (const name of productionCiJobs)
+    assert(
+      stagingRuntimeCiJobs.includes(name) ||
+        stagingRuntimeExcludedCiJobs.includes(name) ||
+        name.startsWith('community-kids-'),
+      name,
+    )
+  assert(productionCiJobs.includes('ci') && productionCiJobs.includes('ci-pacotes'))
+})
+test('falha só fora do runtime (agregador, tipos gerais, pacotes, Kids) não segura o Worker', async () => {
+  const f = fixture()
+  f.jobs.push(
+    ...['ci', 'ci-pacotes', 'typecheck-1', 'community-kids-telas-1', 'desktop-windows'].map(
+      (name) => ({ name, status: 'completed', conclusion: 'failure' }),
+    ),
+  )
+  const page = f.responses.get('/actions/runs/123/attempts/2/jobs?per_page=100&page=1')
+  page.total_count = f.jobs.length
+  assert.equal((await resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, f.get)).ciRun, 123)
+  for (const name of ['ci-sandbox', 'ci-estudio', 'ci-demais', 'multiplayer-kernel']) {
+    const g = fixture()
+    g.jobs.find((job) => job.name === name).conclusion = 'failure'
+    await assert.rejects(resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, g.get), /CI/)
+  }
+})

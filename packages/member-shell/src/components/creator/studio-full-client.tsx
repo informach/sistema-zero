@@ -718,14 +718,14 @@ export function StudioFullClient({
     () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
     [audience, viewerId],
   )
-  const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
+  const { pintaLibrary, moldaLibrary, sonoraLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
     hiddenPinta,
     hiddenMolda,
-    { audience, creationSource },
+    { audience, creationSource, sonoraBand: tier.presentationPolicy?.band },
   )
 
   // "Trazer da equipe": só no jogo de um plano do Pensa em equipe, para quem programa, e só
@@ -1048,6 +1048,7 @@ export function StudioFullClient({
                         : {})}
                       pintaLibrary={pintaLibrary}
                       moldaLibrary={moldaLibrary}
+                      sonoraLibrary={sonoraLibrary}
                       teamLibrary={teamLibrary}
                       onCompletionControlChange={registerCompletionControl}
                       onOpenEmbeddedPro={embeddedInArquipelago ? openEmbeddedPro : undefined}

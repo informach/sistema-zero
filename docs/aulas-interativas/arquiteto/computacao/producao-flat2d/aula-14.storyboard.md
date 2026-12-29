@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-14.md). 
 
 ## Clipe computacao-arquiteto-a14-p01 · Energia e voz
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `estudio-da-radio`
+Duração estimada: 76 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `estudio-da-radio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 7 | “quantos watts-hora ele gasta?” | comparação | Uma segunda barra vazia na mesma escala da primeira, marcada só nas duas horas do intervalo; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | calcular |
 | 8 | “100 watts-hora.” | comparação | A segunda barra se enche só até 100 Wh, ao lado da de 1.200. | Helena `apresentar` | primeira barra | confirmar o aquecimento |
 | 9 | “Por que uma playlist automática pode calar as bandas da escola” | detalhe | Os cartazes esmaecidos ao lado de uma mesa de decisão com cadeiras vazias pulsando; ninguém se senta. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | participação |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira, apagado, na entrada da Estação Aberta. | Helena `apresentar` | painel | passar a vez |
+| 10 | “O ranking nacional deixa artistas locais de fora.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: O ranking nacional deixa artistas locais de fora. A turma e as bandas podem propor e testar um horário para produções da escola. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Com essa ideia, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira, apagado, na entrada da Estação Aberta. | Helena `apresentar` | painel | passar a vez |
 
 **Termina em:** os cartazes esmaecidos ao lado da mesa de decisão com cadeiras vazias e o painel de avisos da feira apagado ao fundo; Helena em escuta.
 
@@ -27,7 +28,7 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a14-p02 · Mais de uma medida
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 77 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +42,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 8 | “o aplicativo vê que o primo do Dedé não parou para almoçar?” | detalhe | Só a barra de tempo à vista, com a escala sem pausas atrás; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | o que uma medida esconde |
 | 9 | “Não vê.” | detalhe | A barra de tempo continua igual; atrás dela, a escala sem pausas fica em sombra. | Helena `apresentar` e `joinha-baixo` | escala | confirmar o aquecimento |
 | 10 | “Que outra medida você poria ao lado do tempo de entrega?” | comparação | As duas barras lado a lado, a de pausas ainda vazia, e o espaço do botão de contestar pulsando. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | medidas e participação |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira e a fila do atendimento com dois atendentes no balcão. | Helena `apresentar` | fila | passar a vez |
+| 11 | “Uma opção é comparar o tempo de entrega com o número de pausas.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Uma opção é comparar o tempo de entrega com o número de pausas. Quem faz as entregas precisa participar da revisão. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira e a fila do atendimento com dois atendentes no balcão. | Helena `apresentar` | fila | passar a vez |
 
 **Voz do Dedé:** “Meu primo chega em casa moído, e o aplicativo comemora.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

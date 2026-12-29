@@ -203,7 +203,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 133,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "quarto-dede",
       "objetos": [
@@ -335,19 +335,30 @@
           "detalhe": "Um extrato de cinco linhas: 95 no começo, Pix +65, débito −42, limite 80 e transferência de amanhã −30; o saldo fica vazio."
         },
         {
-          "ancora": "o saldo de hoje passa de cem reais?",
+          "ancora": "E o que muda amanhã?",
           "alvo": "extrato-cinco-linhas",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "O extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100. Pausa de 4 s."
         },
         {
-          "ancora": "o saldo de hoje passa de cem reais?",
+          "ancora": "E o que muda amanhã?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Na atividade, comece pela mostra de fotos",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Na atividade, comece pela mostra de fotos",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "O extrato de cinco linhas com o saldo vazio e a marca tracejada em 100; o limite e a transferência de amanhã ficam nas suas linhas, sem conta."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a02-p01",
@@ -483,7 +494,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 109,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "escrivaninha-dede",
       "objetos": [
@@ -621,9 +632,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, decida qual equipe precisa do cabo agora e explique por quê",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Primeiro, decida qual equipe precisa do cabo agora e explique por quê",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "A folha do festival com o saldo de março, as entradas, as saídas e o bilhete da promessa; o resultado de abril e o saldo final ficam vazios."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a03-p01",
@@ -766,7 +788,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 127,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "linha-meta",
       "objetos": [
@@ -892,9 +914,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece comparando os dois pedidos de camisetas com a entrega incluída",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Comece comparando os dois pedidos de camisetas com a entrega incluída",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "A barra da meta de 500 com 145 pintados, o trecho que falta pontilhado e os blocos de 60 fora da linha dos meses."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a04-p01",
@@ -1025,7 +1058,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena"],
       "cenario": "vitrine-ingresso",
       "objetos": [
@@ -1141,9 +1174,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Volte ao fundo de som e confira como a verba foi dividida",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Volte ao fundo de som e confira como a verba foi dividida",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "A câmera de 480 com as setas de +25% e −25% e as etiquetas seguintes vazias, ao lado da linha tracejada de 480."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a05-p01",
@@ -1279,7 +1323,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "zappy"],
       "cenario": "quadro-caminhos",
       "objetos": [
@@ -1422,9 +1466,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece combinando a taxa e o prazo na mesma unidade",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Comece combinando a taxa e o prazo na mesma unidade",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "O quadro dos dois caminhos com 400 no começo e as colunas do primeiro e do segundo período vazias."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a06-p01",
@@ -1548,7 +1603,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 109,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "ponto-onibus",
       "objetos": [
@@ -1682,9 +1737,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, veja quanto da prestação reduz a dívida",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Primeiro, veja quanto da prestação reduz a dívida",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "A cesta da equipe e a verba lado a lado, com as setas de +25% e +5% e os trechos novos pontilhados, sem valores."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a07-p01",
@@ -1821,7 +1887,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a07-p02",
       "aula": 7,
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 111,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "vila-exemplo",
       "objetos": [
@@ -1934,9 +2000,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Leia primeiro o boletim e confira a unidade de cada número",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Leia primeiro o boletim e confira a unidade de cada número",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "O painel da ilha com os quatro cartões, a caixa da produção vazia e as casinhas com ponto de interrogação."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a08-p01",
@@ -2080,7 +2157,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 115,
+      "duracaoEstimadaS": 124,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "quarto-dede-show",
       "objetos": [
@@ -2221,9 +2298,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "No extrato do projeto, separe o rendimento das entradas e saídas",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "No extrato do projeto, separe o rendimento das entradas e saídas",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "O calendário com o dia 18 circulado e os cartões A, B e C fora dele, sem ligação."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a09-p01",
@@ -2348,7 +2436,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 103,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "anuncio-cdi",
       "objetos": [
@@ -2473,9 +2561,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece identificando a regra de cada contrato",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Comece identificando a regra de cada contrato",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "Os cartões A e B, o cartão do CDI de 12% e as duas barras vazias na escala de taxas."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a10-p01",
@@ -2607,7 +2706,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 121,
+      "duracaoEstimadaS": 130,
       "elenco": ["helena", "zappy"],
       "cenario": "rua-governo",
       "objetos": [
@@ -2763,9 +2862,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, verifique o saldo no aniversário do depósito",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Primeiro, verifique o saldo no aniversário do depósito",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "As linhas do Educa mais e do Renda mais começando no mesmo mês, com o cartão de 200 e sem marquinhas."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a11-p01",
@@ -2905,7 +3015,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 111,
       "elenco": ["helena", "zappy"],
       "cenario": "painel-escudo",
       "objetos": [
@@ -3034,9 +3144,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Identifique antes quem deve o dinheiro em cada aplicação",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Identifique antes quem deve o dinheiro em cada aplicação",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "Os prédios do mesmo grupo com o CDB de 185 mil e o RDB de 95 mil ao lado da régua do escudo, sem soma."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a12-p01",
@@ -3183,7 +3304,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a12-p02",
       "aula": 12,
-      "duracaoEstimadaS": 110,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "zappy"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -3338,9 +3459,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, reconstrua o caixa com o que saiu e o que voltou",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Primeiro, reconstrua o caixa com o que saiu e o que voltou",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "A carteira com as barras de 300 e 100, os cartões de +10% e −20% e o placar em branco."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a13-p01",
@@ -3491,7 +3623,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 114,
       "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "padaria",
       "objetos": [
@@ -3628,9 +3760,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece comparando o ganho líquido com a mudança no preço da cesta",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Comece comparando o ganho líquido com a mudança no preço da cesta",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "A linha do tempo com 400 no começo, 450 no fim e o cartão de 10% ao ano; os valores levados à mesma data ficam vazios."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     },
     {
       "clipe": "olitef-arquiteto-fundamentos-a14-p01",
@@ -3788,7 +3931,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a14-p02",
       "aula": 14,
-      "duracaoEstimadaS": 113,
+      "duracaoEstimadaS": 123,
       "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "mesa-prova",
       "objetos": [
@@ -3947,9 +4090,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, confira quanto cada loja cobra nas condições da oferta",
+          "alvo": "ordem-dos-casos",
+          "mecanismo": "aparecer",
+          "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+        },
+        {
+          "ancora": "Primeiro, confira quanto cada loja cobra nas condições da oferta",
+          "alvo": "helena",
+          "pose": "apontar-d"
         }
       ],
-      "terminaEm": "O cartão da questão de 750 e 840 com a resposta vazia e a palavra que decide ainda sem contorno."
+      "terminaEm": "Os dois casos na ordem da atividade, com o primeiro em destaque."
     }
   ]
 }

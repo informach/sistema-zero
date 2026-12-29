@@ -95,9 +95,9 @@ for (const [tier, games] of [
   ['inventor-intermediario', inventorIntermediateGames],
   ['inventor-avancado', inventorAdvancedGames],
 ] as const)
-  test(tier + ' · nenhuma rodada mostra código ou "RR$" no lugar do valor', async () => {
-    const falhas: string[] = []
-    for (const [gi, game] of games.entries())
+  for (const [gi, game] of games.entries())
+    test(`${tier} · jogo ${gi + 1} · nenhuma rodada mostra código ou "RR$" no lugar do valor`, async () => {
+      const falhas: string[] = []
       for (const [ri, round] of game.rounds.entries()) {
         const tela = await abrir(tier, gi + 1, ri)
         // Um passo do controle também redesenha a leitura.
@@ -108,8 +108,8 @@ for (const [tier, games] of [
         if (!texto.trim()) falhas.push(`${gi + 1}.${ri + 1}: tela vazia`)
         tela.fechar()
       }
-    expect(falhas).toEqual([])
-  })
+      expect(falhas).toEqual([])
+    })
 
 test('Inventor · a conta do Ganho constante aparece inteira', async () => {
   const tela = await abrir('inventor', 9, 0)

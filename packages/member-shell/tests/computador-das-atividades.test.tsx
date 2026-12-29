@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
 import {
   type Command,
+  eixos,
   FAIXAS_DO_COMPUTADOR,
   type Machine,
   reproduzir,
@@ -17,6 +18,7 @@ import { faltaNoExplorador } from '../src/components/activity-library/games/expl
 import { ehFaiscaFinArt } from '../src/components/activity-library/games/faisca-fin-art'
 import MesaVirtual from '../src/components/simulador'
 import { desenhoDoComputador } from '../src/components/simulador/desenhos'
+import { ultimoAvisoDaFeira } from '../src/components/simulador/editores'
 import { chaveLivre, exemploLivre, naMesa, restaurar } from '../src/components/simulador/livre'
 import { ambienteLivre } from '../src/components/simulador/meu-computador'
 import { MissaoNaAula } from '../src/components/simulador/na-aula'
@@ -79,7 +81,15 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
     const { example } = solution
     for (const n of new Set([0, 1, Math.ceil(example.length / 2), example.length])) {
       const html = mesa(config, example.slice(0, n) as Command[])
-      expect(html, `${onde}, ação ${n}`).toContain('kz-computador')
+      const direta =
+        config.apps.length === 1 && (config.typing || typeof config.workshop === 'object')
+      expect(html, `${onde}, ação ${n}`).toContain(
+        direta
+          ? n === example.length
+            ? 'Rodada concluída!'
+            : 'kz-pratica-direta'
+          : 'kz-computador',
+      )
       expect(html, `${onde}, ação ${n}`).not.toMatch(/NaN|undefined|\[object/)
     }
     const conferir = (steps: Command[]) =>
@@ -112,7 +122,13 @@ test('toda figura pedida pelas missões tem desenho', () => {
 })
 
 test('as telas usam só as peças do design system: nenhuma classe solta, nenhuma sem visual', () => {
-  const css = ['computador/moldura.css', 'computador/programas.css', 'pecas.css']
+  const css = [
+    'computador/moldura.css',
+    'computador/programas.css',
+    'computador/oficina.css',
+    'computador/laboratorios.css',
+    'pecas.css',
+  ]
     .map((a) => readFileSync(join(PECAS, a), 'utf8'))
     .join('\n')
   const achados: string[] = []
@@ -310,6 +326,31 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })
 
+test('as combinações dos controles do Inventor produzem medidas e desenhos finitos', async () => {
+  const { FiguraOficina } = await import('../src/components/simulador/figuras-oficina')
+  const { observar } = await import('../src/components/simulador/observacoes')
+  const tipos = new Set(rodadas().map((r) => r.config.workshop))
+  let total = 0
+  for (const tipo of tipos) {
+    if (typeof tipo !== 'string') continue
+    const todos = eixos(tipo).reduce<number[][]>(
+      (lista, [, valores]) =>
+        lista.flatMap((atual) => Object.keys(valores).map((v) => [...atual, Number(v)])),
+      [[]],
+    )
+    for (const valores of todos) {
+      const resultado = observar(tipo, valores)
+      const svg = renderToStaticMarkup(<FiguraOficina tipo={tipo} valores={valores} />)
+      expect(resultado.length).toBeGreaterThan(0)
+      expect(resultado + svg, `${tipo} ${valores.join(',')}`).not.toMatch(
+        /NaN|Infinity|undefined|\[object/,
+      )
+      total++
+    }
+  }
+  expect(total).toBeGreaterThan(1000)
+})
+
 test('a Oficina abre sem mesa, menu ou controles de janela. No computador mantém o X', () => {
   for (const band of FAIXAS_DO_COMPUTADOR) {
     const c: SimConfig = {
@@ -407,4 +448,20 @@ test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela chei
       expect(tela).not.toContain('aria-label="Fechar"')
     }
   }
+})
+
+test('a feira retoma a última versão local do texto sem mudar a ordem dos arquivos', () => {
+  const base = { name: 'Aviso', kind: 'texto' as const, folder: 'pc', origin: 'feira' }
+  const arquivos: Machine['files'] = [
+    { ...base, id: 'primeiro', body: 'Rascunho' },
+    { ...base, id: 'segundo', body: 'Feira das 9 às 16 horas' },
+    { ...base, id: 'antigo', body: 'Exemplo anterior' },
+    { ...base, id: 'outro', folder: 'lixo', body: 'Descartado' },
+    { ...base, id: 'foto', kind: 'imagem', body: 'Mapa' },
+  ]
+  const antes = structuredClone(arquivos)
+  expect(ultimoAvisoDaFeira(arquivos)).toBe('Feira das 9 às 16 horas')
+  expect(arquivos).toEqual(antes)
+  expect(ultimoAvisoDaFeira(arquivos.slice(2))).toBeUndefined()
+  expect(ultimoAvisoDaFeira([])).toBeUndefined()
 })

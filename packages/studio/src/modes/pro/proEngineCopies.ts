@@ -172,8 +172,10 @@ async function multiplayerRuntimeFor(
   if (engineId === 'game-3d-advanced')
     return (await import('../../official-extensions/game-3d-advanced/multiplayerRuntime'))
       .gameKit3DMultiplayerRuntimeWithoutSceneFor
-  return (await import('../../official-extensions/multiplayer/preview/world3dPrelude'))
-    .WORLD_3D_PREVIEW_ENGINE.multiplayerRuntimeFor
+  // O Mundo 3D do Pro (MP-44) entra sem o cenário: a foto do mundo do Pro não leva o carregador do
+  // cenário (a tabela continua a de antes; o Clássico abre as duas variantes desde a MP-38).
+  return (await import('../../official-extensions/world-3d/multiplayerRuntime'))
+    .world3DMultiplayerRuntimeWithoutSceneFor
 }
 
 async function currentProMultiplayerEngineCopies(

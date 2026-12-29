@@ -1,0 +1,285 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-9",
+  "title": "Arquivo de missão",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Cartaz final de verdade\n\nUsar metadados para recuperar uma versão e compactar sequências sem perda.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Nove bandeirinhas em três grupos\n\nUsar metadados para recuperar uma versão e compactar sequências sem perda.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a09-p02\n\nAntes do Faça você, mostre Arquivos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nAntes de editar, comparo autor e data. Copiar e colar deixa o original onde está. Dou um nome à cópia e abro de novo para conferir o conteúdo."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Os metadados, como a data e o formato, ajudam a achar a versão certa quando o nome não ajuda, como no cartaz final de verdade da Debinha. O formato diz se dá para editar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere a versão aprovada no dia 8 para editar, sem perder o original.",
+                "hints": [
+                  "Compare dia e tipo, não só a data.",
+                  "Qual opção deixa a versão aprovada disponível?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "versoes",
+                  "historia": "A Debinha precisa mudar só o título do cartaz da feira. Na pasta, há três arquivos com quase o mesmo nome: cartaz final, cartaz final 2 e cartaz final de verdade. O nome não ajuda. O que ajuda são as informações sobre o arquivo, como a data de alteração e o formato. Elas se chamam metadados. O formato diz o que dá para fazer: o arquivo do editor guarda as camadas; a imagem pronta serve para mostrar, mas virou uma figura só. Eu aprovei o cartaz na segunda-feira, e na terça o Dedé mexeu nas cores sem avisar. Olhe as datas e aponte o arquivo alterado por último. Isso, o de terça, com as cores do Dedé. Para mudar o título sem perder o cartaz aprovado, o que ela faz antes de começar a editar? Primeiro faça uma cópia. Na missão, confira também a data e o formato.",
+                  "titulo": "Cartaz final de verdade",
+                  "quadro": "Dia 8 • v1 em camadas e imagem PNG. Dia 9 • v2 em camadas.",
+                  "grupos": [
+                    {
+                      "nome": "Abrir",
+                      "opcoes": ["v2 • Dia 9", "PNG • Dia 8", "v1 • Dia 8"]
+                    },
+                    {
+                      "nome": "Salvar",
+                      "opcoes": ["Substituir original", "Duplicar e renomear"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "versoes",
+                  "planos": [[2, 1]],
+                  "ajuste": "Só uma versão reúne o dia pedido e as camadas.",
+                  "tente": "A versão certa está aberta. Agora, ao salvar: o original aprovado continua guardado?",
+                  "explanation": "A v1 ficou intacta. A nova cópia está pronta para editar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Compactar é escrever cada grupo seguido da mesma cor como quantidade e cor. Quem recebe monta tudo de novo sem perda, como as bandeirinhas do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compacte a faixa em grupos de cor e reconstrua o desenho.",
+                "hints": [
+                  "Procure o primeiro ponto onde a cor muda.",
+                  "Há dois grupos azuis separados."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "compactar",
+                  "historia": "Na festa junina, o Dedé precisa mandar por mensagem as cores de um varal: amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela. Escrever uma por uma dá trabalho. Então ele escreveu cada grupo seguido da mesma cor: 4 amarelas, 3 vermelhas, 2 amarelas. As amarelas do fim são outro grupo, porque a vermelha ficou no meio. Isso é compactar: guardar a mesma informação com menos símbolos. E sem perda: quem recebe consegue montar o varal de novo. Quantas bandeirinhas tem o varal inteiro? Diga em voz alta. Nove: quatro, mais três, mais duas. E num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos? Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.",
+                  "titulo": "Nove bandeirinhas em três grupos",
+                  "quadro": "A é azul. B é branco. Conte grupos contínuos, da esquerda para a direita.",
+                  "previsao": {
+                    "nome": "O desenho reconstruído terá quantos pixels?",
+                    "opcoes": ["6", "8", "10"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Primeiro grupo A",
+                      "opcoes": ["2", "3", "4"]
+                    },
+                    {
+                      "nome": "Grupo B",
+                      "opcoes": ["1", "2", "3"]
+                    },
+                    {
+                      "nome": "Último grupo A",
+                      "opcoes": ["2", "3", "4"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "compactar",
+                  "planos": [[1, 1, 1]],
+                  "ajuste": "O primeiro grupo termina quando aparece o branco.",
+                  "tente": "O primeiro grupo está certo. Agora conte o branco e o último azul, sem juntar os dois azuis.",
+                  "explanation": "A3 B2 A3 usa seis símbolos sem espaços e recupera os oito pixels originais."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Rota aprovada na nuvem",
+              "rever": "O nome final pode enganar. Compare os detalhes dos arquivos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere a rota de Helena do dia 8. Cole uma cópia em Este PC, renomeie para Ensaio e abra a cópia. Preserve o original na Nuvem.",
+                "hints": ["O nome final pode enganar. Compare os detalhes dos arquivos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-9-3",
+                  "band": "inventor",
+                  "title": "Rota aprovada na nuvem",
+                  "goal": "Recupere a rota de Helena do dia 8. Cole uma cópia em Este PC, renomeie para Ensaio e abra a cópia. Preserve o original na Nuvem.",
+                  "help": "O nome final pode enganar. Compare os detalhes dos arquivos.",
+                  "apps": ["Arquivos", "Lixeira"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [
+                    {
+                      "id": "velha",
+                      "folder": "nuvem",
+                      "kind": "texto",
+                      "name": "Rota final",
+                      "info": {
+                        "who": "Júlio",
+                        "when": "Dia 7"
+                      },
+                      "body": "Rascunho pelo vale."
+                    },
+                    {
+                      "id": "rota",
+                      "folder": "nuvem",
+                      "kind": "texto",
+                      "name": "Rota do posto",
+                      "info": {
+                        "who": "Helena",
+                        "when": "Dia 8"
+                      },
+                      "body": "Caminho aprovado pela ponte."
+                    },
+                    {
+                      "id": "mapa",
+                      "folder": "lixo",
+                      "from": "pc",
+                      "kind": "texto",
+                      "name": "Legenda",
+                      "body": "Ponte em azul."
+                    }
+                  ],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Recuperar a legenda",
+                      "app": "Lixeira",
+                      "say": "Restaure a Legenda da Lixeira.",
+                      "tip": "Procure o arquivo que explica o mapa.",
+                      "done": [
+                        {
+                          "key": "restaurou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Copiar a rota",
+                      "app": "Arquivos",
+                      "say": "Na Nuvem, copie a rota de Helena do dia 8 e cole em Este PC.",
+                      "tip": "Compare autor e dia. Copiar mantém a versão na Nuvem.",
+                      "done": [
+                        {
+                          "key": "em:rota:pc"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Conferir a cópia",
+                      "app": "Arquivos",
+                      "say": "Em Este PC, renomeie a cópia para Ensaio e abra o arquivo.",
+                      "tip": "Confirme o nome antes de abrir a cópia.",
+                      "done": [
+                        {
+                          "key": "revisao:rota"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-9-3",
+                  "rules": [
+                    {
+                      "key": "em:mapa:pc",
+                      "accept": ["sim"],
+                      "hint": "Restaure a legenda em Este PC."
+                    },
+                    {
+                      "key": "revisao:rota",
+                      "accept": ["Ensaio"],
+                      "hint": "Reabra a cópia com o nome Ensaio e preserve o arquivo da Nuvem."
+                    },
+                    {
+                      "key": "nome:rota",
+                      "accept": ["Rota do posto"],
+                      "hint": "Mantenha o nome original da rota na Nuvem."
+                    }
+                  ],
+                  "example": [
+                    ["restaurar", "mapa"],
+                    ["copiar", "rota"],
+                    ["colar", "pc"],
+                    ["renomear:novo-1", "Ensaio"],
+                    ["abrir", "novo-1"]
+                  ],
+                  "explanation": "O original segue disponível. A cópia aberta em Este PC está pronta para os testes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Cartaz final de verdade",
+      "objective": "Usar metadados para recuperar uma versão e compactar sequências sem perda.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Nove bandeirinhas em três grupos",
+      "objective": "Usar metadados para recuperar uma versão e compactar sequências sem perda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Usar metadados para recuperar uma versão e compactar sequências sem perda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

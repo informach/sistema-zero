@@ -1,6 +1,7 @@
 import { defineExplorador, xnotYet, xok } from '../base'
 import { fatos, oQueFalta, passosDaMissao } from './conferencia'
 import { marcaDe, type SimConfig, simConfig, simPlay, simSolution } from './contrato'
+import { estatistico, geometrico } from './laboratorios'
 import { casasDoDesenho, coresDaMissao, iniciar, quantosSlides, reproduzir } from './maquina'
 import { painelDe } from './painel'
 
@@ -8,6 +9,9 @@ export * from './busca'
 export * from './conferencia'
 export * from './contrato'
 export * from './digitacao'
+export * from './experimentos'
+export * from './fluxograma'
+export * from './laboratorios'
 export * from './maquina'
 export * from './painel'
 
@@ -98,9 +102,23 @@ export const simLogica = defineExplorador(
     configIssue(c) {
       if (new Set(c.apps).size !== c.apps.length || c.data.some((x) => !Number.isFinite(x)))
         return [['apps'], 'Revise os aplicativos.']
+      if (
+        c.lab &&
+        c.apps[0] !==
+          (geometrico(c.lab) ? 'Geometria' : estatistico(c.lab) ? 'Planilha' : 'Laboratório')
+      )
+        return [['apps'], 'Selecione o aplicativo correspondente ao laboratório.']
+      if (c.treinoLivre && c.typing)
+        return [['typing'], 'O treino livre e a digitação avaliada usam modos diferentes.']
+      if (c.apps.includes('Fluxograma') !== Boolean(c.flow))
+        return [['flow'], 'Inclua o programa e as entradas do fluxograma juntos.']
+      if (typeof c.workshop === 'object' && c.workshop.round > 3 && c.band !== 'arquiteto')
+        return [['workshop'], 'Pedido exclusivo do Arquiteto.']
+      if (c.lab && (c.flow || c.workshop))
+        return [['lab'], 'Escolha apenas um ambiente por missão.']
       if (c.typing && !c.apps.includes('Digitação'))
         return [['apps'], 'Inclua o aplicativo Digitação.']
-      if (c.workshop && !c.apps.includes('Oficina de Ideias'))
+      if (typeof c.workshop === 'object' && !c.apps.includes('Oficina de Ideias'))
         return [['apps'], 'Inclua a Oficina de Ideias.']
       const alvo = c.typing?.phrase
       if (alvo && c.band === 'faisca' && !/^(?:[aeiou]+|[123]+)$/.test(alvo))

@@ -1,0 +1,364 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-5",
+  "title": "O tempo e os juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando os juros entram na base\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p02\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO mesmo número ao lado do sinal de porcentagem pode valer para um mês ou para um ano inteiro. Em juros simples, uso sempre o capital inicial.\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa coluna dos compostos, os juros recebidos entram na base seguinte. Nos simples, mantenho o capital inicial. Vamos procurar o primeiro mês em que os saldos se separam."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma simulação calcula juros simples sobre R$ 300 por três meses. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete os juros de um mês, os de três meses e o total a pagar. Uma peça sobra.",
+                "hints": [
+                  "Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
+                  "Observe a base da taxa e a unidade do prazo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Por que cada mês soma o mesmo valor?",
+                  "titulo": "Taxa por mês",
+                  "consulta": "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juro de 1 mês", "Juros de 3 meses", "Montante"],
+                    "itens": ["R$ 318", "R$ 18", "R$ 6", "R$ 306"]
+                  },
+                  "respostas": [
+                    "A taxa incide nos R$ 300 iniciais.",
+                    "O mês seguinte sempre rende mais.",
+                    "A taxa é anual."
+                  ],
+                  "leituras": [
+                    "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras. Destinos. Juro de 1 mês, Juros de 3 meses, Montante. Peças. R$ 318, R$ 18, R$ 6, R$ 306.",
+                    "Opção 1. A taxa incide nos R$ 300 iniciais. Opção 2. O mês seguinte sempre rende mais. Opção 3. A taxa é anual."
+                  ],
+                  "previsao": {
+                    "pergunta": "Os juros totais passam de R$ 20?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
+                  "tente": "Teste a explicação. Observe a base da taxa e a unidade do prazo.",
+                  "explanation": "Cada mês soma R$ 6 porque o capital de referência permanece R$ 300. Três meses geram R$ 18 de juros e montante de R$ 318."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Duas simulações começam com R$ 200: uma com juros simples, outra juntando os juros ao saldo. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada saldo ao período e ao tipo de juros. Uma peça sobra.",
+                "hints": [
+                  "Em cada caminho, ache a base do segundo período antes de somar.",
+                  "Subtraia os dois acréscimos do segundo período."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "De onde vem a diferença?",
+                  "titulo": "Base em movimento",
+                  "consulta": "Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Após 1 período, ambas", "Final simples", "Final composto"],
+                    "itens": ["R$ 240", "R$ 242", "R$ 220", "R$ 244"]
+                  },
+                  "respostas": [
+                    "De um novo depósito.",
+                    "De uma mudança da taxa.",
+                    "De 10% sobre os R$ 20 de juros anteriores."
+                  ],
+                  "leituras": [
+                    "Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros. Destinos. Após 1 período, ambas, Final simples, Final composto. Peças. R$ 240, R$ 242, R$ 220, R$ 244.",
+                    "Opção 1. De um novo depósito. Opção 2. De uma mudança da taxa. Opção 3. De 10% sobre os R$ 20 de juros anteriores."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é a diferença entre os dois no fim?",
+                    "opcoes": ["R$ 20", "R$ 2", "Nenhuma"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Em cada caminho, ache a base do segundo período antes de somar.",
+                  "tente": "Teste a explicação. Subtraia os dois acréscimos do segundo período.",
+                  "explanation": "Com juros simples, entram mais R$ 20. Com capitalização, 10% de R$ 220 são R$ 22. Os R$ 2 extras vêm dos juros já acumulados."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Mês ou ano?",
+              "rever": "Conte quantas vezes cabe o período da taxa no prazo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique R$ 600 por doze meses a dois por cento simples ao mês. Compare os testes antes de concluir.",
+                "hints": ["Conte quantas vezes cabe o período da taxa no prazo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-5-3",
+                  "band": "inventor",
+                  "title": "Mês ou ano?",
+                  "goal": "Aplique R$ 600 por doze meses a dois por cento simples ao mês. Compare os testes antes de concluir.",
+                  "help": "Conte quantas vezes cabe o período da taxa no prazo.",
+                  "apps": ["Banco"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual contrato gerou mais juros nesse prazo?",
+                      "choices": ["O de taxa mensal", "Os dois geraram o mesmo"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Banco",
+                      "say": "Aplique R$ 600 por doze meses a dois por cento simples ao mês. Use Testar.",
+                      "tip": "Conte quantas vezes cabe o período da taxa no prazo.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,12"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Banco",
+                      "say": "Mude só a unidade da taxa para ao ano. Use Testar.",
+                      "tip": "Conte quantas vezes cabe o período da taxa no prazo.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,12"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Conte quantas vezes cabe o período da taxa no prazo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "juros"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-5-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,12",
+                      "accept": ["sim"],
+                      "hint": "Aplique R$ 600 por doze meses a dois por cento simples ao mês."
+                    },
+                    {
+                      "key": "ensaio:1,12",
+                      "accept": ["sim"],
+                      "hint": "Mude só a unidade da taxa para ao ano."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O de taxa mensal"],
+                      "hint": "Conte quantas vezes cabe o período da taxa no prazo."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,12"],
+                    ["ensaiar", "1,12"],
+                    ["campo:fim", "O de taxa mensal"]
+                  ],
+                  "explanation": "Uma taxa mensal foi aplicada doze vezes. A anual foi aplicada uma vez."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quando as curvas se separam?",
+              "rever": "Avance um de cada vez e veja o que muda de um para o outro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare juros simples e compostos sobre R$ 100 à taxa fictícia de dez por cento ao mês. Pare no segundo mês.",
+                "hints": ["Avance um de cada vez e veja o que muda de um para o outro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-5-4",
+                  "band": "inventor",
+                  "title": "Quando as curvas se separam?",
+                  "goal": "Compare juros simples e compostos sobre R$ 100 à taxa fictícia de dez por cento ao mês. Pare no segundo mês.",
+                  "help": "Avance um de cada vez e veja o que muda de um para o outro.",
+                  "apps": ["Banco", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que apareceu uma diferença?",
+                      "choices": [
+                        "Mudou a taxa",
+                        "Os juros anteriores entraram na base do composto"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Avançar 2 meses",
+                      "app": "Banco",
+                      "say": "Em Banco, avance até o mês 2, um passo de cada vez.",
+                      "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                      "done": [
+                        {
+                          "key": "periodos",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Leia o valor e responda embaixo.",
+                      "tip": "Compare a base dos juros no segundo mês.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "periodos",
+                    "nome": "Meses",
+                    "max": 4,
+                    "inicio": 100,
+                    "conta": {
+                      "tipo": "juro",
+                      "porcento": 10,
+                      "composto": true,
+                      "comparar": true
+                    },
+                    "rotulo": "Saldo"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-5-4",
+                  "rules": [
+                    {
+                      "key": "periodos",
+                      "accept": ["2"],
+                      "hint": "Confira o mês seguinte ao primeiro crédito."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os juros anteriores entraram na base do composto"],
+                      "hint": "Compare a base dos juros no segundo mês."
+                    }
+                  ],
+                  "example": [
+                    ["periodos", "2"],
+                    ["campo:fim", "Os juros anteriores entraram na base do composto"]
+                  ],
+                  "explanation": "No primeiro mês os saldos coincidem. No segundo, só o composto remunera também os juros anteriores."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O valor inicial como referência",
+      "objective": "Distinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando os juros entram na base",
+      "objective": "Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar juros simples e compostos em períodos de mesma duração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

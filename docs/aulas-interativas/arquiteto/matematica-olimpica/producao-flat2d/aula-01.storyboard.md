@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro
 
 ## Clipe video-1-ideia · A regra que o robô precisa seguir
 
-Duração estimada: 134 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 138 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 134 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 | 8 | “A hipótese do Dedé: o maior cartão vai na centena, o segundo na dezena e o menor na unidade.” | detalhe | Na área Hipótese, três casas tracejadas com os rótulos “maior”, “segundo” e “menor”. | só a voz da Helena | problema | registrar a hipótese |
 | 9 | “Ele testou com três, oito e um e chegou a oitocentos e trinta e um.” | detalhe | Na área Teste, os cartões 3, 8 e 1 entram nas casas na ordem 8, 3 e 1; embaixo, 831 grande. | só a voz da Helena | hipótese | testar |
 | 10 | “Um teste que deu certo prova que a regra vale sempre?” | detalhe | O 831 parado; um ponto de interrogação aparece entre a área Hipótese e a área Teste. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | pôr a hipótese à prova |
-| 11 | “Escreva o número como cem vezes a mais dez vezes b mais c: o a é o algarismo da centena, o b, o da dezena, e o c, o da unidade.” | detalhe | Embaixo do 831 aparece 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”. | só a voz da Helena | teste | notação com significado |
+| 11 | “Veja o número escrito como cem vezes a mais dez vezes b mais c: o a é o algarismo da centena, o b, o da dezena, e o c, o da unidade.” | detalhe | Embaixo do 831 aparece 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”. | só a voz da Helena | teste | notação com significado |
 | 12 | “Agora troque a e b de lugar.” | detalhe | Lado a lado: 100a + 10b e 100b + 10a; embaixo, a subtração das duas dá 90(a − b), com uma seta para cima quando a > b. | só a voz da Helena | notação | justificar pela notação |
 | 13 | “Com a dezena e a unidade, a conta é a mesma, com nove no lugar de noventa.” | detalhe | Ao lado, 10b + c contra 10c + b, com 9(b − c) embaixo; a área Teste ganha um contorno verde. | só a voz da Helena | notação | nomear a ideia |
 | 14 | “E a regra espelhada, para o menor número?” | medio | Helena de frente; ao lado dela, 038 riscado e, embaixo, 308 com o rótulo “a centena não pode ser zero”. | Helena `apresentar` (atencao); Dedé `repouso` | quadro | o limite da ideia |
@@ -58,7 +58,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 
 ## Clipe video-1-conferir · Revisão com critério: o zero não guarda a casa
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

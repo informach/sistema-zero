@@ -1,0 +1,466 @@
+{
+  "aula": 13,
+  "titulo": "Quem fica de fora?",
+  "manifesto": "cursos/computacao/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. [curious] Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. [interested, animated voice] Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. [short pause] [pleased, lively voice] O oitavo A, com 10. [thoughtful] Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total? [short pause] [pleased, lively voice] No B, falta computador para uma parcela maior. Pelo total sozinho, o B ficaria para depois. [upbeat, encouraging voice] Na feira, você vai decidir qual bairro recebe primeiro o transporte de apoio.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a13-p01",
+        "aula": 13,
+        "titulo": "Número ou proporção?",
+        "duracaoEstimadaS": 72,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "notebooks-para-emprestar",
+          "turma-a",
+          "turma-b",
+          "barras-de-pessoas",
+          "barras-de-proporcao",
+          "criterio",
+          "mapa-dos-bairros"
+        ],
+        "planos": [
+          {
+            "ancora": "A escola conseguiu alguns notebooks para emprestar",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "No oitavo A, 10 de 40 estudantes não têm computador em casa;",
+            "plano": "detalhe",
+            "alvo": "turma-a"
+          },
+          {
+            "ancora": "no oitavo B, 9 de 20.",
+            "plano": "detalhe",
+            "alvo": "turma-b"
+          },
+          {
+            "ancora": "Pelo número de pessoas, o A parece precisar mais: 10 contra 9.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Dentro do A, 10 em 40 é um em cada quatro, 25%.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Dentro do B, 9 em 20 é quase metade, 45%.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Em número de pessoas, qual turma tem mais estudantes sem computador?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O oitavo A, com 10.",
+            "plano": "detalhe",
+            "alvo": "turma-a"
+          },
+          {
+            "ancora": "Se a pergunta é onde a falta pesa mais,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "No B, falta computador para uma parcela maior.",
+            "plano": "detalhe",
+            "alvo": "criterio"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A escola conseguiu alguns notebooks para emprestar",
+            "alvo": "notebooks-para-emprestar",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: uma pilha de notebooks fechados na área do objeto; o Dedé e a Debinha olham uma planilha ao lado da Helena"
+          },
+          {
+            "ancora": "A escola conseguiu alguns notebooks para emprestar",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A escola conseguiu alguns notebooks para emprestar",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A escola conseguiu alguns notebooks para emprestar",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No oitavo A, 10 de 40 estudantes não têm computador em casa;",
+            "alvo": "turma-a",
+            "mecanismo": "aparecer",
+            "detalhe": "No painel de estado, uma grade de 40 silhuetas com 10 destacadas e a etiqueta 8º A; uma etiqueta pequena de simulação no canto"
+          },
+          {
+            "ancora": "No oitavo A, 10 de 40 estudantes não têm computador em casa;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "no oitavo B, 9 de 20.",
+            "alvo": "turma-b",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado, uma grade de 20 silhuetas com 9 destacadas e a etiqueta 8º B"
+          },
+          {
+            "ancora": "no oitavo B, 9 de 20.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Pelo número de pessoas, o A parece precisar mais: 10 contra 9.",
+            "alvo": "barras-de-pessoas",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras na mesma escala de pessoas: 10 e 9"
+          },
+          {
+            "ancora": "Pelo número de pessoas, o A parece precisar mais: 10 contra 9.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Dentro do A, 10 em 40 é um em cada quatro, 25%.",
+            "alvo": "barras-de-proporcao",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "As barras mudam para uma escala de 0 a 100%: a do A fica em 25"
+          },
+          {
+            "ancora": "Dentro do A, 10 em 40 é um em cada quatro, 25%.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Dentro do B, 9 em 20 é quase metade, 45%.",
+            "alvo": "barras-de-proporcao",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A barra do B sobe até 45 na mesma escala"
+          },
+          {
+            "ancora": "Dentro do B, 9 em 20 é quase metade, 45%.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Dentro do B, 9 em 20 é quase metade, 45%.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Em número de pessoas, qual turma tem mais estudantes sem computador?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em número de pessoas, qual turma tem mais estudantes sem computador?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O oitavo A, com 10.",
+            "alvo": "turma-a",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "As 10 silhuetas destacadas do 8º A ganham contorno"
+          },
+          {
+            "ancora": "O oitavo A, com 10.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se a pergunta é onde a falta pesa mais,",
+            "alvo": "criterio",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "As duas escalas lado a lado, de pessoas e de proporção, com um cartão de critério em branco entre elas; nada é escolhido"
+          },
+          {
+            "ancora": "Se a pergunta é onde a falta pesa mais,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "No B, falta computador para uma parcela maior.",
+            "alvo": "criterio",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: No B, falta computador para uma parcela maior. Pelo total sozinho, o B ficaria para depois"
+          },
+          {
+            "ancora": "No B, falta computador para uma parcela maior.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "mapa-dos-bairros",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, um mapa com dois bairros e um micro-ônibus parado entre eles"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas escalas com o cartão de critério em branco e o mapa dos bairros com o micro-ônibus parado ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] O campeonato de jogos da escola abriu inscrição só por vídeo: dois minutos de apresentação, pelo aplicativo. Com wi-fi em casa, é fácil. Mas a prima da Debinha divide um celular com a família e tem um plano de dados que acaba no meio do mês. [engaging, energetic, conversational voice] O vídeo pesa mais que o plano inteiro dela. Ou seja, uma decisão técnica, o formato da inscrição, escolheu quem participa antes de qualquer partida. Isso também acontece entre bairros, cidades e países com acesso desigual à internet. [interested, animated voice] Quem fica de fora dessa inscrição? Aponte. [short pause] [pleased, lively voice] Quem não tem conexão nem dados suficientes. [thoughtful] Por que só gravar um vídeo parece fácil para quem decide as regras? Que pergunta faltou fazer antes? [short pause] [pleased, lively voice] Quem tem internet rápida pode nem perceber a barreira. Pergunte quem consegue enviar o vídeo e ofereça outra forma de inscrição.\n\n[engaging, energetic, conversational voice] Vou retomar a correção da feira. Agora a pergunta é quem consegue receber esse aviso. O crescimento do uso de internet não prova que o acesso chegou a todas as pessoas.\n\n[upbeat, encouraging voice] Agora é a sua vez: compare as proporções de dois bairros e, depois, monte uma inscrição para a feira que não deixe ninguém de fora. No editor de texto, revise sua proposta e salve o documento.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a13-p02",
+        "aula": 13,
+        "titulo": "Quem consegue se inscrever?",
+        "duracaoEstimadaS": 95,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "inscricao-por-video",
+          "casa-com-wifi",
+          "celular-da-prima",
+          "plano-de-dados",
+          "video-pesado",
+          "mapa-do-acesso",
+          "balcao-de-inscricao",
+          "computador-aq-0-13-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O campeonato de jogos da escola abriu inscrição só por vídeo:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Com wi-fi em casa, é fácil.",
+            "plano": "detalhe",
+            "alvo": "casa-com-wifi"
+          },
+          {
+            "ancora": "a prima da Debinha divide um celular com a família",
+            "plano": "detalhe",
+            "alvo": "celular-da-prima"
+          },
+          {
+            "ancora": "O vídeo pesa mais que o plano inteiro dela.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "uma decisão técnica, o formato da inscrição, escolheu quem participa",
+            "plano": "detalhe",
+            "alvo": "inscricao-por-video"
+          },
+          {
+            "ancora": "Isso também acontece entre bairros, cidades e países",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quem fica de fora dessa inscrição?",
+            "plano": "detalhe",
+            "alvo": "inscricao-por-video"
+          },
+          {
+            "ancora": "Quem não tem conexão nem dados suficientes.",
+            "plano": "detalhe",
+            "alvo": "celular-da-prima"
+          },
+          {
+            "ancora": "Por que só gravar um vídeo parece fácil para quem decide as regras?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quem tem internet rápida pode nem perceber a barreira.",
+            "plano": "detalhe",
+            "alvo": "video-pesado"
+          },
+          {
+            "ancora": "Vou retomar a correção da feira",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-13-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O campeonato de jogos da escola abriu inscrição só por vídeo:",
+            "alvo": "inscricao-por-video",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: na tela grande, a página de inscrição do campeonato com um único botão de enviar vídeo; a Debinha na bancada, de celular na mão"
+          },
+          {
+            "ancora": "O campeonato de jogos da escola abriu inscrição só por vídeo:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O campeonato de jogos da escola abriu inscrição só por vídeo:",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Com wi-fi em casa, é fácil.",
+            "alvo": "casa-com-wifi",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma casa com o ícone de wi-fi manda o vídeo, que chega inteiro à página"
+          },
+          {
+            "ancora": "Com wi-fi em casa, é fácil.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a prima da Debinha divide um celular com a família",
+            "alvo": "celular-da-prima",
+            "mecanismo": "aparecer",
+            "detalhe": "Numa chamada de vídeo no celular da Debinha, a prima em silhueta, com um celular passado de mão em mão por três silhuetas da família"
+          },
+          {
+            "ancora": "a prima da Debinha divide um celular com a família",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O vídeo pesa mais que o plano inteiro dela.",
+            "alvo": "video-pesado",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras na mesma escala: o plano de dados da prima, curto, e o tamanho do vídeo, bem mais longo"
+          },
+          {
+            "ancora": "O vídeo pesa mais que o plano inteiro dela.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "uma decisão técnica, o formato da inscrição, escolheu quem participa",
+            "alvo": "inscricao-por-video",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O botão de enviar vídeo vira um portão estreito; a casa com wi-fi passa, a prima fica do lado de fora"
+          },
+          {
+            "ancora": "uma decisão técnica, o formato da inscrição, escolheu quem participa",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Isso também acontece entre bairros, cidades e países",
+            "alvo": "mapa-do-acesso",
+            "mecanismo": "aparecer",
+            "detalhe": "Um mapa simplificado com regiões em dois tons e ícones de sinal forte e fraco; textura diferente em cada tom"
+          },
+          {
+            "ancora": "Isso também acontece entre bairros, cidades e países",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quem fica de fora dessa inscrição?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quem fica de fora dessa inscrição?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quem não tem conexão nem dados suficientes.",
+            "alvo": "celular-da-prima",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A prima e a família ganham contorno do lado de fora do portão"
+          },
+          {
+            "ancora": "Quem não tem conexão nem dados suficientes.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que só gravar um vídeo parece fácil para quem decide as regras?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Quem tem internet rápida pode nem perceber a barreira.",
+            "alvo": "video-pesado",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Quem tem internet rápida pode nem perceber a barreira. Pergunte quem consegue enviar o vídeo e ofereça outra forma de inscrição"
+          },
+          {
+            "ancora": "Quem tem internet rápida pode nem perceber a barreira.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Vou retomar a correção da feira",
+            "alvo": "computador-aq-0-13-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Texto na mesa do Arquiteto. Mostrar Oportunidades de acesso. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Qual região teve maior aumento, segundo o IBGE? Planeje um formato para conexão limitada. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "balcao-de-inscricao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa dos dois bairros e a página de inscrição da feira, ainda sem formato definido"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

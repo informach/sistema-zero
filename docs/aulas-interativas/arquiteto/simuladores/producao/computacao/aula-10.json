@@ -1,0 +1,455 @@
+{
+  "aula": 10,
+  "titulo": "O preço da permissão",
+  "manifesto": "cursos/computacao/aula-10.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé baixou um aplicativo de teste: qual personagem de anime você é? Antes do resultado, o aplicativo pediu três coisas: a câmera, para montar a foto com o personagem, a localização o tempo todo e a lista de contatos. [curious] Dado pessoal é o que diz quem você é, onde está ou com quem fala. A localização contínua mostra a sua rotina inteira: a casa, a escola, a hora em que você sai. E os contatos entregam gente que nunca baixou o aplicativo. A pergunta que resolve é: para esta tarefa, esse dado é necessário? [interested, animated voice] Qual dos três pedidos tem a ver com montar a foto? Aponte. [short pause] [pleased, lively voice] A câmera. Os outros dois não mudam o resultado. [thoughtful] Por que dar os contatos expõe pessoas que nem sabem que o aplicativo existe? [short pause] [pleased, lively voice] Na lista há nomes e números de outras pessoas. Autorizar o aplicativo pode compartilhar dados delas também. [upbeat, encouraging voice] Na feira, você vai decidir quais permissões o mapa precisa para traçar uma rota.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a10-p01",
+        "aula": 10,
+        "titulo": "Só o dado necessário",
+        "duracaoEstimadaS": 73,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "celular-do-dede",
+          "app-de-quiz",
+          "pedido-camera",
+          "pedido-localizacao",
+          "pedido-contatos",
+          "rotina-no-mapa",
+          "contatos-expostos",
+          "mapa-da-feira"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé baixou um aplicativo de teste:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a câmera, para montar a foto com o personagem,",
+            "plano": "detalhe",
+            "alvo": "pedido-camera"
+          },
+          {
+            "ancora": "a localização o tempo todo",
+            "plano": "detalhe",
+            "alvo": "pedido-localizacao"
+          },
+          {
+            "ancora": "e a lista de contatos.",
+            "plano": "detalhe",
+            "alvo": "pedido-contatos"
+          },
+          {
+            "ancora": "A localização contínua mostra a sua rotina inteira:",
+            "plano": "superior"
+          },
+          {
+            "ancora": "E os contatos entregam gente que nunca baixou o aplicativo.",
+            "plano": "detalhe",
+            "alvo": "contatos-expostos"
+          },
+          {
+            "ancora": "Qual dos três pedidos tem a ver com montar a foto?",
+            "plano": "detalhe",
+            "alvo": "app-de-quiz"
+          },
+          {
+            "ancora": "A câmera.",
+            "plano": "detalhe",
+            "alvo": "pedido-camera"
+          },
+          {
+            "ancora": "Por que dar os contatos expõe pessoas",
+            "plano": "detalhe",
+            "alvo": "contatos-expostos"
+          },
+          {
+            "ancora": "Na lista há nomes e números de outras pessoas.",
+            "plano": "detalhe",
+            "alvo": "contatos-expostos"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé baixou um aplicativo de teste:",
+            "alvo": "app-de-quiz",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de casa: o Dedé no sofá, animado, com o celular; na tela, um aplicativo de quiz genérico com um personagem desenhado, sem marca real"
+          },
+          {
+            "ancora": "O Dedé baixou um aplicativo de teste:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé baixou um aplicativo de teste:",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a câmera, para montar a foto com o personagem,",
+            "alvo": "pedido-camera",
+            "mecanismo": "aparecer",
+            "detalhe": "Um pedido de permissão desenhado, com o ícone de câmera e os botões sem texto"
+          },
+          {
+            "ancora": "a câmera, para montar a foto com o personagem,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a localização o tempo todo",
+            "alvo": "pedido-localizacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, um segundo pedido com o ícone de alfinete de mapa e um relógio"
+          },
+          {
+            "ancora": "a localização o tempo todo",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e a lista de contatos.",
+            "alvo": "pedido-contatos",
+            "mecanismo": "aparecer",
+            "detalhe": "Um terceiro pedido com o ícone de agenda"
+          },
+          {
+            "ancora": "e a lista de contatos.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e a lista de contatos.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "A localização contínua mostra a sua rotina inteira:",
+            "alvo": "rotina-no-mapa",
+            "mecanismo": "trajeto",
+            "detalhe": "Um mapa de bairro desenhado: um traço liga casa, escola e quadra, com pequenos relógios em cada parada"
+          },
+          {
+            "ancora": "A localização contínua mostra a sua rotina inteira:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E os contatos entregam gente que nunca baixou o aplicativo.",
+            "alvo": "contatos-expostos",
+            "mecanismo": "copiar",
+            "detalhe": "A agenda se copia para fora do celular como uma fila de silhuetas sem rosto; a agenda original fica"
+          },
+          {
+            "ancora": "E os contatos entregam gente que nunca baixou o aplicativo.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Qual dos três pedidos tem a ver com montar a foto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual dos três pedidos tem a ver com montar a foto?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A câmera.",
+            "alvo": "pedido-camera",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O pedido da câmera ganha contorno; os outros dois ficam como estão"
+          },
+          {
+            "ancora": "A câmera.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que dar os contatos expõe pessoas",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Na lista há nomes e números de outras pessoas.",
+            "alvo": "contatos-expostos",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Na lista há nomes e números de outras pessoas. Autorizar o aplicativo pode compartilhar dados delas também"
+          },
+          {
+            "ancora": "Na lista há nomes e números de outras pessoas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "mapa-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular com dois pedidos de permissão desenhados, sem resposta"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a fila de silhuetas dos contatos parada e o mapa da feira com dois pedidos sem resposta ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] A Debinha viu um sorteio de fone: era só se cadastrar com nome, e-mail e telefone. Nos termos, depois de muita rolagem, estava escrito: os dados poderão ser compartilhados com empresas parceiras para fins de marketing, por prazo indeterminado. [engaging, energetic, conversational voice] Para entregar o fone, a loja precisa de um contato. Só que a frase abre outros usos, sem dizer quem recebe e sem data para apagar. Três perguntas ajudam a ler um termo: para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados. [interested, animated voice] Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar. [short pause] [pleased, lively voice] Precisa. O problema é o resto da frase. [thoughtful] Por que o prazo indeterminado pesa tanto quanto as empresas parceiras? [short pause] [pleased, lively voice] Sem um prazo, você não sabe até quando os dados vão circular. Importam tanto a duração quanto quem recebe.\n\n[engaging, energetic, conversational voice] Vou abrir um gravador fictício com tudo negado. Quero gravar um aviso. Que acesso faz falta de verdade? A gente testa sem dar acesso a dados reais.\n\n[upbeat, encouraging voice] Agora é a sua vez: trace uma rota no mapa da feira e, depois, leia os termos de um serviço de lembretes. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a10-p02",
+        "aula": 10,
+        "titulo": "O que os termos dizem",
+        "duracaoEstimadaS": 92,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "celular-da-debinha",
+          "sorteio-do-fone",
+          "campos-do-cadastro",
+          "termos-rolando",
+          "frase-dos-parceiros",
+          "tres-perguntas",
+          "calendario-sem-fim",
+          "termos-dos-lembretes",
+          "computador-aq-0-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha viu um sorteio de fone:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "nome, e-mail e telefone.",
+            "plano": "detalhe",
+            "alvo": "campos-do-cadastro"
+          },
+          {
+            "ancora": "depois de muita rolagem,",
+            "plano": "detalhe",
+            "alvo": "termos-rolando"
+          },
+          {
+            "ancora": "com empresas parceiras para fins de marketing, por prazo indeterminado.",
+            "plano": "detalhe",
+            "alvo": "frase-dos-parceiros"
+          },
+          {
+            "ancora": "Três perguntas ajudam a ler um termo:",
+            "plano": "detalhe",
+            "alvo": "tres-perguntas"
+          },
+          {
+            "ancora": "Para entregar o prêmio, a loja precisa de um contato?",
+            "plano": "detalhe",
+            "alvo": "campos-do-cadastro"
+          },
+          {
+            "ancora": "Precisa.",
+            "plano": "detalhe",
+            "alvo": "campos-do-cadastro"
+          },
+          {
+            "ancora": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Sem um prazo, você não sabe até quando os dados vão circular.",
+            "plano": "detalhe",
+            "alvo": "calendario-sem-fim"
+          },
+          {
+            "ancora": "Vou abrir um gravador fictício com tudo negado",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-10-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha viu um sorteio de fone:",
+            "alvo": "sorteio-do-fone",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de casa: a Debinha no sofá com o celular; na tela, a página de um sorteio com um fone desenhado, sem marca real"
+          },
+          {
+            "ancora": "A Debinha viu um sorteio de fone:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha viu um sorteio de fone:",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "nome, e-mail e telefone.",
+            "alvo": "campos-do-cadastro",
+            "mecanismo": "contar",
+            "detalhe": "Três campos de cadastro vazios acendem um a um, com ícones de pessoa, envelope e telefone; nenhum dado escrito"
+          },
+          {
+            "ancora": "nome, e-mail e telefone.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "depois de muita rolagem,",
+            "alvo": "termos-rolando",
+            "mecanismo": "trajeto",
+            "detalhe": "O texto dos termos, em linhas cinza ilegíveis, rola por muito tempo; a Debinha arregala os olhos"
+          },
+          {
+            "ancora": "depois de muita rolagem,",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "com empresas parceiras para fins de marketing, por prazo indeterminado.",
+            "alvo": "frase-dos-parceiros",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Uma frase destacada no meio do cinza, em dois pedaços legíveis: empresas parceiras e prazo indeterminado; um contorno sublinha cada pedaço"
+          },
+          {
+            "ancora": "com empresas parceiras para fins de marketing, por prazo indeterminado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Três perguntas ajudam a ler um termo:",
+            "alvo": "tres-perguntas",
+            "mecanismo": "contar",
+            "detalhe": "No quadro de hipótese, três cartões com ícones acendem um por vez: um alvo para a finalidade, uma ampulheta para o prazo e um par de pessoas para o compartilhamento"
+          },
+          {
+            "ancora": "Três perguntas ajudam a ler um termo:",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Para entregar o prêmio, a loja precisa de um contato?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Para entregar o prêmio, a loja precisa de um contato?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Precisa.",
+            "alvo": "campos-do-cadastro",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O campo do telefone ganha contorno; a frase dos parceiros continua sublinhada ao lado"
+          },
+          {
+            "ancora": "Precisa.",
+            "alvo": "helena",
+            "pose": "joinha-cima",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Precisa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
+            "alvo": "calendario-sem-fim",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a ampulheta e um calendário que vira páginas sem chegar ao fim; ao lado, o par de pessoas parado"
+          },
+          {
+            "ancora": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Sem um prazo, você não sabe até quando os dados vão circular.",
+            "alvo": "calendario-sem-fim",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sem um prazo, você não sabe até quando os dados vão circular. Importam tanto a duração quanto quem recebe"
+          },
+          {
+            "ancora": "Sem um prazo, você não sabe até quando os dados vão circular.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Vou abrir um gravador fictício com tudo negado",
+            "alvo": "computador-aq-0-10-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Ajustes na mesa do Arquiteto. Mostrar Permissão sob medida. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — No aplicativo aberto, libere apenas o microfone só durante o uso. Use Testar. Feche o aplicativo simulado sem mudar os acessos. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "termos-dos-lembretes",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da feira e a tela de um serviço de lembretes com um interruptor desligado"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

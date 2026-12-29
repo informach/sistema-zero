@@ -20,6 +20,7 @@ import {
   noLugarDoPedido,
   pedidoDaRodada,
   pedidoDoTreino,
+  rodadaCerta,
   teclasParaTreinar,
   treinoCerto,
   umaFrase,
@@ -81,6 +82,8 @@ export function DigitacaoDoPc({
     dica?: string
     feita: boolean
     concluir: (frase: string) => void
+    /** Fecha a Digitação e volta ao que a missão pediu. */
+    voltar?: () => void
   }
   storage?: string
   ativo: boolean
@@ -127,7 +130,7 @@ export function DigitacaoDoPc({
       : faixa === 'visionario'
         ? 'A tecla de agora está amarela. Volte aos marcos F e J depois de cada palavra.'
         : 'A tecla amarela é a de agora. Se ela pedir Shift, segure as duas juntas.')
-  const certo = acabou ? treinoCerto(faixa, frase) : null
+  const certo = acabou ? (tarefa ? rodadaCerta : treinoCerto)(faixa, frase) : null
 
   const treino = (
     <>
@@ -197,7 +200,13 @@ export function DigitacaoDoPc({
         )}
         {!acabou ? (
           <ConfereSozinho faixa={faixa} />
-        ) : tarefa ? null : (
+        ) : tarefa ? (
+          tarefa.voltar && (
+            <Botao papel="seguir" icone={ArrowRight} iconeNoFim onClick={tarefa.voltar}>
+              Voltar ao desafio
+            </Botao>
+          )
+        ) : (
           <Botao
             papel="seguir"
             icone={ArrowRight}

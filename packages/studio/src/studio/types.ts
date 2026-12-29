@@ -12,6 +12,7 @@ import type { StudioMultiplayerOnline } from './multiplayer-online'
 import type { StudioPintaLibraryAdapter } from './pinta-library'
 import type { PrepareProDependencies, StudioProRuntimeAdapter } from './pro-runtime'
 import type { StudioShareAdapter } from './share'
+import type { StudioSonoraLibraryAdapter } from './sonora-library'
 import type { StudioTeamLibraryAdapter } from './team-library'
 import type { StudioTheme } from './theme'
 import type { StudioTutorConfig } from './tutor'
@@ -273,6 +274,7 @@ export interface StudioCommonProps {
    * (latchado, igual à `share`).
    */
   moldaLibrary?: StudioMoldaLibraryAdapter
+  sonoraLibrary?: StudioSonoraLibraryAdapter
   /**
    * Adapter OPCIONAL "Trazer da equipe" (Pensa em equipe, 14/10/2026): quando presente, a
    * janela dos materiais ganha o botão "👥 Trazer da equipe", que lista as artes entregues

@@ -55,6 +55,7 @@ export interface Pergunta {
 }
 
 export interface Missao {
+  demonstracao?: string
   nome: string
   /** O pedido inteiro, para quem abre a missão. */
   fala: string
@@ -73,6 +74,10 @@ export interface Missao {
   desenho?: SimConfig['draw']
   escrever?: SimConfig['write']
   oficina?: SimConfig['workshop']
+  lab?: SimConfig['lab']
+  treinoLivre?: string
+  montagemLivre?: SimConfig['montagemLivre']
+  fluxo?: SimConfig['flow']
   digitacao?: SimConfig['typing']
   slides?: SimConfig['slides']
   recado?: SimConfig['mail']
@@ -265,7 +270,11 @@ export function montar(m: Missao, faixa: Faixa, id: string): Interacao {
     ...(m.nomes ? { names: m.nomes } : {}),
     ...(m.semInternet ? { offline: true } : {}),
     ...(m.desenho ? { draw: m.desenho } : {}),
+    ...(m.treinoLivre ? { treinoLivre: m.treinoLivre } : {}),
+    ...(m.montagemLivre ? { montagemLivre: m.montagemLivre } : {}),
+    ...(m.lab ? { lab: m.lab } : {}),
     ...(m.oficina ? { workshop: m.oficina } : {}),
+    ...(m.fluxo ? { flow: m.fluxo } : {}),
     ...(m.digitacao ? { typing: m.digitacao } : {}),
     ...(m.escrever ? { write: m.escrever } : {}),
     ...(m.slides ? { slides: m.slides } : {}),

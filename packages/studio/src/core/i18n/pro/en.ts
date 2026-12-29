@@ -132,6 +132,7 @@ export const en: Record<string, string> = {
   'pro.materials.empty.models': 'This game has no 3D models yet.',
   'pro.materials.empty.fonts': 'This game has no fonts yet.',
   'pro.materials.fromPinta': 'Bring from Pinta',
+  'pro.materials.fromSonora': 'Bring from Sonora',
   'pro.materials.fromMolda': 'Bring from Molda',
   'pro.materials.bringFrom': 'Bring from the computer or the library',
   'pro.materials.filter': 'Filter materials',

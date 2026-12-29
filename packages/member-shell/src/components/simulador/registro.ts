@@ -18,12 +18,32 @@ export const cabe = (play: JogadaDoComputador) =>
   play.steps.length <= MAXIMO_DE_ACOES && JSON.stringify(play).length <= MAXIMO_DE_LETRAS
 
 /** Escrever é uma ação só: a letra nova troca a última, em vez de somar mais uma. */
-const TROCA_A_ULTIMA = /^(rascunho:(?!Desenho)|nome$|campo:|cel:|pago$)/
+const TROCA_A_ULTIMA = /^(rascunho:(?!Desenho)|nome$|campo:|cel:|revisarLab$|pago$)/
 
 /** As ações com mais uma no fim. */
 export function comMaisUma(c: SimConfig, antes: readonly Command[], nova: Command): Command[] {
   const [chave, valor] = nova
   const acoes = antes.slice()
+  // Uma edição substitui toda a rede. Guardamos as últimas oito versões para desfazer.
+  if (chave === 'fluxo') {
+    const antigas = acoes.flatMap(([k], i) => (k === 'fluxo' ? [i] : []))
+    if (antigas.length >= 8) {
+      // Conserve a primeira execução de cada entrada junto da versão que a produziu.
+      const vistas = new Set<string>()
+      const manter = new Set<number>()
+      let versao = -1
+      acoes.forEach(([acao, valor], indice) => {
+        if (acao === 'fluxo') versao = indice
+        if (acao === 'rodar' && !vistas.has(valor)) {
+          vistas.add(valor)
+          manter.add(versao)
+          manter.add(indice)
+        }
+      })
+      for (let i = (antigas.at(-7) ?? 0) - 1; i >= 0; i--)
+        if (!manter.has(i) && ['fluxo', 'rodar'].includes(acoes[i]?.[0] ?? '')) acoes.splice(i, 1)
+    }
+  }
   const ultima = acoes.at(-1)
   if (
     TROCA_A_ULTIMA.test(chave) &&

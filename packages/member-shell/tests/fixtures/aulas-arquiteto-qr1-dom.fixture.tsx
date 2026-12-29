@@ -667,7 +667,7 @@ test('A09 M2: prevê “Diferentes”; diferença 0; 8 volta; 4; a revisão', as
   const item = momento(9, 2)
   const game = await mount(item)
   await preve(game, item, 'Diferentes')
-  await game.tap('Tirar a diferença')
+  await game.tap('Comparar barras')
   await game.digita(8)
   expect(game.fala()).toBe('8 é a soma dos dois.')
   await game.digita(4)

@@ -72,7 +72,8 @@ export function respostaOficina(
 /** O registro contém decisões. A máquina refaz o teste, o custo e a meta. */
 export function resolveuOficina(faixa: AgeBand, rodada: number, valor: string, scenario?: number) {
   if (
-    ![0, 1, 2].includes(rodada) ||
+    (![0, 1, 2].includes(rodada) &&
+      !(faixa === 'arquiteto' && scenario === undefined && [3, 4].includes(rodada))) ||
     (scenario !== undefined && (!Number.isInteger(scenario) || scenario < 1 || scenario > 18))
   )
     return false

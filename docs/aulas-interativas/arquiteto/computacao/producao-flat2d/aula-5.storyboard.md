@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-5.md). V
 
 ## Clipe computacao-arquiteto-a05-p01 · Estados e eventos
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha`
+Duração estimada: 72 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 8 | “Em que estado o guarda termina?” | detalhe | O esquema com as duas caixas e as duas setas; embaixo, a sequência de eventos em dois cartões, olho e pulo. Câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | seguir eventos |
 | 9 | “Perseguindo: o pulo não tem seta.” | detalhe | A caixa perseguindo acende depois do olho; no cartão do pulo, nenhuma seta acende. | Helena `apontar-d`; Debinha `comemorar` | setas | confirmar o aquecimento |
 | 10 | “Então que seta a mais fazia o pulo mudar o guarda?” | comparação | Lado a lado: o esquema de agora e o da versão antiga, que tem um espaço vazio pulsando onde estaria uma seta a mais; nada se acende. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a transição |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, a catraca da entrada da feira, parada. | Helena `apresentar` | catraca | passar a vez |
+| 11 | “A seta do pulo levava da patrulha à perseguição.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: A seta do pulo levava da patrulha à perseguição. Quem deve disparar a perseguição é o guarda ver o jogador. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Com essa ideia, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, a catraca da entrada da feira, parada. | Helena `apresentar` | catraca | passar a vez |
 
 **Termina em:** os dois esquemas do guarda lado a lado e a catraca da feira parada ao fundo; Helena em escuta.
 
@@ -28,7 +29,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 
 ## Clipe computacao-arquiteto-a05-p02 · A seta que faltava
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `patio-da-escola`
+Duração estimada: 75 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `patio-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +42,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 7 | “o celular do Dedé continua desbloqueado?” | detalhe | O esquema e os três cartões, sem nada aceso; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | prever o defeito |
 | 8 | “Continua, e qualquer pessoa mexe.” | detalhe | A caixa desbloqueado acende e continua acesa depois do relógio. | Helena `apresentar` e `joinha-cima` | setas | confirmar o aquecimento |
 | 9 | “Por que acrescentar só a seta do tempo,” | comparação | Lado a lado: o esquema com o espaço vazio da seta do tempo e o mesmo esquema com a seta da digital riscada; nenhum dos dois é marcado como certo. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | mudar uma parte só |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a catraca da entrada da feira com um leitor de ingresso apagado. | Helena `apresentar` | catraca | passar a vez |
+| 10 | “A digital já funcionava.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: A digital já funcionava. Teste o desbloqueio, espere o tempo previsto e tente desbloquear de novo. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a catraca da entrada da feira com um leitor de ingresso apagado. | Helena `apresentar` | catraca | passar a vez |
 
 **Voz do Dedé:** “Quem colocou a careta da Debinha no meu papel de parede?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -1,0 +1,303 @@
+{
+  "aula": 20,
+  "titulo": "Média ou mediana?",
+  "manifesto": "cursos/matematica-olimpica/20-estatistica.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha tem um canal de vídeos de violão e quer saber quantas visualizações tem um vídeo típico dela. Os últimos cinco tiveram quarenta, trezentas, vinte e cinco, noventa e sessenta visualizações. [thoughtful] O Dedé apontou o número que estava no meio da lista: vinte e cinco. [curious] Vinte e cinco representa bem um vídeo típico da Debinha? [short pause] [confident, clear, unhurried voice] Não muito, porque é o menor de todos. É que a lista estava fora de ordem. Do menor para o maior, ela fica assim: vinte e cinco, quarenta, sessenta, noventa e trezentas. [pleased, lively voice] Agora o do meio é o sessenta: dois vídeos tiveram menos e dois tiveram mais. Esse valor do meio, com tudo em ordem, tem um nome: mediana. [engaging, energetic, conversational voice] Então, primeiro ponha tudo em ordem; a mediana é o valor do meio. [upbeat, encouraging voice] Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana? [short pause] É o cinco. Com as pontuações em ordem, fica no meio.",
+      "cena": {
+        "clipe": "video-20-ideia",
+        "aula": 20,
+        "titulo": "O valor do meio",
+        "duracaoEstimadaS": 70,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-da-debinha-inventor",
+        "objetos": [
+          "notebook",
+          "pagina-do-canal",
+          "barra-de-visualizacoes",
+          "numeral-grande",
+          "quadro-de-investigacao",
+          "violao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha tem um canal de vídeos de violão e quer saber quantas visualizações tem um vídeo típico dela.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé apontou o número que estava no meio da lista: vinte e cinco.",
+            "plano": "detalhe",
+            "alvo": "barra-25"
+          },
+          {
+            "ancora": "Então, primeiro ponha tudo em ordem; a mediana é o valor do meio.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
+            "plano": "conjunto",
+            "alvo": "barra-do-meio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha tem um canal de vídeos de violão e quer saber quantas visualizações tem um vídeo típico dela.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela com o violão no colo e o notebook aberto na página do canal; cinco barras aparecem na ordem falada: 40, 300, 25, 90 e 60. Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha tem um canal de vídeos de violão e quer saber quantas visualizações tem um vídeo típico dela.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha tem um canal de vídeos de violão e quer saber quantas visualizações tem um vídeo típico dela.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha tem um canal de vídeos de violão e quer saber quantas visualizações tem um vídeo típico dela.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé apontou o número que estava no meio da lista: vinte e cinco.",
+            "alvo": "barra-25",
+            "mecanismo": "contorno",
+            "detalhe": "A terceira barra da lista, a de 25, ganha contorno; na área Hipótese do quadro de investigação, “25?”."
+          },
+          {
+            "ancora": "O Dedé apontou o número que estava no meio da lista: vinte e cinco.",
+            "alvo": "dede-inventor",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vinte e cinco representa bem um vídeo típico da Debinha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não muito, porque é o menor de todos.",
+            "alvo": "barras",
+            "mecanismo": "mover",
+            "detalhe": "As cinco barras deslizam e se arrumam da menor para a maior."
+          },
+          {
+            "ancora": "Agora o do meio é o sessenta: dois vídeos tiveram menos e dois tiveram mais.",
+            "alvo": "barra-do-meio",
+            "mecanismo": "contorno",
+            "detalhe": "A barra de 60 ganha contorno; as duas da esquerda e as duas da direita ficam com o mesmo tom; o rótulo “mediana” aparece embaixo."
+          },
+          {
+            "ancora": "Então, primeiro ponha tudo em ordem; a mediana é o valor do meio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Então, primeiro ponha tudo em ordem; a mediana é o valor do meio.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então, primeiro ponha tudo em ordem; a mediana é o valor do meio.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
+            "alvo": "barra-do-meio",
+            "mecanismo": "contorno",
+            "detalhe": "Três cartões com 8, 2 e 5. Depois da pausa, deslizam para formar 2, 5 e 8. Destacar o cartão central."
+          },
+          {
+            "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as cinco barras em ordem com a do meio contornada, dois vídeos de cada lado, enquanto quem assiste diz a mediana dos próprios resultados"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No campeonato de videogame do grêmio, o Dedé fez quatro, sete e dez pontos nas três partidas. [confident, clear, unhurried voice] Juntando os pontos e repartindo igualmente entre as partidas, quanto fica em cada uma? Quatro, mais sete, mais dez dá vinte e um, e vinte e um repartido em três dá sete. A média é a soma repartida igualmente. [engaging, energetic, conversational voice] A mediana também é sete, o valor do meio. Só que, na última partida, o Dedé acertou uma jogada de sorte, e os dez pontos viraram quarenta. [curious] Aposte antes da conta: o que muda mais, a mediana ou a média? [short pause] [engaging, energetic, conversational voice] A Debinha refez a média: quatro, mais sete, mais quarenta dá cinquenta e um, e em três partes, dezessete. O Dedé olhou a mediana: em ordem, quatro, sete e quarenta, e o sete continua no meio. [pleased, lively voice] Aumentar uma ponta mexe na média, mas não muda quem está no meio. Nenhum dos dois resumos é melhor sempre: a média usa todos os valores, e a mediana resiste a uma ponta exagerada.\n\n[engaging, energetic, conversational voice] A média resume o grupo. Para medir a amplitude, olho os extremos e subtraio o menor valor do maior. Escolho uma pergunta e decido quem entra na pesquisa. Entrevistar só o clube de um esporte pode distorcer a manchete da escola inteira.\n\n[upbeat, encouraging voice] Agora é a sua vez, com barras. O plano tem dois passos: pôr em ordem e achar a do meio. [curious] As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números? [short pause] [upbeat, encouraging voice] Ordene as barras e confira sua previsão.",
+      "cena": {
+        "clipe": "video-20-aplicar",
+        "aula": 20,
+        "titulo": "Uma ponta que cresce",
+        "duracaoEstimadaS": 113,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "placar-do-campeonato",
+          "barra-de-pontos",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "barras-do-jogo",
+          "computador-iv-2-20-3",
+          "computador-iv-2-20-4"
+        ],
+        "planos": [
+          {
+            "ancora": "No campeonato de videogame do grêmio, o Dedé fez quatro, sete e dez pontos nas três partidas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Juntando os pontos e repartindo igualmente entre as partidas, quanto fica em cada uma?",
+            "plano": "detalhe",
+            "alvo": "barras"
+          },
+          {
+            "ancora": "Aposte antes da conta: o que muda mais, a mediana ou a média?",
+            "plano": "comparacao",
+            "alvo": "barras"
+          },
+          {
+            "ancora": "A média resume o grupo",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-20-3"
+          },
+          {
+            "ancora": "Escolho uma pergunta e decido quem entra na pesquisa",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-20-4"
+          },
+          {
+            "ancora": "Agora é a sua vez, com barras.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No campeonato de videogame do grêmio, o Dedé fez quatro, sete e dez pontos nas três partidas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; na TV, o placar do campeonato; Dedé com o controle e a Debinha ao lado; três barras de pontos aparecem: 4, 7 e 10. Helena à esquerda."
+          },
+          {
+            "ancora": "No campeonato de videogame do grêmio, o Dedé fez quatro, sete e dez pontos nas três partidas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No campeonato de videogame do grêmio, o Dedé fez quatro, sete e dez pontos nas três partidas.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No campeonato de videogame do grêmio, o Dedé fez quatro, sete e dez pontos nas três partidas.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Juntando os pontos e repartindo igualmente entre as partidas, quanto fica em cada uma?",
+            "alvo": "barras",
+            "mecanismo": "barra",
+            "detalhe": "Pedaços da barra de 10 passam para a barra de 4 até as três barras ficarem com 7; o rótulo “média” aparece embaixo."
+          },
+          {
+            "ancora": "A mediana também é sete, o valor do meio.",
+            "alvo": "barras",
+            "mecanismo": "troca-estado",
+            "detalhe": "As barras voltam a 4, 7 e 10; a de 10 cresce até 40, bem mais alta que as outras."
+          },
+          {
+            "ancora": "Aposte antes da conta: o que muda mais, a mediana ou a média?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha refez a média: quatro, mais sete, mais quarenta dá cinquenta e um, e em três partes, dezessete.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Lado a lado, na mesma escala: à esquerda, a linha da média sobe de 7 para 17; à direita, a barra do meio continua no 7."
+          },
+          {
+            "ancora": "Aumentar uma ponta mexe na média, mas não muda quem está no meio.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da média, o rótulo “Usa todos”; embaixo da mediana, “Resiste à ponta”."
+          },
+          {
+            "ancora": "A média resume o grupo",
+            "alvo": "computador-iv-2-20-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Inventor. Mostrar O que a média esconde. Demonstrar com outros dados. A média resume o grupo. Para medir a amplitude, olho os extremos e subtraio o menor valor do maior. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Escolho uma pergunta e decido quem entra na pesquisa",
+            "alvo": "computador-iv-2-20-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Inventor. Mostrar A manchete da escola. Demonstrar com outros dados. Escolho uma pergunta e decido quem entra na pesquisa. Entrevistar só o clube de um esporte pode distorcer a manchete da escola inteira. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com barras.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 20; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com barras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: as três barras fora de ordem, 13, 6 e 8, sem nenhuma marcada."
+          },
+          {
+            "ancora": "As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as três barras do jogo fora de ordem, 13, 6 e 8, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

@@ -12,6 +12,14 @@
   .kz-item.kz-escolha-projeto {
     padding-block: calc(var(--fx-vao) * 0.6);
   }
+  [data-band="construtor"] .kz-item.kz-escolha-projeto {
+    border-radius: var(--fx-raio-carta);
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-primeira-criacao .kz-comeco {
+      border-radius: calc(var(--fx-raio) + 4px);
+    }
+  }
   .kz-escolha-projeto .kz-item__texto > .kz-apoio {
     margin-top: calc(var(--fx-apoio) * 0.2);
   }

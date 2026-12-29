@@ -44,14 +44,25 @@ export function Digitacao({
       ativo={!!janela.emUso && !bloqueada}
       missoes={treinos[faixa]}
       tarefa={
-        c.typing && {
-          ...c.typing,
-          ...(c.typing.phrase ? { dica: c.help, pista: pistaDe(c) } : {}),
-          feita: s.values.digitou === 'sim',
-          concluir: (frase) => {
-            if (s.values.digitou !== 'sim') act('digitar', frase)
-          },
-        }
+        c.treinoLivre
+          ? {
+              level: 1,
+              round: 1,
+              phrase: c.treinoLivre,
+              dica: 'Pratique a expressão no seu ritmo. Ela não conta no desafio.',
+              feita: false,
+              concluir: () => {},
+              voltar: janela.onFechar,
+            }
+          : c.typing && {
+              ...c.typing,
+              ...(c.typing.phrase ? { dica: c.help, pista: pistaDe(c) } : {}),
+              feita: s.values.digitou === 'sim',
+              concluir: (frase) => {
+                if (s.values.digitou !== 'sim') act('digitar', frase)
+              },
+              voltar: janela.onFechar,
+            }
       }
       balao={Balao}
       som={som}

@@ -76,6 +76,7 @@ function estadoDo(
         config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
+        config.mechanic === 'sonora' ||
         config.mechanic === 'simulador' ||
         config.mechanic === 'aula_ct_computacao' ||
         config.mechanic === 'aula_financas' ||
@@ -211,8 +212,13 @@ export function FaiscaGameMomentos({
 
   // No computador, o que vem depois mora na mesma fileira, no lugar do Conferir.
   const config = momento.interaction.config
-  const noComputador = config.mechanic === 'simulador'
-  const programa = noComputador ? praticaDireta(config) : null
+  const comMoldura = config.mechanic === 'simulador' || config.mechanic === 'sonora'
+  const programa =
+    config.mechanic === 'sonora'
+      ? 'Sonora'
+      : config.mechanic === 'simulador'
+        ? praticaDireta(config)
+        : null
   // Depois da Dica e do Rever, devolva o teclado a esta rodada.
   const retomarTeclado =
     programa === 'Digitação'
@@ -223,9 +229,7 @@ export function FaiscaGameMomentos({
   const proximo = activity.momentos[index + 1]?.title ?? 'Continuar'
   const falaAoAbrir = reverFalaAoAbrir(
     momento.interaction.config.mechanic,
-    momento.interaction.config.mechanic === 'simulador'
-      ? momento.interaction.config.band
-      : undefined,
+    comMoldura ? config.band : undefined,
   )
   /** Os botões redondos da linha dos momentos (Rever e Orientação). */
   const botaoDaLinha =
@@ -236,7 +240,7 @@ export function FaiscaGameMomentos({
     <div
       className={cn(
         'flex items-center justify-between gap-2 sm:gap-3',
-        noComputador && 'kz-missao-momentos',
+        comMoldura && 'kz-missao-momentos',
       )}
       data-compridos={activity.momentos.reduce((n, m) => n + m.title.length, 0) > 45 || undefined}
     >
@@ -256,7 +260,7 @@ export function FaiscaGameMomentos({
               aria-hidden
               className={cn('size-5', momentoFeito(i) && 'fill-current text-amber-400')}
             />
-            <span className={cn(!noComputador && i !== index && 'sr-only sm:not-sr-only')}>
+            <span className={cn(!comMoldura && i !== index && 'sr-only sm:not-sr-only')}>
               {m.interaction.config.mechanic === 'aula_rl_computacao' && m.title === 'Como no vídeo'
                 ? 'Primeiro teste'
                 : m.title}
@@ -301,14 +305,14 @@ export function FaiscaGameMomentos({
 
   const conteudo = (
     <div
-      className={cn('sz-faisca-faca', !noComputador && 'space-y-4')}
+      className={cn('sz-faisca-faca', !comMoldura && 'space-y-4')}
       ref={cartao}
       data-momento={momento.key}
       // A Faísca tem a tela dela; as outras faixas ficam mais enxutas no tablet deitado
       // (`faisca-games.css`).
       data-faca-da-faisca={DA_FAISCA.has(momento.interaction.config.mechanic) ? '' : undefined}
     >
-      {noComputador ? null : linha}
+      {comMoldura ? null : linha}
       {orientando && narrativas.length ? (
         <div className="space-y-2 rounded-3xl bg-primary/10 p-4" data-orientacao>
           <p className="font-bold">Ouvir ou ler a orientação</p>
@@ -332,7 +336,7 @@ export function FaiscaGameMomentos({
         >
           <span>
             <strong className="mr-2">
-              {noComputador || momento.interaction.config.mechanic === 'aula_rl_computacao'
+              {comMoldura || momento.interaction.config.mechanic === 'aula_rl_computacao'
                 ? 'Para lembrar'
                 : 'No vídeo:'}
             </strong>
@@ -346,7 +350,7 @@ export function FaiscaGameMomentos({
         naAula
         aoAlternarDica={retomarTeclado}
         aoAcertar={
-          !noComputador
+          !comMoldura
             ? undefined
             : ultimo
               ? {
@@ -415,7 +419,7 @@ export function FaiscaGameMomentos({
           conferir()
         }}
       />
-      {passou && !noComputador ? (
+      {passou && !comMoldura ? (
         <div className="flex flex-wrap items-center justify-end gap-3">
           {!ultimo ? (
             <button
@@ -440,7 +444,7 @@ export function FaiscaGameMomentos({
       ) : null}
     </div>
   )
-  return noComputador ? (
+  return comMoldura ? (
     <MolduraDaMissao
       rotulo={rotulo}
       programa={programa}

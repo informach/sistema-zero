@@ -1,5 +1,7 @@
 # Estação Aberta · Produção em flat 2D
 
+> Para gravar, use o [caderno integrado por aula](../../simuladores/producao/computacao/) e o [manifesto correspondente](../../simuladores/cursos/computacao/). Este acervo documenta as cenas de base. O caderno inclui as demonstrações adicionais.
+
 Pasta de produção dos 30 vídeos do curso de Computação do Arquiteto (13 e 14 anos), no formato do [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md). A direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), linguagem Laboratório de ideias, no degrau do meio: o Arquiteto integra componentes, compara soluções e revisa com critérios, então a cena mostra dois casos lado a lado, o cálculo ao lado do resultado e a hipótese ao lado do teste.
 
 | Arquivo | Para quê |
@@ -20,7 +22,7 @@ python docs/aulas-interativas/arquiteto/computacao/producao-flat2d/conferir.py
 
 ## Como montar um clipe
 
-1. Gerar a voz da parte no ElevenLabs com a voz da Helena e o tempo de cada caractere. A duração do storyboard é estimativa (cerca de 13,5 caracteres por segundo, mais as pausas); o tempo real vem do áudio. O curso tem perto de 34 minutos de vídeo, com clipes entre 62 e 69 segundos; o primeiro, com a abertura do curso, tem perto de 102. Para 13 e 14 anos, a voz conversa de igual para igual, sem voz infantil, sem pressa e sem forçar gíria: acelerar a voz não resolve um clipe longo.
+1. Gerar a voz da parte no ElevenLabs com a voz da Helena e o tempo de cada caractere. A duração do storyboard é estimativa (cerca de 13,5 caracteres por segundo, mais as pausas); o tempo real vem do áudio. Consulte a estimativa atual de cada parte no campo `duracaoEstimadaS` do caderno integrado. Para 13 e 14 anos, a voz conversa de igual para igual, sem voz infantil, sem pressa e sem forçar gíria: acelerar a voz não resolve um clipe longo.
 2. Abrir o cenário e o elenco do clipe no EdiSVG (`cenas.json` → `cenario`, `elenco`, `objetos`).
 3. Para cada linha da tabela, prender o evento à âncora: o primeiro caractere da âncora no áudio é o instante do evento.
 4. Onde houver **Pausa de N s**, inserir N segundos de silêncio no áudio, logo depois da frase âncora, com a imagem parada, a boca em repouso e a Helena em `escuta`. Nada se revela antes do fim da pausa. São 60 pausas nos 30 clipes: 3 s para apontar ou responder com o polegar (23), 4 s para dizer um número em voz alta ou mostrar uma divisão com os dedos (7), 5 s para explicar um porquê (7) e 6 s para as perguntas de duas partes, em que o estudante justifica e pensa num teste ou numa consequência (23). O tempo maior é próprio do Arquiteto: a pergunta pede critério, não só a resposta.

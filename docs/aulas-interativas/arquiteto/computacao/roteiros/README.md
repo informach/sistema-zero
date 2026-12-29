@@ -1,5 +1,7 @@
 # Estação Aberta · Orientações para a equipe
 
+[Revisão das 67 aulas](../../REVISAO.md) · [Produção com os laboratórios integrados](../../simuladores/README.md)
+
 Curso de Computação do Arquiteto, 13 e 14 anos. Os planos, as falas e as orientações são material de produção. O estudante monta planos com opções, prevê resultados, testa e corrige. Cada aula combina dois vídeos a gravar, conduzidos pela Helena, com Dedé e Debinha na versão Arquiteto atuando sem voz, e um bloco obrigatório de dois momentos. O primeiro momento aplica a ideia do primeiro vídeo e o segundo muda o caso, com a ideia do segundo vídeo; os vídeos ensinam a ideia noutro objeto e a atividade é a transferência. Preservar as pausas de apontar, prever e explicar na gravação. Nenhuma leitura ou resposta oral é obrigatória.
 
 As falas, o Na tela e a retomada de cada momento saem do [gerador](../producao-flat2d/gerador/README.md); o storyboard, o elenco, os cenários e o review estão em [producao-flat2d](../producao-flat2d/README.md). Editar um roteiro à mão sem mudar o gerador faz a próxima geração desfazer a edição.

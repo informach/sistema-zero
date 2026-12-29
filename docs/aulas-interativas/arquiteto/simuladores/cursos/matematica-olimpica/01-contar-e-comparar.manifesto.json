@@ -1,0 +1,265 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-01-contar-e-comparar",
+  "title": "Contar, comparar e transformar quantidades",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: A regra que o robô precisa seguir\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-ideia-1",
+      "plannedVideo": "Título: Dois cartões iguais\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: se a é maior que b, pôr a na centena ganha noventa vezes a diferença.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Forme o maior número com os três cartões. Comece pela centena.",
+                "hints": [
+                  "Cada casa vale dez vezes a da direita: comece pela centena, com o maior cartão.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 1,
+                  "cartas": [5, 0, 9],
+                  "lacunas": [3],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Com 0, 5 e 9, em que casa o zero vai ficar no maior número?",
+                    "opcoes": ["Na dezena", "Na unidade"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 0, 5 e 9",
+                    "linhas": [
+                      "O maior cartão, 9, vai na centena.",
+                      "Depois o 0 na dezena, para o número ficar redondo.",
+                      "O 5 fica na unidade: 905.",
+                      "Resposta: 905."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Depois o 5 na dezena, porque a dezena vale mais que a unidade.",
+                      "Depois o 0 na dezena: o zero não muda nada.",
+                      "Somar 9 + 5 + 0 para conferir o total."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Qual é o maior número par de três algarismos diferentes com 1, 2, 6 e 9? Reserve uma unidade par antes de maximizar a centena. Compare as duas unidades possíveis."
+                    ],
+                    "sondagem": [
+                      "Com 1, 2, 6 e 9, qual é o maior número par de três algarismos sem repetição?",
+                      "Escolha 9 na centena. Compare as duas possibilidades de unidade par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 950,
+                  "registro": [
+                    {
+                      "certo": 950,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Isso soma os algarismos. Cada um vale pela casa em que está: o da centena vale cem vezes ele."
+                        },
+                        {
+                          "valor": 905,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 590,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 509,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 95,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 59,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        }
+                      ],
+                      "outro": "Leia o número que você montou, casa por casa, da esquerda para a direita."
+                    }
+                  ],
+                  "explanation": "Isso! 9 × 100 + 5 × 10 + 0 = 950, o maior número com 0, 5 e 9.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: a centena é a casa que vale mais.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 9 × 100 + 5 × 10 + 0 = 950, o maior número com 0, 5 e 9.",
+                      "Muda, sim: na dezena o 0 vale 0 × 10, e o 5 valeria 5 × 10. O zero desperdiça a casa.",
+                      "A soma é 14 em qualquer ordem: ela não diz qual número é o maior."
+                    ]
+                  },
+                  "direta": 962
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o mesmo algarismo vale cem vezes ele na centena e dez vezes ele na dezena.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora forme o maior número com estes três cartões.",
+                "hints": [
+                  "Compare quanto cada 7 vale em cada casa antes de escolher.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 2,
+                  "cartas": [7, 0, 7],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Agora há dois setes. No maior número, os dois setes vão valer o mesmo?",
+                    "opcoes": ["Valem o mesmo", "Valem diferente"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 0, 7 e 7",
+                    "linhas": [
+                      "Um 7 vai na centena: é a casa que vale mais.",
+                      "Sobram o outro 7 e o 0.",
+                      "Os dois setes são iguais, então tanto faz: 707 ou 770.",
+                      "Resposta: 707."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "O outro 7 deveria ir na unidade.",
+                      "Não tanto faz: o 7 na dezena vale 70, e na unidade, só 7. 770 é maior que 707.",
+                      "O zero deveria ir na centena."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 770,
+                  "explanation": "770 é o maior: o mesmo 7 vale 700 na centena e 70 na dezena.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: a centena leva um 7.",
+                      "Esta está certa: é o que sobra para a dezena e a unidade.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Na unidade o 7 vale só 7. Na dezena vale 70.",
+                      "770 é o maior: o mesmo 7 vale 700 na centena e 70 na dezena.",
+                      "Zero na centena não forma número de três algarismos."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-1-conferir",
+      "plannedVideo": "Título: Revisão com critério: o zero não guarda a casa\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A regra que o robô precisa seguir",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Dois cartões iguais",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: o zero não guarda a casa",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-1-ideia-2",
+    "video-1-ideia-3",
+    "video-1-ideia-4",
+    "video-1-ideia-5"
+  ]
+}

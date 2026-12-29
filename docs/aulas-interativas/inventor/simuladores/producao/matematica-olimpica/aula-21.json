@@ -1,0 +1,308 @@
+{
+  "aula": 21,
+  "titulo": "Como conferir a soma e a diferença?",
+  "manifesto": "cursos/matematica-olimpica/21-inteiros-racionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No campeonato interclasse, a Debinha torce pelo sexto ano A. O A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B. [engaging, energetic, conversational voice] São duas condições ao mesmo tempo: a soma é dezenove, e a diferença é cinco. [confident, clear, unhurried voice] Metade de dezenove dá nove e meio; arredondo para dez e nove. [curious] Essa hipótese passa no teste das duas condições? [short pause] [confident, clear, unhurried voice] Dez mais nove dá dezenove, então a soma confere. Mas dez menos nove dá um, e não cinco: a hipótese falha na segunda condição. [engaging, energetic, conversational voice] Lembra das barras da aula oito? A barra do A é do tamanho da barra do B, mais um pedaço de cinco. [confident, clear, unhurried voice] Tire a diferença primeiro, e as duas barras ficam iguais: dezenove menos cinco, catorze, sete em cada. Depois o pedaço volta para o A: doze para o A e sete para o B. [pleased, lively voice] E agora o teste passa nas duas: doze mais sete dá dezenove, e doze menos sete dá cinco. Uma resposta só vale quando confere todas as condições. [upbeat, encouraging voice] Pense por que dez e nove pareciam certos e onde eles falharam. [short pause] A soma bateu. A diferença foi um, e precisava ser cinco.",
+      "cena": {
+        "clipe": "video-21-ideia",
+        "aula": 21,
+        "titulo": "Duas condições ao mesmo tempo",
+        "duracaoEstimadaS": 88,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-esporte",
+          "debinha-inventor": "debinha-inventor-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "placar-eletronico",
+          "quadro-de-investigacao",
+          "barra-de-medida",
+          "chave-de-total",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "São duas condições ao mesmo tempo: a soma é dezenove, e a diferença é cinco.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; no placar eletrônico, “6º A ? × ? 6º B” e, embaixo, “juntos: 19” e “A: +5”; Dedé e Debinha de camiseta de time na arquibancada. Helena à esquerda."
+          },
+          {
+            "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "São duas condições ao mesmo tempo: a soma é dezenove, e a diferença é cinco.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação ao lado do placar; na área Problema, “soma 19” e “diferença 5”."
+          },
+          {
+            "ancora": "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, da arquibancada; na área Hipótese aparece 19 ÷ 2 = 9,5 → 10 e 9; nada mais se mexe."
+          },
+          {
+            "ancora": "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Essa hipótese passa no teste das duas condições?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Essa hipótese passa no teste das duas condições?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dez mais nove dá dezenove, então a soma confere.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste: 10 + 9 = 19 com um visto verde; 10 − 9 = 1 com um x vermelho ao lado do 5."
+          },
+          {
+            "ancora": "Lembra das barras da aula oito?",
+            "alvo": "barras",
+            "mecanismo": "barra",
+            "detalhe": "Duas barras na mesma escala: a de cima com um pedaço extra de 5 em outra cor; a de baixo igual à parte clara da de cima; uma chave de 19 abraça as duas."
+          },
+          {
+            "ancora": "Tire a diferença primeiro, e as duas barras ficam iguais: dezenove menos cinco, catorze, sete em cada.",
+            "alvo": "barras",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O pedaço de 5 sai para o lado; as barras iguais somam 14 e se separam em 7 e 7; o pedaço volta para a barra de cima, que fica com 12."
+          },
+          {
+            "ancora": "E agora o teste passa nas duas: doze mais sete dá dezenove, e doze menos sete dá cinco.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Teste: 12 + 7 = 19 e 12 − 7 = 5, os dois com visto verde."
+          },
+          {
+            "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado, ao lado do placar."
+          },
+          {
+            "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a hipótese que falhou e o teste de 12 e 7 aprovado nas duas condições, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais. [engaging, energetic, conversational voice] O Dedé fez uma tabela de tentativas: começou em quinze e quinze, com diferença zero, e foi passando um minuto de uma parte para a outra. [curious] Repare na diferença: ela cresce de dois em dois. Por quê? [short pause] [confident, clear, unhurried voice] Porque cada minuto que sai de uma parte entra na outra: uma perde um, a outra ganha um, e a distância entre elas muda em dois. [engaging, energetic, conversational voice] A Debinha foi pelas barras: tirou os oito minutos a mais, sobraram vinte e dois, onze para cada um. Depois de repartir, devolva a diferença ao maior: dezenove para ela. [pleased, lively voice] A tabela mostra o caminho até a resposta, e as barras chegam direto. Confira as duas condições: dezenove mais onze dá trinta, e dezenove menos onze dá oito.\n\n[engaging, energetic, conversational voice] Em uma receita de uma parte para três, a primeira cor ocupa um quarto do total. Vou somar as partes antes de repartir.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tirar a diferença, repartir e achar o maior. [engaging, energetic, conversational voice] Juntos são onze, e o maior tem um a mais. [curious] Antes de tirar o pedaço, aposte: os dois números são quase iguais ou bem diferentes? [short pause] [upbeat, encouraging voice] Use as barras para testar as duas condições.",
+      "cena": {
+        "clipe": "video-21-aplicar",
+        "aula": 21,
+        "titulo": "Tabela de tentativas ou barras",
+        "duracaoEstimadaS": 99,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-da-debinha-inventor",
+        "objetos": [
+          "notebook",
+          "editor-de-video",
+          "tabela-de-tentativas",
+          "barra-de-medida",
+          "numeral-grande",
+          "cartao-do-plano",
+          "barras-do-jogo",
+          "computador-iv-2-21-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé fez uma tabela de tentativas: começou em quinze e quinze, com diferença zero, e foi passando um minuto de uma parte para a outra.",
+            "plano": "comparacao",
+            "alvo": "tabela-do-dede"
+          },
+          {
+            "ancora": "Em uma receita de uma parte para três, a primeira cor ocupa um quarto do total",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-21-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Juntos são onze, e o maior tem um a mais.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; os dois diante do notebook com a linha do tempo de um editor de vídeo, uma faixa rosa e uma azul; no alto, “30 min”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé fez uma tabela de tentativas: começou em quinze e quinze, com diferença zero, e foi passando um minuto de uma parte para a outra.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela do Dedé cresce linha a linha: 15 e 15 (0), 16 e 14 (2), 17 e 13 (4), 18 e 12 (6), 19 e 11 (8)."
+          },
+          {
+            "ancora": "Repare na diferença: ela cresce de dois em dois. Por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque cada minuto que sai de uma parte entra na outra: uma perde um, a outra ganha um, e a distância entre elas muda em dois.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "mover",
+            "detalhe": "Uma seta leva 1 minuto da faixa azul para a rosa; o −1 e o +1 aparecem nas duas faixas."
+          },
+          {
+            "ancora": "A Debinha foi pelas barras: tirou os oito minutos a mais, sobraram vinte e dois, onze para cada um.",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade direita, na mesma altura, as barras da Debinha: o pedaço de 8 sai, 22 se separa em 11 e 11, e o pedaço volta para a barra rosa, que fica com 19."
+          },
+          {
+            "ancora": "A tabela mostra o caminho até a resposta, e as barras chegam direto.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O 19 e o 11 acendem nas duas metades; embaixo, 19 + 11 = 30 e 19 − 11 = 8, com vistos verdes."
+          },
+          {
+            "ancora": "Em uma receita de uma parte para três, a primeira cor ocupa um quarto do total",
+            "alvo": "computador-iv-2-21-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Mistura na proporção certa. Demonstrar com outros dados. Em uma receita de uma parte para três, a primeira cor ocupa um quarto do total. Vou somar as partes antes de repartir. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 21; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Juntos são onze, e o maior tem um a mais.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas barras, a de cima com o pedaço de 1 a mais, e o 11 na chave, sem nenhum corte."
+          },
+          {
+            "ancora": "Juntos são onze, e o maior tem um a mais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: os dois números são quase iguais ou bem diferentes?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O pedaço continua no lugar; nada se corta."
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: os dois números são quase iguais ou bem diferentes?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas barras do jogo, com o pedaço de 1 a mais e o 11 na chave, sem nenhum corte, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

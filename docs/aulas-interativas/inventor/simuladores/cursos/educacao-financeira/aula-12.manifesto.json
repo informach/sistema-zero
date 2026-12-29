@@ -1,0 +1,396 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-12",
+  "title": "Ser sócio e a bolsa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O resultado de uma ação\n\nCalcular o resultado bruto de uma ação com compra, dividendo e venda, deixar fora a cotação de um dia sem venda e não tratar dividendo como garantido.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A bolsa, o placar e os fundos\n\nDistinguir a bolsa, lugar onde se negociam ações, do índice, que resume um grupo de ações, e reconhecer o ETF e o FII como fundos que variam conforme o que guardam.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa conta da simulação, junto o dinheiro da venda e o que recebi enquanto era dono. Depois desconto a compra. Um resultado passado não garante o próximo.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo início, compradores e vendedores se encontravam no pregão. Hoje as ordens podem ser eletrônicas. Uma ação representa parte de uma empresa. Um BDR representa um valor mobiliário do exterior e um Fiagro reúne investimentos ligados ao agronegócio."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Alguém comprou e vendeu uma ação e recebeu dividendo no meio do caminho. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Selecione o que entrou ou saiu da conta na compra, na venda e durante o investimento.",
+                "hints": [
+                  "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "Compare a diferença de preços com o dividendo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "depois": "Como o retorno bruto ficou positivo apesar da queda de preço?",
+                  "titulo": "Preço e retorno",
+                  "consulta": "Ação comprada por R$ 80 e vendida por R$ 76. Durante a posse houve dividendo de R$ 6. A cotação chegou a R$ 88 em outro dia. Ignore custos e tributos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Venda realizada", "Cotação em outro dia", "Compra", "Dividendo"],
+                    "valores": [7600, 8800, -8000, 600]
+                  },
+                  "respostas": [
+                    "A venda ocorreu por R$ 88.",
+                    "O dividendo superou a perda de R$ 4.",
+                    "O dividendo é o preço de venda."
+                  ],
+                  "leituras": [
+                    "Ação comprada por R$ 80 e vendida por R$ 76. Durante a posse houve dividendo de R$ 6. A cotação chegou a R$ 88 em outro dia. Ignore custos e tributos. Valor inicial, 0 reais. Venda realizada, mais 76 reais. Cotação em outro dia, mais 88 reais. Compra, menos 80 reais. Dividendo, mais 6 reais.",
+                    "Opção 1. A venda ocorreu por R$ 88. Opção 2. O dividendo superou a perda de R$ 4. Opção 3. O dividendo é o preço de venda."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é o resultado da operação, contando o dividendo?",
+                    "opcoes": ["Positivo", "Nulo", "Negativo"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "tente": "Teste a explicação. Compare a diferença de preços com o dividendo.",
+                  "explanation": "A venda e o dividendo somam R$ 82. O ganho bruto foi R$ 2, ou 2,5% dos R$ 80. Não há garantia de novos dividendos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A bolsa tem várias siglas, e a consulta explica cada uma. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada sigla à descrição correspondente.",
+                "hints": [
+                  "Separe os dois setores, a referência de desempenho e a origem do ativo.",
+                  "Um resultado conjunto pode esconder movimentos em direções opostas."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "Por que o índice pode subir enquanto uma ação cai?",
+                  "titulo": "Mapa da bolsa",
+                  "consulta": "B3 é a bolsa. Ibovespa é um índice. ETF pode acompanhar um índice. FII liga-se ao mercado imobiliário, Fiagro ao agronegócio e BDR representa valor mobiliário do exterior.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Setor imobiliário",
+                      "Agronegócio",
+                      "Segue um índice",
+                      "Ativo do exterior"
+                    ],
+                    "itens": ["BDR", "Fiagro", "ETF", "FII"]
+                  },
+                  "respostas": [
+                    "Ele resume uma carteira, e seus componentes variam.",
+                    "A B3 fixa o preço de cada ação.",
+                    "Cada papel tem sempre o mesmo peso."
+                  ],
+                  "leituras": [
+                    "B3 é a bolsa. Ibovespa é um índice. ETF pode acompanhar um índice. FII liga-se ao mercado imobiliário, Fiagro ao agronegócio e BDR representa valor mobiliário do exterior. Destinos. Setor imobiliário, Agronegócio, Segue um índice, Ativo do exterior. Peças. BDR, Fiagro, ETF, FII.",
+                    "Opção 1. Ele resume uma carteira, e seus componentes variam. Opção 2. A B3 fixa o preço de cada ação. Opção 3. Cada papel tem sempre o mesmo peso."
+                  ],
+                  "previsao": {
+                    "pergunta": "Se o índice subir, toda ação negociada na bolsa sobe?",
+                    "opcoes": ["Nem sempre", "Sempre"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [[3, 1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Separe os dois setores, a referência de desempenho e a origem do ativo.",
+                  "tente": "Teste a explicação. Um resultado conjunto pode esconder movimentos em direções opostas.",
+                  "explanation": "Um índice representa uma carteira de referência. Uma queda pode ser compensada por altas de outros componentes. O índice não é a bolsa."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um pagamento significa lucro?",
+              "rever": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Simule uma ação comprada por R$ 50 no cenário de alta. Compare os testes antes de concluir.",
+                "hints": [
+                  "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-12-3",
+                  "band": "inventor",
+                  "title": "Um pagamento significa lucro?",
+                  "goal": "Simule uma ação comprada por R$ 50 no cenário de alta. Compare os testes antes de concluir.",
+                  "help": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Receber uma distribuição evita prejuízo?",
+                      "choices": [
+                        "Sim, basta receber algum valor",
+                        "Não, a queda pode superar a distribuição"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "Simule uma ação comprada por R$ 50 no cenário de alta. Use Testar.",
+                      "tip": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Mude só o cenário para queda. Use Testar.",
+                      "tip": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Investimentos",
+                      "say": "Mantenha a queda e troque para a cota de fundo imobiliário. Use Testar.",
+                      "tip": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "bolsa"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-12-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Simule uma ação comprada por R$ 50 no cenário de alta."
+                    },
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Mude só o cenário para queda."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha a queda e troque para a cota de fundo imobiliário."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, a queda pode superar a distribuição"],
+                      "hint": "Cada cenário começa com compra de cinquenta reais, sem custos ou impostos."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "Não, a queda pode superar a distribuição"]
+                  ],
+                  "explanation": "Rendimentos e preço podem variar. A conta compara tudo que entrou com tudo que saiu."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Empresa e índice no mesmo período",
+              "rever": "Leia o nome de cada coluna antes dos números.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na bolsa simulada, compare a empresa Aurora com o indicador da carteira. Ambos começaram com cem pontos.",
+                "hints": ["Leia o nome de cada coluna antes dos números."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-12-4",
+                  "band": "inventor",
+                  "title": "Empresa e índice no mesmo período",
+                  "goal": "Na bolsa simulada, compare a empresa Aurora com o indicador da carteira. Ambos começaram com cem pontos.",
+                  "help": "Leia o nome de cada coluna antes dos números.",
+                  "apps": ["Planilha", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "A alta do índice garante alta de cada empresa?",
+                      "choices": [
+                        "Sim, todas variam juntas",
+                        "Não, a empresa pode cair enquanto a carteira sobe"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Fazer o gráfico",
+                      "app": "Planilha",
+                      "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                      "tip": "O botão fica no alto da planilha.",
+                      "done": [
+                        {
+                          "key": "grafico",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Leia a planilha e responda embaixo.",
+                      "tip": "Compare cada barra com o início em cem pontos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "tabela",
+                    "titulo": "Fechamento do mês em pontos",
+                    "colunas": ["Ativo", "Pontos"],
+                    "linhas": [
+                      {
+                        "nome": "Aurora",
+                        "valores": [96]
+                      },
+                      {
+                        "nome": "Índice",
+                        "valores": [104]
+                      }
+                    ],
+                    "coluna": 1,
+                    "comandos": ["grafico"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-12-4",
+                  "rules": [
+                    {
+                      "key": "grafico",
+                      "accept": ["2"],
+                      "hint": "Falta fazer o gráfico de barras."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, a empresa pode cair enquanto a carteira sobe"],
+                      "hint": "Compare cada barra com o início em cem pontos."
+                    }
+                  ],
+                  "example": [
+                    ["grafico", "2"],
+                    ["campo:fim", "Não, a empresa pode cair enquanto a carteira sobe"]
+                  ],
+                  "explanation": "Uma carteira reúne ativos. O desempenho passado da carteira não garante ganho de uma empresa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O resultado de uma ação",
+      "objective": "Calcular o resultado bruto de uma ação com compra, dividendo e venda, deixar fora a cotação de um dia sem venda e não tratar dividendo como garantido.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A bolsa, o placar e os fundos",
+      "objective": "Distinguir a bolsa, lugar onde se negociam ações, do índice, que resume um grupo de ações, e reconhecer o ETF e o FII como fundos que variam conforme o que guardam.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir o retorno bruto de uma ação e distinguir instrumentos do mercado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

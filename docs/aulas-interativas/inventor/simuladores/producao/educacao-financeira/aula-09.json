@@ -1,0 +1,300 @@
+{
+  "aula": 9,
+  "titulo": "Conhecer a renda fixa",
+  "manifesto": "cursos/educacao-financeira/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Lembra do aluguel do dinheiro? Na renda fixa, quem aplica é quem empresta, e quem recebe o dinheiro combina desde o começo a regra dos juros. Por isso o nome: fixa é a regra de cálculo, e não o resultado. O simulador do clube mostra três contratos de exemplo.\n\nO primeiro paga dez por cento ao ano. Esse número fica travado desde o primeiro dia, como um cadeado, e a regra se chama prefixada. O segundo paga noventa e cinco por cento do CDI, uma taxa que muda com o tempo, então o contrato acompanha esse ponteiro, que pode subir ou descer: é pós-fixada. O terceiro junta os dois, IPCA mais cinco por cento ao ano: um pedaço segue um ponteiro e o outro fica travado. Essa regra é híbrida. E saber a regra não garante receber, porque quem pegou o dinheiro ainda precisa conseguir pagar.\n\nAgora outros três contratos: oito por cento ao ano, cem por cento do CDI, e IPCA mais quatro por cento ao ano. Qual deles já deixa a taxa travada desde o primeiro dia, e o que ainda pode mudar nos outros dois?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a09-p01",
+        "aula": 9,
+        "duracaoEstimadaS": 86,
+        "elenco": ["helena", "debinha-inventor", "dede-inventor"],
+        "cenario": "simulador-contratos",
+        "objetos": [
+          "meme-bicicleta-alugada",
+          "seta-emprestimo",
+          "cartao-contrato",
+          "legenda-lateral",
+          "cadeado",
+          "ponteiro",
+          "seta-volta",
+          "contratos-novos"
+        ],
+        "planos": [
+          {
+            "ancora": "Lembra do aluguel do dinheiro?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "fixa é a regra de cálculo, e não o resultado",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "O simulador do clube mostra três contratos de exemplo",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "como um cadeado",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Lembra do aluguel do dinheiro?",
+            "alvo": "meme-bicicleta-alugada",
+            "mecanismo": "aparecer",
+            "detalhe": "A bicicleta alugada da aula de juros aparece pequena no canto por um instante."
+          },
+          {
+            "ancora": "Lembra do aluguel do dinheiro?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "fixa é a regra de cálculo, e não o resultado",
+            "alvo": "seta-emprestimo",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai de quem aplica até um prédio sem logotipo; ao lado, um cartão com a palavra regra fixo e um resultado com ponto de interrogação."
+          },
+          {
+            "ancora": "fixa é a regra de cálculo, e não o resultado",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O simulador do clube mostra três contratos de exemplo",
+            "alvo": "cartao-contrato",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha e Dedé diante da tela desenhada do simulador: três cartões de contrato com selo de exemplo e uma legenda lateral vazia."
+          },
+          {
+            "ancora": "como um cadeado",
+            "alvo": "cadeado",
+            "mecanismo": "mover",
+            "detalhe": "O 10% do primeiro cartão ganha um cadeado, e o cadeado vai para a legenda com a palavra prefixada."
+          },
+          {
+            "ancora": "o contrato acompanha esse ponteiro",
+            "alvo": "ponteiro",
+            "mecanismo": "mover",
+            "detalhe": "Um ponteiro balança sobre o CDI do segundo cartão e vai para a legenda com a palavra pós-fixada."
+          },
+          {
+            "ancora": "O terceiro junta os dois",
+            "alvo": "legenda-lateral",
+            "mecanismo": "mover",
+            "detalhe": "O IPCA do terceiro cartão ganha um ponteiro e o 5% um cadeado, cada um com a sua forma; os dois juntos vão para a legenda com a palavra híbrida."
+          },
+          {
+            "ancora": "O terceiro junta os dois",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "saber a regra não garante receber",
+            "alvo": "seta-volta",
+            "mecanismo": "troca de estado",
+            "detalhe": "A seta de volta, do prédio para quem aplicou, ganha um ponto de interrogação."
+          },
+          {
+            "ancora": "saber a regra não garante receber",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora outros três contratos",
+            "alvo": "contratos-novos",
+            "mecanismo": "aparecer",
+            "detalhe": "Três cartões novos, 8% ao ano, 100% do CDI e IPCA mais 4% ao ano, sem cadeado nem ponteiro; a legenda continua na lateral."
+          },
+          {
+            "ancora": "Agora outros três contratos",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o que ainda pode mudar nos outros dois?",
+            "alvo": "contratos-novos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os três cartões novos sem nenhum símbolo. Pausa de 4 s."
+          },
+          {
+            "ancora": "o que ainda pode mudar nos outros dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os três contratos novos sem cadeado nem ponteiro e a legenda completa na lateral."
+      }
+    },
+    {
+      "voz": "Um anúncio diz: rende cento e cinquenta por cento do CDI! Cento e cinquenta por cento, meu dinheiro vai voar! Será que o dinheiro vai mais que dobrar? Calma, porque a pergunta que decide é: cento e cinquenta por cento de quê?\n\nDo CDI, que é uma taxa. Se o CDI do período foi doze por cento, cem por cento do CDI são doze por cento; cinquenta por cento do CDI são seis; e cento e cinquenta por cento do CDI são dezoito por cento. A porcentagem vale sobre a taxa, e não sobre o dinheiro aplicado. Essa é uma estimativa simples, de um período: contratos de verdade fazem a conta dia a dia e podem ter custos. E o IPCA, que mede preços, fica separado dessa conta.\n\nUm contrato fixa a taxa. Outro acompanha um indicador. Aqui somamos um ponto percentual ao índice só para comparar dois cenários fictícios.\n\nAgora o CDI do período é dez por cento. Um contrato paga noventa por cento do CDI e outro, cento e dez por cento. O de cento e dez fica acima ou abaixo de dez por cento? E quanto fica cada um?\n\nCompare as regras dos três contratos. Depois, calcule as taxas do anúncio.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a09-p02",
+        "aula": 9,
+        "duracaoEstimadaS": 96,
+        "elenco": ["helena", "dede-inventor"],
+        "cenario": "anuncio-cdi",
+        "objetos": [
+          "primeiro-desafio-09",
+          "anuncio-cdi",
+          "meme-dinheiro-dobrando",
+          "escala-taxas",
+          "cartao-cdi",
+          "barra-dinheiro",
+          "cartao-ipca",
+          "cartoes-contrato",
+          "computador-iv-1-9-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Um anúncio diz: rende cento e cinquenta por cento do CDI!",
+            "plano": "próximo",
+            "alvo": "anúncio"
+          },
+          {
+            "ancora": "o dinheiro vai mais que dobrar?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Se o CDI do período foi doze por cento",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Essa é uma estimativa simples",
+            "plano": "médio"
+          },
+          {
+            "ancora": "o IPCA, que mede preços, fica separado",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Um contrato fixa a taxa",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-9-3"
+          },
+          {
+            "ancora": "Compare as regras dos três contratos.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um anúncio diz: rende cento e cinquenta por cento do CDI!",
+            "alvo": "anuncio-cdi",
+            "mecanismo": "aparecer",
+            "detalhe": "Um anúncio desenhado com 150% do CDI em letras grandes, sem marca nem botão."
+          },
+          {
+            "ancora": "Um anúncio diz: rende cento e cinquenta por cento do CDI!",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Cento e cinquenta por cento, meu dinheiro vai voar!",
+            "alvo": "dede-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, de olhos arregalados diante do anúncio."
+          },
+          {
+            "ancora": "Cento e cinquenta por cento, meu dinheiro vai voar!",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "o dinheiro vai mais que dobrar?",
+            "alvo": "meme-dinheiro-dobrando",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Meme de 2 s no balão de Dedé: notas se multiplicando, e então o balão para. Pausa de 3 s."
+          },
+          {
+            "ancora": "o dinheiro vai mais que dobrar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se o CDI do período foi doze por cento",
+            "alvo": "escala-taxas",
+            "mecanismo": "contar",
+            "detalhe": "Uma escala de taxas com o CDI em 12%; três marcadores aparecem nela, um por vez, em 6%, 12% e 18%. Câmera parada."
+          },
+          {
+            "ancora": "Se o CDI do período foi doze por cento",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "A porcentagem vale sobre a taxa",
+            "alvo": "barra-dinheiro",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Uma barra de dinheiro aplicado fica parada ao lado, do mesmo tamanho; só a escala de taxas muda."
+          },
+          {
+            "ancora": "A porcentagem vale sobre a taxa",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Essa é uma estimativa simples",
+            "alvo": "escala-taxas",
+            "mecanismo": "aparecer",
+            "detalhe": "Um selo de estimativa no canto da escala."
+          },
+          {
+            "ancora": "Essa é uma estimativa simples",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "o IPCA, que mede preços, fica separado",
+            "alvo": "cartao-ipca",
+            "mecanismo": "mover",
+            "detalhe": "O cartão IPCA, com uma cesta, fica num canto próprio, fora da escala."
+          },
+          {
+            "ancora": "Um contrato fixa a taxa",
+            "alvo": "computador-iv-1-9-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos na mesa do Inventor. Mostrar O que muda com o índice?. Demonstrar com outros dados. Um contrato fixa a taxa. Outro acompanha um indicador. Aqui somamos um ponto percentual ao índice só para comparar dois cenários fictícios. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora o CDI do período é dez por cento",
+            "alvo": "cartoes-contrato",
+            "mecanismo": "aparecer",
+            "detalhe": "A escala volta com o CDI em 10%; dois cartões de contrato, 90% do CDI e 110% do CDI, ao lado, sem marcador na escala."
+          },
+          {
+            "ancora": "E quanto fica cada um?",
+            "alvo": "cartoes-contrato",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões e a escala sem marcadores, com o 10% em destaque. Pausa de 4 s."
+          },
+          {
+            "ancora": "E quanto fica cada um?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Compare as regras dos três contratos.",
+            "alvo": "primeiro-desafio-09",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar os contratos A, B e C e os três tipos de regra. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Compare as regras dos três contratos.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com os contratos A, B e C e os três tipos de regra, sem resposta marcada."
+      }
+    }
+  ]
+}

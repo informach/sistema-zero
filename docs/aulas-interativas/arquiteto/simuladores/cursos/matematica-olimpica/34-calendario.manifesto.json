@@ -1,0 +1,369 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-34-calendario",
+  "title": "Semanas, meses e intervalos de tempo",
+  "blocks": [
+    {
+      "key": "video-34-ideia",
+      "plannedVideo": "Título: O minuto do relógio não é o que falta\n\nFala integral e direção visual no roteiro 34-calendario.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-34-aplicar",
+      "plannedVideo": "Título: O fim do ensaio ou o marco\n\nFala integral e direção visual no roteiro 34-calendario.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma viagem começa às vinte e duas e quarenta e cinco. Depois de meia hora, ainda é o mesmo dia. Se o início mudar, em que ponto o calendário vira?"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a hora cheia divide o intervalo em dois pedaços, antes dela e depois dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O treino das 13h40 dura 140 minutos. Quanto dele fica depois das 14h? Ande até as 14h.",
+                "hints": ["Ande até a linha das 14h.", "Quanto andou até ela?"],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 1,
+                  "inicio": 820,
+                  "passo": 20,
+                  "blocos": 7,
+                  "marco": 840,
+                  "nome": "treino",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 14h", "O que passa das 14h"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "O treino passa das 14h por mais, por menos ou por exatamente 2 horas?",
+                    "opcoes": ["Mais de 2 horas", "Menos de 2 horas", "Exatamente 2 horas"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 13h40 e 140 min",
+                    "linhas": [
+                      "O treino começa às 13h40 e dura 140 minutos.",
+                      "Até as 14h faltam 40 minutos.",
+                      "Depois das 14h ficam 140 − 40 = 100 minutos.",
+                      "Resposta: passa das 14h por 100 minutos."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Até as 14h falta 1 hora inteira.",
+                      "Das 13h40 às 14h são 20 minutos: 60 − 40 = 20.",
+                      "Não precisa: 13h40 + 140 = 13h180."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Avançar 16 dias equivale a duas semanas e mais dois dias. Use só o resto após as semanas completas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "40 é o minuto do começo. Conte de 13h40 até 14h."
+                        },
+                        {
+                          "valor": 60,
+                          "fala": "60 é uma hora inteira. Conte de 13h40 até 14h."
+                        }
+                      ],
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 14h."
+                    },
+                    {
+                      "certo": 120,
+                      "erros": [
+                        {
+                          "valor": 140,
+                          "fala": "140 é o treino todo."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é antes das 14h."
+                        },
+                        {
+                          "valor": 100,
+                          "fala": "Esse tirou 40, o minuto do relógio. Tire só o pedaço antes das 14h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 14h."
+                    }
+                  ],
+                  "explanation": "Isso! 20 minutos até as 14h. Depois das 14h: 140 − 20 = 120 minutos, 2 horas.",
+                  "previsao": 2,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do treino.",
+                      "",
+                      "A conta 140 − 40 está certa, mas o 40 veio do erro de antes.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "De 13h40 até 14h não chega a 1 hora: o relógio já marca 40.",
+                      "Isso! 20 minutos até as 14h. Depois das 14h: 140 − 20 = 120 minutos, 2 horas.",
+                      "Uma hora tem 60 minutos: não existe 13h180."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: conte o pedaço até o marco e tire esse pedaço da duração inteira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O torneio das 16h35 dura 125 minutos. Quanto dele fica depois das 17h?",
+                "hints": ["Primeiro até as 17h.", "Depois conte o que passa das 17h."],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 2,
+                  "inicio": 995,
+                  "passo": 25,
+                  "blocos": 5,
+                  "marco": 1020,
+                  "nome": "torneio",
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 17h", "O que passa das 17h"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "O torneio passa das 17h por mais de 1 hora e meia?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 16h35 e 125 min",
+                    "linhas": [
+                      "O torneio começa às 16h35 e dura 125 minutos.",
+                      "Das 16h35 às 17h são 25 minutos.",
+                      "125 minutos são 1h25, então acaba às 17h25.",
+                      "Das 17h às 17h25: passa das 17h por 25 minutos."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "125 minutos são 2h05: acaba às 18h40.",
+                      "Está certa: 125 é 1 centena e 25, como 1h25.",
+                      "125 minutos são 1h65: acaba às 18h."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 100,
+                      "erros": [
+                        {
+                          "valor": 125,
+                          "fala": "125 é o torneio todo."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 é antes das 17h."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "Conte de novo os pedaços depois da linha das 17h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 17h."
+                    }
+                  ],
+                  "explanation": "Isso! 25 minutos até as 17h. Depois: 125 − 25 = 100 minutos, até as 18h40.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do torneio.",
+                      "Esta está certa: 60 − 35 = 25.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 25 minutos até as 17h. Depois: 125 − 25 = 100 minutos, até as 18h40.",
+                      "No relógio a troca é de 60, não de 100: 1 hora tem 60 minutos.",
+                      "1h65 não existe: 65 minutos já passam de 1 hora."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um intervalo, duas datas",
+              "rever": "Conte até meia-noite antes de somar os minutos restantes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Saia às 23h45 e viaje quinze minutos. Compare os testes antes de concluir.",
+                "hints": ["Conte até meia-noite antes de somar os minutos restantes."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-34-3",
+                  "band": "arquiteto",
+                  "title": "Um intervalo, duas datas",
+                  "goal": "Saia às 23h45 e viaje quinze minutos. Compare os testes antes de concluir.",
+                  "help": "Conte até meia-noite antes de somar os minutos restantes.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quanto do segundo trajeto acontece em maio?",
+                      "choices": ["Um quarto de hora", "Meia hora"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Saia às 23h45 e viaje quinze minutos. Use Testar.",
+                      "tip": "Conte até meia-noite antes de somar os minutos restantes.",
+                      "done": [
+                        {
+                          "key": "ensaio:23,15"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Saia às 23h45 e viaje quarenta e cinco minutos. Use Testar.",
+                      "tip": "Conte até meia-noite antes de somar os minutos restantes.",
+                      "done": [
+                        {
+                          "key": "ensaio:23,45"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Conte até meia-noite antes de somar os minutos restantes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "relogio"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-34-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:23,15",
+                      "accept": ["sim"],
+                      "hint": "Saia às 23h45 e viaje quinze minutos."
+                    },
+                    {
+                      "key": "ensaio:23,45",
+                      "accept": ["sim"],
+                      "hint": "Saia às 23h45 e viaje quarenta e cinco minutos."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Meia hora"],
+                      "hint": "Conte até meia-noite antes de somar os minutos restantes."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "23,15"],
+                    ["ensaiar", "23,45"],
+                    ["campo:fim", "Meia hora"]
+                  ],
+                  "explanation": "Os quinze primeiros minutos completam abril. Os trinta restantes já pertencem ao dia primeiro de maio."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O minuto do relógio não é o que falta",
+      "objective": "Partir um intervalo de tempo na hora cheia, achar o pedaço antes dela pela troca de sessenta e o pedaço depois tirando esse pedaço da duração, e conferir que os dois somam a duração.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O fim do ensaio ou o marco",
+      "objective": "Partir um intervalo de tempo na hora cheia, achar o pedaço antes dela pela troca de sessenta e o pedaço depois tirando esse pedaço da duração, e conferir que os dois somam a duração.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Partir um intervalo de tempo na hora cheia, achar o pedaço antes dela pela troca de sessenta e o pedaço depois tirando esse pedaço da duração, e conferir que os dois somam a duração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

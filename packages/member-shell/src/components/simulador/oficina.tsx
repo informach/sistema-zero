@@ -23,19 +23,22 @@ export function Oficina({
   const pessoa = useLearningEntry()?.viewerId
   const aula = useLearningExecution()
   const perfil = perfilLivre ?? pessoa ?? aula?.viewerId
-  const storage = !c.workshop && perfil ? `sz:oficina:1:${faixa}:${perfil}` : undefined
+  const storage =
+    typeof c.workshop !== 'object' && perfil ? `sz:oficina:1:${faixa}:${perfil}` : undefined
   return (
     <OficinaDoPc
       key={JSON.stringify([faixa, storage, c.id, c.workshop])}
       tarefa={
-        c.workshop && {
-          ...c.workshop,
-          naAula: direta === 'aula',
-          titulo: c.title,
-          concluir: (valor) => {
-            if (s.values.oficina === 'sim' || act('oficina', valor)) janela.onFechar?.()
-          },
-        }
+        typeof c.workshop === 'object'
+          ? {
+              ...c.workshop,
+              naAula: direta === 'aula',
+              titulo: c.title,
+              concluir: (valor) => {
+                if (s.values.oficina === 'sim' || act('oficina', valor)) janela.onFechar?.()
+              },
+            }
+          : undefined
       }
       direta={direta}
       faixa={faixa}

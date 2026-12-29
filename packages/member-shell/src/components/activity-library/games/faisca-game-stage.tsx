@@ -183,7 +183,13 @@ function GameStage({
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
   const [mesa, reiniciarMesa] = useState(0)
-  const programa = config.mechanic === 'simulador' ? praticaDireta(config) : null
+  const noPrograma = config.mechanic === 'simulador' || config.mechanic === 'sonora'
+  const programa =
+    config.mechanic === 'sonora'
+      ? 'Sonora'
+      : config.mechanic === 'simulador'
+        ? praticaDireta(config)
+        : null
   /** A frase de digitar confere sozinha na última letra: não há Conferir. */
   const digitando = programa === 'Digitação'
   const faixaDoPrograma = config.mechanic === 'simulador' ? config.band : 'faisca'
@@ -472,7 +478,7 @@ function GameStage({
     setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
   }
   function recomecar() {
-    if (config.mechanic === 'simulador') reiniciarMesa((n) => n + 1)
+    if (noPrograma) reiniciarMesa((n) => n + 1)
     setTeste(null)
     setSaid(null)
     setView('cartao')
@@ -610,7 +616,7 @@ function GameStage({
           </div>
         ) : (
           <FaiscaGameFields
-            key={config.mechanic === 'simulador' ? mesa : undefined}
+            key={noPrograma ? mesa : undefined}
             id={stepId}
             config={config}
             state={state}
@@ -723,7 +729,7 @@ function GameStage({
       >
         <Palco
           lugar={digitando ? undefined : tela.lugar}
-          solto={config.mechanic === 'simulador'}
+          solto={noPrograma}
           aviso={
             antes ? (
               <AvisoCurto
@@ -746,7 +752,8 @@ function GameStage({
         >
           {/* A balança e o encaixe já medem as peças pela largura disponível (M3Quadro).
               As cartas se reorganizam por largura, sem encolher os botões de áudio. */}
-          {config.mechanic === 'simulador' ||
+          {config.mechanic === 'sonora' ||
+          config.mechanic === 'simulador' ||
           config.mechanic === 'pesos' ||
           config.mechanic === 'cobrir' ||
           escolherCarta ? (
@@ -759,7 +766,7 @@ function GameStage({
       </TelaDoJogo>
     )
   }
-  if (config.mechanic === 'simulador') {
+  if (noPrograma) {
     // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
     const pedido = digitando
       ? pergunta

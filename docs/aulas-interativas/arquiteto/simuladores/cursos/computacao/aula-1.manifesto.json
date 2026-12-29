@@ -1,0 +1,379 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-1",
+  "title": "O inventário da feira",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma regra para a lista inteira\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mexer em um item só\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p02\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou testar uma regra no fluxograma. Se o mínimo fosse dois, eu testaria um, dois e três. O valor bem na fronteira revela se a comparação inclui o mínimo.\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa entrada eu leio uma lista. A seta me leva à pergunta sobre o primeiro item. A saída só recebe o que passar no filtro. Se não houver outro item, termino."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Percorrer uma lista é olhar item por item, comparar cada valor com a regra e guardar o que quem vai usar a lista precisa saber, como a playlist do Dedé, que guardou o título das músicas de até 3 minutos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a lista dos postos que precisam de reposição.",
+                "hints": [
+                  "Leia a regra escolhida com o posto C, que tem exatamente três. Ele precisa de reposição?",
+                  "Quem vai levar os kits precisa saber aonde ir. O que a lista deve guardar?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "estoque",
+                  "historia": "A turma da escola está organizando a feira de ciência na Estação Aberta, a antiga estação de trem do bairro. Antes da feira, tem o intervalo de todo dia, e quem cuida da rádio da escola é o Dedé. No intervalo, só cabem músicas de até 3 minutos, e a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos. Um programa resolve isso percorrendo a lista item por item: compara cada duração com o limite e guarda o nome de quem passa. Quais músicas entram na playlist? Aponte. A de 3 e a de 2, porque até 3 inclui o próprio 3.",
+                  "titulo": "Uma regra para a lista inteira",
+                  "quadro": "Postos A, B, C e D têm 4, 1, 3 e 2 kits. Cada posto precisa de pelo menos três para abrir.",
+                  "grupos": [
+                    {
+                      "nome": "A cada posto",
+                      "opcoes": ["Até 3", "Menos de 3", "Mais de 3"]
+                    },
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Nome do posto", "Quantidade"]
+                    }
+                  ],
+                  "exemplo": [2, 1],
+                  "previsao": {
+                    "nome": "Quantos postos entram na lista?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "estoque",
+                  "planos": [[1, 0]],
+                  "ajuste": "C tem exatamente três. Examine se a comparação inclui o limite.",
+                  "tente": "A regra está certa. Agora pense em quem vai levar os kits: o que a lista precisa guardar?",
+                  "explanation": "B e D precisam de kits. C tem exatamente três e já pode abrir, por isso ficou fora."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Atualizar um item pede a posição certa e a operação certa, somar ao que já tinha ou trocar; depois, compare cada posição antes e depois, como na mochila da Debinha, em que só a casa da maçã podia mudar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegaram dois kits para o posto B. Atualize o saldo dele.",
+                "hints": [
+                  "Em que posição da lista o posto B está?",
+                  "Depois do teste, compare o saldo de B antes e depois. O kit que já estava lá continua contado?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "editar",
+                  "historia": "No jogo da Debinha, a mochila é uma lista: na posição 1 ficam 2 poções, na 2, 10 flechas, e na 3, 1 maçã. Ela achou 3 maçãs num baú, e o Dedé quis ajudar. “Deixa comigo, eu ponho as maçãs na mochila.” Ele escreveu 3 na posição 2, e as flechas viraram 3. Depois, pôs 3 na posição 3, e a maçã que já estava lá sumiu da conta. Atualizar um item pede duas decisões: a posição certa e a operação certa, somar ao que já tinha ou trocar pelo valor novo. Para conferir, compare cada posição antes e depois: só uma pode mudar. Quantas maçãs a mochila devia ter? Mostre com os dedos. Quatro: a de antes mais as 3 do baú.",
+                  "titulo": "Mexer em um item só",
+                  "quadro": "A lista começa na posição 1. Saldo inicial • 4, 1, 3, 2.",
+                  "grupos": [
+                    {
+                      "nome": "Posição",
+                      "opcoes": ["1", "2", "3", "4"]
+                    },
+                    {
+                      "nome": "Operação",
+                      "opcoes": ["Definir 2", "Somar 2", "Retirar 1"]
+                    }
+                  ],
+                  "exemplo": [0, 2],
+                  "previsao": {
+                    "nome": "Qual será o novo saldo de B?",
+                    "opcoes": ["2", "3", "4"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "editar",
+                  "planos": [[1, 1]],
+                  "ajuste": "O saldo mudou no posto errado. Compare a coluna destacada com a etiqueta B.",
+                  "tente": "A posição está certa. Agora a operação: o kit que já estava em B continua contado?",
+                  "explanation": "Só B mudou, de um para três. Conferir as demais posições ajuda a detectar alterações indevidas."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Reposição automática",
+              "rever": "O valor de entrada já é o saldo. Em qual ramo dá para ir direto ao fim?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O posto precisa ter pelo menos cinco kits. Se faltarem kits, ajuste o saldo para cinco. Caso contrário, preserve o saldo. Use uma decisão.",
+                "hints": [
+                  "O valor de entrada já é o saldo. Em qual ramo dá para ir direto ao fim?"
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-1-3",
+                  "band": "arquiteto",
+                  "title": "Reposição automática",
+                  "goal": "O posto precisa ter pelo menos cinco kits. Se faltarem kits, ajuste o saldo para cinco. Caso contrário, preserve o saldo. Use uma decisão.",
+                  "help": "O valor de entrada já é o saldo. Em qual ramo dá para ir direto ao fim?",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "O posto precisa ter pelo menos cinco kits. Se faltarem kits, ajuste o saldo para cinco. Caso contrário, preserve o saldo. Use uma decisão.",
+                      "tip": "O valor de entrada já é o saldo. Em qual ramo dá para ir direto ao fim?",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "O valor de entrada já é o saldo. Em qual ramo dá para ir direto ao fim?",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        },
+                        {
+                          "key": "resultado:4"
+                        }
+                      ]
+                    }
+                  ],
+                  "treinoLivre": "saldo < 5",
+                  "flow": {
+                    "entradas": [0, 4, 5, 6, 9],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-1-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["5"],
+                      "hint": "Com a entrada 0, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["5"],
+                      "hint": "Com a entrada 4, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["5"],
+                      "hint": "Com a entrada 5, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["6"],
+                      "hint": "Com a entrada 6, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:4",
+                      "accept": ["9"],
+                      "hint": "Com a entrada 9, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"menor\",5,2,0],[\"definir\",5,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"],
+                    ["rodar", "4"]
+                  ],
+                  "explanation": "Uma condição separa os postos que precisam de reposição. Os que têm sobra mantêm o estoque."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Uma regra para a lista inteira",
+              "rever": "Pergunte se há item antes de ler. Depois de decidir se emite, avance um item nos dois caminhos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Emita, em ordem, só os saldos abaixo de cinco. Cada entrada identifica uma lista. Percorra todas, incluindo a que começa no limite.",
+                "hints": [
+                  "Pergunte se há item antes de ler. Depois de decidir se emite, avance um item nos dois caminhos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-1-4",
+                  "band": "arquiteto",
+                  "title": "Uma regra para a lista inteira",
+                  "goal": "Emita, em ordem, só os saldos abaixo de cinco. Cada entrada identifica uma lista. Percorra todas, incluindo a que começa no limite.",
+                  "help": "Pergunte se há item antes de ler. Depois de decidir se emite, avance um item nos dois caminhos.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Emita, em ordem, só os saldos abaixo de cinco. Cada entrada identifica uma lista. Percorra todas, incluindo a que começa no limite.",
+                      "tip": "Pergunte se há item antes de ler. Depois de decidir se emite, avance um item nos dois caminhos.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Pergunte se há item antes de ler. Depois de decidir se emite, avance um item nos dois caminhos.",
+                      "done": [
+                        {
+                          "key": "lista:0"
+                        },
+                        {
+                          "key": "lista:1"
+                        },
+                        {
+                          "key": "lista:2"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [1, 2, 3],
+                    "inicial": [["temItem", 0, 2, 0], ["ler", 0, 0, 0]],
+                    "listas": [[3, 5, 8, 1], [5, 0, 4, 6], [9, 7, 2, 2]],
+                    "exige": "emitir"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-1-4",
+                  "rules": [
+                    {
+                      "key": "estrutura",
+                      "accept": ["sim"],
+                      "hint": "Pergunte se há item antes de ler. Depois de decidir se emite, avance um item nos dois caminhos."
+                    },
+                    {
+                      "key": "lista:0",
+                      "accept": ["3,1"],
+                      "hint": "Confira a saída da lista 1. Mantenha a ordem e as repetições."
+                    },
+                    {
+                      "key": "lista:1",
+                      "accept": ["0,4"],
+                      "hint": "Confira a saída da lista 2. Mantenha a ordem e as repetições."
+                    },
+                    {
+                      "key": "lista:2",
+                      "accept": ["2,2"],
+                      "hint": "Confira a saída da lista 3. Mantenha a ordem e as repetições."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "fluxo",
+                      "[[\"temItem\",0,2,0],[\"ler\",0,3,0],[\"menor\",5,4,5],[\"emitir\",0,5,0],[\"proximo\",0,1,0]]"
+                    ],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"]
+                  ],
+                  "explanation": "O filtro não altera os saldos. Apenas separa os postos que precisam de reposição."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma regra para a lista inteira",
+      "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mexer em um item só",
+      "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -3,10 +3,26 @@ import { pathToFileURL } from 'node:url'
 import { githubPages } from './github-promoted-pr.mjs'
 import { productionCiJobs } from './production-release.mjs'
 
-// Sem nome repetido: `multiplayer-kernel` já vem das provas de produção (MP-60).
+/** Jobs do CI que não provam o Worker nem o que ele serve (29/12/2026). O agregador `ci` exige
+ * os tipos de todos os pacotes e os testes gerais dos pacotes (`ci-pacotes`); com as telas do Kids
+ * e o desktop, eles travavam o deploy do Worker de staging por falhas de outras frentes. O que esses
+ * jobs provavam do runtime (os tipos e os testes do próprio `studio-runtime`) roda no deploy, no
+ * mesmo SHA e antes do provedor (`deploy-qualified-runtime.yml`). A produção continua exigindo
+ * `productionCiJobs` inteiro, pelo PR promovido. */
+export const stagingRuntimeExcludedCiJobs = Object.freeze(['ci', 'ci-pacotes', 'desktop-windows'])
+const notRuntimeJob = (name) =>
+  stagingRuntimeExcludedCiJobs.includes(name) || name.startsWith('community-kids-')
+
+// Sem nome repetido: `multiplayer-kernel`, `ci-banco` e `ci-multiplayer` já vêm das provas de
+// produção (MP-60). Sem o agregador, as partes do `ci` que alcançam o runtime entram por nome.
 export const stagingRuntimeCiJobs = Object.freeze([
   ...new Set([
-    ...productionCiJobs,
+    ...productionCiJobs.filter((name) => !notRuntimeJob(name)),
+    'ci-estudio',
+    'ci-sandbox',
+    'ci-demais',
+    'ci-banco',
+    'ci-multiplayer',
     'arquipelago',
     'studio-python-extensions',
     'members-image',

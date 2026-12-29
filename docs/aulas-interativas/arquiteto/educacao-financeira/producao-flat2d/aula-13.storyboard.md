@@ -29,7 +29,7 @@ Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `quarto-debinha-fone`; objetos `extrato-bruto-liquido`, `vitrine-fone`, `etiqueta-fone-antes`, `etiqueta-fone-agora`, `barra-bruto`, `barra-liquido`, `fones-inteiros`, `cartao-aproximacao`, `cartoes-cesta`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a13-p02 · Comparar valores em datas diferentes
-Duração estimada: 104 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: balcão da padaria do bairro com a linha do tempo de um ano
+Duração estimada: 114 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: balcão da padaria do bairro com a linha do tempo de um ano
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,11 +43,12 @@ Duração estimada: 104 s (pela fala, com 4 s de pausas) · Elenco: Helena, Ded�
 | 8 | “Avançar no tempo é multiplicar pelo fator” | detalhe | Dois cartões: seta para a direita com vezes o fator e seta para a esquerda com dividido pelo fator. | Helena `contar-dedos`, até dois | linha | regra para guardar |
 | 9 | “Agora a escolha é entre receber quatrocentos reais agora” | comparação | Uma linha do tempo nova: 400 no começo, 450 no fim e o cartão 10% ao ano; as setas e os valores levados ficam vazios. | Helena sai do quadro; câmera parada | padaria pequena no canto | nova situação |
 | 10 | “qual recebimento vale mais no fim do ano?” | comparação | A linha nova parada com a bandeirinha da data comum e os lugares vazios pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Comece comparando o ganho líquido com a mudança no preço da cesta” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “E se os cem de hoje ficarem aplicados até lá?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A linha do tempo com 400 no começo, 450 no fim e o cartão de 10% ao ano; os valores levados à mesma data ficam vazios.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `zappy`; cenário `padaria`; objetos `figurante-padeira`, `cartao-agora`, `cartao-um-ano`, `linha-tempo-ano`, `seta-avancar`, `seta-voltar`, `cartao-fator`, `linha-tempo-nova`. O que ainda falta desenhar está no [README](README.md).

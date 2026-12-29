@@ -6,8 +6,10 @@
 
 [long pause]
 
-[upbeat, welcoming voice] Com o dinheiro da padaria entrando, Dedé resolveu descobrir para onde vai o que ele ganha. Ele começou maio com vinte e cinco reais guardados. No mês, entraram sessenta das edições de vídeo e trinta de mesada. Saíram quarenta e cinco em lanches e saídas com os amigos e vinte e seis num fone novo. E a padaria já prometeu mais quarenta para junho.
+[upbeat, welcoming voice] Dedé resolveu descobrir para onde vai o que ele ganha editando vídeos para a padaria do bairro. Ele começou maio com vinte e cinco reais guardados. No mês, entraram sessenta das edições de vídeo e trinta de mesada. Saíram quarenta e cinco em lanches e saídas com os amigos e vinte e seis num fone novo. E a padaria já prometeu mais quarenta para junho.
 
 [confident, clear, unhurried voice] Para entender o mês, ele separa duas contas. A primeira é o resultado de maio: as entradas menos as saídas do mesmo período. Noventa menos setenta e um dá dezenove, e esse é o quanto maio acrescentou. A segunda é o saldo final: o mês não começou do zero, então os vinte e cinco do começo entram agora, e o caixa de Dedé termina com quarenta e quatro. Os quarenta da padaria já são praticamente do Dedé! Calma, Zappy: e os quarenta prometidos? Ficam fora, porque são de junho e ainda não chegaram. Quando as saídas de um mês passam das entradas, o resultado fica negativo, e isso tem nome: déficit.
 
 [curious] Agora o caixa do festival da turma. Abril começou com oitenta reais, que vieram de março. No mês, entraram duzentos e sessenta em bilhetes e noventa de apoio, saíram duzentos e dez de locação e cem de transporte, e há uma promessa de cinquenta ainda sem pagamento. Antes de montar o fechamento, um palpite: abril gerou sobra ou falta?
+
+[upbeat, encouraging voice] Primeiro, decida qual equipe precisa do cabo agora e explique por quê. Depois, feche o caixa do festival separando dinheiro recebido de promessa.

@@ -33,7 +33,7 @@ Duração estimada: 137 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`, `zappy`; cenário `sala-clube-foto`; objetos `fotos-mostra`, `meme-foto-balcao`, `etiquetas-reais`, `barra-caixa`, `cadeado-reserva`, `bloco-impressoes`, `cartao-painel`, `cartao-varal`, `figurante-grafico`, `figurantes-clube`, `abertura-curso`, `desenho-prever`, `desenho-testar`, `desenho-justificar`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a01-p02 · O que já está na conta hoje?
-Duração estimada: 120 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: quarto de Dedé com o notebook de edição, o celular desenhado e o painel do extrato
+Duração estimada: 133 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: quarto de Dedé com o notebook de edição, o celular desenhado e o painel do extrato
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,12 +46,13 @@ Duração estimada: 120 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 | 7 | “esse dinheiro não é de Dedé” | comparação | A etiqueta do limite vai para fora da caixa, presa a uma corrente que leva ao prédio do banco, com o rótulo crédito. | Helena `apresentar`, expressão `atencao` | caixa de 66 | nomear a ideia |
 | 8 | “agendada para sexta” | detalhe | O cartão da mensalidade fica preso na folha de sexta de um calendário da semana; a caixa de 66 não se mexe. | Helena `pensar` | caixa | o que ainda não saiu |
 | 9 | “Agora uma conta que começa o dia com noventa e cinco reais” | comparação | Um extrato de cinco linhas: 95 no começo, Pix +65, débito −42, limite 80 e transferência de amanhã −30; o saldo fica vazio. | Helena sai do quadro; câmera parada | extrato | nova situação |
-| 10 | “o saldo de hoje passa de cem reais?” | comparação | O extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 10 | “E o que muda amanhã?” | comparação | O extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Na atividade, comece pela mostra de fotos” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Dedé:** “Oitenta reais, sou praticamente um empresário!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O extrato de cinco linhas com o saldo vazio e a marca tracejada em 100; o limite e a transferência de amanhã ficam nas suas linhas, sem conta.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `quarto-dede`; objetos `notebook-edicao`, `celular`, `caixa-conta`, `seta-pix`, `predio-banco`, `cartao-debito`, `etiqueta-limite`, `calendario-semana`, `cartao-agendado`, `extrato-cinco-linhas`, `figurante-padeira`. O que ainda falta desenhar está no [README](README.md).

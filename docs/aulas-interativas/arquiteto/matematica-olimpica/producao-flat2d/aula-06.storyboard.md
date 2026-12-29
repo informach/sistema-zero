@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/06-estruturas-numericas.rote
 
 ## Clipe video-6-ideia · O produto é um encontro, mas é o primeiro?
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-6-conferir · Revisão com critério: o maior é múltiplo do menor?
 
-Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

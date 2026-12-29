@@ -3,6 +3,7 @@ import {
   type Missao,
   type Parada,
   type Pergunta,
+  type Regra,
   reais,
 } from '../../../../aulas-interativas-tecnico/computador/missao'
 

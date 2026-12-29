@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/25-estatistica.roteiro.md). 
 
 ## Clipe video-25-ideia · O jogo típico do time
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 5 | “A Debinha pôs os pontos em ordem: nove, doze, trinta.” | detalhe | Na área Teste, três barras em escala trocam de lugar até ficar 9, 12, 30; a do meio, 12, ganha contorno. | só a voz da Helena | hipótese | testar |
 | 6 | “A média é outra conta: a soma repartida igualmente.” | detalhe | Embaixo das barras: (9 + 30 + 12) ÷ 3 = 17, com “a soma dos pontos” embaixo do parêntese e “a quantidade de jogos” embaixo do 3; uma linha tracejada na altura 17 cruza as barras. | só a voz da Helena | barras | notação com significado |
 | 7 | “O trinta puxou a média para cima, e a mediana nem sentiu.” | detalhe | A barra de 30 pulsa e a linha tracejada da média sobe um pouco; a barra do meio continua parada. | só a voz da Helena | barras | mostrar o limite |
-| 8 | “Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.” | conjunto | Volta às três barras em ordem, com a mediana e a média marcadas, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.” | conjunto | Volta às três barras em ordem, com a mediana e a média marcadas, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Fácil: a mediana é o número do meio da lista, então é trinta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

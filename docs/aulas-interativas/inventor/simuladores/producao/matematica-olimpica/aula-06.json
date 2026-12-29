@@ -1,0 +1,485 @@
+{
+  "aula": 6,
+  "titulo": "Pares, ímpares e impossibilidades",
+  "manifesto": "cursos/matematica-olimpica/06-paridade.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na educação física, o professor pediu duplas. O grupo do Dedé tem nove pessoas, e o grupo da Debinha tem sete. [confident, clear, unhurried voice] Nos dois grupos, sobra uma pessoa sem dupla. Um número ímpar é isso: forma pares e sobra um. [curious] Se os dois grupos jogarem juntos, vai sobrar alguém sem dupla? [short pause] [confident, clear, unhurried voice] Junte os grupos: as duplas continuam duplas, e as duas pessoas que estavam sozinhas formam uma dupla nova. [pleased, lively voice] Então as sobras de dois ímpares formam mais um par, e a soma de dois ímpares é par. [confident, clear, unhurried voice] Dá para escrever isso: nove é igual a duas vezes quatro, mais um. O duas vezes quatro são as duplas, e o mais um é a sobra. [engaging, energetic, conversational voice] E um par com um ímpar? A sobra do ímpar continua sozinha, então a soma é ímpar. [upbeat, encouraging voice] Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra? [short pause] As duas pessoas que sobraram formam a última dupla.",
+      "cena": {
+        "clipe": "video-6-ideia",
+        "aula": 6,
+        "titulo": "As sobras formam um par",
+        "duracaoEstimadaS": 70,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-esporte",
+          "debinha-inventor": "debinha-inventor-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "quadro-de-investigacao",
+          "bolinha-de-pessoa",
+          "arco-de-dupla",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na educação física, o professor pediu duplas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Nos dois grupos, sobra uma pessoa sem dupla.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
+            "plano": "medio",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na educação física, o professor pediu duplas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; Dedé e Debinha de camiseta de time, cada um à frente do seu grupo desenhado em silhuetas. Helena à esquerda."
+          },
+          {
+            "ancora": "Na educação física, o professor pediu duplas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na educação física, o professor pediu duplas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na educação física, o professor pediu duplas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Nos dois grupos, sobra uma pessoa sem dupla.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "No quadro de investigação, área Problema: 9 bolinhas em 4 duplas e 1 solta; 7 bolinhas em 3 duplas e 1 solta."
+          },
+          {
+            "ancora": "Se os dois grupos jogarem juntos, vai sobrar alguém sem dupla?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "Se os dois grupos jogarem juntos, vai sobrar alguém sem dupla?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Junte os grupos: as duplas continuam duplas, e as duas pessoas que estavam sozinhas formam uma dupla nova.",
+            "alvo": "teste",
+            "mecanismo": "mover",
+            "detalhe": "Na área Teste, os dois grupos deslizam um para o outro; as duas bolinhas soltas se encontram e ganham um arco de dupla."
+          },
+          {
+            "ancora": "Então as sobras de dois ímpares formam mais um par, e a soma de dois ímpares é par.",
+            "alvo": "teste",
+            "mecanismo": "contorno",
+            "detalhe": "O arco da dupla nova acende; embaixo, “ímpar + ímpar = par”."
+          },
+          {
+            "ancora": "Dá para escrever isso: nove é igual a duas vezes quatro, mais um.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "9 = 2 × 4 + 1 aparece embaixo do grupo do Dedé, com os rótulos “duplas” e “sobra”."
+          },
+          {
+            "ancora": "E um par com um ímpar?",
+            "alvo": "teste",
+            "mecanismo": "mover",
+            "detalhe": "Um grupo de 6 em duplas desliza para junto de um grupo de 7; a bolinha solta continua solta."
+          },
+          {
+            "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado; Helena ao lado."
+          },
+          {
+            "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois grupos juntos, com as duas sobras formando uma dupla, parados, enquanto quem assiste responde sobre onze e cinco"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas. [curious] Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia? [short pause] [engaging, energetic, conversational voice] O Dedé tentou de vários jeitos, deitando e levantando as peças, e sempre sobrou uma casa. A Debinha nem pegou as peças: contou as casas. Cada dominó cobre duas, então os dominós sempre cobrem um número par de casas, e nove é ímpar. [curious] As tentativas do Dedé provam que é impossível? [short pause] [pleased, lively voice] Ainda não: alguém poderia achar um jeito que ele não tentou. A conta da Debinha prova, porque vale para qualquer arrumação: cada dominó cobre duas casas, então um número ímpar de casas nunca fecha. [engaging, energetic, conversational voice] As tentativas não foram inúteis: foram elas que levantaram a desconfiança.\n\n[engaging, energetic, conversational voice] No losango, o valor segue por Sim ou por Não. Posso mandar uma saída para Trocar por e a outra direto ao fim. Vou conferir cada seta com Um passo.\n\n[upbeat, encouraging voice] Agora é a sua vez, com cartões de números ímpares. O plano tem três passos: juntar dois, juntar o terceiro e concluir. [curious] Antes de juntar, aposte: três números ímpares podem somar um número par? [short pause] [upbeat, encouraging voice] Junte os cartões e observe os pares.",
+      "cena": {
+        "clipe": "video-6-ideia-1",
+        "aula": 6,
+        "titulo": "Tentar ou contar",
+        "duracaoEstimadaS": 98,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "mesa-de-jogos",
+        "objetos": [
+          "tabuleiro-tres-por-tres",
+          "domino",
+          "casa-vazia",
+          "numeral-grande",
+          "cartao-do-plano",
+          "cartoes-do-jogo",
+          "computador-iv-2-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia?",
+            "plano": "superior",
+            "alvo": "tabuleiro"
+          },
+          {
+            "ancora": "O Dedé tentou de vários jeitos, deitando e levantando as peças, e sempre sobrou uma casa.",
+            "plano": "comparacao",
+            "alvo": "tentativas-do-dede"
+          },
+          {
+            "ancora": "As tentativas não foram inúteis: foram elas que levantaram a desconfiança.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "No losango, o valor segue por Sim ou por Não",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-6-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões de números ímpares.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Antes de juntar, aposte: três números ímpares podem somar um número par?",
+            "plano": "conjunto",
+            "alvo": "cartoes-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa do clube de jogos; um tabuleiro de 3 por 3 casas no meio e uma pilha de dominós; Dedé e Debinha sentados. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé tentou de vários jeitos, deitando e levantando as peças, e sempre sobrou uma casa.",
+            "alvo": "tentativas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, três tentativas do Dedé lado a lado, vistas de cima, cada uma com uma casa vazia num lugar diferente."
+          },
+          {
+            "ancora": "A Debinha nem pegou as peças: contou as casas.",
+            "alvo": "contagem-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma altura, o tabuleiro com as 9 casas numeradas; ao lado, os números que os dominós cobrem: 2, 4, 6, 8, 10; o 9 fica entre o 8 e o 10."
+          },
+          {
+            "ancora": "As tentativas do Dedé provam que é impossível?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Ainda não: alguém poderia achar um jeito que ele não tentou.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das tentativas, o rótulo “Tentou alguns”; embaixo da contagem, “Vale para todos”."
+          },
+          {
+            "ancora": "As tentativas não foram inúteis: foram elas que levantaram a desconfiança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "As tentativas não foram inúteis: foram elas que levantaram a desconfiança.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "As tentativas não foram inúteis: foram elas que levantaram a desconfiança.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No losango, o valor segue por Sim ou por Não",
+            "alvo": "computador-iv-2-6-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar Separador de pares. Demonstrar com outros dados. No losango, o valor segue por Sim ou por Não. Posso mandar uma saída para Trocar por e a outra direto ao fim. Vou conferir cada seta com Um passo. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões de números ímpares.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Juntar dois”, “Juntar o terceiro”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões de números ímpares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Antes de juntar, aposte: três números ímpares podem somar um número par?",
+            "alvo": "cartoes-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: os cartões de números ímpares, cada um com as suas bolinhas, separados; nenhum cartão junto de outro."
+          },
+          {
+            "ancora": "Antes de juntar, aposte: três números ímpares podem somar um número par?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os cartões de números ímpares do jogo, cada um com as suas bolinhas, separados, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas. [thoughtful] Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo. [confident, clear, unhurried voice] Sala quadrada nunca dá para cobrir: o três por três provou. [curious] Essa regra se sustenta? [short pause] [reassuring, encouraging voice] A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira. Um único caso assim, que derruba a regra, se chama contraexemplo. [confident, clear, unhurried voice] O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar. O motivo é a conta das casas, e não a forma da sala. [pleased, lively voice] O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá. [upbeat, encouraging voice] Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele? [short pause] Basta um caso em que a regra falha.",
+      "cena": {
+        "clipe": "video-6-conferir",
+        "aula": 6,
+        "titulo": "Olho no raciocínio: quadrado não é o motivo",
+        "duracaoEstimadaS": 72,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "notebook",
+          "planta-quadriculada",
+          "placa-de-duas-casas",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira.",
+            "plano": "superior",
+            "alvo": "sala-quatro"
+          },
+          {
+            "ancora": "O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar.",
+            "plano": "comparacao",
+            "alvo": "duas-salas"
+          },
+          {
+            "ancora": "O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
+            "plano": "medio",
+            "alvo": "duas-salas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, a planta de uma sala quadriculada e uma placa de duas casas; Debinha sentada ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre o Dedé: “sala quadrada → não dá”."
+          },
+          {
+            "ancora": "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Sala quadrada nunca dá para cobrir: o três por três provou.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Sala quadrada nunca dá para cobrir: o três por três provou.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Essa regra se sustenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Essa regra se sustenta?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Essa regra se sustenta?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira.",
+            "alvo": "sala-quatro",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima de uma sala de 4 por 4; as placas entram duas por fileira, até cobrir as 16 casas."
+          },
+          {
+            "ancora": "O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar.",
+            "alvo": "duas-salas",
+            "mecanismo": "comparar",
+            "detalhe": "Lado a lado, na mesma escala: a sala de 3 por 3 com 9 casas e uma vazia, e a de 4 por 4 coberta; embaixo, “9: ímpar” e “16: par”."
+          },
+          {
+            "ancora": "O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão do Dedé troca a regra; ele sorri; Debinha faz sinal de positivo."
+          },
+          {
+            "ancora": "O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.",
+            "alvo": "debinha-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a sala de três por três e a de quatro por quatro lado a lado, a segunda toda coberta, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

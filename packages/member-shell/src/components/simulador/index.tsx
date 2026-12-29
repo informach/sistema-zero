@@ -31,6 +31,9 @@ import { semInternet, type Tela, useAtalhos } from './comum'
 import { Digitacao, RodadaDaDigitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
+import { Oficina as Experimentos } from './experimentos'
+import { Fluxograma } from './fluxograma'
+import { Laboratorios } from './investigacoes'
 import { Laboratorio } from './laboratorios'
 import { chaveLivre, exemploLivre, naMesa, type Paineis, restaurar } from './livre'
 import { DentroDoBloco } from './na-aula'
@@ -49,6 +52,8 @@ import {
 import { cabe, comMaisUma, type JogadaDoComputador, pedidoDoPasso, semAUltima } from './registro'
 
 const PROGRAMAS: Record<AppDoComputador, ComponentType<Tela>> = {
+  Geometria: Laboratorios,
+  Fluxograma,
   [OFICINA]: Oficina,
   Digitação: Digitacao,
   Arquivos,
@@ -170,10 +175,17 @@ function Mesa({
   const programas = useMemo(() => c.apps.map((app) => programaDe(faixa, app)), [c.apps, faixa])
   // A prática fica sempre no menu. Os ícones da mesa e a abertura automática seguem a missão.
   const naAula = useContext(DentroDoBloco) !== null
-  const menuProgramas = livre || naAula ? programas : programasDoMenu(faixa, programas)
+  const menuProgramas = [...(livre || naAula ? programas : programasDoMenu(faixa, programas))]
+  if (c.treinoLivre && !menuProgramas.some((p) => p.id === 'Digitação'))
+    menuProgramas.push(programaDe(faixa, 'Digitação'))
+  const fluxoLivre = desde(faixa, 'inventor') && !c.flow
+  const geoLivre = !!livre && desde(faixa, 'inventor')
+  if (geoLivre && !c.apps.includes('Geometria')) menuProgramas.push(programaDe(faixa, 'Geometria'))
+  if (fluxoLivre && !c.apps.includes('Fluxograma'))
+    menuProgramas.push(programaDe(faixa, 'Fluxograma'))
   // Uma prática guiada já registrada volta à mesa para conferir.
   const iniciarAberto = (): AppDoComputador[] => {
-    if (c.workshop && (!c.steps?.[0]?.app || c.steps[0].app === OFICINA)) {
+    if (typeof c.workshop === 'object' && (!c.steps?.[0]?.app || c.steps[0].app === OFICINA)) {
       return disabled || play.steps.some(([acao]) => acao === 'oficina') ? [] : [OFICINA]
     }
     if (c.apps.length !== 1) return []
@@ -248,10 +260,10 @@ function Mesa({
   const abrir = (app: AppDoComputador) => {
     abrirMenu(false)
     if (livre) {
-      if (!c.apps.includes(app)) return
+      if (!c.apps.includes(app) && app !== 'Geometria' && app !== 'Fluxograma') return
       guardarRecado('')
     }
-    if (pratica(app)) {
+    if ((app === 'Geometria' && geoLivre) || pratica(app) || (app === 'Fluxograma' && fluxoLivre)) {
       if (disabled) return
     } else if (!c.apps.includes(app)) return
     focar.current = true
@@ -329,7 +341,9 @@ function Mesa({
           )
         }
         embaixo={
-          emPratica ? undefined : (
+          emPratica ||
+          (c.lab && !s.values.explicou) ||
+          (typeof c.workshop === 'string' && !s.values.ensaio) ? undefined : (
             <PerguntasDaMissao
               c={c}
               s={s}
@@ -381,10 +395,20 @@ function Mesa({
           )}
           {abertos.map((app) => {
             const exemplo = exemplos?.get(app)
-            const Aberto = exemplo ? Experimento : PROGRAMAS[app]
+            const Aberto =
+              c.lab && c.apps[0] === app && app !== 'Planilha'
+                ? Laboratorios
+                : typeof c.workshop === 'string' && c.apps[0] === app
+                  ? Experimentos
+                  : exemplo
+                    ? Experimento
+                    : PROGRAMAS[app]
             return (
               <Aberto
-                key={app}
+                key={
+                  app + (app === c.apps[0] ? (s.values.laboratorio ?? s.values.ensaio ?? '') : '')
+                }
+                historico={play.steps}
                 c={exemplo || c}
                 perfilLivre={livre?.perfil}
                 bloqueada={disabled || menu}

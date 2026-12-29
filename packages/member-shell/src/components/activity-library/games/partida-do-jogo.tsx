@@ -20,11 +20,11 @@ import {
 } from './faisca-game-chrome'
 import type { TelaDoPlayer } from './tela-do-jogo'
 
-/** A rodada é um programa do computador das atividades (Digitação, Oficina de Ideias, missões)? */
+/** A rodada é um programa do computador das atividades (Digitação, Oficina de Ideias, Sonora, missões)? */
 const noComputador = (step: Partida['step']) =>
   step?.workspace.kind === 'interactive' &&
   step.workspace.interaction.kind === 'faisca_game' &&
-  step.workspace.interaction.config.mechanic === 'simulador'
+  ['simulador', 'sonora'].includes(step.workspace.interaction.config.mechanic)
 
 /** A decisão da rodada que acabou de passar, para a janela da estrela. */
 function decisaoDe(

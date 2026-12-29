@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). V
 
 ## Clipe computacao-arquiteto-a07-p01 · A viagem do pedido
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `sala-de-casa`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy �
 | 9 | “Depois de sair do celular, por onde o pedido passa primeiro?” | superior | O esquema inteiro sem bolinhas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | traçar o caminho |
 | 10 | “Pelo roteador de casa.” | superior | O roteador ganha contorno e a primeira ligação acende. | Helena `apontar-d` | resto do esquema | confirmar o aquecimento |
 | 11 | “Se uma ligação entre duas redes do meio cair,” | superior | Uma das linhas entre duas nuvens fica tracejada e cinza; as outras ligações continuam como estão, sem nenhum caminho aceso. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | rota alternativa |
-| 12 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, a entrada da feira, com o celular de um visitante mostrando um mapa ainda em branco. | Helena `apresentar` | entrada | passar a vez |
+| 12 | “Se houver outro caminho disponível, o vídeo pode continuar por ele.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Se houver outro caminho disponível, o vídeo pode continuar por ele. Sem uma rota até o servidor, a transmissão para. | Helena `apresentar` | tela | conferir a hipótese |
+| 13 | “Na feira, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, a entrada da feira, com o celular de um visitante mostrando um mapa ainda em branco. | Helena `apresentar` | entrada | passar a vez |
 
 **Voz do Zappy:** “Então o vídeo está guardado aqui dentro, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -31,7 +32,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy �
 
 ## Clipe computacao-arquiteto-a07-p02 · Qual cópia abrir?
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `ponto-de-onibus`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `ponto-de-onibus`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,7 +46,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 8 | “O print abre sem internet?” | comparação | As duas cópias lado a lado com as datas e as duas linhas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | cópia local |
 | 9 | “Abre, só que com o horário de ontem.” | detalhe | O print abre na tela do celular; a etiqueta de ontem pulsa uma vez. | Helena `apresentar` e `joinha-cima` | servidor | confirmar o aquecimento |
 | 10 | “Antes de confiar numa cópia,” | comparação | As duas cópias e as duas linhas paradas, sem nenhuma escolhida. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | data e caminho |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular, com uma sala marcada e um ponto de interrogação. | Helena `apresentar` | mapa | passar a vez |
+| 11 | “Confira a fonte e a data.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Confira a fonte e a data. Aqui os dados móveis ainda dão acesso à réplica com o horário de hoje. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular, com uma sala marcada e um ponto de interrogação. | Helena `apresentar` | mapa | passar a vez |
 
 **Voz da Debinha:** “Com o print, eu nunca perco o ônibus.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

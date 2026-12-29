@@ -185,7 +185,7 @@ export function OficinaDoPc({
             <div className="dados">
               <div className="tempo">
                 {feira ? <Star /> : <CalendarDays />}
-                {rotulo} {tarefa?.round ?? dia + 1} de 3
+                {dia < 0 ? 'Encomenda da aula' : `${rotulo} ${tarefa?.round ?? dia + 1} de 3`}
                 {!tarefa && (
                   <span className="pontos">
                     {[0, 1, 2].map((i) => (

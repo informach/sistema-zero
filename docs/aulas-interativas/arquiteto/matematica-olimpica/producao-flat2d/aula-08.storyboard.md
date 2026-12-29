@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/08-paridade.roteiro.md). As 
 
 ## Clipe video-8-ideia · Duas sozinhas formam um par
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Debinha A
 
 ## Clipe video-8-conferir · Revisão com critério: conte as sozinhas
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

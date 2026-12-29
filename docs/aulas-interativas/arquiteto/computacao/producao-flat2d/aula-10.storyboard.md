@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-10.md). 
 
 ## Clipe computacao-arquiteto-a10-p01 · Só o dado necessário
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-casa`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 7 | “Qual dos três pedidos tem a ver com montar a foto?” | detalhe | Os três pedidos em coluna ao lado do quiz; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | necessário para a tarefa |
 | 8 | “A câmera.” | detalhe | O pedido da câmera ganha contorno; os outros dois ficam como estão. | Helena `apontar-d` | outros pedidos | confirmar o aquecimento |
 | 9 | “Por que dar os contatos expõe pessoas” | detalhe | A fila de silhuetas sem rosto parada ao lado do celular. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | dado de outras pessoas |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular com dois pedidos de permissão desenhados, sem resposta. | Helena `apresentar` | mapa | passar a vez |
+| 10 | “Na lista há nomes e números de outras pessoas.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Na lista há nomes e números de outras pessoas. Autorizar o aplicativo pode compartilhar dados delas também. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Na feira, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular com dois pedidos de permissão desenhados, sem resposta. | Helena `apresentar` | mapa | passar a vez |
 
 **Termina em:** a fila de silhuetas dos contatos parada e o mapa da feira com dois pedidos sem resposta ao fundo; Helena em escuta.
 
@@ -27,7 +28,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a10-p02 · O que os termos dizem
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-casa`
+Duração estimada: 75 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +40,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 6 | “Para entregar o prêmio, a loja precisa de um contato?” | detalhe | Os três campos de cadastro e o fone ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | finalidade |
 | 7 | “Precisa.” | detalhe | O campo do telefone ganha contorno; a frase dos parceiros continua sublinhada ao lado. | Helena `apresentar` e `joinha-cima` | frase | confirmar o aquecimento |
 | 8 | “Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?” | comparação | Lado a lado: a ampulheta e um calendário que vira páginas sem chegar ao fim; ao lado, o par de pessoas parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | retenção e compartilhamento |
-| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira e a tela de um serviço de lembretes com um interruptor desligado. | Helena `apresentar` | tela | passar a vez |
+| 9 | “Sem um prazo, você não sabe até quando os dados vão circular.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Sem um prazo, você não sabe até quando os dados vão circular. Importam tanto a duração quanto quem recebe. | Helena `apresentar` | tela | conferir a hipótese |
+| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da feira e a tela de um serviço de lembretes com um interruptor desligado. | Helena `apresentar` | tela | passar a vez |
 
 **Termina em:** a ampulheta e o calendário sem fim lado a lado e a tela dos lembretes com o interruptor desligado ao fundo; Helena em escuta.
 

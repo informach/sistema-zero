@@ -1,0 +1,340 @@
+{
+  "aula": 5,
+  "titulo": "O tempo e os juros",
+  "manifesto": "cursos/educacao-financeira/aula-5.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Sabe aqueles patinetes elétricos de aluguel? Você usa o patinete de outra pessoa por um tempo e paga por esse uso. Pegar dinheiro emprestado funciona parecido. O valor emprestado se chama capital, o aluguel do dinheiro se chama juros, e o total no fim, capital mais juros, se chama montante. Quem empresta cobra pelo tempo, e por isso a taxa sempre vem com uma unidade de tempo: ao mês, ao ano, por trimestre.\n\n[confident, clear, unhurried voice] Numa simulação da turma, quinhentos reais rendem juros simples de dois por cento ao mês, por meio ano. Juros simples querem dizer que todo período a conta volta ao capital do começo, os quinhentos, e não ao total que já se juntou. Para achar dois por cento, dá para começar por um por cento: a centésima parte de quinhentos, cinco reais. Repare também nas unidades: antes de multiplicar qualquer coisa, a taxa e o prazo precisam falar a mesma língua. Se a taxa é ao mês, o prazo precisa estar em meses.\n\n[thoughtful] Antes de fazer a conta, um palpite: em meio ano, quanto essa simulação acumula só de juros?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a05-p01",
+        "aula": 5,
+        "duracaoEstimadaS": 83,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "cenario": "bancada-juros",
+        "objetos": [
+          "meme-patinete-alugado",
+          "barra-azul",
+          "barra-dourada",
+          "rotulos-capital-juros-montante",
+          "cartoes-unidade",
+          "barra-centesimos",
+          "linha-meses-vazia",
+          "seta-base"
+        ],
+        "planos": [
+          {
+            "ancora": "Sabe aqueles patinetes elétricos de aluguel?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O valor emprestado se chama capital",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "a taxa sempre vem com uma unidade de tempo",
+            "plano": "detalhe",
+            "alvo": "cartões"
+          },
+          {
+            "ancora": "Numa simulação da turma, quinhentos reais rendem juros simples",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "a centésima parte de quinhentos, cinco reais",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "a taxa e o prazo precisam falar a mesma língua",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Sabe aqueles patinetes elétricos de aluguel?",
+            "alvo": "meme-patinete-alugado",
+            "mecanismo": "aparecer",
+            "detalhe": "Meme vetorial de 2 a 3 s: Dedé passa num patinete com uma plaquinha de aluguel e um contador de minutos no guidão."
+          },
+          {
+            "ancora": "Sabe aqueles patinetes elétricos de aluguel?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O valor emprestado se chama capital",
+            "alvo": "rotulos-capital-juros-montante",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma barra azul com o rótulo capital; uma barrinha dourada com brilho no contorno, rótulo juros; uma chave junta as duas com o rótulo montante."
+          },
+          {
+            "ancora": "O valor emprestado se chama capital",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "a taxa sempre vem com uma unidade de tempo",
+            "alvo": "cartoes-unidade",
+            "mecanismo": "aparecer",
+            "detalhe": "Três cartões de unidade, ao mês, ao ano e por trimestre, aparecem colados à barrinha dourada, um de cada vez."
+          },
+          {
+            "ancora": "a taxa sempre vem com uma unidade de tempo",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Numa simulação da turma, quinhentos reais rendem juros simples",
+            "alvo": "linha-meses-vazia",
+            "mecanismo": "aparecer",
+            "detalhe": "A barra azul vira 500; ao lado, os cartões 2% ao mês e meio ano; abaixo, uma linha do tempo com os lugares dos juros vazios, sem marcar quantos períodos."
+          },
+          {
+            "ancora": "todo período a conta volta ao capital do começo",
+            "alvo": "seta-base",
+            "mecanismo": "trajeto",
+            "detalhe": "De cada lugar da linha sai uma seta que volta à mesma barra azul de 500, sem tocar em nada que se juntou."
+          },
+          {
+            "ancora": "todo período a conta volta ao capital do começo",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a centésima parte de quinhentos, cinco reais",
+            "alvo": "barra-centesimos",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A barra de 500 em cem segmentos finos; um segmento acende com o número 5."
+          },
+          {
+            "ancora": "a centésima parte de quinhentos, cinco reais",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "a taxa e o prazo precisam falar a mesma língua",
+            "alvo": "cartoes-unidade",
+            "mecanismo": "troca de estado",
+            "detalhe": "Os cartões ao mês e meio ano ganham contornos diferentes; um ponto de interrogação fica entre eles."
+          },
+          {
+            "ancora": "a taxa e o prazo precisam falar a mesma língua",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "quanto essa simulação acumula só de juros?",
+            "alvo": "linha-meses-vazia",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha do tempo com os lugares das barrinhas douradas vazios e a barra azul de 500. Pausa de 4 s."
+          },
+          {
+            "ancora": "quanto essa simulação acumula só de juros?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra azul de 500, os cartões 2% ao mês e meio ano com contornos diferentes e a linha do tempo com os lugares dos juros vazios."
+      }
+    },
+    {
+      "voz": "[curious] Sabe quando um vídeo começa a circular? Quem assistiu compartilha, quem chegou depois também compartilha, e o número cresce cada vez mais rápido. Os juros compostos crescem de um jeito parecido: os juros de um período passam a render juros no período seguinte.\n\n[confident, clear, unhurried voice] Imagine trezentos reais a vinte por cento por período, em dois caminhos. No primeiro período, os dois rendem sessenta e chegam a trezentos e sessenta. E no segundo, os dois caminhos somam o mesmo valor? Sessenta de novo nos dois, deu empate! Não, Zappy. Nos juros simples, a conta volta aos trezentos do começo: rende mais sessenta, e o total vai a quatrocentos e vinte. Nos juros compostos, a base passa a ser os trezentos e sessenta, e vinte por cento disso são setenta e dois: o total vai a quatrocentos e trinta e dois. Esses doze a mais são juros sobre juros, os juros que os primeiros sessenta renderam. E o mesmo mecanismo pesa do outro lado, numa dívida que fica parada sem pagamento.\n\n[engaging, energetic, conversational voice] Na tela, dois por cento ao mês sobre seiscentos dão doze reais em um mês de juros simples. Se a taxa for anual, o que significa aquele mesmo dois? Agora vamos testar uma segunda ideia. Nos dois planos simulados, o primeiro acréscimo usa o mesmo capital. Agora vou avançar um mês e conferir qual saldo virou a base da conta seguinte.\n\n[curious] Agora dois caminhos começam com quatrocentos reais, a dez por cento por período, durante dois períodos e sem aportes: um em juros simples e o outro em juros compostos. Antes de calcular, um palpite: de quanto será a diferença no fim, e de onde ela vem?\n\n[upbeat, encouraging voice] Comece combinando a taxa e o prazo na mesma unidade. Depois, compare os dois saldos período por período e procure onde eles se separam. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a05-p02",
+        "aula": 5,
+        "duracaoEstimadaS": 142,
+        "elenco": ["helena", "zappy"],
+        "cenario": "quadro-caminhos",
+        "objetos": [
+          "meme-video-compartilhado",
+          "quadro-caminhos",
+          "seta-base",
+          "cartao-juros-sobre-juros",
+          "envelope-divida",
+          "quadro-caminhos-vazio",
+          "computador-aq-1-5-3",
+          "computador-aq-1-5-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Sabe quando um vídeo começa a circular?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Imagine trezentos reais a vinte por cento por período",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "numa dívida que fica parada sem pagamento",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Na tela, dois por cento ao mês sobre seiscentos dão doze reais em um mês de juros simples",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-5-3"
+          },
+          {
+            "ancora": "Nos dois planos simulados, o primeiro acréscimo usa o mesmo capital",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-5-4"
+          },
+          {
+            "ancora": "Agora dois caminhos começam com quatrocentos reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Sabe quando um vídeo começa a circular?",
+            "alvo": "meme-video-compartilhado",
+            "mecanismo": "aparecer",
+            "detalhe": "Meme vetorial de 2 a 3 s: um celular com um vídeo; cada celular que recebe passa para outros dois, e a rede cresce para os lados."
+          },
+          {
+            "ancora": "Sabe quando um vídeo começa a circular?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Imagine trezentos reais a vinte por cento por período",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de duas linhas, simples em cima e compostos embaixo, com as colunas começo, primeiro e segundo período; 300 no começo das duas."
+          },
+          {
+            "ancora": "os dois rendem sessenta e chegam a trezentos e sessenta",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "contar",
+            "detalhe": "As duas linhas preenchem o primeiro período com 360, uma de cada vez."
+          },
+          {
+            "ancora": "os dois caminhos somam o mesmo valor?",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A coluna do segundo período vazia nas duas linhas. Pausa de 3 s."
+          },
+          {
+            "ancora": "os dois caminhos somam o mesmo valor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Sessenta de novo nos dois, deu empate!",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy pousa no quadro e escreve 420 nas duas linhas do segundo período, com um sinal de igual."
+          },
+          {
+            "ancora": "Sessenta de novo nos dois, deu empate!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Sessenta de novo nos dois, deu empate!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Nos juros simples, a conta volta aos trezentos do começo",
+            "alvo": "seta-base",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai do 300 da linha de cima até o segundo período, que recebe 420."
+          },
+          {
+            "ancora": "Nos juros simples, a conta volta aos trezentos do começo",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nos juros compostos, a base passa a ser os trezentos e sessenta",
+            "alvo": "seta-base",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai do 360 da linha de baixo até o segundo período, que recebe 432."
+          },
+          {
+            "ancora": "Nos juros compostos, a base passa a ser os trezentos e sessenta",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Esses doze a mais são juros sobre juros",
+            "alvo": "cartao-juros-sobre-juros",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Os 12 de diferença entre 420 e 432 ganham contorno dourado, com o rótulo juros sobre juros."
+          },
+          {
+            "ancora": "Esses doze a mais são juros sobre juros",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "numa dívida que fica parada sem pagamento",
+            "alvo": "envelope-divida",
+            "mecanismo": "troca de estado",
+            "detalhe": "Um envelope de conta esquecido na gaveta cresce um pouco a cada virada de página do calendário."
+          },
+          {
+            "ancora": "numa dívida que fica parada sem pagamento",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na tela, dois por cento ao mês sobre seiscentos dão doze reais em um mês de juros simples",
+            "alvo": "computador-aq-1-5-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Arquiteto. Mostrar Qual é a unidade da taxa?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha 2% ao mês em juros simples por seis meses. Use Testar. Mantenha seis meses e escolha 2% ao ano. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Nos dois planos simulados, o primeiro acréscimo usa o mesmo capital",
+            "alvo": "computador-aq-1-5-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Quando os saldos se separam?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha capital e taxa. Registre um mês. Avance dois ou mais meses sem alterar a taxa nem o capital. Compare as colunas. Escolha capital e taxa. Registre um mês. Avance dois ou mais meses sem alterar a taxa nem o capital. Compare as colunas. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora dois caminhos começam com quatrocentos reais",
+            "alvo": "quadro-caminhos-vazio",
+            "mecanismo": "aparecer",
+            "detalhe": "Um quadro novo de duas linhas com 400 no começo e as colunas do primeiro e do segundo período vazias."
+          },
+          {
+            "ancora": "de quanto será a diferença no fim, e de onde ela vem?",
+            "alvo": "quadro-caminhos-vazio",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As colunas vazias pulsando nas duas linhas. Pausa de 4 s."
+          },
+          {
+            "ancora": "de quanto será a diferença no fim, e de onde ela vem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Comece combinando a taxa e o prazo na mesma unidade",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Comece combinando a taxa e o prazo na mesma unidade",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

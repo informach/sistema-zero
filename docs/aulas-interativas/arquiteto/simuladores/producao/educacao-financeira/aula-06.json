@@ -1,0 +1,323 @@
+{
+  "aula": 6,
+  "titulo": "Compromissos e preços",
+  "manifesto": "cursos/educacao-financeira/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Aos sábados, Dedé ajuda na oficina de bicicletas do tio, e o tio pediu uma força para entender o empréstimo que fez para comprar ferramentas. A dívida está em seiscentos reais, os juros são de três por cento ao mês sobre o que ainda se deve, e a prestação do mês é de cento e trinta e oito. Dedé fez a conta rápida: seiscentos menos cento e trinta e oito, a dívida cai para quatrocentos e sessenta e dois. Faz sentido?\n\n[confident, clear, unhurried voice] Não faz, porque, se a prestação inteira saísse da dívida, os juros teriam sumido. A prestação tem duas partes. A primeira paga o aluguel do dinheiro naquele mês, os juros, calculados sobre o saldo devedor. Só o que sobra depois dos juros diminui a dívida, e essa parte se chama amortização. Ou seja, pagar a prestação em dia não quer dizer abater a prestação inteira. Por isso, numa compra a prazo, vale olhar o total de todas as prestações e o prazo, e não só se a parcela cabe no mês.\n\n[curious] Agora pense no próximo saldo do tio, sem tarifas. Antes de fazer a conta, um palpite: depois dessa prestação, a dívida fica abaixo de quatrocentos e setenta reais?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a06-p01",
+        "aula": 6,
+        "duracaoEstimadaS": 94,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "oficina-tio",
+        "objetos": [
+          "figurante-tio",
+          "ferramentas",
+          "barra-divida",
+          "cartao-taxa",
+          "faixa-prestacao",
+          "conta-rapida",
+          "parte-juros",
+          "parte-amortizacao",
+          "marca-quatrocentos-setenta"
+        ],
+        "planos": [
+          {
+            "ancora": "Aos sábados, Dedé ajuda na oficina de bicicletas do tio",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "A dívida está em seiscentos reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "vale olhar o total de todas as prestações e o prazo",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "a dívida fica abaixo de quatrocentos e setenta reais?",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Aos sábados, Dedé ajuda na oficina de bicicletas do tio",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Oficina: Dedé aperta um pedal enquanto o tio, figurante, mostra um papel do banco; ferramentas novas na parede."
+          },
+          {
+            "ancora": "Aos sábados, Dedé ajuda na oficina de bicicletas do tio",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A dívida está em seiscentos reais",
+            "alvo": "barra-divida",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Uma barra da dívida de 600 em escala fixa, o cartão 3% ao mês e a faixa da prestação de 138."
+          },
+          {
+            "ancora": "Dedé fez a conta rápida",
+            "alvo": "conta-rapida",
+            "mecanismo": "mover",
+            "detalhe": "A faixa inteira de 138 entra na barra e corta a dívida; aparece 462 escrito a lápis."
+          },
+          {
+            "ancora": "Faz sentido?",
+            "alvo": "conta-rapida",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O 462 a lápis parado, com um ponto de interrogação ao lado. Pausa de 3 s."
+          },
+          {
+            "ancora": "Faz sentido?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A prestação tem duas partes",
+            "alvo": "faixa-prestacao",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A faixa de 138 volta e se divide em duas partes coloridas, sem números: juros, com brilho no contorno, e amortização."
+          },
+          {
+            "ancora": "A prestação tem duas partes",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Só o que sobra depois dos juros diminui a dívida",
+            "alvo": "parte-amortizacao",
+            "mecanismo": "mover",
+            "detalhe": "Só a parte amortização entra na barra da dívida; a parte juros vai para uma caixinha ao lado, com o ícone de quem emprestou."
+          },
+          {
+            "ancora": "Só o que sobra depois dos juros diminui a dívida",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "vale olhar o total de todas as prestações e o prazo",
+            "alvo": "faixa-prestacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma fila de faixas de prestação iguais se estende numa linha do tempo, com o total ao fim, sem número."
+          },
+          {
+            "ancora": "vale olhar o total de todas as prestações e o prazo",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "a dívida fica abaixo de quatrocentos e setenta reais?",
+            "alvo": "barra-divida",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra da dívida de 600 com o pedaço da amortização pontilhado, sem número, e uma marca tracejada em 470. Pausa de 4 s."
+          },
+          {
+            "ancora": "a dívida fica abaixo de quatrocentos e setenta reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra da dívida de 600, a faixa de 138 dividida sem números e a marca tracejada em 470; o novo saldo fica vazio."
+      }
+    },
+    {
+      "voz": "[curious] Debinha gasta, por semana, cinquenta reais de ônibus e cinquenta de lanche, cem ao todo. Neste ano, a passagem subiu vinte por cento, e o lanche ficou igual. A boa notícia é que a mesada também subiu, cinco por cento. Mesada maior, agora vai sobrar dinheiro toda semana! Mas consegue comprar a mesma coisa?\n\n[engaging, energetic, conversational voice] Dá para conferir com calma. Vinte por cento de cinquenta são dez, então o ônibus foi a sessenta, e a semana inteira passou a custar cento e dez. A mesada subiu cinco por cento sobre cem e foi a cento e cinco. Repare que o aumento de vinte por cento vale só para o ônibus: aplicar essa taxa à semana inteira exageraria, porque o lanche não mudou. Mesmo assim, faltam cinco reais. Ela tem mais reais e compra menos, ou seja, perdeu poder de compra. Quando os preços em geral sobem, isso se chama inflação, e o IPCA é um índice que acompanha uma cesta bem ampla de compras das famílias, cada item com o seu peso. Por isso, a cesta de uma pessoa pode subir mais ou menos que essa média.\n\n[engaging, energetic, conversational voice] Aqui o caixa inicial é de cem reais. Vou observar o mês zero do parcelamento. O dinheiro ainda está na conta, mas já existe uma dívida. No segundo mês aparece uma despesa de oito reais. Agora vamos testar uma segunda ideia. A encomenda parece lucrativa. Só que o cliente paga no fim. Vou conferir o dinheiro disponível antes da entrega e o dia em que o material chega.\n\n[curious] Agora a cesta da equipe: duzentos reais, com oitenta de transporte e cento e vinte de alimentação. O transporte sobe vinte e cinco por cento, a alimentação fica igual, e o orçamento sobe cinco por cento. Antes de calcular, um palpite: a verba nova cobre a mesma cesta?\n\n[upbeat, encouraging voice] Primeiro, veja quanto da prestação reduz a dívida. Depois, compare o novo custo da cesta com a verba que a equipe tem. Para terminar, teste sua encomenda na Oficina de Ideias e confira o prazo e o caixa.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a06-p02",
+        "aula": 6,
+        "duracaoEstimadaS": 155,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "ponto-onibus",
+        "objetos": [
+          "barra-onibus",
+          "barra-lanche",
+          "barra-mesada",
+          "seta-aumento",
+          "cartao-poder-de-compra",
+          "cartao-inflacao",
+          "cartao-ipca",
+          "cesta-ampla",
+          "barras-cesta-equipe",
+          "computador-aq-1-6-3",
+          "computador-aq-1-6-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha gasta, por semana, cinquenta reais de ônibus e cinquenta de lanche",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a passagem subiu vinte por cento",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "aplicar essa taxa à semana inteira exageraria",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "perdeu poder de compra",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Aqui o caixa inicial é de cem reais",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-6-3"
+          },
+          {
+            "ancora": "A encomenda parece lucrativa",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-6-4"
+          },
+          {
+            "ancora": "Agora a cesta da equipe",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Para terminar, teste sua encomenda na Oficina de Ideias e confira o prazo e o caixa.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha gasta, por semana, cinquenta reais de ônibus e cinquenta de lanche",
+            "alvo": "barra-onibus",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Ponto de ônibus da escola: Debinha com a mochila; ao lado, duas barras de 50 lado a lado, ônibus e lanche, somando 100."
+          },
+          {
+            "ancora": "Debinha gasta, por semana, cinquenta reais de ônibus e cinquenta de lanche",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a passagem subiu vinte por cento",
+            "alvo": "seta-aumento",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma seta de aumento só na barra do ônibus; a do lanche não se mexe. A barra da mesada, 100, aparece ao lado com uma setinha de +5%."
+          },
+          {
+            "ancora": "a passagem subiu vinte por cento",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Mesada maior, agora vai sobrar dinheiro toda semana!",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, de olho na setinha de +5% da mesada."
+          },
+          {
+            "ancora": "Mesada maior, agora vai sobrar dinheiro toda semana!",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Mas consegue comprar a mesma coisa?",
+            "alvo": "barra-mesada",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As barras paradas, antes das contas. Pausa de 3 s."
+          },
+          {
+            "ancora": "Mas consegue comprar a mesma coisa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o ônibus foi a sessenta",
+            "alvo": "barra-onibus",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "A barra do ônibus cresce até 60 e a semana vira 110; a mesada cresce até 105; as duas pilhas ficam alinhadas pela base, na mesma escala."
+          },
+          {
+            "ancora": "o ônibus foi a sessenta",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "aplicar essa taxa à semana inteira exageraria",
+            "alvo": "barra-lanche",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma tentativa de seta de 20% sobre a semana inteira é riscada; a barra do lanche continua igual."
+          },
+          {
+            "ancora": "aplicar essa taxa à semana inteira exageraria",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "perdeu poder de compra",
+            "alvo": "cartao-poder-de-compra",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "O vão de 5 entre a pilha da semana e a da mesada ganha contorno; o cartão poder de compra aparece embaixo."
+          },
+          {
+            "ancora": "o IPCA é um índice que acompanha uma cesta bem ampla",
+            "alvo": "cesta-ampla",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Uma cesta grande com muitos itens de pesos diferentes (comida, luz, transporte, remédio), com o cartão IPCA; a cesta de Debinha aparece pequena ao lado."
+          },
+          {
+            "ancora": "o IPCA é um índice que acompanha uma cesta bem ampla",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Aqui o caixa inicial é de cem reais",
+            "alvo": "computador-aq-1-6-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Arquiteto. Mostrar Última parcela e imprevisto. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha Parcelado e consulte o mês 2. Use Testar. Confira o mês 3 do parcelamento. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "A encomenda parece lucrativa",
+            "alvo": "computador-aq-1-6-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Oficina de Ideias na mesa do Arquiteto. Mostrar Uma encomenda para a mostra. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Abra a Oficina de Ideias. Combine fornecedor e equipe, teste a encomenda e confira prazo, caixa e lucro antes de entregar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora a cesta da equipe",
+            "alvo": "barras-cesta-equipe",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Barras da equipe em escala fixa: transporte 80 e alimentação 120, somando 200; ao lado, a barra da verba de 200, com as setas +25% e +5% sem resultado."
+          },
+          {
+            "ancora": "a verba nova cobre a mesma cesta?",
+            "alvo": "barras-cesta-equipe",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas pilhas com os trechos novos pontilhados, sem valores. Pausa de 4 s."
+          },
+          {
+            "ancora": "a verba nova cobre a mesma cesta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Primeiro, veja quanto da prestação reduz a dívida",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Primeiro, veja quanto da prestação reduz a dívida",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Para terminar, teste sua encomenda na Oficina de Ideias e confira o prazo e o caixa.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "aula": 2,
+  "titulo": "Frações com um inteiro de referência",
+  "manifesto": "cursos/matematica-olimpica/02-fracoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No sábado, a Debinha pode usar o celular por duas horas, que são cento e vinte minutos. [engaging, energetic, conversational voice] Ela usou um quarto desse tempo num jogo de corrida e, depois, metade do que sobrou assistindo a uma série. [curious] Antes de fazer conta, estime: sobra mais ou menos que uma hora para o resto do sábado? [short pause] [confident, clear, unhurried voice] Primeiro passo: o inteiro são os cento e vinte minutos. Cortando em quatro partes iguais, cada parte tem trinta, e o jogo usou uma delas. Sobraram noventa minutos. E repare: a metade do segundo passo é metade desses noventa, e não dos cento e vinte. [pleased, lively voice] Depois do primeiro passo, o que sobrou vira o novo inteiro. Metade de noventa são quarenta e cinco minutos de série, e sobram quarenta e cinco para o resto do sábado. [engaging, energetic, conversational voice] Na barra inteira, dá para ver mais uma coisa: os quarenta e cinco minutos que sobraram são três de oito partes iguais do tempo todo, ou seja, três oitavos. [upbeat, encouraging voice] Com o dedo no ar, contorne na barra o inteiro do segundo passo. [short pause] Agora o inteiro são os noventa minutos que sobraram do jogo.",
+      "cena": {
+        "clipe": "video-2-ideia",
+        "aula": 2,
+        "titulo": "O que sobrou vira o novo inteiro",
+        "duracaoEstimadaS": 82,
+        "elenco": ["helena", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-com-celular",
+        "objetos": [
+          "celular",
+          "barra-de-tempo",
+          "linha-de-corte",
+          "numeral-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "No sábado, a Debinha pode usar o celular por duas horas, que são cento e vinte minutos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela usou um quarto desse tempo num jogo de corrida e, depois, metade do que sobrou assistindo a uma série.",
+            "plano": "detalhe",
+            "alvo": "barra"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No sábado, a Debinha pode usar o celular por duas horas, que são cento e vinte minutos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela sentada na cama com o celular; na tela, um relógio com 120 min. Helena à esquerda."
+          },
+          {
+            "ancora": "No sábado, a Debinha pode usar o celular por duas horas, que são cento e vinte minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No sábado, a Debinha pode usar o celular por duas horas, que são cento e vinte minutos.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela usou um quarto desse tempo num jogo de corrida e, depois, metade do que sobrou assistindo a uma série.",
+            "alvo": "barra",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma barra comprida de 120 min aparece embaixo; na área Problema do quadro, “um quarto” e “metade do que sobrou”."
+          },
+          {
+            "ancora": "Antes de fazer conta, estime: sobra mais ou menos que uma hora para o resto do sábado?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "Antes de fazer conta, estime: sobra mais ou menos que uma hora para o resto do sábado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Primeiro passo: o inteiro são os cento e vinte minutos.",
+            "alvo": "barra",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Três linhas cortam a barra em quatro partes de 30; a primeira fica cinza, com o desenho de um carro de corrida."
+          },
+          {
+            "ancora": "Sobraram noventa minutos.",
+            "alvo": "resto",
+            "mecanismo": "contorno",
+            "detalhe": "As três partes que sobraram ganham um contorno grosso; o 90 aparece em cima delas."
+          },
+          {
+            "ancora": "Depois do primeiro passo, o que sobrou vira o novo inteiro.",
+            "alvo": "resto",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O trecho contornado se corta ao meio; a primeira metade fica cinza com o desenho de uma tela de série; a outra fica clara, com 45."
+          },
+          {
+            "ancora": "Na barra inteira, dá para ver mais uma coisa: os quarenta e cinco minutos que sobraram são três de oito partes iguais do tempo todo, ou seja, três oitavos.",
+            "alvo": "oitavos",
+            "mecanismo": "contorno",
+            "detalhe": "Linhas finas cortam a barra toda em oito partes de 15; as três últimas acendem, e o rótulo 3/8 aparece embaixo."
+          },
+          {
+            "ancora": "Com o dedo no ar, contorne na barra o inteiro do segundo passo.",
+            "alvo": "barra",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A barra parada, com o primeiro quarto cinza e as linhas dos oitavos apagadas."
+          },
+          {
+            "ancora": "Com o dedo no ar, contorne na barra o inteiro do segundo passo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra de cento e vinte minutos com o primeiro quarto cinza e o resto contornado, enquanto quem assiste mostra o inteiro do segundo passo"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé tinha quarenta figurinhas repetidas. Trocou um quarto delas com a Debinha e, depois, metade do que sobrou com o primo. [confident, clear, unhurried voice] Em cada passo, diga qual é o inteiro. No primeiro, são as quarenta: um quarto são dez, e sobram trinta. No segundo, o inteiro são as trinta: metade são quinze, e ficam quinze com o Dedé. [curious] E se ele tivesse oitenta repetidas, o dobro? Quantas ficariam com ele? [short pause] [engaging, energetic, conversational voice] A Debinha refez tudo: um quarto de oitenta são vinte, sobram sessenta, metade são trinta, e ficam trinta. O Dedé nem fez conta: ficam trinta, o dobro de quinze. [curious] Por que o Dedé pôde ter certeza sem refazer a conta? [short pause] [pleased, lively voice] Porque cada passo pega uma fração do que existe. Se o começo dobra, cada pedaço dobra junto, e o que sobra também dobra. [thoughtful] Mas isso só vale porque os dois passos são frações. Se um passo fosse dar cinco figurinhas, dobrar o começo não dobraria o fim.\n\n[engaging, energetic, conversational voice] Divido a mesma faixa em quartos e depois em oitavos. Cada pedaço antigo ocupa dois dos novos. O ponto continua no lugar. Em um inteiro cabem duas metades. Dividir por meio conta quantas dessas partes cabem. Multiplicar por meio toma só metade.\n\n[upbeat, encouraging voice] Agora é a sua vez, com uma barra. O plano tem três passos: usar a metade, um terço do resto e contar o que sobra. [engaging, energetic, conversational voice] A barra tem dezoito peças. [curious] Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças? [short pause] [upbeat, encouraging voice] Teste na barra.",
+      "cena": {
+        "clipe": "video-2-ideia-1",
+        "aula": 2,
+        "titulo": "Se o começo dobra",
+        "duracaoEstimadaS": 112,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "figurinha",
+          "album",
+          "barra-de-quadradinhos",
+          "folha-de-contas",
+          "linha-de-corte",
+          "cartao-do-plano",
+          "barra-do-jogo",
+          "computador-iv-2-2-3",
+          "computador-iv-2-2-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé tinha quarenta figurinhas repetidas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Em cada passo, diga qual é o inteiro.",
+            "plano": "detalhe",
+            "alvo": "barra"
+          },
+          {
+            "ancora": "A Debinha refez tudo: um quarto de oitenta são vinte, sobram sessenta, metade são trinta, e ficam trinta.",
+            "plano": "comparacao",
+            "alvo": "contas-da-debinha"
+          },
+          {
+            "ancora": "Mas isso só vale porque os dois passos são frações.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Divido a mesma faixa em quartos e depois em oitavos",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-2-3"
+          },
+          {
+            "ancora": "Em um inteiro cabem duas metades",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-2-4"
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma barra.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A barra tem dezoito peças.",
+            "plano": "conjunto",
+            "alvo": "barra-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé tinha quarenta figurinhas repetidas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; Dedé com um monte de figurinhas e um álbum aberto; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé tinha quarenta figurinhas repetidas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé tinha quarenta figurinhas repetidas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé tinha quarenta figurinhas repetidas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em cada passo, diga qual é o inteiro.",
+            "alvo": "barra",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Uma barra de 40 quadradinhos: um quarto, 10, fica cinza; os 30 restantes ganham contorno e se cortam ao meio; 15 ficam claros."
+          },
+          {
+            "ancora": "E se ele tivesse oitenta repetidas, o dobro? Quantas ficariam com ele?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha refez tudo: um quarto de oitenta são vinte, sobram sessenta, metade são trinta, e ficam trinta.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a folha de contas da Debinha com as três linhas, uma de cada vez."
+          },
+          {
+            "ancora": "O Dedé nem fez conta: ficam trinta, o dobro de quinze.",
+            "alvo": "barras-do-dede",
+            "mecanismo": "copiar",
+            "detalhe": "Na metade direita, na mesma escala, a barra de 40 do Dedé e, embaixo, uma barra de 80 com os mesmos cortes, cada parte com o dobro do tamanho."
+          },
+          {
+            "ancora": "Por que o Dedé pôde ter certeza sem refazer a conta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque cada passo pega uma fração do que existe.",
+            "alvo": "barras-do-dede",
+            "mecanismo": "comparar",
+            "detalhe": "Os cortes da barra de 40 deslizam para baixo e caem exatamente sobre os cortes da barra de 80."
+          },
+          {
+            "ancora": "Mas isso só vale porque os dois passos são frações.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de volta; ao lado dela, um cartão com “dê 5” e um ponto de interrogação."
+          },
+          {
+            "ancora": "Mas isso só vale porque os dois passos são frações.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Divido a mesma faixa em quartos e depois em oitavos",
+            "alvo": "computador-iv-2-2-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Um inteiro, duas divisões. Demonstrar com outros dados. Divido a mesma faixa em quartos e depois em oitavos. Cada pedaço antigo ocupa dois dos novos. O ponto continua no lugar. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Em um inteiro cabem duas metades",
+            "alvo": "computador-iv-2-2-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Quantas metades cabem?. Demonstrar com outros dados. Em um inteiro cabem duas metades. Dividir por meio conta quantas dessas partes cabem. Multiplicar por meio toma só metade. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma barra.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 2; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma barra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A barra tem dezoito peças.",
+            "alvo": "barra-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a barra de 18 peças inteira, sem nenhum corte."
+          },
+          {
+            "ancora": "A barra tem dezoito peças.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças?",
+            "alvo": "barra-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum corte aparece."
+          },
+          {
+            "ancora": "Antes de cortar, aposte: no fim, vão sobrar mais ou menos que nove peças?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra de 18 peças do jogo inteira, sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha ganhou uma caixa com trinta bombons. Deu um terço para o time de vôlei e, depois, metade do que sobrou para a família. [thoughtful] O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze. [confident, clear, unhurried voice] Moleza: saíram vinte e cinco, então sobraram só cinco bombons. [curious] Em que passo o raciocínio do Dedé escorregou? [short pause] [reassuring, encouraging voice] No segundo passo. A metade era do que sobrou, e não da caixa inteira. Depois que dez bombons saíram, o novo inteiro passou a ser vinte. [confident, clear, unhurried voice] Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa. [engaging, energetic, conversational voice] Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda. Na conta do Dedé, a soma passava da caixa sem ninguém perceber. [upbeat, encouraging voice] Como você explicaria ao Dedé qual era o inteiro em cada passo? [short pause] A cada etapa, confira qual é o inteiro.",
+      "cena": {
+        "clipe": "video-2-conferir",
+        "aula": 2,
+        "titulo": "Olho no raciocínio: o terço de quê?",
+        "duracaoEstimadaS": 69,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "cozinha-de-casa",
+        "objetos": [
+          "caixa-de-bombons",
+          "bombom",
+          "barra-de-quadradinhos",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha ganhou uma caixa com trinta bombons.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "No segundo passo.",
+            "plano": "detalhe",
+            "alvo": "barra"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
+            "plano": "medio",
+            "alvo": "barra"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha ganhou uma caixa com trinta bombons.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha; Debinha com a caixa aberta de 30 bombons em cinco fileiras de 6; Dedé apoiado na bancada. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha ganhou uma caixa com trinta bombons.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha ganhou uma caixa com trinta bombons.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha ganhou uma caixa com trinta bombons.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre o Dedé com 10 + 15 = 25."
+          },
+          {
+            "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, apontando a caixa; no balão, embaixo, 30 − 25 = 5; nada mais se mexe."
+          },
+          {
+            "ancora": "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que passo o raciocínio do Dedé escorregou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que passo o raciocínio do Dedé escorregou?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que passo o raciocínio do Dedé escorregou?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No segundo passo.",
+            "alvo": "barra",
+            "mecanismo": "contorno",
+            "detalhe": "Uma barra de 30 quadradinhos: os 10 primeiros ficam cinza; os 20 restantes ganham contorno grosso."
+          },
+          {
+            "ancora": "Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa.",
+            "alvo": "barra",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O trecho de 20 se corta ao meio; 10 ficam cinza, 10 ficam claros; o rótulo 10 aparece nos três pedaços."
+          },
+          {
+            "ancora": "Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda.",
+            "alvo": "barra",
+            "mecanismo": "contar",
+            "detalhe": "Os três pedaços de 10 brilham e somam 30; ao lado, a conta do Dedé com 10 + 15 + 5 riscada."
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a barra de trinta com as três partes de dez marcadas, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

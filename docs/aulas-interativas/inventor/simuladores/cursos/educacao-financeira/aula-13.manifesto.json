@@ -1,0 +1,445 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-13",
+  "title": "Ler com calma e conferir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nComparar ofertas pelo total confirmado, com entrega e desconto oficial, mesmo sob pressão, e não compartilhar código nem senha.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p02\n\nAntes do Faça você, mostre Mercado no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou sair da vitrine e olhar a última tela antes de confirmar. A entrega pode mudar a ordem das ofertas. Aqui toda compra é fictícia.\n\nAntes do Faça você, mostre Navegador no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nAbro o anúncio no navegador da atividade. Confiro se a loja identifica o vendedor, informa entrega e mostra o custo completo antes de decidir."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma compra pela internet tem duas lojas e uma mensagem com desconto suspeito. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque só os valores confirmados que formam o preço final da loja A.",
+                "hints": [
+                  "Quais valores vêm da própria loja A? A mensagem é da loja?",
+                  "Compare o total de A com o de B. E pense no que alguém faria com o seu código."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "depois": "Qual decisão usa os dados confirmados e protege a conta?",
+                  "titulo": "O desconto por mensagem",
+                  "consulta": "A loja A cobra R$ 140, frete de R$ 18 e dá desconto oficial de R$ 12. B cobra R$ 144 com entrega. Uma mensagem promete mais R$ 20 em troca de um código de acesso.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": [
+                      "Desconto oficial",
+                      "Código suspeito",
+                      "Frete A",
+                      "Produto A",
+                      "Total B"
+                    ],
+                    "valores": [-1200, -2000, 1800, 14000, 14400]
+                  },
+                  "respostas": [
+                    "Mandar o código para testar.",
+                    "Ignorar o frete de A.",
+                    "Comparar R$ 146 com R$ 144 e não enviar código."
+                  ],
+                  "leituras": [
+                    "A loja A cobra R$ 140, frete de R$ 18 e dá desconto oficial de R$ 12. B cobra R$ 144 com entrega. Uma mensagem promete mais R$ 20 em troca de um código de acesso. Valor inicial, 0 reais. Desconto oficial, menos 12 reais. Código suspeito, menos 20 reais. Frete A, mais 18 reais. Produto A, mais 140 reais. Total B, mais 144 reais.",
+                    "Opção 1. Mandar o código para testar. Opção 2. Ignorar o frete de A. Opção 3. Comparar R$ 146 com R$ 144 e não enviar código."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual loja sai mais barata, só com dados confirmados?",
+                    "opcoes": ["Loja A", "Loja B", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Quais valores vêm da própria loja A? A mensagem é da loja?",
+                  "tente": "Teste a explicação. Compare o total de A com o de B. E pense no que alguém faria com o seu código.",
+                  "explanation": "B custa R$ 2 a menos nas condições verificadas. Não compartilhe códigos ou senhas. Desconfie de pressão para agir depressa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma equipe pegou dinheiro emprestado, e a questão pede a taxa dos três meses. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique quanto a equipe pagou de juros, a base e a taxa dos três meses. Uma peça sobra.",
+                "hints": [
+                  "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
+                  "Releia se foi pedida uma taxa mensal ou a do período todo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Por que 5% é uma alternativa enganosa?",
+                  "titulo": "Revisão da resposta",
+                  "consulta": "Uma equipe recebeu R$ 240 emprestados e devolveu R$ 276 depois de três meses. Não há outras cobranças. A questão pede a taxa total do período.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juros em reais", "Base de comparação", "Taxa do período"],
+                    "itens": ["R$ 240", "5%", "R$ 36", "15%"]
+                  },
+                  "respostas": [
+                    "O enunciado pede a taxa dos três meses juntos.",
+                    "A taxa sempre usa os R$ 276 como base.",
+                    "Os juros são o montante inteiro."
+                  ],
+                  "leituras": [
+                    "Uma equipe recebeu R$ 240 emprestados e devolveu R$ 276 depois de três meses. Não há outras cobranças. A questão pede a taxa total do período. Destinos. Juros em reais, Base de comparação, Taxa do período. Peças. R$ 240, 5%, R$ 36, 15%.",
+                    "Opção 1. O enunciado pede a taxa dos três meses juntos. Opção 2. A taxa sempre usa os R$ 276 como base. Opção 3. Os juros são o montante inteiro."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual taxa explica o acréscimo nos três meses juntos?",
+                    "opcoes": ["5%", "12%", "15%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 3]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
+                  "tente": "Teste a explicação. Releia se foi pedida uma taxa mensal ou a do período todo.",
+                  "explanation": "Os juros foram R$ 36. Dividir por R$ 240 dá 0,15 ou 15% no período. Só no modelo simples dividir por três daria a taxa mensal de 5%."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Do anúncio ao carrinho",
+              "rever": "Compare o total com entrega. Você pode voltar ao carrinho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra o carrinho da Superoferta e confira a entrega. Compare os testes antes de concluir.",
+                "hints": ["Compare o total com entrega. Você pode voltar ao carrinho."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-13-3",
+                  "band": "inventor",
+                  "title": "Do anúncio ao carrinho",
+                  "goal": "Abra o carrinho da Superoferta e confira a entrega. Compare os testes antes de concluir.",
+                  "help": "Compare o total com entrega. Você pode voltar ao carrinho.",
+                  "apps": ["Mercado"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que o menor preço na vitrine perdeu?",
+                      "choices": ["O preço maior sempre indica qualidade", "O frete mudou o total"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Mercado",
+                      "say": "Abra o carrinho da Superoferta e confira a entrega. Use Testar.",
+                      "tip": "Compare o total com entrega. Você pode voltar ao carrinho.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Mercado",
+                      "say": "Compare o carrinho da Loja do bairro. Use Testar.",
+                      "tip": "Compare o total com entrega. Você pode voltar ao carrinho.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare o total com entrega. Você pode voltar ao carrinho.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "anuncio"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-13-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Abra o carrinho da Superoferta e confira a entrega."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Compare o carrinho da Loja do bairro."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O frete mudou o total"],
+                      "hint": "Compare o total com entrega. Você pode voltar ao carrinho."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "O frete mudou o total"]
+                  ],
+                  "explanation": "Antes de confirmar, confira o total, a origem da oferta e as condições."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quem está por trás da oferta?",
+              "rever": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pesquise oferta escolar e cite os dois registros que permitem conferir a origem e o total da Loja do bairro.",
+                "hints": ["Antes de citar, veja quem escreveu, quando e como essa pessoa sabe."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-13-4",
+                  "band": "inventor",
+                  "title": "Quem está por trás da oferta?",
+                  "goal": "Pesquise oferta escolar e cite os dois registros que permitem conferir a origem e o total da Loja do bairro.",
+                  "help": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+                  "apps": ["Navegador", "Arquivos"],
+                  "model": "pesquisa",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [
+                    {
+                      "id": "vendedor",
+                      "title": "Loja do bairro",
+                      "author": "Loja do bairro",
+                      "date": "Hoje",
+                      "body": "Estojo por R$ 36 com entrega incluída. Loja cadastrada na feira.",
+                      "source": "loja",
+                      "tags": "oferta escolar",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Hoje"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Carrinho da loja"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "registro",
+                      "title": "Cadastro da feira",
+                      "author": "Comissão da feira",
+                      "date": "Hoje",
+                      "body": "Loja do bairro consta da lista de vendedores participantes.",
+                      "source": "feira",
+                      "tags": "oferta escolar",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Hoje"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Lista da comissão"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "aviso",
+                      "title": "Superoferta",
+                      "author": "Sem identificação",
+                      "date": "Hoje",
+                      "body": "R$ 29 mais R$ 12 de entrega. Só agora!",
+                      "source": "anuncio",
+                      "tags": "oferta escolar",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Hoje"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Sem cadastro"
+                        }
+                      ]
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que rever a escolha da vitrine?",
+                      "choices": [
+                        "O anúncio com urgência sempre vale mais",
+                        "A loja identificada também tem o menor total"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Pesquisar",
+                      "app": "Navegador",
+                      "say": "No Navegador, pesquise oferta escolar.",
+                      "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                      "done": [
+                        {
+                          "key": "busca"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Citar duas fontes",
+                      "app": "Navegador",
+                      "say": "Cite a loja identificada e o cadastro da feira.",
+                      "tip": "Procure autoria, origem e entrega.",
+                      "done": [
+                        {
+                          "key": "fontes",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você citou e conclua embaixo.",
+                      "tip": "Confira o frete e o cadastro da feira.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-13-4",
+                  "rules": [
+                    {
+                      "key": "citar",
+                      "accept": ["registro,vendedor"],
+                      "hint": "Cruze o cadastro da feira com a página da loja.",
+                      "when": [
+                        {
+                          "is": "aviso",
+                          "say": "O anúncio não identifica o vendedor."
+                        },
+                        {
+                          "is": "aviso,registro",
+                          "say": "O anúncio não identifica o vendedor."
+                        },
+                        {
+                          "is": "aviso,vendedor",
+                          "say": "O anúncio não identifica o vendedor."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A loja identificada também tem o menor total"],
+                      "hint": "Confira o frete e o cadastro da feira."
+                    }
+                  ],
+                  "example": [
+                    ["busca", "oferta escolar"],
+                    ["pagina", "vendedor"],
+                    ["citar", "vendedor"],
+                    ["pagina", "registro"],
+                    ["citar", "registro"],
+                    ["campo:fim", "A loja identificada também tem o menor total"]
+                  ],
+                  "explanation": "O cadastro e o total ajudam a decidir. A busca foi feita só no acervo da missão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Ofertas, pressão e proteção dos dados",
+      "objective": "Comparar ofertas pelo total confirmado, com entrega e desconto oficial, mesmo sob pressão, e não compartilhar código nem senha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que a pergunta pede?",
+      "objective": "Achar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verificar condições de compra e conferir uma resposta com a pergunta original.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

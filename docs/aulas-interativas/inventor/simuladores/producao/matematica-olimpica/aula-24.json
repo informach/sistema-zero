@@ -1,0 +1,294 @@
+{
+  "aula": 24,
+  "titulo": "Multiplicar com a ajuda de um retângulo",
+  "manifesto": "cursos/matematica-olimpica/24-multiplicar-decompor.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está no grupo do grêmio que vai cobrir o piso do palco do teatro com placas quadradas: vinte e três placas de comprimento por dezesseis de largura. [curious] Quantas placas são? Como você contaria sem contar uma por uma? [short pause] [confident, clear, unhurried voice] Corte cada lado em dezenas e unidades: vinte e três vira vinte mais três, e dezesseis vira dez mais seis. Os dois cortes fazem quatro pedaços, e cada um é uma conta fácil: vinte vezes dez são duzentas, vinte vezes seis são cento e vinte, três vezes dez são trinta, e três vezes seis são dezoito. [pleased, lively voice] Juntando os quatro, são trezentas e sessenta e oito placas. [curious] Mas por que somar os quatro pedaços dá exatamente o palco todo? [short pause] [reassuring, encouraging voice] Porque os cortes não tiram nem repetem nenhuma placa: cada placa fica em um pedaço, e só em um. [interested, animated voice] Na conta, o desenho vira vinte e três vezes dezesseis igual a vinte vezes dez, mais vinte vezes seis, mais três vezes dez, mais três vezes seis. Cada produto é um pedaço do piso. [upbeat, encouraging voice] Com o dedo no ar, faça os dois cortes no palco e aponte o menor dos quatro pedaços. [short pause] O menor mede três por seis. São dezoito placas.",
+      "cena": {
+        "clipe": "video-24-ideia",
+        "aula": 24,
+        "titulo": "Cortar os lados",
+        "duracaoEstimadaS": 92,
+        "elenco": ["helena", "dede-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola"
+        },
+        "cenario": "teatro-da-escola",
+        "objetos": [
+          "placa-de-borracha",
+          "malha-do-palco",
+          "linha-de-corte",
+          "numeral-grande",
+          "expressao-com-produtos"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está no grupo do grêmio que vai cobrir o piso do palco do teatro com placas quadradas: vinte e três placas de comprimento por dezesseis de largura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantas placas são? Como você contaria sem contar uma por uma?",
+            "plano": "superior",
+            "alvo": "malha"
+          },
+          {
+            "ancora": "Na conta, o desenho vira vinte e três vezes dezesseis igual a vinte vezes dez, mais vinte vezes seis, mais três vezes dez, mais três vezes seis.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Com o dedo no ar, faça os dois cortes no palco e aponte o menor dos quatro pedaços.",
+            "plano": "medio",
+            "alvo": "malha"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está no grupo do grêmio que vai cobrir o piso do palco do teatro com placas quadradas: vinte e três placas de comprimento por dezesseis de largura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Teatro da escola; Dedé de uniforme no palco, ao lado de uma pilha de placas quadradas; o piso do palco marcado por uma malha. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está no grupo do grêmio que vai cobrir o piso do palco do teatro com placas quadradas: vinte e três placas de comprimento por dezesseis de largura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está no grupo do grêmio que vai cobrir o piso do palco do teatro com placas quadradas: vinte e três placas de comprimento por dezesseis de largura.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantas placas são? Como você contaria sem contar uma por uma?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Corte cada lado em dezenas e unidades: vinte e três vira vinte mais três, e dezesseis vira dez mais seis.",
+            "alvo": "malha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Uma linha corta o lado de 23 depois da coluna 20, e outra corta o lado de 16 depois da linha 10; os rótulos 20, 3, 10 e 6 aparecem."
+          },
+          {
+            "ancora": "Os dois cortes fazem quatro pedaços, e cada um é uma conta fácil: vinte vezes dez são duzentas, vinte vezes seis são cento e vinte, três vezes dez são trinta, e três vezes seis são dezoito.",
+            "alvo": "pedacos",
+            "mecanismo": "contar",
+            "detalhe": "Os quatro retângulos acendem um de cada vez, com 200, 120, 30 e 18 no meio de cada um."
+          },
+          {
+            "ancora": "Juntando os quatro, são trezentas e sessenta e oito placas.",
+            "alvo": "total",
+            "mecanismo": "contar",
+            "detalhe": "O 368 aparece embaixo da malha."
+          },
+          {
+            "ancora": "Mas por que somar os quatro pedaços dá exatamente o palco todo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque os cortes não tiram nem repetem nenhuma placa: cada placa fica em um pedaço, e só em um.",
+            "alvo": "pedacos",
+            "mecanismo": "contorno",
+            "detalhe": "Uma placa qualquer pisca dentro do pedaço dela; depois outra, em outro pedaço."
+          },
+          {
+            "ancora": "Na conta, o desenho vira vinte e três vezes dezesseis igual a vinte vezes dez, mais vinte vezes seis, mais três vezes dez, mais três vezes seis.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da malha, 23 × 16 = 20 × 10 + 20 × 6 + 3 × 10 + 3 × 6, cada produto ligado por uma linha ao pedaço dele."
+          },
+          {
+            "ancora": "Com o dedo no ar, faça os dois cortes no palco e aponte o menor dos quatro pedaços.",
+            "alvo": "malha",
+            "mecanismo": "contorno",
+            "detalhe": "Helena de volta; atrás dela, a malha com os quatro pedaços e a expressão, parados."
+          },
+          {
+            "ancora": "Com o dedo no ar, faça os dois cortes no palco e aponte o menor dos quatro pedaços.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com o dedo no ar, faça os dois cortes no palco e aponte o menor dos quatro pedaços.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a malha do palco com os quatro pedaços e a expressão embaixo, enquanto quem assiste faz os cortes no ar"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze. [thoughtful] A Debinha cortou os lados e fez dez vezes dez, cem, mais sete vezes três, vinte e um: cento e vinte e uma mudas. [engaging, energetic, conversational voice] O Dedé fez os quatro pedaços: cem, mais trinta, mais setenta, mais vinte e um. Duzentas e vinte e uma mudas. [curious] Os dois cortaram os lados do mesmo jeito. Que parte do canteiro a conta da Debinha deixou de fora? [short pause] [reassuring, encouraging voice] Os outros dois pedaços, dez por três e sete por dez. Os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir, por isso todos entram na soma. [pleased, lively voice] Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco. Cento e vinte e um estava longe demais.\n\n[engaging, energetic, conversational voice] Posso formar a mesma área com fileiras diferentes. Vou procurar dois retângulos e comparar a volta.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: cortar os lados, fazer as quatro áreas e somar. [curious] O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos? [short pause] [upbeat, encouraging voice] Corte o retângulo e confira as quatro áreas.",
+      "cena": {
+        "clipe": "video-24-aplicar",
+        "aula": 24,
+        "titulo": "Os quatro pedaços",
+        "duracaoEstimadaS": 89,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-horta",
+          "debinha-inventor": "debinha-inventor-horta"
+        },
+        "cenario": "horta-da-escola-inventor",
+        "objetos": [
+          "canteiro-em-malha",
+          "muda-de-alface",
+          "prancheta",
+          "linha-de-corte",
+          "numeral-grande",
+          "cartao-do-plano",
+          "retangulo-do-jogo",
+          "computador-iv-2-24-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha cortou os lados e fez dez vezes dez, cem, mais sete vezes três, vinte e um: cento e vinte e uma mudas.",
+            "plano": "comparacao",
+            "alvo": "malha-da-debinha"
+          },
+          {
+            "ancora": "Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Posso formar a mesma área com fileiras diferentes",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-24-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Horta da escola; Dedé e Debinha de luvas e chapéu diante de um canteiro marcado por barbante em malha de 17 por 13. Helena à esquerda."
+          },
+          {
+            "ancora": "Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na horta da escola, a Debinha e o Dedé vão plantar alface num canteiro de dezessete covas por treze.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha cortou os lados e fez dez vezes dez, cem, mais sete vezes três, vinte e um: cento e vinte e uma mudas.",
+            "alvo": "malha-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a malha da Debinha com os cortes e só dois pedaços pintados, o de 10 por 10 e o de 7 por 3; 121 embaixo."
+          },
+          {
+            "ancora": "O Dedé fez os quatro pedaços: cem, mais trinta, mais setenta, mais vinte e um.",
+            "alvo": "malha-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma escala, a malha do Dedé com os quatro pedaços pintados: 100, 30, 70 e 21; 221 embaixo."
+          },
+          {
+            "ancora": "Os dois cortaram os lados do mesmo jeito. Que parte do canteiro a conta da Debinha deixou de fora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os outros dois pedaços, dez por três e sete por dez.",
+            "alvo": "malha-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Os dois retângulos sem cor da malha da Debinha se acendem com 30 e 70; agora as duas malhas ficam iguais."
+          },
+          {
+            "ancora": "Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco.",
+            "alvo": "cena",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; a Debinha refaz a conta na prancheta e sorri; o Dedé faz sinal de positivo."
+          },
+          {
+            "ancora": "Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Uma estimativa também avisa: dezessete por treze fica perto de quinze por quinze, que dá duzentos e vinte e cinco.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "Posso formar a mesma área com fileiras diferentes",
+            "alvo": "computador-iv-2-24-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Duas maneiras de cobrir. Demonstrar com outros dados. Posso formar a mesma área com fileiras diferentes. Vou procurar dois retângulos e comparar a volta. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: o retângulo de 43 por 16 sobre a malha, sem nenhum corte."
+          },
+          {
+            "ancora": "O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o retângulo do jogo, de 43 por 16, sobre a malha e sem nenhum corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

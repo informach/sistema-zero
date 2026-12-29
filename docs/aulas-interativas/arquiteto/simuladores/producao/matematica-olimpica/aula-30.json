@@ -1,0 +1,381 @@
+{
+  "aula": 30,
+  "titulo": "Somar linhas, colunas e diagonais sem tentar às cegas",
+  "manifesto": "cursos/matematica-olimpica/30-quadrados-magicos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal. [confident, clear, unhurried voice] Vou pondo e trocando até todas as linhas darem certo. [thoughtful] Depois de dez trocas, uma linha deu certo, e as outras não. [curious] Dá para saber quanto cada linha precisa somar antes de pôr qualquer número? [short pause] [confident, clear, unhurried voice] O Dedé olhou para as linhas: as três juntas usam cada número uma vez. Então a soma de todos se reparte igualmente entre as três. Dez mais vinte, até noventa, dá quatrocentos e cinquenta. Repartido em três: cento e cinquenta por linha. Na notação, três éle é igual a ésse: éle é a soma de uma linha, e ésse, a soma de todos os números. [thoughtful] A conta diz quanto cada linha precisa somar, mas não monta a grade. Para montar, comece pela linha que tem uma casa só vazia. [upbeat, encouraging voice] Explique em voz alta por que dá para repartir a soma total em três partes iguais. [short pause] Cada linha tem a mesma soma e cada casa entra uma vez.",
+      "cena": {
+        "clipe": "video-30-ideia",
+        "aula": 30,
+        "titulo": "A soma que cada linha precisa ter",
+        "duracaoEstimadaS": 82,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "grade-tres-por-tres",
+          "cartao-de-numero",
+          "quadro-de-investigacao",
+          "notacao-algebrica",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+            "plano": "medio",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Depois de dez trocas, uma linha deu certo, e as outras não.",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Explique em voz alta por que dá para repartir a soma total em três partes iguais.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; sobre a mesa, uma grade 3 × 3 de papelão e nove cartões: 10, 20, … 90; Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a gincana do grêmio, a Debinha quer pôr as dezenas de dez a noventa numa grade de três por três, com a mesma soma em cada linha, coluna e diagonal.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, segurando os cartões sobre a grade; nada mais se mexe."
+          },
+          {
+            "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Depois de dez trocas, uma linha deu certo, e as outras não.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese do quadro de investigação, a grade bagunçada com uma linha verde e as outras vermelhas."
+          },
+          {
+            "ancora": "Depois de dez trocas, uma linha deu certo, e as outras não.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dá para saber quanto cada linha precisa somar antes de pôr qualquer número?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; uma interrogação ao lado de cada linha."
+          },
+          {
+            "ancora": "Dá para saber quanto cada linha precisa somar antes de pôr qualquer número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O Dedé olhou para as linhas: as três juntas usam cada número uma vez.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na área Teste, a grade vazia; as três linhas acendem uma de cada vez, e os nove cartões caem, cada um numa linha."
+          },
+          {
+            "ancora": "Dez mais vinte, até noventa, dá quatrocentos e cinquenta.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 10 + 20 + … + 90 = 450 e 450 ÷ 3 = 150."
+          },
+          {
+            "ancora": "Na notação, três éle é igual a ésse: éle é a soma de uma linha, e ésse, a soma de todos os números.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da conta: 3L = S, com “L: a soma de uma linha” e “S: a soma de todos” embaixo das letras; depois, L = S ÷ 3."
+          },
+          {
+            "ancora": "A conta diz quanto cada linha precisa somar, mas não monta a grade.",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Uma grade com duas casas de uma linha preenchidas; a casa vazia dessa linha pulsa."
+          },
+          {
+            "ancora": "Explique em voz alta por que dá para repartir a soma total em três partes iguais.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à grade vazia e à conta, paradas."
+          },
+          {
+            "ancora": "Explique em voz alta por que dá para repartir a soma total em três partes iguais.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que dá para repartir a soma total em três partes iguais.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que dá para repartir a soma total em três partes iguais.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a grade vazia com as nove dezenas ao lado e a conta da soma mágica embaixo, parada, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na segunda rodada da gincana, os números passaram a ser de vinte a cem, de dez em dez. [engaging, energetic, conversational voice] A Debinha refez a conta toda: vinte mais trinta, até cem, dá quinhentos e quarenta, e dividido por três, cento e oitenta. O Dedé foi por um atalho: cada número cresceu dez, e cada linha tem três números. Então cada linha cresce trinta: cento e cinquenta mais trinta, cento e oitenta. Antes, a Debinha tinha anotado em linhas: um, cada número cresceu dez. Dois, então cada linha cresce dez. Três, cento e cinquenta mais dez, cento e sessenta. [curious] Pelo critério de contar quantos números cada linha tem, qual linha falha? [short pause] [reassuring, encouraging voice] A linha dois. Cada linha tem três números, e cada um deles cresceu dez: a linha cresce três vezes dez. [curious] E se só o noventa crescesse, o atalho ainda funcionava? [thoughtful] Boa pergunta, Zappy! Aí as linhas que passam por ele mudariam, e as outras não. O atalho do Dedé tem uma condição: todos os números crescem o mesmo tanto.\n\n[engaging, energetic, conversational voice] Escolho quantos lados quero, divido uma volta por esse número e repito o mesmo avanço e o mesmo giro. No fim, preciso voltar ao início.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: somar todos, repartir em três e completar a grade. [engaging, energetic, conversational voice] Os números vão de cinco a treze, e alguns já estão na grade. [curious] Antes de somar, aposte: a soma de cada linha passa de trinta? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-30-aplicar",
+        "aula": 30,
+        "titulo": "Todos crescem igual",
+        "duracaoEstimadaS": 112,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "grade-tres-por-tres",
+          "cartao-de-numero",
+          "solucao-em-linhas",
+          "numeral-grande",
+          "cartao-do-plano",
+          "grade-do-jogo",
+          "computador-aq-2-30-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na segunda rodada da gincana, os números passaram a ser de vinte a cem, de dez em dez.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha refez a conta toda: vinte mais trinta, até cem, dá quinhentos e quarenta, e dividido por três, cento e oitenta.",
+            "plano": "comparacao",
+            "alvo": "conta-da-debinha"
+          },
+          {
+            "ancora": "Antes, a Debinha tinha anotado em linhas: um, cada número cresceu dez.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Escolho quantos lados quero, divido uma volta por esse número e repito o mesmo avanço e o mesmo giro",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-30-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os números vão de cinco a treze, e alguns já estão na grade.",
+            "plano": "conjunto",
+            "alvo": "grade-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na segunda rodada da gincana, os números passaram a ser de vinte a cem, de dez em dez.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; os nove cartões trocam de número: 20, 30, … 100; Dedé e Debinha diante da grade. Helena à esquerda."
+          },
+          {
+            "ancora": "Na segunda rodada da gincana, os números passaram a ser de vinte a cem, de dez em dez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na segunda rodada da gincana, os números passaram a ser de vinte a cem, de dez em dez.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na segunda rodada da gincana, os números passaram a ser de vinte a cem, de dez em dez.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha refez a conta toda: vinte mais trinta, até cem, dá quinhentos e quarenta, e dividido por três, cento e oitenta.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda: 20 + 30 + … + 100 = 540 e 540 ÷ 3 = 180."
+          },
+          {
+            "ancora": "O Dedé foi por um atalho: cada número cresceu dez, e cada linha tem três números.",
+            "alvo": "atalho-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: uma linha com três cartões, cada um com “+10”; embaixo, 150 + 3 × 10 = 180."
+          },
+          {
+            "ancora": "Antes, a Debinha tinha anotado em linhas: um, cada número cresceu dez.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A anotação da Debinha em três linhas numeradas: “1. Cada número cresceu 10.”, “2. Cada linha cresce 10.”, “3. 150 + 10 = 160.”"
+          },
+          {
+            "ancora": "Pelo critério de contar quantos números cada linha tem, qual linha falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Pelo critério de contar quantos números cada linha tem, qual linha falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 fica riscada; numa linha da grade, os três cartões mostram “+10” cada um."
+          },
+          {
+            "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; numa grade de exemplo, só o cartão de 90 cresce, e as linhas que passam por ele ficam vermelhas."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Escolho quantos lados quero, divido uma volta por esse número e repito o mesmo avanço e o mesmo giro",
+            "alvo": "computador-aq-2-30-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar Um algoritmo de giros. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre um polígono e depois outro com mais lados. Compare o giro externo. Registre um polígono e depois outro com mais lados. Compare o giro externo. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Somar todos”, “Repartir em 3”, “Completar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os números vão de cinco a treze, e alguns já estão na grade.",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a grade com as casas dadas e as peças soltas na bandeja, sem nenhum total."
+          },
+          {
+            "ancora": "Os números vão de cinco a treze, e alguns já estão na grade.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de somar, aposte: a soma de cada linha passa de trinta?",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça entra na grade."
+          },
+          {
+            "ancora": "Antes de somar, aposte: a soma de cada linha passa de trinta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

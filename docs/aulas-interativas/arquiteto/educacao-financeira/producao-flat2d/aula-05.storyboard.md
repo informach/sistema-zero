@@ -25,7 +25,7 @@ Duração estimada: 83 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `debinha-arquiteto`; cenário `bancada-juros`; objetos `meme-patinete-alugado`, `barra-azul`, `barra-dourada`, `rotulos-capital-juros-montante`, `cartoes-unidade`, `barra-centesimos`, `linha-meses-vazia`, `seta-base`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a05-p02 · Quando os juros entram na base
-Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo
+Duração estimada: 110 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,11 +40,12 @@ Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zapp
 | 9 | “numa dívida que fica parada sem pagamento” | médio | Um envelope de conta esquecido na gaveta cresce um pouco a cada virada de página do calendário. | Helena `pensar`, expressão `atencao` | quadro | o outro lado |
 | 10 | “Agora dois caminhos começam com quatrocentos reais” | comparação | Um quadro novo de duas linhas com 400 no começo e as colunas do primeiro e do segundo período vazias. | Helena sai do quadro | quadro de 300 pequeno no canto | nova situação |
 | 11 | “de quanto será a diferença no fim, e de onde ela vem?” | comparação | As colunas vazias pulsando nas duas linhas. **Pausa de 4 s.** | Helena volta, `escuta`, boca em repouso | tudo | passar a vez |
+| 12 | “Comece combinando a taxa e o prazo na mesma unidade” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “Sessenta de novo nos dois, deu empate!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O quadro dos dois caminhos com 400 no começo e as colunas do primeiro e do segundo período vazias.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `zappy`; cenário `quadro-caminhos`; objetos `meme-video-compartilhado`, `quadro-caminhos`, `seta-base`, `cartao-juros-sobre-juros`, `envelope-divida`, `quadro-caminhos-vazio`. O que ainda falta desenhar está no [README](README.md).

@@ -463,7 +463,8 @@ export const QR1_AULAS: AulasFaiscaDoGrupo = {
   6: par(N1_AULAS, 7, TEMA_B, [
     {
       prever: {
-        pergunta: 'Os sinais voltam a tocar juntos antes de 1 minuto?',
+        pergunta:
+          'Um sinal toca a cada 12 s e o outro a cada 18 s. Coincidem de novo antes de 1 minuto?',
         opcoes: ['Antes', 'Depois'],
         certo: 0,
       },

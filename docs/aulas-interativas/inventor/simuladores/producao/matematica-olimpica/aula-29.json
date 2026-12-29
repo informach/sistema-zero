@@ -1,0 +1,334 @@
+{
+  "aula": 29,
+  "titulo": "Quando a sobra pede outra caixa?",
+  "manifesto": "cursos/matematica-olimpica/29-operacoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito. [curious] Quantas vans a escola precisa contratar? [short pause] [confident, clear, unhurried voice] Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total. Sobram seis pessoas na calçada. Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis. O trinta e oito é o total, o oito é o tamanho do grupo, o quatro conta os grupos cheios e o seis é a sobra. [curious] E as seis pessoas que sobraram ficam na escola? [short pause] [pleased, lively voice] Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio. São cinco vans. O quociente conta só os grupos cheios, e a sobra também precisa de lugar. [curious] Então é só arredondar sempre para cima? [thoughtful] Nem sempre, Zappy: a pergunta manda. Se alguém perguntasse quantas vans saem lotadas, a resposta seria quatro: a mesma conta, com outra pergunta, dá outra resposta. [upbeat, encouraging voice] Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora. [short pause] Para levar todo mundo, até uma pessoa pede outra van.",
+      "cena": {
+        "clipe": "video-29-ideia",
+        "aula": 29,
+        "titulo": "A sobra também viaja",
+        "duracaoEstimadaS": 92,
+        "elenco": ["helena", "debinha-inventor", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "estacionamento-da-excursao",
+        "objetos": [
+          "van",
+          "prancheta",
+          "bolinha-de-pessoa",
+          "quadro-de-investigacao",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total.",
+            "plano": "superior",
+            "alvo": "vans"
+          },
+          {
+            "ancora": "Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio.",
+            "plano": "superior",
+            "alvo": "quinta-van"
+          },
+          {
+            "ancora": "Então é só arredondar sempre para cima?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+            "plano": "superior",
+            "alvo": "vans"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Estacionamento da escola; Debinha de uniforme com a prancheta da lista, diante das vans enfileiradas. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação, ao lado da prancheta, pulsa."
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total.",
+            "alvo": "vans",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Vista de cima: as vans se enchem uma de cada vez com oito bolinhas; depois de quatro, seis bolinhas ficam fora, na calçada."
+          },
+          {
+            "ancora": "Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Aparece 38 = 4 × 8 + 6, e cada número ganha o rótulo: total, grupos cheios, tamanho do grupo, sobra."
+          },
+          {
+            "ancora": "E as seis pessoas que sobraram ficam na escola?",
+            "alvo": "sobra",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as seis bolinhas da calçada pulsam."
+          },
+          {
+            "ancora": "E as seis pessoas que sobraram ficam na escola?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio.",
+            "alvo": "quinta-van",
+            "mecanismo": "mover",
+            "detalhe": "Uma quinta van chega; as seis bolinhas entram nela, com dois bancos vazios."
+          },
+          {
+            "ancora": "Então é só arredondar sempre para cima?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então é só arredondar sempre para cima?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Então é só arredondar sempre para cima?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Nem sempre, Zappy: a pergunta manda.",
+            "alvo": "cena",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo."
+          },
+          {
+            "ancora": "Nem sempre, Zappy: a pergunta manda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+            "alvo": "vans",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à vista de cima das cinco vans, parada."
+          },
+          {
+            "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as cinco vans vistas de cima, quatro cheias e uma com seis pessoas, enquanto quem assiste dá os dois exemplos em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares. O Dedé e a Debinha arrumam as mesas. [engaging, energetic, conversational voice] A Debinha foi enchendo de seis em seis numa reta: seis, doze, dezoito, e assim por diante, até que mais uma mesa cheia passaria de cinquenta e três. O Dedé foi pela tabuada: seis vezes nove dá cinquenta e quatro, passa; seis vezes oito dá quarenta e oito, cabe. [curious] Os dois acharam oito mesas cheias. O que cada estratégia mostra melhor? [short pause] [pleased, lively voice] A reta da Debinha mostra cada mesa enchendo; a tabuada do Dedé chega mais rápido quando o número é grande. Nas duas, o caminho é o mesmo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou. [confident, clear, unhurried voice] Sobraram cinco pessoas. E repare: cinco são pessoas, e não mesas. Elas pedem só uma mesa a mais.\n\n[engaging, energetic, conversational voice] Uma seta pode voltar. Para evitar repetir para sempre, preciso mudar o valor e ter uma saída. Confira o caminho com Um passo.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: encher caixas, ver a sobra e contar as caixas. [engaging, energetic, conversational voice] São vinte e seis peças, e cabem cinco em cada caixa. [curious] Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais? [short pause] [upbeat, encouraging voice] Guarde todas as peças e confira sua previsão.",
+      "cena": {
+        "clipe": "video-29-aplicar",
+        "aula": 29,
+        "titulo": "De seis em seis ou pela tabuada",
+        "duracaoEstimadaS": 98,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "salao-do-churrasco",
+        "objetos": [
+          "mesa-de-seis-lugares",
+          "reta-numerada",
+          "tabuada",
+          "bolinha-de-pessoa",
+          "cartao-do-plano",
+          "caixas-do-jogo",
+          "peca-do-jogo",
+          "computador-iv-2-29-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi enchendo de seis em seis numa reta: seis, doze, dezoito, e assim por diante, até que mais uma mesa cheia passaria de cinquenta e três.",
+            "plano": "comparacao",
+            "alvo": "reta-da-debinha"
+          },
+          {
+            "ancora": "Sobraram cinco pessoas.",
+            "plano": "detalhe",
+            "alvo": "nona-mesa"
+          },
+          {
+            "ancora": "Uma seta pode voltar",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-29-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São vinte e seis peças, e cabem cinco em cada caixa.",
+            "plano": "conjunto",
+            "alvo": "caixas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Salão de festas; Dedé e Debinha carregando cadeiras, com as mesas quadradas ao fundo. Helena à esquerda."
+          },
+          {
+            "ancora": "No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha foi enchendo de seis em seis numa reta: seis, doze, dezoito, e assim por diante, até que mais uma mesa cheia passaria de cinquenta e três.",
+            "alvo": "reta-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade esquerda, uma reta numerada com pulos de seis em seis acendendo um de cada vez; o nono pulo, tracejado, passa do 53 e some."
+          },
+          {
+            "ancora": "O Dedé foi pela tabuada: seis vezes nove dá cinquenta e quatro, passa; seis vezes oito dá quarenta e oito, cabe.",
+            "alvo": "tabuada-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, duas linhas da tabuada: 6 × 9 = 54, riscada, e 6 × 8 = 48, com contorno."
+          },
+          {
+            "ancora": "Os dois acharam oito mesas cheias. O que cada estratégia mostra melhor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A reta da Debinha mostra cada mesa enchendo; a tabuada do Dedé chega mais rápido quando o número é grande.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da reta, o rótulo “Cada mesa”; embaixo da tabuada, “Mais rápido”; nas duas metades, cinco bolinhas soltas acendem."
+          },
+          {
+            "ancora": "Sobraram cinco pessoas.",
+            "alvo": "nona-mesa",
+            "mecanismo": "mover",
+            "detalhe": "As cinco bolinhas soltas vão para uma nona mesa, com um lugar vazio."
+          },
+          {
+            "ancora": "Uma seta pode voltar",
+            "alvo": "computador-iv-2-29-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar Repetir até caber. Demonstrar com outros dados. Uma seta pode voltar. Para evitar repetir para sempre, preciso mudar o valor e ter uma saída. Confira o caminho com Um passo. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São vinte e seis peças, e cabem cinco em cada caixa.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as 26 peças num montinho e as caixas vazias ao lado, aparecendo quando nomeadas."
+          },
+          {
+            "ancora": "São vinte e seis peças, e cabem cinco em cada caixa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais?",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça entra nas caixas."
+          },
+          {
+            "ancora": "Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as 26 peças num montinho e as caixas vazias do jogo, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

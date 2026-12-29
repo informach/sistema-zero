@@ -1,0 +1,539 @@
+{
+  "aula": 3,
+  "titulo": "Do desenho à generalização",
+  "manifesto": "cursos/matematica-olimpica/03-padroes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está criando um chefão para o jogo dele no Estúdio. O chefão repete sempre quatro golpes, na mesma ordem: pulo, soco, escudo e giro. [engaging, energetic, conversational voice] Quem joga precisa prever o golpe da posição trinta para se defender a tempo. [curious] Como achar o golpe trinta sem desenhar trinta golpes? [short pause] [thoughtful] A hipótese do Dedé: dividir a posição por quatro, o tamanho do bloco, e olhar o que sobra. [confident, clear, unhurried voice] Para testar, ele desenhou os oito primeiros golpes, dois blocos inteiros. O golpe cinco é pulo de novo, porque cinco é um bloco inteiro e mais um. Toda posição pode ser escrita como n igual a quatro vezes q mais r. O q conta os blocos inteiros, e o r diz o lugar dentro do bloco seguinte. Trinta é quatro vezes sete mais dois: sete blocos inteiros e mais dois golpes. O golpe trinta é o segundo do bloco, o soco. [thoughtful] E a última casa do número não serve de atalho: catorze e vinte e quatro terminam em quatro, mas o catorze cai no soco, e o vinte e quatro, no giro. [upbeat, encouraging voice] Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto. [short pause] Quarenta e um é quatro vezes dez mais um. O bloco recomeça com o pulo.",
+      "cena": {
+        "clipe": "video-3-ideia",
+        "aula": 3,
+        "titulo": "Do desenho à regra: n igual a quatro q mais r",
+        "duracaoEstimadaS": 95,
+        "elenco": ["helena", "dede-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "chefao-do-jogo",
+          "quadro-de-investigacao",
+          "fila-de-golpes",
+          "notacao-4q-r",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está criando um chefão para o jogo dele no Estúdio.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quem joga precisa prever o golpe da posição trinta para se defender a tempo.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "E a última casa do número não serve de atalho: catorze e vinte e quatro terminam em quatro, mas o catorze cai no soco, e o vinte e quatro, no giro.",
+            "plano": "medio",
+            "alvo": "contraexemplo"
+          },
+          {
+            "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está criando um chefão para o jogo dele no Estúdio.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele sentado à escrivaninha; no notebook, o chefão do jogo com quatro ícones de golpe em fila. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está criando um chefão para o jogo dele no Estúdio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está criando um chefão para o jogo dele no Estúdio.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quem joga precisa prever o golpe da posição trinta para se defender a tempo.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado do notebook com as três áreas fixas; na área Problema, “golpe 30?”."
+          },
+          {
+            "ancora": "Como achar o golpe trinta sem desenhar trinta golpes?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese, vazia, pulsa."
+          },
+          {
+            "ancora": "Como achar o golpe trinta sem desenhar trinta golpes?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como achar o golpe trinta sem desenhar trinta golpes?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A hipótese do Dedé: dividir a posição por quatro, o tamanho do bloco, e olhar o que sobra.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese: “30 ÷ 4, e o que sobra?”."
+          },
+          {
+            "ancora": "Para testar, ele desenhou os oito primeiros golpes, dois blocos inteiros.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste, os oito primeiros golpes em fila, numerados de 1 a 8, com uma moldura em cada bloco de quatro; o 5 acende junto do 1."
+          },
+          {
+            "ancora": "Toda posição pode ser escrita como n igual a quatro vezes q mais r.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da fila, n = 4q + r; sob o q, “blocos inteiros”; sob o r, “lugar no bloco seguinte, de 0 a 3”."
+          },
+          {
+            "ancora": "Trinta é quatro vezes sete mais dois: sete blocos inteiros e mais dois golpes.",
+            "alvo": "notacao",
+            "mecanismo": "contar",
+            "detalhe": "A notação vira 30 = 4 · 7 + 2; sete molduras de bloco se empilham, compactas; o segundo ícone, o soco, acende."
+          },
+          {
+            "ancora": "E a última casa do número não serve de atalho: catorze e vinte e quatro terminam em quatro, mas o catorze cai no soco, e o vinte e quatro, no giro.",
+            "alvo": "contraexemplo",
+            "mecanismo": "comparar",
+            "detalhe": "Helena de frente; ao lado dela, 14 = 4 · 3 + 2 e 24 = 4 · 6 + 0, cada um com o golpe dele; o 4 final dos dois números pisca e é riscado."
+          },
+          {
+            "ancora": "E a última casa do número não serve de atalho: catorze e vinte e quatro terminam em quatro, mas o catorze cai no soco, e o vinte e quatro, no giro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "E a última casa do número não serve de atalho: catorze e vinte e quatro terminam em quatro, mas o catorze cai no soco, e o vinte e quatro, no giro.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro com a fila e a notação, parados."
+          },
+          {
+            "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os oito golpes desenhados, a notação n = 4q + r e a conta trinta igual a quatro vezes sete mais dois, parados, enquanto quem assiste faz a posição quarenta e um"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha monta a playlist do intervalo para a rádio da escola. Três músicas se repetem, na ordem: funk, rock e samba. O Dedé quer saber qual toca na posição trinta e três. [engaging, energetic, conversational voice] Ele contou de três em três, marcando o fim de cada bloco: três, seis, nove, até trinta e três. Deu onze blocos inteiros, e cada bloco termina no samba. A Debinha escreveu trinta e três igual a três vezes onze mais zero. [curious] Resto zero, então toca a música zero, antes do funk? Olha só, Zappy: não existe música zero. Resto zero quer dizer a primeira música de um bloco novo ou a última de um bloco? [short pause] [pleased, lively voice] A última. Resto zero quer dizer que a posição fecha um bloco: ela é a última do bloco, seja qual for a ordem das músicas. [confident, clear, unhurried voice] A Debinha escreveu a solução em linhas e conferiu a linha três com uma posição pequena: a posição três também tem resto zero, e a terceira música é o samba. [thoughtful] A contagem do Dedé mostra cada bloco, mas fica longa com posições grandes. A conta da Debinha vale para qualquer posição, desde que o bloco se repita sempre igual desde o começo.\n\n[engaging, energetic, conversational voice] Vou numerar as posições de um ciclo a partir de um. Se ele tem três passos, a posição três fecha o ciclo. É justamente aí que o resto é zero. Agora vamos testar uma segunda ideia. Para desenhar uma escada começo com uma peça. Cada degrau novo dobra o total e acrescenta uma peça. Vou reaplicar a regra ao que acabou de sair.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar o bloco, pular blocos e ver a sobra. [engaging, energetic, conversational voice] Estrela, círculo, quadrado, e o bloco se repete. A pergunta é a posição trinta e oito. [curious] Antes de pular blocos, aposte: a posição trinta e oito cai no começo, no meio ou no fim de um bloco? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. Por fim, monte a regra no fluxograma e confira todas as entradas.",
+      "cena": {
+        "clipe": "video-3-ideia-1",
+        "aula": 3,
+        "titulo": "Resto zero: o fim do bloco",
+        "duracaoEstimadaS": 147,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": [
+          "notebook",
+          "playlist",
+          "contagem-de-tres-em-tres",
+          "notacao-3q-r",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "fila-do-jogo",
+          "computador-aq-2-3-3",
+          "computador-aq-2-3-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha monta a playlist do intervalo para a rádio da escola.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele contou de três em três, marcando o fim de cada bloco: três, seis, nove, até trinta e três.",
+            "plano": "comparacao",
+            "alvo": "contagem-do-dede"
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em linhas e conferiu a linha três com uma posição pequena: a posição três também tem resto zero, e a terceira música é o samba.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A contagem do Dedé mostra cada bloco, mas fica longa com posições grandes.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Vou numerar as posições de um ciclo a partir de um",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-3-3"
+          },
+          {
+            "ancora": "Para desenhar uma escada começo com uma peça",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-3-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Estrela, círculo, quadrado, e o bloco se repete.",
+            "plano": "conjunto",
+            "alvo": "fila-do-jogo"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha monta a playlist do intervalo para a rádio da escola.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela à escrivaninha com o notebook aberto na playlist; Dedé sentado na cama. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha monta a playlist do intervalo para a rádio da escola.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha monta a playlist do intervalo para a rádio da escola.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha monta a playlist do intervalo para a rádio da escola.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele contou de três em três, marcando o fim de cada bloco: três, seis, nove, até trinta e três.",
+            "alvo": "contagem-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a contagem do Dedé: 3, 6, 9, … 33, cada número sob uma moldura de bloco terminada no ícone do samba."
+          },
+          {
+            "ancora": "A Debinha escreveu trinta e três igual a três vezes onze mais zero.",
+            "alvo": "notacao-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, 33 = 3 · 11 + 0, com “blocos inteiros” sob o 11 e “lugar no bloco” sob o 0."
+          },
+          {
+            "ancora": "Resto zero, então toca a música zero, antes do funk?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Resto zero, então toca a música zero, antes do funk?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Resto zero, então toca a música zero, antes do funk?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Resto zero, então toca a música zero, antes do funk?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Resto zero quer dizer a primeira música de um bloco novo ou a última de um bloco?",
+            "alvo": "notacao-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 0 da Debinha pulsa."
+          },
+          {
+            "ancora": "Resto zero quer dizer a primeira música de um bloco novo ou a última de um bloco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Resto zero quer dizer a primeira música de um bloco novo ou a última de um bloco?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Resto zero quer dizer a primeira música de um bloco novo ou a última de um bloco?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A última.",
+            "alvo": "notacao-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "O 0 acende; na fila, a última música do 11º bloco ganha contorno, e o rótulo “fecha o bloco” aparece."
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em linhas e conferiu a linha três com uma posição pequena: a posição três também tem resto zero, e a terceira música é o samba.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Solução em linhas numeradas: 1. “O bloco tem 3 músicas.” 2. “33 = 3 · 11 + 0.” 3. “Resto zero: fecha o bloco, é a última.” 4. “Samba.” A linha 3 ganha contorno, com 3 = 3 · 1 + 0 ao lado."
+          },
+          {
+            "ancora": "A contagem do Dedé mostra cada bloco, mas fica longa com posições grandes.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da contagem, o rótulo “Mostra cada bloco”; embaixo da conta, “Qualquer posição, se o bloco se repete”."
+          },
+          {
+            "ancora": "Vou numerar as posições de um ciclo a partir de um",
+            "alvo": "computador-aq-2-3-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar Onde o padrão recomeça?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Em um ciclo de quatro posições, devolva a posição dentro do ciclo, de um a quatro. Use uma decisão para tratar o resto zero. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Para desenhar uma escada começo com uma peça",
+            "alvo": "computador-aq-2-3-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar O termo seguinte. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Transforme cada termo no dobro mais um. Confira os primeiros e teste um termo distante. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Estrela, círculo, quadrado, e o bloco se repete.",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a fila das posições 1 a 9 com estrela, círculo e quadrado, e o cartão da posição 38 coberto ao longe."
+          },
+          {
+            "ancora": "Estrela, círculo, quadrado, e o bloco se repete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pular blocos, aposte: a posição trinta e oito cai no começo, no meio ou no fim de um bloco?",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco é pulado."
+          },
+          {
+            "ancora": "Antes de pular blocos, aposte: a posição trinta e oito cai no começo, no meio ou no fim de um bloco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento. [confident, clear, unhurried voice] Quero achar o exercício do dia vinte e três sem contar no dedo. [engaging, energetic, conversational voice] Ele escreveu em linhas. Linha um: o bloco tem cinco exercícios. Linha dois: quatro blocos de cinco chegam ao vinte, e sobram três. Linha três: o dia vinte é corrida, então o vinte e três é flexão. [curious] Qual linha tem a falha? [short pause] [reassuring, encouraging voice] A linha três. Tratar o dia vinte como o começo de um bloco é um engano comum na fronteira. O critério é conferir com uma posição pequena que também fecha um bloco: o dia cinco é alongamento. [confident, clear, unhurried voice] Então o dia vinte, que fecha o quarto bloco, também é alongamento. O vinte e um é corrida, o vinte e dois, prancha, e o vinte e três, agachamento. [pleased, lively voice] O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento. [upbeat, encouraging voice] Qual é o exercício do dia trinta e dois? Olhe a sequência e pense no quociente e no resto. [short pause] Trinta e dois é seis vezes cinco mais dois. O segundo exercício é a prancha.",
+      "cena": {
+        "clipe": "video-3-conferir",
+        "aula": 3,
+        "titulo": "Revisão com critério: onde termina o bloco",
+        "duracaoEstimadaS": 88,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-esporte",
+          "debinha-arquiteto": "debinha-arquiteto-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": ["ficha-de-treino", "solucao-em-linhas", "fila-de-exercicios", "numeral-grande"],
+        "planos": [
+          {
+            "ancora": "No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Qual é o exercício do dia trinta e dois?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; Dedé de camiseta de time com a ficha de treino na mão; Debinha alongando perto da arquibancada. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quero achar o exercício do dia vinte e três sem contar no dedo.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quero achar o exercício do dia vinte e três sem contar no dedo.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quero achar o exercício do dia vinte e três sem contar no dedo.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “O bloco tem 5 exercícios.” 2. “4 blocos de 5 chegam ao 20; sobram 3.” 3. “O 20 é corrida, então o 23 é flexão.”"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno; ao lado, a fila dos dias 1 a 5 com o 5 no alongamento e o rótulo “fecha o bloco”."
+          },
+          {
+            "ancora": "Então o dia vinte, que fecha o quarto bloco, também é alongamento.",
+            "alvo": "fila-de-exercicios",
+            "mecanismo": "contar",
+            "detalhe": "A fila dos dias 20 a 23: alongamento, corrida, prancha e agachamento, acesos um de cada vez."
+          },
+          {
+            "ancora": "O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 3 e escreve 23 = 5 · 4 + 3; a resposta troca flexão por agachamento; Debinha faz sinal de positivo."
+          },
+          {
+            "ancora": "O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual é o exercício do dia trinta e dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual é o exercício do dia trinta e dois?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual é o exercício do dia trinta e dois?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do Dedé com a linha três corrigida e a fila dos dias vinte a vinte e três, enquanto quem assiste faz o dia trinta e dois"
+      }
+    }
+  ]
+}

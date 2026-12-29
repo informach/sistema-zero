@@ -1,0 +1,395 @@
+{
+  "aula": 25,
+  "titulo": "Média, mediana e conclusões sustentadas pelos dados",
+  "manifesto": "cursos/matematica-olimpica/25-estatistica.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No interclasse de basquete, o time do Dedé fez nove pontos no primeiro jogo, trinta no segundo e doze no terceiro. [engaging, energetic, conversational voice] O técnico pediu um número só para resumir um jogo típico do time. [confident, clear, unhurried voice] Fácil: a mediana é o número do meio da lista, então é trinta. [curious] O do meio da lista escrita resume bem um jogo típico? [short pause] [confident, clear, unhurried voice] A Debinha pôs os pontos em ordem: nove, doze, trinta. A mediana é o valor do meio, com a lista em ordem: doze. A média é outra conta: a soma repartida igualmente. Nove mais trinta mais doze dá cinquenta e um, e dividido por três dá dezessete. [thoughtful] O trinta puxou a média para cima, e a mediana nem sentiu. Nenhum dos dois resumos é melhor sempre: para o total da temporada, a média ajuda; para um jogo típico, a mediana. [upbeat, encouraging voice] Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média. [short pause] A ordem revela o valor central. A soma e a quantidade continuam iguais.",
+      "cena": {
+        "clipe": "video-25-ideia",
+        "aula": 25,
+        "titulo": "O jogo típico do time",
+        "duracaoEstimadaS": 78,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-esporte",
+          "debinha-arquiteto": "debinha-arquiteto-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "placar-eletronico",
+          "quadro-de-investigacao",
+          "barra-de-medida",
+          "numeral-grande",
+          "notacao-algebrica"
+        ],
+        "planos": [
+          {
+            "ancora": "No interclasse de basquete, o time do Dedé fez nove pontos no primeiro jogo, trinta no segundo e doze no terceiro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O técnico pediu um número só para resumir um jogo típico do time.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+            "plano": "medio",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "O do meio da lista escrita resume bem um jogo típico?",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
+            "plano": "conjunto",
+            "alvo": "barras"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No interclasse de basquete, o time do Dedé fez nove pontos no primeiro jogo, trinta no segundo e doze no terceiro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; no placar eletrônico, “9 · 30 · 12”; Dedé e Debinha de camiseta de time na arquibancada. Helena à esquerda."
+          },
+          {
+            "ancora": "No interclasse de basquete, o time do Dedé fez nove pontos no primeiro jogo, trinta no segundo e doze no terceiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No interclasse de basquete, o time do Dedé fez nove pontos no primeiro jogo, trinta no segundo e doze no terceiro.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No interclasse de basquete, o time do Dedé fez nove pontos no primeiro jogo, trinta no segundo e doze no terceiro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O técnico pediu um número só para resumir um jogo típico do time.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação ao lado do placar; na área Problema, “um jogo típico = ?”."
+          },
+          {
+            "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, sentado na arquibancada; na área Hipótese, a lista como foi escrita, 9, 30, 12, com o 30 circulado; nada mais se mexe."
+          },
+          {
+            "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O do meio da lista escrita resume bem um jogo típico?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "O do meio da lista escrita resume bem um jogo típico?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha pôs os pontos em ordem: nove, doze, trinta.",
+            "alvo": "barras",
+            "mecanismo": "mover",
+            "detalhe": "Na área Teste, três barras em escala trocam de lugar até ficar 9, 12, 30; a do meio, 12, ganha contorno."
+          },
+          {
+            "ancora": "A média é outra conta: a soma repartida igualmente.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das barras: (9 + 30 + 12) ÷ 3 = 17, com “a soma dos pontos” embaixo do parêntese e “a quantidade de jogos” embaixo do 3; uma linha tracejada na altura 17 cruza as barras."
+          },
+          {
+            "ancora": "O trinta puxou a média para cima, e a mediana nem sentiu.",
+            "alvo": "barras",
+            "mecanismo": "comparar",
+            "detalhe": "A barra de 30 pulsa e a linha tracejada da média sobe um pouco; a barra do meio continua parada."
+          },
+          {
+            "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
+            "alvo": "barras",
+            "mecanismo": "contorno",
+            "detalhe": "Volta às três barras em ordem, com a mediana e a média marcadas, paradas."
+          },
+          {
+            "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as três barras em ordem, com a mediana e a média marcadas em alturas diferentes, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Três colegas da turma gastam dez, quinze e vinte minutos até a escola. Um deles mudou de bairro, e o vinte virou cinquenta. [engaging, energetic, conversational voice] O Dedé refez tudo do zero: pôs em ordem, somou e dividiu. A mediana ficou quinze, e a média foi de quinze para vinte e cinco. A Debinha pensou antes: só uma ponta mudou e a ordem ficou a mesma, então o meio não muda. A soma cresceu trinta, e, repartida em três, a média sobe dez. [curious] E se o vinte tivesse virado cinco, em vez de cinquenta? Boa pergunta, Zappy. A ideia da Debinha ainda valeria? [short pause] [thoughtful] Não: o cinco passaria para antes do dez, e o meio da fila mudaria. A mediana só fica parada enquanto o valor que muda continua sendo uma ponta. [engaging, energetic, conversational voice] Um colega escreveu em linhas: um, antes, dez, quinze e vinte. Dois, o vinte virou cinquenta. Três, a média subiu, e a mediana também. [curious] Qual linha não passa no critério da mediana, o valor do meio da lista em ordem? [short pause] [reassuring, encouraging voice] A linha três. A média sobe com a ponta, mas o meio continua o quinze. Refazer tudo funciona; o jeito da Debinha mostra por que a ponta mexe na média e não no meio.\n\n[engaging, energetic, conversational voice] Vou investigar a espera na mesma feira da aula de computação. Se só ouço quem chegou cedo, perco o outro turno. Vou comparar o recorte com todos os dados. Agora vamos testar uma segunda ideia. Dois gráficos podem usar os mesmos números e parecer muito diferentes. Vou olhar de onde começa a altura de cada coluna.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: pôr em ordem e achar a do meio. [engaging, energetic, conversational voice] As medidas são catorze, dois e cinco. [curious] Antes de ordenar, aposte: a média e a mediana vão dar o mesmo número? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. No desafio de Planilha, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-25-aplicar",
+        "aula": 25,
+        "titulo": "Uma ponta que muda",
+        "duracaoEstimadaS": 142,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "quadro-branco",
+          "barra-de-medida",
+          "solucao-em-linhas",
+          "numeral-grande",
+          "cartao-do-plano",
+          "barras-do-jogo",
+          "computador-aq-2-25-3",
+          "computador-aq-2-25-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Três colegas da turma gastam dez, quinze e vinte minutos até a escola.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé refez tudo do zero: pôs em ordem, somou e dividiu.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "A ideia da Debinha ainda valeria?",
+            "plano": "comparacao",
+            "alvo": "barras-da-debinha"
+          },
+          {
+            "ancora": "Um colega escreveu em linhas: um, antes, dez, quinze e vinte.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Vou investigar a espera na mesma feira da aula de computação",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-25-3"
+          },
+          {
+            "ancora": "Dois gráficos podem usar os mesmos números e parecer muito diferentes",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-25-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "As medidas são catorze, dois e cinco.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Planilha, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Três colegas da turma gastam dez, quinze e vinte minutos até a escola.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; no quadro branco, três barras de 10, 15 e 20 min, e a de 20 cresce até 50; Dedé e Debinha de uniforme diante do quadro. Helena à esquerda."
+          },
+          {
+            "ancora": "Três colegas da turma gastam dez, quinze e vinte minutos até a escola.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três colegas da turma gastam dez, quinze e vinte minutos até a escola.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três colegas da turma gastam dez, quinze e vinte minutos até a escola.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé refez tudo do zero: pôs em ordem, somou e dividiu.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas do Dedé: 10, 15, 50 em ordem; (10 + 15 + 50) ÷ 3 = 25."
+          },
+          {
+            "ancora": "A Debinha pensou antes: só uma ponta mudou e a ordem ficou a mesma, então o meio não muda.",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura: a barra do meio parada com um cadeado; a ponta cresce +30, e +30 ÷ 3 = +10 aparece ao lado da média."
+          },
+          {
+            "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A ideia da Debinha ainda valeria?",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a barra de 20 pisca entre 50 e 5."
+          },
+          {
+            "ancora": "A ideia da Debinha ainda valeria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não: o cinco passaria para antes do dez, e o meio da fila mudaria.",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "mover",
+            "detalhe": "A barra de 5 desliza para a esquerda do 10; o cadeado da barra do meio abre."
+          },
+          {
+            "ancora": "Um colega escreveu em linhas: um, antes, dez, quinze e vinte.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução em três linhas numeradas: “1. Antes: 10, 15, 20.”, “2. O 20 virou 50.”, “3. A média subiu, e a mediana também.”"
+          },
+          {
+            "ancora": "Qual linha não passa no critério da mediana, o valor do meio da lista em ordem?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não passa no critério da mediana, o valor do meio da lista em ordem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 fica riscada; ao lado, 10, 15, 50 com o 15 contornado."
+          },
+          {
+            "ancora": "Vou investigar a espera na mesma feira da aula de computação",
+            "alvo": "computador-aq-2-25-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Arquiteto. Mostrar A fila da feira representa quem?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre uma amostra e depois o censo, com as mesmas células e intervalos de três minutos. Escolha um gráfico e registre uma limitação da amostra. Registre uma amostra e depois o censo, com as mesmas células e intervalos de três minutos. Escolha um gráfico e registre uma limitação da amostra. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Dois gráficos podem usar os mesmos números e parecer muito diferentes",
+            "alvo": "computador-aq-2-25-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Arquiteto. Mostrar O eixo que exagera. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Em colunas, registre o gráfico com eixo começando em dois. Volte o eixo a zero e registre sem mudar os dados nem a amostra. Em colunas, registre o gráfico com eixo começando em dois. Volte o eixo a zero e registre sem mudar os dados nem a amostra. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As medidas são catorze, dois e cinco.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três barras fora de ordem, 14, 2 e 5, aparecendo quando nomeadas."
+          },
+          {
+            "ancora": "As medidas são catorze, dois e cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de ordenar, aposte: a média e a mediana vão dar o mesmo número?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma barra se mexe."
+          },
+          {
+            "ancora": "Antes de ordenar, aposte: a média e a mediana vão dar o mesmo número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Planilha, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}
