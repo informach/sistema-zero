@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-07-estruturas-numericas",
-  "title": "Fatores, primos, representações e relações",
+  "title": "Quando dois ritmos se encontram",
   "blocks": [
     {
       "key": "video-7-ideia",
@@ -44,7 +44,7 @@
                   "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Os sinais voltam a tocar juntos antes de 1 minuto?",
+                    "pergunta": "Um sinal toca a cada 12 s e o outro a cada 18 s. Coincidem de novo antes de 1 minuto?",
                     "opcoes": ["Antes", "Depois"]
                   },
                   "porque": {

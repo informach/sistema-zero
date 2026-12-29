@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-21-inteiros-racionais",
-  "title": "Sinais, frações e operações com significado",
+  "title": "Como conferir a soma e a diferença?",
   "blocks": [
     {
       "key": "video-21-ideia",
@@ -152,7 +152,7 @@
                     "itens": [
                       "Porque 14 − 4 = 10, quase 9.",
                       "14 − 4 = 10, 5 em cada; o maior é 5 + 4 = 9.",
-                      "Porque 14 ÷ 2 = 7, mais 2."
+                      "Porque basta somar a diferença inteira à metade de 14."
                     ]
                   }
                 },
@@ -220,7 +220,7 @@
                     "falas": [
                       "10 são as duas barras iguais; cada uma tem 5.",
                       "O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.",
-                      "O maior tem 4 a mais que o menor, não 2 a mais que a metade."
+                      "A metade é 7. Se um ganha 2 e o outro perde 2, a diferença já é 4."
                     ]
                   }
                 }

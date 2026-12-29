@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Marque só o dinheiro que de fato saiu e voltou.",
+                "prompt": "Selecione o que entrou ou saiu da conta na compra, na venda e durante o investimento.",
                 "hints": [
                   "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
                   "Compare a diferença de preços com o dividendo."
@@ -80,7 +80,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada sigla ao que ela acompanha.",
+                "prompt": "Ligue cada sigla à descrição correspondente.",
                 "hints": [
                   "Separe os dois setores, a referência de desempenho e a origem do ativo.",
                   "Um resultado conjunto pode esconder movimentos em direções opostas."

@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-20-estatistica",
-  "title": "Média, mediana e conclusões sustentadas pelos dados",
+  "title": "Média ou mediana?",
   "blocks": [
     {
       "key": "video-20-ideia",
@@ -43,7 +43,7 @@
                   "plano": ["Pôr em ordem", "Achar a do meio"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "A mediana vai ser um dos três números?",
+                    "pergunta": "Os valores são 13, 6 e 8. A mediana vai ser um desses números?",
                     "opcoes": ["Sim, um deles", "Outro número"]
                   },
                   "porque": {
@@ -122,7 +122,7 @@
                   "plano": ["Mudar uma medida", "A mediana", "A média"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Se o 13 virar 31, o que muda mais?",
+                    "pergunta": "Nos valores 6, 8 e 13, se o 13 virar 31, o que muda mais?",
                     "opcoes": ["A mediana", "A média"]
                   },
                   "porque": {
