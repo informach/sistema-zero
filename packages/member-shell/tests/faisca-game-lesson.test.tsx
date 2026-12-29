@@ -189,9 +189,11 @@ test('Digitação usa o único cabeçalho Faça você dentro do cartão com as t
   expect(html.match(/Faça você/g)).toHaveLength(1)
   expect(html).not.toContain('Pratique')
   expect(html.match(/>Recomeçar</g)).toHaveLength(1)
-  expect(html).toContain('kz-pratica-na-aula')
+  expect(html).toContain('kz-dig')
   expect(html).not.toContain('kz-computador')
+  // As rodadas moram na linha do selo: sobra altura para o teclado aparecer inteiro.
   expect(html).toMatch(
-    /<header[^>]*>.*Faça você.*Digitação.*Expandir.*<\/header>.*Para começar.*Outra sequência.*Última rodada.*Rever/s,
+    /<header[^>]*>.*Faça você.*Digitação.*Para começar.*Outra sequência.*Última rodada.*Rever.*Expandir.*<\/header>/s,
   )
+  expect(html).not.toContain('>Conferir<')
 })

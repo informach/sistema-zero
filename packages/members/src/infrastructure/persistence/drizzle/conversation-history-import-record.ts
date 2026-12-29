@@ -3,7 +3,7 @@ import {
   HistoryIdentityRecordsSchema,
 } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { eq } from 'drizzle-orm'
+import { eq, inArray } from 'drizzle-orm'
 import {
   ConversationHistoryImportConflictError,
   type ConversationHistoryImportReceipt,
@@ -74,7 +74,40 @@ export async function readConversationHistoryImport(
 ) {
   const [row] = await tx.select().from(imports).where(eq(imports.id, id))
   if (!row) return null
-  const redaction = await verifiedConversationRedaction(tx, 'import', id)
+  return validateImport(tx, row, clock, access)
+}
+
+// Os recibos são imutáveis. A verificação continua sendo a mesma do ACK, inclusive
+// a retenção sob trava e a conferência de uma eventual captura de origem diferente.
+export async function readPlanImports(
+  tx: ConversationHistoryTransaction,
+  plan: Awaited<ReturnType<typeof readConversationHistoryPlan>>,
+  clock: () => Date,
+  access: 'locked' | 'snapshot',
+) {
+  const rows = await tx
+    .select()
+    .from(imports)
+    .where(
+      inArray(
+        imports.conversationId,
+        plan.candidates.map((c) => c.id),
+      ),
+    )
+  const byConversation = new Map(rows.map((row) => [row.conversationId, row]))
+  return async (conversationId: string) => {
+    const row = byConversation.get(conversationId)
+    return row ? validateImport(tx, row, clock, access, plan) : null
+  }
+}
+async function validateImport(
+  tx: ConversationHistoryTransaction,
+  row: typeof imports.$inferSelect,
+  clock: () => Date,
+  access: 'locked' | 'snapshot',
+  currentPlan?: Awaited<ReturnType<typeof readConversationHistoryPlan>>,
+) {
+  const redaction = await verifiedConversationRedaction(tx, 'import', row.id)
   if (
     redaction &&
     (redaction.root.kind !== 'imported' ||
@@ -111,7 +144,10 @@ export async function readConversationHistoryImport(
   const identity = selectConversationHistoryIdentity(row.subjectKind, record).identity,
     creator =
       identity.kind === 'learner_profile' ? identity.creatorAccountSnapshotId : identity.accountId,
-    plan = await readConversationHistoryPlan(tx, row.planId),
+    plan =
+      currentPlan?.id === row.planId
+        ? currentPlan
+        : await readConversationHistoryPlan(tx, row.planId),
     candidate = plan.candidates.find((entry) => entry.id === row.conversationId),
     [reviewed] = await tx.select().from(decisions).where(eq(decisions.id, row.classificationId)),
     view = reviewed ? conversationHistoryClassificationView(reviewed) : null,

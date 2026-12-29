@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-13-espaco",
-  "title": "Construções, vistas, planificações e volume",
+  "title": "O volume do prisma e da pirâmide",
   "blocks": [
     {
       "key": "video-13-ideia",
@@ -153,7 +153,7 @@
                   "plano": ["O prisma", "Encher", "O volume"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Base maior (48), mesma altura. O volume passa de 20?",
+                    "pergunta": "Base de área 48 e altura 2. O volume da pirâmide passa de 20?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {

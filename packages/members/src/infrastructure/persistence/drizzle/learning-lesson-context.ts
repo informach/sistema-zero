@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import type { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import type { LearningLessonPublication } from '../../../domain/learning/lesson-publication'
 import type { Database } from './db'
@@ -167,13 +168,20 @@ export async function withLearningLessonWrite<T>(
     course: Awaited<ReturnType<typeof readLessonCourse>>,
     identity: LearningStorageIdentity,
   ) => Promise<T>,
+  expiredAfterCommit?: () => LearningIdentityUnavailableError,
 ): Promise<T> {
-  return withLearningStorageWrite(db, context, clock, async (tx, identity, at) => {
-    await readLearningLessonSubject(tx, identity, lessonId)
-    const course = await lockLessonCourse(tx, lessonId)
-    assertLessonSubject(identity, course)
-    await assertLearningFactProvenance(tx, identity, [lessonId])
-    await bindLearningLessonSubject(tx, identity, lessonId, at)
-    return work(tx, learningSubjectCoordinates(identity), at, course, identity)
-  })
+  return withLearningStorageWrite(
+    db,
+    context,
+    clock,
+    async (tx, identity, at) => {
+      await readLearningLessonSubject(tx, identity, lessonId)
+      const course = await lockLessonCourse(tx, lessonId)
+      assertLessonSubject(identity, course)
+      await assertLearningFactProvenance(tx, identity, [lessonId])
+      await bindLearningLessonSubject(tx, identity, lessonId, at)
+      return work(tx, learningSubjectCoordinates(identity), at, course, identity)
+    },
+    expiredAfterCommit,
+  )
 }

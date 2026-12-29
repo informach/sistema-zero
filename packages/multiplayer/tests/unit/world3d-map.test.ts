@@ -256,6 +256,58 @@ describe('cliente do studio-runtime no serviço de salas', () => {
     expect(runtime.calls).toHaveLength(0)
   })
 
+  test('MP-44: o Mundo 3D do Pro manda a árvore do Pro (o nonce em texto); com biblioteca a mais, a dica pro-host', async () => {
+    const classic = worldProject()
+    const { convertClassicToProTree } = await import('../../../studio/src/state/convertToPro')
+    const tree = await convertClassicToProTree({ ...classic, extraFiles: [] } as never)
+    const pro = {
+      ...classic,
+      kind: 'pro',
+      mode: 'code',
+      tree,
+      proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
+      files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      extraFiles: [],
+    }
+    const runtime = fakeRuntime((body) => signedFor(body))
+    const client = new StudioRuntimeWorldMapClient({
+      baseUrl: new URL('https://runtime.test/'),
+      secret: SECRET,
+      request: runtime.request,
+    })
+    expect(await client.capture(pro, AbortSignal.timeout(30_000))).toMatchObject({
+      kind: 'map',
+      map: MAP,
+    })
+    const [call] = runtime.calls
+    // A regra do runtime: o documento leva o nonce em texto (o script da foto depois do motor).
+    expect(call?.body.document).toContain(JSON.stringify(call?.body.nonce))
+    expect(call?.body.document).toContain("Object.defineProperty(window, 'mp'")
+    const manifest = tree['package.json']
+    if (manifest?.kind !== 'file') throw new Error('Sem o package.json.')
+    const withLibrary = {
+      ...pro,
+      tree: {
+        ...tree,
+        'package.json': {
+          kind: 'file',
+          content: manifest.content.replace('"three"', '"phaser": "3.90.0",\n    "three"'),
+        },
+      },
+    }
+    const refused = fakeRuntime((body) => signedFor(body))
+    const second = new StudioRuntimeWorldMapClient({
+      baseUrl: new URL('https://runtime.test/'),
+      secret: SECRET,
+      request: refused.request,
+    })
+    expect(await second.capture(withLibrary, AbortSignal.timeout(30_000))).toEqual({
+      kind: 'world',
+      hint: 'pro-host',
+    })
+    expect(refused.calls).toHaveLength(0)
+  }, 60_000)
+
   test('o prazo de cada pedido ao runtime cabe na preparação', () => {
     expect(WORLD3D_MAP_TIMEOUT_MS).toBeGreaterThanOrEqual(90_000)
   })

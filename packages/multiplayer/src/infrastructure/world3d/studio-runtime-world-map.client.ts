@@ -4,6 +4,7 @@ import {
   type SavedWorldMapHint,
   SavedWorldMapUnavailable,
   World3dCapturePageRefused,
+  World3dCaptureProHosted,
 } from '@sistemazero/studio/multiplayer-saved-project'
 import { verifySignedWorld3dMap, world3dMapRequestToken } from './world3d-map-signature'
 
@@ -72,6 +73,8 @@ export class StudioRuntimeWorldMapClient implements World3dMapSource {
       built = await buildWorld3dCaptureDocument(project, nonce, signal)
     } catch (error) {
       if (error instanceof World3dCapturePageRefused) return { kind: 'world', hint: 'page' }
+      // MP-44: o Mundo 3D do Pro com bibliotecas além do `three`, região do Pinta ou cenário.
+      if (error instanceof World3dCaptureProHosted) return { kind: 'world', hint: 'pro-host' }
       signal.throwIfAborted()
       throw unavailable(`O documento da foto não foi montado: ${String(error)}`)
     }

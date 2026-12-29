@@ -23,9 +23,14 @@ export {
 export interface LabWorldCaptureOptions {
   /** O documento da prévia com o script confiável (`worldCaptureScript`), ou o motivo de não dar. */
   readonly document: string
+  /** O artefato do compilador do Pro (MP-44): o quadro abre o endereço no lugar do documento. */
+  readonly src?: string
   readonly token: string
-  /** Põe o documento num quadro escondido; `remove` o tira. */
-  readonly createFrame: (document: string) => { readonly window: Window | null; remove(): void }
+  /** Põe o documento (ou o artefato) num quadro escondido; `remove` o tira. */
+  readonly createFrame: (
+    document: string,
+    src?: string,
+  ) => { readonly window: Window | null; remove(): void }
   readonly signal: AbortSignal
   /** Até quando esperar o mundo ficar pronto (o mesmo prazo da prévia do laboratório). */
   readonly deadlineMs: number
@@ -38,7 +43,10 @@ export function captureWorldPhoto(
 ): Promise<World3dCollisionMapExport> {
   const owner = options.owner ?? window
   return new Promise((resolve, reject) => {
-    const frame = options.createFrame(options.document)
+    const frame =
+      options.src === undefined
+        ? options.createFrame(options.document)
+        : options.createFrame(options.document, options.src)
     let port: MessagePort | null = null
     let settled = false
     const finish = (error: unknown, photo?: World3dCollisionMapExport) => {
@@ -98,7 +106,10 @@ export function captureWorldPhoto(
  * opacidade 0, nunca `display: none` ou fora da tela: o navegador para o `requestAnimationFrame`
  * de um quadro que não está desenhado (o mesmo cuidado do quadro dos testes da criança).
  */
-export function createHiddenWorldFrame(document: string): {
+export function createHiddenWorldFrame(
+  document: string,
+  src?: string,
+): {
   readonly window: Window | null
   remove(): void
 } {
@@ -119,7 +130,9 @@ export function createHiddenWorldFrame(document: string): {
     pointerEvents: 'none',
     border: '0',
   })
-  frame.srcdoc = document
+  // O artefato do compilador do Pro abre pelo endereço (MP-44); o resto, pelo documento.
+  if (src === undefined) frame.srcdoc = document
+  else frame.src = src
   window.document.body.appendChild(frame)
   return {
     get window() {

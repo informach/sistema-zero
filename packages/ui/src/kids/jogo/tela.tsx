@@ -1,5 +1,6 @@
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { clsx } from 'clsx'
-import { Check, Folder, Users } from 'lucide-react'
+import { Check, Folder, Keyboard, Users } from 'lucide-react'
 import type {
   ComponentPropsWithoutRef,
   ComponentPropsWithRef,
@@ -9,6 +10,7 @@ import type {
 import { Barra } from '../biblioteca'
 import { Desenho } from '../icone'
 import type { Ligacao } from '../mapa'
+import { desde } from '../regua'
 import { Estrela, Estrelas } from '../selo'
 import { fundoDoPalco, type LugarDoPalco } from './fundos'
 
@@ -261,3 +263,16 @@ export function PeDoJogo({
     </footer>
   )
 }
+
+/** No lugar do Conferir, nas rodadas de digitação: quem digita não precisa tocar em nada. */
+export const ConfereSozinho = ({ faixa }: { faixa: AgeBand }) => (
+  <span className="kz-confere-sozinho">
+    <Desenho icone={Keyboard} />
+    <span>
+      Confere sozinho
+      {desde(faixa, 'construtor') ? (
+        <span className="kz-confere-sozinho__quando"> no fim da frase</span>
+      ) : null}
+    </span>
+  </span>
+)

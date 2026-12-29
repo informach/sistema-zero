@@ -1,6 +1,6 @@
 /**
  * Rotas em que um app inteiro ocupa a área útil — largura E altura totais, sem cabeçalho do
- * host: os quatro apps de criação embarcados (Estúdio, Pensa, Pinta e Molda) e o configurador
+ * host: os apps de criação embarcados (Estúdio, Pensa, Pinta, Molda e Sonora) e o configurador
  * de avatar. Ganham tratamento próprio no `MainContainer` (altura travada na janela, borda a
  * borda) e começam com o menu lateral recolhido pelo `FocusModeProvider`. A alça de
  * mostrar/esconder pertence ao shell Kids; o app não duplica esse controle.
@@ -17,6 +17,7 @@ export const EMBEDDED_APP_PREFIXES = [
   '/pensa',
   '/pinta',
   '/molda',
+  '/sonora',
   '/meu-avatar',
 ] as const
 

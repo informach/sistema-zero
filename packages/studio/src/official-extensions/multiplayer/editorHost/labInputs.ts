@@ -59,7 +59,6 @@ export type LabProblemCode =
   | 'python-pro'
   | 'pro'
   | 'pro-page'
-  | 'pro-world'
   | 'pro-host'
   | 'pro-build'
   | 'python-editor'
@@ -128,7 +127,7 @@ export type LabSupport =
   | { readonly ok: true; readonly engineId: LabEngineId }
   | {
       readonly ok: false
-      readonly code: 'not-installed' | 'python' | 'python-pro' | 'pro' | 'pro-world' | 'engine'
+      readonly code: 'not-installed' | 'python' | 'python-pro' | 'pro' | 'engine'
     }
 
 /**
@@ -165,9 +164,9 @@ export function labSupport(
   if (project.kind === 'pro') {
     const pro = resolveProMultiplayerDescriptor(project.tree, project)
     if (!pro.ok) return { ok: false, code: 'pro' }
-    // O mapa do Mundo 3D sai da foto do mundo, montada com o documento do Clássico (no laboratório
-    // e no studio-runtime da sala): o Pro ainda não tem essa foto.
-    if (pro.value.engineId === 'world-3d') return { ok: false, code: 'pro-world' }
+    // MP-44 (29/12/2026): o Mundo 3D do Pro abre como os outros. A foto do mundo da partida sai da
+    // árvore do Pro (`buildProWorldCapture`: a cópia do motor com o script da foto e o `mp` local),
+    // no laboratório e no studio-runtime da sala.
     if (!isLabEngine(pro.value.engineId) || !homologated(pro.value.engineId))
       return { ok: false, code: 'engine' }
     return { ok: true, engineId: pro.value.engineId }

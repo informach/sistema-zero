@@ -45,6 +45,7 @@ export { RespostaAVista } from './resposta-a-vista'
 export {
   type ApoioDoJogo,
   BarraDoJogo,
+  ConfereSozinho,
   LugarDoJogo,
   Palco,
   ParaOAdulto,

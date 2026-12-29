@@ -33,6 +33,10 @@ self.onmessage = async (event: MessageEvent<{ assets: unknown; sceneId: string }
                 ...(buracos ? { buracos } : {}),
               }
             : null,
+          // O Mundo 3D (MP-38): o chão mais baixo e as águas da cena (o resgate do cenário).
+          limiteInferior: read.collision.limiteInferior ?? null,
+          aguas: read.collision.aguas ?? [],
+          laminas: read.collision.laminas ?? [],
         },
       },
       {

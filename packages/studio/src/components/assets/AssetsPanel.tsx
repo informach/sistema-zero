@@ -53,6 +53,7 @@ import { useT } from '../../studio/i18n'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
 import { useStudioPintaLibrary } from '../../studio/pinta-library'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
+import { useStudioSonoraLibrary } from '../../studio/sonora-library'
 import { useStudioTeamLibrary } from '../../studio/team-library'
 import { uniqueAssetName } from './assetNames'
 import {
@@ -77,6 +78,8 @@ import type { TrazerFonte } from './trazer/trazerModel'
 
 // As janelas por faixa (16/12/2026): só baixam quando a faixa as usa.
 const TrazerPagina = lazy(() => import('./trazer/TrazerPagina'))
+const SonoraImport = lazy(() => import('./SonoraImport'))
+const SonoraItems = lazy(() => import('./SonoraImport').then((m) => ({ default: m.SonoraItems })))
 const TrazerMateriais = lazy(() => import('./trazer/TrazerMateriais'))
 
 import { TileConfigDialog, type TileConfigDialogProps } from './TileConfigDialog'
@@ -307,6 +310,9 @@ export function AssetsPanel({
   // galeria. O import também grava na biblioteca pessoal (com `kind`), então a
   // re-listagem abaixo serve aos dois.
   const moldaLibrary = useStudioMoldaLibrary()
+  const sonoraLibrary = useStudioSonoraLibrary()
+  const [sonoraOpen, showSonora] = useState(false)
+  const author = useProjectStore((s) => s.editingAccess === 'author')
   const [moldaOpen, setMoldaOpen] = useState(false)
   // O pedido de fora (o + do palco) abre o diálogo uma vez e é limpo. Sem a biblioteca ligada
   // (aula, admin), a janela fica na aba e o pedido também é limpo.
@@ -333,7 +339,7 @@ export function AssetsPanel({
     fonte: 'pinta' | 'molda'
     cenario: boolean
   } | null>(null)
-  const [materiaisDe, setMateriaisDe] = useState<TrazerFonte | null>(null)
+  const [materiaisDe, setMateriaisDe] = useState<TrazerFonte | 'sonora' | null>(null)
   const [trouxe, setTrouxe] = useState<string | null>(null)
   const abrirPinta = (cenario: boolean) => {
     setTrouxe(null)
@@ -1007,7 +1013,13 @@ export function AssetsPanel({
     <Modal
       open={open}
       // Com a página "Trazer" aberta, o Esc e o fundo voltam aos materiais (não fecham tudo).
-      onClose={trazerPagina ? () => setTrazerPagina(null) : onClose}
+      onClose={
+        sonoraOpen && usaPagina
+          ? () => showSonora(false)
+          : trazerPagina
+            ? () => setTrazerPagina(null)
+            : onClose
+      }
       title={t('assets.title')}
       // O `!` vence o `max-w-[640px]` da base do Modal (o `cn` só junta as classes).
       className={trazerPagina ? 'w-[1180px] max-w-[96vw]!' : 'w-[680px] max-w-[92vw]'}
@@ -1067,7 +1079,18 @@ export function AssetsPanel({
             </>
           ) : null}
 
-          {trazerPagina ? (
+          {sonoraOpen && usaPagina && sonoraLibrary && author ? (
+            <Suspense fallback={null}>
+              <SonoraItems
+                back={() => showSonora(false)}
+                onBrought={(nome) => {
+                  showSonora(false)
+                  selectTab('sounds')
+                  setTrouxe(t('trazer.trouxe', { nome }))
+                }}
+              />
+            </Suspense>
+          ) : trazerPagina ? (
             <Suspense fallback={<p role="status">{t('pintaImport.loading')}</p>}>
               <TrazerPagina
                 fonte={trazerPagina.fonte}
@@ -1202,6 +1225,15 @@ export function AssetsPanel({
                 {activeTab === 'sounds' ? (
                   <SoundsTab
                     sounds={sounds}
+                    onOpenSonora={
+                      sonoraLibrary && author
+                        ? () => {
+                            setTrouxe(null)
+                            if (usaJanelaUnica) setMateriaisDe('sonora')
+                            else showSonora(true)
+                          }
+                        : undefined
+                    }
                     allowUpload={allowUpload}
                     busy={busy}
                     pgzero={usesPgzero}
@@ -1276,6 +1308,11 @@ export function AssetsPanel({
           onClose={() => setMoldaOpen(false)}
           onImported={() => setPersonalTick((tick) => tick + 1)}
         />
+      ) : null}
+      {sonoraOpen && !usaPagina && sonoraLibrary && author ? (
+        <Suspense fallback={null}>
+          <SonoraImport onClose={() => showSonora(false)} />
+        </Suspense>
       ) : null}
       {materiaisDe ? (
         <Suspense fallback={null}>

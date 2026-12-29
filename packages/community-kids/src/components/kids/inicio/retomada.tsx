@@ -100,9 +100,19 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
     <Destaque
       lugar="inicio"
       id="inicio-retomar"
+      className={crianca && retomando ? 'kz-retomar-faisca' : undefined}
       pose="speaking"
       sobre={sobre}
-      ouvir={desde(faixa, 'construtor') ? null : [sobre ?? '', nome, agora ? agora.titulo : '']}
+      ouvir={
+        desde(faixa, 'construtor')
+          ? null
+          : [
+              sobre ?? '',
+              nome,
+              agora ? agora.titulo : '',
+              estrelas === null ? '' : textoDasEstrelas(estrelas),
+            ]
+      }
       placas={
         faixa === 'explorador' ? (
           <Selo>{sobreO(acao, faixa)}</Selo>

@@ -7231,6 +7231,12 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
   `tests/botoes-no-cartao.test.ts` reprova.
 - O selo do cartão e o do pé da aula são o mesmo (`ehFacaVoce`, `lib/passos-da-parte.ts`): basta um momento no computador para a
   atividade inteira ser "Faça você". O momento que não é no computador mostra o cabeçalho de sempre, sem um segundo selo.
+- **Digitação** (`rodada.tsx` e `digitacao.tsx`, 29/12/2026): a última letra certa grava e confere sozinha (`praticaDireta`,
+  `hasCheckButton` e `decides` do core dizem isso à aula, à biblioteca e ao Admin). O verde aparece na hora, antes de a resposta
+  voltar. Sem internet, a frase continua verde e o cartão oferece o Conferir. As rodadas da aula ficam na linha do selo, e "Próxima
+  rodada" é a do cartão. Na biblioteca da Faísca, os programas do computador não abrem a janela da estrela
+  (`partida-do-jogo.tsx`): o que a criança fez continua à vista. `paraTreinarMais` leva ao fim da atividade as teclas que trocaram.
+  Provas: `tests/digitacao-na-aula.test.ts`, com as sete faixas, o teclado de verdade e a queda da internet.
 - **Página solta**, com o CSS do Kids e sem servidor: `bun playground/computador.mjs` monta `.cache/computador/index.html`.
   `?m=<arquivo>&a=<chave>&r=<rodada>&n=<ações|tudo>&faixa=<faixa>` abre uma rodada; `?aula=computacao/aula-8&parte=3&feitos=1`, a aula.
 - `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e

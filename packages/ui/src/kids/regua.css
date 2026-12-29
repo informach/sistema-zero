@@ -113,6 +113,7 @@
   --fx-int-w: 6rem;
   --fx-int-h: 3.5rem;
   --fx-int-p: 5px;
+  --kz-arte-celular-inicio: 11.875rem;
   --kz-altura-inicio: 25rem;
   --kz-colunas-inicio: minmax(0, 1fr) minmax(0, 1.15fr);
   --kz-altura-aprender: 25rem;
@@ -155,6 +156,9 @@
   --fx-int-w: 5rem;
   --fx-int-h: 2.875rem;
   --fx-int-p: 5px;
+  --kz-arte-celular-inicio: 12.5rem;
+  --kz-arte-celular-aprender: 10.625rem;
+  --kz-arte-celular-curso: 10.625rem;
   --kz-altura-inicio: 20.625rem;
   --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
   --kz-altura-aprender: 21.875rem;
@@ -197,6 +201,9 @@
   --fx-int-w: 4rem;
   --fx-int-h: 2.25rem;
   --fx-int-p: 4px;
+  --kz-arte-celular-inicio: 10.625rem;
+  --kz-arte-celular-aprender: 10.625rem;
+  --kz-arte-celular-curso: 10.625rem;
   --kz-altura-inicio: 18.75rem;
   --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
   --kz-altura-aprender: 19.75rem;
@@ -239,6 +246,9 @@
   --fx-int-w: 4rem;
   --fx-int-h: 2.25rem;
   --fx-int-p: 4px;
+  --kz-arte-celular-inicio: 10.625rem;
+  --kz-arte-celular-aprender: 10.625rem;
+  --kz-arte-celular-curso: 10.625rem;
   --kz-altura-inicio: 17.5rem;
   --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
   --kz-altura-aprender: 18.5rem;
@@ -279,6 +289,9 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-arte-celular-inicio: 10.625rem;
+  --kz-arte-celular-aprender: 10.625rem;
+  --kz-arte-celular-curso: 10.625rem;
   --kz-altura-inicio: 14.375rem;
   --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
   --kz-altura-aprender: 15.375rem;
@@ -319,6 +332,9 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-arte-celular-inicio: 10.625rem;
+  --kz-arte-celular-aprender: 10.625rem;
+  --kz-arte-celular-curso: 10.625rem;
   --kz-altura-inicio: 14.375rem;
   --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
   --kz-altura-aprender: 15.375rem;
@@ -359,6 +375,9 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-arte-celular-inicio: 10.625rem;
+  --kz-arte-celular-aprender: 10.625rem;
+  --kz-arte-celular-curso: 10.625rem;
   --kz-altura-inicio: 14.375rem;
   --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
   --kz-altura-aprender: 15.375rem;

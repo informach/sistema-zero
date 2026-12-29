@@ -745,7 +745,14 @@ export interface FamiliaTool {
   note: string
 }
 
-const TOOL_ICON = { pensa: 'bulb', pinta: 'palette', molda: 'cube', estudio: 'pad' } as const
+const TOOL_ICON = {
+  pensa: 'bulb',
+  pinta: 'palette',
+  molda: 'cube',
+  estudio: 'pad',
+  sonora: 'music',
+  'meu-computador': 'monitor',
+} as const
 
 /** As ferramentas do seletor: as do host (fonte única do Família) ou a reserva. */
 export function familiaTools(frame: EditorFrameInfo | null | undefined): readonly FamiliaTool[] {

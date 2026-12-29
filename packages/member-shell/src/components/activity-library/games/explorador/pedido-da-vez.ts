@@ -2,9 +2,16 @@
 
 import { createContext, useContext, useLayoutEffect } from 'react'
 
-/** As perguntas que o jogo pôs no balão: a da segunda parte e a do porquê (que vem por último). */
-export type PedidosDoJogo = Readonly<{ parte: string | null; porque: string | null }>
-export const SEM_PEDIDOS: PedidosDoJogo = { parte: null, porque: null }
+/**
+ * As perguntas que o jogo pôs no balão: a da segunda parte e a do porquê (que vem por último). O
+ * `apoio` é a linha menor, embaixo da pergunta: "Volte a F e J.".
+ */
+export type PedidosDoJogo = Readonly<{
+  parte: string | null
+  porque: string | null
+  apoio: string | null
+}>
+export const SEM_PEDIDOS: PedidosDoJogo = { parte: null, porque: null, apoio: null }
 
 /**
  * A pergunta que vale agora, quando a rodada tem mais de uma. O jogo diz qual é e o balão do Zappy

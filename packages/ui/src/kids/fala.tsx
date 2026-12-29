@@ -36,6 +36,7 @@ export function Balao({
   quem,
   ouvir,
   antes,
+  apoio,
   resposta,
   emCima = false,
   largo = false,
@@ -48,11 +49,19 @@ export function Balao({
   ouvir?: ReactNode
   /** A linha pequena em cima da pergunta: a história da rodada ou a parte que já ficou pronta. */
   antes?: ReactNode
+  /** Uma segunda linha, menor: a pista curta. A resposta entra no lugar dela. */
+  apoio?: ReactNode
   /**
    * Nos jogos e no desafio: entra embaixo da pergunta, que continua à vista. Sem tipo é um aviso
-   * ("Guardando a estrela"), sem cor nem desenho.
+   * ("Guardando a estrela"), sem cor nem desenho. Com `noLugar`, ela fica no lugar da pergunta, que
+   * já está escrita nas peças do jogo (a frase de digitar), e pode ter a segunda linha.
    */
-  resposta?: { tipo?: 'dica' | 'certa' | 'quase'; texto: ReactNode } | null
+  resposta?: {
+    tipo?: 'dica' | 'certa' | 'quase'
+    texto: ReactNode
+    noLugar?: boolean
+    apoio?: ReactNode
+  } | null
   /** O personagem em cima da caixa, com o bico para o alto. */
   emCima?: boolean
   largo?: boolean
@@ -71,10 +80,20 @@ export function Balao({
       <Figura>{quem}</Figura>
       <div className="kz-balao__caixa" data-resposta={resposta?.tipo}>
         <div className="kz-balao__texto">
-          {antes ? <p className="kz-apoio">{antes}</p> : null}
-          <p>{children}</p>
+          {resposta?.noLugar ? null : (
+            <>
+              {antes ? <p className="kz-apoio">{antes}</p> : null}
+              <p>{children}</p>
+              {apoio && !resposta ? <p className="kz-balao__apoio">{apoio}</p> : null}
+            </>
+          )}
           <div role="status">
-            {resposta ? (
+            {resposta?.noLugar ? (
+              <>
+                <p>{resposta.texto}</p>
+                {resposta.apoio ? <p className="kz-balao__apoio">{resposta.apoio}</p> : null}
+              </>
+            ) : resposta ? (
               <p className="kz-balao__resposta">
                 {resposta.tipo ? (
                   <Desenho icone={DESENHO_DA_RESPOSTA[resposta.tipo]} traco={3} />

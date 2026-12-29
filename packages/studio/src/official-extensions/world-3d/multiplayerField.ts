@@ -16,8 +16,15 @@
  * - FOGUEIRAS: o resgate da água volta à última fogueira tocada. O script embrulha `campfire` antes
  *   do código da criança e anota as seis primeiras (o teto do motor), com a mesma leitura de número
  *   do motor (`num`).
- * - PONTES: no jogo individual a pessoa anda por cima da ponte; no kernel ela ainda não existe. O
- *   script anota as pontes (`bridge`) para a recusa da ponte sobre a água.
+ * - PONTES: no jogo individual a pessoa anda por cima da ponte; desde a MP-38 ela é uma malha do
+ *   kernel. O script anota as pontes (`bridge`) e, no mesmo instante da chamada, o chão das duas
+ *   pontas como o motor o lê ali (`groundHeight`, o `heightAt` do `buildBridge`): num mundo com o
+ *   cenário do Molda é essa a altura do tabuleiro (a ponte pode ser montada antes de o cenário
+ *   chegar).
+ * - CENÁRIO DO MOLDA (MP-38, 29/12/2026): o script anota o nome de cada `loadScene` pedido. Com o
+ *   cenário aberto não há grade (o chão é o do cenário, que o compilador lê dos arquivos dele): a
+ *   foto leva, no lugar dela, o chão do motor no centro do mundo e em cada fogueira (os pontos de
+ *   resgate da água do cenário).
  *
  * O texto abaixo é JavaScript sem dependências (vai dentro do script da foto); os testes e a foto
  * sem navegador usam a mesma função por `world3dPhotoMeasure`.
@@ -28,8 +35,10 @@ import type { World3dCollisionMapExport } from './runtimeContract'
 export const WORLD_3D_FIELD_MAX_SEG = 512
 /** Teto de fogueiras do motor (`CAMP_MAX`). */
 export const WORLD_3D_CAMPFIRE_MAX = 6
-/** Pontes anotadas no máximo (só a existência e o lugar importam para a recusa). */
+/** Pontes anotadas no máximo. */
 export const WORLD_3D_BRIDGE_MAX = 64
+/** Cenários pedidos anotados no máximo (a partida aceita um só). */
+export const WORLD_3D_SCENE_CALLS_MAX = 4
 
 /** A grade do motor: `(seg + 1)²` alturas em metros (ao milímetro); linha = z, coluna = x. */
 export interface World3dFieldExport {
@@ -39,6 +48,8 @@ export interface World3dFieldExport {
 export interface World3dCampfireExport {
   readonly x: number
   readonly z: number
+  /** Só com o cenário do Molda: o chão do motor na fogueira, quando o mundo ficou pronto. */
+  readonly ground?: number
 }
 export interface World3dBridgeExport {
   readonly x1: number
@@ -46,6 +57,9 @@ export interface World3dBridgeExport {
   readonly x2: number
   readonly z2: number
   readonly w: number
+  /** O chão do motor nas duas pontas no instante da chamada (o `heightAt` do `buildBridge`). */
+  readonly ground1?: number
+  readonly ground2?: number
 }
 
 /** O que a medida acrescenta à foto do motor. */
@@ -53,6 +67,10 @@ export interface World3dPhotoMeasures {
   readonly field?: World3dFieldExport
   readonly campfires?: readonly World3dCampfireExport[]
   readonly bridges?: readonly World3dBridgeExport[]
+  /** Os nomes dos cenários do Molda pedidos (`loadScene`), na ordem. */
+  readonly scenes?: readonly string[]
+  /** Só com o cenário do Molda: o chão do motor no centro do mundo, quando ele ficou pronto. */
+  readonly originGround?: number
 }
 
 /**
@@ -69,6 +87,7 @@ export const WORLD_3D_MEASURE_SOURCE = `function szWorld3dMeasure(api) {
   var worldSize = bound('worldSize');
   var campfires = [];
   var bridges = [];
+  var scenes = [];
   var open = true;
   function num(v, fallback) {
     if (v == null || v === '') return fallback;
@@ -87,9 +106,23 @@ export const WORLD_3D_MEASURE_SOURCE = `function szWorld3dMeasure(api) {
   wrap('campfire', function (x, z) {
     if (campfires.length < ${WORLD_3D_CAMPFIRE_MAX}) campfires.push({ x: num(x, 0), z: num(z, 0) });
   });
+  function ground(x, z) {
+    if (!groundHeight) return null;
+    var h = groundHeight(x, z);
+    return typeof h === 'number' && isFinite(h) ? h : null;
+  }
   wrap('bridge', function (x1, z1, x2, z2, w) {
-    if (bridges.length < ${WORLD_3D_BRIDGE_MAX})
-      bridges.push({ x1: num(x1, 0), z1: num(z1, 0), x2: num(x2, 20), z2: num(z2, 20), w: num(w, 4) });
+    if (bridges.length >= ${WORLD_3D_BRIDGE_MAX}) return;
+    var b = { x1: num(x1, 0), z1: num(z1, 0), x2: num(x2, 20), z2: num(z2, 20), w: num(w, 4) };
+    // O chão das pontas AGORA, antes do motor montar a ponte: o que o buildBridge lê.
+    var g1 = ground(b.x1, b.z1);
+    var g2 = ground(b.x2, b.z2);
+    if (g1 !== null) b.ground1 = g1;
+    if (g2 !== null) b.ground2 = g2;
+    bridges.push(b);
+  });
+  wrap('loadScene', function (id) {
+    if (scenes.length < ${WORLD_3D_SCENE_CALLS_MAX}) scenes.push(typeof id === 'string' ? id : '');
   });
   function measure(world) {
     var half = world / 2;
@@ -137,10 +170,18 @@ export const WORLD_3D_MEASURE_SOURCE = `function szWorld3dMeasure(api) {
       var out = {};
       for (var key in map) out[key] = map[key];
       var world = worldSize ? worldSize() : NaN;
-      var field = groundHeight && typeof world === 'number' && isFinite(world) && world > 0 ? measure(world) : null;
+      var molda = map && map.scene === 'molda';
+      // Com o cenário do Molda o chão não é uma grade: o compilador lê o do cenário.
+      var field = !molda && groundHeight && typeof world === 'number' && isFinite(world) && world > 0 ? measure(world) : null;
       if (field) out.field = field;
-      out.campfires = campfires.slice();
+      out.campfires = campfires.map(function (fire) {
+        var copy = { x: fire.x, z: fire.z };
+        if (molda) { var g = ground(fire.x, fire.z); if (g !== null) copy.ground = g; }
+        return copy;
+      });
       out.bridges = bridges.slice();
+      out.scenes = scenes.slice();
+      if (molda) { var o = ground(0, 0); if (o !== null) out.originGround = o; }
       return out;
     }
   };

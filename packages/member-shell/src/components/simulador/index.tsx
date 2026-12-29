@@ -28,7 +28,7 @@ import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
 import { semInternet, type Tela, useAtalhos } from './comum'
-import { Digitacao } from './digitacao'
+import { Digitacao, RodadaDaDigitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
 import { Oficina as Experimentos } from './experimentos'
@@ -101,6 +101,7 @@ type Props = Pick<
 export default function MesaVirtual(props: Props) {
   const c = props.config
   const direta = praticaDireta(c)
+  if (direta === 'Digitação') return <RodadaDaDigitacao key={c.id} {...props} />
   if (direta) return <AtividadeDireta key={c.id} {...props} app={direta} />
   return <Mesa {...props} />
 }
@@ -112,16 +113,15 @@ function AtividadeDireta({
   onSay,
   disabled,
   app,
-}: Props & { app: 'Digitação' | typeof OFICINA }) {
+}: Props & { app: typeof OFICINA }) {
   const naAula = useContext(DentroDoBloco) !== null
   const [saiu, sair] = useState(false)
   const s = useMemo(() => reproduzir(c, play.steps), [c, play.steps])
-  const feita = s?.values[app === OFICINA ? 'oficina' : 'digitou'] === 'sim'
-  const Pratica = app === OFICINA ? Oficina : Digitacao
+  const feita = s?.values.oficina === 'sim'
   return (
     <div data-band={c.band} className={naAula && !feita ? 'kz-pratica-embutida' : undefined}>
       {s && !disabled && !saiu && !feita ? (
-        <Pratica
+        <Oficina
           direta={naAula ? 'aula' : true}
           c={c}
           s={s}
@@ -190,8 +190,6 @@ function Mesa({
     }
     if (c.apps.length !== 1) return []
     if (disabled && c.apps[0] === OFICINA) return []
-    if (c.apps[0] === 'Digitação' && (disabled || play.steps.some(([acao]) => acao === 'digitar')))
-      return []
     return c.apps
   }
   const [abertos, setAbertos] = useState<AppDoComputador[]>(iniciarAberto)
