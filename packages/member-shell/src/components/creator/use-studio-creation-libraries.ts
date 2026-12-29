@@ -445,24 +445,17 @@ export function useStudioCreationLibraries(
   const faixa = audience === 'adult' ? 'realizador' : account?.sonoraBand
   const sonoraLibrary = useMemo<StudioSonoraLibraryAdapter | undefined>(() => {
     if (!faixa || !localNamespace || !pessoaId || !audience) return
-    const perfil = audience === 'adult' ? `adult:${pessoaId}` : pessoaId
     return {
       open: () => openCreationTool('/sonora'),
-      list: async () => {
-        const { ContaSonora } = await import('../sonora/conta')
-        const sync = new ContaSonora(
+      list: async (options) => {
+        const { listarParaEstudio } = await import('../sonora/conta')
+        const { itens, completa } = await listarParaEstudio(
           faixa,
           { viewerId: pessoaId, audience, source },
-          () => {},
-          () => {},
-          () => undefined,
+          options?.signal,
         )
-        try {
-          await sync.atualizar()
-          return (await import('../sonora/galeria')).sonsDoPerfil(perfil, faixa)
-        } finally {
-          sync.fechar()
-        }
+        if (!completa) options?.onIncomplete?.()
+        return itens
       },
     }
   }, [faixa, localNamespace, pessoaId, audience, source])

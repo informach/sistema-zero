@@ -922,6 +922,7 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
   const [local, salvo] = useState('guardado')
   const [estadoConta, situacao] = useState('guardando')
   const saved = !conta || local === 'falhou' ? local : estadoConta
+  const [falhaLeitura, avisarLeitura] = useState(false)
   const [conflito, informarCopia] = useState(false)
   const sincronizador = useRef(null)
   const editando = useRef(false)
@@ -995,7 +996,9 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
     )
     sincronizador.current = sync
     const atualizar = () => {
-      void sync.atualizar()
+      void sync.atualizar().then((ok) => {
+        if (sincronizador.current === sync) avisarLeitura(!ok)
+      })
     }
     const reler = () => {
       if (!editando.current) {
@@ -1048,6 +1051,15 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
     falhaLocal.current = !gravar(db)
     salvo(falhaLocal.current ? 'falhou' : 'guardado')
   }, [db, gravar, missao])
+  useEffect(() => {
+    if (missao || local !== 'falhou') return
+    const avisar = (e) => {
+      e.preventDefault()
+      e.returnValue = true
+    }
+    window.addEventListener('beforeunload', avisar)
+    return () => window.removeEventListener('beforeunload', avisar)
+  }, [missao, local])
   useLayoutEffect(() => {
     const el = root.current
     const ro = new ResizeObserver(() => largura(el.clientWidth))
@@ -1289,6 +1301,14 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
     )
   function sair() {
     play.parar()
+    if (falhaLocal.current && !db.bloqueada) {
+      if (!gravar(db)) {
+        mostrar('fim')
+        return
+      }
+      falhaLocal.current = false
+      salvo('guardado')
+    }
     abrir('')
     gal(true)
   }
@@ -1309,26 +1329,46 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
         <div className="gallery">
           <div className="between">
             <h1>Minhas músicas</h1>
-            <Botao papel="seguir" icone={Plus} onClick={() => mostrar('nova')}>
+            <Botao
+              papel="seguir"
+              icone={Plus}
+              disabled={db.bloqueada}
+              onClick={() => mostrar('nova')}
+            >
               Nova música
             </Botao>
           </div>
           <div className="between">
             <p>
-              {tituloFaixa} · {conta ? 'Minhas músicas' : 'Projetos deste navegador'}
+              {tituloFaixa}
+              {!conta && ' · Projetos deste navegador'}
             </p>
             {conta && (
               <div className="between">
-                {status}
+                {exemplo.current === p.id && saved !== 'falhou'
+                  ? estadoConta === 'guardando' && <Guardado estado="guardando" naBarra />
+                  : status}
                 <Btn
                   icone={RefreshCw}
                   rotulo="Sincronizar músicas"
                   title="Sincronizar músicas"
-                  onClick={() => sincronizador.current?.atualizar()}
+                  onClick={() => relerGaleria.current?.()}
                 />
               </div>
             )}
           </div>
+          {db.bloqueada ? (
+            <p role="alert">
+              Não conseguimos ler as músicas deste aparelho. Os dados originais foram preservados.
+              Confira as permissões do navegador e recarregue a página.
+            </p>
+          ) : (
+            falhaLeitura && (
+              <p role="status">
+                Não foi possível atualizar todas as músicas da conta. Tente sincronizar de novo.
+              </p>
+            )
+          )}
           {conflito && (
             <p role="status">
               A música mudou em outro lugar. Guardamos as duas versões como músicas separadas.
@@ -1342,7 +1382,7 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
                   <h2>{o.nome}</h2>
                 </button>
                 <div className="between">
-                  <span>{o.bpm} BPM</span>
+                  <span>{o.id === exemplo.current ? 'Exemplo' : `${o.bpm} BPM`}</span>
                   <Botao papel="outro" icone={FileMusic} onClick={() => entrar(o)}>
                     Abrir
                   </Botao>
@@ -1568,9 +1608,15 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
                         ? 'Guardando na sua conta. Você pode acompanhar o envio na galeria.'
                         : 'Sua criação está guardada na sua conta. No Estúdio, abra Materiais → Sons → Trazer do Sonora.'}
               </p>
-              <Botao papel="terminar" icone={FolderOpen} onClick={sair}>
-                Minhas músicas
-              </Botao>
+              {saved === 'falhou' && !db.bloqueada ? (
+                <Botao papel="denovo" icone={RefreshCw} onClick={sair}>
+                  Tentar guardar de novo
+                </Botao>
+              ) : (
+                <Botao papel="terminar" icone={FolderOpen} onClick={sair}>
+                  Minhas músicas
+                </Botao>
+              )}
               <Botao papel="outro" icone={Download} onClick={exportar}>
                 Baixar áudio
               </Botao>
