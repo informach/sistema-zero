@@ -89,36 +89,58 @@ com qualquer uma das dez versões anteriores continuam abrindo.
 | Worker e Members de staging com a release nova | pendente da dona (passo a passo abaixo) |
 | Aceite (Python novo e antigo, Turtle e Raylib online) | pendente, depois da ativação |
 
+## CI e o que hoje segura o deploy
+
+O deploy de staging só aceita uma candidata com o CI completo verde em todos os jobs de
+`stagingRuntimeCiJobs` (`scripts/ci/staging-runtime-source.mjs`), inclusive o agregador `ci`,
+`ci-demais` e `community-kids-telas-*`. Em 28/12 a própria staging reprova nesses jobs, sem
+nenhuma relação com esta entrega:
+
+- `ci-demais`: o `biome ci` acusa formatação em 26 JSON das receitas e cenas do Construtor
+  (`art/aulas/receitas/computacao-construtor/*.json` e
+  `docs/aulas-interativas/construtor/computacao/producao-flat2d/cenas.json`);
+- `community-kids-telas-1` e `-2`: medidas da tela do Kids (Explorador, Faísca, Realizador,
+  Visionário e Arquiteto), que a staging já começou a corrigir depois de 28/12 23:50.
+
+Prova na staging pura: run [52411324102](https://github.com/informach/sistema-zero/actions/runs/52411324102)
+(`088024a882`), com as mesmas falhas e os mesmos 26 arquivos. Enquanto a frente dona não
+consertar a staging, nenhuma ref passa na porta do deploy; esta frente não mexe nesses arquivos.
+
 ## Passo a passo para a dona (na ordem)
 
 Prazo: o artefato da imagem 52375807743 vence em **31/12/2026 20:42 UTC**. O primeiro deploy do
 Worker com este descritor precisa acontecer antes disso (é ele que leva o SDK novo ao bucket).
-Depois dele, qualquer deploy com outra imagem lê o SDK do bucket.
+Depois dele, qualquer deploy com outra imagem lê o SDK do bucket. Se o prazo passar antes do
+primeiro deploy, repita a preparação com a imagem mais nova da staging: trocar
+`scripts/release/objectives-python-candidate.json` pelo run e SHA dela, dar push numa `qa/**`
+(o workflow de preparação roda sozinho), copiar o descritor, a política e o seletor do artefato
+como nos commits desta branch, e rodar a jogabilidade nessa imagem.
 
 1. **Integrar** na staging com merge commit (os commits desta branch precisam virar ancestrais da
    staging) e dar push. Esperar o deploy do Members de staging terminar com esse código: o arquivo
    `d03d8503….json` precisa estar na imagem antes de ser selecionado.
-2. **Ler a versão ativa do Worker de staging** e guardar para a reversão
+2. **Esperar a staging voltar ao verde** (as falhas da seção anterior) e ter um SHA da staging,
+   com esta branch dentro, com o CI completo verde. Como os pushes na staging cancelam o CI
+   anterior, o jeito seguro é fixar uma ref: `git push origin <sha>:refs/heads/qa/runtime-mp22-<data>`,
+   cancelar o CI focado que ela dispara e rodar `gh workflow run ci.yml --ref qa/runtime-mp22-<data>`.
+3. **Ler a versão ativa do Worker de staging** e guardar para a reversão
    (`wrangler deployments list --env staging` no pacote, ou o painel). Em 28/12 era
    `3538b0fe-5b1c-46e2-ae39-895c6a9f0884`.
-3. **Deploy qualificado do Worker** (a ref é a desta entrega, que já tem o CI completo verde e
-   inclui a staging de hoje):
+4. **Deploy qualificado do Worker**, na ref do passo 2:
 
    ```sh
-   gh workflow run deploy-qualified-runtime.yml --ref qa/multiplayer-mp22-20261228-c \
+   gh workflow run deploy-qualified-runtime.yml --ref qa/runtime-mp22-<data> \
      -f target=staging \
-     -f expected_sha=<SHA final do relatório> \
+     -f expected_sha=<sha do passo 2> \
      -f qualification_run=52375807743 \
      -f qualification_sha=f23a92f09baaf7541d11a3c2b282e734c3a5a903 \
      -f gameplay_run=52406259156 \
-     -f expected_worker_version=<versão do passo 2>
+     -f expected_worker_version=<versão do passo 3>
    ```
 
-   Se outro deploy do Worker de staging acontecer antes deste, a ref desta entrega pode ficar sem
-   o runtime dele e o passo recusa ("Candidate omits the runtime already deployed to staging").
-   Nesse caso use a staging integrada: `--ref staging -f expected_sha=<topo da staging com CI
-   completo verde>`, com as mesmas outras entradas.
-4. **Conferir o Worker** (público, sem segredo):
+   O `validation-profile.json` desse SHA precisa ser o mesmo da imagem (hoje é); se a staging
+   mudar o perfil antes, é preciso imagem nova e a preparação de novo.
+5. **Conferir o Worker** (público, sem segredo):
 
    ```sh
    curl -s https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/healthz
@@ -127,7 +149,7 @@ Depois dele, qualquer deploy com outra imagem lê o SDK do bucket.
    ```
 
    Esperado: `{"ok":true}`, `200` (release nova) e `200` (a de 24/12, agora `retired`, servida).
-5. **Members de staging**, os dois juntos e sem deploy no meio (da raiz do repositório):
+6. **Members de staging**, os dois juntos e sem deploy no meio (da raiz do repositório):
 
    ```sh
    railway variable set STUDIO_AUTHORING_POLICY_SHA256=d03d85039b6e6402f6ef2dbf1ccbabffaf7a4c90a8ae9b8e85d974197cb78665 --skip-deploys -s members -e staging
@@ -143,7 +165,7 @@ Depois dele, qualquer deploy com outra imagem lê o SDK do bucket.
 
    Esperado: as duas linhas com os valores acima e `0`. Então implantar:
    `railway redeploy -s members -e staging -y`. Esperar a saúde do Members.
-6. **Aceite** (contas de teste): projeto Python novo abre na `2026-12-28-multiplayer-sdk-1`;
+7. **Aceite** (contas de teste): projeto Python novo abre na `2026-12-28-multiplayer-sdk-1`;
    projeto Python salvo antes (por exemplo na `2026-12-24-multiplayer-raylib-1`) abre e roda;
    Turtle online com duas pessoas na sala; Raylib online (2D e 3D) abre a sala; objetivos Python
    de uma aula continuam passando; medir abrir o editor, rodar e entrar na sala antes e depois.
@@ -160,7 +182,7 @@ Na ordem: Members primeiro, depois o Worker.
    railway redeploy -s members -e staging -y
    ```
 
-2. **Worker**: voltar à versão anotada no passo 2 (`wrangler rollback <versão> --env staging` no
+2. **Worker**: voltar à versão anotada no passo 3 (`wrangler rollback <versão> --env staging` no
    pacote, ou o painel). O seletor volta a `b41386a9…`. Os objetos do bucket são imutáveis e
    ficam; não apagar.
 3. Projetos criados na `2026-12-28-multiplayer-sdk-1` durante a janela ficam sem abrir até a
