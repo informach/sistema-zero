@@ -140,6 +140,16 @@ function GuardarComNome({ tela, aoGuardar }: { tela: Tela; aoGuardar: (nome: str
 }
 
 /* ══ Texto ══ */
+// O simulador também roda em navegadores ES2022. A ordem dos arquivos é a
+// da máquina do aluno e precisa permanecer intacta ao localizar a última versão.
+export function ultimoAvisoDaFeira(arquivos: Tela['s']['files']) {
+  for (let i = arquivos.length - 1; i >= 0; i--) {
+    const f = arquivos[i]
+    if (f?.kind === 'texto' && f.id !== 'antigo' && f.folder === 'pc') return f.body
+  }
+  return undefined
+}
+
 export function Texto(tela: Tela) {
   const { c, s, act, faixa } = tela
   const comecos = c.write?.lines
@@ -148,21 +158,26 @@ export function Texto(tela: Tela) {
   const perfil = tela.perfilLivre ?? pessoa ?? aula?.viewerId
   const chave = perfil ? `sz:aviso-feira:${perfil}` : null
   const [publico, divulgar] = useState(0)
-  const [aviso, retomar] = useState('')
+  const [leitura, retomar] = useState<{ chave: string; texto: string } | null>(null)
+  const aviso = leitura?.chave === chave ? leitura.texto : null
   useEffect(() => {
-    if (!chave) return
+    if (!chave || c.id !== 'aq-0-12-4') return
+    const texto = ultimoAvisoDaFeira(s.files)
+    if (!texto) return
     try {
-      if (c.id === 'aq-0-12-4') {
-        const salvo = s.files.findLast(
-          (f) => f.kind === 'texto' && f.id !== 'antigo' && f.folder === 'pc',
-        )
-        if (salvo?.body) localStorage.setItem(chave, salvo.body)
-      }
-      if (c.id === 'aq-0-13-3') retomar(localStorage.getItem(chave) ?? '')
+      localStorage.setItem(chave, texto)
     } catch {
-      /* A versão de exemplo também funciona sem armazenamento. */
+      /* A prévia também funciona sem armazenamento. */
     }
   }, [chave, c.id, s.files])
+  useEffect(() => {
+    if (!chave || c.id !== 'aq-0-13-3') return
+    try {
+      retomar({ chave, texto: localStorage.getItem(chave) ?? '' })
+    } catch {
+      retomar(null)
+    }
+  }, [chave, c.id])
   const body = s.values['rascunho:Texto'] ?? ''
   const forte = s.values.formato === 'forte'
   const { pe, salvar } = useSalvar(tela, 'Texto', body, c.write?.name)
