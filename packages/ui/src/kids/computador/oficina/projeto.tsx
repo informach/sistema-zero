@@ -108,7 +108,14 @@ export function Projeto({
               <h3>Seu objetivo</h3>
               <p>{caso.meta}</p>
             </div>
-            {teste && ouvir(`${caso.pedido} ${caso.meta}`)}
+            {teste &&
+              ouvir(
+                aceito
+                  ? opiniao(dia)
+                  : testou && relatorio
+                    ? relatorio.recado
+                    : `${caso.pedido} ${caso.meta}`,
+              )}
           </div>
           {relatorio && (!teste || testou || aceito) && (
             <div className="contas">

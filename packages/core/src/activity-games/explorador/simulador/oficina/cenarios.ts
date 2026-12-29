@@ -78,7 +78,7 @@ export function compraDoDia(dia: number) {
     (quantidade === 1 ? 'Uma fruta' : quantidade === 2 ? 'Duas frutas' : 'Três frutas') +
     detalhe +
     ', por ' +
-    (ate ? 'até ' : '') +
+    (ate ? 'até ' : 'exatamente ') +
     limite +
     (limite === 1 ? ' moeda.' : ' moedas.')
   function conferir(cesta: string[], total: number) {

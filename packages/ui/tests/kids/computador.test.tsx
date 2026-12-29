@@ -14,6 +14,7 @@ import {
   Programa,
   ProgramasDaMesa,
 } from '../../src/kids/computador'
+import { lerPedido } from '../../src/kids/computador/oficina/quitanda'
 
 const PROGRAMAS = [
   { id: 'arquivos', nome: 'Arquivos', icone: Folder, cor: 'azul' as const },
@@ -126,4 +127,10 @@ test('o visual do computador sai da régua: letra, canto e altura vêm das vari�
       }
     expect([...css.matchAll(/font-family:(?!\s*var\()/g)].map(([m]) => m)).toEqual([])
   }
+})
+
+test('o Zappy agrupa as frutas repetidas ao ler cada pedido', () => {
+  expect(lerPedido(['maçã', 'maçã', 'maçã'])).toBe('Quero três maçãs!')
+  expect(lerPedido(['uva', 'banana', 'uva'])).toBe('Quero dois cachos de uvas e uma banana!')
+  expect(lerPedido(['maçã', 'banana', 'uva'])).toBe('Quero uma fruta de cada tipo!')
 })
