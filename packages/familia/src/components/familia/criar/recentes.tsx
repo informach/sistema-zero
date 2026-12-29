@@ -23,9 +23,11 @@ type Filtro = FerramentaDeCriar | 'todas'
  */
 export function Recentes({
   itens,
+  acesso,
   falharam,
   agora,
 }: {
+  acesso: import('@/lib/criar').CriarDados['acesso']
   itens: readonly ItemCriado[]
   /** As ferramentas cuja leitura falhou (nunca contam como "nada criado"). */
   falharam: readonly FerramentaDeCriar[]
@@ -79,7 +81,7 @@ export function Recentes({
           titulo={
             filtro === 'todas' ? 'Nada criado ainda.' : `Nada no ${FERRAMENTA[filtro].nome} ainda.`
           }
-          texto="Comece por uma das ferramentas acima. O que você criar aparece aqui."
+          texto="As criações que você salvar na conta aparecem aqui."
         />
       ) : (
         <table className="sz-tabela">
@@ -123,14 +125,20 @@ export function Recentes({
                     {quando}
                   </td>
                   <td className="w-px text-right">
-                    <Link
-                      href={item.href}
-                      prefetch={false}
-                      aria-label={`Abrir ${item.nome}`}
-                      className="sz-btn-quiet min-h-11 px-3 text-[0.9rem]"
-                    >
-                      Abrir
-                    </Link>
+                    {acesso[item.ferramenta].kind === 'aberta' ? (
+                      <Link
+                        href={item.href}
+                        prefetch={false}
+                        aria-label={`Abrir ${item.nome}`}
+                        className="sz-btn-quiet min-h-11 px-3 text-[0.9rem]"
+                      >
+                        Abrir
+                      </Link>
+                    ) : (
+                      <span className="text-[0.85rem] text-muted-foreground">
+                        {acesso[item.ferramenta].kind === 'fechada' ? 'Sem acesso' : 'Em consulta'}
+                      </span>
+                    )}
                   </td>
                 </tr>
               )

@@ -130,7 +130,9 @@ describe('Criar', () => {
     expect(screen.getByRole('link', { name: 'Trilha Criação de Jogos' }).getAttribute('href')).toBe(
       '/aprender/trilhas/criacao-de-jogos',
     )
-    expect(screen.getByRole('link', { name: 'Nova criação' }).getAttribute('href')).toBe('/pensa')
+    expect(screen.getByRole('link', { name: 'Continuar no Estúdio' }).getAttribute('href')).toBe(
+      '/estudio',
+    )
 
     expect(cartao('Pensa').getByText('3 planos')).toBeTruthy()
     expect(cartao('Pensa').getByText('Último: “Jogo da hora de dormir”, ontem')).toBeTruthy()
@@ -196,13 +198,13 @@ describe('Criar', () => {
         agora={AGORA}
       />,
     )
-    expect(
-      cartao('Pensa').getByText('Criar à vontade faz parte do pacote da família.'),
-    ).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Nova criação' }).getAttribute('href')).toBe('/pinta')
+    expect(cartao('Pensa').getByText('O uso livre faz parte da assinatura.')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ver ferramentas' }).getAttribute('href')).toBe(
+      '#ferramentas',
+    )
     expect(screen.queryByRole('link', { name: 'Trilha Criação de Jogos' }) === null).toBe(true)
     expect(screen.queryByRole('heading', { name: 'Meus experimentos' }) === null).toBe(true)
-    expect(screen.getByRole('link', { name: 'Ver em Aprender' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ver minhas anotações' })).toBeTruthy()
   })
 
   test('com todas as ferramentas fechadas não há "Nova criação"', () => {
@@ -215,7 +217,15 @@ describe('Criar', () => {
         agora={AGORA}
       />,
     )
-    expect(screen.queryByRole('link', { name: 'Nova criação' }) === null).toBe(true)
+    expect(
+      screen.queryByRole('link', {
+        name: /^(Abrir o |Começar no |Continuar no )(Pinta|Molda|Estúdio|Pensa)/,
+      }),
+    ).toBeNull()
+    expect(screen.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href')).toBe(
+      '/pacote',
+    )
+    expect(screen.getByText(/Você também pode fazer/)).toBeTruthy()
   })
 })
 

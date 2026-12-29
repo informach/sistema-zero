@@ -52,6 +52,7 @@
     "./project-list": "./src/projects/ProjectList.tsx",
     "./arte": "./src/arte/index.ts",
     "./cena-viva-arte": "./src/official-extensions/cena-viva/art.ts",
+    "./cena-viva-catalogo": "./src/official-extensions/cena-viva/catalog.ts",
     "./cena-viva-icones": "./src/official-extensions/cena-viva/icons.ts",
     "./moedas-quiz-artes": "./src/arte/moedas-quiz.generated.ts",
     "./cabana-quiz-artes": "./src/arte/cabana-quiz.generated.ts",

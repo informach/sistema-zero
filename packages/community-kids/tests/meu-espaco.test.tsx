@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand, ageBandIndex } from '@sistemazero/core/age-bands'
+import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
 import { PALETTES } from '@sistemazero/core/palette'
-import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
+import { studioEssentialPackage } from '@sistemazero/studio/essential-packages'
+import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
 import { proximosDias } from '@sistemazero/ui/kids'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
@@ -9,12 +11,13 @@ import { Adesivos } from '../src/components/kids/espaco/adesivos'
 import { Conquistas, ConquistasNaFaisca } from '../src/components/kids/espaco/conquistas'
 import { DiarioCurto, MeuDiario } from '../src/components/kids/espaco/diario'
 import { DoMeuJeito, DoMeuJeitoNaFaisca } from '../src/components/kids/espaco/do-meu-jeito'
-import { MinhasFerramentas, MinhasGavetas } from '../src/components/kids/espaco/ferramentas'
+import { MeusBlocos } from '../src/components/kids/espaco/ferramentas'
 import { Percurso } from '../src/components/kids/espaco/percurso'
 import { Portas } from '../src/components/kids/espaco/portas'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 import { CONQUISTAS } from '../src/lib/conquistas'
 import { chaveDoDiario } from '../src/lib/diario-de-testes'
+import { blocosDoPerfil } from '../src/server/meus-blocos'
 import { fingirNavegacao } from './support/rota'
 
 const refresh = mock(() => {})
@@ -353,48 +356,89 @@ describe('Meu diário', () => {
   })
 })
 
-describe('Minhas ferramentas', () => {
-  const gaveta = (family: string, label: string, count: number): StudioDrawer => ({
-    key: `${family} › ${label}`,
-    family,
-    label,
-    count,
-  })
-  test('por família, com a conta de cada uma; a mais cheia começa aberta', () => {
-    const view = render(
-      <MinhasFerramentas
-        gavetas={[
-          gaveta('Jogo 2D', '🚀 Kit espaço', 8),
-          gaveta('Jogo 2D', '❤️ Vida', 4),
-          gaveta('Programação', '🏷️ Variáveis', 3),
-        ]}
-        abreOEstudio
-      />,
+describe('Meus blocos', () => {
+  test('prioriza as extensões, com a mais cheia aberta, e conta cada conquista uma vez', () => {
+    const grupos = blocosDoPerfil([
+      'sz_jt_title',
+      'sz_cv_andar',
+      'sz_cv_andar',
+      'sz_cv_pular',
+      'antigo',
+    ])
+    const view = montar(
+      'explorador',
+      <MeusBlocos faixa="explorador" grupos={grupos} abreOEstudio />,
     )
-    expect(view.getByText('Você conquistou 3 gavetas com 15 blocos no seu Estúdio.')).toBeTruthy()
+    expect(view.getByText('3 blocos em 2 extensões')).toBeTruthy()
     const familias = view.container.querySelectorAll('details')
-    expect([...familias].map((familia) => familia.open)).toEqual([true, false])
-    expect(familias[0]?.textContent).toContain('2 gavetas, 12 blocos')
-    expect(familias[1]?.textContent).toContain('1 gaveta, 3 blocos')
-    // O emoji da gaveta não vai para a tela.
-    expect(view.container.textContent).toContain('Kit espaço')
-    expect(view.container.textContent).not.toContain('🚀')
-    expect(view.getByRole('link', { name: /Abrir o Estúdio/ })).toBeTruthy()
-  })
-  test('gavetas de mesmo nome ficam separadas, cada uma na sua família', () => {
-    const view = render(
-      <MinhasFerramentas
-        gavetas={[gaveta('HTML', '📋 Listas', 2), gaveta('Programação', '📋 Listas', 12)]}
-        abreOEstudio={false}
-      />,
+    expect([...familias].map((f) => f.open)).toEqual([true, false])
+    expect(familias[0]?.textContent).toContain('Cena Viva2 blocos')
+    expect(familias[1]?.textContent).toContain('Jogo de Treino1 bloco')
+    expect(view.getAllByText('Andar')).toHaveLength(1)
+    expect(view.getByText('Pular')).toBeTruthy()
+    expect(view.queryByText('Carinha')).toBeNull()
+    expect(view.getByRole('link', { name: /Abrir o Estúdio/ }).getAttribute('href')).toBe(
+      '/estudio',
     )
-    expect(view.container.querySelectorAll('details').length).toBe(2)
-    expect(view.getAllByText('Listas')).toHaveLength(2)
-    expect(view.queryByRole('link') === null).toBe(true)
   })
-  test('sem gaveta nenhuma, a parte não aparece', () => {
-    for (const Tela of [MinhasFerramentas, MinhasGavetas])
-      expect(render(<Tela gavetas={[]} abreOEstudio />).container.textContent).toBe('')
+  test('gavetas com o mesmo nome ficam separadas e os blocos do núcleo não viram extensão', () => {
+    const grupos = blocosDoPerfil(['sz_cv_nota', 'sz_g2d_play_fx', 'sz_val_number', 'sz_js_repeat'])
+    const view = montar(
+      'inventor',
+      <MeusBlocos faixa="inventor" grupos={grupos} abreOEstudio={false} />,
+    )
+    expect(view.container.querySelectorAll('details')).toHaveLength(3)
+    expect(view.getAllByText('Som')).toHaveLength(2)
+    expect(view.getByText('Blocos do Estúdio')).toBeTruthy()
+    expect(view.getByText('4 blocos')).toBeTruthy()
+    expect(view.queryByRole('link')).toBeNull()
+  })
+  test('Faísca usa as figuras do editor sem contagem e sem controles nos blocos', () => {
+    const grupos = blocosDoPerfil(['sz_cv_andar', 'sz_cv_pular', 'sz_cv_ir_ate', 'sz_cv_cara'])
+    const view = montar('faisca', <MeusBlocos faixa="faisca" grupos={grupos} abreOEstudio />)
+    const figuras = [...view.container.querySelectorAll('.kz-gaveta img')].map((img) =>
+      img.getAttribute('src'),
+    )
+    expect(figuras).toEqual([
+      CENA_ICONS.pegadas,
+      CENA_ICONS.pular,
+      CENA_ICONS.alvo,
+      CENA_ICONS.feliz,
+    ])
+    expect(view.container.textContent).not.toContain('4 blocos')
+    expect(view.container.querySelector('.kz-gaveta :is(button,a)')).toBeNull()
+  })
+  test('cada bloco inicial tem nome e figura em todas as faixas', () => {
+    for (const faixa of AGE_BANDS) {
+      const ids = studioEssentialPackage(faixa)?.blocks ?? []
+      const grupos = blocosDoPerfil(ids)
+      const blocos = grupos.flatMap((g) => g.gavetas.flatMap((row) => row.blocos))
+      expect(blocos.length).toBeGreaterThan(0)
+      expect(blocos).toHaveLength(ids.length)
+      expect(blocos.filter((b) => !b.nome || !(b.figura || b.icone))).toEqual([])
+    }
+  })
+  test('o catálogo inteiro conserva os ids e as gavetas de cada extensão', () => {
+    const ids = SERVER_BLOCK_CATALOG.map((b) => b.type)
+    const grupos = blocosDoPerfil(ids)
+    expect(grupos).toEqual(blocosDoPerfil([...ids].reverse()))
+    expect(grupos.map((g) => g.id).sort()).toEqual(
+      [...new Set(SERVER_BLOCK_CATALOG.map((b) => b.extension ?? 'nucleo'))].sort(),
+    )
+    const todos = grupos.flatMap((g) => g.gavetas.flatMap((row) => row.blocos))
+    expect(todos.map((b) => b.type).sort()).toEqual(ids.sort())
+    expect(todos.filter((b) => !b.nome || b.nome === b.type || !(b.figura || b.icone))).toEqual([])
+    for (const grupo of grupos) {
+      for (const gaveta of grupo.gavetas) {
+        expect(new Set(gaveta.blocos.map((b) => b.nome)).size).toBe(gaveta.blocos.length)
+      }
+    }
+  })
+  test('sem blocos conhecidos não ocupa espaço', () => {
+    expect(
+      render(<MeusBlocos faixa="explorador" grupos={blocosDoPerfil(['antigo'])} abreOEstudio />)
+        .container.textContent,
+    ).toBe('')
   })
 })
 

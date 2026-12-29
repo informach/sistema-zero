@@ -38,8 +38,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     key: 'pensa',
     nome: 'Pensa',
     href: '/pensa',
-    descricao:
-      'Registre e organize suas ideias. Comece com uma ideia. Organize e retome quando precisar.',
+    descricao: 'Organize pistas, personagens e regras num plano de jogo.',
     cor: '#d97a00',
     tagFundo: '#FDEBD3',
     tagTinta: '#8A4B00',
@@ -52,7 +51,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     key: 'pinta',
     nome: 'Pinta',
     href: '/pinta',
-    descricao: 'Desenhe personagens e cenários. Consulte as ferramentas conforme precisar.',
+    descricao: 'Combine cores e formas para ilustrar uma rotina ou inventar um personagem.',
     cor: '#6b3fd1',
     tagFundo: '#ECE5FB',
     tagTinta: '#5A32B5',
@@ -65,7 +64,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     key: 'molda',
     nome: 'Molda',
     href: '/molda',
-    descricao: 'Modele em 3D. Comece pelas formas e vistas. Consulte medidas quando precisar.',
+    descricao: 'Monte uma casa com formas em 3D e gire o modelo para ver os outros lados.',
     cor: '#0e7c86',
     tagFundo: '#DDF0F1',
     tagTinta: '#0A5F67',
@@ -78,7 +77,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     key: 'estudio',
     nome: 'Estúdio',
     href: '/estudio',
-    descricao: 'Junte tudo e teste o jogo. Comece por uma regra e observe seu efeito.',
+    descricao: 'Encaixe blocos para fazer um personagem andar, pular e coletar estrelas.',
     cor: '#1b5cf3',
     tagFundo: '#E3EBFE',
     tagTinta: '#1545BD',
@@ -95,9 +94,20 @@ export const FERRAMENTA: Record<FerramentaDeCriar, Ferramenta> = Object.fromEntr
 
 /** Por que a ferramenta ainda não abre (a régua de `lib/tool-lock`, a mesma da página de cada uma). */
 export const MOTIVO_DO_CADEADO: Record<ToolLockReason, string> = {
-  plan: 'Criar à vontade faz parte do pacote da família.',
-  band: 'Não está liberado para a faixa Realizador agora.',
-  'no-blocks': 'Usa os blocos que você conquista nas trilhas.',
+  plan: 'O uso livre faz parte da assinatura.',
+  band: 'Esta ferramenta está indisponível para o seu perfil.',
+  'no-blocks': 'Você ainda precisa liberar blocos de programação para criar jogos.',
+}
+
+export const IDEIAS = ['projeto', 'rotina', 'vivi', 'helena', 'juntos', 'casa'] as const
+export type IdeiaDeCriar = (typeof IDEIAS)[number]
+export function ideiaValida(valor?: string | string[]) {
+  return IDEIAS.find((key) => key === valor) ?? null
+}
+
+export function hrefCriacao(key: Exclude<FerramentaDeCriar, 'pensa'>, id: string) {
+  const param = { pinta: 'desenho', molda: 'criacao', estudio: 'projeto' }[key]
+  return `${FERRAMENTA[key].href}?${param}=${encodeURIComponent(id)}`
 }
 
 /** Uma criação da pessoa (um plano, um desenho, um modelo, um jogo). */
@@ -107,7 +117,7 @@ export interface ItemCriado {
   nome: string
   /** Quando mudou pela última vez (ISO). */
   mudouEm: string
-  /** Onde abre: o jogo pelo `estudioProjetoHref`, o plano pelo `?plano=`, o resto na ferramenta. */
+  /** Onde abre: o jogo pelo `estudioProjetoHref`, o plano ou quadro, o desenho e o modelo pelo id. */
   href: string
 }
 
@@ -166,6 +176,9 @@ export interface CriarDados {
   acessoFalhou: boolean
   /** O Mural do curso avulso (Estúdio fechado pelo plano, curso com Mural comprado). */
   muralDoCurso: boolean
+  somenteLeitura?: boolean
+  cursos?: Partial<Record<'vivi' | 'helena', string>>
+  ideia?: IdeiaDeCriar | null
 }
 
 const contagem = (n: number, [singular, plural]: Ferramenta['unidade']) =>

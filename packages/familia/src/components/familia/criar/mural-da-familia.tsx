@@ -70,7 +70,13 @@ function CartaoDoJogo({ jogo }: { jogo: JogoDaFamilia }) {
  * O Mural da família em Criar (prancha Criar): os 4 jogos mais novos que os adultos e as crianças
  * da casa publicaram, com o selo Adulto/Criança (a criança na cor da faixa) e "Abrir o Mural".
  */
-export function MuralDaFamilia({ jogos }: { jogos: NonNullable<CriarDados['mural']> }) {
+export function MuralDaFamilia({
+  jogos,
+  comCriancas = true,
+}: {
+  comCriancas?: boolean
+  jogos: NonNullable<CriarDados['mural']>
+}) {
   return (
     <section aria-labelledby="mural-da-familia" className="flex flex-col gap-3.5">
       <div className="flex flex-wrap items-end justify-between gap-2.5">
@@ -79,7 +85,9 @@ export function MuralDaFamilia({ jogos }: { jogos: NonNullable<CriarDados['mural
             Mural da família
           </h2>
           <span className="text-[0.9rem] text-muted-foreground">
-            Os jogos que você e as crianças da casa publicaram. Só aparece o que foi autorizado.
+            {comCriancas
+              ? 'Joguem uma criação da família. Pergunte a quem criou qual foi a parte mais difícil de fazer.'
+              : 'Aqui ficam os jogos publicados pela família.'}
           </span>
         </div>
         <Link
@@ -110,8 +118,8 @@ export function MuralDaFamilia({ jogos }: { jogos: NonNullable<CriarDados['mural
         </ul>
       )}
       <p className="m-0 text-[0.85rem] text-muted-foreground">
-        O jogo de uma criança abre no Kids, na página pública dela. Rascunhos dos adultos continuam
-        privados.
+        {comCriancas ? 'Os jogos das crianças abrem no Kids em outra aba. ' : null}Seus rascunhos
+        continuam privados.
       </p>
     </section>
   )
