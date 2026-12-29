@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Antes de acreditar num gráfico, olhe onde o eixo começa e quem publicou, com que dados e para quê, como no post da passagem: o eixo em R$ 4,70 fez 20 centavos parecerem o triplo. Curtida mede alcance, não verdade.",
+              "rever": "Antes de acreditar num gráfico, olhe onde o eixo começa e quem publicou, com que dados e para quê, como no post da passagem: o eixo em R$ 4,70 fez 20 centavos parecerem o triplo. Curtidas não provam que é verdade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "escala",
-                  "historia": "No grupo da turma circula um post sem autor: a passagem de ônibus explodiu. Tem um gráfico com duas barras, R$ 4,80 antes e R$ 5,00 agora, e a segunda barra parece três vezes maior. O truque está no eixo, que começa em R$ 4,70. A altura que aparece é só o pedaço acima de 4,70: 10 centavos numa barra, 30 na outra. Quanto a passagem subiu de verdade? Diga em voz alta. 20 centavos, um aumento de pouco mais de 4%. O Zappy aponta o celular. “Mas o post tem 50 mil curtidas. Isso não prova nada?” Curtida mede alcance, não verdade. Quem fez o post, com que dados e para quê? A tarifa oficial está no site da prefeitura, com data. Se você refizesse o gráfico, onde começaria o eixo, e o que poria embaixo dele? Guarde essa ideia, porque daqui a pouco é você quem vai refazer o gráfico da horta.",
+                  "historia": "No grupo da turma circula um post sem autor: a passagem de ônibus explodiu. Tem um gráfico com duas barras, R$ 4,80 antes e R$ 5,00 agora, e a segunda barra parece três vezes maior. O truque está no eixo, que começa em R$ 4,70. A altura que aparece é só o pedaço acima de 4,70: 10 centavos numa barra, 30 na outra. Quanto a passagem subiu de verdade? Diga em voz alta. 20 centavos, um aumento de pouco mais de 4%. Olhe o post, Zappy. “Mas o post tem 50 mil curtidas. Isso não prova nada?” Curtidas não provam que é verdade. Quem fez o post, com que dados e para quê? A tarifa oficial está no site da prefeitura, com data. Se você refizesse o gráfico, onde começaria o eixo, e o que poria embaixo dele? Guarde essa ideia, porque daqui a pouco é você quem vai refazer o gráfico da horta.",
                   "titulo": "Uma barra parece o triplo",
                   "quadro": "Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.",
                   "grupos": [

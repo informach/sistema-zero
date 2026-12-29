@@ -467,7 +467,7 @@ test('R25 M2: prevê “Iguais”; diferença 0; 8 volta; 4; a situação', asyn
   const item = momento(25, 2)
   const game = await mount(item)
   await preve(game, item, 'Iguais')
-  await game.tap('Tirar a diferença')
+  await game.tap('Comparar barras')
   await game.digita(8)
   expect(game.fala()).toBe('8 é a soma dos dois.')
   await game.digita(4)

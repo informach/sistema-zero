@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/08-polinomios.roteiro.md). A
 
 ## Clipe video-8-ideia · A divisão que vira substituição
 
-Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-8-conferir · Prova ou contraexemplo: a curva que zera em dois pontos
 
-Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

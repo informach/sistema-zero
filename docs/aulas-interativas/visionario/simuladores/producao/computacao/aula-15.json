@@ -1,0 +1,418 @@
+{
+  "aula": 15,
+  "titulo": "Pulso Verde em funcionamento",
+  "manifesto": "cursos/computacao/aula-15.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Na viagem de estudos do terceiro ano, a turma leva uma bateria portátil de 10 mil miliampères-hora. A regra combinada é esta: só carrega quem está abaixo de 20%, cada carga gasta 2.500, e 2.500 ficam guardados para uma emergência. Às três da tarde, os celulares estão com 15%, 18%, 25% e 40%. [curious] A Debinha juntou tudo numa simulação: a regra decide quem carrega, cada carga desconta da bateria, e um gráfico mostra o saldo. [interested, animated voice] Quais celulares recebem carga? [short pause] [pleased, lively voice] Os de 15 e de 18%. A bateria fica com 5 mil, acima da reserva. [thoughtful] Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai regar a horta num dia quente.",
+      "cena": {
+        "clipe": "computacao-visionario-a15-p01",
+        "aula": 15,
+        "titulo": "Uma bateria para a viagem",
+        "duracaoEstimadaS": 64,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "onibus-da-viagem",
+        "objetos": [
+          "bateria-portatil",
+          "regra-da-carga",
+          "quatro-celulares",
+          "simulacao-da-bateria",
+          "saldo-da-bateria",
+          "terceiro-celular",
+          "dia-quente-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "Na viagem de estudos do terceiro ano,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "só carrega quem está abaixo de 20%,",
+            "plano": "detalhe",
+            "alvo": "regra-da-carga"
+          },
+          {
+            "ancora": "os celulares estão com 15%, 18%, 25% e 40%.",
+            "plano": "detalhe",
+            "alvo": "quatro-celulares"
+          },
+          {
+            "ancora": "A Debinha juntou tudo numa simulação:",
+            "plano": "detalhe",
+            "alvo": "simulacao-da-bateria"
+          },
+          {
+            "ancora": "Quais celulares recebem carga?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Os de 15 e de 18%.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Se um terceiro celular cair para 19%,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem de estudos do terceiro ano,",
+            "alvo": "bateria-portatil",
+            "mecanismo": "aparecer",
+            "detalhe": "Dentro de um ônibus de viagem: a Debinha com uma bateria portátil no colo, o Dedé no banco ao lado, com mochilas no bagageiro"
+          },
+          {
+            "ancora": "Na viagem de estudos do terceiro ano,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem de estudos do terceiro ano,",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na viagem de estudos do terceiro ano,",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "só carrega quem está abaixo de 20%,",
+            "alvo": "regra-da-carga",
+            "mecanismo": "aparecer",
+            "detalhe": "A cena vira esquema na bancada: no quadro da direita, a regra em três cartões com ícones, um limite de 20%, um raio de 2.500 e um cofre de 2.500 de reserva"
+          },
+          {
+            "ancora": "só carrega quem está abaixo de 20%,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "os celulares estão com 15%, 18%, 25% e 40%.",
+            "alvo": "quatro-celulares",
+            "mecanismo": "contar",
+            "detalhe": "À esquerda, quatro celulares em fila, cada um com a barra de bateria e o número aceso quando é dito"
+          },
+          {
+            "ancora": "os celulares estão com 15%, 18%, 25% e 40%.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A Debinha juntou tudo numa simulação:",
+            "alvo": "simulacao-da-bateria",
+            "mecanismo": "aparecer",
+            "detalhe": "No meio da bancada, a bateria portátil vira uma barra em escala fixa de 10 mil, com a faixa da reserva marcada embaixo e um gráfico de saldo vazio"
+          },
+          {
+            "ancora": "A Debinha juntou tudo numa simulação:",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quais celulares recebem carga?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quais celulares recebem carga?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os de 15 e de 18%.",
+            "alvo": "saldo-da-bateria",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Dois raios saem da bateria para os celulares de 15 e de 18%; a barra da bateria desce até 5 mil, acima da faixa da reserva, e o gráfico ganha dois degraus"
+          },
+          {
+            "ancora": "Os de 15 e de 18%.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Os de 15 e de 18%.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se um terceiro celular cair para 19%,",
+            "alvo": "terceiro-celular",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O celular de 25% vira 19% e fica parado; a barra da bateria continua em 5 mil, com um espaço vazio pulsando acima da reserva"
+          },
+          {
+            "ancora": "Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "dia-quente-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a horta num dia de sol forte, com três canteiros e o tanque com o nível escondido"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a bateria em 5 mil com o espaço vazio acima da reserva e, ao fundo, a horta no dia quente com o tanque escondido; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Antes da viagem, a dupla apresenta o plano da bateria à turma e à coordenação. [playful] Um número grande no painel resolve: a bateria dá conta. [engaging, energetic, conversational voice] A Debinha propôs testar antes duas condições: um dia comum e um dia de chuva, em que todo mundo usa mais o celular. E o painel ganhou o que faltava: a regra explicada, o gráfico dos dois dias, o aviso de que os números vêm de uma simulação e o crédito da calculadora que eles reaproveitaram de outra turma. [interested, animated voice] O plano passou no dia comum. Que situação falta testar? [short pause] [pleased, lively voice] Um dia de chuva. Cada condição precisa do próprio teste. [thoughtful] Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado? [short pause]\n\n[engaging, energetic, conversational voice] Para testar o painel, simulo uma falha do sensor. Uma leitura impossível pede um aviso próprio. Se eu a tratar como solo seco, posso acionar a bomba por engano.\n\n[engaging, energetic, conversational voice] Agora a regra do fluxograma vira uma peça para o conselho. Vou comparar a falha com a leitura zero, conferir o valor no limite e registrar o que corrigi. O painel deve explicar a decisão para quem não viu o código.\n\n[upbeat, encouraging voice] Agora é a sua vez: regue a horta no dia quente e, depois, crie o painel do Pulso Verde para o conselho.",
+      "cena": {
+        "clipe": "computacao-visionario-a15-p02",
+        "aula": 15,
+        "titulo": "Sua entrega ao conselho",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "painel-do-dede",
+          "dois-dias-de-teste",
+          "regra-explicada",
+          "grafico-dos-dois-dias",
+          "ressalva-de-simulacao",
+          "credito-da-calculadora",
+          "painel-do-pulso-verde",
+          "computador-vi-0-15-3",
+          "computador-vi-0-15-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Um número grande no painel resolve: a bateria dá conta.",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "A Debinha propôs testar antes duas condições:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a regra explicada, o gráfico dos dois dias,",
+            "plano": "detalhe",
+            "alvo": "regra-explicada"
+          },
+          {
+            "ancora": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+            "plano": "detalhe",
+            "alvo": "credito-da-calculadora"
+          },
+          {
+            "ancora": "O plano passou no dia comum. Que situação falta testar?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Um dia de chuva.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por que um painel feito para outras pessoas decidirem",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-15-3",
+            "ancora": "Para testar o painel, simulo uma falha do sensor",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-0-15-4",
+            "ancora": "Agora a regra do fluxograma vira uma peça para o conselho",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
+            "alvo": "painel-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: na tela grande, o painel do Dedé com um número enorme e um selo de \"dá conta\"; a Debinha olha de braços cruzados"
+          },
+          {
+            "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Antes da viagem, a dupla apresenta o plano da bateria",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Um número grande no painel resolve: a bateria dá conta.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Um número grande no painel resolve: a bateria dá conta.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "A Debinha propôs testar antes duas condições:",
+            "alvo": "dois-dias-de-teste",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "O painel se divide em dois lados com o mesmo estado inicial, um dia de sol e um dia de chuva, cada um com a barra da bateria cheia"
+          },
+          {
+            "ancora": "A Debinha propôs testar antes duas condições:",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a regra explicada, o gráfico dos dois dias,",
+            "alvo": "regra-explicada",
+            "mecanismo": "contar",
+            "detalhe": "No painel entram, um por um, a regra em três cartões, o gráfico dos dois dias e uma etiqueta de simulação"
+          },
+          {
+            "ancora": "a regra explicada, o gráfico dos dois dias,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+            "alvo": "credito-da-calculadora",
+            "mecanismo": "aparecer",
+            "detalhe": "No rodapé do painel, uma ficha de crédito pequena com o ícone de calculadora e \"outra turma\""
+          },
+          {
+            "ancora": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O plano passou no dia comum. Que situação falta testar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O plano passou no dia comum. Que situação falta testar?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um dia de chuva.",
+            "alvo": "grafico-dos-dois-dias",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O lado da chuva ganha uma ficha de teste própria, ainda vazia"
+          },
+          {
+            "ancora": "Um dia de chuva.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Um dia de chuva.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Um dia de chuva.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por que um painel feito para outras pessoas decidirem",
+            "alvo": "ressalva-de-simulacao",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O painel inteiro diante de uma plateia em silhueta, com a etiqueta de simulação e a ficha de crédito pulsando de leve; nenhuma resposta aparece"
+          },
+          {
+            "ancora": "Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-15-3",
+            "ancora": "Para testar o painel, simulo uma falha do sensor",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma no computador do Visionário. Mostrar Adicionar bloco, a entrada e o caminho com Um passo. Rodar e conferir a saída. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-0-15-4",
+            "ancora": "Agora a regra do fluxograma vira uma peça para o conselho",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Pulso Verde para o conselho. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "painel-do-pulso-verde",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, a horta no dia quente e um painel do Pulso Verde em branco, com o lugar da legenda vazio"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o painel diante da plateia com a etiqueta de simulação e o crédito e, ao fundo, o painel do Pulso Verde em branco; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

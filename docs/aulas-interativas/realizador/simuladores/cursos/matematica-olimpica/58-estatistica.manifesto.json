@@ -1,0 +1,479 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-58-estatistica",
+  "title": "Média, mediana e conclusões sustentadas pelos dados",
+  "blocks": [
+    {
+      "key": "video-58-ideia",
+      "plannedVideo": "Título: O prazo típico dos clientes\n\nFala integral e direção visual no roteiro 58-estatistica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-58-aplicar",
+      "plannedVideo": "Título: A média, a mediana e o cliente do cartão\n\nFala integral e direção visual no roteiro 58-estatistica.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm atendimento durou muito mais que os outros. Vou corrigir só esse registro e observar o efeito na média e no centro da lista ordenada.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA amplitude é a distância entre os extremos. O desvio padrão mede o espalhamento em torno da média. Primeiro altero só um valor. Depois afasto dois valores igualmente do centro. A média pode ficar parada."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Um atendimento muito demorado” e depois “Médias iguais, esperas diferentes” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a mediana é o valor do meio, com os dados em ordem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha as três barras em ordem, a menor à esquerda.",
+                "hints": [
+                  "A menor vai à esquerda e a maior à direita.",
+                  "Toque numa barra e depois no lugar dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 1,
+                  "medidas": [12, 3, 7],
+                  "lacunas": ["ordem", "mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "A mediana de 12, 3 e 7 é o 3, o do meio da lista como está?",
+                    "opcoes": ["É o 3", "Não é"]
+                  },
+                  "situacao": {
+                    "contexto": "Os 5 últimos boletos de água da casa: R$ 64, R$ 52, R$ 118, R$ 57 e R$ 61. Qual é o valor mediano?",
+                    "metodos": [
+                      "O do meio da lista, como veio: R$ 118",
+                      "Usar o valor da conta deste mês",
+                      "Pôr em ordem e pegar o do meio"
+                    ],
+                    "pergunta": "O que garante que a mediana é R$ 61?",
+                    "razoes": [
+                      "Em ordem, há 2 contas abaixo de 61 e 2 acima: 61 é a central.",
+                      "R$ 61 é a média das 5 contas.",
+                      "61 é o valor que mais se repete."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "outro": "Olhe as barras em ordem: qual fica entre o 3 e o 12?"
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Essa é uma ponta. A mediana fica no meio, com a fila em ordem."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 22,
+                          "fala": "22 é a soma das três. A mediana não é conta: é a do meio, em ordem."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "Ponha as três barras em ordem, a menor à esquerda.",
+                    "Em ordem! Complete o registro: 3, quanto, 12?",
+                    "A fila em ordem está completa. E qual é a mediana?"
+                  ],
+                  "maior": "Essa é maior que a do lado. Ela vai mais para a direita.",
+                  "menor": "Essa é menor que a do lado. Ela vai mais para a esquerda.",
+                  "explanation": "Isso! Em ordem, 3, 7, 12. A mediana é 7, a do meio, e não o 3 da lista como veio.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "R$ 118 está no meio só na ordem em que as contas chegaram. Antes, ponha em ordem.",
+                      "Faz sentido na planilha, mas não responde: a pergunta é a mediana destas 5 contas.",
+                      "É a mesma matemática da aula: em ordem, o do meio é R$ 61."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Em ordem, 3, 7, 12. A mediana é 7, a do meio, e não o 3 da lista como veio.",
+                      "A média é 352 ÷ 5 = 70,40: a conta de 118 puxa a média para cima.",
+                      "Nenhum valor se repete aqui; isso seria a moda. A mediana vem da ordem."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Um único atendimento demorou muito mais que os demais. Como avaliar se a média ou a mediana descreve melhor o dia?",
+              "percursoRealizador": "3-58"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um valor extremo puxa a média, e a mediana quase não se mexe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fila já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.",
+                "hints": ["Olhe a barra do meio. Para a média, some as três e reparta em 3."],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 2,
+                  "medidas": [5, 9, 13],
+                  "muda": {
+                    "barra": 2,
+                    "para": 40
+                  },
+                  "lacunas": ["mediana", "media"],
+                  "plano": ["Mudar uma medida", "A mediana", "A média"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "Se o 13 virar 40, o que muda mais: a mediana ou a média?",
+                    "opcoes": ["A mediana", "A média"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa rua, 5 aluguéis custam R$ 900, 980, 1050, 1120 e 4700 (uma casa grande). Que medida mostra o aluguel típico?",
+                    "metodos": [
+                      "A mediana: R$ 1050",
+                      "A média: R$ 1750",
+                      "Perguntar o aluguel a um vizinho"
+                    ],
+                    "pergunta": "Por que a mediana serve melhor aqui?",
+                    "razoes": [
+                      "A mediana é sempre maior que a média.",
+                      "A média dá número quebrado.",
+                      "Um valor extremo puxa a média, mas o do meio continua no meio: 1050."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "40 é a ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "A mediana não é uma conta: é a barra do meio, com a fila em ordem."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "O 13 virou 40. Olhe a barra do meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 54,
+                          "fala": "54 é a soma das três. A média é a parte de cada uma."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Essa era a média de antes. Agora a ponta é 40, não 13."
+                        }
+                      ],
+                      "outro": "Confira: some as três medidas de agora e reparta entre elas."
+                    }
+                  ],
+                  "falas": [
+                    "A fila já está em ordem. Toque em “O 13 virou 40” e veja a barra mudar.",
+                    "O 13 virou 40! A fila continua em ordem. Qual é a mediana agora?",
+                    "A mediana ficou 9. E a média? Use as três medidas de agora."
+                  ],
+                  "explanation": "A mediana ficou 9. A média foi de 9 para 18: dobrou por causa de um valor só.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: em ordem, o do meio é R$ 1050. O aluguel alto quase não mexe nela.",
+                      "8750 ÷ 5 = 1750: a casa grande puxa a média. Nenhum dos outros 4 aluguéis chega a isso.",
+                      "Faz sentido na vida, mas não responde: um só aluguel não resume os 5."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Aqui é menor: 1050 contra 1750. Sem a casa grande, as duas ficam perto.",
+                      "A média deu 1750, redondo. O problema é o valor extremo, não a conta.",
+                      "A mediana ficou 9. A média foi de 9 para 18: dobrou por causa de um valor só."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um atendimento muito demorado",
+              "rever": "Compare a média e a mediana antes e depois.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece com Censo e os tempos originais. Troque apenas 18 por 42. Mantenha Censo e escolha Frequência por intervalo.",
+                "hints": ["Compare a média e a mediana antes e depois."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-58-3",
+                  "band": "realizador",
+                  "title": "Um atendimento muito demorado",
+                  "goal": "Comece com Censo e os tempos originais. Troque apenas 18 por 42. Mantenha Censo e escolha Frequência por intervalo.",
+                  "help": "Compare a média e a mediana antes e depois.",
+                  "apps": ["Planilha"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a mediana permaneceu igual?",
+                      "choices": [
+                        "A soma dos tempos permaneceu igual",
+                        "Os valores centrais da lista ordenada foram preservados"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Planilha",
+                      "say": "Comece com Censo e os tempos originais. Use Registrar versão.",
+                      "tip": "Compare a média e a mediana antes e depois.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Planilha",
+                      "say": "Troque apenas 18 por 42. Mantenha Censo e escolha Frequência por intervalo. Registre a nova versão.",
+                      "tip": "Compare a média e a mediana antes e depois.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Planilha",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Compare a média e a mediana antes e depois.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Compare a média e a mediana antes e depois.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "dispersao",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-58-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Compare a média e a mediana antes e depois."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os valores centrais da lista ordenada foram preservados"],
+                      "hint": "Compare a média e a mediana antes e depois."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,0]"],
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,42,17],0,3,2,0]"],
+                    [
+                      "revisarLab",
+                      "V1 → V2 · Os valores centrais da lista ordenada foram preservados"
+                    ],
+                    ["campo:fim", "Os valores centrais da lista ordenada foram preservados"]
+                  ],
+                  "explanation": "Os valores centrais da lista ordenada foram preservados. Compare a média e a mediana antes e depois."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Médias iguais, esperas diferentes",
+              "rever": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste mudar só o último e volte a zero. Afaste os extremos de A por pelo menos três unidades e some dois a todos. Compare os turnos.",
+                "hints": [
+                  "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-58-4",
+                  "band": "realizador",
+                  "title": "Médias iguais, esperas diferentes",
+                  "goal": "Teste mudar só o último e volte a zero. Afaste os extremos de A por pelo menos três unidades e some dois a todos. Compare os turnos.",
+                  "help": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual turno ficou mais disperso?",
+                      "choices": [
+                        "Ambos mantiveram dispersão igual",
+                        "O de extremos mais afastados"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Teste mudar só o último e volte a zero. Afaste os extremos de A por pelo menos três unidades e some dois a todos. Compare os turnos. Salve a revisão.",
+                      "tip": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Qual turno ficou mais disperso?",
+                      "tip": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "dispersao"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-58-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O de extremos mais afastados"],
+                      "hint": "Deslocar todos os tempos igualmente muda o centro e preserva as distâncias."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[1,0,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[4,2,0],\"texto\":\"As médias coincidem, mas o turno A tem maior amplitude.\"}"
+                    ],
+                    ["campo:fim", "O de extremos mais afastados"]
+                  ],
+                  "explanation": "O de extremos mais afastados. Deslocar todos os tempos igualmente muda o centro e preserva as distâncias."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O prazo típico dos clientes",
+      "objective": "Pôr dados em ordem e achar a mediana, calcular a média, explicar por que um valor extremo puxa a média e quase não mexe na mediana e escolher a medida que responde à pergunta da situação.",
+      "intent": "explanation",
+      "blockKeys": ["video-58-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-58-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A média, a mediana e o cliente do cartão",
+      "objective": "Pôr dados em ordem e achar a mediana, calcular a média, explicar por que um valor extremo puxa a média e quase não mexe na mediana e escolher a medida que responde à pergunta da situação.",
+      "intent": "explanation",
+      "blockKeys": ["video-58-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-58-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr dados em ordem e achar a mediana, calcular a média, explicar por que um valor extremo puxa a média e quase não mexe na mediana e escolher a medida que responde à pergunta da situação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

@@ -1,0 +1,544 @@
+{
+  "aula": 25,
+  "titulo": "Transformar relações em equações",
+  "manifesto": "cursos/matematica-olimpica/25-equacoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos. O da obra tem dez a mais que o da reforma. [curious] Quantos sacos vão em cada pedido? [short pause] [engaging, energetic, conversational voice] Desenhe duas barras: a da obra é a da reforma mais um pedaço de dez sacos. [confident, clear, unhurried voice] Sem o pedaço da diferença, sobram duas partes iguais: quarenta e seis menos dez, trinta e seis, e a metade, dezoito, para a reforma. O pedaço volta para a obra: vinte e oito. Na notação: x é o maior e y, o menor; x mais y é S, a soma, e x menos y é D, a diferença. Tirar o pedaço deixa S menos D, duas vezes y. [thoughtful] Por que vale: as duas partes que sobram são iguais, cada uma S menos D, dividido por dois. Em sacos, só há resposta inteira com S e D os dois pares ou os dois ímpares, e D até S. Agora uma decisão do André: ele e um colega somaram vinte e duas horas extras no mês, e ele fez quatro a mais. [engaging, energetic, conversational voice] Três caminhos: tirar as quatro, repartir e devolver; metade para cada; ou perguntar quanto rende a hora. [curious] Qual caminho responde à pergunta, e por quê? [short pause] [pleased, lively voice] Tirar as quatro: dezoito, nove para o colega e treze para o André. Treze mais nove dá vinte e dois, e treze menos nove, quatro. A metade, onze para cada, perde a diferença; o rendimento é outra pergunta. [upbeat, encouraging voice] Identifique a conta se o André tivesse feito seis horas a mais. [short pause] Compare a soma com a diferença.",
+      "cena": {
+        "clipe": "video-25-ideia",
+        "aula": 25,
+        "titulo": "Dois pedidos, uma diferença",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "notas-de-pedido",
+          "barras-dos-pedidos",
+          "notacao-soma-diferenca",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Desenhe duas barras: a da obra é a da reforma mais um pedaço de dez sacos.",
+            "plano": "detalhe",
+            "alvo": "barras-dos-pedidos"
+          },
+          {
+            "ancora": "Identifique a conta se o André tivesse feito seis horas a mais.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com duas notas de pedido, “Obra” e “Reforma”, e o total “juntos: 46 sacos”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantos sacos vão em cada pedido?",
+            "alvo": "cena",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas notas paradas; um ponto de interrogação sobre cada uma."
+          },
+          {
+            "ancora": "Quantos sacos vão em cada pedido?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos sacos vão em cada pedido?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Desenhe duas barras: a da obra é a da reforma mais um pedaço de dez sacos.",
+            "alvo": "barras-dos-pedidos",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas barras horizontais: a de baixo, “reforma”; a de cima, igual a ela mais um pedaço laranja “10”; uma chave à direita, “46”."
+          },
+          {
+            "ancora": "Sem o pedaço da diferença, sobram duas partes iguais: quarenta e seis menos dez, trinta e seis, e a metade, dezoito, para a reforma.",
+            "alvo": "barras-dos-pedidos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O pedaço laranja sai da barra de cima; as duas barras iguais ganham “46 − 10 = 36” e “36 ÷ 2 = 18”; o pedaço volta: “18 + 10 = 28”."
+          },
+          {
+            "ancora": "Na notação: x é o maior e y, o menor; x mais y é S, a soma, e x menos y é D, a diferença.",
+            "alvo": "notacao-soma-diferenca",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das barras: x + y = S e x − y = D; sob x, “o maior”; sob y, “o menor”; sob S, “a soma”; sob D, “a diferença”; ao lado, S − D = 2y."
+          },
+          {
+            "ancora": "Por que vale: as duas partes que sobram são iguais, cada uma S menos D, dividido por dois.",
+            "alvo": "notacao-soma-diferenca",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: y = (S − D) ÷ 2 e x = y + D; embaixo, a condição: “S e D com a mesma paridade; D ≤ S”."
+          },
+          {
+            "ancora": "Agora uma decisão do André: ele e um colega somaram vinte e duas horas extras no mês, e ele fez quatro a mais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “22 h extras juntos; André fez 4 a mais. Quantas são dele?”"
+          },
+          {
+            "ancora": "Agora uma decisão do André: ele e um colega somaram vinte e duas horas extras no mês, e ele fez quatro a mais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão do André: ele e um colega somaram vinte e duas horas extras no mês, e ele fez quatro a mais.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: tirar as quatro, repartir e devolver; metade para cada; ou perguntar quanto rende a hora.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Tirar 4, repartir, devolver”, “Metade para cada”, “Quanto rende a hora?”."
+          },
+          {
+            "ancora": "Qual caminho responde à pergunta, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho responde à pergunta, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho responde à pergunta, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Tirar as quatro: dezoito, nove para o colega e treze para o André.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “13 + 9 = 22 e 13 − 9 = 4: as duas condições batem”; o cartão “Metade para cada” ganha “11 e 11: diferença 0”."
+          },
+          {
+            "ancora": "Tirar as quatro: dezoito, nove para o colega e treze para o André.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Tirar as quatro: dezoito, nove para o colega e treze para o André.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a conta se o André tivesse feito seis horas a mais.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a conta se o André tivesse feito seis horas a mais.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com as horas extras, os três caminhos e a razão “13 + 9 = 22 e 13 − 9 = 4”, parado, com as barras ao lado, enquanto quem assiste refaz a conta com seis horas a mais"
+      },
+      "bloco": "video-25-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara. O André, que veio buscá-la, entra na conta. [engaging, energetic, conversational voice] A Débora testa valores, como faz na planilha: quatrocentos e vinte para cada dá diferença zero; quatrocentos e sessenta e trezentos e oitenta dão oitenta; quinhentos e trezentos e quarenta dão cento e sessenta. Achou. O André escreve x mais y igual a oitocentos e quarenta, e x menos y igual a cento e sessenta. Somando as duas equações, o menor desaparece: duas vezes x dá mil, e x é quinhentos. [curious] Se a diferença passasse da soma, o que cada método mostraria? [short pause] [reassuring, encouraging voice] As tentativas nunca fechariam, e a Débora não saberia se faltou tentar. A conta do André daria o menor negativo: nenhuma nota tem valor negativo, então os dados estão errados. [pleased, lively voice] Testar valores é um bom começo e mostra cada caso. Somar as equações chega direto e avisa quando não existe resposta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tirar a diferença, repartir e achar o maior. [engaging, energetic, conversational voice] Juntos são trinta e um, e o maior tem o pedaço dezessete a mais. [curious] Antes de tirar o pedaço, aposte: com soma trinta e um e diferença dezessete, o maior passa da metade de trinta e um? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-25-ideia-1",
+        "aula": 25,
+        "titulo": "Testar valores ou somar as equações",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "notas-fiscais",
+          "tabela-de-tentativas",
+          "sistema-de-equacoes",
+          "cartao-do-plano",
+          "barras-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora testa valores, como faz na planilha: quatrocentos e vinte para cada dá diferença zero; quatrocentos e sessenta e trezentos e oitenta dão oitenta; quinhentos e trezentos e quarenta dão cento e sessenta.",
+            "plano": "comparacao",
+            "alvo": "tabela-de-tentativas"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Juntos são trinta e um, e o maior tem o pedaço dezessete a mais.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; ela diante dos dois monitores, com as duas notas na planilha: “juntas: R$ 840”, “diferença: R$ 160”. André de pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora testa valores, como faz na planilha: quatrocentos e vinte para cada dá diferença zero; quatrocentos e sessenta e trezentos e oitenta dão oitenta; quinhentos e trezentos e quarenta dão cento e sessenta.",
+            "alvo": "tabela-de-tentativas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela de tentativas da Débora, linha a linha: 420 e 420 → 0; 460 e 380 → 80; 500 e 340 → 160, com um visto."
+          },
+          {
+            "ancora": "O André escreve x mais y igual a oitocentos e quarenta, e x menos y igual a cento e sessenta.",
+            "alvo": "sistema-de-equacoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: x + y = 840 e x − y = 160; a soma das duas linhas, com o y riscado: 2x = 1000; embaixo, x = 500."
+          },
+          {
+            "ancora": "Se a diferença passasse da soma, o que cada método mostraria?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, “D > S?”."
+          },
+          {
+            "ancora": "Se a diferença passasse da soma, o que cada método mostraria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se a diferença passasse da soma, o que cada método mostraria?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se a diferença passasse da soma, o que cada método mostraria?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As tentativas nunca fechariam, e a Débora não saberia se faltou tentar.",
+            "alvo": "sistema-de-equacoes",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, a tabela cresce sem visto; na direita, “y < 0” com a etiqueta “dados impossíveis”."
+          },
+          {
+            "ancora": "Testar valores é um bom começo e mostra cada caso.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada caso”; embaixo da direita, “Chega direto e avisa quando não há resposta”."
+          },
+          {
+            "ancora": "Testar valores é um bom começo e mostra cada caso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Testar valores é um bom começo e mostra cada caso.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Testar valores é um bom começo e mostra cada caso.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Juntos são trinta e um, e o maior tem o pedaço dezessete a mais.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas barras, a do maior com o pedaço 17, e a chave “juntos: 31”."
+          },
+          {
+            "ancora": "Juntos são trinta e um, e o maior tem o pedaço dezessete a mais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: com soma trinta e um e diferença dezessete, o maior passa da metade de trinta e um?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O pedaço continua na barra; nada se mexe."
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: com soma trinta e um e diferença dezessete, o maior passa da metade de trinta e um?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas barras do jogo com o pedaço 17 na barra do maior e a chave “juntos: 31”, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-25-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora ajuda a coordenação do cursinho a dividir as salas. A lista diz que as duas turmas da noite têm, juntas, trinta e cinco alunos, e a de exatas tem quatro alunos a mais. [confident, clear, unhurried voice] Deu dezenove e meio: arredondo para vinte e fecho a lista das salas. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: x mais y é trinta e cinco, e x menos y é quatro. Dois: somando, duas vezes x é trinta e nove. Três: x é dezenove e meio; arredondo para vinte, e y fica quinze. Quatro: exatas com vinte alunos, humanas com quinze. [curious] Confira as duas condições com vinte e quinze e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro. A linha três arredondou um número de alunos, e alunos são inteiros: o arredondamento quebrou a segunda condição. [confident, clear, unhurried voice] Com soma ímpar e diferença par, não existe resposta inteira: a soma e a diferença precisam ser as duas pares ou as duas ímpares. A conta não errou; ela avisou que a lista tem um número trocado. [pleased, lively voice] A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas. [upbeat, encouraging voice] Identifique a condição sobre a soma e a diferença para haver uma resposta inteira. [short pause] Guarde o critério que usou.",
+      "cena": {
+        "clipe": "video-25-conferir",
+        "aula": 25,
+        "titulo": "Conferir a solução: as duas turmas do cursinho",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "lista-das-turmas",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora ajuda a coordenação do cursinho a dividir as salas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora ajuda a coordenação do cursinho a dividir as salas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; Débora com a lista na mão diante do quadro branco; André sentado numa carteira. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora ajuda a coordenação do cursinho a dividir as salas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora ajuda a coordenação do cursinho a dividir as salas.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora ajuda a coordenação do cursinho a dividir as salas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Deu dezenove e meio: arredondo para vinte e fecho a lista das salas.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Deu dezenove e meio: arredondo para vinte e fecho a lista das salas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Deu dezenove e meio: arredondo para vinte e fecho a lista das salas.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “x + y = 35 e x − y = 4.” 2. “2x = 39.” 3. “x = 19,5 ≈ 20; y = 15.” 4. “Exatas: 20; humanas: 15.”"
+          },
+          {
+            "ancora": "Confira as duas condições com vinte e quinze e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Confira as duas condições com vinte e quinze e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Confira as duas condições com vinte e quinze e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Confira as duas condições com vinte e quinze e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3: 20 + 15 = 35 com um visto e 20 − 15 = 5 com um X; a linha 3 ganha contorno e o rótulo “arredondou”."
+          },
+          {
+            "ancora": "Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com soma ímpar e diferença par, não existe resposta inteira: a soma e a diferença precisam ser as duas pares ou as duas ímpares.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: “35 ímpar, 4 par: sem solução inteira”; a condição “S e D com a mesma paridade” aparece em destaque."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 3 e escreve “Sem solução inteira: conferir a contagem das turmas.”; André confere da carteira."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha três reescrita e a condição “S e D com a mesma paridade” embaixo, parada, enquanto quem assiste diz a condição para haver resposta inteira"
+      },
+      "bloco": "video-25-conferir"
+    }
+  ]
+}

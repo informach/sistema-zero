@@ -1,12 +1,12 @@
 # Aula 11 · Ordem, repetição e restrições
 
-Representar cada distribuição de objetos iguais em três caixas como uma fila de objetos e dois separadores, contar as filas escolhendo as posições dos separadores, justificar a divisão por dois e dizer quando a contagem com ordem ou com objetos diferentes não serve. · Faça você: Ponha os 2 separadores na fila: toque num separador e depois numa posição. Previsão antes de começar: Com 1 objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora 3 objetos e 5 posições. Monte uma fila com os 2 separadores. · Plano do jogo: Pôr os separadores · Listar todas · Contar sem listar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Representar cada distribuição de objetos iguais em três caixas como uma fila de objetos e dois separadores, contar as filas escolhendo as posições dos separadores, justificar a divisão por dois e dizer quando a contagem com ordem ou com objetos diferentes não serve. · Faça você: Ponha os 2 separadores na fila: toque num separador e depois numa posição. Previsão antes de começar: Cada fila tem um objeto e dois separadores iguais para representar três caixas. Há mais filas distintas que caixas, menos ou o mesmo número? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora 3 objetos e 5 posições. Monte uma fila com os 2 separadores. · Plano do jogo: Pôr os separadores · Listar todas · Contar sem listar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/11-combinacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-11-ideia · Dois avisos iguais em seis ganchos
 
-Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `mural-do-gremio-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `mural-do-gremio-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, Debinha V
 
 ## Clipe video-11-ideia-1 · Sessões iguais, matérias com nome
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-11-conferir · Prova ou contraexemplo: cada amigo com pelo menos uma
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

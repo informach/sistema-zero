@@ -755,7 +755,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-19",
+                  "skillKey": "inventor-aula-14",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-05:q4:a",
                   "purpose": "assessment",
                   "domain": "common",
@@ -811,7 +811,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-19",
+                  "skillKey": "inventor-aula-14",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-05:q4:b",
                   "purpose": "assessment",
                   "domain": "common",
@@ -859,7 +859,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-19",
+                  "skillKey": "inventor-aula-14",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-05:q4:c",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1235,8 +1235,8 @@
             "inventor-aula-02",
             "inventor-aula-09",
             "inventor-aula-12",
+            "inventor-aula-14",
             "inventor-aula-18",
-            "inventor-aula-19",
             "inventor-aula-27"
           ],
           "prerequisiteKeys": [],

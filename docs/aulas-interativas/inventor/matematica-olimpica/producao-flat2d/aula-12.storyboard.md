@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-medidas.roteiro.md). As �
 
 ## Clipe video-12-ideia · Menos palco, mais fita
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `palco-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`
+Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `palco-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,18 +28,18 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-12-ideia-1 · Dividir ou completar
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.” | conjunto | Quarto do Dedé; o chão visto de cima em malha de placas, em forma de L, com o armário no canto; Dedé e Debinha olham a planta. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | piso | situar |
 | 2 | “O Dedé cortou o L em dois retângulos: um de nove por três, com vinte e sete placas, e outro de cinco por dois, com dez.” | comparacao | Na metade esquerda, o L do Dedé cortado em dois retângulos coloridos, com 27 e 10, e a soma 37 embaixo. | só a voz da Helena | piso | mostrar a estratégia 1 |
 | 3 | “A Debinha completou o retângulo: nove vezes cinco são quarenta e cinco.” | comparacao | Na metade direita, na mesma escala, o L da Debinha completado com o canto tracejado; 45 − 8 = 37 embaixo. | só a voz da Helena | L do Dedé | mostrar a estratégia 2 |
-| 4 | “Quando vale mais a pena cada estratégia?” | comparacao | As duas metades paradas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 4 | “Os dois chegaram ao mesmo número. Quando vale mais a pena cada estratégia?” | comparacao | As duas metades paradas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 5 | “Completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.” | comparacao | Embaixo do L do Dedé, o rótulo “Dividir em partes”; embaixo do L da Debinha, “Completar e tirar”; os dois 37 acendem juntos. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 7 | “O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.” | conjunto | Visual do jogo: o retângulo de sete linhas de oito, com o pedaço de três por três marcado no canto, sem nenhum número. | Helena `apontar-d` (atencao) | retângulo | apresentar o caso |
-| 8 | “Antes de contar, aposte: tirar esse pedaço diminui a área.” | conjunto | Nada é contado; o pedaço do canto pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual?” | conjunto | Nada é contado; o pedaço do canto pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o retângulo de sete linhas de oito do jogo, com o pedaço de três por três marcado no canto e o cartão do plano ao lado: a aposta fica com quem assiste.
 
@@ -47,7 +47,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-12-conferir · Olho no raciocínio: a borda que muda de lugar
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Ela tratou o contorno como se fosse área, tirando o pedaço.” | detalhe | A placa vista de frente; os dois trechos de 10 cm que saem ficam tracejados e os dois trechos de 10 cm do recorte acendem em outra cor, deslizando para o lugar deles. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Por isso a fita continua com cento e oitenta centímetros.” | detalhe | A borda inteira acende com 180 cm; o quadrado do canto, cinza, ganha o rótulo 100 cm². | só a voz da Helena | placa | conferir |
 | 6 | “A área conta o que fica por dentro, e o contorno mede a borda.” | medio | O balão da Debinha some; ela corta a fita no comprimento certo; Dedé faz sinal de positivo. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | placa | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que tirar o canto não encurtou a fita.” | medio | A cena parada na placa com os trechos de borda destacados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Como você explicaria à Debinha por que tirar o canto não encurtou a fita?” | medio | A cena parada na placa com os trechos de borda destacados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** a placa de cortiça com o canto recortado e os dois trechos de borda que saíram ao lado dos dois que entraram, enquanto quem assiste explica em voz alta.
 

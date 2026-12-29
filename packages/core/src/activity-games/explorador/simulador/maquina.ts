@@ -7,6 +7,7 @@ import {
   type VirtualFile,
 } from './contrato'
 import { treinos } from './digitacao'
+import { lerVersao, testarVersao } from './estudos'
 import { registrarTeste } from './experimentos'
 import { editarFluxo } from './fluxograma'
 import { ensaiarLab } from './laboratorios'
@@ -172,7 +173,17 @@ function acoesDe(c: SimConfig, s: Machine) {
   }
 
   const acoes: Record<string, Mexida> = {
-    investigar: (dado) => ensaiarLab(c.lab, v, dado),
+    rascunhoEstudo: (dado) => {
+      if (!c.estudo || !lerVersao(c.estudo, dado)) return FORA
+      v.rascunhoEstudo = dado
+      return ''
+    },
+    documentar: (dado) => {
+      const erro = testarVersao(c.estudo, v, dado)
+      if (!erro) delete v.rascunhoEstudo
+      return erro
+    },
+    investigar: (dado) => ensaiarLab(c.lab, v, dado, c.comparacaoOrientada),
     revisarLab: (dado) => {
       if (
         !(c.lab || c.flow || typeof c.workshop === 'string') ||
@@ -239,6 +250,8 @@ function acoesDe(c: SimConfig, s: Machine) {
       v.abertoDe = a.origin
       if (a.origin !== a.id) v[`reaberta:${a.id}`] = a.name
       v[`abriu:${a.origin}`] = 'sim'
+      if (a.folder === 'pc' && a.id !== a.origin && v.net === 'off')
+        v[`copiaLocal:${a.origin}`] = 'sim'
       const editor = a.kind === 'imagem' ? undefined : EDITOR[a.kind]
       // Cada programa lembra o seu: abrir a tabela não tira do Texto o que a criança estava lendo.
       if (editor) {

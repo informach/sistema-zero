@@ -6,7 +6,7 @@
       "clipe": "computacao-visionario-a01-p01",
       "aula": 1,
       "titulo": "Uma função, quatro metas",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "cenario": "quarto-da-debinha",
       "objetos": [
@@ -79,12 +79,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "A matéria volta para a revisão?",
+          "ancora": "O que acontece com Química nessa lista?",
           "plano": "detalhe",
           "alvo": "nota-igual-a-meta"
         },
         {
-          "ancora": "Não volta: abaixo de 60 não inclui o 60.",
+          "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
           "plano": "detalhe",
           "alvo": "nota-igual-a-meta"
         },
@@ -279,38 +279,38 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "A matéria volta para a revisão?",
+          "ancora": "O que acontece com Química nessa lista?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "A matéria volta para a revisão?",
+          "ancora": "O que acontece com Química nessa lista?",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não volta: abaixo de 60 não inclui o 60.",
+          "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
           "alvo": "nota-igual-a-meta",
           "mecanismo": "troca-de-estado",
           "detalhe": "O ícone de revisão de Química continua apagado; um contorno marca o 60 como fronteira, sem cor de alerta"
         },
         {
-          "ancora": "Não volta: abaixo de 60 não inclui o 60.",
+          "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não volta: abaixo de 60 não inclui o 60.",
+          "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não volta: abaixo de 60 não inclui o 60.",
+          "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
           "alvo": "debinha-visionario",
           "pose": "comemorar",
           "expressao": "satisfeita"
@@ -347,7 +347,7 @@
       "clipe": "computacao-visionario-a01-p02",
       "aula": 1,
       "titulo": "Do objetivo às etapas",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "quarto-da-debinha",
       "objetos": [
@@ -394,12 +394,12 @@
           "alvo": "faixa-de-0-a-100"
         },
         {
-          "ancora": "Uma nota de 650 existe numa prova de 0 a 100?",
+          "ancora": "Como barrar o 650?",
           "plano": "detalhe",
           "alvo": "faixa-de-0-a-100"
         },
         {
-          "ancora": "Não existe.",
+          "ancora": "Aceitando só notas de 0 a 100.",
           "plano": "detalhe",
           "alvo": "nota-digitada-errada"
         },
@@ -510,38 +510,38 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Uma nota de 650 existe numa prova de 0 a 100?",
+          "ancora": "Como barrar o 650?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Uma nota de 650 existe numa prova de 0 a 100?",
+          "ancora": "Como barrar o 650?",
           "alvo": "dede-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não existe.",
+          "ancora": "Aceitando só notas de 0 a 100.",
           "alvo": "nota-digitada-errada",
           "mecanismo": "troca-de-estado",
           "detalhe": "O 650 bate na régua e fica de fora, esmaecido e com textura de rascunho"
         },
         {
-          "ancora": "Não existe.",
+          "ancora": "Aceitando só notas de 0 a 100.",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não existe.",
+          "ancora": "Aceitando só notas de 0 a 100.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não existe.",
+          "ancora": "Aceitando só notas de 0 a 100.",
           "alvo": "dede-visionario",
           "pose": "comemorar",
           "expressao": "satisfeita"
@@ -624,7 +624,7 @@
           "alvo": "dez-consultas"
         },
         {
-          "ancora": "Dez, porque mil, dividido por dois dez vezes, chega a um.",
+          "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
           "plano": "detalhe",
           "alvo": "dez-consultas"
         },
@@ -736,19 +736,19 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Dez, porque mil, dividido por dois dez vezes, chega a um.",
+          "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
           "alvo": "dez-consultas",
           "mecanismo": "contar",
           "detalhe": "O 1000 vira 500, 250, 125 e segue caindo até 1, enquanto dez casinhas de consulta acendem uma a uma"
         },
         {
-          "ancora": "Dez, porque mil, dividido por dois dez vezes, chega a um.",
+          "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Dez, porque mil, dividido por dois dez vezes, chega a um.",
+          "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
           "alvo": "dede-visionario",
           "pose": "comemorar",
           "expressao": "satisfeita"
@@ -811,11 +811,11 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Esse teste compara só as versões?",
+          "ancora": "Além da versão, o que mudou entre os testes?",
           "plano": "comparacao"
         },
         {
-          "ancora": "Não: mudaram também o aparelho e a rede.",
+          "ancora": "O aparelho e a rede também mudaram.",
           "plano": "comparacao"
         },
         {
@@ -897,38 +897,38 @@
           "expressao": "neutra"
         },
         {
-          "ancora": "Esse teste compara só as versões?",
+          "ancora": "Além da versão, o que mudou entre os testes?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Esse teste compara só as versões?",
+          "ancora": "Além da versão, o que mudou entre os testes?",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não: mudaram também o aparelho e a rede.",
+          "ancora": "O aparelho e a rede também mudaram.",
           "alvo": "teste-desigual",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Um contorno passa pela versão, pelo aparelho e pela rede de cada lado: três diferenças marcadas"
         },
         {
-          "ancora": "Não: mudaram também o aparelho e a rede.",
+          "ancora": "O aparelho e a rede também mudaram.",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não: mudaram também o aparelho e a rede.",
+          "ancora": "O aparelho e a rede também mudaram.",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não: mudaram também o aparelho e a rede.",
+          "ancora": "O aparelho e a rede também mudaram.",
           "alvo": "debinha-visionario",
           "pose": "surpresa",
           "expressao": "descoberta"
@@ -1014,7 +1014,7 @@
       "clipe": "computacao-visionario-a03-p01",
       "aula": 3,
       "titulo": "Código ou etiqueta?",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "quadra-da-escola",
       "objetos": [
@@ -1232,7 +1232,7 @@
       "clipe": "computacao-visionario-a03-p02",
       "aula": 3,
       "titulo": "Tamanho certo, treino errado",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "quadra-da-escola",
       "objetos": [
@@ -1632,7 +1632,7 @@
       "clipe": "computacao-visionario-a04-p02",
       "aula": 4,
       "titulo": "O que o teste prova",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -2152,7 +2152,7 @@
           "alvo": "tres-leituras"
         },
         {
-          "ancora": "O Zappy aparece com uma dúvida.",
+          "ancora": "Que foi, Zappy?",
           "plano": "proximo",
           "alvo": "zappy"
         },
@@ -2275,19 +2275,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Zappy aparece com uma dúvida.",
+          "ancora": "Que foi, Zappy?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece no canto oposto à tabela, longe da arena"
         },
         {
-          "ancora": "O Zappy aparece com uma dúvida.",
+          "ancora": "Que foi, Zappy?",
           "alvo": "zappy",
           "pose": "pensando",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Zappy aparece com uma dúvida.",
+          "ancora": "Que foi, Zappy?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "neutra"
@@ -2336,7 +2336,7 @@
       "clipe": "computacao-visionario-a06-p01",
       "aula": 6,
       "titulo": "O caminho da consulta",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario"],
       "cenario": "ponto-de-onibus",
       "objetos": [
@@ -2789,7 +2789,7 @@
       "clipe": "computacao-visionario-a07-p01",
       "aula": 7,
       "titulo": "Só o que a finalidade pede",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "patio-da-escola",
       "objetos": [
@@ -2992,7 +2992,7 @@
       "clipe": "computacao-visionario-a07-p02",
       "aula": 7,
       "titulo": "Uma vaga que pede demais",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario", "zappy"],
       "cenario": "quarto-do-dede",
       "objetos": [
@@ -3025,7 +3025,7 @@
           "alvo": "chave-da-conta"
         },
         {
-          "ancora": "O Zappy fica na dúvida.",
+          "ancora": "E aí, Zappy?",
           "plano": "proximo",
           "alvo": "zappy"
         },
@@ -3122,19 +3122,19 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "O Zappy fica na dúvida.",
+          "ancora": "E aí, Zappy?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece no canto da cena, longe do celular, coçando a cabeça"
         },
         {
-          "ancora": "O Zappy fica na dúvida.",
+          "ancora": "E aí, Zappy?",
           "alvo": "zappy",
           "pose": "pensando",
           "expressao": "duvida"
         },
         {
-          "ancora": "O Zappy fica na dúvida.",
+          "ancora": "E aí, Zappy?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "neutra"
@@ -3645,16 +3645,16 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "A regra do link pega esse comentário?",
+          "ancora": "Por que esse comentário passa pelo filtro?",
           "plano": "comparacao"
         },
         {
-          "ancora": "Não pega: não tem link.",
+          "ancora": "Porque ele não tem link.",
           "plano": "detalhe",
           "alvo": "regra-do-link"
         },
         {
-          "ancora": "O Zappy cruza os braços.",
+          "ancora": "O que você acha, Zappy?",
           "plano": "proximo",
           "alvo": "zappy"
         },
@@ -3757,56 +3757,56 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "A regra do link pega esse comentário?",
+          "ancora": "Por que esse comentário passa pelo filtro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "A regra do link pega esse comentário?",
+          "ancora": "Por que esse comentário passa pelo filtro?",
           "alvo": "dede-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não pega: não tem link.",
+          "ancora": "Porque ele não tem link.",
           "alvo": "regra-do-link",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Um contorno percorre o balão e não encontra o ícone de link; o sinal da regra continua de passagem livre"
         },
         {
-          "ancora": "Não pega: não tem link.",
+          "ancora": "Porque ele não tem link.",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não pega: não tem link.",
+          "ancora": "Porque ele não tem link.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não pega: não tem link.",
+          "ancora": "Porque ele não tem link.",
           "alvo": "dede-visionario",
           "pose": "comemorar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Zappy cruza os braços.",
+          "ancora": "O que você acha, Zappy?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece no canto de cima, longe do balão e das duas saídas, de braços cruzados"
         },
         {
-          "ancora": "O Zappy cruza os braços.",
+          "ancora": "O que você acha, Zappy?",
           "alvo": "zappy",
           "pose": "pensando",
           "expressao": "duvida"
         },
         {
-          "ancora": "O Zappy cruza os braços.",
+          "ancora": "O que você acha, Zappy?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "neutra"
@@ -4108,7 +4108,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "O Zappy aponta o celular.",
+          "ancora": "Olhe o post, Zappy.",
           "plano": "proximo",
           "alvo": "zappy"
         },
@@ -4118,7 +4118,7 @@
           "alvo": "curtidas"
         },
         {
-          "ancora": "Curtida mede alcance, não verdade.",
+          "ancora": "Curtidas não provam que é verdade.",
           "plano": "comparacao"
         },
         {
@@ -4223,19 +4223,19 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "O Zappy aponta o celular.",
+          "ancora": "Olhe o post, Zappy.",
           "alvo": "zappy",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece no canto, longe do gráfico, apontando para o contador de curtidas do post"
         },
         {
-          "ancora": "O Zappy aponta o celular.",
+          "ancora": "Olhe o post, Zappy.",
           "alvo": "zappy",
           "pose": "pensando",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Zappy aponta o celular.",
+          "ancora": "Olhe o post, Zappy.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "neutra"
@@ -4247,19 +4247,19 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Curtida mede alcance, não verdade.",
+          "ancora": "Curtidas não provam que é verdade.",
           "alvo": "site-oficial",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Ao lado do post, a página genérica de uma prefeitura com a tabela de tarifas e a data de publicação; o Zappy fica parado, olhando"
         },
         {
-          "ancora": "Curtida mede alcance, não verdade.",
+          "ancora": "Curtidas não provam que é verdade.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Curtida mede alcance, não verdade.",
+          "ancora": "Curtidas não provam que é verdade.",
           "alvo": "zappy",
           "pose": "pensando",
           "expressao": "curiosa"
@@ -4859,7 +4859,7 @@
       "clipe": "computacao-visionario-a12-p01",
       "aula": 12,
       "titulo": "Revisão em dupla",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -5103,7 +5103,7 @@
       "clipe": "computacao-visionario-a12-p02",
       "aula": 12,
       "titulo": "Uma resposta que protege",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "sala-de-aula",
       "objetos": [
@@ -5293,7 +5293,7 @@
       "clipe": "computacao-visionario-a13-p01",
       "aula": 13,
       "titulo": "O que dá para remixar?",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario", "zappy"],
       "cenario": "quarto-do-dede",
       "objetos": [
@@ -5324,7 +5324,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "O Zappy dá de ombros.",
+          "ancora": "E você, Zappy?",
           "plano": "proximo",
           "alvo": "zappy"
         },
@@ -5411,19 +5411,19 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "O Zappy dá de ombros.",
+          "ancora": "E você, Zappy?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece no canto de cima, longe dos cartões, dando de ombros"
         },
         {
-          "ancora": "O Zappy dá de ombros.",
+          "ancora": "E você, Zappy?",
           "alvo": "zappy",
           "pose": "pensando",
           "expressao": "neutra"
         },
         {
-          "ancora": "O Zappy dá de ombros.",
+          "ancora": "E você, Zappy?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "neutra"
@@ -5559,7 +5559,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Sem som e sem legenda, quem assiste fica sabendo do número?",
+          "ancora": "Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?",
           "plano": "comparacao"
         },
         {
@@ -5642,14 +5642,14 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Sem som e sem legenda, quem assiste fica sabendo do número?",
+          "ancora": "Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Sem som e sem legenda, quem assiste fica sabendo do número?",
+          "ancora": "Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
@@ -5729,7 +5729,7 @@
       "clipe": "computacao-visionario-a14-p01",
       "aula": 14,
       "titulo": "Um plano que cabe no prazo",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -5769,12 +5769,12 @@
           "alvo": "teste-com-pessoas"
         },
         {
-          "ancora": "Com a capa animada, a conta fecha em 8 horas?",
+          "ancora": "Quantas horas com a capa animada?",
           "plano": "detalhe",
           "alvo": "conta-que-nao-fecha"
         },
         {
-          "ancora": "Não fecha: dá 10,",
+          "ancora": "Dez horas. São duas a mais",
           "plano": "detalhe",
           "alvo": "conta-que-nao-fecha"
         },
@@ -5865,38 +5865,38 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Com a capa animada, a conta fecha em 8 horas?",
+          "ancora": "Quantas horas com a capa animada?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Com a capa animada, a conta fecha em 8 horas?",
+          "ancora": "Quantas horas com a capa animada?",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não fecha: dá 10,",
+          "ancora": "Dez horas. São duas a mais",
           "alvo": "conta-que-nao-fecha",
           "mecanismo": "separar-e-juntar",
           "detalhe": "Os três blocos entram na régua e passam da marca de 8; o bloco do teste fica para fora, com textura riscada"
         },
         {
-          "ancora": "Não fecha: dá 10,",
+          "ancora": "Dez horas. São duas a mais",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não fecha: dá 10,",
+          "ancora": "Dez horas. São duas a mais",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não fecha: dá 10,",
+          "ancora": "Dez horas. São duas a mais",
           "alvo": "dede-visionario",
           "pose": "surpresa",
           "expressao": "duvida"
@@ -5963,7 +5963,7 @@
       "clipe": "computacao-visionario-a14-p02",
       "aula": 14,
       "titulo": "Dois lados, um dado",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "cenario": "sala-da-direcao",
       "objetos": [
@@ -5991,12 +5991,12 @@
           "alvo": "fila-de-dois-dias"
         },
         {
-          "ancora": "Dois dias de medição provam que a fila vai cair o ano todo?",
+          "ancora": "O que dá para concluir?",
           "plano": "detalhe",
           "alvo": "fila-de-dois-dias"
         },
         {
-          "ancora": "Não provam:",
+          "ancora": "A fila caiu nesses dois dias.",
           "plano": "detalhe",
           "alvo": "fila-de-dois-dias"
         },
@@ -6074,38 +6074,38 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Dois dias de medição provam que a fila vai cair o ano todo?",
+          "ancora": "O que dá para concluir?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Dois dias de medição provam que a fila vai cair o ano todo?",
+          "ancora": "O que dá para concluir?",
           "alvo": "debinha-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não provam:",
+          "ancora": "A fila caiu nesses dois dias.",
           "alvo": "fila-de-dois-dias",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Um contorno marca só os dois dias medidos no calendário do ano; o resto continua em branco"
         },
         {
-          "ancora": "Não provam:",
+          "ancora": "A fila caiu nesses dois dias.",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não provam:",
+          "ancora": "A fila caiu nesses dois dias.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não provam:",
+          "ancora": "A fila caiu nesses dois dias.",
           "alvo": "debinha-visionario",
           "pose": "comemorar",
           "expressao": "descoberta"
@@ -6190,7 +6190,7 @@
       "clipe": "computacao-visionario-a15-p01",
       "aula": 15,
       "titulo": "Uma bateria para a viagem",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "onibus-da-viagem",
       "objetos": [
@@ -6363,7 +6363,7 @@
       "clipe": "computacao-visionario-a15-p02",
       "aula": 15,
       "titulo": "Sua entrega ao conselho",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "cenario": "sala-de-projetos",
       "objetos": [
@@ -6400,11 +6400,11 @@
           "alvo": "credito-da-calculadora"
         },
         {
-          "ancora": "O plano passou no dia comum. Isso garante o dia de chuva?",
+          "ancora": "O plano passou no dia comum. Que situação falta testar?",
           "plano": "comparacao"
         },
         {
-          "ancora": "Não garante.",
+          "ancora": "Um dia de chuva.",
           "plano": "comparacao"
         },
         {
@@ -6491,38 +6491,38 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "O plano passou no dia comum. Isso garante o dia de chuva?",
+          "ancora": "O plano passou no dia comum. Que situação falta testar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "O plano passou no dia comum. Isso garante o dia de chuva?",
+          "ancora": "O plano passou no dia comum. Que situação falta testar?",
           "alvo": "dede-visionario",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não garante.",
+          "ancora": "Um dia de chuva.",
           "alvo": "grafico-dos-dois-dias",
           "mecanismo": "troca-de-estado",
           "detalhe": "O lado da chuva ganha uma ficha de teste própria, ainda vazia"
         },
         {
-          "ancora": "Não garante.",
+          "ancora": "Um dia de chuva.",
           "alvo": "helena",
           "pose": "joinha-baixo",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não garante.",
+          "ancora": "Um dia de chuva.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não garante.",
+          "ancora": "Um dia de chuva.",
           "alvo": "dede-visionario",
           "pose": "comemorar",
           "expressao": "descoberta"

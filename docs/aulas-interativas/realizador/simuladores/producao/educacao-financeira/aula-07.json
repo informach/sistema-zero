@@ -1,0 +1,267 @@
+{
+  "aula": 7,
+  "titulo": "Entender a economia",
+  "manifesto": "cursos/educacao-financeira/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] André viu a notícia no celular: o Copom subiu a Selic. No grupo do trabalho, um colega que está financiando um carro já reclamou. O que essa notícia diz? A Selic é a taxa básica de juros da economia, e quem define a meta dela é o Copom, um comitê do Banco Central, que sobe ou desce essa meta para tentar manter a inflação perto do alvo. A taxa básica influencia o custo do crédito novo e o rendimento de muitas aplicações, com atraso. Nas notícias aparecem ainda a taxa DI, ligada ao CDI, que é a referência dos empréstimos de um dia entre os bancos, e o IPCA, que acompanha os preços ao consumidor.\n\n[engaging, energetic, conversational voice] Num exemplo, a meta passa de dez para treze por cento ao ano. A Selic foi de dez para treze, subiu três por cento. Quase, Zappy. Três o quê? [short pause]\n\n[confident, clear, unhurried voice] A diferença entre duas taxas se mede em pontos percentuais: de dez para treze, são três pontos percentuais. Já a variação relativa compara essa diferença com a taxa de partida: três sobre dez, trinta por cento. As duas contas estão certas, mas respondem a perguntas diferentes, e a notícia precisa dizer qual está usando.\n\n[curious] Agora um boletim de exemplo: a meta Selic passa de oito para dez por cento ao ano. No mesmo ano, a taxa DI acumulada é de nove por cento, e o IPCA, de quatro. Compare a variação com o valor inicial: em termos relativos, a meta aumentou dois por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a07-p01",
+        "aula": 7,
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "andre",
+          "zappy"
+        ],
+        "cenario": "sala-noticia",
+        "objetos": [
+          "celular-noticia",
+          "mesa-copom",
+          "ponteiro-selic",
+          "cartao-di",
+          "cartao-ipca",
+          "escala-taxas",
+          "boletim-tres-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "André viu a notícia no celular",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "quem define a meta dela é o Copom",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "A Selic foi de dez para treze, subiu três por cento.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "são três pontos percentuais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "André viu a notícia no celular",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Pausa do trabalho: André com o celular da notícia, com selo de exemplo; um colega, figurante, reclama ao lado. Helena entra pela direita."
+          },
+          {
+            "ancora": "André viu a notícia no celular",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "quem define a meta dela é o Copom",
+            "alvo": "ponteiro-selic",
+            "mecanismo": "troca de estado",
+            "detalhe": "A mesa do Copom, desenhada e sem rostos, gira um ponteiro numa escala de taxas."
+          },
+          {
+            "ancora": "quem define a meta dela é o Copom",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nas notícias aparecem ainda a taxa DI",
+            "alvo": "cartao-ipca",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões entram, cada um com o seu ícone: taxa DI, com dois prédios de banco, e IPCA, com um carrinho de compras."
+          },
+          {
+            "ancora": "Nas notícias aparecem ainda a taxa DI",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "A Selic foi de dez para treze, subiu três por cento.",
+            "alvo": "escala-taxas",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy pousa na escala e marca um selo de 3% em cima da subida de 10 para 13."
+          },
+          {
+            "ancora": "A Selic foi de dez para treze, subiu três por cento.",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "A Selic foi de dez para treze, subiu três por cento.",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Três o quê?",
+            "alvo": "escala-taxas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A escala parada com o selo; o Zappy fica imóvel, longe dela. Pausa de 3 s."
+          },
+          {
+            "ancora": "Três o quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "são três pontos percentuais",
+            "alvo": "escala-taxas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Na escala, a distância de 10 a 13 vira uma régua de três pontos; ao lado, uma fração 3 sobre 10 vira 30%."
+          },
+          {
+            "ancora": "são três pontos percentuais",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora um boletim de exemplo",
+            "alvo": "boletim-tres-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para um boletim de três linhas: meta Selic de 8% para 10%, taxa DI 9% e IPCA 4%, sem ligações nem diferenças."
+          },
+          {
+            "ancora": "em termos relativos, a meta aumentou dois por cento?",
+            "alvo": "boletim-tres-linhas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O boletim parado, sem ligações. Pausa de 4 s."
+          },
+          {
+            "ancora": "em termos relativos, a meta aumentou dois por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O boletim de três linhas com a meta de 8% para 10%, a taxa DI e o IPCA, sem ligações nem diferenças calculadas.",
+        "titulo": "A taxa de referência e o Copom"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Uma reportagem sobre a cidade de André comemora: o valor da produção subiu trinta e dois por cento em um ano. O prefeito disse que a cidade produziu um terço a mais. Isso é verdade? [short pause]\n\n[confident, clear, unhurried voice] Não dá para saber só com esse número. O produto interno bruto, o PIB, soma o valor dos bens e serviços finais produzidos num lugar durante um período, em reais. Se os reais sobem, pode ser porque se produziu mais ou porque os preços subiram. Para separar as duas coisas, use fatores. O valor cresceu trinta e dois por cento: fator um vírgula trinta e dois. Os preços da produção subiram dez por cento: fator um vírgula um. Dividindo um vírgula trinta e dois por um vírgula um, sobra um vírgula dois: o volume real cresceu vinte por cento, e não trinta e dois. Para olhar por habitante, divida ainda pelo fator da população: o PIB por habitante é uma média. E média não conta tudo: a mesma média cabe numa cidade em que quase todos ganham parecido e numa em que poucos ficam com quase tudo.\n\n[engaging, energetic, conversational voice] Vou separar no jornal uma opinião e uma medição. Para verificar a mudança no preço da cesta, preciso de dois registros comparáveis. Na última etapa da prática, use o simulador para conferir sua previsão.\n\n[curious] Agora uma cidade cujo PIB nominal passa de quatrocentos para quatrocentos e sessenta e dois milhões de reais. O índice de preços da produção sobe dez por cento, e a população cresce cinco por cento. Pense no que mudou além dos preços: o volume produzido por habitante subiu, caiu ou ficou igual? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a07-p02",
+        "aula": 7,
+        "duracaoEstimadaS": 123,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "mapa-cidade",
+        "objetos": [
+          "manchete-cidade",
+          "regua-fatores",
+          "barra-preco-volume",
+          "grafico-distribuicao",
+          "painel-pib-caso",
+          "computador-rl-1-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Uma reportagem sobre a cidade de André comemora",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Isso é verdade?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Para separar as duas coisas, use fatores",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "o PIB por habitante é uma média",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-7-3",
+            "ancora": "Vou separar no jornal uma opinião e uma medição",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma cidade cujo PIB nominal passa de quatrocentos para quatrocentos e sessenta e dois milhões de reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Uma reportagem sobre a cidade de André comemora",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mapa desenhado da cidade com a manchete, com selo de exemplo: produção +32%. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Uma reportagem sobre a cidade de André comemora",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Isso é verdade?",
+            "alvo": "manchete-cidade",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A manchete parada sobre o mapa. Pausa de 3 s."
+          },
+          {
+            "ancora": "Isso é verdade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Para separar as duas coisas, use fatores",
+            "alvo": "regua-fatores",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Régua dos fatores: 1,32 se divide por 1,1 e sobra 1,2; a barra do valor se separa em uma parte de preço e uma parte de volume."
+          },
+          {
+            "ancora": "Para separar as duas coisas, use fatores",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o PIB por habitante é uma média",
+            "alvo": "grafico-distribuicao",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois gráficos de barras de renda com a mesma média: num, barras parecidas; no outro, poucas barras muito altas."
+          },
+          {
+            "ancora": "o PIB por habitante é uma média",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-rl-1-7-3",
+            "ancora": "Vou separar no jornal uma opinião e uma medição",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Jornal no computador do Realizador. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma cidade cujo PIB nominal passa de quatrocentos para quatrocentos e sessenta e dois milhões de reais",
+            "alvo": "painel-pib-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o painel do caso: 400 e 462 milhões, preços +10% e população +5%, com a régua dos fatores vazia."
+          },
+          {
+            "ancora": "o volume produzido por habitante subiu, caiu ou ficou igual?",
+            "alvo": "painel-pib-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O painel parado com a régua vazia e três marcas apagadas. Pausa de 4 s."
+          },
+          {
+            "ancora": "o volume produzido por habitante subiu, caiu ou ficou igual?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O painel com 400 e 462 milhões, preços e população, a régua dos fatores vazia e as três marcas apagadas.",
+        "titulo": "Produção não conta toda a história"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

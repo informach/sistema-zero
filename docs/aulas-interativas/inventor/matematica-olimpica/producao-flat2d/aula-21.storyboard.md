@@ -1,4 +1,4 @@
-# Aula 21 · Sinais, frações e operações com significado
+# Aula 21 · Como conferir a soma e a diferença?
 
 Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições. · Faça você: Juntos são 11; o maior tem o pedaço 1 a mais. Tire o pedaço: arraste, toque nele ou no botão. Aposta antes de começar: Soma 11, diferença 1: os dois números são quase iguais? Depois, outro caso: Agora somam 14 e a diferença é 4. Tire o pedaço e descubra o maior. · Plano do jogo: Tirar a diferença · Repartir · Achar o maior · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/21-inteiros-racionais.roteir
 
 ## Clipe video-21-ideia · Duas condições ao mesmo tempo
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-esporte`, Debinha Inventor `debinha-inventor-esporte`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-esporte`, Debinha Inventor `debinha-inventor-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 6 | “Lembra das barras da aula oito?” | detalhe | Duas barras na mesma escala: a de cima com um pedaço extra de 5 em outra cor; a de baixo igual à parte clara da de cima; uma chave de 19 abraça as duas. | só a voz da Helena | quadro | retomar a representação |
 | 7 | “Tire a diferença primeiro, e as duas barras ficam iguais: dezenove menos cinco, catorze, sete em cada.” | detalhe | O pedaço de 5 sai para o lado; as barras iguais somam 14 e se separam em 7 e 7; o pedaço volta para a barra de cima, que fica com 12. | só a voz da Helena | chave de 19 | nomear a ideia |
 | 8 | “E agora o teste passa nas duas: doze mais sete dá dezenove, e doze menos sete dá cinco.” | detalhe | Na área Teste: 12 + 7 = 19 e 12 − 7 = 5, os dois com visto verde. | só a voz da Helena | barras | conferir as duas condições |
-| 9 | “Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.” | conjunto | Volta ao quadro de investigação completo, parado, ao lado do placar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `pensar` | tudo | passar a vez |
+| 9 | “Pense por que dez e nove pareciam certos e onde eles falharam.” | conjunto | Volta ao quadro de investigação completo, parado, ao lado do placar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `pensar` | tudo | passar a vez |
 
 **Voz da Debinha:** “Metade de dezenove dá nove e meio; arredondo para dez e nove.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -28,13 +28,13 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-21-aplicar · Tabela de tentativas ou barras
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha e o Dedé gravaram juntos trinta minutos de vídeo para o canal da turma, e a parte da Debinha ficou com oito minutos a mais.” | conjunto | Quarto da Debinha; os dois diante do notebook com a linha do tempo de um editor de vídeo, uma faixa rosa e uma azul; no alto, “30 min”. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | notebook | situar |
 | 2 | “O Dedé fez uma tabela de tentativas: começou em quinze e quinze, com diferença zero, e foi passando um minuto de uma parte para a outra.” | comparacao | Na metade esquerda, a tabela do Dedé cresce linha a linha: 15 e 15 (0), 16 e 14 (2), 17 e 13 (4), 18 e 12 (6), 19 e 11 (8). | só a voz da Helena | notebook | mostrar a estratégia 1 |
-| 3 | “Repare na diferença: ela cresce de dois em dois.” | comparacao | A coluna das diferenças pulsa: 0, 2, 4, 6, 8. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 3 | “Repare na diferença: ela cresce de dois em dois. Por quê?” | comparacao | A coluna das diferenças pulsa: 0, 2, 4, 6, 8. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 4 | “Porque cada minuto que sai de uma parte entra na outra: uma perde um, a outra ganha um, e a distância entre elas muda em dois.” | comparacao | Uma seta leva 1 minuto da faixa azul para a rosa; o −1 e o +1 aparecem nas duas faixas. | só a voz da Helena | tabela | explicar a regularidade |
 | 5 | “A Debinha foi pelas barras: tirou os oito minutos a mais, sobraram vinte e dois, onze para cada um.” | comparacao | Na metade direita, na mesma altura, as barras da Debinha: o pedaço de 8 sai, 22 se separa em 11 e 11, e o pedaço volta para a barra rosa, que fica com 19. | só a voz da Helena | tabela do Dedé | mostrar a estratégia 2 |
 | 6 | “A tabela mostra o caminho até a resposta, e as barras chegam direto.” | comparacao | O 19 e o 11 acendem nas duas metades; embaixo, 19 + 11 = 30 e 19 − 11 = 8, com vistos verdes. | só a voz da Helena | as duas estratégias | comparar estratégias |

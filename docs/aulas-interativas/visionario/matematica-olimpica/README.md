@@ -43,7 +43,7 @@ Generalizar, demonstrar, escolher um método econômico e transferir para situa�
 - 26. [Área e volume nos sólidos usuais](aulas/26-espaco-volumes.roteiro.md)
 - 27. [Códigos e números escondidos](aulas/27-codigos.roteiro.md)
 - 28. [Média, mediana e conclusões sustentadas pelos dados](aulas/28-estatistica.roteiro.md)
-- 29. [Sinais, frações e operações com significado](aulas/29-inteiros-racionais.roteiro.md)
+- 29. [Dois números pela soma e pela diferença](aulas/29-inteiros-racionais.roteiro.md)
 - 30. [Conjuntos que se sobrepõem](aulas/30-conjuntos.roteiro.md)
 - 31. [Duas condições precisam valer ao mesmo tempo](aulas/31-sistemas.roteiro.md)
 - 32. [Seguir, desfazer e explicar um procedimento](aulas/32-algoritmos.roteiro.md)

@@ -41,7 +41,7 @@
                   "plano": ["Substituir", "Achar t", "Conferir no desenho"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "O t que leva P ao plano x + y + z = 42 fica:",
+                    "pergunta": "Na reta P = (t, 2t, 3t), qual é a faixa do valor de t que põe P no plano x + y + z = 42?",
                     "opcoes": ["Perto de 42", "Perto de 21", "Abaixo de 10"]
                   },
                   "fronteira": {

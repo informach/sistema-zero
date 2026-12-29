@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-16-probabilidade",
-  "title": "Contar chances sem supor igualdade indevida",
+  "title": "Sorteio sem devolver a peça",
   "blocks": [
     {
       "key": "video-16-ideia",
@@ -40,7 +40,7 @@
                   "plano": ["A 1ª retirada", "A 2ª retirada", "As duas"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Tirar duas A seguidas é mais ou menos provável que tirar uma A?",
+                    "pergunta": "Há 2 A e 5 B. Sem devolver, tirar duas A é mais ou menos provável que tirar uma?",
                     "opcoes": ["Mais", "Menos"]
                   },
                   "porque": {
@@ -133,7 +133,7 @@
                   "plano": ["Tirar uma A", "A 2ª retirada", "As duas"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "4 A e 4 B, metade de cada. A chance de duas A é 1/4?",
+                    "pergunta": "Com 4 A e 4 B, sem devolver, a chance de duas A seguidas é 1/4?",
                     "opcoes": ["É 1/4", "Menos que 1/4"]
                   },
                   "porque": {

@@ -1,0 +1,344 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-05-1-00",
+      "id": "aberta-05-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No jogo que a Debinha está programando,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ou patrulha, ou persegue.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-01",
+      "id": "aberta-05-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ou patrulha, ou persegue.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada situação é um estado.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-02",
+      "id": "aberta-05-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Cada situação é um estado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-03",
+      "id": "aberta-05-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se ele vê o jogador, passa a perseguir;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se perde o jogador de vista, volta a patrulhar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-04",
+      "id": "aberta-05-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se perde o jogador de vista, volta a patrulhar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando o jogador pulava, o guarda saía correndo atrás dele.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-05",
+      "id": "aberta-05-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quando o jogador pulava, o guarda saía correndo atrás dele.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Começando em patrulha",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-05-1-06",
+      "id": "aberta-05-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Começando em patrulha",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Em que estado o guarda termina?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-07",
+      "id": "aberta-05-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Em que estado o guarda termina?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Perseguindo: o pulo não tem seta.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-08",
+      "id": "aberta-05-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Perseguindo: o pulo não tem seta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Então que seta a mais fazia o pulo mudar o guarda?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-09",
+      "id": "aberta-05-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Então que seta a mais fazia o pulo mudar o guarda?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A seta do pulo levava da patrulha à perseguição.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-10",
+      "id": "aberta-05-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A seta do pulo levava da patrulha à perseguição.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem deve disparar",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-05-1-11",
+      "id": "aberta-05-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem deve disparar",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-1-12",
+      "id": "aberta-05-1-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-05-1-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Cada situação é um estado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Em que estado o guarda termina? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Então que seta a mais fazia o pulo mudar o guarda? Por que ela não deveria existir?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Estados e eventos",
+      "ilustracao": "aberta-05-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

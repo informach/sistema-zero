@@ -1,0 +1,353 @@
+{
+  "aula": 61,
+  "titulo": "Seguir, desfazer e explicar um procedimento",
+  "manifesto": "cursos/matematica-olimpica/61-algoritmos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a planilha da Débora calcula um serviço: horas vezes trinta e cinco reais, mais vinte e dois de taxa. Um cliente pagou duzentos e trinta e dois reais. Quantas horas? [confident, clear, unhurried voice] Um procedimento é uma lista de passos em ordem. Como função: f de x igual a trinta e cinco x mais vinte e dois, com x as horas e f de x o total. [curious] Para voltar do total às horas, qual passo você desfaz primeiro? [short pause] [pleased, lively voice] Desfaça do último passo para o primeiro, com a operação inversa de cada um, como tirar o sapato antes da meia. Duzentos e trinta e dois menos vinte e dois, duzentos e dez; duzentos e dez dividido por trinta e cinco, seis horas. [confident, clear, unhurried voice] Em geral, f inversa de y é igual a y menos vinte e dois, dividido por trinta e cinco. A volta existe porque nenhum passo multiplica por zero. [engaging, energetic, conversational voice] No quadro de decisão, o termômetro de cozinha da Débora marca Fahrenheit. Para virar Celsius, tira trinta e dois e multiplica por cinco nonos. Ela quer o contrário. Os caminhos: multiplicar por nove quintos e somar trinta e dois; somar trinta e dois e multiplicar por nove quintos; ou procurar uma tabela. [curious] Qual caminho desfaz a conta de verdade? [short pause] [pleased, lively voice] O primeiro: o último passo da ida é o primeiro da volta. O segundo usa as operações certas na ordem errada. [upbeat, encouraging voice] Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora. [short pause] Desfaça a última operação primeiro.",
+      "cena": {
+        "clipe": "video-61-ideia",
+        "aula": 61,
+        "titulo": "A planilha que calcula ao contrário",
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planilha-de-servicos",
+          "maquina-de-dois-passos",
+          "notacao-funcao",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a planilha da Débora calcula um serviço: horas vezes trinta e cinco reais, mais vinte e dois de taxa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Um procedimento é uma lista de passos em ordem.",
+            "plano": "detalhe",
+            "alvo": "notacao-funcao"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+            "plano": "conjunto",
+            "alvo": "maquina-de-dois-passos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a planilha da Débora calcula um serviço: horas vezes trinta e cinco reais, mais vinte e dois de taxa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora diante da planilha: “horas × 35 + 22”; na célula do total, 232. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a planilha da Débora calcula um serviço: horas vezes trinta e cinco reais, mais vinte e dois de taxa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a planilha da Débora calcula um serviço: horas vezes trinta e cinco reais, mais vinte e dois de taxa.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Um procedimento é uma lista de passos em ordem.",
+            "alvo": "notacao-funcao",
+            "mecanismo": "aparecer",
+            "detalhe": "A máquina de dois passos: caixa “× 35”, depois caixa “+ 22”; embaixo, f(x) = 35x + 22, com x = horas e f(x) = total."
+          },
+          {
+            "ancora": "Um procedimento é uma lista de passos em ordem.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Para voltar do total às horas, qual passo você desfaz primeiro?",
+            "alvo": "maquina-de-dois-passos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A máquina com a saída 232 e a entrada vazia."
+          },
+          {
+            "ancora": "Para voltar do total às horas, qual passo você desfaz primeiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Para voltar do total às horas, qual passo você desfaz primeiro?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Desfaça do último passo para o primeiro, com a operação inversa de cada um, como tirar o sapato antes da meia.",
+            "alvo": "maquina-de-dois-passos",
+            "mecanismo": "trajeto",
+            "detalhe": "Setas de volta embaixo da máquina: 232 − 22 = 210, depois 210 ÷ 35 = 6; o sapato e a meia em miniatura ao lado."
+          },
+          {
+            "ancora": "Em geral, f inversa de y é igual a y menos vinte e dois, dividido por trinta e cinco.",
+            "alvo": "notacao-funcao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: f⁻¹(y) = (y − 22) ÷ 35; ao lado, “nenhum passo × 0”."
+          },
+          {
+            "ancora": "No quadro de decisão, o termômetro de cozinha da Débora marca Fahrenheit.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “°F → °C: − 32, × 5/9. E de °C para °F?”. Caminhos: “× 9/5, depois + 32”, “+ 32, depois × 9/5”, “Procurar uma tabela”."
+          },
+          {
+            "ancora": "No quadro de decisão, o termômetro de cozinha da Débora marca Fahrenheit.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, o termômetro de cozinha da Débora marca Fahrenheit.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho desfaz a conta de verdade?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho desfaz a conta de verdade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho desfaz a conta de verdade?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: o último passo da ida é o primeiro da volta.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: “o último passo da ida é o primeiro da volta”; o segundo caminho riscado."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+            "alvo": "maquina-de-dois-passos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta à planilha com a máquina, a função e o quadro, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a máquina com as setas de ida e de volta, a função e a inversa e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que a volta começa pela taxa"
+      },
+      "bloco": "video-61-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, a nota do simulado é calculada assim: a nota da prova ganha três pontos de bônus e depois é multiplicada por quatro. O André ficou com cinquenta e seis e quer saber a nota da prova. [confident, clear, unhurried voice] Tiro os três do bônus primeiro e depois divido por quatro. [engaging, energetic, conversational voice] Cinquenta e seis menos três dá cinquenta e três, que dividido por quatro não dá inteiro. Então ele testou notas numa tabela: dez dá cinquenta e dois, doze dá sessenta, onze dá cinquenta e seis. [confident, clear, unhurried voice] A Débora desfez do fim: cinquenta e seis dividido por quatro, catorze; catorze menos três, onze. [curious] Os dois acharam onze. Qual caminho serve para qualquer nota, sem sorte? [short pause] [pleased, lively voice] A tabela roda o cálculo para a frente e acha a nota por tentativa. A volta da Débora acha direto, para qualquer total, porque o último passo, a multiplicação, é o primeiro a sair. E os dois se completam: depois de desfazer, rode o procedimento para a frente e confira a saída.\n\n[engaging, energetic, conversational voice] Um processo altera um número em duas etapas. Vou partir do resultado, desfazer a última transformação e conferir a resposta repetindo o processo original. Depois dos dois casos, monte a sua regra e teste as entradas no fluxograma.\n\n[upbeat, encouraging voice] Agora é a sua vez, com a máquina. O plano tem três passos: desfazer o último, desfazer o primeiro e conferir. [engaging, energetic, conversational voice] A máquina multiplica por quatro e depois soma treze. Saiu oitenta e um. [curious] Antes de desfazer, aposte: a entrada passa de vinte? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-61-aplicar",
+        "aula": 61,
+        "titulo": "Testar notas ou desfazer",
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "nota-do-simulado",
+          "tabela-de-tentativas",
+          "volta-da-debora",
+          "cartao-do-plano",
+          "maquina-do-jogo",
+          "computador-rl-2-61-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, a nota do simulado é calculada assim: a nota da prova ganha três pontos de bônus e depois é multiplicada por quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Tiro os três do bônus primeiro e depois divido por quatro.",
+            "plano": "detalhe",
+            "alvo": "andre"
+          },
+          {
+            "ancora": "Cinquenta e seis menos três dá cinquenta e três, que dividido por quatro não dá inteiro.",
+            "plano": "comparacao",
+            "alvo": "tabela-de-tentativas"
+          },
+          {
+            "alvo": "computador-rl-2-61-3",
+            "ancora": "Um processo altera um número em duas etapas",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez, com a máquina.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A máquina multiplica por quatro e depois soma treze.",
+            "plano": "conjunto",
+            "alvo": "maquina-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, a nota do simulado é calculada assim: a nota da prova ganha três pontos de bônus e depois é multiplicada por quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; no quadro, “(prova + 3) × 4”; André com o resultado 56 no celular; Débora na carteira ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, a nota do simulado é calculada assim: a nota da prova ganha três pontos de bônus e depois é multiplicada por quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, a nota do simulado é calculada assim: a nota da prova ganha três pontos de bônus e depois é multiplicada por quatro.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No cursinho, a nota do simulado é calculada assim: a nota da prova ganha três pontos de bônus e depois é multiplicada por quatro.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Tiro os três do bônus primeiro e depois divido por quatro.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Tiro os três do bônus primeiro e depois divido por quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Tiro os três do bônus primeiro e depois divido por quatro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cinquenta e seis menos três dá cinquenta e três, que dividido por quatro não dá inteiro.",
+            "alvo": "tabela-de-tentativas",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: 56 − 3 = 53 e 53 ÷ 4 riscado; embaixo, a tabela do André: 10 → 52, 12 → 60, 11 → 56 com um visto."
+          },
+          {
+            "ancora": "A Débora desfez do fim: cinquenta e seis dividido por quatro, catorze; catorze menos três, onze.",
+            "alvo": "volta-da-debora",
+            "mecanismo": "trajeto",
+            "detalhe": "Metade direita, o mesmo 56 de partida: as setas de volta, 56 ÷ 4 = 14 e 14 − 3 = 11."
+          },
+          {
+            "ancora": "Qual caminho serve para qualquer nota, sem sorte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho serve para qualquer nota, sem sorte?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho serve para qualquer nota, sem sorte?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A tabela roda o cálculo para a frente e acha a nota por tentativa.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, o rótulo “Confere”; embaixo das setas, “Acha direto”; a linha (11 + 3) × 4 = 56 liga as duas."
+          },
+          {
+            "alvo": "computador-rl-2-61-3",
+            "ancora": "Um processo altera um número em duas etapas",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma no computador do Realizador. Mostrar Adicionar bloco, a entrada e o caminho com Um passo. Rodar e conferir a saída. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a máquina.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 61; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desfazer o último”, “Desfazer o primeiro”, “Conferir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a máquina.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A máquina multiplica por quatro e depois soma treze.",
+            "alvo": "maquina-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as caixas “× 4” e “+ 13” em fila, a saída 81 e a entrada vazia."
+          },
+          {
+            "ancora": "A máquina multiplica por quatro e depois soma treze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de desfazer, aposte: a entrada passa de vinte?",
+            "alvo": "maquina-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma seta de volta aparece."
+          },
+          {
+            "ancora": "Antes de desfazer, aposte: a entrada passa de vinte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a máquina do jogo com as caixas “× 4” e “+ 13”, a saída 81 e a entrada vazia, com o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-61-aplicar"
+    }
+  ]
+}

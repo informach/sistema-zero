@@ -192,7 +192,7 @@ const CAMISETAS: Cor[] = ['#f7a8c4', 'papel', 'azul']
 
 export const aulas: AulaDoAluno[] = [
   {
-    titulo: 'Construções, vistas, planificações e volume',
+    titulo: 'O volume do prisma e da pirâmide',
     assunto: 'Volume',
     ideia:
       'O **volume** diz quanto espaço um sólido ocupa. Num bloco, conte os cubinhos de uma camada e multiplique pelo número de camadas: **área da base × altura**.',
@@ -309,7 +309,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'O espaço dentro da caixa'],
   },
   {
-    titulo: 'Contagem em etapas e por casos',
+    titulo: 'Combinações com um par proibido',
     assunto: 'Contagem',
     ideia:
       'Para contar pares, faça uma tabela: cada par tem **uma casa só**. Multiplique as linhas pelas colunas e depois tire as casas proibidas.',
@@ -588,7 +588,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Garantia de três numa caixa'],
   },
   {
-    titulo: 'Contar chances sem supor igualdade indevida',
+    titulo: 'Sorteio sem devolver a peça',
     assunto: 'Chance',
     ideia:
       'A **chance** é uma fração: em cima, os casos que servem; embaixo, todos os casos possíveis. Tirou e não devolveu? Os números mudam.',

@@ -1,0 +1,513 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-41-recorrencias",
+  "title": "Sequências definidas pelo próximo passo",
+  "blocks": [
+    {
+      "key": "video-41-ideia",
+      "plannedVideo": "Título: A regra do próximo termo\n\nFala integral e direção visual no roteiro 41-recorrencias.roteiro.md, Parte 1.\n\nNa primeira parte, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma máquina consome a cada hora uma fração do estoque que restou. Vou acompanhar o saldo em duas horas consecutivas. Sobre qual quantidade incide a próxima redução?"
+    },
+    {
+      "key": "video-41-ideia-1",
+      "plannedVideo": "Título: Termo a termo ou pelos dois do começo\n\nFala integral e direção visual no roteiro 41-recorrencias.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nTirar dez de cada vez mantém a diferença. Tirar dez por cento mantém o fator e muda a base. Compare as colunas antes de prolongar a sequência."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “O saldo a cada hora” e depois “Desconto ou diferença fixa?” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para calcular um termo, a regra precisa dos dois de trás.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "a₁ = 4 e a₂ = 7. Leve à máquina os dois termos que geram o próximo.",
+                "hints": ["A máquina recebe os dois termos que vêm logo antes do próximo."],
+                "config": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "momento": 1,
+                  "a1": 4,
+                  "a2": 7,
+                  "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Com a₁ = 4 e a₂ = 7, o a₅ vai passar de 30?",
+                    "opcoes": ["Passa de 30", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Um entregador ganha R$ 120 na semana 1, e o ganho sobe R$ 15 por semana. Quanto ganha na semana 7?",
+                    "metodos": [
+                      "Fazer 120 + 7 × 15 = R$ 225",
+                      "Somar 15 por semana: da 1 à 7, 6 passos",
+                      "Ver quanto um colega ganhou"
+                    ],
+                    "pergunta": "O que garante os R$ 210?",
+                    "razoes": [
+                      "Cada semana vem da anterior + 15, e da semana 1 à 7 há 6 passos.",
+                      "Todo ganho que cresce soma sempre o mesmo por semana.",
+                      "São R$ 15 somados 7 vezes, uma por semana."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "termos": [4, 7, 11, 18, 29],
+                  "registro": [
+                    {
+                      "certo": 11,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 47,
+                          "fala": "47 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 74,
+                          "fala": "74 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "14 = 7 + 7: somou o a₂ com ele mesmo. São dois termos."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da máquina e confira o resultado."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 22,
+                          "fala": "22 = 11 + 11: somou o a₃ com ele mesmo. São dois termos."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 = 11 + 4: pulou o a₂. A regra usa os dois vizinhos de trás."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da máquina e confira o resultado."
+                    },
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 = 18 + 18: somou o a₄ com ele mesmo. São dois termos."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 = 18 + 7: pulou o a₃. A regra usa os dois vizinhos de trás."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da máquina e confira o resultado."
+                    }
+                  ],
+                  "explanation": "Isso! a₃ = 11, a₄ = 18 e a₅ = 29.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Da semana 1 à 7 são 6 passos, não 7: R$ 225 conta uma semana a mais.",
+                      "É a mesma ideia da aula: cada semana vem da anterior + 15. São 6 passos: R$ 210.",
+                      "Faz sentido entre colegas, mas não responde: o valor vem da regra, semana a semana."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! a₃ = 11, a₄ = 18 e a₅ = 29.",
+                      "Nem todo: com porcentagem, cada semana soma mais que a anterior. Aqui a regra fixa é + 15.",
+                      "7 vezes dá R$ 225: a semana 1 já começa com R$ 120, sem passo antes dela."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Se cada termo é a soma dos dois anteriores, conhecer apenas o último permite prever o próximo? Dê dois exemplos.",
+              "percursoRealizador": "3-41"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: escreva cada termo pelos dois do começo e veja quantas vezes cada um entra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a₁ = 6 e a₂ = 7, sem as entradas da máquina. Digite a₃, a₄ e a₅.",
+                "hints": ["Cada termo novo soma os dois termos que vêm logo antes dele."],
+                "config": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "momento": 2,
+                  "a1": 6,
+                  "a2": 7,
+                  "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Agora a₁ = 6 em vez de 4, e a₂ continua 7. Quanto o a₅ muda?",
+                    "opcoes": ["Sobe 2", "Sobe 4", "Sobe 6"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa loja online, os clientes de cada mês são os do mês anterior mais os do retrasado. Mês 1: 40; mês 2: 60. E no mês 5?",
+                    "metodos": [
+                      "Seguir a regra: 100, 160, 260",
+                      "Somar 20 por mês: 60 + 3 × 20",
+                      "Perguntar ao setor de vendas"
+                    ],
+                    "pergunta": "O que garante os 260?",
+                    "razoes": [
+                      "Todo número que cresce aumenta sempre do mesmo tanto.",
+                      "Com os meses 1 e 2 dados, a regra decide cada mês seguinte, um por vez.",
+                      "Basta somar os 2 primeiros meses e multiplicar por 5."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "termos": [6, 7, 13, 20, 33],
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 = 7 + 7: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 = 7 − 6: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₃."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 26,
+                          "fala": "26 = 13 + 13: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
+                          "valor": 19,
+                          "fala": "19 = 13 + 6: pulou o a₂. Use os dois termos logo antes do a₄."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 = 13 − 7: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₄."
+                    },
+                    {
+                      "certo": 33,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "40 = 20 + 20: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
+                          "valor": 27,
+                          "fala": "27 = 20 + 7: pulou o a₃. Use os dois termos logo antes do a₅."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 = 20 − 13: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₅."
+                    }
+                  ],
+                  "explanation": "a₅ = 33: a sequência é 6, 7, 13, 20, 33.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: cada mês soma os 2 anteriores. São 260 clientes no mês 5.",
+                      "Isso trata como PA. A regra soma os 2 meses anteriores: o aumento cresce a cada mês.",
+                      "Faz sentido na loja, mas não responde: a resposta sai da regra, mês a mês."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não aqui: de 40 para 60 sobe 20; de 160 para 260 sobe 100.",
+                      "a₅ = 33: a sequência é 6, 7, 13, 20, 33.",
+                      "100 × 5 = 500, e o mês 5 tem 260: a regra soma mês a mês, não multiplica."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O saldo a cada hora",
+              "rever": "Compare o que sobra a cada hora com o saldo imediatamente anterior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha a variação de menos 20% e a base Atualizada. Avance até 3 horas.",
+                "hints": ["Compare o que sobra a cada hora com o saldo imediatamente anterior."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-41-3",
+                  "band": "realizador",
+                  "title": "O saldo a cada hora",
+                  "goal": "Mantenha a variação de menos 20% e a base Atualizada. Avance até 3 horas.",
+                  "help": "Compare o que sobra a cada hora com o saldo imediatamente anterior.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a perda em unidades diminui?",
+                      "choices": [
+                        "A taxa diminui a cada hora",
+                        "A mesma taxa incide sobre um saldo menor"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare o que sobra a cada hora com o saldo imediatamente anterior.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mantenha a variação de menos 20% e a base Atualizada. Avance até 3 horas. Salve a revisão.",
+                      "tip": "Compare o que sobra a cada hora com o saldo imediatamente anterior.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que a perda em unidades diminui?",
+                      "tip": "Compare o que sobra a cada hora com o saldo imediatamente anterior.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "fator"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-41-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare o que sobra a cada hora com o saldo imediatamente anterior."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A mesma taxa incide sobre um saldo menor"],
+                      "hint": "Compare o que sobra a cada hora com o saldo imediatamente anterior."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[-20,1,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[-20,3,0],\"texto\":\"\"}"],
+                    ["campo:fim", "A mesma taxa incide sobre um saldo menor"]
+                  ],
+                  "explanation": "A mesma taxa incide sobre um saldo menor. Compare o que sobra a cada hora com o saldo imediatamente anterior."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Desconto ou diferença fixa?",
+              "rever": "A cada redução, multiplique o último resultado por meio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique três reduções seguidas de 50% a partir de 80.",
+                "hints": ["A cada redução, multiplique o último resultado por meio."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-41-4",
+                  "band": "realizador",
+                  "title": "Desconto ou diferença fixa?",
+                  "goal": "Aplique três reduções seguidas de 50% a partir de 80.",
+                  "help": "A cada redução, multiplique o último resultado por meio.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Em que caso a redução fica menor a cada passo?",
+                      "choices": ["Na diferença constante", "No percentual sobre o saldo"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A cada redução, multiplique o último resultado por meio.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Aplique três reduções seguidas de 50% a partir de 80. Salve a revisão.",
+                      "tip": "A cada redução, multiplique o último resultado por meio.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Em que caso a redução fica menor a cada passo?",
+                      "tip": "A cada redução, multiplique o último resultado por meio.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "crescimento"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-41-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A cada redução, multiplique o último resultado por meio."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["No percentual sobre o saldo"],
+                      "hint": "A cada redução, multiplique o último resultado por meio."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[80,50,1],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[80,50,3],\"texto\":\"\"}"],
+                    ["campo:fim", "No percentual sobre o saldo"]
+                  ],
+                  "explanation": "No percentual sobre o saldo. A cada redução, multiplique o último resultado por meio."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-41-conferir",
+      "plannedVideo": "Título: Conferir a solução: os minutos de estudo\n\nFala integral e direção visual no roteiro 41-recorrencias.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A regra do próximo termo",
+      "objective": "Gerar os termos de uma sequência em que cada termo é a soma dos dois anteriores a partir das duas condições iniciais, contar os passos do primeiro ao enésimo termo (n − 1) e prever, escrevendo cada termo pelos dois iniciais, como uma mudança no começo muda um termo adiante.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Termo a termo ou pelos dois do começo",
+      "objective": "Gerar os termos de uma sequência em que cada termo é a soma dos dois anteriores a partir das duas condições iniciais, contar os passos do primeiro ao enésimo termo (n − 1) e prever, escrevendo cada termo pelos dois iniciais, como uma mudança no começo muda um termo adiante.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Gerar os termos de uma sequência em que cada termo é a soma dos dois anteriores a partir das duas condições iniciais, contar os passos do primeiro ao enésimo termo (n − 1) e prever, escrevendo cada termo pelos dois iniciais, como uma mudança no começo muda um termo adiante.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: os minutos de estudo",
+      "objective": "Gerar os termos de uma sequência em que cada termo é a soma dos dois anteriores a partir das duas condições iniciais, contar os passos do primeiro ao enésimo termo (n − 1) e prever, escrevendo cada termo pelos dois iniciais, como uma mudança no começo muda um termo adiante.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-41-ideia-2",
+    "video-41-ideia-3",
+    "video-41-ideia-4",
+    "video-41-ideia-5"
+  ]
+}

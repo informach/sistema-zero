@@ -1,0 +1,251 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-39-trocas-posicionais",
+  "title": "Somar e subtrair entendendo as trocas",
+  "blocks": [
+    {
+      "key": "video-39-ideia",
+      "plannedVideo": "Título: A troca muda a escrita, não o número\n\nFala integral e direção visual no roteiro 39-trocas-posicionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-39-aplicar",
+      "plannedVideo": "Título: Trocar em cadeia ou andar os dois juntos\n\nFala integral e direção visual no roteiro 39-trocas-posicionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a troca desce em cadeia, uma ordem por vez, até as unidades, e o valor nunca muda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule 7050 − 2386 no quadro, das unidades para a esquerda. Quando faltar, troque.",
+                "hints": [
+                  "Nas unidades, 0 − 6 não dá: troque uma dezena. Quando a ordem de cima está vazia, a troca vem de mais acima."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 1,
+                  "a": 7050,
+                  "b": 2386,
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Em 7050 − 2386, quantas trocas o quadro vai precisar?",
+                    "opcoes": ["1", "2", "3"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "a − b tem sempre tantos algarismos quanto a, o número de cima.",
+                    "casos": ["7050 − 6386", "7050 − 2386", "2386 − 7050"],
+                    "pergunta": "Para o resultado ter os 4 algarismos, o que precisa valer?",
+                    "condicoes": [
+                      "b ≤ a − 1000: o resultado é pelo menos 10³.",
+                      "a é maior que b.",
+                      "b tem 4 algarismos."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 4
+                    },
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 4
+                    },
+                    {
+                      "certo": 7050,
+                      "erros": [
+                        {
+                          "valor": 2278,
+                          "fala": "Para conferir, some: 4664 mais 2386."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 7050 − 2386 = 4664, e 4664 + 2386 volta a 7050.",
+                  "previsao": 2,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "7050 − 6386 = 664: só 3 algarismos. A afirmação cai!",
+                      "7050 − 2386 = 4664: 4 algarismos, como 7050. Este caso só confirma.",
+                      "Aqui o de cima é o menor: o quadro nem tira. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 7050 − 2386 = 4664, e 4664 + 2386 volta a 7050.",
+                      "7050 é maior que 6386, e o resultado tem 3 algarismos.",
+                      "6386 tem 4 algarismos, e 664 tem só 3."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Explique por que decompor uma unidade de milhar em dez centenas mantém o valor. Compare com subtrair por compensação."
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o resultado mais o que foi tirado tem de voltar ao número de cima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 5103 − 2648, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "hints": [
+                  "Nas unidades, 3 − 8 não dá, e as dezenas estão vazias: a troca começa nas centenas."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 2,
+                  "a": 5103,
+                  "b": 2648,
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "5103 − 2648 dá mais ou menos que 2500?",
+                    "opcoes": ["Mais que 2500", "Menos que 2500"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Numa troca entre ordens vizinhas, 1 da ordem de cima vale sempre 10 da de baixo.",
+                    "casos": [
+                      "1 milhar em centenas",
+                      "3 + 4, sem nenhuma troca",
+                      "1 hora em minutos"
+                    ],
+                    "pergunta": "Quando a troca é mesmo de 10?",
+                    "condicoes": [
+                      "Quando as ordens são vizinhas.",
+                      "Quando se troca só 1 da ordem de cima.",
+                      "Quando a escrita é posicional na base dez."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 2455,
+                      "erros": [
+                        {
+                          "valor": 3545,
+                          "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
+                        },
+                        {
+                          "valor": 2465,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 2555,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 3455,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        }
+                      ],
+                      "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
+                    },
+                    {
+                      "certo": 5103,
+                      "erros": [
+                        {
+                          "valor": 4093,
+                          "fala": "Faltou o vai-um: quando passa de 9, troque 10 por 1 da ordem de cima."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 5103 − 2648 = 2455, e 2455 + 2648 volta a 5103.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "1 milhar = 10 centenas: na base dez a troca é de 10. Este caso só confirma.",
+                      "3 + 4 = 7 não tem troca nenhuma: nem testa a afirmação.",
+                      "1 hora = 60 minutos: hora e minuto são vizinhos no relógio, e a troca é de 60. A afirmação cai!"
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Hora e minuto são vizinhos, e 1 hora vale 60 minutos.",
+                      "Trocar 1 hora só ainda dá 60 minutos, não 10.",
+                      "Isso! 5103 − 2648 = 2455, e 2455 + 2648 volta a 5103."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A troca muda a escrita, não o número",
+      "objective": "Subtrair números de quatro algarismos trocando uma unidade de uma ordem por dez da ordem de baixo, explicar a troca pela escrita posicional com potências de dez, inclusive quando a troca desce por um zero, e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-39-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-39-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Trocar em cadeia ou andar os dois juntos",
+      "objective": "Subtrair números de quatro algarismos trocando uma unidade de uma ordem por dez da ordem de baixo, explicar a troca pela escrita posicional com potências de dez, inclusive quando a troca desce por um zero, e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-39-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-39-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Subtrair números de quatro algarismos trocando uma unidade de uma ordem por dez da ordem de baixo, explicar a troca pela escrita posicional com potências de dez, inclusive quando a troca desce por um zero, e conferir somando.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

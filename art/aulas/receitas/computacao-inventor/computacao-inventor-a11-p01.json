@@ -1,0 +1,262 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-11-1-00",
+      "id": "aurora-11-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-01",
+      "id": "aurora-11-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "discordar de uma ideia faz parte do trabalho em equipe.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-02",
+      "id": "aurora-11-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé quer uma música rápida,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "discordar de uma ideia faz parte do trabalho em equipe.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-03",
+      "id": "aurora-11-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "discordar de uma ideia faz parte do trabalho em equipe.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma dizia: que ideia sem noção.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-04",
+      "id": "aurora-11-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma dizia: que ideia sem noção.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso, a segunda:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-05",
+      "id": "aurora-11-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "entendi você quer",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Isso, a segunda:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-06",
+      "id": "aurora-11-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso, a segunda:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-1-07",
+      "id": "aurora-11-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-11-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Isso, a segunda:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Aponte a resposta que deixa a conversa continuar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Duas músicas para o vídeo",
+      "ilustracao": "aurora-11-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-inventor",
+      "fala": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+      "tomada": "fala-c68eeeda1757be77f07d1939"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "aula": 54,
+  "titulo": "Somar e subtrair entendendo as trocas",
+  "manifesto": "cursos/matematica-olimpica/54-trocas-posicionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No estoque da loja em que o André trabalha havia sete mil e quatro metros de fio, e saíram dois mil oitocentos e trinta e seis. [confident, clear, unhurried voice] Se faz tempo que você não arma conta: cada algarismo vale pela posição. No quadro de ordens, M é milhar, C centena, D dezena e U unidade, e dez de uma ordem formam um da ordem de cima. [curious] Nas unidades, quatro menos seis não dá. De onde vem a troca, se dezenas e centenas estão vazias? [short pause] [confident, clear, unhurried voice] Do milhar: um milhar vira dez centenas, uma centena vira dez dezenas, e uma dezena vira dez unidades. A troca reorganiza o valor, sem criar nem perder nada. Ordem por ordem, sobram quatro mil cento e sessenta e oito metros, e somar de volta a saída dá sete mil e quatro. Vale porque a numeração é de base dez e o número de cima é o maior. [thoughtful] No quadro de decisão, o carro da empresa da Débora saiu com quarenta mil cento e vinte quilômetros no painel e voltou com quarenta e um mil e três. [engaging, energetic, conversational voice] Três caminhos: tirar o menor do maior em cada ordem; trocar e conferir somando; ou ver o trajeto no mapa. [curious] Qual caminho dá os quilômetros, e por quê? [short pause] [reassuring, encouraging voice] O segundo: dá oitocentos e oitenta e três, e a soma de volta dá o painel da chegada. Tirar o menor do maior troca zero menos dois por dois menos zero; o mapa mostra o caminho, não o painel. [upbeat, encouraging voice] Explique do seu jeito por que trocar um milhar por dez centenas não muda o número. [short pause] A troca preserva o valor.",
+      "cena": {
+        "clipe": "video-54-ideia",
+        "aula": 54,
+        "titulo": "O fio que saiu do estoque",
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "rolos-de-fio",
+          "quadro-de-ordens",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No estoque da loja em que o André trabalha havia sete mil e quatro metros de fio, e saíram dois mil oitocentos e trinta e seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não arma conta: cada algarismo vale pela posição.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-ordens"
+          },
+          {
+            "ancora": "No quadro de decisão, o carro da empresa da Débora saiu com quarenta mil cento e vinte quilômetros no painel e voltou com quarenta e um mil e três.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-ordens"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No estoque da loja em que o André trabalha havia sete mil e quatro metros de fio, e saíram dois mil oitocentos e trinta e seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; prateleira de rolos de fio e, no computador, “Estoque 7004 m · Saída 2836 m”. André no balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "No estoque da loja em que o André trabalha havia sete mil e quatro metros de fio, e saíram dois mil oitocentos e trinta e seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No estoque da loja em que o André trabalha havia sete mil e quatro metros de fio, e saíram dois mil oitocentos e trinta e seis.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não arma conta: cada algarismo vale pela posição.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de ordens M C D U, com “M: milhar”, “C: centena”, “D: dezena”, “U: unidade” no alto e as fichas de 7004: 7, 0, 0, 4."
+          },
+          {
+            "ancora": "Nas unidades, quatro menos seis não dá.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a coluna das unidades e as duas vazias pulsam."
+          },
+          {
+            "ancora": "Nas unidades, quatro menos seis não dá. De onde vem a troca, se dezenas e centenas estão vazias?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Nas unidades, quatro menos seis não dá.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Do milhar: um milhar vira dez centenas, uma centena vira dez dezenas, e uma dezena vira dez unidades.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "mover",
+            "detalhe": "As trocas em cadeia, uma de cada vez: M 7 → 6, C 0 → 10 → 9, D 0 → 10 → 9, U 4 → 14."
+          },
+          {
+            "ancora": "Ordem por ordem, sobram quatro mil cento e sessenta e oito metros, e somar de volta a saída dá sete mil e quatro.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 7004 − 2836 = 4168; depois 4168 + 2836 = 7004 com um visto; ao lado, “base dez” e “o de cima é maior”."
+          },
+          {
+            "ancora": "No quadro de decisão, o carro da empresa da Débora saiu com quarenta mil cento e vinte quilômetros no painel e voltou com quarenta e um mil e três.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Saída 40 120 km · Volta 41 003 km. Quanto rodou?”"
+          },
+          {
+            "ancora": "No quadro de decisão, o carro da empresa da Débora saiu com quarenta mil cento e vinte quilômetros no painel e voltou com quarenta e um mil e três.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, o carro da empresa da Débora saiu com quarenta mil cento e vinte quilômetros no painel e voltou com quarenta e um mil e três.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: tirar o menor do maior em cada ordem; trocar e conferir somando; ou ver o trajeto no mapa.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “O menor do maior em cada ordem”; “Trocar e conferir somando”; “Ver o trajeto no mapa”."
+          },
+          {
+            "ancora": "Qual caminho dá os quilômetros, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Razão, vazia, pulsa."
+          },
+          {
+            "ancora": "Qual caminho dá os quilômetros, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá os quilômetros, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O segundo: dá oitocentos e oitenta e três, e a soma de volta dá o painel da chegada.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “41 003 − 40 120 = 883; 883 + 40 120 = 41 003”; no primeiro cartão, “0 − 2 virou 2 − 0”; no terceiro, “outra pergunta”."
+          },
+          {
+            "ancora": "O segundo: dá oitocentos e oitenta e três, e a soma de volta dá o painel da chegada.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de ordens do fio e ao quadro de decisão, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de ordens com as trocas do fio e o quadro de decisão com o painel do carro, parados, enquanto quem assiste explica por que a troca não muda o número"
+      },
+      "bloco": "video-54-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André juntou sete mil e dois reais para a moto das entregas e pagou dois mil quinhentos e quarenta e nove de entrada. Quanto sobrou? [confident, clear, unhurried voice] Arredondo para dois mil quinhentos e cinquenta e depois devolvo o um. [engaging, energetic, conversational voice] É a compensação: sete mil e dois menos dois mil quinhentos e cinquenta dá quatro mil quatrocentos e cinquenta e dois; como tirou um a mais, devolve um, e fica quatro mil quatrocentos e cinquenta e três. A Débora armou a conta no quadro de ordens: nas unidades, dois menos nove não dá, e a troca desce do milhar até as unidades. Dá o mesmo, e ela confere somando o resultado com a entrada. [curious] E se a entrada fosse dois mil quinhentos e trinta e sete, a compensação ainda ajudaria? [short pause] [thoughtful] Ajuda menos: o número fica longe de um redondo, e a conta de cabeça cresce. A compensação é ótima perto de números redondos; a conta com trocas serve para quaisquer números, e a soma de volta confere as duas. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: trocar quando falta, tirar por ordem e conferir somando. [engaging, energetic, conversational voice] Oito mil e trinta menos quatro mil quinhentos e sessenta e dois. [curious] Antes de trocar, aposte: dá mais ou menos que quatro mil? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-54-aplicar",
+        "aula": 54,
+        "titulo": "Arredondar ou trocar",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "contrato-da-moto",
+          "conta-do-andre",
+          "quadro-de-ordens",
+          "cartao-do-plano",
+          "quadro-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "O André juntou sete mil e dois reais para a moto das entregas e pagou dois mil quinhentos e quarenta e nove de entrada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Arredondo para dois mil quinhentos e cinquenta e depois devolvo o um.",
+            "plano": "medio",
+            "alvo": "andre"
+          },
+          {
+            "ancora": "É a compensação: sete mil e dois menos dois mil quinhentos e cinquenta dá quatro mil quatrocentos e cinquenta e dois; como tirou um a mais, devolve um, e fica quatro mil quatrocentos e cinquenta e três.",
+            "plano": "comparacao",
+            "alvo": "conta-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Oito mil e trinta menos quatro mil quinhentos e sessenta e dois.",
+            "plano": "conjunto",
+            "alvo": "quadro-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André juntou sete mil e dois reais para a moto das entregas e pagou dois mil quinhentos e quarenta e nove de entrada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; na escrivaninha, o recibo “Entrada R$ 2.549” e o extrato “Saldo R$ 7.002”. André e Débora à escrivaninha. Helena à esquerda."
+          },
+          {
+            "ancora": "O André juntou sete mil e dois reais para a moto das entregas e pagou dois mil quinhentos e quarenta e nove de entrada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André juntou sete mil e dois reais para a moto das entregas e pagou dois mil quinhentos e quarenta e nove de entrada.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André juntou sete mil e dois reais para a moto das entregas e pagou dois mil quinhentos e quarenta e nove de entrada.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Arredondo para dois mil quinhentos e cinquenta e depois devolvo o um.",
+            "alvo": "andre",
+            "mecanismo": "aparecer",
+            "detalhe": "André aponta o recibo, escrevendo ao lado “2.550?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Arredondo para dois mil quinhentos e cinquenta e depois devolvo o um.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Arredondo para dois mil quinhentos e cinquenta e depois devolvo o um.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Arredondo para dois mil quinhentos e cinquenta e depois devolvo o um.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "É a compensação: sete mil e dois menos dois mil quinhentos e cinquenta dá quatro mil quatrocentos e cinquenta e dois; como tirou um a mais, devolve um, e fica quatro mil quatrocentos e cinquenta e três.",
+            "alvo": "conta-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda: 7002 − 2550 = 4452; depois 4452 + 1 = 4453."
+          },
+          {
+            "ancora": "A Débora armou a conta no quadro de ordens: nas unidades, dois menos nove não dá, e a troca desce do milhar até as unidades.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "mover",
+            "detalhe": "Na metade direita, na mesma altura: o quadro de ordens de 7002 com as trocas em cadeia e 7002 − 2549 = 4453; embaixo, 4453 + 2549 = 7002 com um visto."
+          },
+          {
+            "ancora": "E se a entrada fosse dois mil quinhentos e trinta e sete, a compensação ainda ajudaria?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a entrada muda para 2537, piscando."
+          },
+          {
+            "ancora": "E se a entrada fosse dois mil quinhentos e trinta e sete, a compensação ainda ajudaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a entrada fosse dois mil quinhentos e trinta e sete, a compensação ainda ajudaria?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a entrada fosse dois mil quinhentos e trinta e sete, a compensação ainda ajudaria?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ajuda menos: o número fica longe de um redondo, e a conta de cabeça cresce.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da do André, “perto de um redondo”; embaixo da da Débora, “quaisquer números”; entre as duas, “a soma de volta confere”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 54; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Oito mil e trinta menos quatro mil quinhentos e sessenta e dois.",
+            "alvo": "quadro-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o quadro de ordens com as fichas de 8030 e, embaixo, a conta armada 8030 − 4562."
+          },
+          {
+            "ancora": "Oito mil e trinta menos quatro mil quinhentos e sessenta e dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de trocar, aposte: dá mais ou menos que quatro mil?",
+            "alvo": "quadro-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma ficha sai do lugar."
+          },
+          {
+            "ancora": "Antes de trocar, aposte: dá mais ou menos que quatro mil?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o quadro de ordens do jogo com oito mil e trinta e a conta armada embaixo, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-54-aplicar"
+    }
+  ]
+}

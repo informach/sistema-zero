@@ -63,7 +63,7 @@ AULAS = {
         elenco=['helena', 'dede-inventor', 'debinha-inventor', 'zappy'], cenario='sala-clube',
         objetos=['paginas-fanzine', 'meme-ilustracao-balcao', 'etiquetas-reais', 'barra-caixa', 'cadeado-reserva', 'moeda-centavos', 'bloco-materiais', 'cartao-espiral', 'cartao-grampo', 'figurante-papeleiro', 'figurantes-clube', 'abertura-curso', 'desenho-prever', 'desenho-comparar', 'desenho-explicar'],
         linhas=[
-            L('Oi, eu sou a Helena', 'médio', 'Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho da mesada, o lanche, um carrinho de compras e a caixa do clube.', 'Helena `apresentar`', 'fundo', 'apresentar o curso', 'abertura-curso', 'aparecer', pose='apresentar'),
+            L('Oi, eu sou a Helena', 'médio', 'Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho, o lanche, um carrinho de compras e a caixa do clube.', 'Helena `apresentar`', 'fundo', 'apresentar o curso', 'abertura-curso', 'aparecer', pose='apresentar'),
             L('Eu dou o palpite, e você confere a conta!', 'médio', 'O Zappy entra voando e pousa na bancada, longe dos ícones, e fala.', 'Zappy fala; Helena sorri, de boca parada', 'ícones', 'apresentar o companheiro', 'zappy', 'mover', pose='repouso', zappy='falando'),
             L('Você vai prever antes de calcular', 'comparação', 'Três desenhos entram um por vez, cada um quando é falado: um balão com ponto de interrogação (prever), duas barras lado a lado (comparar) e uma seta que volta com um visto (explicar), sem nenhum caso da atividade.', 'Helena `contar-dedos`, um a três', 'Zappy', 'o que o estudante vai fazer', 'desenho-prever', 'aparecer', pose='contar-dedos'),
             L('Primeiro você assiste, e depois é você quem testa no Faça você', 'médio', 'Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade.', 'Helena `apontar-d` para o quadro', 'desenhos', 'como as aulas funcionam', 'desenho-comparar', 'separar e juntar', pose='apontar-d'),
@@ -82,7 +82,7 @@ AULAS = {
         termina='A barra de 120 com a reserva trancada, o bloco de 75 e o trecho livre pontilhado; os cartões da espiral e do grampo ficam fora, sem conta.'),
     K + 'a01-p02': dict(
         elenco=['helena', 'debinha-inventor'], cenario='quarto-debinha',
-        objetos=['celular', 'caixa-conta', 'seta-pix', 'notas', 'cantina', 'predio-banco', 'etiqueta-limite', 'calendario', 'cartao-agendado', 'extrato-cinco-linhas', 'figurante-avo'],
+        objetos=['primeiro-desafio-01', 'celular', 'caixa-conta', 'seta-pix', 'notas', 'cantina', 'predio-banco', 'etiqueta-limite', 'calendario', 'cartao-agendado', 'extrato-cinco-linhas', 'figurante-avo'],
         linhas=[
             L('Sabe quando o celular avisa que o Pix caiu', 'médio', 'Um celular desenhado vibra com uma notificação sem marca; notas com asinhas atravessam o quadro por um instante.', 'Helena `apresentar`, expressão `curiosa`', 'fundo', 'situação do dia a dia', 'celular', 'troca de estado', pose='apresentar'),
             L('Debinha tinha quarenta reais na conta digital', 'conjunto', 'Quarto de Debinha: ela no sofá com o celular; ao lado, uma caixa de conta com 40.', 'Helena sai do quadro; Debinha confere o celular', 'quarto', 'situar', 'caixa-conta', 'aparecer'),
@@ -97,8 +97,9 @@ AULAS = {
             L('um pagamento agendado para amanhã', 'comparação', 'Um cartão com um reloginho fica preso na folha de amanhã do calendário, fora da caixa.', 'sem gesto novo', 'caixa e etiqueta', 'o que ainda não aconteceu', 'cartao-agendado', 'aparecer'),
             L('Agora o extrato do clube', 'superior', 'Extrato desenhado com cinco linhas na ordem da fala, cada uma com o seu valor e nenhuma marcada; sem saldo final.', 'Helena sai do quadro', 'linhas', 'nova situação', 'extrato-cinco-linhas', 'aparecer', plano_alvo='extrato'),
             ESCUTA('o saldo de hoje passa de cem reais?', 'superior', 'Nenhuma linha marcada e o lugar do saldo vazio.', 4, 'passar a vez', 'extrato-cinco-linhas', atuacao='Helena volta, `escuta`', plano_alvo='extrato'),
+            L('Monte uma tiragem do fanzine sem tocar na reserva.', 'médio', 'Na bancada, mostrar o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-01', 'aparecer', pose='apresentar'),
         ],
-        termina='O extrato do clube com as cinco linhas e o lugar do saldo vazio; nenhuma linha marcada.'),
+        termina='O primeiro pedido da atividade com o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis, sem resposta marcada.'),
     }),
 2: dict(
     objetivo='Separar o que impede o objetivo do que só faz pressão e calcular o resultado do mês e o saldo final, sem contar o que foi só prometido.',
@@ -124,7 +125,7 @@ AULAS = {
         termina='O cabo emprestado, o anúncio ainda aceso e as três colunas; nenhuma compra decidida.'),
     K + 'a02-p02': dict(
         elenco=['helena', 'dede-inventor', 'zappy'], cenario='escrivaninha-dede',
-        objetos=['folha-colunas', 'cofrinho', 'notas', 'lanche', 'celular-recarga', 'bilhete-promessa', 'quadro-plano', 'folha-clube'],
+        objetos=['primeiro-desafio-02', 'folha-colunas', 'cofrinho', 'notas', 'lanche', 'celular-recarga', 'bilhete-promessa', 'quadro-plano', 'folha-clube'],
         linhas=[
             L('Dedé resolveu descobrir para onde vai a mesada', 'conjunto', 'Escrivaninha de Dedé: ele abre uma folha com duas colunas, a seta que entra e a seta que sai, e um cofrinho com 15. Helena entra pela esquerda.', 'Helena `apresentar`; Dedé com o lápis atrás da orelha', 'quarto', 'situar', 'folha-colunas', 'aparecer', pose='apresentar'),
             L('entraram cinquenta de mesada e vinte de um trabalho de fim de semana', 'superior', 'Cinquenta e vinte entram na coluna da seta que entra.', 'Helena sai do quadro', 'cofrinho', 'entradas', 'notas', 'mover', plano_alvo='folha'),
@@ -138,8 +139,9 @@ AULAS = {
             ESCUTA('e os vinte prometidos entram nessa conta?', 'superior', 'O bilhete tracejado parado fora da folha.', 3, 'participação: decidir', 'bilhete-promessa', plano_alvo='folha'),
             L('Agora o caixa do clube', 'superior', 'Folha nova do clube com abril no alto: saldo inicial 30 no canto e quatro cartões com valor fora das colunas, entre eles o patrocínio de maio.', 'Helena sai do quadro', 'folha de Dedé ao lado, pequena', 'nova situação', 'folha-clube', 'aparecer', plano_alvo='folha'),
             ESCUTA('com quanto o caixa termina o mês?', 'superior', 'Os quatro cartões fora das colunas e os lugares de resultado e saldo final vazios.', 4, 'passar a vez', 'folha-clube', atuacao='Helena volta, `escuta`', plano_alvo='folha'),
+            L('Primeiro, separe o que impede a gravação do que pode esperar.', 'médio', 'Na bancada, mostrar o cabo, o microfone e o relógio da promoção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-02', 'aparecer', pose='apresentar'),
         ],
-        termina='A folha de abril do clube com o saldo inicial, os quatro cartões fora das colunas e os lugares de resultado e saldo final vazios.'),
+        termina='O primeiro pedido da atividade com o cabo, o microfone e o relógio da promoção, sem resposta marcada.'),
     }),
 3: dict(
     objetivo='Comparar ofertas pela mesma quantidade e pelo total com entrega, e prever o prazo de uma meta quando um aporte muda.',
@@ -162,7 +164,7 @@ AULAS = {
         termina='As duas lojas com as grades de 60 preenchidas, o frete de A ao lado e os totais vazios.'),
     K + 'a03-p02': dict(
         elenco=['helena', 'dede-inventor'], cenario='linha-meta',
-        objetos=['fone', 'barra-meta', 'bloco-quinze', 'linha-semanas', 'bloco-cinco', 'presente-amigo', 'dois-ajustes', 'barra-meta-clube'],
+        objetos=['primeiro-desafio-03', 'fone', 'barra-meta', 'bloco-quinze', 'linha-semanas', 'bloco-cinco', 'presente-amigo', 'dois-ajustes', 'barra-meta-clube'],
         linhas=[
             L('Dedé quer um fone de ouvido de cento e cinco reais', 'conjunto', 'Dedé olha o fone numa vitrine desenhada, com a etiqueta 105; ao lado, uma barra de 105 com o trecho de 30 preenchido.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'vitrine', 'situar', 'barra-meta', 'barra em escala fixa', pose='apresentar'),
             L('de trinta até cento e cinco, setenta e cinco', 'comparação', 'O trecho vazio da barra ganha contorno e o número 75.', 'Helena `apontar-d`; câmera parada', 'trecho de 30', 'quanto falta', 'barra-meta', 'contorno progressivo', pose='apontar-d'),
@@ -175,8 +177,9 @@ AULAS = {
             L('esperar uma sexta semana ou reforçar dois aportes', 'comparação', 'Duas linhas de hipótese embaixo da barra: uma ganha a sexta semana, a outra ganha dois blocos de 5 nas semanas quatro e cinco.', 'Helena `contar-dedos` até dois', 'barra', 'comparar hipóteses', 'dois-ajustes', 'comparar lado a lado', pose='contar-dedos'),
             L('Agora a meta do clube', 'comparação', 'Uma barra nova de 210 com o trecho de 60 preenchido e a linha de cinco semanas; a terceira semana marcada com 10, as outras com 30, sem saldos.', 'Helena sai do quadro', 'linhas de Dedé, pequenas no canto', 'nova situação', 'barra-meta-clube', 'barra em escala fixa'),
             ESCUTA('No fim da quinta semana, a meta fecha?', 'comparação', 'A linha das semanas sem saldos e o fim da barra pontilhado.', 4, 'passar a vez', 'barra-meta-clube', atuacao='Helena volta, `escuta`'),
+            L('Compare os pedidos de adesivos com a entrega.', 'médio', 'Na bancada, mostrar os dois pacotes e os espaços dos três totais. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-03', 'aparecer', pose='apresentar'),
         ],
-        termina='A barra de 210 com os 60 iniciais e a linha de cinco semanas sem saldos; o fim da barra pontilhado.'),
+        termina='O primeiro pedido da atividade com os dois pacotes e os espaços dos três totais, sem resposta marcada.'),
     }),
 4: dict(
     objetivo='Representar uma parte como fração, reais, decimal e porcentagem e calcular aumento e desconto seguidos, cada um sobre a sua base.',
@@ -200,7 +203,7 @@ AULAS = {
         termina='As duas faixas de 240 lado a lado: três oitavos com 90 marcado e os terços sem número.'),
     K + 'a04-p02': dict(
         elenco=['helena', 'debinha-inventor', 'zappy'], cenario='vitrine-etiquetas',
-        objetos=['fone', 'etiqueta-cem', 'seta-aumento', 'etiqueta-cento-dez', 'seta-desconto', 'barra-segmentos', 'etiqueta-noventa-nove', 'cartao-base', 'mesa', 'etiquetas-vazias'],
+        objetos=['primeiro-desafio-04', 'fone', 'etiqueta-cem', 'seta-aumento', 'etiqueta-cento-dez', 'seta-desconto', 'barra-segmentos', 'etiqueta-noventa-nove', 'cartao-base', 'mesa', 'etiquetas-vazias'],
         linhas=[
             L('Um fone custava cem reais e subiu dez por cento', 'comparação', 'Vitrine com o fone e a etiqueta 100; uma seta para cima com 10% leva a uma etiqueta 110.', 'Helena `apresentar`; Debinha observa a vitrine', 'vitrine', 'situar', 'etiqueta-cento-dez', 'trajeto', pose='apresentar'),
             L('a loja anunciou dez por cento de desconto', 'comparação', 'Uma seta para baixo com 10% sai da etiqueta 110 e termina num lugar vazio.', 'Helena `pensar`', 'etiquetas', 'nova informação', 'seta-desconto', 'aparecer', pose='pensar'),
@@ -211,8 +214,9 @@ AULAS = {
             L('por cento de quê?', 'médio', 'Helena em plano médio; o cartão base fica no canto.', 'Helena `pensar`, expressão `curiosa`', 'etiquetas', 'pergunta-chave', 'cartao-base', 'aparecer', pose='pensar'),
             L('Agora uma mesa de duzentos reais', 'comparação', 'Uma mesa com a etiqueta 200, uma seta para cima com 20% e outra para baixo com 20%, cada uma levando a uma etiqueta vazia.', 'Helena sai do quadro', 'fone pequeno no canto', 'nova situação', 'etiquetas-vazias', 'aparecer'),
             ESCUTA('fica acima ou fica abaixo?', 'comparação', 'As duas etiquetas vazias e uma linha tracejada na altura do 200.', 4, 'passar a vez', 'etiquetas-vazias', atuacao='Helena volta, `escuta`'),
+            L('Comece pela verba do som.', 'médio', 'Na bancada, mostrar oito partes iguais da verba e os cartões de valor. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-04', 'aparecer', pose='apresentar'),
         ],
-        termina='A mesa de 200 com as setas de 20% para cima e para baixo e as duas etiquetas vazias; a linha do 200 tracejada.'),
+        termina='O primeiro pedido da atividade com oito partes iguais da verba e os cartões de valor, sem resposta marcada.'),
     }),
 5: dict(
     objetivo='Distinguir capital, juros e montante e comparar juros simples e compostos pela base de cada período.',
@@ -235,7 +239,7 @@ AULAS = {
         termina='A barra azul de 300, a linha dos três meses com os lugares dos juros vazios e a marca tracejada em 20.'),
     K + 'a05-p02': dict(
         elenco=['helena'], cenario='quadro-caminhos',
-        objetos=['meme-bola-neve', 'quadro-caminhos', 'seta-base', 'cartao-juros-sobre-juros', 'divida-parada', 'quadro-caminhos-vazio'],
+        objetos=['primeiro-desafio-05', 'meme-bola-neve', 'quadro-caminhos', 'seta-base', 'cartao-juros-sobre-juros', 'divida-parada', 'quadro-caminhos-vazio'],
         linhas=[
             L('Sabe a bola de neve que desce o morro', 'médio', 'Meme vetorial de 2 a 3 s: uma bola de neve rola morro abaixo e cresce, levando a neve que já tinha grudado.', 'Helena `apresentar`, expressão `curiosa`', 'fundo', 'analogia', 'meme-bola-neve', 'troca de estado', pose='apresentar'),
             L('Imagine quinhentos reais a dez por cento por período', 'comparação', 'Quadro de duas linhas, simples em cima e compostos embaixo, com as colunas começo, primeiro e segundo período; 500 no começo das duas.', 'Helena sai do quadro', 'quadro', 'situar', 'quadro-caminhos', 'aparecer'),
@@ -247,8 +251,9 @@ AULAS = {
             L('numa dívida que fica parada', 'médio', 'Um envelope de conta esquecido na gaveta cresce um pouco, como a bola de neve.', 'Helena `pensar`, expressão `atencao`', 'quadro', 'o outro lado', 'divida-parada', 'troca de estado'),
             L('Agora dois caminhos começam com duzentos reais', 'comparação', 'Um quadro novo de duas linhas com 200 no começo e as colunas do primeiro e do segundo período vazias.', 'Helena sai do quadro', 'quadro de 500 pequeno no canto', 'nova situação', 'quadro-caminhos-vazio', 'aparecer'),
             ESCUTA('de quanto é a diferença e de onde ela vem?', 'comparação', 'As colunas vazias pulsando nas duas linhas.', 4, 'passar a vez', 'quadro-caminhos-vazio', atuacao='Helena volta, `escuta`'),
+            L('Calcule os juros do empréstimo.', 'médio', 'Na bancada, mostrar uma linha de três meses com a base inicial e os campos vazios. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-05', 'aparecer', pose='apresentar'),
         ],
-        termina='O quadro dos dois caminhos com 200 no começo e as colunas do primeiro e do segundo período vazias.'),
+        termina='O primeiro pedido da atividade com uma linha de três meses com a base inicial e os campos vazios, sem resposta marcada.'),
     }),
 6: dict(
     objetivo='Separar juros e amortização numa prestação e comparar um aumento de renda com um aumento de preço.',
@@ -271,7 +276,7 @@ AULAS = {
         termina='A barra da dívida de 300 inteira, a coluna dos juros sem número e a amortização pontilhada com a seta parada.'),
     K + 'a06-p02': dict(
         elenco=['helena', 'dede-inventor'], cenario='cantina-escola',
-        objetos=['barra-mesada', 'etiqueta-lanche', 'lanches', 'foto-antes', 'etiquetas-cidade', 'cesta-indice', 'barras-cesta'],
+        objetos=['primeiro-desafio-06', 'barra-mesada', 'etiqueta-lanche', 'lanches', 'foto-antes', 'etiquetas-cidade', 'cesta-indice', 'barras-cesta'],
         linhas=[
             L('A mesada de Dedé subiu dez por cento', 'conjunto', 'Cantina da escola: Dedé com o celular mostrando a mesada; uma barra de 50 cresce para 55.', 'Helena `apresentar`; Dedé comemora com o punho fechado, `comemorar` curto', 'cantina', 'situar', 'barra-mesada', 'barra em escala fixa', pose='apresentar'),
             L('Dez por cento a mais, finalmente uma mesada de respeito!', 'conjunto', 'Dedé fala, com o celular no alto; a barra de 55 continua à vista.', 'Dedé fala, `comemorar` curto', 'cantina', 'o que ele sente', 'dede-inventor', 'troca de estado', voz='dede-inventor'),
@@ -283,8 +288,9 @@ AULAS = {
             L('Um índice de preços, como o IPCA', 'comparação', 'Uma cesta grande com muitos itens e o cartão IPCA; o lanche de Dedé é um item pequeno dentro dela.', 'Helena `pensar`', 'etiquetas', 'um preço não é a inflação', 'cesta-indice', 'aparecer', pose='pensar'),
             L('Agora a cesta de compras de uma família', 'comparação', 'Duas barras de 200 alinhadas, uma do orçamento e outra da cesta; ao lado delas, as setas 5% e 10%, sem barras novas.', 'Helena sai do quadro', 'cesta do índice pequena no canto', 'nova situação', 'barras-cesta', 'barra em escala fixa'),
             ESCUTA('dá para repetir a mesma compra?', 'comparação', 'As duas barras iguais e as setas paradas; nenhum trecho novo desenhado.', 4, 'passar a vez', 'barras-cesta', atuacao='Helena volta, `escuta`'),
+            L('Separe as partes da prestação.', 'médio', 'Na bancada, mostrar a prestação de R$ 95 e os lugares dos juros e da amortização. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-06', 'aparecer', pose='apresentar'),
         ],
-        termina='As barras de 200 do orçamento e da cesta, com as setas de 5% e 10% ao lado e nenhum aumento desenhado.'),
+        termina='O primeiro pedido da atividade com a prestação de R$ 95 e os lugares dos juros e da amortização, sem resposta marcada.'),
     }),
 7: dict(
     objetivo='Ler indicadores pela unidade e pelo período, calcular pontos percentuais e explicar o que o PIB soma e o que ele não mostra.',
@@ -309,7 +315,7 @@ AULAS = {
         termina='O boletim de exemplo com as três linhas, sem ligação nem destaque e sem a diferença da meta.'),
     K + 'a07-p02': dict(
         elenco=['helena'], cenario='cidade-exemplo',
-        objetos=['barra-tecido', 'barra-camisetas', 'barra-cortes', 'bicicleta-usada', 'caixa-pib', 'cidade-dois', 'casas-interrogacao', 'figurante-costureira', 'figurante-cabeleireiro'],
+        objetos=['primeiro-desafio-07', 'barra-tecido', 'barra-camisetas', 'barra-cortes', 'bicicleta-usada', 'caixa-pib', 'cidade-dois', 'casas-interrogacao', 'figurante-costureira', 'figurante-cabeleireiro'],
         linhas=[
             L('Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido', 'conjunto', 'Rua da cidade de exemplo: a fábrica entrega um rolo de tecido à costureira, que costura camisetas; uma barra de 30 sobre o tecido e uma de 100 sobre as camisetas.', 'Helena `apresentar`', 'rua', 'situar', 'barra-camisetas', 'barra em escala fixa', pose='apresentar'),
             L('alguém revendeu uma bicicleta usada por quarenta', 'conjunto', 'O cabeleireiro, figurante, corta um cabelo com uma barra de 20; na calçada, uma bicicleta com etiqueta de usada e uma barra de 40.', 'Helena sai do quadro', 'barras anteriores', 'mais dados', 'bicicleta-usada', 'aparecer'),
@@ -320,8 +326,9 @@ AULAS = {
             L('dá o PIB', 'comparação', 'Uma caixa com o rótulo PIB recebe as duas barras.', 'Helena `apresentar`', 'quadro', 'nomear', 'caixa-pib', 'aparecer', pose='apresentar'),
             L('Agora outra cidade', 'comparação', 'Quatro barras soltas da outra cidade: farinha 60, pães 150, consertos 90 e celular usado 80; uma caixa do PIB vazia ao lado.', 'Helena sai do quadro', 'cidade anterior pequena no canto', 'nova situação', 'cidade-dois', 'aparecer'),
             ESCUTA('conta como vive cada pessoa de lá?', 'comparação', 'As quatro barras soltas, a caixa vazia e casinhas com pontos de interrogação.', 4, 'passar a vez', 'casas-interrogacao', atuacao='Helena volta, `escuta`'),
+            L('Volte ao boletim e identifique cada indicador.', 'médio', 'Na bancada, mostrar as três linhas do boletim e as taxas disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-07', 'aparecer', pose='apresentar'),
         ],
-        termina='As quatro barras da outra cidade soltas, a caixa do PIB vazia e as casinhas com pontos de interrogação.'),
+        termina='O primeiro pedido da atividade com as três linhas do boletim e as taxas disponíveis, sem resposta marcada.'),
     }),
 8: dict(
     objetivo='Separar aporte, saque e rendimento num extrato e reconhecer os riscos de liquidez, de mercado e de crédito pela data e pela situação.',
@@ -344,7 +351,7 @@ AULAS = {
         termina='As barras de 150 e 181, o depósito e o saque na cor de Debinha, o rendimento coberto e o bônus fora, no mês que vem.'),
     K + 'a08-p02': dict(
         elenco=['helena', 'dede-inventor'], cenario='calendario-festival',
-        objetos=['calendario-semana', 'ingresso', 'cartao-amigo', 'cartao-figurinhas', 'cartao-caixinha', 'tres-perguntas', 'calendario-mes', 'cartoes-abc', 'figurante-amigo'],
+        objetos=['primeiro-desafio-08', 'calendario-semana', 'ingresso', 'cartao-amigo', 'cartao-figurinhas', 'cartao-caixinha', 'tres-perguntas', 'calendario-mes', 'cartoes-abc', 'figurante-amigo'],
         linhas=[
             L('Dedé precisa de cem reais para o ingresso do festival', 'conjunto', 'Bancada com um calendário da semana; o sábado marcado com um ingresso desenhado. Dedé segura cem reais.', 'Helena `apresentar`; Dedé, expressão `duvida`', 'bancada', 'situar', 'calendario-semana', 'aparecer', pose='apresentar'),
             L('Um amigo promete devolver com cinco a mais', 'conjunto', 'Um cartão com o amigo, figurante, que faz joinha; em volta dele, bilhetinhos de esqueci.', 'Helena sai do quadro; Dedé ergue uma sobrancelha', 'calendário', 'primeira ideia, com humor', 'cartao-amigo', 'aparecer'),
@@ -357,8 +364,9 @@ AULAS = {
             L('Isso é risco de crédito', 'comparação', 'O cartão do amigo ganha a pergunta quem deve vai pagar? e o rótulo risco de crédito.', 'Helena `contar-dedos`', 'outros dois', 'nomear', 'cartao-amigo', 'troca de estado', pose='contar-dedos'),
             L('Agora o clube precisa pagar o ônibus no dia doze', 'comparação', 'Um calendário do mês com o dia 12 marcado por um ônibus; três cartões, A, B e C, com os dias 11 e 15 e um preço com ponto de interrogação, sem ligação com as perguntas.', 'Helena sai do quadro', 'as três perguntas pequenas no alto', 'nova situação', 'cartoes-abc', 'aparecer'),
             ESCUTA('qual opção responde a ela?', 'comparação', 'Os cartões A, B e C parados e as três perguntas sem nenhuma ligação.', 4, 'passar a vez', 'cartoes-abc', atuacao='Helena volta, `escuta`'),
+            L('Confira o extrato da conta.', 'médio', 'Na bancada, mostrar o saldo de abertura e os lançamentos sem marcações. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-08', 'aparecer', pose='apresentar'),
         ],
-        termina='O calendário com o ônibus no dia 12, os cartões A, B e C e as três perguntas no alto, sem nenhuma ligação.'),
+        termina='O primeiro pedido da atividade com o saldo de abertura e os lançamentos sem marcações, sem resposta marcada.'),
     }),
 9: dict(
     objetivo='Classificar regras de renda fixa e calcular a porcentagem de uma taxa de referência, sem aplicá-la ao dinheiro.',
@@ -382,7 +390,7 @@ AULAS = {
         termina='Os três contratos novos sem cadeado nem ponteiro e a legenda completa na lateral.'),
     K + 'a09-p02': dict(
         elenco=['helena', 'dede-inventor'], cenario='anuncio-cdi',
-        objetos=['anuncio-cdi', 'meme-dinheiro-dobrando', 'escala-taxas', 'cartao-cdi', 'barra-dinheiro', 'cartao-ipca', 'cartoes-contrato'],
+        objetos=['primeiro-desafio-09', 'anuncio-cdi', 'meme-dinheiro-dobrando', 'escala-taxas', 'cartao-cdi', 'barra-dinheiro', 'cartao-ipca', 'cartoes-contrato'],
         linhas=[
             L('Um anúncio diz: rende cento e cinquenta por cento do CDI!', 'próximo', 'Um anúncio desenhado com 150% do CDI em letras grandes, sem marca nem botão.', 'Helena `apresentar`; Dedé, expressão `surpresa`', 'bancada', 'situar', 'anuncio-cdi', 'aparecer', pose='apresentar', plano_alvo='anúncio'),
             L('Cento e cinquenta por cento, meu dinheiro vai voar!', 'próximo', 'Dedé fala, de olhos arregalados diante do anúncio.', 'Dedé fala, `surpresa`', 'anúncio', 'a aposta dele', 'dede-inventor', 'troca de estado', plano_alvo='anúncio', voz='dede-inventor', tom='[excited]'),
@@ -393,8 +401,9 @@ AULAS = {
             L('o IPCA, que mede preços, fica separado', 'comparação', 'O cartão IPCA, com uma cesta, fica num canto próprio, fora da escala.', 'sem gesto novo', 'escala', 'separar referências', 'cartao-ipca', 'mover'),
             L('Agora o CDI do período é dez por cento', 'comparação', 'A escala volta com o CDI em 10%; dois cartões de contrato, 90% do CDI e 110% do CDI, ao lado, sem marcador na escala.', 'Helena sai do quadro', 'cartão IPCA no canto', 'nova situação', 'cartoes-contrato', 'aparecer'),
             ESCUTA('E quanto fica cada um?', 'comparação', 'Os dois cartões e a escala sem marcadores, com o 10% em destaque.', 4, 'passar a vez', 'cartoes-contrato', atuacao='Helena volta, `escuta`'),
+            L('Compare as regras dos três contratos.', 'médio', 'Na bancada, mostrar os contratos A, B e C e os três tipos de regra. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-09', 'aparecer', pose='apresentar'),
         ],
-        termina='A escala com o CDI em 10%, os cartões de 90% e 110% do CDI e nenhum marcador; o IPCA no canto.'),
+        termina='O primeiro pedido da atividade com os contratos A, B e C e os três tipos de regra, sem resposta marcada.'),
     }),
 10: dict(
     objetivo='Comparar no calendário o dia do saque e o do rendimento da poupança e reconhecer o título público como empréstimo ao governo federal.',
@@ -420,7 +429,7 @@ AULAS = {
         termina='O calendário de maio e junho com o depósito no dia 8 e o ponto de interrogação no dia 7, sem bolo nem linha.'),
     K + 'a10-p02': dict(
         elenco=['helena'], cenario='rua-governo',
-        objetos=['escola', 'posto-saude', 'pracinha', 'predio-governo', 'balao-contas', 'seta-emprestimo', 'celular-banco', 'cartao-titulo', 'linhas-meses', 'cartoes-educa-renda', 'figurantes-familia'],
+        objetos=['primeiro-desafio-10', 'escola', 'posto-saude', 'pracinha', 'predio-governo', 'balao-contas', 'seta-emprestimo', 'celular-banco', 'cartao-titulo', 'linhas-meses', 'cartoes-educa-renda', 'figurantes-familia'],
         linhas=[
             L('A escola pública, o posto de saúde e a pracinha custam dinheiro', 'conjunto', 'Rua com a escola, o posto de saúde e a pracinha; um prédio de colunas sem bandeira, brasão nem texto, com um balão de contas a pagar.', 'Helena `apresentar`', 'rua', 'situar', 'predio-governo', 'aparecer', pose='apresentar'),
             L('comprar um título público, do Tesouro Nacional', 'comparação', 'Uma seta sai de uma família, figurante, e chega ao prédio; uma seta tracejada de outra cor faz o caminho de volta.', 'Helena sai do quadro', 'rua', 'emprestar ao governo', 'seta-emprestimo', 'trajeto'),
@@ -431,8 +440,9 @@ AULAS = {
             L('contar pagamentos não diz o valor de cada um', 'comparação', 'Uma casinha de cada linha ganha um ponto de interrogação no lugar do valor.', 'Helena `apontar-d`', 'linhas', 'dado que falta', 'linhas-meses', 'troca de estado', pose='apontar-d'),
             L('o Educa Mais e o Renda Mais', 'comparação', 'Dois cartões com os nomes Educa Mais e Renda Mais e os prazos de 5 e 20 anos; embaixo, duas linhas de meses vazias, sem casinhas desenhadas.', 'Helena sai do quadro', 'linhas anteriores pequenas no canto', 'nova situação', 'cartoes-educa-renda', 'aparecer'),
             ESCUTA('o que essa comparação permite concluir?', 'comparação', 'Os dois cartões e as linhas vazias.', 4, 'passar a vez', 'cartoes-educa-renda', atuacao='Helena volta, `escuta`'),
+            L('Marque as datas da poupança.', 'médio', 'Na bancada, mostrar o calendário de maio e junho e os três espaços de data. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-10', 'aparecer', pose='apresentar'),
         ],
-        termina='Os cartões do Educa Mais e do Renda Mais com 5 e 20 anos e as duas linhas de meses vazias.'),
+        termina='O primeiro pedido da atividade com o calendário de maio e junho e os três espaços de data, sem resposta marcada.'),
     }),
 11: dict(
     objetivo='Seguir o dinheiro até quem emitiu cada papel, separar dívida de participação e aplicar o limite do FGC por pessoa em cada grupo de bancos.',
@@ -458,7 +468,7 @@ AULAS = {
         termina='O cartão de depósito com a seta parada no meio do caminho, ao lado da cooperativa; nada ligado.'),
     K + 'a11-p02': dict(
         elenco=['helena'], cenario='painel-escudo',
-        objetos=['cartao-cdb', 'escudo-fgc', 'regua-limite', 'folha-regras', 'cartoes-fora', 'faixa-grupo', 'predios-grupo-sol', 'predios-grupo-lua', 'cartoes-cdb-rdb'],
+        objetos=['primeiro-desafio-11', 'cartao-cdb', 'escudo-fgc', 'regua-limite', 'folha-regras', 'cartoes-fora', 'faixa-grupo', 'predios-grupo-sol', 'predios-grupo-lua', 'cartoes-cdb-rdb'],
         linhas=[
             L('Lembra do CDB', 'comparação', 'O cartão CDB com a seta tracejada de volta, do banco para quem aplicou.', 'Helena `apresentar`', 'fundo', 'retomar', 'cartao-cdb', 'aparecer', pose='apresentar'),
             ESCUTA('E se o banco quebrar e não conseguir devolver?', 'comparação', 'A seta de volta se apaga devagar e para.', 3, 'participação: prever', 'cartao-cdb'),
@@ -470,8 +480,9 @@ AULAS = {
             L('um banco do grupo Sol', 'comparação', 'Dois grupos separados, Sol e Lua, cada um com o seu escudo: 200 mil cabem no do Sol e 150 mil no da Lua.', 'Helena `apontar-d`', 'faixa', 'exemplo resolvido', 'predios-grupo-sol', 'comparar lado a lado', pose='apontar-d'),
             L('Agora uma pessoa tem cento e setenta mil reais num CDB', 'comparação', 'Dois cartões, CDB 170 mil e RDB 95 mil, em dois prédios com nomes diferentes dentro da mesma faixa de grupo; um escudo parado acima, sem cobrir nenhum.', 'Helena sai do quadro', 'grupos Sol e Lua pequenos no canto', 'nova situação', 'cartoes-cdb-rdb', 'aparecer'),
             ESCUTA('E quanto ficaria fora?', 'comparação', 'O escudo parado acima dos dois cartões, sem soma desenhada.', 4, 'passar a vez', 'cartoes-cdb-rdb', atuacao='Helena volta, `escuta`'),
+            L('Comece ligando cada aplicação a quem deve o dinheiro.', 'médio', 'Na bancada, mostrar os quatro cartões e os três destinos possíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-11', 'aparecer', pose='apresentar'),
         ],
-        termina='Os cartões CDB 170 mil e RDB 95 mil dentro da mesma faixa de grupo, com o escudo parado acima, sem soma.'),
+        termina='O primeiro pedido da atividade com os quatro cartões e os três destinos possíveis, sem resposta marcada.'),
     }),
 12: dict(
     objetivo='Calcular o resultado bruto de uma ação só com o dinheiro que passou de mão e distinguir a bolsa do índice e dos fundos.',
@@ -499,7 +510,7 @@ AULAS = {
         termina='A linha do tempo nova com compra, dividendo, venda e a cotação num balão, sem barras e sem resultado.'),
     K + 'a12-p02': dict(
         elenco=['helena'], cenario='feira-bolsa',
-        objetos=['pedacos-lojas', 'feira-pedacos', 'painel-ficticio', 'cartao-b3', 'contorno-tracejado', 'cartao-ibovespa', 'meme-placar', 'jogadores', 'cesta-fundo', 'cartao-etf', 'cartao-fii', 'manchete-indice', 'cartoes-virados'],
+        objetos=['primeiro-desafio-12', 'pedacos-lojas', 'feira-pedacos', 'painel-ficticio', 'cartao-b3', 'contorno-tracejado', 'cartao-ibovespa', 'meme-placar', 'jogadores', 'cesta-fundo', 'cartao-etf', 'cartao-fii', 'manchete-indice', 'cartoes-virados'],
         linhas=[
             L('Onde as pessoas compram e vendem pedaços de empresas?', 'médio', 'Pedaços de várias lojas da cidade flutuam ao lado de Helena.', 'Helena `apresentar`, expressão `curiosa`', 'fundo', 'pergunta de entrada', 'pedacos-lojas', 'aparecer', pose='apresentar'),
             L('Num lugar parecido com uma feira', 'conjunto', 'Uma feira em que figurantes trocam cartões de pedaços vira um painel de computadores fictício, sem botão de compra nem número real.', 'Helena sai do quadro', 'feira', 'analogia', 'feira-pedacos', 'troca de estado'),
@@ -513,8 +524,9 @@ AULAS = {
             L('Nenhum desses nomes é promessa de ganho', 'médio', 'Os cartões dos fundos ficam lado a lado, sem seta para cima.', 'Helena `pensar`', 'cartões', 'sem promessa', 'cartao-fii', 'comparar lado a lado', pose='pensar'),
             L('a manchete do dia diz que o Ibovespa subiu', 'comparação', 'O cartão Ibovespa ganha uma seta para cima.', 'Helena sai do quadro', 'cartões', 'nova situação', 'manchete-indice', 'troca de estado'),
             ESCUTA('dá para dizer que todas as ações do grupo subiram?', 'comparação', 'As ações do grupo cobertas por cartões virados.', 4, 'passar a vez', 'cartoes-virados', atuacao='Helena volta, `escuta`'),
+            L('Marque o que entrou e saiu na negociação.', 'médio', 'Na bancada, mostrar a linha da compra, do dividendo e da venda sem seleção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-12', 'aparecer', pose='apresentar'),
         ],
-        termina='O cartão Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados.'),
+        termina='O primeiro pedido da atividade com a linha da compra, do dividendo e da venda sem seleção, sem resposta marcada.'),
     }),
 13: dict(
     objetivo='Comparar ofertas pelo total confirmado, parar diante de um pedido de código e achar a palavra que decide uma pergunta.',
@@ -541,7 +553,7 @@ AULAS = {
         termina='As páginas das duas lojas e o carrinho de A com frete e desconto, sem o total; a mensagem fechada.'),
     K + 'a13-p02': dict(
         elenco=['helena', 'dede-inventor', 'zappy'], cenario='mesa-prova',
-        objetos=['balao-pergunta', 'celular-plano', 'calendario-ano', 'icone-olho', 'icone-sublinhado', 'icone-lupa', 'icone-visto', 'cartao-questao', 'barras-questao'],
+        objetos=['primeiro-desafio-13', 'balao-pergunta', 'celular-plano', 'calendario-ano', 'icone-olho', 'icone-sublinhado', 'icone-lupa', 'icone-visto', 'cartao-questao', 'barras-questao'],
         linhas=[
             L('Numa prova, às vezes a gente erra uma conta', 'médio', 'Helena em plano médio, com um balão de pergunta ao lado.', 'Helena `apresentar`', 'fundo', 'situar', 'balao-pergunta', 'aparecer', pose='apresentar'),
             L('o plano de celular de Dedé custa trinta reais por mês', 'superior', 'Dedé à mesa com o celular; um cartão com 30 por mês e a pergunta quanto no ano?, com as palavras ainda sem destaque.', 'Helena sai do quadro', 'mesa', 'situar', 'celular-plano', 'aparecer', plano_alvo='mesa'),
@@ -554,7 +566,8 @@ AULAS = {
             L('Agora uma questão de prova', 'comparação', 'Um cartão de questão com duas barras alinhadas, 240 e 276, e a linha do tempo de três meses; nenhuma palavra sublinhada.', 'Helena sai do quadro', 'ícones pequenos no alto', 'nova situação', 'cartao-questao', 'barra em escala fixa'),
             L('A questão pede a taxa total do período', 'comparação', 'A frase da pergunta aparece no cartão, ainda sem destaque.', 'sem personagem no quadro', 'barras', 'ler a pergunta', 'cartao-questao', 'aparecer'),
             ESCUTA('quais dados você vai usar?', 'comparação', 'As barras sem nenhuma parte destacada e a pergunta sem sublinhado.', 4, 'passar a vez', 'barras-questao', atuacao='Helena volta, `escuta`'),
+            L('Confira a compra na loja.', 'médio', 'Na bancada, mostrar o carrinho da loja A e as etiquetas de preço, desconto e frete. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução.', 'Helena `apresentar`', 'quadro', 'passar a vez', 'primeiro-desafio-13', 'aparecer', pose='apresentar'),
         ],
-        termina='O cartão da questão com as barras de 240 e 276, a linha de três meses e a pergunta sem nada sublinhado.'),
+        termina='O primeiro pedido da atividade com o carrinho da loja A e as etiquetas de preço, desconto e frete, sem resposta marcada.'),
     }),
 }

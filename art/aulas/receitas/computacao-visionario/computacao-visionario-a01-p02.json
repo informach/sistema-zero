@@ -1,0 +1,457 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-01-2-00",
+      "id": "pulso-01-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "as notas de Física eram 60, 70 e 65.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-01",
+      "id": "pulso-01-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "as notas de Física eram 60, 70 e 65.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o Dedé digitou 650 no lugar de 65.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-02",
+      "id": "pulso-01-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o Dedé digitou 650 no lugar de 65.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A média de Física foi a 260,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-03",
+      "id": "pulso-01-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A média de Física foi a 260,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pronto, Física eu nem preciso mais revisar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-04",
+      "id": "pulso-01-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um objetivo vira programa aos poucos, em refinamentos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-05",
+      "id": "pulso-01-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Como barrar o 650?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-06",
+      "id": "pulso-01-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Como barrar o 650?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Aceitando só notas de 0 a 100.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-07",
+      "id": "pulso-01-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Aceitando só notas de 0 a 100.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em que momento a conferência precisa acontecer",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-08",
+      "id": "pulso-01-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Em que momento a conferência precisa acontecer",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Tem um desafio opcional no Estúdio",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-09",
+      "id": "pulso-01-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Tem um desafio opcional no Estúdio",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-2-10",
+      "id": "pulso-01-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-01-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o Dedé digitou 650 no lugar de 65.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A média de Física foi a 260,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-2-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A média de Física foi a 260,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pronto, Física eu nem preciso mais revisar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Pronto, Física eu nem preciso mais revisar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um objetivo vira programa aos poucos, em refinamentos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Como barrar o 650?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Aceitando só notas de 0 a 100.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Aceitando só notas de 0 a 100.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em que momento a conferência precisa acontecer",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Tem um desafio opcional no Estúdio",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Pronto, Física eu nem preciso mais revisar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Como barrar o 650?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Do objetivo às etapas",
+      "ilustracao": "pulso-01-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Pronto, Física eu nem preciso mais revisar.",
+      "tomada": "fala-f07411e19ac5c22048a9e521"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

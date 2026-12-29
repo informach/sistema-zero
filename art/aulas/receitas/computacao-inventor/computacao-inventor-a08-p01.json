@@ -1,0 +1,455 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-08-1-00",
+      "id": "aurora-08-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "ela escreveu uma palavra em cada cartão,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-01",
+      "id": "aurora-08-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ela escreveu uma palavra em cada cartão,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três colegas saíram por corredores diferentes.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-02",
+      "id": "aurora-08-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "três colegas saíram por corredores diferentes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pizza come cachorro.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-03",
+      "id": "aurora-08-1-03",
+      "x": 572,
+      "y": 476,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "três colegas saíram por corredores diferentes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pizza come cachorro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "três colegas saíram por corredores diferentes.",
+            "offset": 0.11,
+            "vez": 1
+          },
+          "x": 892,
+          "y": 238,
+          "duracao": 0.66,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três colegas saíram por corredores diferentes.",
+            "offset": 0.83,
+            "vez": 1
+          },
+          "x": 1240,
+          "y": 476,
+          "duracao": 0.88,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "aurora-08-1-04",
+      "id": "aurora-08-1-04",
+      "x": 572,
+      "y": 476,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "três colegas saíram por corredores diferentes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pizza come cachorro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "três colegas saíram por corredores diferentes.",
+            "offset": 0.11,
+            "vez": 1
+          },
+          "x": 892,
+          "y": 474,
+          "duracao": 0.66,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três colegas saíram por corredores diferentes.",
+            "offset": 0.83,
+            "vez": 1
+          },
+          "x": 1240,
+          "y": 476,
+          "duracao": 0.72,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "aurora-08-1-05",
+      "id": "aurora-08-1-05",
+      "x": 572,
+      "y": 476,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "três colegas saíram por corredores diferentes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pizza come cachorro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "três colegas saíram por corredores diferentes.",
+            "offset": 0.11,
+            "vez": 1
+          },
+          "x": 892,
+          "y": 710,
+          "duracao": 0.66,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três colegas saíram por corredores diferentes.",
+            "offset": 0.83,
+            "vez": 1
+          },
+          "x": 1240,
+          "y": 476,
+          "duracao": 0.56,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "aurora-08-1-06",
+      "id": "aurora-08-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "pizza come cachorro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "os pacotes,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-07",
+      "id": "aurora-08-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "os pacotes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O número um, cachorro.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-08",
+      "id": "aurora-08-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "os pacotes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem recebe monta tudo pelo número,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-09",
+      "id": "aurora-08-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O número um, cachorro.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem recebe pode ver outra ordem.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-1-10",
+      "id": "aurora-08-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem recebe pode ver outra ordem.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-08-1-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O número um, cachorro.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem recebe pode ver outra ordem.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "pizza come cachorro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que cartão vem primeiro na frase? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que cada pedaço precisa levar o número, se quem mandou já sabia a ordem?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Cachorro come pizza",
+      "ilustracao": "aurora-08-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Na internet, a mensagem não vai de uma vez?",
+      "tomada": "fala-cd2560fdfd63dba14d3e179a"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "4c61b776321e9c012502ef32e2c72b368b9d3c0e6c51e32d54edb1cc80ebc4c8",
+    "tempos": [
+      [
+        38.73,
+        38.73
+      ],
+      [
+        39.27,
+        39.53
+      ],
+      [
+        39.31,
+        39.76
+      ],
+      [
+        39.69,
+        39.8
+      ],
+      [
+        40.25,
+        40.25
+      ],
+      [
+        41.76,
+        41.76
+      ],
+      [
+        42.1,
+        42.14
+      ],
+      [
+        42.14,
+        42.43
+      ],
+      [
+        42.96,
+        42.9
+      ],
+      [
+        43.45,
+        43.45
+      ],
+      [
+        43.98,
+        43.98
+      ],
+      [
+        44.43,
+        44.83
+      ],
+      [
+        44.59,
+        45.17
+      ],
+      [
+        44.63,
+        45.32
+      ],
+      [
+        45.44,
+        45.44
+      ]
+    ]
+  }
+}

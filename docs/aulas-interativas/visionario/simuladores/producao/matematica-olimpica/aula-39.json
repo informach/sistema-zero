@@ -1,0 +1,322 @@
+{
+  "aula": 39,
+  "titulo": "Somar e subtrair entendendo as trocas",
+  "manifesto": "cursos/matematica-olimpica/39-trocas-posicionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No grêmio, a Debinha cuida da planilha da formatura: o caixa tem oito mil e quatro reais, e o aluguel do salão custa três mil quinhentos e sessenta e nove. [confident, clear, unhurried voice] O Dedé escreveu o número pelas ordens: oito mil e quatro é oito vezes mil, mais zero vezes cem, mais zero vezes dez, mais quatro. Em geral, cada algarismo vale ele vezes a potência de dez da sua posição. [curious] Nas unidades, quatro menos nove não dá, e as dezenas e as centenas estão vazias. De onde vem a troca? [short pause] [thoughtful] Do milhar. Como mil é dez vezes cem, trocar um milhar por dez centenas escreve o mesmo número de outro jeito. Depois uma centena vira dez dezenas, e uma dezena vira dez unidades. A troca desce em cadeia, uma ordem por vez, até as unidades, e o valor nunca muda. [pleased, lively voice] Agora cada ordem tem o bastante: catorze menos nove, nove menos seis, nove menos cinco e sete menos três. Sobram quatro mil quatrocentos e trinta e cinco reais. Vale para quaisquer números com o de cima maior: a troca muda a escrita, não o número. [thoughtful] No quadro de fronteira, a Debinha testou: se o número de cima termina em zero, a conta sempre pede troca nas unidades. Oito mil menos três mil quinhentos e sessenta e nove confirma. Oito mil menos três mil quinhentos e sessenta derruba: zero menos zero não pede nada. A condição que salva é o de baixo não terminar em zero. [upbeat, encouraging voice] Explique com suas palavras, para a Debinha, por que trocar um milhar por dez centenas não muda o caixa. [short pause]",
+      "cena": {
+        "clipe": "video-39-ideia",
+        "aula": 39,
+        "titulo": "A troca muda a escrita, não o número",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "planilha-da-formatura",
+          "projetor",
+          "quadro-de-ordens",
+          "formula-com-legenda",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "No grêmio, a Debinha cuida da planilha da formatura: o caixa tem oito mil e quatro reais, e o aluguel do salão custa três mil quinhentos e sessenta e nove.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé escreveu o número pelas ordens: oito mil e quatro é oito vezes mil, mais zero vezes cem, mais zero vezes dez, mais quatro.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Explique com suas palavras, para a Debinha, por que trocar um milhar por dez centenas não muda o caixa.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grêmio, a Debinha cuida da planilha da formatura: o caixa tem oito mil e quatro reais, e o aluguel do salão custa três mil quinhentos e sessenta e nove.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no projetor, a planilha com “caixa: 8 004” e “salão: 3 569”. Debinha ao notebook, Dedé de pé. Helena à esquerda."
+          },
+          {
+            "ancora": "No grêmio, a Debinha cuida da planilha da formatura: o caixa tem oito mil e quatro reais, e o aluguel do salão custa três mil quinhentos e sessenta e nove.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No grêmio, a Debinha cuida da planilha da formatura: o caixa tem oito mil e quatro reais, e o aluguel do salão custa três mil quinhentos e sessenta e nove.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No grêmio, a Debinha cuida da planilha da formatura: o caixa tem oito mil e quatro reais, e o aluguel do salão custa três mil quinhentos e sessenta e nove.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé escreveu o número pelas ordens: oito mil e quatro é oito vezes mil, mais zero vezes cem, mais zero vezes dez, mais quatro.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de ordens M C D U com 8, 0, 0, 4; embaixo: 8 004 = 8·10³ + 0·10² + 0·10 + 4 e N = d₃·10³ + d₂·10² + d₁·10 + d₀; a legenda: dᵢ = algarismo de 0 a 9; 10ⁱ = o valor da posição."
+          },
+          {
+            "ancora": "O Dedé escreveu o número pelas ordens: oito mil e quatro é oito vezes mil, mais zero vezes cem, mais zero vezes dez, mais quatro.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nas unidades, quatro menos nove não dá, e as dezenas e as centenas estão vazias.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A conta 8 004 − 3 569 armada; a coluna das unidades pulsa; as dezenas e as centenas com 0."
+          },
+          {
+            "ancora": "Nas unidades, quatro menos nove não dá, e as dezenas e as centenas estão vazias. De onde vem a troca?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Nas unidades, quatro menos nove não dá, e as dezenas e as centenas estão vazias.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Nas unidades, quatro menos nove não dá, e as dezenas e as centenas estão vazias.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Do milhar.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "troca-estado",
+            "detalhe": "Uma ficha do milhar vira 10 centenas, uma centena vira 10 dezenas, uma dezena vira 10 unidades; embaixo: 8·10³ + 4 = 7·10³ + 9·10² + 9·10 + 14."
+          },
+          {
+            "ancora": "Do milhar.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora cada ordem tem o bastante: catorze menos nove, nove menos seis, nove menos cinco e sete menos três.",
+            "alvo": "quadro-de-ordens",
+            "mecanismo": "aparecer",
+            "detalhe": "As quatro colunas se resolvem uma de cada vez: 5, 3, 4, 4; o resultado 4 435 aparece embaixo."
+          },
+          {
+            "ancora": "Agora cada ordem tem o bastante: catorze menos nove, nove menos seis, nove menos cinco e sete menos três.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou: se o número de cima termina em zero, a conta sempre pede troca nas unidades.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de fronteira. Afirmação: “Zero em cima nas unidades pede troca.” Casos: 8 000 − 3 569 (confirma); 8 000 − 3 560 (derruba, com contorno laranja); 8 004 − 3 569 (nem testa). Condição: “o de baixo não termina em 0”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou: se o número de cima termina em zero, a conta sempre pede troca nas unidades.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou: se o número de cima termina em zero, a conta sempre pede troca nas unidades.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Explique com suas palavras, para a Debinha, por que trocar um milhar por dez centenas não muda o caixa.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à sala com o quadro de ordens e o quadro de fronteira completos, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras, para a Debinha, por que trocar um milhar por dez centenas não muda o caixa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, para a Debinha, por que trocar um milhar por dez centenas não muda o caixa.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, para a Debinha, por que trocar um milhar por dez centenas não muda o caixa.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de ordens com a cadeia de trocas, a escrita em potências de dez e o quadro de fronteira, parados, enquanto quem assiste explica a troca do milhar"
+      },
+      "bloco": "video-39-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para a OBMEP, o Dedé e a Debinha treinam contas sem calculadora. A próxima é seis mil menos mil oitocentos e trinta e sete. [engaging, energetic, conversational voice] A Debinha armou a conta e trocou em cadeia: um milhar em dez centenas, uma centena em dez dezenas, uma dezena em dez unidades. [confident, clear, unhurried voice] O Dedé tirou um dos dois números: cinco mil novecentos e noventa e nove menos mil oitocentos e trinta e seis, sem nenhuma troca. Em geral, a menos b é igual a a menos k, menos b menos k, para qualquer k: a distância não muda quando os dois andam juntos. [curious] Os dois chegaram ao mesmo resultado. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] As trocas da Debinha mostram o valor de cada posição e servem para qualquer conta. A ideia do Dedé mostra a diferença como distância e vale para quaisquer números, mas só poupa trabalho quando o de cima é redondo. Nos dois, a conferência é a mesma: o resultado mais o que foi tirado tem de voltar ao número de cima. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, trocar quando falta; depois, tirar por ordem; e, por fim, conferir somando. [engaging, energetic, conversational voice] No quadro, sete mil e cinquenta menos dois mil trezentos e oitenta e seis. [curious] Faça a sua aposta: quantas trocas o quadro vai precisar, uma, duas ou três? [short pause] [upbeat, encouraging voice] Faça as trocas no quadro.",
+      "cena": {
+        "clipe": "video-39-aplicar",
+        "aula": 39,
+        "titulo": "Trocar em cadeia ou andar os dois juntos",
+        "duracaoEstimadaS": 102,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "caderno-de-treino",
+          "conta-armada",
+          "reta-numerica",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a OBMEP, o Dedé e a Debinha treinam contas sem calculadora.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha armou a conta e trocou em cadeia: um milhar em dez centenas, uma centena em dez dezenas, uma dezena em dez unidades.",
+            "plano": "comparacao",
+            "alvo": "metodo-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No quadro, sete mil e cinquenta menos dois mil trezentos e oitenta e seis.",
+            "plano": "conjunto",
+            "alvo": "quadro-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a OBMEP, o Dedé e a Debinha treinam contas sem calculadora.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; dois cadernos abertos e a conta 6 000 − 1 837 escrita no quadro branco. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a OBMEP, o Dedé e a Debinha treinam contas sem calculadora.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a OBMEP, o Dedé e a Debinha treinam contas sem calculadora.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para a OBMEP, o Dedé e a Debinha treinam contas sem calculadora.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha armou a conta e trocou em cadeia: um milhar em dez centenas, uma centena em dez dezenas, uma dezena em dez unidades.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "troca-estado",
+            "detalhe": "Metade esquerda: 6 000 − 1 837 armada, com as trocas em cadeia marcadas nas três ordens vazias."
+          },
+          {
+            "ancora": "O Dedé tirou um dos dois números: cinco mil novecentos e noventa e nove menos mil oitocentos e trinta e seis, sem nenhuma troca.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "mover",
+            "detalhe": "Metade direita, a mesma conta de partida: 5 999 − 1 836, sem trocas; embaixo: a − b = (a − k) − (b − k), e uma reta numérica com os dois pontos andando 1 para trás, a distância igual; a legenda: a, b = os números; k = o quanto os dois andam."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As trocas da Debinha mostram o valor de cada posição e servem para qualquer conta.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Debinha, o rótulo “Mostra o valor de cada posição”; embaixo do Dedé, “Mostra a distância”; no centro, a seta da conferência: resultado + b = a."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 39; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No quadro, sete mil e cinquenta menos dois mil trezentos e oitenta e seis.",
+            "alvo": "quadro-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o quadro de ordens com as fichas de 7 050 e, embaixo, a conta armada 7 050 − 2 386."
+          },
+          {
+            "ancora": "No quadro, sete mil e cinquenta menos dois mil trezentos e oitenta e seis.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: quantas trocas o quadro vai precisar, uma, duas ou três?",
+            "alvo": "quadro-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma ficha se move."
+          },
+          {
+            "ancora": "Faça a sua aposta: quantas trocas o quadro vai precisar, uma, duas ou três?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o quadro de ordens do jogo com a conta armada e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-39-aplicar"
+    }
+  ]
+}

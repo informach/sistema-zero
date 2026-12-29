@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). V
 
 ## Clipe computacao-visionario-a03-p01 · Código ou etiqueta?
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quadra-da-escola`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quadra-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 
 ## Clipe computacao-visionario-a03-p02 · Tamanho certo, treino errado
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quadra-da-escola`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quadra-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

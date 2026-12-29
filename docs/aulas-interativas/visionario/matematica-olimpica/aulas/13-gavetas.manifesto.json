@@ -139,7 +139,7 @@
                   "plano": ["Pior caso: 1 em cada", "Mais uma", "Contar"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Mais caixas que antes, meta menor. Precisa de mais peças que com 3 caixas?",
+                    "pergunta": "Para garantir 2 peças numa das 5 caixas, você precisa de mais ou menos peças do que para garantir 4 numa das 3 caixas?",
                     "opcoes": ["Precisa de mais", "Precisa de menos"]
                   },
                   "fronteira": {

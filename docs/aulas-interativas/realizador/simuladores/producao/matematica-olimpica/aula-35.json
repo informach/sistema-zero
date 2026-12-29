@@ -1,0 +1,546 @@
+{
+  "aula": 35,
+  "titulo": "Ligar tabelas, expressões e gráficos",
+  "manifesto": "cursos/matematica-olimpica/35-funcoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Débora vai alugar uma bicicleta. O plano A cobra cinco reais de taxa e dois por hora; o plano B, doze de taxa e um por hora. [confident, clear, unhurried voice] Se faz tempo que você não usa função: a regra liga uma entrada a uma saída. f de x igual a dois x mais cinco: x é a entrada, as horas, e f de x, a saída, o preço do plano A. Para o B, g de x igual a x mais doze. [engaging, energetic, conversational voice] Na tabela, a distância entre os preços cai um real por hora. [curious] Em quantas horas os dois planos custam igual? [short pause] [pleased, lively voice] Igualando, dois x mais cinco igual a x mais doze dá x igual a sete, e os dois planos cobram dezenove reais. No empate, as duas regras dão a mesma saída; a resposta é a entrada: sete horas. [thoughtful] Esse empate existe porque as taxas são diferentes. Agora uma decisão: duas empresas de pintura cobram seis reais por metro, mais a visita, de setenta reais na A e cinquenta e dois na B. Empatam em que metragem? [engaging, energetic, conversational voice] Três caminhos: igualar as regras; dividir a diferença das visitas pelo preço do metro; ou escolher a empresa mais bem avaliada. [curious] Qual caminho decide, e o que ele mostra? [short pause] [pleased, lively voice] Igualar: os seis x somem dos dois lados, e sobra setenta igual a cinquenta e dois, falso. Com a mesma taxa, a distância nunca muda: nunca empatam. Dividir supõe uma distância que encolhe; as avaliações são outra pergunta.\n\n[engaging, energetic, conversational voice] Um orçamento inclui uma taxa fixa e um preço por unidade. Vou aumentar a quantidade em uma unidade e observar qual parcela da conta acompanha esse aumento.\n\n[upbeat, encouraging voice] Identifique o que duas regras como estas precisam ter de diferente para empatar. [short pause] Observe o significado do encontro.",
+      "cena": {
+        "clipe": "video-35-ideia",
+        "aula": 35,
+        "titulo": "Entrada, saída e empate",
+        "duracaoEstimadaS": 129,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "dois-planos-de-bicicleta",
+          "notacao-f-de-x",
+          "tabela-dos-planos",
+          "quadro-de-decisao",
+          "computador-rl-2-35-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai alugar uma bicicleta.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não usa função: a regra liga uma entrada a uma saída.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "alvo": "computador-rl-2-35-3",
+            "ancora": "Um orçamento inclui uma taxa fixa e um preço por unidade",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Identifique o que duas regras como estas precisam ter de diferente para empatar.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai alugar uma bicicleta.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; no celular, os dois planos: “A: R$ 5 + R$ 2 por hora” e “B: R$ 12 + R$ 1 por hora”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora vai alugar uma bicicleta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai alugar uma bicicleta.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não usa função: a regra liga uma entrada a uma saída.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: f(x) = 2x + 5 e g(x) = x + 12; sob o x, “horas (entrada)”; sob f(x) e g(x), “preço (saída)”."
+          },
+          {
+            "ancora": "Na tabela, a distância entre os preços cai um real por hora.",
+            "alvo": "tabela-dos-planos",
+            "mecanismo": "contar",
+            "detalhe": "A tabela deitada: x = 0, 1, 2 com f = 5, 7, 9 e g = 12, 13, 14; embaixo, a distância 7, 6, 5."
+          },
+          {
+            "ancora": "Em quantas horas os dois planos custam igual?",
+            "alvo": "tabela-dos-planos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A tabela parada; a coluna seguinte vazia."
+          },
+          {
+            "ancora": "Em quantas horas os dois planos custam igual?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em quantas horas os dois planos custam igual?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Igualando, dois x mais cinco igual a x mais doze dá x igual a sete, e os dois planos cobram dezenove reais.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo: 2x + 5 = x + 12 → x = 7; f(7) = g(7) = 19; o 7 ganha contorno e a etiqueta “a resposta: a entrada”."
+          },
+          {
+            "ancora": "Esse empate existe porque as taxas são diferentes.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “A: 70 + 6 por m; B: 52 + 6 por m. Empatam em quantos metros?”."
+          },
+          {
+            "ancora": "Esse empate existe porque as taxas são diferentes.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esse empate existe porque as taxas são diferentes.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: igualar as regras; dividir a diferença das visitas pelo preço do metro; ou escolher a empresa mais bem avaliada.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Igualar as regras”, “Dividir 18 por 6”, “A mais bem avaliada”."
+          },
+          {
+            "ancora": "Qual caminho decide, e o que ele mostra?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho decide, e o que ele mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide, e o que ele mostra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Igualar: os seis x somem dos dois lados, e sobra setenta igual a cinquenta e dois, falso.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão “Igualar as regras” ganha contorno; na área Razão: “70 = 52 é falso: mesma taxa, distância fixa, nunca empatam”; o “18 ÷ 6” fica riscado."
+          },
+          {
+            "ancora": "Igualar: os seis x somem dos dois lados, e sobra setenta igual a cinquenta e dois, falso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Igualar: os seis x somem dos dois lados, e sobra setenta igual a cinquenta e dois, falso.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-35-3",
+            "ancora": "Um orçamento inclui uma taxa fixa e um preço por unidade",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Identifique o que duas regras como estas precisam ter de diferente para empatar.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que duas regras como estas precisam ter de diferente para empatar.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com as duas empresas de pintura, os três caminhos e a razão da mesma taxa, parado, enquanto quem assiste diz o que precisa mudar para existir empate"
+      },
+      "bloco": "video-35-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No fim de semana, o André faz entregas e compara dois aplicativos. O A paga cinco reais por dia mais quatro por entrega; o B paga dezessete por dia mais dois por entrega. [engaging, energetic, conversational voice] O André faz a tabela entrega por entrega: com zero, cinco e dezessete; com uma, nove e dezenove; com duas, treze e vinte e um. Ele segue até os valores baterem, com seis entregas, vinte e nove reais nos dois. A Débora olha a distância: no começo, doze reais. A cada entrega, o A ganha quatro e o B ganha dois, então a distância cai dois. Doze dividido por dois dá seis entregas. A distância entre as saídas cai pela diferença das taxas a cada passo. [curious] E se o B pagasse dezoito por dia? A conta da Débora ainda dá um número de entregas? [short pause] [reassuring, encouraging voice] Dá treze dividido por dois, seis e meio, e não existe meia entrega. Com seis, o B ainda paga mais; com sete, o A já passou. O empate exato só acontece quando a distância é múltiplo da diferença das taxas. [pleased, lively voice] A tabela mostra cada valor e não erra, mas cresce passo a passo. A conta da distância chega direto, desde que as taxas sejam diferentes e a resposta caiba no problema.\n\n[engaging, energetic, conversational voice] Uma franquia inclui as primeiras unidades na mensalidade. Na última unidade incluída, o preço ainda está na parte horizontal. A inclinação começa com o consumo extra. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: avançar x, achar o empate e conferir pela regra. [engaging, energetic, conversational voice] Em x igual a zero, f dá três e g dá nove. [curious] Antes de avançar, aposte: f começa em três e g em nove. Quando as saídas empatarem, vão passar de doze? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-35-ideia-1",
+        "aula": 35,
+        "titulo": "A distância que encolhe",
+        "duracaoEstimadaS": 132,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "dois-apps-de-entrega",
+          "tabela-das-entregas",
+          "conta-da-distancia",
+          "cartao-do-plano",
+          "tabela-das-regras",
+          "computador-rl-2-35-4"
+        ],
+        "planos": [
+          {
+            "ancora": "No fim de semana, o André faz entregas e compara dois aplicativos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André faz a tabela entrega por entrega: com zero, cinco e dezessete; com uma, nove e dezenove; com duas, treze e vinte e um.",
+            "plano": "comparacao",
+            "alvo": "tabela-do-andre"
+          },
+          {
+            "alvo": "computador-rl-2-35-4",
+            "ancora": "Uma franquia inclui as primeiras unidades na mensalidade",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Em x igual a zero, f dá três e g dá nove.",
+            "plano": "conjunto",
+            "alvo": "tabela-das-regras"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No fim de semana, o André faz entregas e compara dois aplicativos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento do André; ele com o celular e os dois apps: “A: R$ 5 + R$ 4 por entrega” e “B: R$ 17 + R$ 2 por entrega”. Débora à escrivaninha com o caderno. Helena à esquerda."
+          },
+          {
+            "ancora": "No fim de semana, o André faz entregas e compara dois aplicativos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No fim de semana, o André faz entregas e compara dois aplicativos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No fim de semana, o André faz entregas e compara dois aplicativos.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André faz a tabela entrega por entrega: com zero, cinco e dezessete; com uma, nove e dezenove; com duas, treze e vinte e um.",
+            "alvo": "tabela-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a tabela do André: 0 → 5 e 17; 1 → 9 e 19; 2 → 13 e 21; … 6 → 29 e 29."
+          },
+          {
+            "ancora": "A Débora olha a distância: no começo, doze reais.",
+            "alvo": "conta-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: distância inicial 17 − 5 = 12; cai 4 − 2 = 2 por entrega; 12 ÷ 2 = 6."
+          },
+          {
+            "ancora": "E se o B pagasse dezoito por dia?",
+            "alvo": "conta-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 17 troca por 18, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se o B pagasse dezoito por dia? A conta da Débora ainda dá um número de entregas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o B pagasse dezoito por dia?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o B pagasse dezoito por dia?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dá treze dividido por dois, seis e meio, e não existe meia entrega.",
+            "alvo": "conta-da-debora",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, 13 ÷ 2 = 6,5, com a etiqueta “não é inteiro”; na esquerda, a tabela pula do 6 para o 7 sem empate."
+          },
+          {
+            "ancora": "A tabela mostra cada valor e não erra, mas cresce passo a passo.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada valor”; embaixo da direita, “Chega direto, com taxas diferentes”."
+          },
+          {
+            "ancora": "A tabela mostra cada valor e não erra, mas cresce passo a passo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A tabela mostra cada valor e não erra, mas cresce passo a passo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A tabela mostra cada valor e não erra, mas cresce passo a passo.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-35-4",
+            "ancora": "Uma franquia inclui as primeiras unidades na mensalidade",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Quando a conta começa a subir. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 35; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Avançar x”, “Achar o empate”, “Pela regra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Em x igual a zero, f dá três e g dá nove.",
+            "alvo": "tabela-das-regras",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela deitada só com a coluna x = 0 (f = 3, g = 9), o gráfico vazio e o botão “x + 1”."
+          },
+          {
+            "ancora": "Em x igual a zero, f dá três e g dá nove.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de avançar, aposte: f começa em três e g em nove.",
+            "alvo": "tabela-das-regras",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma coluna nova aparece."
+          },
+          {
+            "ancora": "Antes de avançar, aposte: f começa em três e g em nove. Quando as saídas empatarem, vão passar de doze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela deitada só com a coluna x = 0 (f = 3, g = 9), o gráfico vazio e o botão “x + 1”, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-35-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André vai fazer dez meses de cursinho para o Enem e compara dois. O A cobra cem reais de matrícula e cento e vinte por mês; o B, duzentos e cinquenta de matrícula e noventa por mês. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: o A custa cem mais cento e vinte vezes os meses; o B, duzentos e cinquenta mais noventa vezes os meses. Dois: no primeiro mês, o A sai mais barato. Três: quem começa mais barato continua mais barato. Quatro: vou no A, para os dez meses. [curious] Qual linha não se sustenta? [short pause] [reassuring, encouraging voice] A linha três. O B sobe menos por mês, então a distância entre os dois preços cai a cada mês. No quinto mês, os dois somam setecentos reais; depois, o B fica abaixo. Nos dez meses, o A dá mil e trezentos, e o B, mil cento e cinquenta. [confident, clear, unhurried voice] A linha três usou, sem dizer, que a mensalidade do A não é maior que a do B. Começar abaixo só garante ficar abaixo quando a regra que começa abaixo também sobe menos ou igual. [pleased, lively voice] O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato. [upbeat, encouraging voice] Identifique até quantos meses de curso o A seria a melhor escolha. [short pause] Guarde o critério que usou.",
+      "cena": {
+        "clipe": "video-35-conferir",
+        "aula": 35,
+        "titulo": "Conferir a solução: quem começa mais barato",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "folhetos-dos-cursinhos",
+          "solucao-em-linhas",
+          "grafico-das-retas"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai fazer dez meses de cursinho para o Enem e compara dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai fazer dez meses de cursinho para o Enem e compara dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo, à noite; os dois folhetos: “A: matrícula R$ 100, R$ 120 por mês” e “B: matrícula R$ 250, R$ 90 por mês”. Débora ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O André vai fazer dez meses de cursinho para o Enem e compara dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai fazer dez meses de cursinho para o Enem e compara dois.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André vai fazer dez meses de cursinho para o Enem e compara dois.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “A = 100 + 120m; B = 250 + 90m.” 2. “1º mês: A mais barato.” 3. “Começou mais barato, continua.” 4. “Vou no A.”"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "trajeto",
+            "detalhe": "Ao lado, o gráfico das duas retas cruzando em m = 5 (R$ 700); embaixo, “10 meses: A = 1300, B = 1150”."
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha três usou, sem dizer, que a mensalidade do A não é maior que a do B.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha a etiqueta “só vale se a taxa de A ≤ a de B”."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 3 e escreve “B sobe menos: empata no 5º mês e depois fica abaixo. 10 meses: B.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita e as duas retas cruzando no quinto mês, parada, enquanto quem assiste diz até quantos meses o A compensa"
+      },
+      "bloco": "video-35-conferir"
+    }
+  ]
+}

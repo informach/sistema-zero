@@ -1,0 +1,519 @@
+{
+  "aula": 13,
+  "titulo": "Garantir exige olhar o pior caso",
+  "manifesto": "cursos/matematica-olimpica/13-gavetas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai distribuir camisetas da turma em quatro tamanhos: P, M, G e GG. A Debinha quer garantir cinco pessoas com o mesmo tamanho, para a foto do time. [curious] Quantas pessoas garantem cinco do mesmo tamanho, sem saber quem vai pedir o quê? [short pause] [engaging, energetic, conversational voice] Ela montou o pior caso: quatro camisetas em cada caixa, e ainda nenhuma com cinco. São dezesseis. A próxima pessoa faz cinco numa caixa: dezessete. [confident, clear, unhurried voice] Com k caixas e a meta de r numa caixa, N é igual a k vezes r menos um, mais um. O k conta as caixas, e o r, quantos se quer na mesma. [thoughtful] Por que basta? Se nenhuma caixa tivesse r, cada uma teria no máximo r menos um. O total seria no máximo k vezes r menos um, menos que N. E uma pessoa a menos não basta: o pior caso mostra. [curious] E se a meta fosse uma camiseta só, de qualquer tamanho? [pleased, lively voice] Boa pergunta, Zappy! Então r é um, e a conta dá k vezes zero, mais um: uma pessoa basta. A fórmula aguenta o caso de fronteira. [thoughtful] No quadro de fronteira, a afirmação: dezessete é sempre o menor número que garante. Com camiseta de sobra, confirma. Mas se só existem duas camisetas GG, o pior caso é quatro, quatro, quatro e duas, e quinze já garantem. [pleased, lively voice] A condição que salva a fórmula: toda caixa pode receber pelo menos r menos um. [upbeat, encouraging voice] Refaça falando ou por escrito para cinco tamanhos, com a mesma meta de cinco pessoas. [short pause]",
+      "cena": {
+        "clipe": "video-13-ideia",
+        "aula": 13,
+        "titulo": "Camisetas de quatro tamanhos",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "mural-do-gremio-visionario",
+        "objetos": [
+          "caixas-de-tamanho",
+          "camiseta-da-turma",
+          "notacao-k-r-menos-um",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai distribuir camisetas da turma em quatro tamanhos: P, M, G e GG.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantas pessoas garantem cinco do mesmo tamanho, sem saber quem vai pedir o quê?",
+            "plano": "detalhe",
+            "alvo": "caixas-de-tamanho"
+          },
+          {
+            "ancora": "E se a meta fosse uma camiseta só, de qualquer tamanho?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "notacao-k-r-menos-um"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: dezessete é sempre o menor número que garante.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "A condição que salva a fórmula: toda caixa pode receber pelo menos r menos um.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Refaça falando ou por escrito para cinco tamanhos, com a mesma meta de cinco pessoas.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai distribuir camisetas da turma em quatro tamanhos: P, M, G e GG.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; Debinha diante de quatro caixas de papelão com as etiquetas P, M, G e GG e uma pilha de camisetas dobradas. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai distribuir camisetas da turma em quatro tamanhos: P, M, G e GG.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai distribuir camisetas da turma em quatro tamanhos: P, M, G e GG.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantas pessoas garantem cinco do mesmo tamanho, sem saber quem vai pedir o quê?",
+            "alvo": "caixas-de-tamanho",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro caixas vazias, com um ponto de interrogação sobre elas."
+          },
+          {
+            "ancora": "Quantas pessoas garantem cinco do mesmo tamanho, sem saber quem vai pedir o quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas pessoas garantem cinco do mesmo tamanho, sem saber quem vai pedir o quê?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela montou o pior caso: quatro camisetas em cada caixa, e ainda nenhuma com cinco.",
+            "alvo": "caixas-de-tamanho",
+            "mecanismo": "contar",
+            "detalhe": "Quatro camisetas entram em cada caixa, uma de cada vez; o contador marca 16; a 17ª cai na caixa M, que ganha contorno."
+          },
+          {
+            "ancora": "Com k caixas e a meta de r numa caixa, N é igual a k vezes r menos um, mais um.",
+            "alvo": "notacao-k-r-menos-um",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das caixas: N = k(r − 1) + 1; sob o k, “caixas”; sob o r, “a meta numa caixa”; ao lado, 4 · 4 + 1 = 17."
+          },
+          {
+            "ancora": "Por que basta?",
+            "alvo": "notacao-k-r-menos-um",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado, a prova curta em duas linhas: “sem r em nenhuma: total ≤ k(r − 1) < N” e “com k(r − 1), o pior caso ainda não tem r”."
+          },
+          {
+            "ancora": "E se a meta fosse uma camiseta só, de qualquer tamanho?",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece ao lado das caixas, com uma camiseta dobrada."
+          },
+          {
+            "ancora": "E se a meta fosse uma camiseta só, de qualquer tamanho?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se a meta fosse uma camiseta só, de qualquer tamanho?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se a meta fosse uma camiseta só, de qualquer tamanho?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "notacao-k-r-menos-um",
+            "mecanismo": "troca-estado",
+            "detalhe": "A notação vira 4 · 0 + 1 = 1; uma única camiseta numa caixa ganha contorno."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: dezessete é sempre o menor número que garante.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece; Afirmação: “17 é sempre o menor que garante.”; Casos: “camisetas de sobra: 17”, com um visto, e “só 2 GG: 4 + 4 + 4 + 2 + 1 = 15”, com um X."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: dezessete é sempre o menor número que garante.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: dezessete é sempre o menor número que garante.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A condição que salva a fórmula: toda caixa pode receber pelo menos r menos um.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “toda caixa aceita r − 1”."
+          },
+          {
+            "ancora": "Refaça falando ou por escrito para cinco tamanhos, com a mesma meta de cinco pessoas.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "O quadro de fronteira e a notação, parados."
+          },
+          {
+            "ancora": "Refaça falando ou por escrito para cinco tamanhos, com a mesma meta de cinco pessoas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Refaça falando ou por escrito para cinco tamanhos, com a mesma meta de cinco pessoas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação, as camisetas de sobra que confirmam, as duas camisetas GG que derrubam e a condição, parado, enquanto quem assiste refaz a conta para cinco tamanhos"
+      },
+      "bloco": "video-13-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A turma do Dedé e da Debinha tem trinta e dois alunos. A dúvida da semana: dá para garantir dois que fazem aniversário no mesmo mês? [engaging, energetic, conversational voice] O Dedé pegou a lista da turma e achou dois aniversários em março. Concluiu que sim. A Debinha montou o pior caso: doze meses, um aniversário em cada, doze alunos sem repetir. O próximo aluno repete um mês, e a turma tem muito mais que isso. [curious] Os dois chegaram ao mesmo sim. O que cada método garante? [short pause] [pleased, lively voice] A lista mostra o que aconteceu; o pior caso mostra o que é garantido. A lista vale para esta turma. O pior caso vale para qualquer turma com mais de doze alunos, enquanto o ano tiver doze meses. [upbeat, encouraging voice] Agora é a sua vez, com peças e caixas. O plano tem três passos: pior caso, três em cada; mais uma; e contar. [engaging, energetic, conversational voice] Três caixas e um montinho de peças. A meta é quatro numa caixa. [curious] Antes de pôr: com três caixas, bastam quatro peças para garantir quatro numa caixa? [short pause] [upbeat, encouraging voice] Distribua as peças e teste sua hipótese.",
+      "cena": {
+        "clipe": "video-13-ideia-1",
+        "aula": 13,
+        "titulo": "Aniversários: a lista ou o pior caso",
+        "duracaoEstimadaS": 80,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "lista-de-aniversarios",
+          "caixas-dos-meses",
+          "cartao-do-plano",
+          "caixas-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A turma do Dedé e da Debinha tem trinta e dois alunos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé pegou a lista da turma e achou dois aniversários em março.",
+            "plano": "comparacao",
+            "alvo": "lista-de-aniversarios"
+          },
+          {
+            "ancora": "Agora é a sua vez, com peças e caixas.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Três caixas e um montinho de peças.",
+            "plano": "conjunto",
+            "alvo": "caixas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A turma do Dedé e da Debinha tem trinta e dois alunos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé e Debinha de uniforme, sentados lado a lado; no mural, o calendário do ano. Helena à esquerda."
+          },
+          {
+            "ancora": "A turma do Dedé e da Debinha tem trinta e dois alunos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A turma do Dedé e da Debinha tem trinta e dois alunos.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A turma do Dedé e da Debinha tem trinta e dois alunos.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé pegou a lista da turma e achou dois aniversários em março.",
+            "alvo": "lista-de-aniversarios",
+            "mecanismo": "contorno",
+            "detalhe": "Na metade esquerda, a lista da turma com dois nomes de março destacados."
+          },
+          {
+            "ancora": "A Debinha montou o pior caso: doze meses, um aniversário em cada, doze alunos sem repetir.",
+            "alvo": "caixas-dos-meses",
+            "mecanismo": "mover",
+            "detalhe": "Na metade direita, na mesma altura, doze caixas de mês com um aluno em cada; o próximo cai em março, que ganha contorno; embaixo, “32 > 12”."
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo sim. O que cada método garante?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo sim.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo sim.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A lista mostra o que aconteceu; o pior caso mostra o que é garantido.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da lista, “esta turma”; embaixo do pior caso, “qualquer turma com mais de 12”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com peças e caixas.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 3 em cada”, “Mais uma”, “Contar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com peças e caixas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três caixas e um montinho de peças.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as três caixas abertas e vazias e o montinho de peças embaixo."
+          },
+          {
+            "ancora": "Três caixas e um montinho de peças.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pôr: com três caixas, bastam quatro peças para garantir quatro numa caixa?",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça sai do montinho."
+          },
+          {
+            "ancora": "Antes de pôr: com três caixas, bastam quatro peças para garantir quatro numa caixa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as três caixas vazias do jogo e o montinho de peças, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-13-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze. [confident, clear, unhurried voice] Meu palpite: com seis números de um a onze, dois sempre somam doze. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: formo duplas que somam doze, um e onze, dois e dez, três e nove, quatro e oito, cinco e sete. Linha dois: são cinco duplas, cinco caixas. Linha três: seis números em cinco caixas, dois caem na mesma dupla. Linha quatro: então sempre há dois que somam doze. [curious] Procure seis números que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Um, dois, três, quatro, cinco e seis: nenhum par soma doze. O seis não entrou em dupla nenhuma. A linha dois supôs, sem dizer, que as caixas cobrem todos os números. O seis forma uma caixa sozinho: são seis caixas. [pleased, lively voice] O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho. Com sete números, no máximo um fica no seis, e seis caem em cinco duplas: dois na mesma. [upbeat, encouraging voice] Diga ou escreva a condição que as caixas precisam cumprir para o argumento das gavetas valer. [short pause]",
+      "cena": {
+        "clipe": "video-13-conferir",
+        "aula": 13,
+        "titulo": "Prova ou contraexemplo: duplas que somam doze",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "cartoes-de-um-a-onze",
+          "prova-em-linhas",
+          "duplas-em-caixas"
+        ],
+        "planos": [
+          {
+            "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que as caixas precisam cumprir para o argumento das gavetas valer.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé com onze cartões numerados de 1 a 11; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Meu palpite: com seis números de um a onze, dois sempre somam doze.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Duplas de soma 12: 1 e 11, 2 e 10, 3 e 9, 4 e 8, 5 e 7.” 2. “5 duplas: 5 caixas.” 3. “6 números em 5 caixas: 2 na mesma.” 4. “Sempre há 2 que somam 12.”"
+          },
+          {
+            "ancora": "Procure seis números que derrubam a linha quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure seis números que derrubam a linha quatro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure seis números que derrubam a linha quatro.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Um, dois, três, quatro, cinco e seis: nenhum par soma doze.",
+            "alvo": "duplas-em-caixas",
+            "mecanismo": "contorno",
+            "detalhe": "Os cartões de 1 a 6 acendem; o 6 fica sozinho, fora das cinco caixas de dupla."
+          },
+          {
+            "ancora": "A linha dois supôs, sem dizer, que as caixas cobrem todos os números.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da linha 2, o rótulo “supôs: todo número numa caixa”; uma sexta caixa aparece com o 6."
+          },
+          {
+            "ancora": "O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca as linhas 2 a 4 e escreve: “6 caixas: as 5 duplas e o 6.” e “7 números: no máximo 1 no 6, e 6 em 5 duplas: 2 na mesma.”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu: são seis caixas, as cinco duplas e o seis sozinho.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que as caixas precisam cumprir para o argumento das gavetas valer.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a condição que as caixas precisam cumprir para o argumento das gavetas valer.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que as caixas precisam cumprir para o argumento das gavetas valer.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com as seis caixas e os sete números, enquanto quem assiste enuncia a condição das caixas"
+      },
+      "bloco": "video-13-conferir"
+    }
+  ]
+}

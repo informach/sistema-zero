@@ -1,5 +1,7 @@
 # Educação financeira • Inventor: Entendendo as escolhas financeiras
 
+Para gravar e importar, use a [montagem do Inventor](../simuladores/README.md) com as demonstrações e a prática no computador. Os arquivos desta disciplina são as fontes editoriais.
+
 Curso com dois vídeos previstos por aula, uma prática interativa obrigatória e apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 
 - [Abrir o percurso](index.html).

@@ -40,7 +40,7 @@
                   "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Com a₁ = 2 e a₂ = 5, o a₅ vai passar de 20?",
+                    "pergunta": "Cada termo é a soma dos dois anteriores. Começando com 2 e 5, o quinto termo passa de 20?",
                     "opcoes": ["Passa de 20", "Não passa"]
                   },
                   "fronteira": {
@@ -161,7 +161,7 @@
                   "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Agora a₁ = 3 em vez de 2, e a₂ continua 5. Quanto o a₅ muda?",
+                    "pergunta": "Some sempre os dois termos anteriores. Se o início muda de 2 e 5 para 3 e 5, quanto muda o quinto termo?",
                     "opcoes": ["Sobe 1", "Sobe 2", "Sobe 3"]
                   },
                   "fronteira": {

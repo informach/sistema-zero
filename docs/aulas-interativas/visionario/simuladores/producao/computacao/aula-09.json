@@ -1,0 +1,513 @@
+{
+  "aula": 9,
+  "titulo": "Quando a IA erra",
+  "manifesto": "cursos/computacao/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O canal de vídeos do Dedé tem dois filtros de comentários. O primeiro é uma regra escrita por ele: comentário com link vai para revisão. O segundo é um modelo de inteligência artificial, treinado com milhares de comentários marcados como ofensivos ou não. O modelo aprendeu padrões com os exemplos. [curious] Aí alguém comentou: esse vídeo ficou monstro. A regra deixou passar. O modelo bloqueou. [interested, animated voice] Por que esse comentário passa pelo filtro? [short pause] [pleased, lively voice] Porque ele não tem link. [engaging, energetic, conversational voice] O que você acha, Zappy? [playful] Esse modelo é inteligente ou só viu muito comentário? [confident, clear, unhurried voice] Nos exemplos, monstro quase sempre vinha num xingamento. Uma pessoa entende a gíria pelo contexto. [thoughtful] Quando os dois discordam, o que fazer antes de decidir? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai comparar a regra e o modelo da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a09-p01",
+        "aula": 9,
+        "titulo": "Dois modos de decidir",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "quarto-do-dede",
+        "objetos": [
+          "canal-do-dede",
+          "regra-do-link",
+          "modelo-treinado",
+          "exemplos-marcados",
+          "comentario-elogio",
+          "duas-saidas-do-filtro",
+          "conflito-sem-veredito",
+          "regra-e-modelo-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O canal de vídeos do Dedé",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O primeiro é uma regra escrita por ele:",
+            "plano": "detalhe",
+            "alvo": "regra-do-link"
+          },
+          {
+            "ancora": "O segundo é um modelo de inteligência artificial,",
+            "plano": "detalhe",
+            "alvo": "exemplos-marcados"
+          },
+          {
+            "ancora": "aprendeu padrões com os exemplos.",
+            "plano": "detalhe",
+            "alvo": "modelo-treinado"
+          },
+          {
+            "ancora": "esse vídeo ficou monstro.",
+            "plano": "detalhe",
+            "alvo": "comentario-elogio"
+          },
+          {
+            "ancora": "O modelo bloqueou.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por que esse comentário passa pelo filtro?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Porque ele não tem link.",
+            "plano": "detalhe",
+            "alvo": "regra-do-link"
+          },
+          {
+            "ancora": "O que você acha, Zappy?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Esse modelo é inteligente ou só viu muito comentário?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "monstro quase sempre vinha num xingamento.",
+            "plano": "detalhe",
+            "alvo": "exemplos-marcados"
+          },
+          {
+            "ancora": "Quando os dois discordam,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O canal de vídeos do Dedé",
+            "alvo": "canal-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé: ele na escrivaninha com microfone e luz de gravação; na tela, a página genérica do canal com comentários em balões cinza"
+          },
+          {
+            "ancora": "O canal de vídeos do Dedé",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O canal de vídeos do Dedé",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O primeiro é uma regra escrita por ele:",
+            "alvo": "regra-do-link",
+            "mecanismo": "aparecer",
+            "detalhe": "A cena vira esquema na bancada: à esquerda, um cartão com a regra escrita, um ícone de link e uma seta para \"revisão\""
+          },
+          {
+            "ancora": "O primeiro é uma regra escrita por ele:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O segundo é um modelo de inteligência artificial,",
+            "alvo": "exemplos-marcados",
+            "mecanismo": "contar",
+            "detalhe": "À direita, uma pilha de comentários de exemplo em balões cinza, cada um com uma etiqueta \"ofensivo\" ou \"ok\"; a pilha cresce enquanto é dita"
+          },
+          {
+            "ancora": "O segundo é um modelo de inteligência artificial,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "aprendeu padrões com os exemplos.",
+            "alvo": "modelo-treinado",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "A pilha de exemplos entra numa caixa \"modelo\", que fica com padrões desenhados por dentro, sem nenhuma regra escrita"
+          },
+          {
+            "ancora": "aprendeu padrões com os exemplos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "esse vídeo ficou monstro.",
+            "alvo": "comentario-elogio",
+            "mecanismo": "aparecer",
+            "detalhe": "No meio da bancada, um balão novo com \"ficou monstro\" e um coração; é o único texto legível"
+          },
+          {
+            "ancora": "esse vídeo ficou monstro.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O modelo bloqueou.",
+            "alvo": "duas-saidas-do-filtro",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O balão passa pela regra, que fica com o sinal de passagem livre, e pelo modelo, que acende um bloqueio; as duas saídas ficam lado a lado"
+          },
+          {
+            "ancora": "O modelo bloqueou.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Por que esse comentário passa pelo filtro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por que esse comentário passa pelo filtro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Porque ele não tem link.",
+            "alvo": "regra-do-link",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno percorre o balão e não encontra o ícone de link; o sinal da regra continua de passagem livre"
+          },
+          {
+            "ancora": "Porque ele não tem link.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Porque ele não tem link.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Porque ele não tem link.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O que você acha, Zappy?",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece no canto de cima, longe do balão e das duas saídas, de braços cruzados"
+          },
+          {
+            "ancora": "O que você acha, Zappy?",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O que você acha, Zappy?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Esse modelo é inteligente ou só viu muito comentário?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "monstro quase sempre vinha num xingamento.",
+            "alvo": "exemplos-marcados",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Na pilha de exemplos, vários balões com a palavra destacada e a etiqueta \"ofensivo\" acendem; o Zappy, parado no canto, acompanha"
+          },
+          {
+            "ancora": "monstro quase sempre vinha num xingamento.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "monstro quase sempre vinha num xingamento.",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quando os dois discordam,",
+            "alvo": "conflito-sem-veredito",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "As duas saídas, livre e bloqueado, lado a lado, com um espaço vazio pulsando entre elas; o Zappy sai pelo canto"
+          },
+          {
+            "ancora": "Quando os dois discordam, o que fazer antes de decidir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "regra-e-modelo-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, um sensor e uma pilha de fotos de folhas, cada um com a saída escondida"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas saídas do filtro com o espaço vazio entre elas e, ao fundo, o sensor e as fotos de folhas da horta; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] O filtro de comentários do Dedé é um classificador: separa ofensivo de não ofensivo. Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria. Sem gíria, acertou 19; com gíria, 9. [engaging, energetic, conversational voice] No total, 28 de 32, quase 90%. Parece ótimo. Só que essa média junta dois grupos diferentes. [interested, animated voice] Com gíria, qual foi a taxa de acerto? Pode responder falando ou escrever no caderno da atividade. [short pause] [pleased, lively voice] 75%: 9 de 12. Sem gíria, 95%. A média geral escondia uma diferença de vinte pontos. [engaging, energetic, conversational voice] Por isso, o desempenho de um modelo se olha grupo por grupo, e vale investigar se faltaram exemplos de algum grupo no treino. [playful] Vou testar de novo com os comentários do treino. [thoughtful] Por que usar comentários que o modelo já viu no treino daria uma nota boa demais? [short pause]\n\n[engaging, energetic, conversational voice] Se o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões. Na planilha da feira, o mesmo problema aparece quando eu uso só o começo da fila para estimar a espera do dia inteiro.\n\n[engaging, energetic, conversational voice] Neste modelo simples, uma mensagem vira um número. O vizinho mais próximo é o exemplo de treino com o sinal mais parecido. Uso a classe dele como previsão. Se dois empatarem, uso o primeiro. Vou separar os erros por grupo antes de incluir novos exemplos.\n\n[upbeat, encouraging voice] Agora é a sua vez: compare a regra e o modelo da horta e, depois, ache o grupo em que o classificador mais erra.",
+      "cena": {
+        "clipe": "computacao-visionario-a09-p02",
+        "aula": 9,
+        "titulo": "O placar por grupo",
+        "duracaoEstimadaS": 104,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "teste-do-classificador",
+          "grupo-sem-giria",
+          "grupo-com-giria",
+          "media-geral",
+          "barras-por-grupo",
+          "treino-e-teste",
+          "fotos-da-sombra",
+          "computador-vi-0-9-3",
+          "computador-vi-0-9-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O filtro de comentários do Dedé é um classificador:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Sem gíria, acertou 19; com gíria, 9.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "No total, 28 de 32, quase 90%.",
+            "plano": "detalhe",
+            "alvo": "media-geral"
+          },
+          {
+            "ancora": "Com gíria, qual foi a taxa de acerto?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "75%: 9 de 12.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o desempenho de um modelo se olha grupo por grupo,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Vou testar de novo com os comentários do treino.",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-9-3",
+            "ancora": "Se o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-0-9-4",
+            "ancora": "Neste modelo simples, uma mensagem vira um número",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O filtro de comentários do Dedé é um classificador:",
+            "alvo": "teste-do-classificador",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé e a Debinha na bancada, com a caixa do modelo no meio e duas bandejas de saída, \"ofensivo\" e \"ok\""
+          },
+          {
+            "ancora": "O filtro de comentários do Dedé é um classificador:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O filtro de comentários do Dedé é um classificador:",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O filtro de comentários do Dedé é um classificador:",
+            "alvo": "debinha-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria.",
+            "alvo": "grupo-sem-giria",
+            "mecanismo": "contar",
+            "detalhe": "Duas pilhas de balões cinza lado a lado, uma de 20 com textura lisa e outra de 12 com textura pontilhada; cada pilha acende quando é dita"
+          },
+          {
+            "ancora": "Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Sem gíria, acertou 19; com gíria, 9.",
+            "alvo": "grupo-com-giria",
+            "mecanismo": "contar",
+            "detalhe": "Em cada pilha, os balões certos ganham um sinal redondo e os errados, um sinal em xis: 19 e 1 de um lado, 9 e 3 do outro"
+          },
+          {
+            "ancora": "Sem gíria, acertou 19; com gíria, 9.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No total, 28 de 32, quase 90%.",
+            "alvo": "media-geral",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "As duas pilhas se juntam numa barra só, em escala fixa de 0 a 100, que para perto de 90"
+          },
+          {
+            "ancora": "No total, 28 de 32, quase 90%.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Com gíria, qual foi a taxa de acerto? Pode responder falando ou escrever no caderno da atividade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Com gíria, qual foi a taxa de acerto?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "75%: 9 de 12.",
+            "alvo": "barras-por-grupo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A barra geral se separa em duas barras na mesma escala, 95 e 75, lado a lado, com a diferença de 20 marcada entre elas"
+          },
+          {
+            "ancora": "75%: 9 de 12.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "75%: 9 de 12.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o desempenho de um modelo se olha grupo por grupo,",
+            "alvo": "barras-por-grupo",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado das duas barras, com a etiqueta \"por grupo\" no alto"
+          },
+          {
+            "ancora": "o desempenho de um modelo se olha grupo por grupo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Vou testar de novo com os comentários do treino.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
+            "alvo": "treino-e-teste",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado, a pilha de exemplos do treino e uma pilha de comentários novos, ainda sem etiqueta; nenhuma é escolhida"
+          },
+          {
+            "ancora": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-9-3",
+            "ancora": "Se o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-0-9-4",
+            "ancora": "Neste modelo simples, uma mensagem vira um número",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Quem o modelo deixa de fora?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "fotos-da-sombra",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, as fotos de folhas da horta separadas em sol e sombra, com os acertos escondidos"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as pilhas de treino e de comentários novos lado a lado e, ao fundo, as fotos de folhas da horta em sol e sombra; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

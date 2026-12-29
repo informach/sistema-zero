@@ -1,0 +1,501 @@
+{
+  "aula": 6,
+  "titulo": "Equações, restrições e soluções que precisam voltar ao início",
+  "manifesto": "cursos/matematica-olimpica/06-equacoes-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está montando uma fase do jogo que ele publica no Estúdio: dois baús guardam quinze cristais, e o baú dourado tem três a mais que o prateado. [curious] Quantos cristais vão em cada baú? [short pause] [engaging, energetic, conversational voice] Ele testou pares que somam quinze: oito e sete têm diferença um; nove e seis, diferença três. Achou, mas por tentativa. [confident, clear, unhurried voice] Para valer em qualquer fase, ele escreveu: x mais y igual a S, e x menos y igual a D. O x é o baú dourado, o y é o prateado, o S é a soma e o D é a diferença. Somar as duas equações cancela o y e deixa duas vezes x. Então x é S mais D sobre dois, e y é S menos D sobre dois. [pleased, lively voice] Com quinze e três, x é dezoito sobre dois, nove, e y é seis. E a conta mostra mais: as equações não deixam outro par, porque x e y saem delas sem escolha. [thoughtful] Mas cristal não se parte. Com soma quinze e diferença quatro, x daria dezenove sobre dois, nove e meio. Para os cristais saírem inteiros, S mais D precisa ser par. [upbeat, encouraging voice] Escolha uma soma e uma diferença e diga ou escreva, antes de calcular, se os cristais saem inteiros. [short pause]",
+      "cena": {
+        "clipe": "video-6-ideia",
+        "aula": 6,
+        "titulo": "Os cristais dos dois baús",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "notebook",
+          "bau-de-cristais",
+          "tabela-de-pares",
+          "notacao-sistema",
+          "quadro-branco"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está montando uma fase do jogo que ele publica no Estúdio: dois baús guardam quinze cristais, e o baú dourado tem três a mais que o prateado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantos cristais vão em cada baú?",
+            "plano": "detalhe",
+            "alvo": "bau-de-cristais"
+          },
+          {
+            "ancora": "Mas cristal não se parte.",
+            "plano": "medio",
+            "alvo": "notacao-sistema"
+          },
+          {
+            "ancora": "Escolha uma soma e uma diferença e diga ou escreva, antes de calcular, se os cristais saem inteiros.",
+            "plano": "conjunto",
+            "alvo": "notacao-sistema"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está montando uma fase do jogo que ele publica no Estúdio: dois baús guardam quinze cristais, e o baú dourado tem três a mais que o prateado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele à escrivaninha com o editor do jogo aberto; na tela, um baú dourado e um prateado e o texto “15 cristais; o dourado tem 3 a mais”. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está montando uma fase do jogo que ele publica no Estúdio: dois baús guardam quinze cristais, e o baú dourado tem três a mais que o prateado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está montando uma fase do jogo que ele publica no Estúdio: dois baús guardam quinze cristais, e o baú dourado tem três a mais que o prateado.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quantos cristais vão em cada baú?",
+            "alvo": "bau-de-cristais",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os dois baús, cada um com um ponto de interrogação."
+          },
+          {
+            "ancora": "Quantos cristais vão em cada baú?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos cristais vão em cada baú?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ele testou pares que somam quinze: oito e sete têm diferença um; nove e seis, diferença três.",
+            "alvo": "tabela-de-pares",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma tabela de pares que somam 15: 8 e 7 com diferença 1; 9 e 6 com diferença 3, aceso."
+          },
+          {
+            "ancora": "Para valer em qualquer fase, ele escreveu: x mais y igual a S, e x menos y igual a D.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro branco: x + y = S e x − y = D; embaixo de cada letra, o nome escrito: “dourado”, “prateado”, “soma”, “diferença”."
+          },
+          {
+            "ancora": "Somar as duas equações cancela o y e deixa duas vezes x.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As duas equações uma sobre a outra; +y e −y se riscam; embaixo, 2x = S + D, x = (S + D)/2 e y = (S − D)/2."
+          },
+          {
+            "ancora": "Com quinze e três, x é dezoito sobre dois, nove, e y é seis.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das fórmulas: x = 18/2 = 9 e y = 6; ao lado, “um par só”."
+          },
+          {
+            "ancora": "Mas cristal não se parte.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de frente; ao lado dela, x = 19/2 = 9,5 riscado e, embaixo, “S + D par”."
+          },
+          {
+            "ancora": "Mas cristal não se parte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Mas cristal não se parte.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Escolha uma soma e uma diferença e diga ou escreva, antes de calcular, se os cristais saem inteiros.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro com as duas fórmulas, parado."
+          },
+          {
+            "ancora": "Escolha uma soma e uma diferença e diga ou escreva, antes de calcular, se os cristais saem inteiros.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Escolha uma soma e uma diferença e diga ou escreva, antes de calcular, se os cristais saem inteiros.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro com as duas equações somadas e as fórmulas de x e de y, parado, enquanto quem assiste diz se os cristais saem inteiros"
+      },
+      "bloco": "video-6-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino da OBMEP, a dupla recebeu uma equação: a raiz quadrada de x mais seis é igual a x. [engaging, energetic, conversational voice] O Dedé elevou os dois lados ao quadrado: x mais seis igual a x ao quadrado. Fatorou e achou dois candidatos, três e menos dois. A Debinha começou pelo enunciado: uma raiz quadrada nunca é negativa, então x precisa ser maior ou igual a zero. Depois desenhou as duas curvas. [curious] Os dois métodos concordam? [short pause] [thoughtful] No quadro de fronteira, a ideia do Dedé vira uma afirmação: elevar os dois lados ao quadrado não muda as soluções. [confident, clear, unhurried voice] Com três, a raiz de nove é três: confirma. Com menos dois, a raiz de quatro é dois, e o lado direito é menos dois. [pleased, lively voice] Menos dois cai. Dois e menos dois têm o mesmo quadrado, e por isso elevar ao quadrado pode criar candidatos. A afirmação só vale quando os dois lados têm o mesmo sinal, aqui com x maior ou igual a zero. A álgebra do Dedé acha os candidatos depressa e serve para muitas equações. O gráfico mostra quantas soluções existem, mas não dá o valor exato. O que generaliza é o hábito da Debinha: escrever a restrição antes, porque a resposta das equações ainda precisa voltar ao enunciado.\n\n[engaging, energetic, conversational voice] Em uma redução de vinte por cento, fica oitenta por cento. Começando com cem, depois de uma hora restam oitenta. Na hora seguinte, a perda é calculada sobre oitenta. É o mesmo fator repetido, por isso usamos uma potência.\n\n[upbeat, encouraging voice] Agora é a sua vez, com pares de números. O plano tem três passos: testar os pares, voltar ao enunciado e perguntar se só um par serve. [engaging, energetic, conversational voice] Os pares da tabela somam sete, e a diferença pedida é cinco. [curious] Antes de testar, aposte: quantos pares somam sete e têm diferença cinco? [short pause] [upbeat, encouraging voice] Teste os pares e confira as duas condições.",
+      "cena": {
+        "clipe": "video-6-ideia-1",
+        "aula": 6,
+        "titulo": "A raiz que não volta",
+        "duracaoEstimadaS": 133,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "folha-do-treino",
+          "grafico-de-duas-curvas",
+          "quadro-de-fronteira",
+          "cartao-do-plano",
+          "tabela-do-jogo",
+          "computador-vi-2-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No treino da OBMEP, a dupla recebeu uma equação: a raiz quadrada de x mais seis é igual a x.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé elevou os dois lados ao quadrado: x mais seis igual a x ao quadrado.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-dede"
+          },
+          {
+            "ancora": "No quadro de fronteira, a ideia do Dedé vira uma afirmação: elevar os dois lados ao quadrado não muda as soluções.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "A álgebra do Dedé acha os candidatos depressa e serve para muitas equações.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "alvo": "computador-vi-2-6-3",
+            "ancora": "Em uma redução de vinte por cento, fica oitenta por cento",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez, com pares de números.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os pares da tabela somam sete, e a diferença pedida é cinco.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino da OBMEP, a dupla recebeu uma equação: a raiz quadrada de x mais seis é igual a x.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé e Debinha nas banquetas, com a folha do treino: √(x + 6) = x. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino da OBMEP, a dupla recebeu uma equação: a raiz quadrada de x mais seis é igual a x.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino da OBMEP, a dupla recebeu uma equação: a raiz quadrada de x mais seis é igual a x.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No treino da OBMEP, a dupla recebeu uma equação: a raiz quadrada de x mais seis é igual a x.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé elevou os dois lados ao quadrado: x mais seis igual a x ao quadrado.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda: x + 6 = x², x² − x − 6 = 0, (x − 3)(x + 2) = 0, x = 3 ou x = −2."
+          },
+          {
+            "ancora": "A Debinha começou pelo enunciado: uma raiz quadrada nunca é negativa, então x precisa ser maior ou igual a zero.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: “x ≥ 0” no alto; o gráfico de y = √(x + 6) e de y = x, com um cruzamento só."
+          },
+          {
+            "ancora": "Os dois métodos concordam?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas, lado a lado."
+          },
+          {
+            "ancora": "Os dois métodos concordam?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os dois métodos concordam?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os dois métodos concordam?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de fronteira, a ideia do Dedé vira uma afirmação: elevar os dois lados ao quadrado não muda as soluções.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Elevar ao quadrado não muda as soluções.”"
+          },
+          {
+            "ancora": "Com três, a raiz de nove é três: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos: “x = 3: √9 = 3” com um visto verde; “x = −2: √4 = 2 ≠ −2” com um x vermelho."
+          },
+          {
+            "ancora": "Menos dois cai.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “os dois lados com o mesmo sinal: x ≥ 0”."
+          },
+          {
+            "ancora": "A álgebra do Dedé acha os candidatos depressa e serve para muitas equações.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da metade esquerda, “Acha candidatos”; embaixo da direita, “Restrição antes, conferência depois”; uma seta de cada metade volta à folha √(x + 6) = x."
+          },
+          {
+            "alvo": "computador-vi-2-6-3",
+            "ancora": "Em uma redução de vinte por cento, fica oitenta por cento",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Uma parte do que sobrou. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez, com pares de números.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Testar os pares”, “Voltar ao enunciado”, “Só um par?”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com pares de números.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os pares da tabela somam sete, e a diferença pedida é cinco.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela dos pares que somam 7 (4 e 3, 5 e 2, 6 e 1, 7 e 0), sem nenhuma diferença à mostra, e o gráfico com a linha tracejada no 5."
+          },
+          {
+            "ancora": "Os pares da tabela somam sete, e a diferença pedida é cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de testar, aposte: quantos pares somam sete e têm diferença cinco?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum par aceso."
+          },
+          {
+            "ancora": "Antes de testar, aposte: quantos pares somam sete e têm diferença cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela dos pares que somam sete, sem nenhuma diferença à mostra, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-6-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: x mais y igual a S, e x menos y igual a D. Linha dois: somando, x é S mais D sobre dois, e y é S menos D sobre dois. Linha três: S e D são pares, então x e y são inteiros. Linha quatro: logo, para quaisquer S e D pares, a súmula tem um placar possível. [curious] Que súmula derruba a linha quatro? [short pause] [reassuring, encouraging voice] Uma súmula com S igual a quatro e D igual a dez. As contas andam: x é sete e y é menos três. Mas nenhuma equipe faz menos três pontos. [thoughtful] As linhas um a três estão certas. A linha quatro usou, sem dizer, que y não fica negativo. Isso só vale quando D é menor ou igual a S, porque os pontos da outra equipe são S menos D sobre dois. [pleased, lively voice] O Dedé reescreveu a linha quatro: para S e D pares, com D menor ou igual a S, existe um placar. O domínio são os placares de pontos inteiros e não negativos. [upbeat, encouraging voice] Diga ou escreva as duas condições que fazem uma súmula de soma e diferença ter placar, e por que cada uma é necessária. [short pause]",
+      "cena": {
+        "clipe": "video-6-conferir",
+        "aula": 6,
+        "titulo": "Prova ou contraexemplo: o placar que não existe",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "sumula-da-gincana",
+          "prova-em-linhas",
+          "notacao-sistema"
+        ],
+        "planos": [
+          {
+            "ancora": "Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: para S e D pares, com D menor ou igual a S, existe um placar.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva as duas condições que fazem uma súmula de soma e diferença ter placar, e por que cada uma é necessária.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé de uniforme com uma pilha de súmulas na carteira; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na gincana do grêmio, o Dedé confere as súmulas: as duas equipes somam S pontos, e a vencedora fez D pontos a mais.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. x + y = S e x − y = D. 2. x = (S + D)/2 e y = (S − D)/2. 3. S e D pares: x e y inteiros. 4. Logo, para S e D pares, existe um placar."
+          },
+          {
+            "ancora": "Que súmula derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Que súmula derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que súmula derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que súmula derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Uma súmula com S igual a quatro e D igual a dez.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado das linhas: S = 4, D = 10, x = 7, y = −3; o −3 ganha contorno vermelho."
+          },
+          {
+            "ancora": "As linhas um a três estão certas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 4 ganha contorno; ao lado, “y ≥ 0 exige D ≤ S”."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: para S e D pares, com D menor ou igual a S, existe um placar.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 4 e escreve “4. Para S e D pares, com D ≤ S, existe um placar.”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: para S e D pares, com D menor ou igual a S, existe um placar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: para S e D pares, com D menor ou igual a S, existe um placar.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: para S e D pares, com D menor ou igual a S, existe um placar.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva as duas condições que fazem uma súmula de soma e diferença ter placar, e por que cada uma é necessária.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva as duas condições que fazem uma súmula de soma e diferença ter placar, e por que cada uma é necessária.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva as duas condições que fazem uma súmula de soma e diferença ter placar, e por que cada uma é necessária.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha quatro reescrita e a condição escrita ao lado, enquanto quem assiste enuncia as duas condições falando ou por escrito"
+      },
+      "bloco": "video-6-conferir"
+    }
+  ]
+}

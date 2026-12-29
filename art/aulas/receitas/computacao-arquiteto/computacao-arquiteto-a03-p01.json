@@ -1,0 +1,332 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-03-1-00",
+      "id": "aberta-03-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé está desenhando a estampa da camiseta da feira:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se o nível ainda não chegou a zero,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-01",
+      "id": "aberta-03-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se o nível ainda não chegou a zero,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com nível 2, quantos triângulos aparecem?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-02",
+      "id": "aberta-03-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "chama a mesma regra três vezes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No nível zero, não desenha nada e para.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-03",
+      "id": "aberta-03-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No nível zero, não desenha nada e para.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se chama recursão,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-04",
+      "id": "aberta-03-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chama recursão,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o notebook ficou desenhando até o limite de segurança cortar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-05",
+      "id": "aberta-03-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o notebook ficou desenhando até o limite de segurança cortar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com nível 2, quantos triângulos aparecem?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-06",
+      "id": "aberta-03-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com nível 2, quantos triângulos aparecem?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quatro: o grande e os três do nível 1.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-07",
+      "id": "aberta-03-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quatro: o grande e os três do nível 1.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-08",
+      "id": "aberta-03-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se cada chamada recebesse o mesmo nível,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não. O nível precisa diminuir até chegar a zero.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-09",
+      "id": "aberta-03-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não. O nível precisa diminuir até chegar a zero.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-03-1-10",
+      "id": "aberta-03-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-03-1-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "se o nível ainda não chegou a zero,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com nível 2, quantos triângulos aparecem?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-03-1-07",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Quatro: o grande e os três do nível 1.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com nível 2, quantos triângulos aparecem? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A regra que chama a si mesma",
+      "ilustracao": "aberta-03-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

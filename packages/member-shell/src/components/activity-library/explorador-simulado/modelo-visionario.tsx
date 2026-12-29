@@ -98,17 +98,19 @@ export const CONSULTA_DO_VISIONARIO: readonly CartaoDaConsulta[] = [
   {
     id: 'potencias',
     titulo: 'Potências e logaritmos',
-    texto: '10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ · log₁₀ 1000 = 3',
+    texto: '10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ. Como 10³ = 1000, log₁₀ 1000 = 3. O logaritmo procura o expoente.',
   },
   {
     id: 'estatistica',
     titulo: 'Média e mediana',
-    texto: 'Média = soma ÷ quantidade. Mediana = o valor do meio, em ordem.',
+    texto:
+      'Média = soma ÷ quantidade. Em ordem, a mediana é o valor central ou a média dos dois centrais se a quantidade for par.',
   },
   {
     id: 'probabilidade',
     titulo: 'Probabilidade',
-    texto: 'P = favoráveis ÷ possíveis · P(A e B) = P(A) · P(B, sabendo A)',
+    texto:
+      'Com resultados equiprováveis, P = favoráveis ÷ possíveis. Se P(A) > 0, P(A e B) = P(A) · P(B dado A).',
   },
   {
     id: 'combinatoria',

@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). V
 
 ## Clipe computacao-inventor-a03-p01 · Contar não é somar
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quadra-da-escola`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quadra-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,8 +18,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 6 | “Mostre com os dedos.” | comparação | Os três resultados, o pote com uma ficha e o contador em 1; o 12 ainda sem marca; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | contar |
 | 7 | “Dois: o do 15 e o do 12.” | comparação | O 12 ganha um visto, uma segunda ficha cai no pote e o contador vai para 2. | Helena `contar-dedos` | resultados | confirmar o aquecimento |
 | 8 | “Aposto que dá 27: é só somar 15 com 12.” | comparação | Ao lado do contador em 2, o papel do Dedé com 15 mais 12 igual a 27; os dois números ficam parados lado a lado, sem marca de certo ou errado. | Dedé `falando`; Helena `pensar` | contador | contraste |
-| 9 | “Esse número responde à pergunta da Debinha?” | comparação | O 2 e o 27 lado a lado, parados; câmera parada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma antena de laboratório com um visor de leituras apagado. | Helena `apresentar` | antena | passar a vez |
+| 9 | “Esse número responde à pergunta da Debinha? E o que ele mede?” | comparação | O 2 e o 27 lado a lado, parados; câmera parada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
+| 10 | “É o total de embaixadinhas dos dois.” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma antena de laboratório com um visor de leituras apagado. | Helena `apresentar` | antena | passar a vez |
 
 **Voz do Dedé:** “Aposto que dá 27: é só somar 15 com 12.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -29,7 +29,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a03-p02 · Barrada aos 12
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
+Duração estimada: 76 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,8 +42,9 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 7 | “Sugestão de máquina é um palpite,” | médio da professora | No quadro de hipótese, três passos acendem um a um, cada um com ícone: reproduzir, hipótese, mudar uma parte. | Helena `apresentar` | testes | método |
 | 8 | “12 é maior que 12?” | detalhe | O cartão com o 12 parado na entrada da regra, sem visto nem x; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | reproduzir o erro |
 | 9 | “Não é, e por isso a Debinha ficou de fora.” | detalhe | O cartão do 12 sai da regra com um x, igual ao que a Debinha viu. | Helena `apresentar`, `joinha-baixo` | regra | confirmar o aquecimento |
-| 10 | “Por que os testes com 10 e com 15 não pegaram esse erro?” | comparação | Os três cartões, 10, 15 e 12, em fila ao lado da regra, parados; a palavra maior fica sem destaque. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | hipótese |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o visor da antena com três leituras e o contador em zero, parados. | Helena `apresentar` | visor | passar a vez |
+| 10 | “Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria?” | comparação | Os três cartões, 10, 15 e 12, em fila ao lado da regra, parados; a palavra maior fica sem destaque. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | hipótese |
+| 11 | “Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.” | comparação | O sinal ganha o traço de igualdade. Repetir os testes com 10, 12 e 15. Só o resultado do 12 muda. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o visor da antena com três leituras e o contador em zero, parados. | Helena `apresentar` | visor | passar a vez |
 
 **Voz do Zappy:** “Máquina que escreve regra não erra, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -1,0 +1,470 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-32-algoritmos",
+  "title": "Seguir, desfazer e explicar um procedimento",
+  "blocks": [
+    {
+      "key": "video-32-ideia",
+      "plannedVideo": "Título: A pontuação do jogo do Dedé\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-32-aplicar",
+      "plannedVideo": "Título: Tentar entradas ou desfazer\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe a máquina soma cinco e dobra, para voltar eu divido por dois e depois tiro cinco. Vou percorrer o caminho de volta e testar a resposta na ida.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nCada linha do programa transforma o valor anterior. Se escrevo somar dois e depois multiplicar três, a entrada um vira três e depois nove. Para desfazer, começo pela última transformação. Vou testar mais de uma entrada."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o último passo feito é o primeiro a ser desfeito.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Saiu 39. Qual era a entrada? Desfaça um passo da máquina.",
+                "hints": [
+                  "Leia a máquina na ordem em que ela rodou. Qual operação desfaz cada passo?"
+                ],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 1,
+                  "passos": [
+                    {
+                      "op": "dividido",
+                      "n": 3
+                    },
+                    {
+                      "op": "mais",
+                      "n": 14
+                    }
+                  ],
+                  "saida": 39,
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "A máquina divide por 3 e depois soma 14. A entrada é maior ou menor que a saída 39?",
+                    "opcoes": ["Maior", "Menor"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Trocar a ordem dos dois passos da máquina não muda a saída.",
+                    "casos": [
+                      "÷ 3 e + 14, ou + 14 e ÷ 3; entrada 75",
+                      "+ 5 e + 14, ou + 14 e + 5; entrada 75",
+                      "Só ÷ 3; entrada 75"
+                    ],
+                    "pergunta": "Quando a ordem dos dois passos não muda a saída?",
+                    "condicoes": [
+                      "Quando a entrada é múltiplo de 3.",
+                      "Quando a saída é um número ímpar.",
+                      "Quando os passos são do mesmo tipo: + e −, ou × e ÷."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 53,
+                          "fala": "Desfazer o + 14 é tirar 14, não somar."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "O ÷ 3 foi o 1º passo. Do fim para o começo, o + 14 vem antes."
+                        }
+                      ],
+                      "outro": "Confira: que conta desfaz o + 14?"
+                    },
+                    {
+                      "certo": 75,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "Desfazer o ÷ 3 é multiplicar por 3, não tirar 3."
+                        },
+                        {
+                          "valor": 28,
+                          "fala": "Desfazer o ÷ 3 é multiplicar por 3, não somar 3."
+                        }
+                      ],
+                      "outro": "Pense: que número dividido por 3 dá 25?"
+                    },
+                    {
+                      "certo": 39,
+                      "erros": [
+                        {
+                          "valor": 25,
+                          "fala": "Falta o + 14: 75 ÷ 3 dá 25, e depois soma 14."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "A máquina soma 14 no fim, não tira."
+                        }
+                      ],
+                      "outro": "Rode na ordem da máquina: primeiro ÷ 3, depois + 14."
+                    }
+                  ],
+                  "explanation": "Isso! (39 − 14) × 3 = 75, e 75 ÷ 3 + 14 = 39. Como ÷ e + não trocam de lugar, desfazer começa pelo último passo.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "75 ÷ 3 + 14 = 39, mas (75 + 14) ÷ 3 = 89 ÷ 3, que nem é inteiro. A afirmação cai!",
+                      "75 + 5 + 14 = 94 nas duas ordens: somas trocam de lugar. Só confirma.",
+                      "Com um passo só não há ordem para trocar: nem testa a afirmação."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "75 é múltiplo de 3, e as duas ordens deram 39 e 89 ÷ 3.",
+                      "A saída 39 é ímpar, e trocar a ordem mudou o resultado.",
+                      "Isso! (39 − 14) × 3 = 75, e 75 ÷ 3 + 14 = 39. Como ÷ e + não trocam de lugar, desfazer começa pelo último passo."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Uma máquina multiplica por zero. Seria possível programar a volta para qualquer entrada? Por quê?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois de desfazer, rode a máquina para a frente e confira a saída.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Nova máquina: − 6 e depois × 4. Saiu 92: desfaça os passos.",
+                "hints": [
+                  "Desfaça do fim para o começo e confira rodando a máquina para a frente."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 2,
+                  "passos": [
+                    {
+                      "op": "menos",
+                      "n": 6
+                    },
+                    {
+                      "op": "vezes",
+                      "n": 4
+                    }
+                  ],
+                  "saida": 92,
+                  "lacunas": [2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Nova máquina: − 6 e depois × 4. Saiu 92. A entrada passa de 25?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Toda saída inteira da máquina − 6, × 4 vem de uma entrada inteira.",
+                    "casos": ["Saída 92", "Saída 90", "Saída 7,5"],
+                    "pergunta": "Para qual saída inteira existe uma entrada inteira?",
+                    "condicoes": [
+                      "Quando a saída é par.",
+                      "Quando a saída é múltiplo de 4.",
+                      "Quando a saída passa de 24."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 23,
+                          "fala": "23 é o meio do caminho: falta desfazer o − 6."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Desfazer o − 6 é somar 6, não tirar."
+                        },
+                        {
+                          "valor": 98,
+                          "fala": "92 + 6 desfaz o − 6 primeiro. O último passo foi × 4."
+                        },
+                        {
+                          "valor": 86,
+                          "fala": "92 − 6 desfaz na ordem da máquina. O último passo foi × 4."
+                        }
+                      ],
+                      "outro": "Desfaça os dois passos, do fim para o começo, e confira."
+                    }
+                  ],
+                  "explanation": "Isso! 92 ÷ 4 = 23 e 23 + 6 = 29. A entrada era 29: 92 é múltiplo de 4, e por isso a volta dá um inteiro.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "92 ÷ 4 = 23 e 23 + 6 = 29: entrada inteira. Este caso só confirma.",
+                      "90 ÷ 4 = 22,5, e 22,5 + 6 = 28,5: nenhuma entrada inteira dá 90. A afirmação cai!",
+                      "7,5 nem é inteira: a afirmação não fala dela. Nem testa."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "90 é par, e 90 ÷ 4 = 22,5: a entrada seria 28,5.",
+                      "Isso! 92 ÷ 4 = 23 e 23 + 6 = 29. A entrada era 29: 92 é múltiplo de 4, e por isso a volta dá um inteiro.",
+                      "90 passa de 24, e mesmo assim a entrada seria 28,5."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Reconstrua a entrada",
+              "rever": "Reverta a última operação primeiro. Refaça a ida para verificar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A máquina original triplica o número e subtrai 6. Programe a volta. Cada entrada do fluxograma é uma saída da máquina original.",
+                "hints": ["Reverta a última operação primeiro. Refaça a ida para verificar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-32-3",
+                  "band": "visionario",
+                  "title": "Reconstrua a entrada",
+                  "goal": "A máquina original triplica o número e subtrai 6. Programe a volta. Cada entrada do fluxograma é uma saída da máquina original.",
+                  "help": "Reverta a última operação primeiro. Refaça a ida para verificar.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "A máquina original triplica o número e subtrai 6. Programe a volta. Cada entrada do fluxograma é uma saída da máquina original.",
+                      "tip": "Reverta a última operação primeiro. Refaça a ida para verificar.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Reverta a última operação primeiro. Refaça a ida para verificar.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [0, 3, 9, 24],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-32-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["2"],
+                      "hint": "Com a entrada 0, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["3"],
+                      "hint": "Com a entrada 3, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["5"],
+                      "hint": "Com a entrada 9, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["10"],
+                      "hint": "Com a entrada 24, use Um passo e confira onde a regra mudou."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"somar\",6,2,0],[\"dividir\",3,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"]
+                  ],
+                  "explanation": "Somar seis desfaz a subtração. Dividir o resultado por três recupera a entrada."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Da seta ao programa",
+              "rever": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha Volta e Teste em lote. Escreva as operações que desfazem a ida. Cada linha deve ter uma instrução e um inteiro.",
+                "hints": [
+                  "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-32-4",
+                  "band": "visionario",
+                  "title": "Da seta ao programa",
+                  "goal": "Escolha Volta e Teste em lote. Escreva as operações que desfazem a ida. Cada linha deve ter uma instrução e um inteiro.",
+                  "help": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que usar várias entradas?",
+                      "choices": [
+                        "Uma entrada sempre determina o programa",
+                        "Uma regra errada pode acertar um único teste"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Escolha Volta e Teste em lote. Escreva as operações que desfazem a ida. Cada linha deve ter uma instrução e um inteiro. Salve a revisão.",
+                      "tip": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que usar várias entradas?",
+                      "tip": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "codigo"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-32-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Uma regra errada pode acertar um único teste"],
+                      "hint": "Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[3,0,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[3,1,1],\"texto\":\"somar 6\\ndividir 3\"}"],
+                    ["campo:fim", "Uma regra errada pode acertar um único teste"]
+                  ],
+                  "explanation": "Uma regra errada pode acertar um único teste. Para a ida 3x menos 6, inverta a ordem e troque cada operação pela sua inversa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A pontuação do jogo do Dedé",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tentar entradas ou desfazer",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

@@ -1,0 +1,472 @@
+{
+  "aula": 13,
+  "titulo": "Créditos de uma obra coletiva",
+  "manifesto": "cursos/computacao/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé edita um vídeo para o canal e quer uma trilha. Achou três: uma música famosa, com todos os direitos reservados; uma faixa de uma artista independente, numa licença Creative Commons que permite adaptar com crédito; e um áudio num site qualquer, sem licença informada. E você, Zappy? [playful] Achei na internet, então é de todo mundo, certo? [confident, clear, unhurried voice] Não é. Estar disponível não quer dizer estar autorizado. [interested, animated voice] Dar o crédito autoriza usar a música com todos os direitos reservados? [short pause] [pleased, lively voice] Não autoriza. Crédito não substitui permissão. E o áudio sem licença fica de fora enquanto ninguém confirmar a licença. [thoughtful] Se o Dedé cortar a faixa Creative Commons, o que a ficha de créditos diz além do nome da artista? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai escolher a trilha do boletim da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a13-p01",
+        "aula": 13,
+        "titulo": "O que dá para remixar?",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "quarto-do-dede",
+        "objetos": [
+          "edicao-do-video",
+          "tres-faixas",
+          "direitos-reservados",
+          "licenca-creative-commons",
+          "audio-sem-licenca",
+          "credito-nao-e-permissao",
+          "ficha-de-creditos",
+          "trilha-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé edita um vídeo para o canal",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "uma música famosa, com todos os direitos reservados;",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "numa licença Creative Commons que permite adaptar com crédito;",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "e um áudio num site qualquer, sem licença informada.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "E você, Zappy?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Achei na internet, então é de todo mundo, certo?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Estar disponível não quer dizer estar autorizado.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Dar o crédito autoriza usar a música com todos os direitos reservados?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Crédito não substitui permissão.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o que a ficha de créditos diz além do nome da artista?",
+            "plano": "detalhe",
+            "alvo": "ficha-de-creditos"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé edita um vídeo para o canal",
+            "alvo": "edicao-do-video",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé: ele no notebook, com um editor de vídeo genérico aberto e a trilha de áudio vazia"
+          },
+          {
+            "ancora": "O Dedé edita um vídeo para o canal",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé edita um vídeo para o canal",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "uma música famosa, com todos os direitos reservados;",
+            "alvo": "direitos-reservados",
+            "mecanismo": "aparecer",
+            "detalhe": "Três cartões de faixa lado a lado vão aparecendo; o primeiro, com uma nota musical e um cadeado fechado"
+          },
+          {
+            "ancora": "uma música famosa, com todos os direitos reservados;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "numa licença Creative Commons que permite adaptar com crédito;",
+            "alvo": "licenca-creative-commons",
+            "mecanismo": "aparecer",
+            "detalhe": "O segundo cartão, com uma nota musical, uma tesoura e um selo de crédito, com as letras CC"
+          },
+          {
+            "ancora": "numa licença Creative Commons que permite adaptar com crédito;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e um áudio num site qualquer, sem licença informada.",
+            "alvo": "audio-sem-licenca",
+            "mecanismo": "aparecer",
+            "detalhe": "O terceiro cartão, com uma nota musical e um ponto de interrogação no lugar do selo"
+          },
+          {
+            "ancora": "e um áudio num site qualquer, sem licença informada.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "E você, Zappy?",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece no canto de cima, longe dos cartões, dando de ombros"
+          },
+          {
+            "ancora": "E você, Zappy?",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "E você, Zappy?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Achei na internet, então é de todo mundo, certo?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Achei na internet, então é de todo mundo, certo?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Estar disponível não quer dizer estar autorizado.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado dos cartões, com dois ícones separados por um espaço: uma lupa de \"encontrei\" e uma chave de \"autorizado\"; o Zappy fica parado no canto"
+          },
+          {
+            "ancora": "Estar disponível não quer dizer estar autorizado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Estar disponível não quer dizer estar autorizado.",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Dar o crédito autoriza usar a música com todos os direitos reservados?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dar o crédito autoriza usar a música com todos os direitos reservados?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Crédito não substitui permissão.",
+            "alvo": "credito-nao-e-permissao",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O selo de crédito encosta no cadeado e o cadeado continua fechado; o terceiro cartão fica esmaecido, com textura de espera"
+          },
+          {
+            "ancora": "Crédito não substitui permissão.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Crédito não substitui permissão.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Crédito não substitui permissão.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o que a ficha de créditos diz além do nome da artista?",
+            "alvo": "ficha-de-creditos",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O segundo cartão com a tesoura e, ao lado, uma ficha de créditos com o nome da artista e quatro linhas vazias pulsando; o Zappy sai pelo canto"
+          },
+          {
+            "ancora": "o que a ficha de créditos diz além do nome da artista?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "trilha-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o boletim audiovisual da horta com a trilha vazia e três cartões de faixa virados"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a ficha de créditos com as linhas vazias e, ao fundo, o boletim da horta com três cartões de faixa virados; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] A Debinha fez um vídeo da campanha da geladeira solidária para a plataforma da escola. Tem narração e um gráfico colorido: a arrecadação subiu de 600 para 1.020 quilos. [engaging, energetic, conversational voice] Uma colega assiste no ônibus, sem fone. Outro usa leitor de tela, que lê o texto, mas não o gráfico. [interested, animated voice] Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato? [short pause] [pleased, lively voice] Não. Por isso o vídeo leva legenda, e a narração, uma transcrição. [engaging, energetic, conversational voice] E a imagem leva uma descrição em texto. [playful] Na descrição eu ponho gráfico colorido. [engaging, energetic, conversational voice] Só que isso não diz nada a quem não vê. [thoughtful] Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê? E se os voluntários só autorizaram a imagem para a escola, onde o vídeo pode ir? [short pause]\n\n[engaging, energetic, conversational voice] Vou desligar o áudio do boletim. A imagem mostra água, mas quanto foi poupado? A legenda precisa contar o resultado. Também vou mostrar de quem é a arte e para onde vai o boletim.\n\n[upbeat, encouraging voice] Agora é a sua vez: escolha a trilha do boletim e, depois, publique o boletim com alternativas ao som e à imagem.",
+      "cena": {
+        "clipe": "computacao-visionario-a13-p02",
+        "aula": 13,
+        "titulo": "Uma publicação acessível",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "geladeira-solidaria",
+        "objetos": [
+          "video-da-campanha",
+          "grafico-colorido",
+          "ouvinte-sem-som",
+          "leitor-de-tela",
+          "legenda-e-transcricao",
+          "descricao-a-escrever",
+          "plataforma-da-escola",
+          "boletim-acessivel",
+          "computador-vi-0-13-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha fez um vídeo da campanha",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a arrecadação subiu de 600 para 1.020 quilos.",
+            "plano": "detalhe",
+            "alvo": "grafico-colorido"
+          },
+          {
+            "ancora": "Uma colega assiste no ônibus, sem fone.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Outro usa leitor de tela,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por isso o vídeo leva legenda,",
+            "plano": "detalhe",
+            "alvo": "legenda-e-transcricao"
+          },
+          {
+            "ancora": "Na descrição eu ponho gráfico colorido.",
+            "plano": "proximo",
+            "alvo": "debinha-visionario"
+          },
+          {
+            "ancora": "Só que isso não diz nada a quem não vê.",
+            "plano": "detalhe",
+            "alvo": "descricao-a-escrever"
+          },
+          {
+            "ancora": "Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê?",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-13-3",
+            "ancora": "Vou desligar o áudio do boletim",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha fez um vídeo da campanha",
+            "alvo": "video-da-campanha",
+            "mecanismo": "aparecer",
+            "detalhe": "A geladeira solidária ao fundo; a Debinha sentada na calçada com o notebook, editando um vídeo com voluntários em silhueta"
+          },
+          {
+            "ancora": "A Debinha fez um vídeo da campanha",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha fez um vídeo da campanha",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a arrecadação subiu de 600 para 1.020 quilos.",
+            "alvo": "grafico-colorido",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "No vídeo, duas barras em escala fixa, 600 e 1.020, em verde e azul, com os números ditos aparecendo ao lado"
+          },
+          {
+            "ancora": "a arrecadação subiu de 600 para 1.020 quilos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Uma colega assiste no ônibus, sem fone.",
+            "alvo": "ouvinte-sem-som",
+            "mecanismo": "aparecer",
+            "detalhe": "Do lado esquerdo, uma silhueta no ônibus com o celular e um ícone de som cortado"
+          },
+          {
+            "ancora": "Uma colega assiste no ônibus, sem fone.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Outro usa leitor de tela,",
+            "alvo": "leitor-de-tela",
+            "mecanismo": "aparecer",
+            "detalhe": "Do lado direito, uma silhueta com fone e um ícone de leitor de tela; o gráfico chega para ele como um retângulo vazio"
+          },
+          {
+            "ancora": "Outro usa leitor de tela,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Por isso o vídeo leva legenda,",
+            "alvo": "legenda-e-transcricao",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma faixa de legenda aparece embaixo do vídeo, e uma folha de transcrição se desdobra ao lado"
+          },
+          {
+            "ancora": "Por isso o vídeo leva legenda,",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por isso o vídeo leva legenda,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por isso o vídeo leva legenda,",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na descrição eu ponho gráfico colorido.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Só que isso não diz nada a quem não vê.",
+            "alvo": "descricao-a-escrever",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Na caixa de descrição da imagem aparece \"gráfico colorido\"; o leitor de tela lê, e o retângulo vazio continua vazio"
+          },
+          {
+            "ancora": "Só que isso não diz nada a quem não vê.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê?",
+            "alvo": "descricao-a-escrever",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A caixa de descrição vazia pulsando ao lado do gráfico e, mais adiante, a porta da plataforma da escola com um cadeado; nada é escrito"
+          },
+          {
+            "ancora": "Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê? E se os voluntários só autorizaram a imagem para a escola, onde o vídeo pode ir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-13-3",
+            "ancora": "Vou desligar o áudio do boletim",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Boletim acessível. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "boletim-acessivel",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o boletim da horta com o gráfico de rega e as caixas de transcrição e descrição vazias"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a caixa de descrição vazia ao lado do gráfico e a porta trancada da plataforma da escola e, ao fundo, o boletim da horta com as caixas vazias; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

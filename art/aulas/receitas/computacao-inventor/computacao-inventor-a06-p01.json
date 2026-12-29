@@ -1,0 +1,232 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-06-1-00",
+      "id": "aurora-06-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "escrever o roteiro, gravar e editar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-01",
+      "id": "aurora-06-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "escrever o roteiro, gravar e editar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Eu começo pela edição, que é a parte legal.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-02",
+      "id": "aurora-06-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chamam módulos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Eu começo pela edição, que é a parte legal.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-03",
+      "id": "aurora-06-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Eu começo pela edição, que é a parte legal.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Qual módulo tem que começar primeiro? Aponte.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-04",
+      "id": "aurora-06-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual módulo tem que começar primeiro? Aponte.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O vídeo ficou pronto, mas sem som.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-05",
+      "id": "aurora-06-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O roteiro, porque ele entrega as cenas para a gravação.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O vídeo ficou pronto, mas sem som.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-06",
+      "id": "aurora-06-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O vídeo ficou pronto, mas sem som.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Confira o som da gravação antes da edição.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-1-07",
+      "id": "aurora-06-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Confira o som da gravação antes da edição.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "abriu o editor antes de gravar",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Eu começo pela edição, que é a parte legal.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual módulo tem que começar primeiro? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Em qual módulo você procuraria o problema primeiro, e por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O vídeo da feira",
+      "ilustracao": "aurora-06-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Eu começo pela edição, que é a parte legal.",
+      "tomada": "fala-7ae8bfeecbdb8102d7ad9778"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

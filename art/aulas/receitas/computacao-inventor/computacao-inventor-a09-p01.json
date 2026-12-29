@@ -1,0 +1,262 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-09-1-00",
+      "id": "aurora-09-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "cartaz final, cartaz final 2 e cartaz final de verdade.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-01",
+      "id": "aurora-09-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "cartaz final, cartaz final 2 e cartaz final de verdade.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Elas se chamam metadados.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-02",
+      "id": "aurora-09-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Elas se chamam metadados.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o arquivo do editor guarda as camadas",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-03",
+      "id": "aurora-09-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o arquivo do editor guarda as camadas",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a imagem pronta serve para mostrar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-04",
+      "id": "aurora-09-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a imagem pronta serve para mostrar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na terça o Dedé mexeu nas cores sem avisar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-05",
+      "id": "aurora-09-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "na terça o Dedé mexeu nas cores sem avisar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que ela faz antes de começar a editar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-06",
+      "id": "aurora-09-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso, o de terça,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que ela faz antes de começar a editar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-07",
+      "id": "aurora-09-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que ela faz antes de começar a editar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-1-08",
+      "id": "aurora-09-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Primeiro faça uma cópia.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-09-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Elas se chamam metadados.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o arquivo do editor guarda as camadas",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "na terça o Dedé mexeu nas cores sem avisar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Olhe as datas e aponte o arquivo alterado por último.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o que ela faz antes de começar a editar?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Cartaz final de verdade",
+      "ilustracao": "aurora-09-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

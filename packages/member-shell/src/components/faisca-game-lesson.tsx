@@ -6,6 +6,7 @@ import {
   createFaiscaGameState,
   parseFaiscaGameState,
 } from '@sistemazero/core/activity-games'
+import { lerVersao, reproduzir } from '@sistemazero/core/activity-games/simulador'
 import {
   FAISCA_GAME_ANSWER_MOMENTO,
   faiscaGameAnswerKey,
@@ -17,8 +18,10 @@ import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
+import { CadernoDeDecisoes } from './caderno-de-decisoes'
 import { Botao, BotaoComFigura } from './kids'
 import { OficinaDePratica } from './oficinas-de-pratica'
+import { RetomadaRealizador } from './retomada-realizador'
 import { MolduraDaMissao } from './simulador/na-aula'
 import { praticaDireta } from './simulador/programas'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
@@ -89,6 +92,46 @@ function estadoDo(
       /* Começa de novo. */
     }
   return createFaiscaGameState(config)
+}
+
+/** Só a entrega da horta usa o relatório da etapa anterior. Nunca lê a solução. */
+function relatorioDaHorta(
+  activity: PublicFaiscaGameActivity,
+  answers: LearningAnswers,
+  index: number,
+) {
+  const painel = activity.momentos[index]?.interaction.config
+  const fluxo = activity.momentos[index - 1]?.interaction.config
+  if (
+    painel?.mechanic !== 'simulador' ||
+    painel.estudo !== 'painel' ||
+    fluxo?.mechanic !== 'simulador' ||
+    !fluxo.flow
+  )
+    return
+  const anterior = estadoDo(activity, answers, index - 1).play
+  const atual = estadoDo(activity, answers, index).play
+  if (anterior.mechanic !== 'simulador' || atual.mechanic !== 'simulador') return
+  const registro = reproduzir(fluxo, anterior.steps)?.values
+  const raw = reproduzir(painel, atual.steps)?.values.producao
+  const revisao = raw ? lerVersao('painel', raw) : null
+  if (!registro || !revisao) return
+  return {
+    texto: revisao.texto,
+    testes: fluxo.flow.entradas.map((entrada, i) => {
+      const codigo = registro[`resultado:${i}`]
+      const primeira = registro[`primeiro:${i}`]
+      const acao =
+        codigo === '2'
+          ? 'Conferir sensor'
+          : codigo === '1'
+            ? 'Regar'
+            : codigo === '0'
+              ? 'Manter desligada'
+              : 'Rever o teste'
+      return { entrada, acao, codigo, primeira }
+    }),
+  }
 }
 
 /** O momento em que a criança está: o pedido na última conferência, adiante se ele já passou. */
@@ -332,6 +375,27 @@ export function FaiscaGameMomentos({
           </span>
           <ZappyOuvirButton textos={[momento.rever]} compacto falarAoAbrir={falaAoAbrir} />
         </div>
+      ) : null}
+      {index === 0 && activity.momentos[0]?.percursoRealizador && (
+        <RetomadaRealizador
+          key={activity.momentos[0].percursoRealizador}
+          id={activity.momentos[0].percursoRealizador}
+          answers={answers}
+          onAnswers={onAnswers}
+          busy={busy}
+        />
+      )}
+      {activity.momentos[0]?.desafio ? (
+        <CadernoDeDecisoes
+          key={activity.momentos[0].desafio}
+          etapa={momentoFeito(0) ? 'aprofundar' : conferido ? 'rever' : 'prever'}
+          painel={relatorioDaHorta(activity, answers, index)}
+          desafio={activity.momentos[0].desafio}
+          apoio={momento.interaction.hints[0] ?? momento.rever ?? momento.interaction.prompt}
+          answers={answers}
+          onAnswers={onAnswers}
+          busy={busy}
+        />
       ) : null}
       <OficinaDePratica activity={activity} />
       <FaiscaGameStage

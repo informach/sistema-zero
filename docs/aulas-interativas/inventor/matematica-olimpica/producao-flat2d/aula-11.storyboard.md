@@ -1,4 +1,4 @@
-# Aula 11 · Relações geométricas que explicam a figura
+# Aula 11 · A soma dos ângulos de um polígono
 
 Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo. · Faça você: Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais. Aposta antes de começar: Quantos triângulos saem de um canto do pentágono? Depois, outro caso: Agora o hexágono. Trace as diagonais do canto amarelo. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-geometria-plana.roteiro.m
 
 ## Clipe video-11-ideia · Medir ou provar
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.” | conjunto | Quarto da Debinha; no notebook, um escudo de quatro lados tortos; Debinha à escrivaninha e Dedé ao lado com um transferidor de plástico. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `repouso` | notebook | situar |
-| 2 | “Quanto dá a soma dos quatro ângulos do escudo?” | conjunto | Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | levantar uma hipótese |
+| 2 | “Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.” | conjunto | Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | levantar uma hipótese |
 | 3 | “O Dedé mediu cada canto com o transferidor e somou.” | detalhe | O transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°. | só a voz da Helena | escudo | testar medindo |
 | 4 | “Medi canto por canto: deu trezentos e sessenta e dois graus.” | medio | Dedé fala, segurando o transferidor; a soma 362° vai para a área Teste; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | escudo | registrar a medida |
 | 5 | “Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.” | detalhe | Uma diagonal corta o escudo; um triângulo fica azul e o outro, rosa. | só a voz da Helena | medidas | mostrar outra estratégia |
@@ -28,7 +28,7 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-11-ideia-1 · De um canto só
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-11-conferir · Olho no raciocínio: a volta do meio
 
-Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `praca-do-coreto` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `praca-do-coreto` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Os dez triângulos têm um canto no centro do coreto, e o centro não é canto do piso.” | superior | Os dez ângulos do centro acendem juntos e formam um círculo completo, com 360° ao lado. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Tirando a volta do meio, sobram mil quatrocentos e quarenta graus.” | comparacao | Lado a lado: 1800° − 360° = 1440° e o piso com as diagonais de um canto só, oito triângulos, com 8 × 180° = 1440°. | só a voz da Helena | piso do centro | conferir |
 | 6 | “O caminho do centro também funciona, desde que você desconte a volta do meio.” | medio | O balão do Dedé some; ele faz cara de descoberta; Debinha aponta o centro do piso. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `apontar-d` | piso | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, de onde vieram os trezentos e sessenta graus a mais.” | medio | A cena parada no piso com a volta do centro acesa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?” | medio | A cena parada no piso com a volta do centro acesa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Último quadro:** o piso do coreto com os dez ângulos do centro formando uma volta inteira, enquanto quem assiste explica em voz alta.
 

@@ -42,7 +42,7 @@
                   "plano": ["Somar todos", "Repartir em 3", "Completar"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "A soma de cada linha passa de 10?",
+                    "pergunta": "De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {

@@ -1,0 +1,541 @@
+{
+  "aula": 45,
+  "titulo": "Dependência, condicionamento e equiprobabilidade",
+  "manifesto": "cursos/matematica-olimpica/45-probabilidade-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega. Nas próximas três sextas, qual a chance de ela pegar pelo menos um? [thoughtful] Se faz tempo que você não calcula chances: quando os casos têm a mesma chance, ela é casos que servem sobre casos possíveis. [engaging, energetic, conversational voice] Cada sexta tem dois resultados, e uma não influencia a outra: dois vezes dois vezes dois, oito casos de mesma chance. [confident, clear, unhurried voice] Contar os casos com pelo menos um dá trabalho. O contrário é curto: nenhum plantão, só a colega nas três, um caso em oito. Na notação, P de A é a chance de A. P de pelo menos um é um menos P de nenhum: um menos um oitavo, sete oitavos. [pleased, lively voice] Vale porque os casos com pelo menos um e o caso com nenhum dividem a tabela inteira, sem sobrar nem repetir, se todos têm a mesma chance. [curious] Com duas sextas, qual seria a chance de nenhum plantão? [short pause] [thoughtful] Um em quatro. Agora, no quadro: dois boletos de clientes; cada um atrasa com chance de um terço, um sem influenciar o outro. [engaging, energetic, conversational voice] Caminhos: pelo contrário, nenhum atrasa; somar um terço mais um terço; ou ligar para os clientes. [curious] Qual caminho dá a chance de ao menos um atrasar? [short pause] [pleased, lively voice] Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos. Somar conta duas vezes o caso em que os dois atrasam. [upbeat, encouraging voice] Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela. [short pause] Reveja os resultados ainda possíveis.",
+      "cena": {
+        "clipe": "video-45-ideia",
+        "aula": 45,
+        "titulo": "Pelo menos um: conte o contrário",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "sorteio-do-plantao",
+          "lista-dos-casos",
+          "notacao-contrario",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula chances: quando os casos têm a mesma chance, ela é casos que servem sobre casos possíveis.",
+            "plano": "detalhe",
+            "alvo": "notacao-contrario"
+          },
+          {
+            "ancora": "Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; ela na mesa com o calendário de três sextas marcado e uma moeda na mão. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula chances: quando os casos têm a mesma chance, ela é casos que servem sobre casos possíveis.",
+            "alvo": "notacao-contrario",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do calendário: “chance = casos que servem ÷ casos possíveis”, com “se todos têm a mesma chance” em letra menor."
+          },
+          {
+            "ancora": "Cada sexta tem dois resultados, e uma não influencia a outra: dois vezes dois vezes dois, oito casos de mesma chance.",
+            "alvo": "lista-dos-casos",
+            "mecanismo": "contar",
+            "detalhe": "A lista dos 8 casos aparece, um por linha: DDD, DDC, DCD, DCC, CDD, CDC, CCD, CCC (D = Débora, C = colega)."
+          },
+          {
+            "ancora": "Contar os casos com pelo menos um dá trabalho.",
+            "alvo": "lista-dos-casos",
+            "mecanismo": "contorno",
+            "detalhe": "A linha CCC ganha contorno vermelho, com o rótulo “nenhum”; as outras sete ficam verdes."
+          },
+          {
+            "ancora": "Na notação, P de A é a chance de A.",
+            "alvo": "notacao-contrario",
+            "mecanismo": "aparecer",
+            "detalhe": "A notação aparece: P(ao menos um) = 1 − P(nenhum) = 1 − 1/8 = 7/8; sob cada parte, o nome: “a chance”, “o caso contrário”."
+          },
+          {
+            "ancora": "Vale porque os casos com pelo menos um e o caso com nenhum dividem a tabela inteira, sem sobrar nem repetir, se todos têm a mesma chance.",
+            "alvo": "lista-dos-casos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A lista se divide em dois blocos, 7 e 1, que juntos dão 8; embaixo, “sorteio justo, uma sexta não influencia a outra”."
+          },
+          {
+            "ancora": "Com duas sextas, qual seria a chance de nenhum plantão?",
+            "alvo": "notacao-contrario",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A lista volta a 2 linhas por sexta; o lugar da chance vazio, tracejado."
+          },
+          {
+            "ancora": "Com duas sextas, qual seria a chance de nenhum plantão?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com duas sextas, qual seria a chance de nenhum plantão?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora, no quadro: dois boletos de clientes; cada um atrasa com chance de um terço, um sem influenciar o outro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “Dois boletos; cada um atrasa com chance 1/3. Chance de ao menos um atrasar?”."
+          },
+          {
+            "ancora": "Agora, no quadro: dois boletos de clientes; cada um atrasa com chance de um terço, um sem influenciar o outro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora, no quadro: dois boletos de clientes; cada um atrasa com chance de um terço, um sem influenciar o outro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Caminhos: pelo contrário, nenhum atrasa; somar um terço mais um terço; ou ligar para os clientes.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, um de cada vez: “Pelo contrário: nenhum atrasa”, “Somar: 1/3 + 1/3”, “Ligar para os clientes”."
+          },
+          {
+            "ancora": "Qual caminho dá a chance de ao menos um atrasar?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho dá a chance de ao menos um atrasar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá a chance de ao menos um atrasar?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O caminho 1 ganha contorno verde; na área Razão, a tabela 3 × 3 com as 4 casas “em dia” marcadas e “1 − 4/9 = 5/9”; a casa “os dois atrasam” pisca ao lado do caminho 2."
+          },
+          {
+            "ancora": "Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão completo, com os dois boletos, os três caminhos e a razão, parado, enquanto quem assiste calcula a chance de nenhum atrasar"
+      },
+      "bloco": "video-45-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, um jogo de revisão anda pela soma de dois dados. O André e a Débora querem saber se a soma três sai tanto quanto a soma seis. [engaging, energetic, conversational voice] O André lança os dados sessenta vezes e anota: a soma três saiu quatro vezes, e a soma seis, nove. A Débora monta a tabela dos pares: o primeiro dado nas linhas, o segundo nas colunas, trinta e seis casas de mesma chance. A soma três ocupa duas casas; a soma seis, cinco. [confident, clear, unhurried voice] Somas diferentes podem ocupar números diferentes de casas. Um mais dois e dois mais um são casas diferentes, porque os dados são dois. [curious] E se um dos dados estiver viciado e cair mais vezes no seis? A tabela da Débora ainda vale? [short pause] [reassuring, encouraging voice] Não vale do mesmo jeito: as casas deixam de ter a mesma chance. Aí a contagem do André, com muitos lançamentos, mostra o que o dado faz de verdade. [pleased, lively voice] Lançar muitas vezes mostra a tendência e depende da sorte. A tabela dá a chance exata, com uma condição: cada casa com a mesma chance. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: todos os casos, tirar sem Pix e a chance. [engaging, energetic, conversational voice] Dois clientes: cada um paga no Pix ou no cartão, meio a meio, um sem influenciar o outro. [curious] Antes de montar a tabela, aposte: nenhum, um ou dois no Pix têm a mesma chance? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-45-ideia-1",
+        "aula": 45,
+        "titulo": "As somas de dois dados",
+        "duracaoEstimadaS": 104,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "jogo-de-revisao",
+          "dados",
+          "contagem-do-andre",
+          "tabela-da-debora",
+          "cartao-do-plano",
+          "tabela-dos-clientes"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, um jogo de revisão anda pela soma de dois dados.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André lança os dados sessenta vezes e anota: a soma três saiu quatro vezes, e a soma seis, nove.",
+            "plano": "comparacao",
+            "alvo": "contagem-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Dois clientes: cada um paga no Pix ou no cartão, meio a meio, um sem influenciar o outro.",
+            "plano": "conjunto",
+            "alvo": "tabela-dos-clientes"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, um jogo de revisão anda pela soma de dois dados.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; o André e a Débora numa carteira com dois dados e o tabuleiro do jogo de revisão. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, um jogo de revisão anda pela soma de dois dados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, um jogo de revisão anda pela soma de dois dados.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No cursinho, um jogo de revisão anda pela soma de dois dados.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André lança os dados sessenta vezes e anota: a soma três saiu quatro vezes, e a soma seis, nove.",
+            "alvo": "contagem-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a contagem do André em pauzinhos: “soma 3: 4 vezes”, “soma 6: 9 vezes”, “60 lançamentos”."
+          },
+          {
+            "ancora": "A Débora monta a tabela dos pares: o primeiro dado nas linhas, o segundo nas colunas, trinta e seis casas de mesma chance.",
+            "alvo": "tabela-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: a tabela 6 × 6 com as somas; as 2 casas da soma 3 em azul e as 5 da soma 6 em laranja."
+          },
+          {
+            "ancora": "Somas diferentes podem ocupar números diferentes de casas.",
+            "alvo": "tabela-da-debora",
+            "mecanismo": "contorno",
+            "detalhe": "As casas (1, 2) e (2, 1) piscam uma de cada vez, com “1º dado” e “2º dado” marcados."
+          },
+          {
+            "ancora": "E se um dos dados estiver viciado e cair mais vezes no seis?",
+            "alvo": "tabela-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; um dos dados ganha um peso desenhado e um ponto de interrogação."
+          },
+          {
+            "ancora": "E se um dos dados estiver viciado e cair mais vezes no seis? A tabela da Débora ainda vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se um dos dados estiver viciado e cair mais vezes no seis?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se um dos dados estiver viciado e cair mais vezes no seis?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não vale do mesmo jeito: as casas deixam de ter a mesma chance.",
+            "alvo": "tabela-da-debora",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, a etiqueta “casas com chances diferentes” sobre a tabela; na esquerda, os pauzinhos ganham “mostra o dado real”."
+          },
+          {
+            "ancora": "Lançar muitas vezes mostra a tendência e depende da sorte.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Tendência, muda a cada vez”; embaixo da direita, “Exata, se as casas valem igual”."
+          },
+          {
+            "ancora": "Lançar muitas vezes mostra a tendência e depende da sorte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Lançar muitas vezes mostra a tendência e depende da sorte.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Lançar muitas vezes mostra a tendência e depende da sorte.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os casos”, “Tirar sem Pix”, “A chance”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dois clientes: cada um paga no Pix ou no cartão, meio a meio, um sem influenciar o outro.",
+            "alvo": "tabela-dos-clientes",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela vazia com “1º cliente” nas linhas e “2º cliente” nas colunas, Pix e cartão nas entradas."
+          },
+          {
+            "ancora": "Dois clientes: cada um paga no Pix ou no cartão, meio a meio, um sem influenciar o outro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar a tabela, aposte: nenhum, um ou dois no Pix têm a mesma chance?",
+            "alvo": "tabela-dos-clientes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma casa preenchida."
+          },
+          {
+            "ancora": "Antes de montar a tabela, aposte: nenhum, um ou dois no Pix têm a mesma chance?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela dos dois clientes, vazia, com Pix e cartão nas entradas, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-45-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra. O André fez quatro compras. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: cada raspadinha tem chance de um quarto. Dois: são quatro raspadinhas. Três: um quarto mais um quarto mais um quarto mais um quarto dá um. Quatro: certeza de prêmio; já vou contar com ele. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha três. Somar chances só vale quando os casos não acontecem juntos. Aqui duas raspadinhas podem ter prêmio ao mesmo tempo, e a soma conta esse caso mais de uma vez. [confident, clear, unhurried voice] Pelo contrário: nenhuma premiada tem chance de três quartos elevado à quarta, oitenta e um sobre duzentos e cinquenta e seis. Ao menos uma: um menos isso, cerca de sete em dez. [pleased, lively voice] O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza. Ainda pode ficar sem prêmio. [upbeat, encouraging voice] Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário? [short pause] Guarde o critério que usou.",
+      "cena": {
+        "clipe": "video-45-conferir",
+        "aula": 45,
+        "titulo": "Conferir a solução: somar chances que se sobrepõem",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "raspadinhas",
+          "solucao-em-linhas",
+          "notacao-contrario"
+        ],
+        "planos": [
+          {
+            "ancora": "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; o André no balcão com quatro raspadinhas fechadas; a Débora do outro lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Cada uma: 1/4.” 2. “4 raspadinhas.” 3. “1/4 + 1/4 + 1/4 + 1/4 = 1.” 4. “Certeza de prêmio.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno; ao lado, duas raspadinhas premiadas juntas, com o rótulo “contado duas vezes”."
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pelo contrário: nenhuma premiada tem chance de três quartos elevado à quarta, oitenta e um sobre duzentos e cinquenta e seis.",
+            "alvo": "notacao-contrario",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: P(nenhuma) = (3/4)⁴ = 81/256; P(ao menos uma) = 1 − 81/256 ≈ 0,68."
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O André risca as linhas 3 e 4 e escreve “1 − (3/4)⁴ ≈ 0,68” e “Chance alta, não certeza”. A Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com as linhas três e quatro reescritas e a conta pelo contrário, parada, enquanto quem assiste diz quando somar chances funciona"
+      },
+      "bloco": "video-45-conferir"
+    }
+  ]
+}

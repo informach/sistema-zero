@@ -17,7 +17,7 @@ Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 5 | “Se faz tempo que você não conta combinações: escolher dois lugares entre sete, sem importar a ordem, é sete vezes seis, dividido por dois.” | detalhe | C(7, 2) = 7 × 6 ÷ 2 = 21; C(n + 2, 2) = (n + 2)(n + 1) ÷ 2; a legenda: n = peças iguais; 2 = as barras; ÷ 2 porque as barras são iguais. | André `apontar-d` | fila | notação com significado |
 | 6 | “E se os paletes fossem diferentes, cada um de um cliente, a conta seria a mesma?” | detalhe | Os cinco paletes ganham etiquetas diferentes. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | passar a vez |
 | 7 | “Não.” | detalhe | 3⁵ = 243 ao lado de C(7, 2) = 21; a legenda: peças diferentes, cada uma escolhe. | André `surpresa` | fila | dizer a condição |
-| 8 | “Explique em voz alta por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.” | conjunto | Volta ao pátio com a fila, a conta e a comparação, paradas. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 8 | “Explique do seu jeito por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.” | conjunto | Volta ao pátio com a fila, a conta e a comparação, paradas. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a fila de bolinhas e barras com a conta C de sete, dois e a comparação com os paletes diferentes, paradas, enquanto quem assiste explica a correspondência.
 

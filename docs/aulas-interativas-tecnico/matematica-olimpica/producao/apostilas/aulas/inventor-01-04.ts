@@ -25,7 +25,7 @@ const colunas = (n: number, l: number, rotulo: string, c: Cor): [number, string,
 
 export const aulas: AulaDoAluno[] = [
   {
-    titulo: 'Contar, comparar e transformar quantidades',
+    titulo: 'Como formar o maior número?',
     assunto: 'Algarismos',
     ideia:
       'O valor de um algarismo depende da casa em que ele está. Por isso, para montar ou comparar números, comece pela casa da esquerda: ela é a que vale mais.',
@@ -478,7 +478,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['intermediario', 'Quando a base muda'],
   },
   {
-    titulo: 'Razões, proporcionalidade e situações que não são proporcionais',
+    titulo: 'Da escala do mapa à distância real',
     assunto: 'Escala',
     ideia:
       'A escala diz quanto vale cada centímetro do mapa. Duas medidas são **proporcionais** quando, se uma dobra, a outra dobra também. Nem toda situação é assim.',

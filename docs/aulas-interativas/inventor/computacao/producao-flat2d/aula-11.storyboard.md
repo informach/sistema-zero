@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-11.md). 
 
 ## Clipe computacao-inventor-a11-p01 · Duas músicas para o vídeo
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,8 +18,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 6 | “que tal a gente testar as duas músicas com três colegas?” | detalhe | Abaixo, um segundo balão em duas linhas curtas, entendi, você quer energia e testar as duas com colegas; o Dedé descruza os braços. | Dedé `pensar` | primeiro balão | a resposta que abre |
 | 7 | “Aponte a resposta que deixa a conversa continuar.” | comparação | Os dois balões lado a lado, sem destaque; câmera parada. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | escolher |
 | 8 | “Isso, a segunda:” | detalhe | No segundo balão, a parte que repete o motivo ganha um contorno, e depois a parte do teste ganha outro. | Helena `apontar-d` | primeiro balão | confirmar o aquecimento |
-| 9 | “Por que dizer o motivo da outra pessoa antes de discordar” | comparação | Os dois balões e, ao lado, o Dedé e a Debinha parados, cada um com a sua onda sonora. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mural da equipe da missão com o comentário de uma colega sobre a rota, ainda sem resposta. | Helena `apresentar` | mural | passar a vez |
+| 9 | “Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela?” | comparação | Os dois balões e, ao lado, o Dedé e a Debinha parados, cada um com a sua onda sonora. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
+| 10 | “Mostrar que você ouviu abre espaço para comparar as rotas com respeito.” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mural da equipe da missão com o comentário de uma colega sobre a rota, ainda sem resposta. | Helena `apresentar` | mural | passar a vez |
 
 **Voz da Debinha:** “Eu quero uma música calma, porque o vídeo explica um passo a passo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -29,7 +29,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a11-p02 · Quando não é discordância
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `corredor-da-escola`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy 
 | 8 | “Isso, o segundo.” | comparação | O segundo celular ganha um contorno; o primeiro fica como está. | Helena `apresentar` | primeiro celular | confirmar o aquecimento |
 | 9 | “Quem vê pode ajudar,” | conjunto | A Debinha no corredor, olhando o celular com cuidado, séria; o celular dela mostra só balões borrados. | Helena `apresentar`; Debinha `pensar` | corredor | quem presencia |
 | 10 | “o que faria para ajudar sem espalhar as mensagens?” | conjunto | A Debinha parada, de celular na mão; ao lado, um espaço vazio com um ponto de interrogação. **Pausa de 6 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | proteger |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mural da equipe com uma conversa inventada coberta por balões borrados, sem nenhuma resposta. | Helena `apresentar` | mural | passar a vez |
+| 11 | “Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.” | conjunto | A mão oferece apoio. A conversa passa ao canal privado. Indicar o adulto de confiança sem repetir a mensagem ofensiva. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mural da equipe com uma conversa inventada coberta por balões borrados, sem nenhuma resposta. | Helena `apresentar` | mural | passar a vez |
 
 **Voz do Zappy:** “Se a turma toda ri, não é brincadeira?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-inventor-a06-p01 · O vídeo da feira
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,11 +16,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 4 | “se chamam módulos.” | médio da professora | As três caixas ganham contorno uma a uma, com a etiqueta módulo. | Helena `apresentar` | fluxo | nomear a ideia |
 | 5 | “Eu começo pela edição, que é a parte legal.” | próximo | O Dedé fala, já puxando o notebook do editor para perto; os três módulos ficam parados. | Dedé `falando` | módulos | o plano |
 | 6 | “abriu o editor antes de gravar” | próximo | O Dedé diante do computador com o editor aberto e a linha do tempo vazia; a seta da gravação até a edição aparece tracejada. | Dedé `surpresa` | outras caixas | módulo sem entrada |
-| 7 | “Qual módulo tem que começar primeiro?” | superior | As três caixas embaralhadas na bancada, sem setas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | ordenar |
+| 7 | “Qual módulo tem que começar primeiro? Aponte.” | superior | As três caixas embaralhadas na bancada, sem setas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | ordenar |
 | 8 | “O roteiro, porque ele entrega as cenas para a gravação.” | superior | O roteiro vai para o começo do fluxo, e a seta dele para a gravação volta a ficar contínua. | Helena `apresentar` | edição | confirmar o aquecimento |
 | 9 | “O vídeo ficou pronto, mas sem som.” | detalhe | Na tela, o vídeo tocando com um ícone de alto-falante riscado; a Debinha aproxima o ouvido. | Debinha `pensar` | fluxo | um erro |
-| 10 | “Em qual módulo você procuraria o problema primeiro,” | superior | O fluxo dos três módulos, com as setas, parado; nenhum módulo destacado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | localizar o erro |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, na prateleira, a maquete do Lua 7 com o sensor, a garra e o depósito separados como peças soltas. | Helena `apresentar` | maquete | passar a vez |
+| 10 | “Em qual módulo você procuraria o problema primeiro, e por quê?” | superior | O fluxo dos três módulos, com as setas, parado; nenhum módulo destacado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | localizar o erro |
+| 11 | “Confira o som da gravação antes da edição.” | médio da professora | Helena volta ao primeiro plano; ao fundo, na prateleira, a maquete do Lua 7 com o sensor, a garra e o depósito separados como peças soltas. | Helena `apresentar` | maquete | passar a vez |
 
 **Voz do Dedé:** “Eu começo pela edição, que é a parte legal.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -30,7 +30,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a06-p02 · Uma rotina, duas turmas
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,10 +40,11 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy 
 | 4 | “O sexto ano A pediu 3 kits, e o sexto B pediu 4.” | comparação | Duas placas de turma lado a lado, sexto A com 3 e sexto B com 4. | Helena `apontar-d` | rotina | dois casos |
 | 5 | “Eu copiava a rotina e trocava o número!” | próximo | O Zappy fala, com uma tesoura e uma cola nas mãos; as duas chamadas continuam paradas. | Zappy `falando` | fluxo | o engano comum |
 | 6 | “ela chama a mesma rotina duas vezes,” | superior | A rotina fica no meio; uma chamada com o 3 sai dela e vira três kits, e outra com o 4 vira quatro kits. A rotina original continua no lugar. | Helena `apresentar`, câmera parada no fluxo | rotina | reúso |
-| 7 | “Quantas chamadas da rotina atendem as duas turmas?” | superior | A rotina e as duas placas de turma, sem as chamadas desenhadas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | contar chamadas |
+| 7 | “Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos.” | superior | A rotina e as duas placas de turma, sem as chamadas desenhadas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | contar chamadas |
 | 8 | “Duas: uma com 3 e outra com 4.” | superior | As duas chamadas acendem uma depois da outra, ligadas às placas das turmas. | Helena `contar-dedos` | rotina | confirmar o aquecimento |
-| 9 | “Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,” | comparação | À esquerda, uma rotina com duas chamadas; à direita, duas cópias da mesma rotina, uma para cada turma. Um manual novo aparece acima das duas, sem entrar em nenhuma. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o reúso |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, as bases Sul e Norte de um mapa lunar, com amostras empilhadas e nenhuma entrega feita. | Helena `apresentar` | bases | passar a vez |
+| 9 | “Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?” | comparação | À esquerda, uma rotina com duas chamadas; à direita, duas cópias da mesma rotina, uma para cada turma. Um manual novo aparece acima das duas, sem entrar em nenhuma. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o reúso |
+| 10 | “Com uma rotina só, você corrige uma vez. Com duas cópias, uma pode ficar desatualizada.” | comparação | Uma correção chega às duas chamadas. Nas cópias, só a primeira muda. A segunda guarda a instrução antiga. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, as bases Sul e Norte de um mapa lunar, com amostras empilhadas e nenhuma entrega feita. | Helena `apresentar` | bases | passar a vez |
 
 **Voz do Zappy:** “Eu copiava a rotina e trocava o número!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

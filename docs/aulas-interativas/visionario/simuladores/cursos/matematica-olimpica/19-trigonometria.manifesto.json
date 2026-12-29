@@ -1,0 +1,372 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-19-trigonometria",
+  "title": "Relacionar ângulos e medidas",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: A inclinação das rampas\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-ideia-1",
+      "plannedVideo": "Título: Traçar a altura ou usar a fórmula\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nImagine o ponto de uma roda começando na altura do centro e subindo. Em um quarto de volta chega ao topo. O tempo da volta inteira é o período. O raio é a amplitude, a distância da linha central ao máximo. Vou acompanhar a altura no gráfico enquanto a roda gira."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o seno de teta é o cateto oposto dividido pela hipotenusa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Catetos 32 e 24. Qual é o seno de θ, o ângulo oposto ao 32? Primeiro, a hipotenusa.",
+                "hints": ["Ache o ângulo θ primeiro: o oposto fica de frente para ele."],
+                "config": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "momento": 1,
+                  "oposto": 32,
+                  "adjacente": 24,
+                  "plano": ["A hipotenusa", "Oposto e hipotenusa", "Simplificar"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Num triângulo retângulo de catetos 32 e 24, o seno do ângulo oposto ao lado de 32 fica mais perto de 1/2 ou de 1?",
+                    "opcoes": ["Mais perto de 1/2", "Mais perto de 1"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Só os catetos 32 e 24 dão sen θ = 4/5.",
+                    "casos": [
+                      "Catetos 32 e 24",
+                      "Catetos 8 e 6, θ oposto ao 8",
+                      "Catetos 8 e 15, θ oposto ao 8"
+                    ],
+                    "pergunta": "Que dado a mais garante os catetos 32 e 24?",
+                    "condicoes": [
+                      "A hipotenusa é 40.",
+                      "Os catetos são pares.",
+                      "θ fica de frente para o maior cateto."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "32 + 24 soma os lados. A hipotenusa vem da soma dos quadrados."
+                        }
+                      ]
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 vem de dividir por um número pequeno demais. Use o maior número que divide 32 e 40."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Em cima fica o oposto: é o 32 que você divide, e não o 24."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Em cima fica o oposto: é o 32 que você divide."
+                        }
+                      ],
+                      "outro": "Que número divide 32 e 40 ao mesmo tempo? Use o maior deles."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 = 24 ÷ 8 viria do adjacente. Embaixo fica a hipotenusa 40."
+                        }
+                      ],
+                      "outro": "Divida o 40 pelo mesmo número que dividiu o 32."
+                    }
+                  ],
+                  "explanation": "Isso! sen θ = 32/40 = 4/5.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "32/40 = 4/5: é o triângulo do brinquedo. Só confirma.",
+                      "Hipotenusa 10: 8/10 = 4/5 com outros catetos. A afirmação cai!",
+                      "Hipotenusa 17: 8/17 não é 4/5. Este caso nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! sen θ = 32/40 = 4/5.",
+                      "8 e 6 são pares e também dão sen θ = 4/5.",
+                      "Em 8 e 6, θ também fica de frente para o maior cateto, e dá 4/5."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Uma roda de raio dois tem centro a cinco metros e período de dezoito minutos. Começando no centro e subindo, em que intervalo da primeira volta a altura passa de seis metros?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a altura é o lado vezes o seno do ângulo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Lados 14 e 14 com 30° entre eles. Qual é a área? Comece pela altura.",
+                "hints": [
+                  "No triângulo pequeno, a altura fica de frente para o 30°, e a hipotenusa é 14."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "momento": 2,
+                  "lado": 14,
+                  "plano": ["A altura", "A área"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Lados 14 e 14 com 30°, sem ângulo reto. A área dá 14 × 14 ÷ 2 = 98?",
+                    "opcoes": ["Dá 98", "Dá menos que 98", "Dá mais que 98"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Ângulos diferentes entre os lados 14 e 14 dão áreas diferentes.",
+                    "casos": ["30° e 60°", "30° e 150°", "lados 14 e 10, com 30°"],
+                    "pergunta": "Quando ângulos diferentes dão mesmo áreas diferentes?",
+                    "condicoes": [
+                      "Quando os ângulos são múltiplos de 30°.",
+                      "Quando os dois ângulos não somam 180°.",
+                      "Quando um dos ângulos é agudo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 é o lado inclinado: a hipotenusa do triângulo pequeno. A altura fica de frente para o 30°."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Perto de 12,1 é o pedaço deitado, encostado no 30°: o adjacente. A altura é o oposto."
+                        }
+                      ],
+                      "outro": "No triângulo pequeno: sen 30° = altura ÷ 14."
+                    },
+                    {
+                      "certo": 49,
+                      "erros": [
+                        {
+                          "valor": 98,
+                          "fala": "14 × 7 = 98 é o retângulo. O triângulo é metade dele."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "14 + 7 soma. A área do triângulo é base × altura ÷ 2."
+                        }
+                      ],
+                      "outro": "Área do triângulo: base × altura ÷ 2, com base 14 e a altura que você achou."
+                    }
+                  ],
+                  "explanation": "Área 49: a altura é 14 · sen 30° = 7, e 14 × 7 ÷ 2 = 49.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Com 60°, a altura é quase 12,1: área perto de 85, mais que 49. Só confirma.",
+                      "Com 150°, a altura também é 7: área 49 nos dois. A afirmação cai!",
+                      "Aqui muda um lado, e não o ângulo: nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "30° e 150° são múltiplos de 30°, e os dois dão área 49.",
+                      "Área 49: a altura é 14 · sen 30° = 7, e 14 × 7 ÷ 2 = 49.",
+                      "30° é agudo, e 150° dá a mesma área 49."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma volta vira gráfico",
+              "rever": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha o raio de 2 m. Escolha outro período e coloque o instante no primeiro ponto mais alto.",
+                "hints": ["Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-19-3",
+                  "band": "visionario",
+                  "title": "Uma volta vira gráfico",
+                  "goal": "Mantenha o raio de 2 m. Escolha outro período e coloque o instante no primeiro ponto mais alto.",
+                  "help": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se o período dobrar sem mudar o raio, o que acontece?",
+                      "choices": [
+                        "A volta demora o dobro e a amplitude permanece",
+                        "A altura máxima dobra"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mantenha o raio de 2 m. Escolha outro período e coloque o instante no primeiro ponto mais alto. Salve a revisão.",
+                      "tip": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Se o período dobrar sem mudar o raio, o que acontece?",
+                      "tip": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "ciclos"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-19-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A volta demora o dobro e a amplitude permanece"],
+                      "hint": "Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[2,12,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[2,8,2],\"texto\":\"\"}"],
+                    ["campo:fim", "A volta demora o dobro e a amplitude permanece"]
+                  ],
+                  "explanation": "A volta demora o dobro e a amplitude permanece. Divida o novo tempo de uma volta por quatro. A altura do centro é 4 m."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-19-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: o seno pelo maior lado\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A inclinação das rampas",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Traçar a altura ou usar a fórmula",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: o seno pelo maior lado",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-19-ideia-2",
+    "video-19-ideia-3",
+    "video-19-ideia-4",
+    "video-19-ideia-5"
+  ]
+}

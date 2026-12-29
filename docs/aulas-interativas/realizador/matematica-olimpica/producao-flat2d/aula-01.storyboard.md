@@ -6,14 +6,14 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro
 
 ## Clipe video-1-ideia · O valor de cada casa
 
-Duração estimada: 164 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 163 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.” | medio | Fundo claro do curso; Helena de frente, com o título “Matemática olímpica para retomar e avançar” ao lado dela. | Helena `apresentar` (curiosa) | título | abrir o curso |
-| 2 | “Olímpica, mesmo, para quem só quer acertar o troco?” | medio | O Zappy entra voando, aceso, e pousa ao lado do título. | Zappy `falando`; Helena `repouso` (curiosa) | título | apresentar o parceiro com humor breve |
-| 3 | “Boa pergunta, Zappy!” | medio | Três desenhos aparecem um de cada vez, quando nomeados: um caderno antigo que se abre; duas setas para caminhos diferentes, uma com um visto; uma resposta com uma régua ao lado marcando até onde ela vale. | Helena `apontar-d` (atencao); Zappy `pensando` | título | contar o que vai fazer |
-| 4 | “Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.” | medio | Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você. | Helena `apresentar` (satisfeita); Zappy `saudacao` | título | contar como a aula funciona |
+| 1 | “Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.” | medio | Helena de frente, centralizada em plano médio próximo. Ao mencionar o troco, acompanhar duas moedas caindo sobre o balcão. | Helena `apresentar` (curiosa) | abertura | abrir o curso |
+| 2 | “Olímpica, mesmo, para quem só quer acertar o troco?” | medio | O Zappy entra voando, aceso, e pousa ao lado das moedas, longe do rosto da Helena. | Zappy `falando`; Helena `repouso` (curiosa) | abertura | apresentar o parceiro com humor breve |
+| 3 | “Boa pergunta, Zappy!” | medio | Três desenhos aparecem um de cada vez, quando nomeados: um caderno antigo que se abre; duas setas para caminhos diferentes, uma com um visto; uma resposta com uma régua ao lado marcando até onde ela vale. | Helena `apontar-d` (atencao); Zappy `pensando` | abertura | contar o que vai fazer |
+| 4 | “Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.” | medio | Os três desenhos ficam pequenos em fila; ao lado, os dois trechos de vídeo seguidos da tela do Faça você. | Helena `apresentar` (satisfeita); Zappy `saudacao` | abertura | contar como a aula funciona |
 | 5 | “Vamos começar?” | conjunto (iris) | A abertura sai da tela; entra a loja de materiais de construção. | Helena `apresentar` (curiosa) | nada | passar à história |
 | 6 | “No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real.” | conjunto | Loja de materiais; André de uniforme atrás do balcão, separando o dinheiro em três montes: notas de cem, notas de dez e moedas de um real. Helena à esquerda. | Helena `apresentar` (curiosa); André `contar-dedos` | balcão | situar |
 | 7 | “Se faz tempo que você não pensa nas casas de um número: em trezentos e oitenta e quatro, o três está nas centenas, o oito nas dezenas, o quatro nas unidades.” | detalhe | Os três montes viram o número 384 escrito grande; sob cada algarismo, o nome da casa: “centenas”, “dezenas”, “unidades”, e setas “×10” da direita para a esquerda. | só a voz da Helena | balcão | retomar o pré-requisito |
@@ -26,7 +26,7 @@ Duração estimada: 164 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 14 | “Os caminhos: contar as notas, e nove é mais que uma; ver quanto vale cada nota; ou ficar com a transportadora de sempre.” | medio | Na área Caminhos, três cartões: “Contar as notas”, “Ver quanto vale cada nota”, “Ficar com a de sempre”. | só a voz da Helena | situação | mostrar os caminhos |
 | 15 | “Qual caminho responde qual frete custa mais?” | medio | Os três cartões parados. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 16 | “Ver quanto vale cada nota: nove de dez são noventa, menos que cem.” | medio | O cartão do meio ganha um visto; na área Razão: “O valor depende da nota (da casa), não de quantas são.” | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |
-| 17 | “Diga em voz alta o maior número com dois, zero e seis, e onde fica o zero.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 17 | “Identifique o maior número com dois, zero e seis, e onde fica o zero.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Olímpica, mesmo, para quem só quer acertar o troco?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -36,7 +36,7 @@ Duração estimada: 164 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-1-ideia-1 · Quanto muda quando um algarismo sobe
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-1-conferir · Conferir a solução: o menor código
 
-Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A linha dois usou, sem dizer, que o menor algarismo não é zero.” | detalhe | A linha 2 ganha contorno e o rótulo “e se o menor for zero?”; o 038 da linha 3 aparece com o zero apagado. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O menor número de três algarismos põe na frente o menor algarismo diferente de zero, depois o zero, depois o que sobrou: trezentos e oito.” | detalhe | Embaixo, as plaquinhas se reorganizam: 3 na centena, 0 na dezena, 8 na unidade: 308. | só a voz da Helena | linhas | mostrar o limite da resposta |
 | 7 | “O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.” | conjunto | André risca a linha 2 e escreve “Crescente, com o menor não zero na frente: 308.”; Débora confere na tela. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | balcão | reescrever a linha |
-| 8 | “Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou.” | medio | A solução reescrita parada, com o 308 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.” | medio | A solução reescrita parada, com o 308 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Para o menor código, é só pôr os cartões em ordem crescente.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

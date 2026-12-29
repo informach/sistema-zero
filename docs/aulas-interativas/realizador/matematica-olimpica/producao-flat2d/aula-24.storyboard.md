@@ -17,7 +17,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 5 | “No quadro de decisão: a Débora fecha o caixa do escritório a cada quatro dias e faz o backup a cada catorze.” | detalhe | O quadro de decisão com as três áreas fixas; na área Situação: “Caixa a cada 4 dias; backup a cada 14. Hoje, os dois.” | Helena `apontar-d` (atencao); André `repouso` | decomposição | apresentar a decisão |
 | 6 | “Três caminhos: decompor e pegar cada primo com o maior expoente; multiplicar quatro por catorze; ou achar o maior divisor comum, dois.” | detalhe | Na área Caminhos: “4 = 2², 14 = 2 · 7: 2² · 7”, “4 · 14 = 56”, “o maior divisor comum: 2”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 7 | “Decompor: dois ao quadrado vezes sete, vinte e oito dias.” | detalhe | Na área Razão: “O encontro leva cada primo com o maior expoente: 2² · 7 = 28.”; o primeiro cartão com contorno. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a decisão |
-| 8 | “Diga em voz alta, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.” | medio | Volta ao quadro de decisão completo, parado, com a decomposição ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 8 | “Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.” | medio | Volta ao quadro de decisão completo, parado, com a decomposição ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o caixa e o backup, os três caminhos e a razão, parados, com a decomposição ao lado, enquanto quem assiste acha um encontro pela decomposição.
 
@@ -25,7 +25,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-24-ideia-1 · Listar ou decompor
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-24-conferir · Conferir a solução: os dois ônibus
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 5 | “É a linha três.” | detalhe | A linha 3 ganha contorno; embaixo, duas trilhas de horários: A 20h00, 20h10, 20h20 e B 20h05, 20h20, com 20h20 aceso nas duas. | Helena `apresentar` (atencao); Débora `surpresa` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O MMC continua certo, mas diz outra coisa: o intervalo entre um encontro e o seguinte.” | detalhe | Ao lado: “MMC = 30: de um encontro ao seguinte”; “20h20, 20h50, 21h20…”. | só a voz da Helena | linhas | nomear a condição |
 | 7 | “A Débora reescreveu.” | conjunto | Débora risca as linhas 3 e 4 e escreve “3. Juntas às 20h20, depois a cada 30 min.” e “4. Marcar às 20h20.” | Helena `apresentar` (satisfeita); Débora `apontar-d` | celular | reescrever com a condição |
-| 8 | “Diga em voz alta o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.” | medio | A solução reescrita parada, com as trilhas de horários embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.” | medio | A solução reescrita parada, com as trilhas de horários embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Vou marcar às oito e meia: o MMC de dez e quinze é trinta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

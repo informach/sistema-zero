@@ -1,0 +1,363 @@
+{
+  "aula": 68,
+  "titulo": "Raízes, estimativas e operações que preservam o valor",
+  "manifesto": "cursos/matematica-olimpica/68-radicais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado. [confident, clear, unhurried voice] O lado é a raiz de trinta. Ela testou quadrados: cinco por cinco dá vinte e cinco, que cabe; seis por seis dá trinta e seis, que passa. [curious] Então a raiz de trinta fica entre quais inteiros? [short pause] [thoughtful] Entre cinco e seis. Por que vale sempre: entre números maiores ou iguais a zero, quem tem o quadrado maior é maior. Se a ao quadrado é menor ou igual a n, e n é menor que a mais um ao quadrado, a raiz de n fica entre a e a mais um. A raiz fica entre os lados dos quadrados vizinhos. [confident, clear, unhurried voice] Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova. [thoughtful] No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro. Os caminhos: arredondar a raiz para o inteiro mais perto; olhar os quadrados vizinhos; ou perguntar o preço do metro. [curious] Qual caminho garante que a lona cobre a varanda? [short pause] [pleased, lively voice] Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre. A raiz de vinte e oito é quase cinco vírgula três, e arredondar dá cinco, que fica curto. [upbeat, encouraging voice] Explique do seu jeito por que a raiz de trinta não é cinco nem seis. [short pause] Localize os quadrados vizinhos.",
+      "cena": {
+        "clipe": "video-68-ideia",
+        "aula": 68,
+        "titulo": "Entre dois quadrados",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "placas-de-grama",
+          "formula-com-legenda",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O lado é a raiz de trinta.",
+            "plano": "detalhe",
+            "alvo": "placas-de-grama"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Varanda do apartamento da Débora; as placas de grama empilhadas com “30 m²” e o canteiro marcado no chão. Débora com a trena; Helena à esquerda."
+          },
+          {
+            "ancora": "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O lado é a raiz de trinta.",
+            "alvo": "placas-de-grama",
+            "mecanismo": "contar",
+            "detalhe": "Dois quadrados de placas: 5 × 5 = 25 (cabe) e 6 × 6 = 36 (passa), com a marca dos 30."
+          },
+          {
+            "ancora": "O lado é a raiz de trinta.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Então a raiz de trinta fica entre quais inteiros?",
+            "alvo": "placas-de-grama",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os dois quadrados parados, com um ponto de interrogação entre eles."
+          },
+          {
+            "ancora": "Então a raiz de trinta fica entre quais inteiros?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Então a raiz de trinta fica entre quais inteiros?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Entre cinco e seis.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1; com 25 ≤ 30 < 36: 5 ≤ √30 < 6; a legenda: a = o lado do maior quadrado que cabe; n ≥ 0."
+          },
+          {
+            "ancora": "Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado: √30 ≈ 5,48 dentro do intervalo de 5 a 6."
+          },
+          {
+            "ancora": "Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Lona quadrada que cubra 28 m²; lado inteiro.” Caminhos: “Arredondar a raiz”; “Olhar os quadrados vizinhos”; “Perguntar o preço do metro”. Razão: vazia."
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho garante que a lona cobre a varanda?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos pulsam, um de cada vez."
+          },
+          {
+            "ancora": "Qual caminho garante que a lona cobre a varanda?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho garante que a lona cobre a varanda?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Razão: 25 < 28 < 36; lado 6 cobre; √28 ≈ 5,29, “arredondar: 5” riscado."
+          },
+          {
+            "ancora": "Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à varanda com os quadrados, a prova e o quadro de decisão, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os quadrados de cinco e de seis com a prova e o quadro de decisão completo, parados, enquanto quem assiste explica por que a raiz de trinta não é inteira"
+      },
+      "bloco": "video-68-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Esta é a última aula do curso. Na mesa de estudo, o André e a Débora resolvem uma questão de concurso: um terreno quadrado de trezentos metros quadrados tem o lado entre quais metros inteiros? [confident, clear, unhurried voice] Vou arredondar o que a calculadora mostrar, que é mais rápido. Na calculadora, a raiz de trezentos dá dezessete vírgula três e pouco: entre dezessete e dezoito. [engaging, energetic, conversational voice] A Débora foi pelos quadrados vizinhos: dezessete ao quadrado é duzentos e oitenta e nove, que cabe; dezoito ao quadrado é trezentos e vinte e quatro, que passa. [curious] Os dois acharam dezessete e dezoito. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A calculadora é rápida e mostra a casa decimal, mas leva à tentação de arredondar, e arredondar só dá o menor inteiro quando o número fica mais perto do quadrado de baixo. Os quadrados vizinhos provam o intervalo para qualquer número e funcionam numa prova sem calculadora. O menor inteiro é o lado do maior quadrado que cabe.\n\n[engaging, energetic, conversational voice] Para comprar uma moldura quadrada, preciso do lado a partir da área. Vou elevar minha estimativa ao quadrado e usar a diferença para refinar a medida.\n\n[engaging, energetic, conversational voice] O logaritmo decimal pergunta qual expoente de dez produz o número. Entre cem e mil, a partir de cem e antes de mil, o expoente vai de dois até antes de três. São três algarismos. Para uma potência, multiplico o expoente pelo logaritmo da base. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, passar de cento e sessenta; depois, o que cabe; e, por fim, os vizinhos. [engaging, energetic, conversational voice] No jogo, o quadrado cresce borda a borda até passar de cento e sessenta quadradinhos. [curious] Faça a sua aposta: antes de crescer, a raiz de cento e sessenta fica perto da metade, oitenta, ou abaixo de vinte? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-68-aplicar",
+        "aula": 68,
+        "titulo": "Calculadora ou quadrados vizinhos",
+        "duracaoEstimadaS": 137,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "questao-de-concurso",
+          "calculadora",
+          "formula-com-legenda",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-rl-2-68-3",
+          "computador-rl-2-68-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Esta é a última aula do curso.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na calculadora, a raiz de trezentos dá dezessete vírgula três e pouco: entre dezessete e dezoito.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "alvo": "computador-rl-2-68-3",
+            "ancora": "Para comprar uma moldura quadrada, preciso do lado a partir da área",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-2-68-4",
+            "ancora": "O logaritmo decimal pergunta qual expoente de dez produz o número",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, o quadrado cresce borda a borda até passar de cento e sessenta quadradinhos.",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Esta é a última aula do curso.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo; no caderno, a questão: “Terreno quadrado de 300 m²: o lado fica entre quais inteiros?”. André com a calculadora, Débora com o lápis; Helena à esquerda."
+          },
+          {
+            "ancora": "Esta é a última aula do curso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Esta é a última aula do curso.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Esta é a última aula do curso.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Vou arredondar o que a calculadora mostrar, que é mais rápido.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou arredondar o que a calculadora mostrar, que é mais rápido.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vou arredondar o que a calculadora mostrar, que é mais rápido.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na calculadora, a raiz de trezentos dá dezessete vírgula três e pouco: entre dezessete e dezoito.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a calculadora com √300 ≈ 17,32."
+          },
+          {
+            "ancora": "A Débora foi pelos quadrados vizinhos: dezessete ao quadrado é duzentos e oitenta e nove, que cabe; dezoito ao quadrado é trezentos e vinte e quatro, que passa.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade direita, o mesmo 300 de partida: 17² = 289 ≤ 300 < 324 = 18²."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A calculadora é rápida e mostra a casa decimal, mas leva à tentação de arredondar, e arredondar só dá o menor inteiro quando o número fica mais perto do quadrado de baixo.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do André, o rótulo “Rápida, mas tenta arredondar”; embaixo da Débora, “Prova para qualquer número”."
+          },
+          {
+            "alvo": "computador-rl-2-68-3",
+            "ancora": "Para comprar uma moldura quadrada, preciso do lado a partir da área",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-2-68-4",
+            "ancora": "O logaritmo decimal pergunta qual expoente de dez produz o número",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Quantos algarismos sem expandir?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 68; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Passar de 160”, “O que cabe”, “Os vizinhos”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, o quadrado cresce borda a borda até passar de cento e sessenta quadradinhos.",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a malha 15 × 15 com o quadrado de 1 quadradinho, o botão + borda e o alvo 160."
+          },
+          {
+            "ancora": "No jogo, o quadrado cresce borda a borda até passar de cento e sessenta quadradinhos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: antes de crescer, a raiz de cento e sessenta fica perto da metade, oitenta, ou abaixo de vinte?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma borda entra."
+          },
+          {
+            "ancora": "Faça a sua aposta: antes de crescer, a raiz de cento e sessenta fica perto da metade, oitenta, ou abaixo de vinte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a malha do jogo com o quadrado de um quadradinho e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-68-aplicar"
+    }
+  ]
+}

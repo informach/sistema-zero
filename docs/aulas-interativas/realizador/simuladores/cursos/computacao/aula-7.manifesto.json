@@ -1,0 +1,250 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-7",
+  "title": "Só os dados necessários",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Cada dado com uma finalidade\n\nLimitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um pedido com pressa\n\nLimitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a07-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe a equipe só precisa retornar uma ligação, a ficha dispensa o documento. Agora comparo a visão da equipe com a de quem visita a página."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Quem consegue ler a ficha?” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A LGPD pede que cada dado tenha uma finalidade e que se colete só o necessário para ela; dados de saúde pedem ainda mais cuidado. Na planilha da caminhada, o documento não ajudava a avisar o horário, e o link aberto deixava qualquer um ver.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a ficha de presença e diga quem pode consultá-la.",
+                "hints": [
+                  "Para conferir a entrada, o que a recepção precisa saber de cada pessoa?",
+                  "Quem precisa ver a lista para conferir a entrada?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "minimo",
+                  "historia": "O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. Em nada. Para avisar, basta um jeito de contato. A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. Quem precisa ver essa planilha, e quem não precisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de presença da oficina.",
+                  "titulo": "Cada dado com uma finalidade",
+                  "quadro": "A senha é o número do pedido. A recepção confere o turno na entrada.",
+                  "grupos": [
+                    {
+                      "nome": "Ficha",
+                      "opcoes": ["Senha e turno", "Senha, documento e saúde"]
+                    },
+                    {
+                      "nome": "Acesso",
+                      "opcoes": ["Link público", "Recepção autorizada"]
+                    }
+                  ],
+                  "exemplo": [1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "minimo",
+                  "planos": [[0, 1]],
+                  "ajuste": "Para que a recepção usaria o documento e a saúde na entrada?",
+                  "tente": "A ficha está certa. Com o acesso que você escolheu, quem mais consegue ver a lista?",
+                  "explanation": "A recepção usa apenas a senha e o turno. A consulta fica restrita à equipe."
+                }
+              },
+              "desafio": "Uma ficha pede endereço completo para contar presenças. Qual dado resolveria a tarefa com menos exposição? Use apenas o caso da aula.",
+              "percursoRealizador": "1-7"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Num pedido com pressa, confira por um canal que você já conhecia antes da mensagem, como o número antigo do sobrinho da Débora, e nunca pela própria conversa. Uma foto de perfil não prova quem está do outro lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Responda a um pedido de código que chegou sem você pedir.",
+                "hints": [
+                  "Quem precisa conhecer esse código para você entrar na sua conta?",
+                  "Como você chegaria ao suporte se essa mensagem nunca tivesse chegado?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "apoio",
+                  "historia": "A Débora recebe uma mensagem de um número novo, que diz ser o sobrinho dela: troquei de número e preciso de um Pix urgente. Vem com a foto dele e o jeito dele de escrever. “Tem a foto do meu sobrinho, então posso fazer o Pix agora?” A pressa é parte do golpe: quem pede quer que você decida antes de conferir. Uma foto de perfil prova quem está do outro lado? Pense e responda. Não prova. Qualquer pessoa copia uma foto. O seguro é conferir por um canal que você já conhecia antes da mensagem: ligar para o número antigo dele ou para alguém da família. Se for golpe, avise o banco pelo aplicativo oficial. Por que conferir na própria conversa não serve, e ligar para o número antigo, sim? Agora é a sua vez: monte a ficha de presença da oficina e, depois, responda a uma mensagem que pede um código.",
+                  "titulo": "Um pedido com pressa",
+                  "quadro": "O contato não foi solicitado. A mensagem pede um código temporário e oferece um link. O aplicativo oficial tem uma área de ajuda.",
+                  "grupos": [
+                    {
+                      "nome": "Código",
+                      "opcoes": ["Compartilhar", "Manter em sigilo"]
+                    },
+                    {
+                      "nome": "Contato",
+                      "opcoes": ["Encerrar e abrir ajuda no aplicativo", "Seguir o link recebido"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "apoio",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com o código na mão, o que essa pessoa consegue fazer na sua conta?",
+                  "tente": "O código ficou com você, bom começo. O link da mensagem veio de quem?",
+                  "explanation": "O código continua privado. A equipe pode avaliar o relato pelo canal oficial."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Quem consegue ler a ficha?",
+              "rever": "Excluir um campo reduz a coleta. A permissão limita a leitura.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dispense o documento e deixe o telefone de retorno só para a recepção.",
+                "hints": ["Excluir um campo reduz a coleta. A permissão limita a leitura."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-7-3",
+                  "band": "realizador",
+                  "title": "Quem consegue ler a ficha?",
+                  "goal": "Dispense o documento e deixe o telefone de retorno só para a recepção.",
+                  "help": "Excluir um campo reduz a coleta. A permissão limita a leitura.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que manter o contato restrito?",
+                      "choices": [
+                        "Permite retornar a ligação sem divulgar o número",
+                        "Impede a recepção de ligar"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Excluir um campo reduz a coleta. A permissão limita a leitura.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Dispense o documento e deixe o telefone de retorno só para a recepção. Salve a revisão.",
+                      "tip": "Excluir um campo reduz a coleta. A permissão limita a leitura.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que manter o contato restrito?",
+                      "tip": "Excluir um campo reduz a coleta. A permissão limita a leitura.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "ficha"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-7-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Excluir um campo reduz a coleta. A permissão limita a leitura."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Permite retornar a ligação sem divulgar o número"],
+                      "hint": "Excluir um campo reduz a coleta. A permissão limita a leitura."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[1,0,1],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[0,1,1],\"texto\":\"\"}"],
+                    ["campo:fim", "Permite retornar a ligação sem divulgar o número"]
+                  ],
+                  "explanation": "Permite retornar a ligação sem divulgar o número. Excluir um campo reduz a coleta. A permissão limita a leitura."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Cada dado com uma finalidade",
+      "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um pedido com pressa",
+      "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

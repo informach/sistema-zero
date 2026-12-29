@@ -19,7 +19,7 @@ Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 7 | “No quadro de decisão, outra compra da Débora: um vaso em cone e um balde cilíndrico têm a mesma boca e a mesma altura, e o balde leva doze litros.” | detalhe | Quadro de decisão. Situação: “Cone e balde: mesma boca e altura; balde de 12 L.” Caminhos: “A metade do balde”; “Um terço do balde”; “O preço do saco de terra”. Razão: vazia. | André `pensar`; Débora `pensar` | quadro | pôr a decisão à prova |
 | 8 | “Qual caminho dá a terra do vaso em cone?” | detalhe | Os três caminhos pulsam, um de cada vez. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | passar a vez |
 | 9 | “Um terço do balde, quatro litros: o cone está para o cilindro como a pirâmide para o prisma.” | detalhe | Na área Razão: 12 ÷ 3 = 4 L; cone ↔ cilindro como pirâmide ↔ prisma; “a metade” riscada. | Débora `apontar-d` | quadro | nomear a razão |
-| 10 | “Explique em voz alta por que a pirâmide é um terço da caixa, e não a metade.” | conjunto | Volta à sala com o cubo, a fórmula e o quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que a pirâmide é um terço da caixa, e não a metade.” | conjunto | Volta à sala com o cubo, a fórmula e o quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Se a pirâmide afina até a ponta, não seria a metade da caixa?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

@@ -1,0 +1,271 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-48-codigos",
+  "title": "Códigos e números escondidos",
+  "blocks": [
+    {
+      "key": "video-48-ideia",
+      "plannedVideo": "Título: A matrícula e as duas mensalidades\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-48-aplicar",
+      "plannedVideo": "Título: Dois preços em duas pistas\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Tirar o mesmo dos dois lados mantém a igualdade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas peças e 5 cubinhos equilibram 17. Tire 5 cubinhos de cada prato, alternando.",
+                "hints": [
+                  "Alterne: um cubinho do prato das peças, um do outro prato. A balança fica reta."
+                ],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 1,
+                  "soltas": 5,
+                  "total": 17,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Tirar o 5", "Repartir", "Conferir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Duas peças e mais 5 somam 17. Cada peça vale mais que 5 ou menos que 5?",
+                    "opcoes": ["Mais que 5", "Menos que 5"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas camisetas iguais e um boné de R$ 6 custaram R$ 56 no total. Quanto custou cada camiseta?",
+                    "metodos": [
+                      "Tirar o boné e repartir o resto por 2",
+                      "Dividir 56 por 2 e tirar 6",
+                      "Perguntar o preço na loja"
+                    ],
+                    "pergunta": "O que garante os R$ 25?",
+                    "razoes": [
+                      "Porque camiseta costuma custar uns R$ 25.",
+                      "Porque 25 + 25 = 50.",
+                      "Conferindo: 25 + 25 + 6 = 56, o total da nota."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "22 é 17 mais 5. Tirar é menos: conte o que ficou do lado do 17."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Os 5 já saíram. Conte os cubinhos que ficaram do lado do 17."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Os 5 já saíram. Conte os cubinhos que ficaram do lado do 17."
+                        }
+                      ],
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 17."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é das duas peças juntas. Quanto vale uma só?"
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 é 12 vezes 2. Repartir é dividir em partes iguais."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Duas peças de 5 dão 10, não 12."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Duas peças de 7 dão 14, não 12."
+                        }
+                      ],
+                      "outro": "Confira: duas peças iguais que juntas dão 12."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são só as duas peças. Some também os 5 soltos."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "São duas peças iguais, e mais 5."
+                        }
+                      ],
+                      "outro": "Confira: as duas peças e mais os 5 cubinhos."
+                    }
+                  ],
+                  "explanation": "Isso! Cada peça vale 6: 6 + 6 + 5 = 17.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 56 − 6 = 50; 50 ÷ 2 = 25. Cada camiseta custou R$ 25.",
+                      "56 ÷ 2 reparte o boné também. Primeiro tire o boné do total, depois reparta.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a nota já diz."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Costume não prova: com um total de R$ 66, cada uma sairia R$ 30.",
+                      "Isso confere só as camisetas. A nota tem o boné: é preciso ver se dá 56.",
+                      "Isso! Cada peça vale 6: 6 + 6 + 5 = 17."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Dois símbolos iguais e mais 3 valem 17. Quanto vale um símbolo? Substitua os dois pelo valor encontrado e confira.",
+              "percursoRealizador": "3-48"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: O valor achado vale em todas as pistas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
+                "hints": ["Comece pela pista que só tem um tipo de símbolo."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 2,
+                  "pistas": [28, 23],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Estrela + estrela = 28 e estrela + lua = 23. A pista 3, lua + lua + estrela, dá mais ou menos que 28?",
+                    "opcoes": ["Mais que 28", "Menos que 28"]
+                  },
+                  "situacao": {
+                    "contexto": "Num café, 2 cafés custam R$ 12, e 1 café com 1 pão de queijo, R$ 10. Quanto custam 2 pães de queijo e 1 café?",
+                    "metodos": [
+                      "Pedir e ver quanto dá no caixa",
+                      "Somar as contas: 12 + 10 = 22",
+                      "Achar o café, depois o pão de queijo"
+                    ],
+                    "pergunta": "Por que dá para confiar nos valores?",
+                    "razoes": [
+                      "Porque o pão de queijo é mais barato que o café.",
+                      "Café 6 e pão 4 conferem as duas contas: 6 + 6 = 12 e 6 + 4 = 10.",
+                      "Porque 6 + 4 = 10 confere a segunda conta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 14
+                    },
+                    {
+                      "certo": 9
+                    },
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 23,
+                          "fala": "São três símbolos: duas luas e uma estrela."
+                        },
+                        {
+                          "valor": 37,
+                          "fala": "A pista 3 tem duas luas e uma estrela, não duas estrelas."
+                        }
+                      ],
+                      "outro": "Use os mesmos valores das outras pistas."
+                    }
+                  ],
+                  "explanation": "Isso! Estrela 14 e lua 9 em todas as pistas. A pista 3 dá 9 + 9 + 14 = 32.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: dá para saber antes, pelas contas que você já tem.",
+                      "22 junta 3 cafés e 1 pão de queijo, não o pedido. Ache primeiro o valor de cada item.",
+                      "É a mesma matemática da aula: café 12 ÷ 2 = 6; pão 10 − 6 = 4. 4 + 4 + 6 = R$ 14."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Mais barato não dá o valor: R$ 3 ou R$ 5 também seriam, e não fecham os R$ 10.",
+                      "Isso! Estrela 14 e lua 9 em todas as pistas. A pista 3 dá 9 + 9 + 14 = 32.",
+                      "Uma conta só não basta: 5 e 5 também dão 10, mas 2 cafés de 5 não dão 12."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A matrícula e as duas mensalidades",
+      "objective": "Tirar o mesmo valor dos dois lados de uma igualdade com duas parcelas iguais e um valor fixo, repartir o que sobra e conferir na igualdade de partida; descobrir dois valores escondidos em duas pistas, começando pela que tem um símbolo só, e conferir numa terceira.",
+      "intent": "explanation",
+      "blockKeys": ["video-48-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-48-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Dois preços em duas pistas",
+      "objective": "Tirar o mesmo valor dos dois lados de uma igualdade com duas parcelas iguais e um valor fixo, repartir o que sobra e conferir na igualdade de partida; descobrir dois valores escondidos em duas pistas, começando pela que tem um símbolo só, e conferir numa terceira.",
+      "intent": "explanation",
+      "blockKeys": ["video-48-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-48-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Tirar o mesmo valor dos dois lados de uma igualdade com duas parcelas iguais e um valor fixo, repartir o que sobra e conferir na igualdade de partida; descobrir dois valores escondidos em duas pistas, começando pela que tem um símbolo só, e conferir numa terceira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

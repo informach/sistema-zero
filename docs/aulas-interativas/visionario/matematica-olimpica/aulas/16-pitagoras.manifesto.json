@@ -42,7 +42,7 @@
                   "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "O outro lado vai dar mais ou menos que 37 − 12 = 25?",
+                    "pergunta": "Um retângulo tem um lado de 12 e diagonal de 37. O outro lado mede mais ou menos que 37 − 12 = 25?",
                     "opcoes": ["Mais que 25", "Exatamente 25", "Menos que 25"]
                   },
                   "fronteira": {

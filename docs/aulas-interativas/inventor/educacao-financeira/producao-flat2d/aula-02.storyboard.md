@@ -30,7 +30,7 @@ Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-inventor`, `debinha-inventor`; cenário `estudio-podcast`; objetos `microfone`, `cabo-quebrado`, `relogio-gravacao`, `celular-anuncio`, `relogio-promocao`, `balao-luzes`, `tres-colunas`, `cabo-emprestado`, `figurantes-turma-vizinha`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a02-p02 · Entradas, saídas e saldo
-Duração estimada: 93 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: escrivaninha de Dedé com a folha do mês em duas colunas
+Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: escrivaninha de Dedé com a folha do mês em duas colunas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,11 +46,12 @@ Duração estimada: 93 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 10 | “e os vinte prometidos entram nessa conta?” | superior | O bilhete tracejado parado fora da folha. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: decidir |
 | 11 | “Agora o caixa do clube” | superior | Folha nova do clube com abril no alto: saldo inicial 30 no canto e quatro cartões com valor fora das colunas, entre eles o patrocínio de maio. | Helena sai do quadro | folha de Dedé ao lado, pequena | nova situação |
 | 12 | “com quanto o caixa termina o mês?” | superior | Os quatro cartões fora das colunas e os lugares de resultado e saldo final vazios. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 13 | “Primeiro, separe o que impede a gravação do que pode esperar.” | médio | Na bancada, mostrar o cabo, o microfone e o relógio da promoção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz do Zappy:** “Já soma os vinte da tia, que é dinheiro certo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A folha de abril do clube com o saldo inicial, os quatro cartões fora das colunas e os lugares de resultado e saldo final vazios.
+**Último quadro:** O primeiro pedido da atividade com o cabo, o microfone e o relógio da promoção, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `escrivaninha-dede`; objetos `folha-colunas`, `cofrinho`, `notas`, `lanche`, `celular-recarga`, `bilhete-promessa`, `quadro-plano`, `folha-clube`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `escrivaninha-dede`; objetos `primeiro-desafio-02`, `folha-colunas`, `cofrinho`, `notas`, `lanche`, `celular-recarga`, `bilhete-promessa`, `quadro-plano`, `folha-clube`. O que ainda falta desenhar está no [README](README.md).

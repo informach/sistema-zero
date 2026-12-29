@@ -1,0 +1,348 @@
+{
+  "aula": 2,
+  "titulo": "Do pedido à confirmação",
+  "manifesto": "cursos/computacao/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No prédio da Débora, duas famílias reservaram o salão de festas para o mesmo sábado, e a discussão foi parar no grupo dos moradores. A síndica respondeu que, daqui em diante, a portaria vai organizar melhor as reservas. [curious] Organizar melhor é uma regra que o porteiro consegue seguir e alguém consegue conferir? Pense na resposta. [short pause] [pleased, lively voice] Não é. Cada pessoa entende de um jeito, e nenhum sistema automatiza uma intenção. [engaging, energetic, conversational voice] Para virar regra, a intenção precisa de fatos que qualquer um confere: que dado entra, o que a regra decide e o que sai para cada pessoa, inclusive para quem não ficou com a data. [thoughtful] Se a regra fosse dar o salão para quem precisa mais, que dado o porteiro teria para decidir? [short pause] [upbeat, encouraging voice] Na oficina, a regra de reserva precisa dar uma resposta a cada pedido.",
+      "cena": {
+        "clipe": "computacao-realizador-a02-p01",
+        "aula": 2,
+        "titulo": "De uma intenção a uma regra",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "portaria-do-predio",
+        "objetos": [
+          "salao-de-festas",
+          "grupo-dos-moradores",
+          "aviso-organizar-melhor",
+          "entrada-regra-saida",
+          "fila-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "No prédio da Débora,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a discussão foi parar no grupo dos moradores.",
+            "plano": "detalhe",
+            "alvo": "grupo-dos-moradores"
+          },
+          {
+            "ancora": "a portaria vai organizar melhor as reservas.",
+            "plano": "detalhe",
+            "alvo": "aviso-organizar-melhor"
+          },
+          {
+            "ancora": "Organizar melhor é uma regra que o porteiro consegue seguir",
+            "plano": "detalhe",
+            "alvo": "aviso-organizar-melhor"
+          },
+          {
+            "ancora": "Não é.",
+            "plano": "detalhe",
+            "alvo": "aviso-organizar-melhor"
+          },
+          {
+            "ancora": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Se a regra fosse dar o salão para quem precisa mais,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Na oficina, a regra de reserva precisa dar uma resposta a cada pedido.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No prédio da Débora,",
+            "alvo": "salao-de-festas",
+            "mecanismo": "aparecer",
+            "detalhe": "Portaria de um prédio: na parede, o calendário de reservas do salão de festas, com um sábado marcado duas vezes, por um círculo e por um quadrado; a Débora passa com as chaves"
+          },
+          {
+            "ancora": "No prédio da Débora,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No prédio da Débora,",
+            "alvo": "debora",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "a discussão foi parar no grupo dos moradores.",
+            "alvo": "grupo-dos-moradores",
+            "mecanismo": "aparecer",
+            "detalhe": "Um celular com balões de mensagem chegando em sequência, ilegíveis, e um contador de mensagens subindo"
+          },
+          {
+            "ancora": "a discussão foi parar no grupo dos moradores.",
+            "alvo": "debora",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a portaria vai organizar melhor as reservas.",
+            "alvo": "aviso-organizar-melhor",
+            "mecanismo": "aparecer",
+            "detalhe": "Um papel colado na portaria, com uma nuvem de pensamento vazia no lugar das instruções"
+          },
+          {
+            "ancora": "a portaria vai organizar melhor as reservas.",
+            "alvo": "helena",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Organizar melhor é uma regra que o porteiro consegue seguir e alguém consegue conferir? Pense na resposta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Não é.",
+            "alvo": "aviso-organizar-melhor",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A nuvem do papel se desfaz em três rabiscos diferentes, um para cada morador que lê"
+          },
+          {
+            "ancora": "Não é.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não é.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+            "alvo": "entrada-regra-saida",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A cena vira esquema: à esquerda, uma ficha de pedido; no meio, uma caixa de regra ainda vazia; à direita, duas saídas, um selo redondo de confirmado e um selo quadrado de aguarde, sem nomes"
+          },
+          {
+            "ancora": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Se a regra fosse dar o salão para quem precisa mais,",
+            "alvo": "entrada-regra-saida",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A caixa de regra do meio com uma nuvem de pensamento, e a ficha de pedido ao lado sem nenhum campo que responda; a caixa pulsa"
+          },
+          {
+            "ancora": "Se a regra fosse dar o salão para quem precisa mais, que dado o porteiro teria para decidir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Na oficina, a regra de reserva precisa dar uma resposta a cada pedido.",
+            "alvo": "fila-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, três fichas de pedido viradas e duas cadeiras de vaga"
+          },
+          {
+            "ancora": "Na oficina, a regra de reserva precisa dar uma resposta a cada pedido.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as três fichas viradas e as duas cadeiras de vaga na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] O André vende marmitas pelo celular. Na sexta, ele faz dez de feijoada, e os pedidos chegam todos ao mesmo tempo. [confident, clear, unhurried voice] Confirmo logo, depois eu vejo se tem. [engaging, energetic, conversational voice] Ele mandou confirmado a cada mensagem e, no fim, contou: doze feijoadas prometidas para dez marmitas. [curious] Com dez na panela e doze confirmações, quantas pessoas ficam sem a marmita prometida? Diga o número. [short pause] [pleased, lively voice] Duas. E o problema não foi a feijoada, foi a ordem. [engaging, energetic, conversational voice] Um atendimento tem etapas, e trocar a ordem muda o resultado: o André fez tudo o que precisava, só que confirmou antes de olhar a panela. [thoughtful] Em que ponto da conversa a panela precisa ser conferida, e em que ponto a venda precisa ser anotada? [short pause] [upbeat, encouraging voice] Agora é a sua vez: transforme o pedido da fila numa regra e, depois, monte o atendimento da oficina na ordem que não promete vaga a mais.",
+      "cena": {
+        "clipe": "computacao-realizador-a02-p02",
+        "aula": 2,
+        "titulo": "Confirmar só o que existe",
+        "duracaoEstimadaS": 69,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "cozinha-das-marmitas",
+        "objetos": [
+          "cozinha-das-marmitas",
+          "pedidos-no-celular",
+          "promessas-e-marmitas",
+          "etapas-do-atendimento",
+          "fila-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vende marmitas pelo celular.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "os pedidos chegam todos ao mesmo tempo.",
+            "plano": "detalhe",
+            "alvo": "pedidos-no-celular"
+          },
+          {
+            "ancora": "Confirmo logo, depois eu vejo se tem.",
+            "plano": "proximo",
+            "alvo": "andre"
+          },
+          {
+            "ancora": "doze feijoadas prometidas para dez marmitas.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "quantas pessoas ficam sem a marmita prometida?",
+            "plano": "detalhe",
+            "alvo": "promessas-e-marmitas"
+          },
+          {
+            "ancora": "Duas.",
+            "plano": "detalhe",
+            "alvo": "promessas-e-marmitas"
+          },
+          {
+            "ancora": "trocar a ordem muda o resultado:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Em que ponto da conversa a panela precisa ser conferida,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vende marmitas pelo celular.",
+            "alvo": "cozinha-das-marmitas",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha do André: uma panela grande no fogão, dez marmitas fechadas na bancada e o celular apoiado num pote"
+          },
+          {
+            "ancora": "O André vende marmitas pelo celular.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vende marmitas pelo celular.",
+            "alvo": "andre",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "os pedidos chegam todos ao mesmo tempo.",
+            "alvo": "pedidos-no-celular",
+            "mecanismo": "contar",
+            "detalhe": "No celular, balões de pedido chegam um atrás do outro, ilegíveis, cada um com um ícone de marmita"
+          },
+          {
+            "ancora": "os pedidos chegam todos ao mesmo tempo.",
+            "alvo": "andre",
+            "pose": "surpresa",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Confirmo logo, depois eu vejo se tem.",
+            "alvo": "andre",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "doze feijoadas prometidas para dez marmitas.",
+            "alvo": "promessas-e-marmitas",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado, na mesma escala: doze selos de confirmado numa coluna e dez marmitas na outra; dois selos ficam sem par"
+          },
+          {
+            "ancora": "doze feijoadas prometidas para dez marmitas.",
+            "alvo": "andre",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "quantas pessoas ficam sem a marmita prometida? Diga o número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Duas.",
+            "alvo": "promessas-e-marmitas",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Os dois selos sem par ganham um contorno tracejado e um xis redondo"
+          },
+          {
+            "ancora": "Duas.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "trocar a ordem muda o resultado:",
+            "alvo": "etapas-do-atendimento",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "A cena vira esquema: quatro cartões de etapa sem nome, com ícones (balão, panela, caderno e selo), se embaralham; nenhuma ordem é marcada"
+          },
+          {
+            "ancora": "trocar a ordem muda o resultado:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Em que ponto da conversa a panela precisa ser conferida,",
+            "alvo": "etapas-do-atendimento",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Uma fila de quatro casas vazias e os quatro cartões soltos ao lado; as casas pulsam, sem dizer qual cartão vai onde"
+          },
+          {
+            "ancora": "Em que ponto da conversa a panela precisa ser conferida, e em que ponto a venda precisa ser anotada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "fila-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, três fichas de pedido e quatro cartões de etapa virados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as fichas de pedido e os quatro cartões de etapa virados na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

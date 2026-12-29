@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/33-repeticao-combinatoria.ro
 
 ## Clipe video-33-ideia · Bolas iguais em caixas da robótica
 
-Duração estimada: 112 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
+Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

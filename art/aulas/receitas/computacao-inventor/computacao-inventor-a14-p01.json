@@ -1,0 +1,399 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-14-1-00",
+      "id": "aurora-14-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-01",
+      "id": "aurora-14-1-01",
+      "x": 892,
+      "y": 268,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "o Pega-Pipoca.",
+            "offset": 0.23,
+            "vez": 1
+          },
+          "x": 892,
+          "y": 405,
+          "duracao": 0.72,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "aurora-14-1-02",
+      "id": "aurora-14-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pipoca vale 1, milho queimado vale zero,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-03",
+      "id": "aurora-14-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "pipoca vale 1, milho queimado vale zero,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O placar é uma variável:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-04",
+      "id": "aurora-14-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O placar é uma variável:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pipoca, pipoca, milho queimado, pipoca.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-05",
+      "id": "aurora-14-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pipoca, pipoca, milho queimado, pipoca.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-06",
+      "id": "aurora-14-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pipoca, pipoca, milho queimado, pipoca.",
+        "offset": 0.0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-07",
+      "id": "aurora-14-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pipoca, pipoca, milho queimado, pipoca.",
+        "offset": 0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-08",
+      "id": "aurora-14-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pipoca, pipoca, milho queimado, pipoca.",
+        "offset": 0.84,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-09",
+      "id": "aurora-14-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pipoca, pipoca, milho queimado, pipoca.",
+        "offset": 1.26,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-10",
+      "id": "aurora-14-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Três, porque o milho queimado não mudou nada.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-11",
+      "id": "aurora-14-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-14-1-12",
+      "id": "aurora-14-1-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na corrida",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-14-1-13",
+      "id": "aurora-14-1-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Só com milho queimado, o placar fica em zero.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na corrida",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-14-1-14",
+      "id": "aurora-14-1-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na corrida",
+        "offset": 0
+      }
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Três, porque o milho queimado não mudou nada.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "mostrar-tres",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantos pontos tem o placar? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O Pega-Pipoca",
+      "ilustracao": "aurora-14-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Ganhei todas as partidas que testei, então o jogo está pronto!",
+      "tomada": "fala-a9332654419f50008bfbe656"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "c66fcdece568c377f1a6515cf07ae1e45ece5ce7a7515f94e84b99b6b5b04376",
+    "tempos": [
+      [
+        42.49,
+        42.49
+      ],
+      [
+        42.97,
+        43.17
+      ],
+      [
+        43.04,
+        43.5
+      ],
+      [
+        43.08,
+        43.71
+      ],
+      [
+        43.42,
+        43.77
+      ],
+      [
+        44.12,
+        44.12
+      ]
+    ]
+  }
+}

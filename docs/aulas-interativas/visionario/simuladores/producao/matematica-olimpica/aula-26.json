@@ -1,0 +1,359 @@
+{
+  "aula": 26,
+  "titulo": "Área e volume nos sólidos usuais",
+  "manifesto": "cursos/matematica-olimpica/26-espaco-volumes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, o grupo da Debinha tem dois recipientes de acrílico com a mesma base, cinco por quatro, e a mesma altura, três: um prisma e uma pirâmide. [thoughtful] O Dedé apostou que a pirâmide é a metade do prisma: o prisma tem sessenta, então a pirâmide teria trinta. [curious] Quantas pirâmides cheias você acha que enchem o prisma? [short pause] [confident, clear, unhurried voice] A Debinha despejou. Três pirâmides de areia enchem o prisma. A pirâmide tem vinte, um terço de sessenta. Em símbolos, V igual a A índice b vezes h dividido por três. O V é o volume, A índice b é a área da base, e h é a altura. A altura é medida em pé, perpendicular à base. Por que um terço vale sempre? Um cubo se divide em três pirâmides iguais, com o vértice num canto e a base numa face. Cada uma tem a base e a altura do cubo, então cada uma é um terço dele; nos outros prismas, compara-se fatia a fatia na mesma altura. [curious] E se a pirâmide tombar de lado, o volume muda? [thoughtful] Boa pergunta, Zappy! O volume não muda, mas a altura passa a contar a partir da face apoiada. A Debinha levou isso ao quadro de fronteira: para o volume, a altura é o comprimento de uma aresta inclinada. [confident, clear, unhurried voice] Numa pirâmide com o vértice bem em cima de um canto da base, aquela aresta está em pé e confirma. Com o vértice em cima do centro, toda aresta é inclinada e mais comprida que a altura. [curious] Que condição a aresta precisa cumprir para ser a altura? [short pause]",
+      "cena": {
+        "clipe": "video-26-ideia",
+        "aula": 26,
+        "titulo": "Quantas pirâmides enchem o prisma",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "feira-de-ciencias-visionario",
+        "objetos": [
+          "prisma-de-acrilico",
+          "piramide-de-acrilico",
+          "areia-colorida",
+          "notacao-algebrica",
+          "prova-curta",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, o grupo da Debinha tem dois recipientes de acrílico com a mesma base, cinco por quatro, e a mesma altura, três: um prisma e uma pirâmide.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé apostou que a pirâmide é a metade do prisma: o prisma tem sessenta, então a pirâmide teria trinta.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "E se a pirâmide tombar de lado, o volume muda?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Numa pirâmide com o vértice bem em cima de um canto da base, aquela aresta está em pé e confirma.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Que condição a aresta precisa cumprir para ser a altura?",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, o grupo da Debinha tem dois recipientes de acrílico com a mesma base, cinco por quatro, e a mesma altura, três: um prisma e uma pirâmide.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada da feira; o prisma e a pirâmide de acrílico lado a lado, com “base 5 × 4” e “altura 3” nas etiquetas; Dedé com o saco de areia. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, o grupo da Debinha tem dois recipientes de acrílico com a mesma base, cinco por quatro, e a mesma altura, três: um prisma e uma pirâmide.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, o grupo da Debinha tem dois recipientes de acrílico com a mesma base, cinco por quatro, e a mesma altura, três: um prisma e uma pirâmide.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, o grupo da Debinha tem dois recipientes de acrílico com a mesma base, cinco por quatro, e a mesma altura, três: um prisma e uma pirâmide.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé apostou que a pirâmide é a metade do prisma: o prisma tem sessenta, então a pirâmide teria trinta.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado: prisma = 5 × 4 × 3 = 60 e “pirâmide = 30?”, escrito pelo Dedé."
+          },
+          {
+            "ancora": "O Dedé apostou que a pirâmide é a metade do prisma: o prisma tem sessenta, então a pirâmide teria trinta.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas pirâmides cheias você acha que enchem o prisma?",
+            "alvo": "prisma-de-acrilico",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o prisma vazio pulsa."
+          },
+          {
+            "ancora": "Quantas pirâmides cheias você acha que enchem o prisma?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas pirâmides cheias você acha que enchem o prisma?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas pirâmides cheias você acha que enchem o prisma?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha despejou.",
+            "alvo": "prisma-de-acrilico",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A pirâmide cheia de areia vira três vezes dentro do prisma, cada despejo enchendo um terço; embaixo, 60 ÷ 3 = 20 e o “30?” riscado."
+          },
+          {
+            "ancora": "Em símbolos, V igual a A índice b vezes h dividido por três.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: V = Ab · h ÷ 3, com “V: volume”, “Ab: área da base” e “h: altura, perpendicular à base” escritos embaixo de cada símbolo."
+          },
+          {
+            "ancora": "Por que um terço vale sempre?",
+            "alvo": "prova-curta",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Prova curta: um cubo se abre em três pirâmides iguais, uma de cada cor, com o mesmo vértice; embaixo, “cada uma = a³ ÷ 3”."
+          },
+          {
+            "ancora": "E se a pirâmide tombar de lado, o volume muda?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se a pirâmide tombar de lado, o volume muda?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Para o volume, a altura é uma aresta lateral.”"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Numa pirâmide com o vértice bem em cima de um canto da base, aquela aresta está em pé e confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Casos: a pirâmide de vértice sobre o canto, com a aresta em pé marcada como altura, e um visto; ao lado, a de vértice sobre o centro, com a aresta inclinada maior que a altura tracejada, e um x vermelho."
+          },
+          {
+            "ancora": "Que condição a aresta precisa cumprir para ser a altura?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Condição, vazia, pulsa."
+          },
+          {
+            "ancora": "Que condição a aresta precisa cumprir para ser a altura?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição a aresta precisa cumprir para ser a altura?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que condição a aresta precisa cumprir para ser a altura?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a pirâmide de aresta em pé e a de vértice no centro, e a condição escrita, parado, enquanto quem assiste explica a altura falando ou por escrito"
+      },
+      "bloco": "video-26-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A condição do quadro é a aresta ficar em pé, perpendicular à base. Agora o grêmio vai vender chocolate em embalagens em forma de pirâmide, todas com altura cinco: uma de base seis por cinco e outra de base seis por três. [engaging, energetic, conversational voice] O Dedé calculou as duas do começo: trinta vezes cinco dividido por três, cinquenta; dezoito vezes cinco dividido por três, trinta. A Debinha olhou a razão. Com a mesma altura, o volume acompanha a área da base. A base foi de trinta para dezoito, três quintos dela, então o volume também fica com três quintos: de cinquenta para trinta. [curious] E se a embalagem nova também fosse mais baixa, a razão das bases ainda bastaria? [short pause] [thoughtful] Não. Aí entram as duas razões, a das bases e a das alturas, multiplicadas. A conta do Dedé funciona sempre; a razão da Debinha mostra de uma vez como o volume responde, e com uma medida só mudando ela vai direto.\n\n[engaging, energetic, conversational voice] A ideia de empilhar camadas do prisma também vale no cilindro de base circular. Vou mudar apenas uma medida de cada vez para entender o efeito no volume.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: o prisma, encher com a pirâmide e o volume. [engaging, energetic, conversational voice] O prisma tem base cinquenta e quatro e altura dois, e a pirâmide tem a mesma base e a mesma altura. [curious] Antes de montar, aposte: o volume da pirâmide fica abaixo de cinquenta e quatro, dá cinquenta e quatro ou passa? [short pause] [upbeat, encouraging voice] Monte o prisma e compare os volumes.",
+      "cena": {
+        "clipe": "video-26-aplicar",
+        "aula": 26,
+        "titulo": "Mudar só a base",
+        "duracaoEstimadaS": 111,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "feira-de-ciencias-visionario",
+        "objetos": [
+          "embalagem",
+          "notacao-algebrica",
+          "cartao-do-plano",
+          "prisma-do-jogo",
+          "computador-vi-2-26-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A condição do quadro é a aresta ficar em pé, perpendicular à base.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé calculou as duas do começo: trinta vezes cinco dividido por três, cinquenta; dezoito vezes cinco dividido por três, trinta.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "alvo": "computador-vi-2-26-3",
+            "ancora": "A ideia de empilhar camadas do prisma também vale no cilindro de base circular",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O prisma tem base cinquenta e quatro e altura dois, e a pirâmide tem a mesma base e a mesma altura.",
+            "plano": "conjunto",
+            "alvo": "prisma-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A condição do quadro é a aresta ficar em pé, perpendicular à base.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada da feira; duas embalagens em forma de pirâmide, com “base 6 × 5” e “base 6 × 3” e “altura 5” nas etiquetas; Dedé e Debinha com um caderno. Helena à esquerda."
+          },
+          {
+            "ancora": "A condição do quadro é a aresta ficar em pé, perpendicular à base.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A condição do quadro é a aresta ficar em pé, perpendicular à base.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A condição do quadro é a aresta ficar em pé, perpendicular à base.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé calculou as duas do começo: trinta vezes cinco dividido por três, cinquenta; dezoito vezes cinco dividido por três, trinta.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas do Dedé: 30 · 5 ÷ 3 = 50 e 18 · 5 ÷ 3 = 30."
+          },
+          {
+            "ancora": "A Debinha olhou a razão.",
+            "alvo": "razao-da-debinha",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura: 18 ÷ 30 = 3/5, uma seta “× 3/5” da base para o volume, e 50 × 3/5 = 30."
+          },
+          {
+            "ancora": "E se a embalagem nova também fosse mais baixa, a razão das bases ainda bastaria?",
+            "alvo": "razao-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a segunda embalagem encolhe na altura, piscando."
+          },
+          {
+            "ancora": "E se a embalagem nova também fosse mais baixa, a razão das bases ainda bastaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a embalagem nova também fosse mais baixa, a razão das bases ainda bastaria?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a embalagem nova também fosse mais baixa, a razão das bases ainda bastaria?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da da Debinha: “altura igual: só a razão das bases”; ao lado, “altura diferente: razão das bases × razão das alturas”."
+          },
+          {
+            "alvo": "computador-vi-2-26-3",
+            "ancora": "A ideia de empilhar camadas do prisma também vale no cilindro de base circular",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O prisma tem base cinquenta e quatro e altura dois, e a pirâmide tem a mesma base e a mesma altura.",
+            "alvo": "prisma-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a base de 9 × 6 cubinhos em perspectiva, sem nenhuma camada, e a pirâmide de areia ao lado."
+          },
+          {
+            "ancora": "O prisma tem base cinquenta e quatro e altura dois, e a pirâmide tem a mesma base e a mesma altura.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: o volume da pirâmide fica abaixo de cinquenta e quatro, dá cinquenta e quatro ou passa?",
+            "alvo": "prisma-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma camada aparece."
+          },
+          {
+            "ancora": "Antes de montar, aposte: o volume da pirâmide fica abaixo de cinquenta e quatro, dá cinquenta e quatro ou passa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o prisma do jogo vazio, com a base de cinquenta e quatro cubinhos e a altura dois, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-26-aplicar"
+    }
+  ]
+}

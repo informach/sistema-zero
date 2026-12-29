@@ -20,7 +20,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “A Débora vai forrar uma parede de quatro metros por dois e meio com papel de parede.” | detalhe | O quadro de decisão aparece com as três áreas fixas; em Situação: “parede 4 m por 2,5 m; papel de parede”. | Helena `apontar-d` (atencao); André `repouso` | notação | apresentar a situação |
 | 9 | “Três caminhos: calcular a área da parede; somar a volta dela; ou levar o rolo maior.” | detalhe | Em Caminhos: “Área: 4 × 2,5”; “A volta: 4 + 2,5 + 4 + 2,5”; “Levar o rolo maior”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 10 | “A área: dez metros quadrados.” | detalhe | O primeiro caminho ganha contorno; em Razão: “o papel cobre a superfície: área, em m²”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |
-| 11 | “Diga em voz alta: a moldura de gesso no alto da parede é conta de área ou de borda?” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Pense no seguinte: a moldura de gesso no alto da parede é conta de área ou de borda?” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o papel de parede, os três caminhos e a razão, parado, enquanto quem assiste diz se compra por metro ou por metro quadrado.
 
@@ -48,7 +48,7 @@ Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-17-conferir · Conferir a solução: o recorte no meio
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois.” | detalhe | A linha 2 ganha contorno; no tampo, o fundo do recorte desliza até o trecho que saiu e coincide; as duas laterais acendem com “+ 0,25” cada. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas | explicar sem julgar e nomear a condição |
 | 5 | “Recorte num canto conserva o contorno; recorte no meio de um lado acrescenta duas vezes o fundo dele.” | detalhe | Embaixo das linhas: “canto: P igual”; “meio de um lado: P + 2 · fundo”. | só a voz da Helena | linhas | dizer o limite |
 | 6 | “O André reescreveu as linhas dois e três: o recorte no meio acrescenta as laterais; cinco vírgula dois mais zero vírgula cinco, cinco vírgula sete metros de perfil.” | conjunto | André risca as linhas 2 e 3 e escreve “Recorte no meio: + 2 · 0,25.” e “5,2 + 0,5 = 5,7 m.”; Débora confere com a trena. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | tampo | reescrever com a condição |
-| 7 | “Diga em voz alta quanto perfil iria se o recorte tivesse trinta centímetros de fundo.” | medio | A solução reescrita parada, com o tampo ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique quanto perfil iria se o recorte tivesse trinta centímetros de fundo.” | medio | A solução reescrita parada, com o tampo ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com as linhas dois e três reescritas e o tampo ao lado, enquanto quem assiste calcula o perfil com o recorte de trinta centímetros de fundo.
 

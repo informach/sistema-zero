@@ -1,0 +1,391 @@
+{
+  "aula": 11,
+  "titulo": "Quem cuida de quem?",
+  "manifesto": "cursos/computacao/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé é jovem aprendiz numa livraria, à tarde, e de manhã estuda. O grupo da equipe manda avisos até depois da meia-noite: troca de escala, foto de prateleira, piada. Ele fica acordado para não perder nada e, de manhã, mal presta atenção na aula. [curious] O celular foi feito para avisar na hora. Só que avisar na hora, a toda hora, cobra um preço no sono, na atenção e na saúde de quem recebe. [interested, animated voice] Ontem, depois das 22 horas, chegaram quatro mensagens de rotina e nenhuma urgência. Quantas delas precisavam acordar o Dedé? Pense nas quatro. [short pause] [pleased, lively voice] Nenhuma. Todas podiam esperar a manhã. [thoughtful] Que acordo protege o descanso da equipe sem deixar uma emergência de verdade sem resposta? E quem atende uma urgência de madrugada? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai organizar os alertas da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a11-p01",
+        "aula": 11,
+        "titulo": "Avisos fora de hora",
+        "duracaoEstimadaS": 69,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "quarto-do-dede",
+        "objetos": [
+          "livraria",
+          "grupo-da-equipe",
+          "relogio-da-madrugada",
+          "sono-e-escola",
+          "quatro-mensagens",
+          "acordo-a-desenhar",
+          "alertas-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé é jovem aprendiz numa livraria,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O grupo da equipe manda avisos até depois da meia-noite:",
+            "plano": "detalhe",
+            "alvo": "grupo-da-equipe"
+          },
+          {
+            "ancora": "de manhã, mal presta atenção na aula.",
+            "plano": "detalhe",
+            "alvo": "sono-e-escola"
+          },
+          {
+            "ancora": "avisar na hora, a toda hora, cobra um preço no sono,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "chegaram quatro mensagens de rotina e nenhuma urgência.",
+            "plano": "detalhe",
+            "alvo": "quatro-mensagens"
+          },
+          {
+            "ancora": "Quantas delas precisavam acordar o Dedé?",
+            "plano": "detalhe",
+            "alvo": "quatro-mensagens"
+          },
+          {
+            "ancora": "Nenhuma.",
+            "plano": "detalhe",
+            "alvo": "quatro-mensagens"
+          },
+          {
+            "ancora": "Que acordo protege o descanso da equipe",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé é jovem aprendiz numa livraria,",
+            "alvo": "livraria",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma livraria de bairro à tarde: o Dedé de crachá de aprendiz, arrumando uma prateleira"
+          },
+          {
+            "ancora": "O Dedé é jovem aprendiz numa livraria,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé é jovem aprendiz numa livraria,",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O grupo da equipe manda avisos até depois da meia-noite:",
+            "alvo": "grupo-da-equipe",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o quarto do Dedé, no escuro: o celular acende na mesinha a cada mensagem do grupo, em balões cinza com ícones de escala, foto e risada"
+          },
+          {
+            "ancora": "O grupo da equipe manda avisos até depois da meia-noite:",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "de manhã, mal presta atenção na aula.",
+            "alvo": "sono-e-escola",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Na sala de aula, o Dedé apoia a cabeça na mão e pisca devagar diante do quadro"
+          },
+          {
+            "ancora": "de manhã, mal presta atenção na aula.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "avisar na hora, a toda hora, cobra um preço no sono,",
+            "alvo": "relogio-da-madrugada",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado de um relógio de madrugada e de uma pilha de notificações que cresce ao lado dele"
+          },
+          {
+            "ancora": "avisar na hora, a toda hora, cobra um preço no sono,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "chegaram quatro mensagens de rotina e nenhuma urgência.",
+            "alvo": "quatro-mensagens",
+            "mecanismo": "contar",
+            "detalhe": "Numa linha do tempo da noite, depois das 22 horas, quatro ícones de rotina acendem um a um; o lugar de urgência fica vazio"
+          },
+          {
+            "ancora": "chegaram quatro mensagens de rotina e nenhuma urgência.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quantas delas precisavam acordar o Dedé? Pense nas quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Quantas delas precisavam acordar o Dedé?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Nenhuma.",
+            "alvo": "quatro-mensagens",
+            "mecanismo": "mover",
+            "detalhe": "As quatro mensagens deslizam para a manhã seguinte e se empilham ao lado do café; a noite fica livre"
+          },
+          {
+            "ancora": "Nenhuma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Nenhuma.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que acordo protege o descanso da equipe",
+            "alvo": "acordo-a-desenhar",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A noite livre e, ao lado, um ícone de urgência sem destino, com um espaço vazio pulsando onde ficaria quem atende"
+          },
+          {
+            "ancora": "Que acordo protege o descanso da equipe sem deixar uma emergência de verdade sem resposta? E quem atende uma urgência de madrugada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "alertas-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma linha do tempo do dia da horta com avisos cobertos"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a noite livre e a urgência sem destino com o espaço vazio pulsando e, ao fundo, a linha do tempo dos alertas da horta; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Na livraria, um sistema passou a montar sozinho o pedido de reposição. Antes, uma funcionária levava 40 minutos contando prateleiras; agora, o pedido sai em 10. [engaging, energetic, conversational voice] Na primeira semana, o sistema pediu 200 exemplares de um livro que vendeu muito por causa do vestibular, que já tinha passado. A funcionária percebeu e corrigiu antes de enviar. Ela conhece a cidade, as escolas e o calendário, e nada disso está no sistema. [interested, animated voice] Com 15 minutos de conferência dela, quanto tempo o pedido leva agora? Pode responder falando ou escrever no caderno da atividade. [short pause] [pleased, lively voice] 25 minutos, e não 10. Ainda assim, bem menos que 40. [thoughtful] O que mudou no trabalho dela, e que decisão precisa continuar com uma pessoa, com o direito de discordar do sistema? [short pause] [upbeat, encouraging voice] Agora é a sua vez: organize os alertas da horta e, depois, redesenhe o turno de manutenção sem tirar a revisão.",
+      "cena": {
+        "clipe": "computacao-visionario-a11-p02",
+        "aula": 11,
+        "titulo": "Um turno redesenhado",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "livraria",
+        "objetos": [
+          "pedido-de-reposicao",
+          "tempo-antes",
+          "tempo-com-sistema",
+          "pedido-exagerado",
+          "funcionaria",
+          "tempo-com-revisao",
+          "decisao-humana",
+          "turno-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "Na livraria, um sistema passou a montar sozinho o pedido de reposição.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "levava 40 minutos contando prateleiras;",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "agora, o pedido sai em 10.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o sistema pediu 200 exemplares de um livro",
+            "plano": "detalhe",
+            "alvo": "pedido-exagerado"
+          },
+          {
+            "ancora": "A funcionária percebeu e corrigiu antes de enviar.",
+            "plano": "detalhe",
+            "alvo": "funcionaria"
+          },
+          {
+            "ancora": "Com 15 minutos de conferência dela, quanto tempo o pedido leva agora?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "25 minutos, e não 10.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O que mudou no trabalho dela,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na livraria, um sistema passou a montar sozinho o pedido de reposição.",
+            "alvo": "pedido-de-reposicao",
+            "mecanismo": "aparecer",
+            "detalhe": "A livraria: no balcão, um computador mostra um pedido de reposição se preenchendo sozinho; o Dedé observa ao lado de uma funcionária adulta, em silhueta simples"
+          },
+          {
+            "ancora": "Na livraria, um sistema passou a montar sozinho o pedido de reposição.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na livraria, um sistema passou a montar sozinho o pedido de reposição.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "levava 40 minutos contando prateleiras;",
+            "alvo": "tempo-antes",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A cena vira esquema: uma barra de 40 minutos em escala fixa, com o ícone de prancheta"
+          },
+          {
+            "ancora": "levava 40 minutos contando prateleiras;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "agora, o pedido sai em 10.",
+            "alvo": "tempo-com-sistema",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Ao lado, na mesma escala, uma barra de 10 minutos com o ícone de engrenagem"
+          },
+          {
+            "ancora": "agora, o pedido sai em 10.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o sistema pediu 200 exemplares de um livro",
+            "alvo": "pedido-exagerado",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Na tela do balcão, uma linha do pedido com 200 e um livro genérico com a capa de \"vestibular\" e um calendário com a data já riscada"
+          },
+          {
+            "ancora": "o sistema pediu 200 exemplares de um livro",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "A funcionária percebeu e corrigiu antes de enviar.",
+            "alvo": "funcionaria",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A funcionária em silhueta toca a linha e o 200 vira um número pequeno, sem destaque de cor"
+          },
+          {
+            "ancora": "A funcionária percebeu e corrigiu antes de enviar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Com 15 minutos de conferência dela, quanto tempo o pedido leva agora? Pode responder falando ou escrever no caderno da atividade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Com 15 minutos de conferência dela, quanto tempo o pedido leva agora?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "25 minutos, e não 10.",
+            "alvo": "tempo-com-revisao",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "O bloco de 15 encaixa na barra de 10 e forma uma barra de 25, ainda menor que a de 40"
+          },
+          {
+            "ancora": "25 minutos, e não 10.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "25 minutos, e não 10.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O que mudou no trabalho dela,",
+            "alvo": "decisao-humana",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "As barras de 40 e de 25 lado a lado e, acima delas, um quadro vazio pulsando com o ícone de uma mão levantada"
+          },
+          {
+            "ancora": "O que mudou no trabalho dela, e que decisão precisa continuar com uma pessoa, com o direito de discordar do sistema?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "turno-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a linha do tempo dos alertas da horta e um turno de manutenção em blocos cobertos"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as barras de 40 e de 25 com o quadro vazio da mão levantada e, ao fundo, os alertas e o turno da horta cobertos; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

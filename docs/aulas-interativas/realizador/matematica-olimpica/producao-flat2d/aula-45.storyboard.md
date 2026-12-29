@@ -21,7 +21,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 9 | “Caminhos: pelo contrário, nenhum atrasa; somar um terço mais um terço; ou ligar para os clientes.” | detalhe | Na área Caminhos, um de cada vez: “Pelo contrário: nenhum atrasa”, “Somar: 1/3 + 1/3”, “Ligar para os clientes”. | só a voz da Helena | situação | mostrar os caminhos |
 | 10 | “Qual caminho dá a chance de ao menos um atrasar?” | detalhe | Os três caminhos parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 11 | “Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos.” | detalhe | O caminho 1 ganha contorno verde; na área Razão, a tabela 3 × 3 com as 4 casas “em dia” marcadas e “1 − 4/9 = 5/9”; a casa “os dois atrasam” pisca ao lado do caminho 2. | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 12 | “Calcule em voz alta a chance de nenhum dos dois boletos atrasar e confira com a tabela.” | medio | Volta ao quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 12 | “Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.” | medio | Volta ao quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão completo, com os dois boletos, os três caminhos e a razão, parado, enquanto quem assiste calcula a chance de nenhum atrasar.
 
@@ -29,7 +29,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 
 ## Clipe video-45-ideia-1 · As somas de dois dados
 
-Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “É a linha três.” | detalhe | A linha 3 ganha contorno; ao lado, duas raspadinhas premiadas juntas, com o rótulo “contado duas vezes”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Pelo contrário: nenhuma premiada tem chance de três quartos elevado à quarta, oitenta e um sobre duzentos e cinquenta e seis.” | detalhe | Embaixo: P(nenhuma) = (3/4)⁴ = 81/256; P(ao menos uma) = 1 − 81/256 ≈ 0,68. | só a voz da Helena | linhas | mostrar a conta certa |
 | 6 | “O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.” | conjunto | O André risca as linhas 3 e 4 e escreve “1 − (3/4)⁴ ≈ 0,68” e “Chance alta, não certeza”. A Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | balcão | reescrever com a condição |
-| 7 | “Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário?” | medio | A solução reescrita parada, com a conta ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?” | medio | A solução reescrita parada, com a conta ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com as linhas três e quatro reescritas e a conta pelo contrário, parada, enquanto quem assiste diz quando somar chances funciona.
 

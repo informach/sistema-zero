@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/62-reais-potencias.roteiro.m
 
 ## Clipe video-62-ideia · O lado do quadrado e a raiz principal
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 6 | “Em geral, raiz de n é o número a, maior ou igual a zero, tal que a ao quadrado é n.” | detalhe | Embaixo: √n = a ⇔ a² = n e a ≥ 0; a legenda: n = a área, n ≥ 0; a = o lado. | só a voz da Helena | painel | notação com significado |
 | 7 | “Menos onze vezes menos onze também dá cento e vinte e um.” | detalhe | (−11) × (−11) = 121 aparece ao lado, com um ponto de interrogação. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | passar a vez |
 | 8 | “Não.” | detalhe | Duas colunas: “x² = 121 → x = 11 ou x = −11” e “√121 = 11”; embaixo: √(x²) = |x|, x real; a legenda: |x| = o valor sem o sinal. | André `repouso` | fórmulas | explicar o engano |
-| 9 | “Explique em voz alta a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.” | conjunto | Volta ao balcão com o painel e as duas colunas, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.” | conjunto | Volta ao balcão com o painel e as duas colunas, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “E se o lado for a metade da área, uns sessenta azulejos?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

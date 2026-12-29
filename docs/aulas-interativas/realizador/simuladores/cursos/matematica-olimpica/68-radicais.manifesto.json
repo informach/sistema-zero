@@ -1,0 +1,491 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-68-radicais",
+  "title": "Raízes, estimativas e operações que preservam o valor",
+  "blocks": [
+    {
+      "key": "video-68-ideia",
+      "plannedVideo": "Título: Entre dois quadrados\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-68-aplicar",
+      "plannedVideo": "Título: Calculadora ou quadrados vizinhos\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPara comprar uma moldura quadrada, preciso do lado a partir da área. Vou elevar minha estimativa ao quadrado e usar a diferença para refinar a medida.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO logaritmo decimal pergunta qual expoente de dez produz o número. Entre cem e mil, a partir de cem e antes de mil, o expoente vai de dois até antes de três. São três algarismos. Para uma potência, multiplico o expoente pelo logaritmo da base."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Um lado que não é inteiro” e depois “Quantos algarismos sem expandir?” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a raiz fica entre os lados dos quadrados vizinhos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cresça o quadrado até passar de 160: toque em + borda ou arraste o canto.",
+                "hints": [
+                  "Cresça o quadrado até passar de 160. Depois olhe o quadrado que ainda cabia."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 1,
+                  "numero": 160,
+                  "plano": ["Passar de 160", "O que cabe", "Os vizinhos"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "Antes de crescer: √160 fica perto da metade de 160, ou abaixo de 20?",
+                    "opcoes": ["Perto de 80", "Abaixo de 20"]
+                  },
+                  "situacao": {
+                    "contexto": "Um salão quadrado vai ter 130 m² de piso, e você quer o lado para comprar rodapé. O lado fica entre quais metros inteiros?",
+                    "metodos": [
+                      "Dividir 130 por 2: o lado tem 65 m",
+                      "Achar os quadrados vizinhos de 130",
+                      "Medir com passos e arredondar"
+                    ],
+                    "pergunta": "O que garante que fica entre 11 e 12?",
+                    "razoes": [
+                      "Porque 130 está perto de 121.",
+                      "11 × 11 = 121 cabe em 130, e 12 × 12 = 144 já passa.",
+                      "Porque 130 termina em 0."
+                    ]
+                  },
+                  "semAntecipar": true,
+                  "pedidoCurto": true
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 12,
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "13 × 13 = 169 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
+                        },
+                        {
+                          "valor": 72,
+                          "fala": "144 ÷ 2 = 72 é a metade, não a raiz. 72 × 72 = 5.184."
+                        },
+                        {
+                          "valor": 80,
+                          "fala": "80 é a metade de 160, não a raiz. 80 × 80 = 6.400."
+                        }
+                      ],
+                      "outro": "A raiz do quadrado que cabe é o lado dele. Conte a fila de cima."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 15,
+                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 144. Conte a fila de cima.",
+                      "marca": "fila"
+                    }
+                  ],
+                  "abaixo": "Compare: 160 já passa do quadrado que cabe. A raiz pode ficar antes do lado dele?",
+                  "acima": "Compare: o quadrado amarelo já passa de 160. A raiz pode chegar ao lado dele?",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 13,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 144 < 160 < 169: √160 fica entre 12 e 13. O menor é 12, mesmo que √160 ≈ 12,6 arredonde para 13.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "65 × 65 = 4.225 m², muito mais que 130. A metade não é a raiz.",
+                      "É a mesma matemática da aula: 121 < 130 < 144, então o lado fica entre 11 e 12 m.",
+                      "Faz sentido na obra, mas não responde: passos variam, e a pergunta é entre quais metros."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "\"Perto\" não decide: 143 fica longe de 121, e o lado ainda fica entre 11 e 12.",
+                      "Isso! 144 < 160 < 169: √160 fica entre 12 e 13. O menor é 12, mesmo que √160 ≈ 12,6 arredonde para 13.",
+                      "Terminar em 0 não decide: 150 também termina em 0, e o lado fica entre 12 e 13: 144 < 150 < 169."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Entre quais inteiros fica a raiz de 115? Use dois produtos para mostrar por que nenhum inteiro foi pulado.",
+              "percursoRealizador": "3-68"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o menor inteiro é o lado do maior quadrado que cabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 70 quadradinhos. Cresça até passar e ache o menor inteiro.",
+                "hints": ["Cresça até passar de 70. O quadrado de antes ainda cabia."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 2,
+                  "numero": 70,
+                  "plano": ["Passar de 70", "O menor inteiro"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "De 160 para 70 quadradinhos, menos da metade. A raiz também cai para menos da metade?",
+                    "opcoes": ["Cai para menos da metade", "Não cai tanto"]
+                  },
+                  "situacao": {
+                    "contexto": "Num auditório, 110 cadeiras vão formar um bloco quadrado, com filas e colunas iguais. Qual o maior bloco completo? Quantas filas?",
+                    "metodos": [
+                      "Ir arrumando e ver onde para",
+                      "Fazer 11 filas de 10, que dá 110",
+                      "Achar os quadrados vizinhos de 110"
+                    ],
+                    "pergunta": "Por que dá para confiar nas 10 filas?",
+                    "razoes": [
+                      "Porque 10 são os dois primeiros algarismos de 110.",
+                      "10 × 10 = 100 cabe em 110, e 11 × 11 = 121 já passa.",
+                      "Porque um bloco sempre deixa cadeiras sobrando."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 8,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 × 9 = 81 já passa de 70. O menor inteiro é o lado de um quadrado que ainda cabe."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "35 é a metade de 70, não a raiz. 35 × 35 = 1.225."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "64 é a área do quadrado que cabe, não o lado. Conte a fila de cima sem a borda."
+                        },
+                        {
+                          "valor": 70,
+                          "fala": "70 é a quantidade de quadradinhos. A raiz é um lado."
+                        }
+                      ],
+                      "outro": "Sem a borda amarela o quadrado cabe em 70. Conte o lado dele."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 7,
+                      "fala": "{n} × {n} = {q} cabe em 70, mas um quadrado maior ainda cabe. Há um inteiro maior.",
+                      "marca": "fila"
+                    },
+                    {
+                      "de": 10,
+                      "ate": 99,
+                      "fala": "{n} × {n} = {q} passa bem de 70. Olhe o quadrado que passou primeiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 9,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 64,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 64 < 70 < 81: √70 fica entre 8 e 9. O menor é 8, o lado do maior quadrado que cabe.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas filas, antes de arrumar.",
+                      "11 filas de 10 é um retângulo, não um quadrado: filas e colunas precisam ser iguais.",
+                      "É a mesma matemática da aula: 100 < 110 < 121. O bloco tem 10 filas de 10, e sobram 10."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Coincidência: com 150 cadeiras os dois primeiros são 15, e o bloco tem 12 filas.",
+                      "Isso! 64 < 70 < 81: √70 fica entre 8 e 9. O menor é 8, o lado do maior quadrado que cabe.",
+                      "Nem sempre: com 121 cadeiras, o bloco 11 × 11 usa todas."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um lado que não é inteiro",
+              "rever": "O controle usa centésimos. Para testar o lado 3,10, digite 310.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha área 12 e estimativa de 300 centésimos. Mantenha a área. Ajuste a estimativa para o centésimo mais próximo da raiz.",
+                "hints": ["O controle usa centésimos. Para testar o lado 3,10, digite 310."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-68-3",
+                  "band": "realizador",
+                  "title": "Um lado que não é inteiro",
+                  "goal": "Escolha área 12 e estimativa de 300 centésimos. Mantenha a área. Ajuste a estimativa para o centésimo mais próximo da raiz.",
+                  "help": "O controle usa centésimos. Para testar o lado 3,10, digite 310.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Como conferir se o lado estimado faz sentido?",
+                      "choices": [
+                        "Comparando o dobro da estimativa com a área",
+                        "Comparando o quadrado da estimativa com a área"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Laboratório",
+                      "say": "Escolha área 12 e estimativa de 300 centésimos. Use Registrar versão.",
+                      "tip": "O controle usa centésimos. Para testar o lado 3,10, digite 310.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Laboratório",
+                      "say": "Mantenha a área. Ajuste a estimativa para o centésimo mais próximo da raiz. Registre a nova versão.",
+                      "tip": "O controle usa centésimos. Para testar o lado 3,10, digite 310.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "O controle usa centésimos. Para testar o lado 3,10, digite 310.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "O controle usa centésimos. Para testar o lado 3,10, digite 310.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "raizes",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-68-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "O controle usa centésimos. Para testar o lado 3,10, digite 310."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Comparando o quadrado da estimativa com a área"],
+                      "hint": "O controle usa centésimos. Para testar o lado 3,10, digite 310."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[12,300]"],
+                    ["investigar", "[12,346]"],
+                    ["revisarLab", "V1 → V2 · Comparando o quadrado da estimativa com a área"],
+                    ["campo:fim", "Comparando o quadrado da estimativa com a área"]
+                  ],
+                  "explanation": "Comparando o quadrado da estimativa com a área. O controle usa centésimos. Para testar o lado 3,10, digite 310."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quantos algarismos sem expandir?",
+              "rever": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste dois elevado a vinte e ajuste a potência inferior de dez até localizar o intervalo.",
+                "hints": [
+                  "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-68-4",
+                  "band": "realizador",
+                  "title": "Quantos algarismos sem expandir?",
+                  "goal": "Teste dois elevado a vinte e ajuste a potência inferior de dez até localizar o intervalo.",
+                  "help": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Dez elevado a seis tem quantos algarismos?",
+                      "choices": ["Sete", "Seis"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Teste dois elevado a vinte e ajuste a potência inferior de dez até localizar o intervalo. Salve a revisão.",
+                      "tip": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Dez elevado a seis tem quantos algarismos?",
+                      "tip": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "algarismos"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-68-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Sete"],
+                      "hint": "A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[2,3,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[2,20,6],\"texto\":\"\"}"],
+                    ["campo:fim", "Sete"]
+                  ],
+                  "explanation": "Sete. A parte inteira do logaritmo dá o expoente inferior. Some um para contar algarismos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Entre dois quadrados",
+      "objective": "Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.",
+      "intent": "explanation",
+      "blockKeys": ["video-68-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-68-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Calculadora ou quadrados vizinhos",
+      "objective": "Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.",
+      "intent": "explanation",
+      "blockKeys": ["video-68-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-68-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar a raiz quadrada de um número que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos (a² ≤ n < (a + 1)² ⇒ a ≤ √n < a + 1), achar o menor deles sem arredondar e escolher, numa situação real, o inteiro que garante a medida.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

@@ -1,0 +1,307 @@
+{
+  "aula": 11,
+  "titulo": "Emissores e proteções",
+  "manifesto": "cursos/educacao-financeira/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Débora abriu conta numa corretora para começar a investir o dinheiro do trabalho. Na mesma tela aparecem um CDB, um RDC, uma debênture e uma ação, todos com a marca da corretora. Comprei tudo pela corretora, então é a corretora que me deve. Quem recebe o dinheiro em cada caso? [short pause]\n\n[confident, clear, unhurried voice] Na maioria dos casos, não é a corretora. Ela é a distribuidora: a vitrine que mostra e executa a compra. Quem recebe o dinheiro e promete devolver é o emissor, e o nome dele está nos detalhes de cada produto. Num CDB, o emissor é um banco. Num RDC, uma cooperativa de crédito. Numa debênture, uma empresa que pegou dinheiro emprestado. Em todos esses, quem compra é credor: tem um pagamento combinado, se o emissor conseguir pagar. Já quem compra uma ação vira sócio de um pedaço da empresa, sem pagamento combinado. Por isso vale medir a exposição a cada emissor: quanto da carteira depende de quem. Numa carteira de cinco mil reais com dois mil em debêntures da mesma empresa, quarenta por cento dependem dela, mesmo que tudo tenha sido comprado no mesmo aplicativo.\n\n[curious] Agora uma carteira de mil reais: quinhentos num CDB, trezentos num RDC e duzentos em debêntures, todos distribuídos pela mesma plataforma. Separe o emissor de quem vendeu o produto: o banco responde por metade da carteira? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a11-p01",
+        "aula": 11,
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "corretora-tela",
+        "objetos": [
+          "tela-corretora",
+          "cartoes-produtos",
+          "setas-emissores",
+          "credor-socio",
+          "fatia-pizza",
+          "carteira-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Débora abriu conta numa corretora",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Comprei tudo pela corretora, então é a corretora que me deve.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Ela é a distribuidora",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Por isso vale medir a exposição a cada emissor",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma carteira de mil reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Débora abriu conta numa corretora",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Débora diante da tela desenhada da corretora: quatro cartões, CDB, RDC, debênture e ação, todos com a marca genérica da corretora. Helena entra pela direita."
+          },
+          {
+            "ancora": "Débora abriu conta numa corretora",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Comprei tudo pela corretora, então é a corretora que me deve.",
+            "alvo": "debora",
+            "mecanismo": "troca de estado",
+            "detalhe": "Débora fala, com o dedo na marca da corretora."
+          },
+          {
+            "ancora": "Comprei tudo pela corretora, então é a corretora que me deve.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quem recebe o dinheiro em cada caso?",
+            "alvo": "cartoes-produtos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os quatro cartões parados. Pausa de 3 s."
+          },
+          {
+            "ancora": "Quem recebe o dinheiro em cada caso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Ela é a distribuidora",
+            "alvo": "setas-emissores",
+            "mecanismo": "trajeto",
+            "detalhe": "A marca da corretora vira uma vitrine; de cada cartão sai uma seta até o seu emissor: um banco, uma cooperativa e uma empresa."
+          },
+          {
+            "ancora": "Ela é a distribuidora",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "quem compra é credor",
+            "alvo": "credor-socio",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois ícones lado a lado: um contrato com data de pagamento (credor) e um pedaço de prédio da empresa (sócio)."
+          },
+          {
+            "ancora": "quem compra é credor",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Por isso vale medir a exposição a cada emissor",
+            "alvo": "fatia-pizza",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Uma pizza de 5.000 com a fatia de 2.000 da empresa destacada, 40%."
+          },
+          {
+            "ancora": "Por isso vale medir a exposição a cada emissor",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora uma carteira de mil reais",
+            "alvo": "carteira-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a carteira do caso: 500 em CDB, 300 em RDC e 200 em debêntures, com a vitrine da plataforma e nenhuma seta até os emissores."
+          },
+          {
+            "ancora": "o banco responde por metade da carteira?",
+            "alvo": "carteira-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A carteira parada, sem setas. Pausa de 4 s."
+          },
+          {
+            "ancora": "o banco responde por metade da carteira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A carteira de mil reais com os três títulos na vitrine e nenhuma seta até os emissores.",
+        "titulo": "Quem recebe o empréstimo?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Débora ouviu de uma colega que o dinheiro aplicado em banco tem seguro. Ela quer saber se isso vale para tudo o que aparece no aplicativo, e até quanto. O que você acha: tudo o que aparece no aplicativo do banco tem a mesma proteção? [short pause]\n\n[confident, clear, unhurried voice] Não tem. O FGC, Fundo Garantidor de Créditos, protege alguns produtos, como a poupança, o CDB e o RDB, se a instituição quebrar. Ações, debêntures, cotas de fundos e títulos do Tesouro ficam fora, mesmo quando aparecem no aplicativo do banco. E a proteção tem limite: duzentos e cinquenta mil reais por pessoa em cada instituição ou conglomerado, que é o grupo de instituições do mesmo controle, já contando os juros. Num exemplo com valores grandes, se alguém tem cento e noventa mil num CDB do banco Aurora e cento e quarenta mil num RDB da financeira Brisa, e as duas são do mesmo grupo, são trezentos e trinta mil num grupo só, e oitenta mil ficam fora. Há ainda um teto total por pessoa, de um milhão de reais a cada quatro anos, que pode reduzir o que sobra. As regras podem mudar: confira sempre no site do FGC.\n\n[engaging, energetic, conversational voice] No simulador, vou manter o produto e variar o evento. O que acontece com o emissor e o que acontece com o preço são riscos diferentes.\n\n[engaging, energetic, conversational voice] O banco que emite um título pode usar outra instituição para distribuí-lo. Um garantidor cobre determinados eventos. Já a Previc fiscaliza as entidades fechadas de previdência complementar, como fundos de pensão. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[curious] Agora uma pessoa com valores já com juros, na tabela. Cada unidade representa mil reais. No grupo A, o CDB vale cento e sessenta mil reais. O RDB vale cento e trinta mil. No grupo B, o CDB vale cento e oitenta mil. Neste exercício, todos são elegíveis, o limite é de duzentos e cinquenta mil por grupo e o teto total está livre. Confira quais valores entram no mesmo grupo: o limite por grupo cobre os quatrocentos e setenta mil? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a11-p02",
+        "aula": 11,
+        "duracaoEstimadaS": 156,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "painel-escudo",
+        "objetos": [
+          "escudo-regua",
+          "fora-do-escudo",
+          "bancos-aurora-brisa",
+          "teto-total",
+          "tabela-grupos",
+          "computador-rl-1-11-3",
+          "computador-rl-1-11-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Débora ouviu de uma colega",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "tudo o que aparece no aplicativo do banco tem a mesma proteção?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O FGC, Fundo Garantidor de Créditos, protege alguns produtos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "E a proteção tem limite",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "são trezentos e trinta mil num grupo só",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Há ainda um teto total por pessoa",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-11-3",
+            "ancora": "No simulador, vou manter o produto e variar o evento",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-11-4",
+            "ancora": "O banco que emite um título pode usar outra instituição para distribuí-lo",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma pessoa com valores já com juros",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Débora ouviu de uma colega",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Débora numa chamada de vídeo com a colega, figurante; atrás, o painel do escudo do FGC. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Débora ouviu de uma colega",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "tudo o que aparece no aplicativo do banco tem a mesma proteção?",
+            "alvo": "escudo-regua",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O escudo parado, os produtos ao redor. Pausa de 3 s."
+          },
+          {
+            "ancora": "tudo o que aparece no aplicativo do banco tem a mesma proteção?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O FGC, Fundo Garantidor de Créditos, protege alguns produtos",
+            "alvo": "fora-do-escudo",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Poupança, CDB e RDB entram no escudo; ações, debêntures, fundos e títulos do Tesouro ficam fora, com o contorno tracejado."
+          },
+          {
+            "ancora": "O FGC, Fundo Garantidor de Créditos, protege alguns produtos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E a proteção tem limite",
+            "alvo": "escudo-regua",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "O escudo ganha uma régua com a marca de 250 mil por pessoa e por grupo."
+          },
+          {
+            "ancora": "E a proteção tem limite",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "são trezentos e trinta mil num grupo só",
+            "alvo": "bancos-aurora-brisa",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "O banco Aurora e a financeira Brisa se juntam sob um único escudo; as barras somam 330 mil e passam da marca de 250 mil em 80 mil."
+          },
+          {
+            "ancora": "são trezentos e trinta mil num grupo só",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Há ainda um teto total por pessoa",
+            "alvo": "teto-total",
+            "mecanismo": "aparecer",
+            "detalhe": "Um segundo escudo, maior, com a marca de um milhão e um calendário de quatro anos."
+          },
+          {
+            "ancora": "Há ainda um teto total por pessoa",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "alvo": "computador-rl-1-11-3",
+            "ancora": "No simulador, vou manter o produto e variar o evento",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos no computador do Realizador. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-1-11-4",
+            "ancora": "O banco que emite um título pode usar outra instituição para distribuí-lo",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Supervisão ou cobertura?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma pessoa com valores já com juros",
+            "alvo": "tabela-grupos",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a tabela dos grupos: no A, CDB 160 e RDB 130; no B, CDB 180; a régua de 250 por grupo ao lado, sem somas."
+          },
+          {
+            "ancora": "o limite por grupo cobre os quatrocentos e setenta mil?",
+            "alvo": "tabela-grupos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A tabela parada, sem somas. Pausa de 4 s."
+          },
+          {
+            "ancora": "o limite por grupo cobre os quatrocentos e setenta mil?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A tabela dos grupos A e B com os valores em milhares e a régua de 250 por grupo, sem soma nem excedente.",
+        "titulo": "Proteção tem cobertura e limite"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

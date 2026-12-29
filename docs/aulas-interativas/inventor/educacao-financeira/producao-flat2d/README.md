@@ -1,6 +1,6 @@
 # Educação financeira · Inventor · produção em flat 2D
 
-Vinte e seis clipes em treze aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias (11 a 17 anos). Duração estimada pela fala: 2280 s no total, de 72 a 127 s por clipe, já com 4 a 7 s de pausas de participação em cada um (uma ou duas pausas por clipe).
+Vinte e seis clipes em treze aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias (11 a 17 anos). Duração estimada pela fala: 2358 s no total, de 72 a 127 s por clipe, já com 4 a 7 s de pausas de participação em cada um (uma ou duas pausas por clipe).
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -22,7 +22,7 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 
 | Personagem | ID | Figurino neste curso | Papel nas cenas |
 | --- | --- | --- | --- |
-| Helena | `helena` | Professora, como no acervo: blusa transpassada em tom de amora, pingente dourado, calça grafite e sapatilha caramelo. Sem troca de figurino: ela conduz de fora da história. | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta. Na primeira aula, ela se apresenta e abre o curso. Nas pausas fica em `escuta`, com a boca em repouso. Júlio não entra neste curso. |
+| Helena | `helena` | Professora, como no acervo: casaco leve ocre com lapelas coral, blusa clara e calça verde-petróleo. Sem troca de figurino: ela conduz de fora da história. | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta. Na primeira aula, ela se apresenta e abre o curso. Nas pausas fica em `escuta`, com a boca em repouso. Júlio não entra neste curso. |
 | Debinha Inventor | `debinha-inventor` | Base do acervo: jaqueta jeans clara sobre camiseta rosa, saia rosa-escuro com legging, sapatilha rosa e óculos magenta. Figurinos de cena, sempre com um rosa: fone de estúdio no pescoço (aula 2), moletom rosa de ficar em casa (aulas 1, 8 e 13), uniforme da escola com a jaqueta por cima (aulas 4 e 9) e casaco leve na casa da avó (aulas 6, 10 e 11). | Protagonista das cenas de dinheiro de verdade: a conta digital, o fanzine, o empréstimo da avó, a viagem da turma, o aplicativo do banco, a compra pela internet. Fala uma frase curta com a própria voz em 1.2, 11.1 e 13.1. |
 | Dedé Inventor | `dede-inventor` | Base do acervo: camisa vermelha aberta sobre camiseta azul-marinho, jeans, tênis vermelho e óculos pretos. Figurinos de cena, sempre com o tênis vermelho: crachá do clube (aulas 1, 3 e 4), fone grande de estúdio (aula 2), mochila azul e uniforme na cantina (aula 6), moletom azul-marinho em casa (aulas 2, 7 e 13), boné azul-marinho no festival e na sorveteria (aulas 8 e 12). | Protagonista das cenas do clube e da rua: a papelaria, o podcast, a mesada, o fone, a manchete do Copom, o ingresso do festival, o anúncio do CDI, a ação da sorveteria, a questão de prova. Fala uma frase curta com a própria voz em 2.1, 3.2, 6.2, 8.2 e 9.2. |
 | A avó | `figurante-avo` | Figurante adulta da família, no mesmo traço e sem rosto detalhado: cabelo branco curto, cardigã lilás e bolsa. Nunca fala. | Adulto de confiança: manda o Pix (aula 1), toma o empréstimo da geladeira (aula 6), guarda na poupança (aula 10), pergunta quem fica com o dinheiro (aula 11) e ajuda na compra pela internet (aula 13). |
@@ -92,7 +92,7 @@ O dinheiro aparece como notas e moedas desenhadas, sem a arte real do Banco Cent
 ## Regras de cena deste curso
 
 - Números escritos só onde a fala os usa; letras, siglas e números entram como cartão, com no mínimo 56 px.
-- Nas pausas de participação a imagem para, Helena fica em `escuta` com a boca em repouso, não toca som e nada brilha antes do fim da pausa. O áudio gerado não garante esse silêncio: a edição insere o tempo marcado no storyboard.
+- Nas pausas de participação a imagem para, Helena fica em `escuta` com a boca em repouso, não toca som e nada brilha antes do fim da pausa. O áudio gerado não garante esse silêncio: meça o intervalo depois da fala completa e acrescente só o que faltar para a pausa prevista. Entre partes do mesmo MP4, reserve 3 segundos limpos para o corte.
 - O último quadro de cada clipe deixa a vez: uma pergunta, um lugar vazio ou uma escolha sem resposta. O vídeo nunca mostra o resultado da previsão nem a explicação do momento Como no vídeo, nem a resposta do momento Agora outro caso.
 - Som só confirma uma mudança (o encaixe, o cadeado que fecha) e nunca indica certo ou errado.
 - Sem marca real, aplicativo, banco, logotipo, bandeira, brasão, tela real de Pix, de banco ou de corretora. Jornal, manchete, boletim, contrato e anúncio levam selo de exemplo.

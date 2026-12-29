@@ -1,0 +1,289 @@
+{
+  "aula": 11,
+  "titulo": "Emissores e proteções",
+  "manifesto": "cursos/educacao-financeira/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Debinha abriu a conta numa corretora pela primeira vez e viu, na mesma tela, um CDB, um título do Tesouro, uma debênture e uma ação. A marca da corretora aparece em tudo. Aposto que é tudo dinheiro emprestado para a corretora. Então é a corretora que fica com o dinheiro? [short pause]\n\n[confident, clear, unhurried voice] Não é. A corretora é a vitrine, o distribuidor: ela mostra o papel e executa a compra. Quem recebe o dinheiro e assume a obrigação é o emissor, e cada papel diz quem ele é. O título do Tesouro é uma dívida do governo federal. Uma debênture é uma dívida de uma empresa, e quem a compra vira credor dela. Uma ação da mesma empresa é outra coisa: quem compra vira sócio e divide o resultado, sem promessa de devolução. Os nomes ajudam a seguir a seta. Num certificado de depósito bancário, o emissor é um banco; num recibo de depósito cooperativo, uma cooperativa. E há um cuidado com a carteira inteira. Se Debinha tem dois mil reais aplicados e quinhentos estão em debêntures de uma só empresa, um quarto do dinheiro depende de essa empresa pagar. Essa fatia é a exposição ao emissor.\n\n[curious] Agora uma simulação com mil reais: quatrocentos num CDB, trezentos num RDC e trezentos numa debênture, todos exibidos pela mesma corretora. Antes de ligar cada dívida ao seu emissor, um palpite: a posição na empresa é maior que a posição no banco? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a11-p01",
+        "aula": 11,
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "corretora-tela",
+        "objetos": [
+          "tela-corretora",
+          "cartoes-papeis",
+          "setas-emissores",
+          "fatia-pizza",
+          "barra-carteira",
+          "cartoes-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha abriu a conta numa corretora pela primeira vez",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Aposto que é tudo dinheiro emprestado para a corretora.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "A corretora é a vitrine, o distribuidor",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "quem compra vira sócio e divide o resultado",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Essa fatia é a exposição ao emissor",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha abriu a conta numa corretora pela primeira vez",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Tela desenhada da corretora, sem marca real: quatro cartões, CDB, Tesouro, debênture e ação, todos com o mesmo logotipo inventado. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha abriu a conta numa corretora pela primeira vez",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Aposto que é tudo dinheiro emprestado para a corretora.",
+            "alvo": "debinha-visionario",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, apontando o logotipo repetido nos quatro cartões."
+          },
+          {
+            "ancora": "Aposto que é tudo dinheiro emprestado para a corretora.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Então é a corretora que fica com o dinheiro?",
+            "alvo": "cartoes-papeis",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os quatro cartões parados com o logotipo da corretora. Pausa de 3 s."
+          },
+          {
+            "ancora": "Então é a corretora que fica com o dinheiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A corretora é a vitrine, o distribuidor",
+            "alvo": "setas-emissores",
+            "mecanismo": "trajeto",
+            "detalhe": "O logotipo vira uma moldura de vitrine; de cada cartão sai uma seta que atravessa a vitrine."
+          },
+          {
+            "ancora": "A corretora é a vitrine, o distribuidor",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O título do Tesouro é uma dívida do governo federal",
+            "alvo": "setas-emissores",
+            "mecanismo": "trajeto",
+            "detalhe": "As setas chegam aos emissores: a do Tesouro a um prédio de governo; a da debênture a uma fábrica, com o rótulo credor."
+          },
+          {
+            "ancora": "O título do Tesouro é uma dívida do governo federal",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "quem compra vira sócio e divide o resultado",
+            "alvo": "fatia-pizza",
+            "mecanismo": "troca de estado",
+            "detalhe": "A seta da ação chega à mesma fábrica, mas entra numa fatia de pizza da empresa, com o rótulo sócio."
+          },
+          {
+            "ancora": "quem compra vira sócio e divide o resultado",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Essa fatia é a exposição ao emissor",
+            "alvo": "barra-carteira",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Barra da carteira de Debinha, 2.000: o trecho de 500 da empresa se destaca e ganha um quarto."
+          },
+          {
+            "ancora": "Essa fatia é a exposição ao emissor",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora uma simulação com mil reais",
+            "alvo": "cartoes-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para três cartões, CDB 400, RDC 300 e debênture 300, na vitrine; três emissores ao fundo (banco, cooperativa, empresa), sem setas."
+          },
+          {
+            "ancora": "a posição na empresa é maior que a posição no banco?",
+            "alvo": "cartoes-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os cartões e os emissores parados, sem setas. Pausa de 4 s."
+          },
+          {
+            "ancora": "a posição na empresa é maior que a posição no banco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os cartões do CDB, do RDC e da debênture na vitrine e os três emissores ao fundo, sem nenhuma seta ligando um ao outro.",
+        "titulo": "Quem recebe o empréstimo?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[thoughtful] Debinha decidiu guardar o dinheiro da faculdade em CDBs e ouviu que existe uma proteção se o banco quebrar. Existe, mas ela tem regras. O FGC, Fundo Garantidor de Créditos, cobre alguns produtos, como poupança, CDB e RDB, até um limite: duzentos e cinquenta mil reais por pessoa em cada instituição ou conglomerado, que é o grupo de instituições do mesmo controle, já contando os juros. Ações, debêntures, cotas de fundos e títulos do Tesouro ficam fora, mesmo quando aparecem no aplicativo do banco. E há um teto total por pessoa, de um milhão de reais a cada quatro anos, que não substitui o limite por grupo.\n\n[confident, clear, unhurried voice] O grupo é o detalhe que mais engana. Imagine os bancos Lume e Sereno, do mesmo conglomerado, cada um com o seu aplicativo. Uma pessoa tem duzentos e vinte mil no Lume e sessenta mil no Sereno. Dois aplicativos, dois limites? Pense antes de responder. [short pause] Pelo mesmo grupo, ela tem duzentos e oitenta mil, e o limite vale uma vez só: trinta mil ficam fora da proteção. Se o Sereno fosse de outro grupo, cada depósito teria o seu próprio limite, e tudo ficaria coberto. Por isso, a pergunta vem antes da conta: de que grupo é cada instituição?\n\n[curious] Agora um titular com valores já com juros, em milhares de reais: no grupo A, um CDB de cento e oitenta e um RDB de cento e dez; no grupo B, um CDB de duzentos e dez. Os produtos são elegíveis, o limite é de duzentos e cinquenta por grupo, e o teto total ainda está disponível. Antes de aplicar o limite a cada grupo, um palpite: todo o valor fica dentro dos limites? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a11-p02",
+        "aula": 11,
+        "duracaoEstimadaS": 129,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "painel-escudo",
+        "objetos": [
+          "escudo-regua",
+          "fora-do-escudo",
+          "teto-total",
+          "bancos-lume-sereno",
+          "barra-grupo",
+          "tabela-grupos"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha decidiu guardar o dinheiro da faculdade em CDBs",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "até um limite: duzentos e cinquenta mil reais por pessoa em cada instituição ou conglomerado",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Ações, debêntures, cotas de fundos e títulos do Tesouro ficam fora",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Imagine os bancos Lume e Sereno, do mesmo conglomerado",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha decidiu guardar o dinheiro da faculdade em CDBs",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Painel do escudo: Debinha diante de um escudo com uma régua na borda, o FGC. Helena entra pela direita."
+          },
+          {
+            "ancora": "Debinha decidiu guardar o dinheiro da faculdade em CDBs",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "até um limite: duzentos e cinquenta mil reais por pessoa em cada instituição ou conglomerado",
+            "alvo": "escudo-regua",
+            "mecanismo": "aparecer",
+            "detalhe": "A régua do escudo marca 250 mil; embaixo dele, poupança, CDB e RDB."
+          },
+          {
+            "ancora": "até um limite: duzentos e cinquenta mil reais por pessoa em cada instituição ou conglomerado",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Ações, debêntures, cotas de fundos e títulos do Tesouro ficam fora",
+            "alvo": "fora-do-escudo",
+            "mecanismo": "mover",
+            "detalhe": "Quatro cartões ficam do lado de fora do escudo."
+          },
+          {
+            "ancora": "Ações, debêntures, cotas de fundos e títulos do Tesouro ficam fora",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "E há um teto total por pessoa",
+            "alvo": "teto-total",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma etiqueta separada, 1 milhão a cada 4 anos, presa acima do escudo, sem tocar a régua."
+          },
+          {
+            "ancora": "E há um teto total por pessoa",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Imagine os bancos Lume e Sereno, do mesmo conglomerado",
+            "alvo": "bancos-lume-sereno",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois aplicativos desenhados, Lume com 220 mil e Sereno com 60 mil, ligados por um laço do mesmo grupo."
+          },
+          {
+            "ancora": "Dois aplicativos, dois limites?",
+            "alvo": "bancos-lume-sereno",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois aplicativos parados com o laço. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dois aplicativos, dois limites? Pense antes de responder.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o limite vale uma vez só",
+            "alvo": "barra-grupo",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Os dois valores formam uma barra do grupo, 280 mil; a régua de 250 mil corta a barra e o pedaço de 30 mil fica fora."
+          },
+          {
+            "ancora": "o limite vale uma vez só",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora um titular com valores já com juros, em milhares de reais",
+            "alvo": "tabela-grupos",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para uma tabela de dois grupos: A com CDB 180 e RDB 110; B com CDB 210; a régua de 250 ao lado; nenhuma soma."
+          },
+          {
+            "ancora": "todo o valor fica dentro dos limites?",
+            "alvo": "tabela-grupos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A tabela parada, a régua ao lado e as linhas de total vazias. Pausa de 4 s."
+          },
+          {
+            "ancora": "todo o valor fica dentro dos limites?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A tabela dos grupos A e B com os três valores, a régua de 250 ao lado e as linhas de total vazias.",
+        "titulo": "Proteção tem cobertura e limite"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

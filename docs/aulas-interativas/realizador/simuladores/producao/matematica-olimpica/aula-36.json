@@ -1,0 +1,546 @@
+{
+  "aula": 36,
+  "titulo": "Mesma forma, medidas que mudam por fatores",
+  "manifesto": "cursos/matematica-olimpica/36-semelhanca.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, o André desenhou no caderno o suporte de uma prateleira: um triângulo retângulo com catetos de três e quatro centímetros. Na peça de verdade, o cateto menor vai medir vinte e um centímetros. [curious] Quanto mede o outro cateto da peça? [short pause] [confident, clear, unhurried voice] Figuras semelhantes têm a mesma forma: os ângulos são iguais, e os lados correspondentes ficam na mesma posição e mantêm a mesma razão. Essa razão é o fator k: o lado da peça dividido pelo lado correspondente do desenho. [pleased, lively voice] Aqui, k é vinte e um dividido por três, sete. O outro cateto da peça é quatro vezes sete, vinte e oito centímetros, e a hipotenusa, cinco vezes sete, trinta e cinco. Vale para qualquer lado, desde que se compare cateto menor com cateto menor. [thoughtful] Agora uma decisão. Uma loja oferece ampliar uma moldura de quinze por vinte centímetros para vinte e cinco por trinta, somando dez a cada lado. A foto vai sair com a mesma forma? [engaging, energetic, conversational voice] Três caminhos: comparar as razões dos lados correspondentes; aceitar, porque somar o mesmo número aos dois lados seria ampliar; ou comparar o preço das molduras. [curious] Qual caminho decide, e por quê? [short pause] [pleased, lively voice] Comparar as razões: vinte e cinco por quinze dá cerca de um vírgula sete, e trinta por vinte, um vírgula cinco. As razões são diferentes, então a forma muda. Ampliar é multiplicar todos os lados pelo mesmo fator, não somar; o preço responde a outra pergunta. [upbeat, encouraging voice] Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma. [short pause] O fator depende da grandeza.",
+      "cena": {
+        "clipe": "video-36-ideia",
+        "aula": 36,
+        "titulo": "O fator dos lados",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "caderno-quadriculado",
+          "suporte-de-prateleira",
+          "notacao-fator-k",
+          "duas-molduras",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, o André desenhou no caderno o suporte de uma prateleira: um triângulo retângulo com catetos de três e quatro centímetros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quanto mede o outro cateto da peça?",
+            "plano": "detalhe",
+            "alvo": "suporte-de-prateleira"
+          },
+          {
+            "ancora": "Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, o André desenhou no caderno o suporte de uma prateleira: um triângulo retângulo com catetos de três e quatro centímetros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; André com o caderno quadriculado: o triângulo 3-4-5 desenhado e, ao lado, o suporte de madeira com “21 cm” no cateto menor. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, o André desenhou no caderno o suporte de uma prateleira: um triângulo retângulo com catetos de três e quatro centímetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, o André desenhou no caderno o suporte de uma prateleira: um triângulo retângulo com catetos de três e quatro centímetros.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quanto mede o outro cateto da peça?",
+            "alvo": "suporte-de-prateleira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os dois triângulos parados; o outro cateto da peça com um ponto de interrogação."
+          },
+          {
+            "ancora": "Quanto mede o outro cateto da peça?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quanto mede o outro cateto da peça?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Figuras semelhantes têm a mesma forma: os ângulos são iguais, e os lados correspondentes ficam na mesma posição e mantêm a mesma razão.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Os dois triângulos lado a lado, com o cateto menor de cada um com a mesma marca |; embaixo, k = lado da peça / lado do desenho; sob o k, “fator de semelhança”."
+          },
+          {
+            "ancora": "Aqui, k é vinte e um dividido por três, sete.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo: k = 21 ÷ 3 = 7; 4 × 7 = 28; 5 × 7 = 35; os pares de lados correspondentes com as marcas |, || e |||."
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação, as duas molduras: 15 × 20 e 25 × 30, com “mesma forma?”."
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: comparar as razões dos lados correspondentes; aceitar, porque somar o mesmo número aos dois lados seria ampliar; ou comparar o preço das molduras.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Comparar as razões”, “Somar 10 é ampliar”, “Comparar os preços”."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Comparar as razões: vinte e cinco por quinze dá cerca de um vírgula sete, e trinta por vinte, um vírgula cinco.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão “Comparar as razões” ganha contorno; na área Razão: “25/15 ≈ 1,7 e 30/20 = 1,5: razões diferentes, forma diferente”; o “Somar 10” fica riscado."
+          },
+          {
+            "ancora": "Comparar as razões: vinte e cinco por quinze dá cerca de um vírgula sete, e trinta por vinte, um vírgula cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Comparar as razões: vinte e cinco por quinze dá cerca de um vírgula sete, e trinta por vinte, um vírgula cinco.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com as duas molduras, os três caminhos e a razão das razões diferentes, parado, enquanto quem assiste diz uma ampliação que mantém a forma"
+      },
+      "bloco": "video-36-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora vai encomendar dois tapetes com a mesma forma para o apartamento: um pequeno, de um metro por dois, e um grande, com as medidas triplicadas. [engaging, energetic, conversational voice] A Débora triplica cada lado e calcula de novo: três por seis, dezoito metros quadrados. O pequeno tinha dois. O André cobre o tapete grande com cópias do pequeno: três fileiras de três, nove cópias. Com o lado multiplicado por k, a área fica multiplicada por k ao quadrado, porque as duas medidas crescem k vezes. [curious] E se o tapete fosse redondo, ou com um desenho irregular? Qual das duas contas ainda serve? [short pause] [reassuring, encouraging voice] A da Débora precisa de uma fórmula para cada forma. A do André serve para qualquer forma: se todos os comprimentos são multiplicados por k, a área é multiplicada por k ao quadrado. [pleased, lively voice] Calcular de novo mostra cada medida e confere; o fator ao quadrado chega direto, para qualquer figura, com uma condição: a figura grande tem a mesma forma, com todos os lados multiplicados pelo mesmo fator.\n\n[engaging, energetic, conversational voice] Com o dobro da aresta cabem duas peças em cada direção. Uma face recebe quatro quadrados e o cubo inteiro recebe oito cubos menores. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: ligar os lados, cobrir com cópias e achar a área do maior. [engaging, energetic, conversational voice] O maior é o menor, de área sessenta, ampliado e girado. [curious] Antes de ligar, aposte: a área do menor é sessenta. Com o lado dobrado, a do maior passa de duzentos? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-36-ideia-1",
+        "aula": 36,
+        "titulo": "A área pelo fator ao quadrado",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "catalogo-de-tapetes",
+          "conta-das-medidas",
+          "copias-do-tapete",
+          "cartao-do-plano",
+          "triangulos-semelhantes",
+          "computador-rl-2-36-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai encomendar dois tapetes com a mesma forma para o apartamento: um pequeno, de um metro por dois, e um grande, com as medidas triplicadas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora triplica cada lado e calcula de novo: três por seis, dezoito metros quadrados.",
+            "plano": "comparacao",
+            "alvo": "conta-da-debora"
+          },
+          {
+            "alvo": "computador-rl-2-36-3",
+            "ancora": "Com o dobro da aresta cabem duas peças em cada direção",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O maior é o menor, de área sessenta, ampliado e girado.",
+            "plano": "conjunto",
+            "alvo": "triangulos-semelhantes"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai encomendar dois tapetes com a mesma forma para o apartamento: um pequeno, de um metro por dois, e um grande, com as medidas triplicadas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela com o catálogo de tapetes; no chão, a marcação de 1 m × 2 m. André com a trena. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora vai encomendar dois tapetes com a mesma forma para o apartamento: um pequeno, de um metro por dois, e um grande, com as medidas triplicadas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai encomendar dois tapetes com a mesma forma para o apartamento: um pequeno, de um metro por dois, e um grande, com as medidas triplicadas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora vai encomendar dois tapetes com a mesma forma para o apartamento: um pequeno, de um metro por dois, e um grande, com as medidas triplicadas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora triplica cada lado e calcula de novo: três por seis, dezoito metros quadrados.",
+            "alvo": "conta-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a conta da Débora: 1 × 2 = 2 m²; 3 × 6 = 18 m²."
+          },
+          {
+            "ancora": "O André cobre o tapete grande com cópias do pequeno: três fileiras de três, nove cópias.",
+            "alvo": "copias-do-andre",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade direita, na mesma altura: o tapete grande coberto por 9 cópias do pequeno (3 × 3); embaixo, área × k², com k = 3."
+          },
+          {
+            "ancora": "E se o tapete fosse redondo, ou com um desenho irregular?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, um tapete redondo e um irregular, com pontos de interrogação."
+          },
+          {
+            "ancora": "E se o tapete fosse redondo, ou com um desenho irregular? Qual das duas contas ainda serve?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o tapete fosse redondo, ou com um desenho irregular?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o tapete fosse redondo, ou com um desenho irregular?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A da Débora precisa de uma fórmula para cada forma.",
+            "alvo": "copias-do-andre",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, o redondo e o irregular ganham a etiqueta “× k²”; na esquerda, “precisa da fórmula de cada forma”."
+          },
+          {
+            "ancora": "Calcular de novo mostra cada medida e confere; o fator ao quadrado chega direto, para qualquer figura, com uma condição: a figura grande tem a mesma forma, com todos os lados multiplicados pelo mesmo fator.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra e confere”; embaixo da direita, “Qualquer forma, com o mesmo fator em tudo”."
+          },
+          {
+            "ancora": "Calcular de novo mostra cada medida e confere; o fator ao quadrado chega direto, para qualquer figura, com uma condição: a figura grande tem a mesma forma, com todos os lados multiplicados pelo mesmo fator.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Calcular de novo mostra cada medida e confere; o fator ao quadrado chega direto, para qualquer figura, com uma condição: a figura grande tem a mesma forma, com todos os lados multiplicados pelo mesmo fator.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Calcular de novo mostra cada medida e confere; o fator ao quadrado chega direto, para qualquer figura, com uma condição: a figura grande tem a mesma forma, com todos os lados multiplicados pelo mesmo fator.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-36-3",
+            "ancora": "Com o dobro da aresta cabem duas peças em cada direção",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Caixas em outra escala. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 36; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ligar os lados”, “Cobrir com cópias”, “Área do maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O maior é o menor, de área sessenta, ampliado e girado.",
+            "alvo": "triangulos-semelhantes",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o triângulo retângulo menor, com “menor: área 60”, e o maior, girado, com “maior: área ?”."
+          },
+          {
+            "ancora": "O maior é o menor, de área sessenta, ampliado e girado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de ligar, aposte: a área do menor é sessenta.",
+            "alvo": "triangulos-semelhantes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum lado é ligado."
+          },
+          {
+            "ancora": "Antes de ligar, aposte: a área do menor é sessenta. Com o lado dobrado, a do maior passa de duzentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o triângulo retângulo menor com “menor: área 60” e o maior, girado, com “maior: área ?”, sem nenhum lado ligado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-36-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, a Débora e o André pedem pizza. A média tem vinte centímetros de diâmetro; a grande, trinta, e custa o dobro da média. [confident, clear, unhurried voice] Uma vez e meia maior pelo dobro do preço: vou pedir a média. [engaging, energetic, conversational voice] A solução está em linhas. Um: diâmetros de vinte e de trinta centímetros. Dois: trinta dividido por vinte dá um vírgula cinco. Três: então a grande tem uma vez e meia a pizza da média. Quatro: pelo dobro do preço, não compensa. [curious] Qual linha não se sustenta? [short pause] [reassuring, encouraging voice] A linha três. As duas pizzas são círculos, têm a mesma forma, e o fator dos comprimentos é um vírgula cinco. Mas a quantidade de pizza é área, e a área cresce pelo fator ao quadrado: um vírgula cinco vezes um vírgula cinco, dois vírgula vinte e cinco. [confident, clear, unhurried voice] A grande tem mais que o dobro da área da média. A linha usou, sem dizer, que a área cresce pelo mesmo fator do diâmetro. O limite: a conta compara quantidade de pizza, não diz se a fome pede a grande. [pleased, lively voice] A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa. [upbeat, encouraging voice] Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-36-conferir",
+        "aula": 36,
+        "titulo": "Conferir a solução: a pizza uma vez e meia maior",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "cardapio-no-celular",
+          "solucao-em-linhas",
+          "duas-pizzas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André pedem pizza.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A solução está em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André pedem pizza.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo, à noite; o celular com o cardápio: “média: 20 cm”, “grande: 30 cm, o dobro do preço”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André pedem pizza.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André pedem pizza.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André pedem pizza.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Uma vez e meia maior pelo dobro do preço: vou pedir a média.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Uma vez e meia maior pelo dobro do preço: vou pedir a média.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Uma vez e meia maior pelo dobro do preço: vou pedir a média.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A solução está em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Diâmetros: 20 cm e 30 cm.” 2. “30 ÷ 20 = 1,5.” 3. “A grande tem 1,5 vez a pizza.” 4. “O dobro do preço não compensa.”"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "copiar",
+            "detalhe": "Ao lado da linha 3, as duas pizzas, com a média copiada 2,25 vezes sobre a grande; embaixo, 1,5 × 1,5 = 2,25."
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A grande tem mais que o dobro da área da média.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha a etiqueta “área: × 1,5², não × 1,5”."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 3 e escreve “Área × 1,5² = 2,25: pelo dobro do preço, a grande compensa.”; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha três reescrita e a conta 1,5 × 1,5 = 2,25, parada, enquanto quem assiste diz quanto a grande deveria custar para empatar"
+      },
+      "bloco": "video-36-conferir"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Duração estimada: 76 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`, `dede-inventor`; cenário `quadra-festival`; objetos `palco`, `faixa-verba`, `faixa-oitavos`, `faixa-tercos`, `cartao-fracao`, `cartao-decimal`, `cartao-porcento`, `caixa-som`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a04-p02 · Desconto, aumento e nova base
-Duração estimada: 78 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: vitrine de loja com etiquetas e o painel das bases
+Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: vitrine de loja com etiquetas e o painel das bases
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,11 +39,12 @@ Duração estimada: 78 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 7 | “por cento de quê?” | médio | Helena em plano médio; o cartão base fica no canto. | Helena `pensar`, expressão `curiosa` | etiquetas | pergunta-chave |
 | 8 | “Agora uma mesa de duzentos reais” | comparação | Uma mesa com a etiqueta 200, uma seta para cima com 20% e outra para baixo com 20%, cada uma levando a uma etiqueta vazia. | Helena sai do quadro | fone pequeno no canto | nova situação |
 | 9 | “fica acima ou fica abaixo?” | comparação | As duas etiquetas vazias e uma linha tracejada na altura do 200. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 10 | “Comece pela verba do som.” | médio | Na bancada, mostrar oito partes iguais da verba e os cartões de valor. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz do Zappy:** “Volta para cem, um desconto cancela o aumento!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A mesa de 200 com as setas de 20% para cima e para baixo e as duas etiquetas vazias; a linha do 200 tracejada.
+**Último quadro:** O primeiro pedido da atividade com oito partes iguais da verba e os cartões de valor, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `debinha-inventor`, `zappy`; cenário `vitrine-etiquetas`; objetos `fone`, `etiqueta-cem`, `seta-aumento`, `etiqueta-cento-dez`, `seta-desconto`, `barra-segmentos`, `etiqueta-noventa-nove`, `cartao-base`, `mesa`, `etiquetas-vazias`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-inventor`, `zappy`; cenário `vitrine-etiquetas`; objetos `primeiro-desafio-04`, `fone`, `etiqueta-cem`, `seta-aumento`, `etiqueta-cento-dez`, `seta-desconto`, `barra-segmentos`, `etiqueta-noventa-nove`, `cartao-base`, `mesa`, `etiquetas-vazias`. O que ainda falta desenhar está no [README](README.md).

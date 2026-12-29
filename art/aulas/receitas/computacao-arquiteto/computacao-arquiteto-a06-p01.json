@@ -1,0 +1,324 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-06-1-00",
+      "id": "aberta-06-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na eleição do grêmio,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o trabalho anda em paralelo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-01",
+      "id": "aberta-06-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o trabalho anda em paralelo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Deixa que eu conto quatro, sou mais rápido.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-02",
+      "id": "aberta-06-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a Debinha terminou em dois minutos e ficou esperando.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-03",
+      "id": "aberta-06-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "cada um tem um subtotal,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Como dividir as seis urnas para terminar mais rápido,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-04",
+      "id": "aberta-06-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Como dividir as seis urnas para terminar mais rápido,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Três urnas para cada um, em três minutos.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-05",
+      "id": "aberta-06-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Três urnas para cada um, em três minutos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se uma mesma urna fosse contada pelos dois,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-06",
+      "id": "aberta-06-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se uma mesma urna fosse contada pelos dois,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A mesma urna entraria duas vezes na soma.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-07",
+      "id": "aberta-06-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A mesma urna entraria duas vezes na soma.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-1-08",
+      "id": "aberta-06-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-arquiteto",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Deixa que eu conto quatro, sou mais rápido.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a Debinha terminou em dois minutos e ficou esperando.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-arquiteto"
+          ],
+          "dx": -1464.6153846153843,
+          "dy": -470.1538461538461,
+          "escala": 1.5384615384615383
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-06-1-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a Debinha terminou em dois minutos e ficou esperando.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-arquiteto",
+      "em": {
+        "fala": "Deixa que eu conto quatro, sou mais rápido.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se uma mesma urna fosse contada pelos dois, o que aconteceria com o total?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dividir o trabalho",
+      "ilustracao": "aberta-06-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-arquiteto",
+      "fala": "Deixa que eu conto quatro, sou mais rápido.",
+      "tomada": "fala-fbbe4ce96c2cd481e9730802"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

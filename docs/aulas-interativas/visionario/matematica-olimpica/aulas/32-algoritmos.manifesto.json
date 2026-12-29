@@ -52,7 +52,7 @@
                   "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "A entrada é maior ou menor que a saída 39?",
+                    "pergunta": "A máquina divide por 3 e depois soma 14. A entrada é maior ou menor que a saída 39?",
                     "opcoes": ["Maior", "Menor"]
                   },
                   "fronteira": {

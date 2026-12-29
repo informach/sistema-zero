@@ -457,7 +457,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-21",
+                  "skillKey": "inventor-aula-08",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-03",
                   "purpose": "assessment",
                   "domain": "common",
@@ -733,7 +733,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-31",
+                  "skillKey": "inventor-aula-09",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-10",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1014,7 +1014,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-08",
+                  "skillKey": "inventor-aula-19",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-12",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1569,7 +1569,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-07",
+                  "skillKey": "inventor-aula-14",
                   "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-05",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1692,7 +1692,6 @@
             "inventor-aula-04",
             "inventor-aula-05",
             "inventor-aula-06",
-            "inventor-aula-07",
             "inventor-aula-08",
             "inventor-aula-09",
             "inventor-aula-10",
@@ -1703,9 +1702,8 @@
             "inventor-aula-15",
             "inventor-aula-16",
             "inventor-aula-17",
+            "inventor-aula-19",
             "inventor-aula-20",
-            "inventor-aula-21",
-            "inventor-aula-31",
             "inventor-aula-32"
           ],
           "prerequisiteKeys": [],

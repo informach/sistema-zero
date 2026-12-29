@@ -1,0 +1,335 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-25-analitica-espacial",
+  "title": "Retas, planos e distâncias em três dimensões",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: O drone e o teto de segurança\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-aplicar",
+      "plannedVideo": "Título: Mudar o número do plano\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNum bloco retangular, primeiro traço a diagonal no chão. Essa distância e a altura formam outro triângulo retângulo. Pitágoras entra uma segunda vez e dá a distância de um canto ao canto oposto no espaço."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Substituir as coordenadas da reta na equação do plano dá uma equação só em t.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 42? Substitua primeiro.",
+                "hints": [
+                  "Troque x, y e z da equação do plano pelas coordenadas de P: t, 2t e 3t."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_reta3d",
+                  "momento": 1,
+                  "total": 42,
+                  "plano": ["Substituir", "Achar t", "Conferir no desenho"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Na reta P = (t, 2t, 3t), qual é a faixa do valor de t que põe P no plano x + y + z = 42?",
+                    "opcoes": ["Perto de 42", "Perto de 21", "Abaixo de 10"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Uma reta e o plano x + y + z = 42 têm no máximo um ponto em comum.",
+                    "casos": ["t(0, 0, 0)", "t(1, 2, 3)", "(42, 0, 0) + t(1, −1, 0)"],
+                    "pergunta": "Quando a reta A + t(a, b, c) tem no máximo um ponto no plano?",
+                    "condicoes": [
+                      "Quando a direção não é (0, 0, 0).",
+                      "Quando o ponto A, de t = 0, já está no plano.",
+                      "Quando a + b + c não é 0."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_reta3d",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Só 3t olha o z. Junte os três: t + 2t + 3t."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Só 2t olha o y. Junte os três: t + 2t + 3t."
+                        }
+                      ],
+                      "outro": "Junte os termos: t, 2t e 3t são quantos t ao todo?"
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "42 é o lado direito. A reta dá 6t = 42: t é bem menor."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "42 − 6 tira. 6t quer dizer 6 vezes t."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "3t = 42 olha só o z. A soma toda é 6t."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "2t = 42 olha só o y. A soma toda é 6t."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! t = 7: P = (7, 14, 21) e 7 + 14 + 21 = 42.",
+                  "previsao": 2,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Direção nula não faz reta: P não sai da origem. Nem testa a afirmação.",
+                      "t(1, 2, 3) fura o plano só em t = 7. Este caso só confirma.",
+                      "Aqui x + y + z = 42 + t − t = 42 para todo t: a reta inteira está no plano. A afirmação cai!"
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "(1, −1, 0) não é nula, e a reta inteira fica no plano.",
+                      "(42, 0, 0) está no plano em t = 0, e a reta inteira também.",
+                      "Isso! t = 7: P = (7, 14, 21) e 7 + 14 + 21 = 42."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Represente o mesmo ponto em duas vistas e justifique a distância até a origem."
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Se o número do plano muda, o t muda na mesma proporção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o plano é x + y + z = 30. Qual t põe P nele?",
+                "hints": ["A reta é a mesma: confira quanto dá x + y + z em função de t."],
+                "config": {
+                  "mechanic": "aula_vis_reta3d",
+                  "momento": 2,
+                  "total": 30,
+                  "plano": ["Achar t", "Conferir no desenho"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Agora o plano é x + y + z = 30, abaixo do 42. O t fica:",
+                    "opcoes": ["Menor que antes", "Igual ao de antes", "Maior que antes"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Somar 6 ao número do plano sempre soma 1 ao t.",
+                    "casos": [
+                      "reta t(1, 2, 3), plano 36",
+                      "reta t(1, 1, 1), planos 30 e 36",
+                      "plano 2x + 2y + 2z = 60"
+                    ],
+                    "pergunta": "Quando somar 6 ao número do plano soma 1 ao t?",
+                    "condicoes": [
+                      "Quando as coordenadas da direção somam 6.",
+                      "Quando a reta passa pela origem.",
+                      "Quando o t dá inteiro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_reta3d",
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "30 é o lado direito. A reta dá t + 2t + 3t = 6t = 30: t é bem menor."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "30 − 6 tira. 6t quer dizer 6 vezes t."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "3t = 30 olha só o z. A soma toda é t + 2t + 3t."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "2t = 30 olha só o y. A soma toda é t + 2t + 3t."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Com t = 5, P = (5, 10, 15) e 5 + 10 + 15 = 30: P está no plano.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "6t = 36 dá t = 6, um a mais que 5. Este caso só confirma.",
+                      "Aqui x + y + z = 3t: 30 dá t = 10 e 36 dá t = 12. A afirmação cai!",
+                      "2x + 2y + 2z = 60 é o mesmo plano x + y + z = 30: nem testa."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Com t = 5, P = (5, 10, 15) e 5 + 10 + 15 = 30: P está no plano.",
+                      "t(1, 1, 1) passa pela origem, e o t foi de 10 para 12.",
+                      "Em t(1, 1, 1), 10 e 12 são inteiros, e o t cresceu 2."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A diagonal no espaço",
+              "rever": "A linha tracejada fica no chão. Compare as duas diagonais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mude só a altura para 12. Observe a diagonal da base e a do bloco.",
+                "hints": ["A linha tracejada fica no chão. Compare as duas diagonais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-25-3",
+                  "band": "visionario",
+                  "title": "A diagonal no espaço",
+                  "goal": "Mude só a altura para 12. Observe a diagonal da base e a do bloco.",
+                  "help": "A linha tracejada fica no chão. Compare as duas diagonais.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Ao aumentar só a altura, qual medida permanece?",
+                      "choices": ["A diagonal da base", "A diagonal do bloco"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A linha tracejada fica no chão. Compare as duas diagonais.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mude só a altura para 12. Observe a diagonal da base e a do bloco. Salve a revisão.",
+                      "tip": "A linha tracejada fica no chão. Compare as duas diagonais.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Ao aumentar só a altura, qual medida permanece?",
+                      "tip": "A linha tracejada fica no chão. Compare as duas diagonais.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "espaco"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-25-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A linha tracejada fica no chão. Compare as duas diagonais."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A diagonal da base"],
+                      "hint": "A linha tracejada fica no chão. Compare as duas diagonais."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[3,4,3],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[3,4,12],\"texto\":\"\"}"],
+                    ["campo:fim", "A diagonal da base"]
+                  ],
+                  "explanation": "A diagonal da base. A linha tracejada fica no chão. Compare as duas diagonais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O drone e o teto de segurança",
+      "objective": "Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Mudar o número do plano",
+      "objective": "Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

@@ -1,0 +1,368 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-07-1-00",
+      "id": "aberta-07-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé abriu um vídeo no celular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Então o vídeo está guardado aqui dentro, né?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-01",
+      "id": "aberta-07-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Parece, Zappy",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "O pedido sai do celular, passa pelo roteador do wi-fi de casa,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-02",
+      "id": "aberta-07-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O pedido sai do celular, passa pelo roteador do wi-fi de casa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-03",
+      "id": "aberta-07-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "chega ao provedor,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e atravessa outras redes até o servidor.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-04",
+      "id": "aberta-07-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e atravessa outras redes até o servidor.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A resposta faz o caminho de volta, nem sempre pelas mesmas ligações.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-05",
+      "id": "aberta-07-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A resposta faz o caminho de volta, nem sempre pelas mesmas ligações.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Depois de sair do celular, por onde o pedido passa primeiro?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-06",
+      "id": "aberta-07-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Depois de sair do celular, por onde o pedido passa primeiro?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pelo roteador de casa.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-07",
+      "id": "aberta-07-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pelo roteador de casa.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se uma ligação entre duas redes do meio cair,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-08",
+      "id": "aberta-07-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se uma ligação entre duas redes do meio cair,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-09",
+      "id": "aberta-07-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sem uma rota",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-07-1-10",
+      "id": "aberta-07-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sem uma rota",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-1-11",
+      "id": "aberta-07-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Então o vídeo está guardado aqui dentro, né?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Parece, Zappy",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-07-1-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O pedido sai do celular, passa pelo roteador do wi-fi de casa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Depois de sair do celular, por onde o pedido passa primeiro? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se uma ligação entre duas redes do meio cair, por que às vezes o vídeo continua e às vezes trava?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A viagem do pedido",
+      "ilustracao": "aberta-07-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então o vídeo está guardado aqui dentro, né?",
+      "tomada": "fala-ac283e76b4368a36b5235e24"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

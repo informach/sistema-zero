@@ -1,0 +1,278 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-5",
+  "title": "Robô de inspeção",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Mais de um caminho\n\nProgramar um robô simulado com deslocamento, sensor e condição de segurança.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O sensor decide\n\nProgramar um robô simulado com deslocamento, sensor e condição de segurança.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a05-p02\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo fluxograma, acompanhe o valor com Um passo. No meu exemplo, a margem é de dez centímetros. Se o sensor lê onze, o robô pode avançar um. E se lê três? Ele já está perto demais e fica parado. Na sua missão, a margem muda."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Num simulador, cada comando move o robô uma casa, e a ordem dos comandos decide as casas visitadas, como na grade de robótica do Dedé: seis movimentos chegam lá, mas uma ordem bate na caixa. Simule casa por casa antes de rodar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegue ao sensor em quatro movimentos sem passar pelo centro.",
+                "hints": [
+                  "Conte, na grade, quantas casas separam a saída do sensor para cima e para a direita.",
+                  "Depois do teste, veja onde o robô parou. Ele bateu no centro ou saiu da grade?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "rota",
+                  "historia": "O Dedé entrou na equipe de robótica da escola. No simulador, o robô anda numa grade de 4 por 4, e cada comando move uma casa: norte, sul, leste ou oeste. A largada fica no canto de baixo, à esquerda, a chegada no canto de cima, à direita, e duas casas do meio têm caixas. O Dedé escreveu o programa de cabeça. “Pode rodar, esse vai direto na chegada.” No terceiro comando, o robô bateu numa caixa. Quantos movimentos, no mínimo, separam a largada da chegada? Planeje o trajeto. Seis: três para cima e três para a direita, em alguma ordem. Só que a ordem dos comandos muda as casas visitadas, e é aí que mora a caixa. Por que simular casa por casa antes de mandar o programa para o robô de verdade? Guarde essa ideia, porque daqui a pouco é você quem vai levar o robô da horta até o sensor.",
+                  "titulo": "Mais de um caminho",
+                  "quadro": "Saída embaixo à esquerda, sensor em cima à direita e o centro interditado, como na grade. Norte sobe e leste vai à direita.",
+                  "grupos": [
+                    {
+                      "nome": "1º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    },
+                    {
+                      "nome": "2º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    },
+                    {
+                      "nome": "3º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    },
+                    {
+                      "nome": "4º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "rota",
+                  "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
+                  "ajuste": "Observe as bordas da grade.",
+                  "tente": "O primeiro movimento serve. Agora veja onde o robô parou: ele bateu no centro ou saiu da grade?",
+                  "explanation": "As duas rotas pelas bordas funcionam. A ordem das instruções define as células visitadas."
+                }
+              },
+              "desafio": "O sensor de cor marcou vermelho numa pista branca. Que teste distingue sujeira no sensor de um obstáculo real?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com sensor, a leitura entra, a regra decide e o motor obedece, antes de cada movimento, como no robô da equipe do Dedé: na faixa vermelha ele para, mesmo com o plano mandando seguir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe o robô para chegar perto da caixa sem bater nela.",
+                "hints": [
+                  "Leia a primeira linha do registro: com a casa livre, o robô saiu do lugar?",
+                  "Veja a posição final. O robô chegou a encostar na caixa?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "sensor",
+                  "historia": "Na prova de robótica, a pista muda de lugar a cada rodada, e um programa fixo não basta. A equipe pôs um sensor de cor no robô e escreveu uma regra que vale antes de cada movimento: no chão branco, avança; na faixa amarela, avança devagar; na faixa vermelha, para, mesmo que o plano mande seguir. Sensor, regra, ação: a leitura entra, a regra decide e o motor obedece. As leituras foram branco, amarelo e vermelho. Em qual delas o robô para? Na terceira, a vermelha, mesmo com o plano mandando seguir. Que foi, Zappy? “E se o sensor estiver sujo e ler vermelho sem motivo?” Que teste mostraria se o robô parou por causa da pista ou por causa do sensor? Agora é a sua vez: leve o robô até o sensor sem passar pelo centro e, depois, programe a parada diante da caixa.",
+                  "titulo": "O sensor decide",
+                  "quadro": "Leituras da pista • livre, livre, bloqueada. O robô parte da posição 0. A caixa está na 3.",
+                  "grupos": [
+                    {
+                      "nome": "Casa livre",
+                      "opcoes": ["Parar", "Avançar"]
+                    },
+                    {
+                      "nome": "Bloqueio",
+                      "opcoes": ["Parar", "Avançar"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "sensor",
+                  "planos": [[1, 0]],
+                  "ajuste": "Verifique o comando executado quando a casa está livre.",
+                  "tente": "Com a casa livre, o robô anda. Agora: o que ele faz quando o sensor lê bloqueada?",
+                  "explanation": "O robô avançou duas vezes e parou antes da caixa. O sensor mudou a ação."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A distância de parada",
+              "rever": "Teste as distâncias vizinhas do limite. Só desconte a margem se ainda houver espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O sensor mede em centímetros. Até 12 cm, inclusive, devolva zero. Acima disso, devolva a distância que falta percorrer para ficar a 12 cm do obstáculo.",
+                "hints": [
+                  "Teste as distâncias vizinhas do limite. Só desconte a margem se ainda houver espaço."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-5-3",
+                  "band": "visionario",
+                  "title": "A distância de parada",
+                  "goal": "O sensor mede em centímetros. Até 12 cm, inclusive, devolva zero. Acima disso, devolva a distância que falta percorrer para ficar a 12 cm do obstáculo.",
+                  "help": "Teste as distâncias vizinhas do limite. Só desconte a margem se ainda houver espaço.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "O sensor mede em centímetros. Até 12 cm, inclusive, devolva zero. Acima disso, devolva a distância que falta percorrer para ficar a 12 cm do obstáculo.",
+                      "tip": "Teste as distâncias vizinhas do limite. Só desconte a margem se ainda houver espaço.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Teste as distâncias vizinhas do limite. Só desconte a margem se ainda houver espaço.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        },
+                        {
+                          "key": "resultado:4"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [3, 11, 12, 13, 25],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-5-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 3, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 11, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 12, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 13, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:4",
+                      "accept": ["13"],
+                      "hint": "Com a entrada 25, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"maior\",12,2,3],[\"subtrair\",12,0,0],[\"definir\",0,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"],
+                    ["rodar", "4"]
+                  ],
+                  "explanation": "A distância de parada é preservada. Quando já está perto demais, o robô não avança."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Mais de um caminho",
+      "objective": "Programar um robô simulado com deslocamento, sensor e condição de segurança.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O sensor decide",
+      "objective": "Programar um robô simulado com deslocamento, sensor e condição de segurança.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar um robô simulado com deslocamento, sensor e condição de segurança.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

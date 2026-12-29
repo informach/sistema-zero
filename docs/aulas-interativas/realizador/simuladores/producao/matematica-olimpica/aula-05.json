@@ -1,0 +1,552 @@
+{
+  "aula": 5,
+  "titulo": "O que uma medida realmente conta",
+  "manifesto": "cursos/matematica-olimpica/05-medir-e-comparar.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros. Quer saber qual é maior, e por quanto. [thoughtful] Pelos números, cento e dezoito parece muito mais que um vírgula três. Mas medir é comparar com uma unidade, e aqui as unidades são diferentes. [confident, clear, unhurried voice] Se faz tempo que você não converte: um metro tem cem centímetros. Então um metro e trinta são cento e trinta centímetros. [curious] Agora, na mesma unidade: qual cano é o maior, e por quantos centímetros? [short pause] [confident, clear, unhurried voice] Na notação, a diferença é b menos a, com as duas medidas em centímetros: cento e trinta menos cento e dezoito, doze centímetros a mais no cano de um metro e trinta. [pleased, lively voice] Antes de comparar, ponha as duas medidas na mesma unidade. O número só compara medidas quando a unidade é a mesma. [thoughtful] No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros. [engaging, energetic, conversational voice] Os caminhos: comparar um vírgula seis com cento e cinquenta e cinco; passar a janela para centímetros e comparar; ou escolher a cor. [curious] Qual caminho diz se a cortina cobre a janela? [short pause] [pleased, lively voice] Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta. Comparar um vírgula seis com cento e cinquenta e cinco mistura unidades, e a cor responde outra pergunta. [upbeat, encouraging voice] Identifique qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto. [short pause] Confira a unidade de cada medida.",
+      "cena": {
+        "clipe": "video-5-ideia",
+        "aula": 5,
+        "titulo": "Mesma unidade antes da conta",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "canos-no-balcao",
+          "trena",
+          "notacao-1m-100cm",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Pelos números, cento e dezoito parece muito mais que um vírgula três.",
+            "plano": "detalhe",
+            "alvo": "canos"
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; dois canos no balcão com as etiquetas “1,30 m” e “118 cm”; André com a trena. Helena à esquerda."
+          },
+          {
+            "ancora": "No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pelos números, cento e dezoito parece muito mais que um vírgula três.",
+            "alvo": "canos",
+            "mecanismo": "comparar",
+            "detalhe": "As duas etiquetas lado a lado; embaixo, “118” e “1,3” com um ponto de interrogação; as unidades “m” e “cm” destacadas."
+          },
+          {
+            "ancora": "Se faz tempo que você não converte: um metro tem cem centímetros.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 1 m = 100 cm; ao lado, 1,30 m = 100 cm + 30 cm = 130 cm."
+          },
+          {
+            "ancora": "Agora, na mesma unidade: qual cano é o maior, e por quantos centímetros?",
+            "alvo": "canos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "130 cm e 118 cm lado a lado, parados."
+          },
+          {
+            "ancora": "Agora, na mesma unidade: qual cano é o maior, e por quantos centímetros?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora, na mesma unidade: qual cano é o maior, e por quantos centímetros?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na notação, a diferença é b menos a, com as duas medidas em centímetros: cento e trinta menos cento e dezoito, doze centímetros a mais no cano de um metro e trinta.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: d = b − a; sob as letras, “a maior” e “a menor”, “em cm”; ao lado, 130 − 118 = 12 cm."
+          },
+          {
+            "ancora": "Antes de comparar, ponha as duas medidas na mesma unidade.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "A frase aparece embaixo, com o “mesma unidade” contornado."
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Janela: 1,60 m. Cortina: 155 cm. Ela cobre a janela?”"
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai comprar uma cortina: a janela tem um metro e sessenta de largura, e a cortina da promoção tem cento e cinquenta e cinco centímetros.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os caminhos: comparar um vírgula seis com cento e cinquenta e cinco; passar a janela para centímetros e comparar; ou escolher a cor.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Comparar 1,6 com 155”, “Passar para cm e comparar”, “Escolher a cor”."
+          },
+          {
+            "ancora": "Qual caminho diz se a cortina cobre a janela?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados."
+          },
+          {
+            "ancora": "Qual caminho diz se a cortina cobre a janela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho diz se a cortina cobre a janela?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão do meio ganha um visto; na área Razão: “Só na mesma unidade o número compara a medida.”"
+          },
+          {
+            "ancora": "Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a cortina, os três caminhos e a razão, parados, enquanto quem assiste compara um metro e meio com cento e quarenta centímetros"
+      },
+      "bloco": "video-5-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros. [confident, clear, unhurried voice] Quatro metros contra quatrocentos e quatro: diferença grande, com certeza. [engaging, energetic, conversational voice] A Débora encosta os sarrafos de cada par lado a lado, alinha os começos na mesma marca e lê na trena a sobra do mais comprido: sete centímetros no primeiro par, quatro no segundo. A conta com a mesma unidade chega ao mesmo lugar sem trena: quatro metros são quatrocentos centímetros, e de quatrocentos a quatrocentos e quatro sobram quatro. [curious] E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro? O que a trena mostraria? [short pause] [reassuring, encouraging voice] A sobra lida mudaria cinco centímetros, e a comparação erraria. Com os começos alinhados, a diferença é a sobra do mais comprido. E mais metros não quer dizer mais diferença: o par de quatro metros sobrou menos. [pleased, lively voice] Alinhar e ler a sobra mostra a diferença com o material na mão. A conta em centímetros serve sem o material, só com os números, desde que as duas medidas estejam na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tudo em centímetros, alinhar os começos e ver a diferença. [engaging, energetic, conversational voice] O fio A mede dois metros, em blocos de um metro; o fio B vem medido em centímetros. [curious] Antes de trocar os metros, aposte pelos dois fios na tela: qual é o mais comprido? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-5-ideia-1",
+        "aula": 5,
+        "titulo": "Alinhar os começos",
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "sarrafos-de-madeira",
+          "trena",
+          "notacao-1m-100cm",
+          "cartao-do-plano",
+          "fios-e-blocos"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora encosta os sarrafos de cada par lado a lado, alinha os começos na mesma marca e lê na trena a sobra do mais comprido: sete centímetros no primeiro par, quatro no segundo.",
+            "plano": "comparacao",
+            "alvo": "alinhamento-da-debora"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O fio A mede dois metros, em blocos de um metro; o fio B vem medido em centímetros.",
+            "plano": "conjunto",
+            "alvo": "fios-e-blocos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; dois pares de sarrafos no balcão com as etiquetas “1 m” e “107 cm”, “4 m” e “404 cm”; André ao lado, Débora com a trena. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora precisa de dois sarrafos para uma prateleira e compara as sobras: um sarrafo de um metro com outro de cento e sete centímetros, e um de quatro metros com outro de quatrocentos e quatro centímetros.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quatro metros contra quatrocentos e quatro: diferença grande, com certeza.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quatro metros contra quatrocentos e quatro: diferença grande, com certeza.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quatro metros contra quatrocentos e quatro: diferença grande, com certeza.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Débora encosta os sarrafos de cada par lado a lado, alinha os começos na mesma marca e lê na trena a sobra do mais comprido: sete centímetros no primeiro par, quatro no segundo.",
+            "alvo": "alinhamento-da-debora",
+            "mecanismo": "comparar",
+            "detalhe": "Na metade esquerda, os sarrafos de cada par alinhados no começo; a sobra do mais comprido acende: 7 cm e 4 cm."
+          },
+          {
+            "ancora": "A conta com a mesma unidade chega ao mesmo lugar sem trena: quatro metros são quatrocentos centímetros, e de quatrocentos a quatrocentos e quatro sobram quatro.",
+            "alvo": "conta-em-cm",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 1 m = 100 cm, 107 − 100 = 7; 4 m = 400 cm, 404 − 400 = 4."
+          },
+          {
+            "ancora": "E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro?",
+            "alvo": "alinhamento-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; na esquerda, um sarrafo desliza para a frente do outro, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro? O que a trena mostraria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a Débora não alinhasse os começos, encostando um sarrafo cinco centímetros à frente do outro?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A sobra lida mudaria cinco centímetros, e a comparação erraria.",
+            "alvo": "alinhamento-da-debora",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, o sarrafo volta à linha do começo; os dois pares lado a lado: 7 cm e 4 cm, com “mais metros, menos sobra” embaixo."
+          },
+          {
+            "ancora": "Alinhar e ler a sobra mostra a diferença com o material na mão.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra a sobra, com o material”; embaixo da direita, “Só com os números, na mesma unidade”."
+          },
+          {
+            "ancora": "Alinhar e ler a sobra mostra a diferença com o material na mão.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Alinhar e ler a sobra mostra a diferença com o material na mão.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Alinhar e ler a sobra mostra a diferença com o material na mão.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em cm”, “Alinhar os começos”, “Ver a diferença”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O fio A mede dois metros, em blocos de um metro; o fio B vem medido em centímetros.",
+            "alvo": "fios-e-blocos",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o fio A em dois blocos de 1 m e o fio B com a etiqueta 235 cm, com os começos desalinhados."
+          },
+          {
+            "ancora": "O fio A mede dois metros, em blocos de um metro; o fio B vem medido em centímetros.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de trocar os metros, aposte pelos dois fios na tela: qual é o mais comprido?",
+            "alvo": "fios-e-blocos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco é trocado; os fios parados."
+          },
+          {
+            "ancora": "Antes de trocar os metros, aposte pelos dois fios na tela: qual é o mais comprido?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois fios do jogo, o de 2 m em blocos de 1 m e o de 235 cm, com os começos desalinhados e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-5-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André vai pôr rodapé numa parede de quatro metros e meio do apartamento. Sobrou na loja um pedaço de quatrocentos e trinta centímetros. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a parede tem quatro vírgula cinco metros. Dois: o pedaço tem quatrocentos e trinta centímetros. Três: quatrocentos e trinta é muito mais que quatro vírgula cinco. Quatro: o pedaço sobra; não preciso comprar outro. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três comparou números de unidades diferentes, como se fossem a mesma. Em centímetros, a parede tem quatrocentos e cinquenta: o pedaço fica vinte centímetros curto. [confident, clear, unhurried voice] Com os começos alinhados na parede, a sobra é da parede, não do rodapé. A decisão muda: precisa de mais um pedaço de pelo menos vinte centímetros, e com folga para o corte. [pleased, lively voice] O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte. [upbeat, encouraging voice] Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação. [short pause] Guarde o critério que usou.",
+      "cena": {
+        "clipe": "video-5-conferir",
+        "aula": 5,
+        "titulo": "Conferir a solução: o rodapé que faltou",
+        "duracaoEstimadaS": 78,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "parede-da-sala",
+          "pedaco-de-rodape",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento do André; a parede da sala com a medida “4,5 m” e o pedaço de rodapé encostado, com a etiqueta “430 cm”; Débora ajudando a segurar. Helena à esquerda."
+          },
+          {
+            "ancora": "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Parede: 4,5 m.” 2. “Rodapé: 430 cm.” 3. “430 > 4,5.” 4. “Sobra rodapé: não comprar outro.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três comparou números de unidades diferentes, como se fossem a mesma.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno e o rótulo “m e cm”; ao lado, 4,5 m = 450 cm e 450 − 430 = 20 cm, faltando."
+          },
+          {
+            "ancora": "A linha três comparou números de unidades diferentes, como se fossem a mesma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três comparou números de unidades diferentes, como se fossem a mesma.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três comparou números de unidades diferentes, como se fossem a mesma.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com os começos alinhados na parede, a sobra é da parede, não do rodapé.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Embaixo, o rodapé alinhado no começo da parede; a parte da parede sem rodapé acende: 20 cm; o “não comprar” da linha 4 é riscado."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 3 e escreve “430 cm < 450 cm: faltam 20 cm.”; Débora mede a sobra da parede com a trena."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita e a conta 450 − 430 = 20, parada, enquanto quem assiste converte um metro e oitenta"
+      },
+      "bloco": "video-5-conferir"
+    }
+  ]
+}

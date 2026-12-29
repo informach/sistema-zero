@@ -1,0 +1,461 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-9",
+  "title": "Conferir antes de divulgar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem pode confirmar?\n\nAnalisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um texto bonito e errado\n\nAnalisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a09-p02\n\nAntes do Faça você, mostre Navegador no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo navegador da aula, o mesmo aviso aparece em duas páginas. Ao ler como cada uma obteve a informação, descubro que houve um repasse. Vou procurar um registro independente antes de divulgar.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm classificador separa registros por categoria. Um gerador de texto redige uma síntese e pode confundir previsão com entrega. Uma pessoa também pode errar. Vou conferir os dois textos na ficha de expedição."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “A oficina mudou de endereço?” e depois “Dois relatos e uma fonte” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Compartilhamentos mostram só que muita gente repassou. Para conferir, procure quem tem autoridade sobre o assunto e veja quem publicou, quando e com base em quê. Enquanto nada confirma, como na mensagem do benefício no grupo da família, é só uma alegação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha onde verificar o certificado e o que já é possível afirmar.",
+                "hints": [
+                  "Uma opinião favorável confirma o reconhecimento oficial?",
+                  "A busca não achou o registro. Isso prova o quê, exatamente?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "fonte",
+                  "historia": "No grupo da família chega uma mensagem em letras grandes: quem não fizer o recadastramento até segunda perde o benefício. Não tem data, não diz quem escreveu e já tem quinhentos compartilhamentos. “Vou mandar no grupo da igreja também, melhor prevenir.” Quinhentos compartilhamentos provam que a notícia é verdadeira? Pense e responda. Não provam. Mostram só que muita gente repassou. Conferir é procurar quem tem autoridade sobre o assunto: o site ou o aplicativo oficial do benefício, o telefone oficial, o posto de atendimento. E olhar quem publicou, quando e com base em quê. Enquanto nada confirma, a mensagem é só uma alegação. Onde você procuraria primeiro, e por que lá? Guarde essa ideia, porque daqui a pouco é você quem vai conferir a promessa de um anúncio na oficina.",
+                  "titulo": "Quem pode confirmar?",
+                  "quadro": "O anúncio não cita registro. A consulta simulada ao cadastro do órgão não trouxe confirmação.",
+                  "grupos": [
+                    {
+                      "nome": "Referência",
+                      "opcoes": ["Comentários no anúncio", "Cadastro do órgão responsável"]
+                    },
+                    {
+                      "nome": "Conclusão",
+                      "opcoes": [
+                        "Ainda sem confirmação",
+                        "Reconhecimento garantido",
+                        "Fraude comprovada"
+                      ]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "fonte",
+                  "planos": [[1, 0]],
+                  "ajuste": "Os comentários são de quem? Eles conseguem confirmar um registro oficial?",
+                  "tente": "A fonte está certa. Releia a conclusão: o que a busca mostrou de fato, e o que ela não mostrou?",
+                  "explanation": "O reconhecimento segue em aberto. A equipe pode pedir o registro antes de divulgar."
+                }
+              },
+              "desafio": "Dois sites reproduzem o mesmo comunicado. O que ainda falta para considerar a informação confirmada por fontes independentes?",
+              "percursoRealizador": "1-9"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um assistente de inteligência artificial gera o texto mais provável, e escrever bem não garante acertar o dado: o resumo da conta de luz da Débora dizia dia 15, e a conta dizia 10. O dado se confere no documento, e quem lê merece saber como o texto foi feito.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o número de vagas do aviso e diga como ele foi preparado.",
+                "hints": [
+                  "Qual dos dois textos você consegue conferir com um registro?",
+                  "Oito lugares são oito vagas livres? E quem ler o aviso vai saber como ele foi feito?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ia",
+                  "historia": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz, para o grupo da casa. O texto ficou claro e diz que a conta vence no dia 15. Na conta, é dia 10. “Escreveu tão bem que deve estar certo, não?” Não necessariamente, Zappy. Um assistente desses gera o texto mais provável a partir de muitos exemplos, e escrever bem não garante acertar o dado. Entre o resumo e a conta, qual é a fonte da data? Pense e responda. A conta. O resumo ajuda a escrever; o dado se confere no documento. E quem lê merece saber como ele foi feito: com uma ferramenta, e conferido por quem. Por que contar no grupo que o resumo teve ajuda de uma ferramenta? Agora é a sua vez: decida o que dá para afirmar sobre o anúncio e, depois, corrija o aviso preparado com inteligência artificial.",
+                  "titulo": "Um texto bonito e errado",
+                  "quadro": "Resumo automático • 10 vagas. Registro de hoje • 8 lugares, 2 reservas ativas. Nenhuma outra fonte foi fornecida.",
+                  "grupos": [
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Registro de hoje", "Resumo automático"]
+                    },
+                    {
+                      "nome": "Vagas livres",
+                      "opcoes": ["6", "8", "10"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Omitir apoio", "Rascunho automático com revisão humana"]
+                    }
+                  ],
+                  "exemplo": [1, 2, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ia",
+                  "planos": [[0, 0, 1]],
+                  "ajuste": "O resumo diz dez vagas numa sala de oito lugares. Qual dos dois textos dá para conferir?",
+                  "tente": "A fonte está certa. Refaça a conta no painel e veja se quem lê o aviso sabe como ele foi feito.",
+                  "explanation": "O aviso revisado informa seis vagas, identifica a fonte e reconhece o apoio da inteligência artificial."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A oficina mudou de endereço?",
+              "rever": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pesquise endereço da oficina. Confirme o local de sábado em dois registros independentes.",
+                "hints": ["Antes de citar, veja quem escreveu, quando e como essa pessoa sabe."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-9-3",
+                  "band": "realizador",
+                  "title": "A oficina mudou de endereço?",
+                  "goal": "Pesquise endereço da oficina. Confirme o local de sábado em dois registros independentes.",
+                  "help": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+                  "apps": ["Navegador", "Arquivos"],
+                  "model": "pesquisa",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [
+                    {
+                      "id": "grupo",
+                      "title": "Aviso repassado",
+                      "author": "Grupo do bairro",
+                      "date": "Sexta, dia 12",
+                      "body": "A oficina vai para a Rua das Flores, 18.",
+                      "source": "equipe",
+                      "tags": "endereço da oficina",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Sexta, dia 12"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Copiou o texto da equipe."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sala",
+                      "title": "Reserva confirmada",
+                      "author": "Recepção do centro",
+                      "date": "Quinta, dia 11",
+                      "body": "Sala reservada para a oficina do dia 13 na Rua das Flores, 18.",
+                      "source": "sala",
+                      "tags": "endereço da oficina",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Quinta, dia 11"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Registrou a reserva no centro."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "velha",
+                      "title": "Encontro anterior",
+                      "author": "Boletim local",
+                      "date": "Mês anterior",
+                      "body": "A oficina funciona na Rua da Praia, 8.",
+                      "source": "velha",
+                      "tags": "endereço da oficina",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Mês anterior"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Visitou a sede no mês anterior."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "equipe",
+                      "title": "Mudança no sábado",
+                      "author": "Equipe da oficina",
+                      "date": "Sexta, dia 12",
+                      "body": "Neste sábado, dia 13, estaremos na Rua das Flores, 18.",
+                      "source": "equipe",
+                      "tags": "endereço da oficina",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Sexta, dia 12"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Organizou a mudança de sede."
+                        }
+                      ]
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual aviso você pode publicar?",
+                      "choices": ["Mudança permanente de sede", "Novo endereço para este sábado"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Pesquisar",
+                      "app": "Navegador",
+                      "say": "No Navegador, pesquise endereço da oficina.",
+                      "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                      "done": [
+                        {
+                          "key": "busca"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Citar duas fontes",
+                      "app": "Navegador",
+                      "say": "Cite os dois registros diretos desta semana.",
+                      "tip": "Confira a data e como cada autor obteve o dado.",
+                      "done": [
+                        {
+                          "key": "fontes",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você citou e conclua embaixo.",
+                      "tip": "Confira até quando vale a reserva.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-9-3",
+                  "rules": [
+                    {
+                      "key": "citar",
+                      "accept": ["equipe,sala"],
+                      "hint": "Confira se as duas páginas trazem confirmações independentes.",
+                      "when": [
+                        {
+                          "is": "grupo",
+                          "say": "O grupo reproduziu o aviso da equipe. Procure uma segunda origem."
+                        },
+                        {
+                          "is": "equipe,grupo",
+                          "say": "O grupo reproduziu o aviso da equipe. Procure uma segunda origem."
+                        },
+                        {
+                          "is": "grupo,sala",
+                          "say": "O grupo reproduziu o aviso da equipe. Procure uma segunda origem."
+                        },
+                        {
+                          "is": "grupo,velha",
+                          "say": "O grupo reproduziu o aviso da equipe. Procure uma segunda origem."
+                        },
+                        {
+                          "is": "velha",
+                          "say": "Este endereço valeu no mês anterior. Confira a data da mudança."
+                        },
+                        {
+                          "is": "equipe,velha",
+                          "say": "Este endereço valeu no mês anterior. Confira a data da mudança."
+                        },
+                        {
+                          "is": "sala,velha",
+                          "say": "Este endereço valeu no mês anterior. Confira a data da mudança."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Novo endereço para este sábado"],
+                      "hint": "Confira até quando vale a reserva."
+                    }
+                  ],
+                  "example": [
+                    ["busca", "endereço da oficina"],
+                    ["pagina", "sala"],
+                    ["citar", "sala"],
+                    ["pagina", "equipe"],
+                    ["citar", "equipe"],
+                    ["campo:fim", "Novo endereço para este sábado"]
+                  ],
+                  "explanation": "A reserva e a equipe confirmam o sábado. Uma mudança permanente precisaria de outra evidência."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Dois relatos e uma fonte",
+              "rever": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare os relatos. Corrija a quantidade no relato humano e cite a equipe que produziu o registro.",
+                "hints": ["Separe entregas concluídas das pendentes. Conte os dois tipos de erro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-9-4",
+                  "band": "realizador",
+                  "title": "Dois relatos e uma fonte",
+                  "goal": "Compare os relatos. Corrija a quantidade no relato humano e cite a equipe que produziu o registro.",
+                  "help": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Como decidir entre os relatos?",
+                      "choices": [
+                        "Voltar ao registro original e atribuir a fonte",
+                        "Escolher o texto mais detalhado"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Compare os relatos. Corrija a quantidade no relato humano e cite a equipe que produziu o registro. Salve a revisão.",
+                      "tip": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Como decidir entre os relatos?",
+                      "tip": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "parecerIA"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-9-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Voltar ao registro original e atribuir a fonte"],
+                      "hint": "Separe entregas concluídas das pendentes. Conte os dois tipos de erro."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,8,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[1,6,1],\"texto\":\"O resumo incluiu pendências e o relato perdeu uma entrega. A equipe registrou as saídas.\"}"
+                    ],
+                    ["campo:fim", "Voltar ao registro original e atribuir a fonte"]
+                  ],
+                  "explanation": "Voltar ao registro original e atribuir a fonte. Separe entregas concluídas das pendentes. Conte os dois tipos de erro."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem pode confirmar?",
+      "objective": "Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um texto bonito e errado",
+      "objective": "Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

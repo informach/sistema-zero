@@ -1,0 +1,405 @@
+{
+  "aula": 6,
+  "titulo": "Onde a conexão faz falta",
+  "manifesto": "cursos/computacao/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A Débora tenta marcar uma consulta no aplicativo do posto de saúde, em casa, e a tela fica girando. [curious] Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo? [engaging, energetic, conversational voice] Boa pergunta, Zappy, porque os risquinhos medem só um pedaço do caminho. O pedido sai do celular, vai pelo wi-fi até o roteador, e o roteador liga a casa ao provedor, a empresa da internet. Dali, atravessa outras redes até o servidor, o computador com a agenda do posto, e a resposta volta pelo caminho. A internet é uma rede de redes, com regras combinadas, os protocolos. [interested, animated voice] Os risquinhos mostram o sinal até onde? Aponte na tela. [short pause] [pleased, lively voice] Só até o roteador. [thoughtful] Que teste simples mostraria em que parte do caminho está o problema? [short pause] [upbeat, encouraging voice] Na oficina, acompanhe a consulta desde o pedido até a resposta.",
+      "cena": {
+        "clipe": "computacao-realizador-a06-p01",
+        "aula": 6,
+        "titulo": "O caminho de um pedido",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "debora",
+          "zappy"
+        ],
+        "cenario": "sala-da-debora",
+        "objetos": [
+          "sala-da-debora",
+          "caminho-do-pedido",
+          "rede-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "O pedido sai do celular,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o roteador liga a casa ao provedor,",
+            "plano": "detalhe",
+            "alvo": "caminho-do-pedido"
+          },
+          {
+            "ancora": "até o servidor,",
+            "plano": "detalhe",
+            "alvo": "caminho-do-pedido"
+          },
+          {
+            "ancora": "uma rede de redes,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Os risquinhos mostram o sinal até onde?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Só até o roteador.",
+            "plano": "detalhe",
+            "alvo": "caminho-do-pedido"
+          },
+          {
+            "ancora": "Que teste simples mostraria em que parte do caminho está o problema?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Na oficina, acompanhe a consulta desde o pedido até a resposta.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+            "alvo": "sala-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da casa da Débora: ela no sofá, com o celular; na tela, um calendário de consulta com um círculo girando; na estante, um roteador com as luzes acesas"
+          },
+          {
+            "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+            "alvo": "debora",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy,",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O pedido sai do celular,",
+            "alvo": "caminho-do-pedido",
+            "mecanismo": "trajeto",
+            "detalhe": "A cena vira esquema: o celular à esquerda e uma linha que se desenha até o roteador, com um envelope de pedido andando por ela"
+          },
+          {
+            "ancora": "O pedido sai do celular,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o roteador liga a casa ao provedor,",
+            "alvo": "caminho-do-pedido",
+            "mecanismo": "trajeto",
+            "detalhe": "O envelope passa do roteador para um prédio com antena, o provedor, por um cabo que sai da casa"
+          },
+          {
+            "ancora": "o roteador liga a casa ao provedor,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "até o servidor,",
+            "alvo": "caminho-do-pedido",
+            "mecanismo": "trajeto",
+            "detalhe": "O envelope cruza várias nuvens pequenas ligadas entre si e chega a um armário de servidor com o ícone do calendário"
+          },
+          {
+            "ancora": "até o servidor,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "uma rede de redes,",
+            "alvo": "caminho-do-pedido",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O caminho inteiro se contorna, de ida e de volta, com um selo pequeno de aperto de mão em cada ligação, os protocolos"
+          },
+          {
+            "ancora": "uma rede de redes,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Os risquinhos mostram o sinal até onde? Aponte na tela.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Só até o roteador.",
+            "alvo": "caminho-do-pedido",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O trecho do celular ao roteador acende; o resto do caminho fica em traço comum"
+          },
+          {
+            "ancora": "Só até o roteador.",
+            "alvo": "helena",
+            "pose": "apontar-e",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que teste simples mostraria em que parte do caminho está o problema?",
+            "alvo": "caminho-do-pedido",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O caminho com uma lupa vazia pulsando sobre os trechos, sem parar em nenhum"
+          },
+          {
+            "ancora": "Que teste simples mostraria em que parte do caminho está o problema?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Na oficina, acompanhe a consulta desde o pedido até a resposta.",
+            "alvo": "rede-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um aparelho da recepção e quatro cartões de caminho virados"
+          },
+          {
+            "ancora": "Na oficina, acompanhe a consulta desde o pedido até a resposta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o aparelho da recepção e os quatro cartões de caminho virados na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] Sábado de feira, e o André vende marmitas na barraca. Às onze, a maquininha de cartão para de aprovar os pagamentos: o problema é no sistema do banco. A barraca do lado oferece a maquininha dela. [curious] Se as duas dependem do mesmo sistema que caiu, trocar de maquininha resolve? O que você acha? [short pause] [pleased, lively voice] Não resolve. Trocar de aparelho só ajuda quando o problema está no aparelho. [engaging, energetic, conversational voice] O que o André pode fazer é separar duas coisas: anotar a venda no caderno, como pendente, e só considerar paga quando o pagamento aparecer confirmado. Anotar guarda o pedido; não garante o dinheiro. [thoughtful] Por que entregar a marmita como paga, só porque a venda foi anotada, pode dar prejuízo? [short pause]\n\n[engaging, energetic, conversational voice] Vou acompanhar o pedido até o servidor. Primeiro vejo se há uma rota. Depois verifico se o serviço responde. Uma coisa pode funcionar sem a outra. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: monte o caminho da consulta e, depois, mantenha o atendimento da oficina quando o serviço de reservas cair.",
+      "cena": {
+        "clipe": "computacao-realizador-a06-p02",
+        "aula": 6,
+        "titulo": "Quando o serviço cai",
+        "duracaoEstimadaS": 85,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "feira-de-rua",
+        "objetos": [
+          "barraca-da-feira",
+          "maquininhas",
+          "sistema-do-banco",
+          "caderno-de-pendencias",
+          "rede-da-oficina",
+          "computador-rl-0-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Sábado de feira,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a maquininha de cartão para de aprovar os pagamentos:",
+            "plano": "detalhe",
+            "alvo": "maquininhas"
+          },
+          {
+            "ancora": "o problema é no sistema do banco.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "trocar de maquininha resolve?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não resolve.",
+            "plano": "detalhe",
+            "alvo": "sistema-do-banco"
+          },
+          {
+            "ancora": "anotar a venda no caderno, como pendente,",
+            "plano": "detalhe",
+            "alvo": "caderno-de-pendencias"
+          },
+          {
+            "ancora": "Anotar guarda o pedido; não garante o dinheiro.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por que entregar a marmita como paga,",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-rl-0-6-3",
+            "ancora": "Vou acompanhar o pedido até o servidor",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Sábado de feira,",
+            "alvo": "barraca-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma feira de rua: a barraca do André com marmitas empilhadas e uma maquininha de cartão no balcão; ao lado, outra barraca com a sua maquininha"
+          },
+          {
+            "ancora": "Sábado de feira,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Sábado de feira,",
+            "alvo": "andre",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a maquininha de cartão para de aprovar os pagamentos:",
+            "alvo": "maquininhas",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A tela da maquininha do André mostra um xis redondo no lugar do sinal de aprovado"
+          },
+          {
+            "ancora": "a maquininha de cartão para de aprovar os pagamentos:",
+            "alvo": "andre",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "o problema é no sistema do banco.",
+            "alvo": "sistema-do-banco",
+            "mecanismo": "trajeto",
+            "detalhe": "A cena vira esquema: as duas maquininhas, cada uma com uma linha até a mesma nuvem do banco, que está apagada"
+          },
+          {
+            "ancora": "o problema é no sistema do banco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "trocar de maquininha resolve? O que você acha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Não resolve.",
+            "alvo": "sistema-do-banco",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A linha da maquininha do vizinho também chega à nuvem apagada, e as duas telas ficam com o mesmo xis"
+          },
+          {
+            "ancora": "Não resolve.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não resolve.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "anotar a venda no caderno, como pendente,",
+            "alvo": "caderno-de-pendencias",
+            "mecanismo": "aparecer",
+            "detalhe": "Um caderno na barraca, com uma linha nova e um reloginho de pendente ao lado, sem valor escrito"
+          },
+          {
+            "ancora": "anotar a venda no caderno, como pendente,",
+            "alvo": "helena",
+            "pose": "apontar-e",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "anotar a venda no caderno, como pendente,",
+            "alvo": "andre",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Anotar guarda o pedido; não garante o dinheiro.",
+            "alvo": "caderno-de-pendencias",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: o caderno com o reloginho de pendente e um selo de pago ainda apagado, separados por uma linha"
+          },
+          {
+            "ancora": "Anotar guarda o pedido; não garante o dinheiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por que entregar a marmita como paga, só porque a venda foi anotada, pode dar prejuízo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-6-3",
+            "ancora": "Vou acompanhar o pedido até o servidor",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar A agenda ficou indisponível. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "rede-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, dois balcões ligados ao mesmo serviço, apagado, e uma lista local virada"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os dois balcões ligados ao serviço apagado e a lista local virada; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

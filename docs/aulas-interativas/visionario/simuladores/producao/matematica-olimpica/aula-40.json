@@ -1,0 +1,355 @@
+{
+  "aula": 40,
+  "titulo": "Multiplicação pela decomposição dos fatores",
+  "manifesto": "cursos/matematica-olimpica/40-multiplicar-decompor.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, a Debinha e o Dedé montam um painel de luzes com cinquenta e duas colunas e trinta e quatro linhas, e precisam saber quantas luzes comprar. [curious] E se eu multiplicar só dezena com dezena e unidade com unidade? [reassuring, encouraging voice] Boa tentativa, Zappy. O retângulo responde. Cortando cinquenta e dois em cinquenta mais dois, e trinta e quatro em trinta mais quatro, o painel vira quatro retângulos, e essa conta só pegou os dois dos cantos. [confident, clear, unhurried voice] A Debinha escreveu o que o desenho mostra: a mais b, vezes c mais d, é igual a a c mais a d mais b c mais b d. O a e o b são as partes de um fator, o c e o d as do outro, e cada produto é a área de um pedaço. [thoughtful] Por que vale sempre: pela distributiva, a mais b vezes um número é a vezes ele, mais b vezes ele. Aplicada duas vezes, ela dá os quatro produtos sem desenho. O desenho pede medidas positivas; a conta vale para todos os números reais. [curious] Que dois produtos o atalho esqueceu, e quanto eles valem juntos? [short pause] [pleased, lively voice] Dois vezes trinta e cinquenta vezes quatro: duzentos e sessenta luzes que o atalho perdia. O painel tem mil setecentos e sessenta e oito. [thoughtful] No quadro de fronteira, o Dedé testou: multiplicar os dois fatores por dez multiplica o produto por dez. Um fator só confirma. Os dois derrubam: o painel teria cem vezes mais luzes. A condição que salva é só um fator mudar. [upbeat, encouraging voice] Explique com suas palavras, com o painel, de onde vem cada um dos quatro produtos. [short pause]",
+      "cena": {
+        "clipe": "video-40-ideia",
+        "aula": 40,
+        "titulo": "As áreas que faltaram",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "painel-de-luzes",
+          "retangulo-de-areas",
+          "formula-com-legenda",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam um painel de luzes com cinquenta e duas colunas e trinta e quatro linhas, e precisam saber quantas luzes comprar.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "E se eu multiplicar só dezena com dezena e unidade com unidade?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "O retângulo responde.",
+            "plano": "detalhe",
+            "alvo": "retangulo-de-areas"
+          },
+          {
+            "ancora": "Explique com suas palavras, com o painel, de onde vem cada um dos quatro produtos.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam um painel de luzes com cinquenta e duas colunas e trinta e quatro linhas, e precisam saber quantas luzes comprar.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; a planta do painel de luzes em papel quadriculado, 52 colunas por 34 linhas. Debinha com a calculadora fechada, Dedé com a planta. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam um painel de luzes com cinquenta e duas colunas e trinta e quatro linhas, e precisam saber quantas luzes comprar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam um painel de luzes com cinquenta e duas colunas e trinta e quatro linhas, e precisam saber quantas luzes comprar.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam um painel de luzes com cinquenta e duas colunas e trinta e quatro linhas, e precisam saber quantas luzes comprar.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se eu multiplicar só dezena com dezena e unidade com unidade?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se eu multiplicar só dezena com dezena e unidade com unidade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se eu multiplicar só dezena com dezena e unidade com unidade?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se eu multiplicar só dezena com dezena e unidade com unidade?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O retângulo responde.",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A planta cortada em 50 | 2 e 30 | 4: quatro retângulos; os dos cantos (50 × 30 e 2 × 4) acendem; os dois do meio (2 × 30 e 50 × 4) ficam com contorno laranja e um ponto de interrogação."
+          },
+          {
+            "ancora": "O retângulo responde.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha escreveu o que o desenho mostra: a mais b, vezes c mais d, é igual a a c mais a d mais b c mais b d.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: (a + b)(c + d) = ac + ad + bc + bd; a legenda: a, b = partes do primeiro fator; c, d = partes do segundo; cada produto = um retângulo."
+          },
+          {
+            "ancora": "A Debinha escreveu o que o desenho mostra: a mais b, vezes c mais d, é igual a a c mais a d mais b c mais b d.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Por que vale sempre: pela distributiva, a mais b vezes um número é a vezes ele, mais b vezes ele.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "(a + b)(c + d) = a(c + d) + b(c + d) = ac + ad + bc + bd, linha a linha; ao lado, “a, b, c, d reais”."
+          },
+          {
+            "ancora": "Que dois produtos o atalho esqueceu, e quanto eles valem juntos?",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os dois retângulos do meio piscam, sem número."
+          },
+          {
+            "ancora": "Que dois produtos o atalho esqueceu, e quanto eles valem juntos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que dois produtos o atalho esqueceu, e quanto eles valem juntos?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que dois produtos o atalho esqueceu, e quanto eles valem juntos?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dois vezes trinta e cinquenta vezes quatro: duzentos e sessenta luzes que o atalho perdia.",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "Os retângulos do meio ganham 60 e 200; a soma 1 500 + 60 + 200 + 8 = 1 768 aparece embaixo."
+          },
+          {
+            "ancora": "Dois vezes trinta e cinquenta vezes quatro: duzentos e sessenta luzes que o atalho perdia.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: multiplicar os dois fatores por dez multiplica o produto por dez.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de fronteira. Afirmação: “Os dois fatores × 10, o produto × 10.” Casos: 520 × 34 = 10 × 1 768 (confirma); 520 × 340 = 100 × 1 768 (derruba, com contorno laranja); somar 10 a cada fator (nem testa). Condição: “só um fator é multiplicado por 10”."
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: multiplicar os dois fatores por dez multiplica o produto por dez.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: multiplicar os dois fatores por dez multiplica o produto por dez.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Explique com suas palavras, com o painel, de onde vem cada um dos quatro produtos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à bancada com o retângulo das áreas e o quadro de fronteira completos, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras, com o painel, de onde vem cada um dos quatro produtos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, com o painel, de onde vem cada um dos quatro produtos.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, com o painel, de onde vem cada um dos quatro produtos.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o painel cortado em quatro retângulos, a identidade com a legenda e o quadro de fronteira, parados, enquanto quem assiste explica de onde vem cada produto"
+      },
+      "bloco": "video-40-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé ajuda a vender os ingressos do festival da escola: a arquibancada tem cinquenta e sete fileiras de trinta e quatro lugares. [confident, clear, unhurried voice] O Dedé armou a conta em duas linhas: cinquenta e sete vezes quatro, depois cinquenta e sete vezes trinta, e somou: mil novecentos e trinta e oito. [engaging, energetic, conversational voice] A Debinha cortou os dois fatores em dezenas e unidades e fez as quatro áreas: cinquenta por trinta, mil e quinhentos; sete por trinta, duzentos e dez; cinquenta por quatro, duzentos; e sete por quatro, vinte e oito. [curious] Os dois chegaram ao mesmo total. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A conta do Dedé é mais curta: cada linha junta duas áreas. As quatro áreas da Debinha mostram cada produto e valem até com letras: x mais três, vezes x mais cinco, é x ao quadrado, mais oito x, mais quinze. Corte cada fator em dezenas e unidades e some as quatro áreas. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, cortar os lados; depois, as quatro áreas; e, por fim, somar. [engaging, energetic, conversational voice] O retângulo mede quarenta e sete por vinte e três. [curious] Faça a sua aposta: quarenta e sete vezes vinte e três passa de mil? [short pause] [upbeat, encouraging voice] Separe dezenas e unidades no retângulo.",
+      "cena": {
+        "clipe": "video-40-aplicar",
+        "aula": 40,
+        "titulo": "Duas linhas ou quatro áreas",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "notebook",
+          "mapa-da-arquibancada",
+          "conta-armada",
+          "retangulo-de-areas",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé ajuda a vender os ingressos do festival da escola: a arquibancada tem cinquenta e sete fileiras de trinta e quatro lugares.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé armou a conta em duas linhas: cinquenta e sete vezes quatro, depois cinquenta e sete vezes trinta, e somou: mil novecentos e trinta e oito.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O retângulo mede quarenta e sete por vinte e três.",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé ajuda a vender os ingressos do festival da escola: a arquibancada tem cinquenta e sete fileiras de trinta e quatro lugares.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; no notebook, o mapa da arquibancada: 57 fileiras de 34 lugares. Dedé senta na cama com o caderno; Debinha à escrivaninha. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé ajuda a vender os ingressos do festival da escola: a arquibancada tem cinquenta e sete fileiras de trinta e quatro lugares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé ajuda a vender os ingressos do festival da escola: a arquibancada tem cinquenta e sete fileiras de trinta e quatro lugares.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé ajuda a vender os ingressos do festival da escola: a arquibancada tem cinquenta e sete fileiras de trinta e quatro lugares.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé armou a conta em duas linhas: cinquenta e sete vezes quatro, depois cinquenta e sete vezes trinta, e somou: mil novecentos e trinta e oito.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a conta armada 57 × 34, com as linhas 228 e 1 710 e a soma 1 938."
+          },
+          {
+            "ancora": "A Debinha cortou os dois fatores em dezenas e unidades e fez as quatro áreas: cinquenta por trinta, mil e quinhentos; sete por trinta, duzentos e dez; cinquenta por quatro, duzentos; e sete por quatro, vinte e oito.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, o mesmo 57 × 34 de partida: o retângulo cortado em 50 | 7 e 30 | 4, com 1 500, 210, 200 e 28, que somam 1 938."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta do Dedé é mais curta: cada linha junta duas áreas.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do Dedé, o rótulo “Mais curta”; embaixo da Debinha, “Mostra cada produto”, e um retângulo com lados x + 3 e x + 5: x², 5x, 3x e 15."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 40; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O retângulo mede quarenta e sete por vinte e três.",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo 47 por 23 com a malha fraca e os botões de corte de cada lado."
+          },
+          {
+            "ancora": "O retângulo mede quarenta e sete por vinte e três.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: quarenta e sete vezes vinte e três passa de mil?",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum corte acontece."
+          },
+          {
+            "ancora": "Faça a sua aposta: quarenta e sete vezes vinte e três passa de mil?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o retângulo do jogo ainda sem cortes e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-40-aplicar"
+    }
+  ]
+}

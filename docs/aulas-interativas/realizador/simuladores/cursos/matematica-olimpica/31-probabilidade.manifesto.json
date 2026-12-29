@@ -1,0 +1,306 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-31-probabilidade",
+  "title": "Contar chances sem supor igualdade indevida",
+  "blocks": [
+    {
+      "key": "video-31-ideia",
+      "plannedVideo": "Título: Casos com a mesma chance\n\nFala integral e direção visual no roteiro 31-probabilidade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-31-ideia-1",
+      "plannedVideo": "Título: A caixinha que muda\n\nFala integral e direção visual no roteiro 31-probabilidade.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: chance é casos favoráveis sobre casos possíveis, quando cada resultado tem a mesma chance.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração.",
+                "hints": [
+                  "Em cima, quantas A; embaixo, quantas peças ao todo.",
+                  "Depois de tirar uma A, conte a urna de novo: a peça não volta."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_urna",
+                  "momento": 1,
+                  "urna": "BABBBABBA",
+                  "primeiraPronta": false,
+                  "plano": ["A 1ª retirada", "A 2ª retirada", "As duas"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "3 A em 9 peças, sem devolver. A chance de duas A seguidas passa de 1/9?",
+                    "opcoes": ["Passa de 1/9", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa equipe de 8 pessoas, 2 trabalham à noite. O curso sorteia 2 vagas, sem repetir pessoa. Qual a chance de as 2 serem da noite?",
+                    "metodos": [
+                      "Atualizar a equipe: 2/8 × 1/7",
+                      "Usar 2/8 nas duas: 2/8 × 2/8",
+                      "Perguntar quem quer ir ao curso"
+                    ],
+                    "pergunta": "O que garante a conta 2/8 × 1/7?",
+                    "razoes": [
+                      "Noite ou dia: duas opções, metade de chance cada.",
+                      "O 1º sorteado sai: na 2ª vaga, sobra 1 da noite em 7 pessoas.",
+                      "Já vi duas pessoas da noite irem juntas ao curso."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_urna",
+                  "fracoes": [
+                    {
+                      "certo": [3, 9],
+                      "erros": [
+                        {
+                          "fracao": [3, 6],
+                          "fala": "Embaixo vão todas as peças, A e B juntas."
+                        },
+                        {
+                          "fracao": [1, 2],
+                          "igual": true,
+                          "fala": "A e B não têm a mesma chance: conte quantas são de cada."
+                        },
+                        {
+                          "fracao": [6, 9],
+                          "fala": "Essas são as B. Em cima vão as A."
+                        }
+                      ],
+                      "outro": "Em cima, quantas A. Embaixo, quantas peças ao todo."
+                    },
+                    {
+                      "certo": [2, 8],
+                      "erros": [
+                        {
+                          "fracao": [3, 9],
+                          "igual": true,
+                          "fala": "A A que saiu não voltou: a urna não é mais a do começo."
+                        },
+                        {
+                          "fracao": [2, 9],
+                          "fala": "A peça saiu: agora há menos peças na urna."
+                        },
+                        {
+                          "fracao": [3, 8],
+                          "fala": "Uma A saiu: conte as A que sobraram."
+                        }
+                      ],
+                      "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
+                    },
+                    {
+                      "certo": [6, 72],
+                      "erros": [
+                        {
+                          "fracao": [9, 81],
+                          "igual": true,
+                          "fala": "Isso usa 3/9 nas duas. A 2ª chance é a da urna depois da retirada."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! 3/9 × 2/8 = 6/72, ou 1/12. Menos que 1/9: sem devolver, a 2ª A fica mais difícil.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: quem foi sorteado sai. 2/8 × 1/7 = 2/56 = 1/28.",
+                      "2/8 × 2/8 deixa a mesma pessoa ser sorteada duas vezes. Quem saiu não volta: a 2ª é outra conta.",
+                      "Faz sentido na equipe, mas não responde: a pergunta é a chance do sorteio."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "As opções não têm a mesma chance: só 2 das 8 pessoas são da noite.",
+                      "Isso! 3/9 × 2/8 = 6/72, ou 1/12. Menos que 1/9: sem devolver, a 2ª A fica mais difícil.",
+                      "Um caso lembrado não dá a chance. A conta vem da equipe: depois do 1º, sobra 1 da noite em 7."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Numa urna com três fichas claras e duas escuras, sai uma clara. Como a chance seguinte depende de devolver ou não essa ficha?",
+              "percursoRealizador": "3-31"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois de cada retirada sem reposição, o total e os favoráveis mudam.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 A e 6 B. A 1ª ser A: 4/10. Tire uma A da urna.",
+                "hints": [
+                  "Tire uma A e conte de novo o que sobrou na urna.",
+                  "As duas seguidas: multiplique as duas chances."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_urna",
+                  "momento": 2,
+                  "urna": "ABBABBABBA",
+                  "primeiraPronta": true,
+                  "plano": ["Tirar uma A", "A 2ª retirada", "As duas"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "4 A em 10. Depois de sair uma A, a chance de outra A fica maior ou menor?",
+                    "opcoes": ["Maior", "A mesma", "Menor"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma caixa tem 5 lâmpadas boas e 5 queimadas. Você testa 2, sem devolver. Qual a chance de pegar 2 queimadas?",
+                    "metodos": [
+                      "Metade de cada: 1/2 × 1/2",
+                      "Testar todas as lâmpadas da caixa",
+                      "Sem devolver: 5/10 × 4/9"
+                    ],
+                    "pergunta": "Por que confiar em 2/9, e não em 1/4?",
+                    "razoes": [
+                      "Depois da 1ª queimada, a caixa muda: 4 queimadas em 9, não metade.",
+                      "Com metade de cada, tanto faz devolver ou não.",
+                      "A chance de duas coisas é a soma das duas chances."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_urna",
+                  "fracoes": [
+                    {
+                      "certo": [4, 10]
+                    },
+                    {
+                      "certo": [3, 9],
+                      "erros": [
+                        {
+                          "fracao": [4, 10],
+                          "igual": true,
+                          "fala": "A A que saiu não voltou: a urna não é mais a do começo."
+                        },
+                        {
+                          "fracao": [4, 9],
+                          "fala": "Uma A saiu: conte as A que sobraram."
+                        },
+                        {
+                          "fracao": [3, 10],
+                          "fala": "A peça saiu: agora há menos peças na urna."
+                        }
+                      ],
+                      "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
+                    },
+                    {
+                      "certo": [12, 90],
+                      "erros": [
+                        {
+                          "fracao": [4, 25],
+                          "igual": true,
+                          "fala": "Isso usa 4/10 nas duas. A 2ª chance é a da urna depois da retirada."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! 4/10 × 3/9 = 12/90, ou 2/15. A 2ª retirada tem 3 A em 9: menos chance que no começo.",
+                  "previsao": 2,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "1/2 × 1/2 = 1/4 supõe que a 2ª ainda é metade. A lâmpada testada não volta à caixa.",
+                      "Faz sentido na obra, mas não responde: a pergunta é a chance de pegar 2 queimadas.",
+                      "É a mesma matemática da aula: a 1ª sai da caixa. 5/10 × 4/9 = 20/90 = 2/9."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 4/10 × 3/9 = 12/90, ou 2/15. A 2ª retirada tem 3 A em 9: menos chance que no começo.",
+                      "Faz diferença: sem devolver, a 2ª é 4/9, e 4/9 é menos que 1/2.",
+                      "5/10 + 4/9 passa de 1, e nenhuma chance passa de 1. As duas juntas pedem ×."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-31-conferir",
+      "plannedVideo": "Título: Conferir a solução: a segunda chance que não mudou\n\nFala integral e direção visual no roteiro 31-probabilidade.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Casos com a mesma chance",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição atualizando o total e os casos favoráveis depois da primeira, multiplicar as duas chances e justificar por que contar categorias como se fossem igualmente prováveis, ou manter a composição do começo, não serve.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A caixinha que muda",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição atualizando o total e os casos favoráveis depois da primeira, multiplicar as duas chances e justificar por que contar categorias como se fossem igualmente prováveis, ou manter a composição do começo, não serve.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição atualizando o total e os casos favoráveis depois da primeira, multiplicar as duas chances e justificar por que contar categorias como se fossem igualmente prováveis, ou manter a composição do começo, não serve.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a segunda chance que não mudou",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição atualizando o total e os casos favoráveis depois da primeira, multiplicar as duas chances e justificar por que contar categorias como se fossem igualmente prováveis, ou manter a composição do começo, não serve.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-31-ideia-2",
+    "video-31-ideia-3",
+    "video-31-ideia-4",
+    "video-31-ideia-5"
+  ]
+}

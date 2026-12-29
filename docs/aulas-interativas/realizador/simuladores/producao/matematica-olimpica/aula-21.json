@@ -1,0 +1,519 @@
+{
+  "aula": 21,
+  "titulo": "Razões, proporcionalidade e situações que não são proporcionais",
+  "manifesto": "cursos/matematica-olimpica/21-proporcao.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O André vai de bicicleta da loja até o cursinho. No mapa impresso do bairro, a escala é um para oito mil. [confident, clear, unhurried voice] Se faz tempo que você não converte medidas: um metro tem cem centímetros, então, para passar de centímetros a metros, divide-se por cem. Escala é razão entre comprimentos: d no mapa sobre d real é um sobre oito mil. Então d real é k vezes d no mapa, com k igual a oito mil. A distância real é o comprimento no mapa vezes o número da escala, na mesma unidade. [curious] O caminho mede nove centímetros no mapa. Quantos metros o André pedala? [short pause] [confident, clear, unhurried voice] Nove vezes oito mil são setenta e dois mil centímetros. Dividindo por cem, setecentos e vinte metros. [thoughtful] A condição: as duas medidas na mesma unidade. A escala não tem unidade; ela diz que um centímetro do mapa vale oito mil centímetros de verdade, e só depois o resultado vira metro. No quadro de decisão, uma questão de prova: num mapa na escala um para duzentos e cinquenta mil, duas cidades estão a dois centímetros. Qual a distância em linha reta? [curious] Três caminhos: multiplicar e converter; multiplicar e chamar o resultado de metros; ou ver a distância pela estrada no aplicativo. Qual responde à pergunta? [short pause] [pleased, lively voice] Multiplicar e converter: quinhentos mil centímetros são cinco quilômetros. O segundo caminho troca a unidade: daria quinhentos quilômetros, cem vezes mais. E a estrada responde outra pergunta, porque ela faz curvas. [upbeat, encouraging voice] Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André. [short pause] Veja se a razão se mantém.",
+      "cena": {
+        "clipe": "video-21-ideia",
+        "aula": 21,
+        "titulo": "O mapa do caminho de bicicleta",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "mapa-do-bairro",
+          "regua",
+          "notacao-da-escala",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai de bicicleta da loja até o cursinho.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não converte medidas: um metro tem cem centímetros, então, para passar de centímetros a metros, divide-se por cem.",
+            "plano": "detalhe",
+            "alvo": "regua"
+          },
+          {
+            "ancora": "Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai de bicicleta da loja até o cursinho.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento do André; ele à escrivaninha com o mapa do bairro aberto e uma régua; no canto do mapa, “1 : 8000”. A bicicleta encostada. Helena à esquerda."
+          },
+          {
+            "ancora": "O André vai de bicicleta da loja até o cursinho.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai de bicicleta da loja até o cursinho.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não converte medidas: um metro tem cem centímetros, então, para passar de centímetros a metros, divide-se por cem.",
+            "alvo": "regua",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma fita com 100 marquinhas e o rótulo “1 m = 100 cm”; embaixo, “cm ÷ 100 = m”."
+          },
+          {
+            "ancora": "Escala é razão entre comprimentos: d no mapa sobre d real é um sobre oito mil.",
+            "alvo": "notacao-da-escala",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do mapa: d_mapa / d_real = 1/8000 e d_real = k · d_mapa, k = 8000; sob cada símbolo, o nome: “no mapa”, “de verdade”, “o número da escala”."
+          },
+          {
+            "ancora": "O caminho mede nove centímetros no mapa.",
+            "alvo": "mapa-do-bairro",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Um trecho de 9 cm acende no mapa, sem número."
+          },
+          {
+            "ancora": "O caminho mede nove centímetros no mapa. Quantos metros o André pedala?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O caminho mede nove centímetros no mapa.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Nove vezes oito mil são setenta e dois mil centímetros.",
+            "alvo": "mapa-do-bairro",
+            "mecanismo": "troca-estado",
+            "detalhe": "Ao lado do trecho: 9 · 8000 = 72 000 cm = 720 m."
+          },
+          {
+            "ancora": "A condição: as duas medidas na mesma unidade.",
+            "alvo": "notacao-da-escala",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da notação: “1 cm → 8000 cm”, com contorno em “cm” dos dois lados."
+          },
+          {
+            "ancora": "No quadro de decisão, uma questão de prova: num mapa na escala um para duzentos e cinquenta mil, duas cidades estão a dois centímetros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Mapa 1 : 250 000. Duas cidades a 2 cm. Distância em linha reta?”"
+          },
+          {
+            "ancora": "No quadro de decisão, uma questão de prova: num mapa na escala um para duzentos e cinquenta mil, duas cidades estão a dois centímetros.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, uma questão de prova: num mapa na escala um para duzentos e cinquenta mil, duas cidades estão a dois centímetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: multiplicar e converter; multiplicar e chamar o resultado de metros; ou ver a distância pela estrada no aplicativo.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Na área Caminhos: “2 · 250 000 cm, depois converter”, “2 · 250 000 = 500 000 m”, “a distância pela estrada no app”."
+          },
+          {
+            "ancora": "Três caminhos: multiplicar e converter; multiplicar e chamar o resultado de metros; ou ver a distância pela estrada no aplicativo. Qual responde à pergunta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: multiplicar e converter; multiplicar e chamar o resultado de metros; ou ver a distância pela estrada no aplicativo.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Multiplicar e converter: quinhentos mil centímetros são cinco quilômetros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “A escala é cm por cm: 500 000 cm = 5000 m = 5 km.”; o primeiro cartão com contorno; o segundo, “unidade trocada”; o terceiro, “outra pergunta”."
+          },
+          {
+            "ancora": "Multiplicar e converter: quinhentos mil centímetros são cinco quilômetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Multiplicar e converter: quinhentos mil centímetros são cinco quilômetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com o mapa da prova, os três caminhos e a razão, parados, com o mapa do bairro ao lado, enquanto quem assiste converte um trecho em metros"
+      },
+      "bloco": "video-21-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, o André e a Débora conferem o caminho até o local da prova do concurso em dois mapas: um na escala um para dez mil e outro, mais detalhado, um para quatro mil. [engaging, energetic, conversational voice] No primeiro, um segmento de cinco centímetros dá quinhentos metros. O André mede cinco centímetros no segundo e refaz a conversão: cinco vezes quatro mil, vinte mil centímetros, duzentos metros. A Débora compara razões: quatro mil é dois quintos de dez mil. Com o mesmo segmento, a distância real acompanha o número da escala: dois quintos de quinhentos metros, duzentos. [curious] E se o trecho medido no segundo mapa fosse outro? A razão da Débora ainda serve sozinha? [short pause] [reassuring, encouraging voice] Sozinha, não: a distância depende de duas coisas, do comprimento no mapa e da escala. A conversão do André, que usa as duas, continua certa. [pleased, lively voice] A conversão mostra as unidades e serve a qualquer trecho. A razão adianta a resposta sem refazer a conta, com uma condição: o segmento medido é o mesmo.\n\n[engaging, energetic, conversational voice] Na oficina, cada equipe produz no mesmo ritmo e o serviço pode ser dividido igualmente. Vou mudar o número de equipes e observar o prazo para a mesma encomenda. No fim da atividade, compare as suas duas versões e explique a diferença.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: medir no mapa, cada centímetro vale seis mil, e passar a metros. [engaging, energetic, conversational voice] A escala é um para seis mil. [curious] Antes de medir, aposte: na escala um para seis mil, o segmento do mapa dá mais ou menos que duzentos metros na rua? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-21-ideia-1",
+        "aula": 21,
+        "titulo": "Dois mapas, o mesmo trecho",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "dois-mapas",
+          "conversao-em-linhas",
+          "razao-das-escalas",
+          "cartao-do-plano",
+          "mapa-e-regua",
+          "computador-rl-2-21-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, o André e a Débora conferem o caminho até o local da prova do concurso em dois mapas: um na escala um para dez mil e outro, mais detalhado, um para quatro mil.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "No primeiro, um segmento de cinco centímetros dá quinhentos metros.",
+            "plano": "comparacao",
+            "alvo": "conversao-do-andre"
+          },
+          {
+            "alvo": "computador-rl-2-21-3",
+            "ancora": "Na oficina, cada equipe produz no mesmo ritmo e o serviço pode ser dividido igualmente",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A escala é um para seis mil.",
+            "plano": "conjunto",
+            "alvo": "mapa-e-regua"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, o André e a Débora conferem o caminho até o local da prova do concurso em dois mapas: um na escala um para dez mil e outro, mais detalhado, um para quatro mil.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; André e Débora numa carteira com dois mapas lado a lado: “1 : 10 000” e “1 : 4000”. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, o André e a Débora conferem o caminho até o local da prova do concurso em dois mapas: um na escala um para dez mil e outro, mais detalhado, um para quatro mil.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, o André e a Débora conferem o caminho até o local da prova do concurso em dois mapas: um na escala um para dez mil e outro, mais detalhado, um para quatro mil.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No cursinho, o André e a Débora conferem o caminho até o local da prova do concurso em dois mapas: um na escala um para dez mil e outro, mais detalhado, um para quatro mil.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No primeiro, um segmento de cinco centímetros dá quinhentos metros.",
+            "alvo": "conversao-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a conversão do André em linhas: 5 · 4000 = 20 000 cm; 20 000 cm = 200 m."
+          },
+          {
+            "ancora": "A Débora compara razões: quatro mil é dois quintos de dez mil.",
+            "alvo": "razao-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 4000 / 10 000 = 2/5 e 2/5 · 500 m = 200 m."
+          },
+          {
+            "ancora": "E se o trecho medido no segundo mapa fosse outro?",
+            "alvo": "razao-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; no segundo mapa, o trecho muda de tamanho, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se o trecho medido no segundo mapa fosse outro? A razão da Débora ainda serve sozinha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o trecho medido no segundo mapa fosse outro?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o trecho medido no segundo mapa fosse outro?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Sozinha, não: a distância depende de duas coisas, do comprimento no mapa e da escala.",
+            "alvo": "razao-da-debora",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, a razão ganha a etiqueta “só com o mesmo segmento”; na esquerda, a conversão segue valendo com o trecho novo."
+          },
+          {
+            "ancora": "A conversão mostra as unidades e serve a qualquer trecho.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Serve a qualquer trecho, mostra as unidades”; embaixo da direita, “Adianta sem refazer, com o mesmo segmento”."
+          },
+          {
+            "ancora": "A conversão mostra as unidades e serve a qualquer trecho.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A conversão mostra as unidades e serve a qualquer trecho.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conversão mostra as unidades e serve a qualquer trecho.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-21-3",
+            "ancora": "Na oficina, cada equipe produz no mesmo ritmo e o serviço pode ser dividido igualmente",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 21; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 6000”, “Passar a metros”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A escala é um para seis mil.",
+            "alvo": "mapa-e-regua",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o mapa com o segmento e a escala 1 : 6000; a régua guardada ao lado."
+          },
+          {
+            "ancora": "A escala é um para seis mil.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de medir, aposte: na escala um para seis mil, o segmento do mapa dá mais ou menos que duzentos metros na rua?",
+            "alvo": "mapa-e-regua",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A régua continua guardada; nada é medido."
+          },
+          {
+            "ancora": "Antes de medir, aposte: na escala um para seis mil, o segmento do mapa dá mais ou menos que duzentos metros na rua?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o mapa do jogo com a escala 1 : 6000, o segmento e a régua guardada, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-21-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, uma cliente conta que gastou um galão de tinta numa parede de dois metros por dois e meio. Agora vai pintar uma parede de quatro metros por cinco. [confident, clear, unhurried voice] Dobrou os lados, dobra a tinta: vou separar dois galões. [engaging, energetic, conversational voice] Ele escreveu no bloco do balcão. Um: a parede de dois por dois e meio gastou um galão. Dois: a nova tem quatro por cinco. Três: os lados dobraram, então a tinta dobra. Quatro: separar dois galões. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha três. Ela supõe que a tinta é proporcional ao lado, mas a tinta cobre área. A primeira parede tem cinco metros quadrados; a nova, vinte. Com os dois lados dobrados, a área fica duas vezes duas, quatro vezes maior. [thoughtful] Comprimento e área não crescem pelo mesmo fator: se cada lado cresce k vezes, a área cresce k ao quadrado. E a conta vale com a mesma tinta e o mesmo número de demãos. [pleased, lively voice] O André reescreveu. Três: os dois lados dobraram, então a área e a tinta ficam quatro vezes maiores. Quatro: separar quatro galões. [upbeat, encouraging voice] Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-21-conferir",
+        "aula": 21,
+        "titulo": "Conferir a solução: a tinta da parede maior",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "latas-de-tinta",
+          "duas-paredes",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, uma cliente conta que gastou um galão de tinta numa parede de dois metros por dois e meio.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu no bloco do balcão.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, uma cliente conta que gastou um galão de tinta numa parede de dois metros por dois e meio.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme no balcão, com as latas de tinta atrás; a cliente desenhada sem voz, com o rascunho das duas paredes. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, uma cliente conta que gastou um galão de tinta numa parede de dois metros por dois e meio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, uma cliente conta que gastou um galão de tinta numa parede de dois metros por dois e meio.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dobrou os lados, dobra a tinta: vou separar dois galões.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dobrou os lados, dobra a tinta: vou separar dois galões.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Ele escreveu no bloco do balcão.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “2 m × 2,5 m: 1 galão.” 2. “Nova: 4 m × 5 m.” 3. “Os lados dobraram, então a tinta dobra.” 4. “Separar 2 galões.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno; ao lado, as duas paredes desenhadas em escala: a pequena cabe quatro vezes na grande; “5 m² → 20 m²: ×4”."
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Comprimento e área não crescem pelo mesmo fator: se cada lado cresce k vezes, a área cresce k ao quadrado.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo: “lado × k → área × k²”; ao lado, “mesma tinta, mesmas demãos”."
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca as linhas 3 e 4 e escreve “3. Os dois lados dobraram: área e tinta ×4.” e “4. Separar 4 galões.”"
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com as linhas três e quatro reescritas e as duas paredes em escala embaixo, parada, enquanto quem assiste diz quanto a tinta cresce com os lados triplicados"
+      },
+      "bloco": "video-21-conferir"
+    }
+  ]
+}

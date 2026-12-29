@@ -1,0 +1,273 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-23-paridade",
+  "title": "Pares, ímpares e impossibilidades",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: Parafusos em saquinhos de dois\n\nFala integral e direção visual no roteiro 23-paridade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-ideia-1",
+      "plannedVideo": "Título: O piso que não fecha\n\nFala integral e direção visual no roteiro 23-paridade.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada ímpar tem uma unidade sozinha, e duas sozinhas formam um par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": [
+                  "Desenhe cada ímpar como pares de bolinhas e uma sozinha. Junte e siga as sozinhas."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[5, 11, 13], [3, 7, 9]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "5, 11 e 13 são ímpares. A soma dos três pode ser par?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "situacao": {
+                    "contexto": "Três entregas custaram R$ 13, R$ 17 e R$ 21. Dá para dividir o total entre 2 pessoas, em partes iguais e sem centavos?",
+                    "metodos": [
+                      "Dois ímpares dão par, então o total é par",
+                      "Ver a paridade: somar três valores ímpares",
+                      "Um paga R$ 1 a mais e pronto"
+                    ],
+                    "pergunta": "O que garante que não dá para dividir igual?",
+                    "razoes": [
+                      "Ímpar + ímpar é par; par + ímpar é ímpar. O total, 51, é ímpar.",
+                      "Tentei dividir de dois jeitos e não deu.",
+                      "Porque o maior valor, 21, é ímpar."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 29,
+                  "registro": [
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "18 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Some os três cartões: junte dois e depois o terceiro."
+                    }
+                  ],
+                  "explanation": "Isso! 5 + 11 + 13 = 29, ímpar. E 3 + 7 + 9 = 19, ímpar também.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Dois ímpares dão par, mas o terceiro ímpar deixa 1 sem par: 13 + 17 + 21 = 51, ímpar.",
+                      "É a mesma matemática da aula: ímpar + ímpar + ímpar dá ímpar. 51 não divide em 2 iguais.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se dá para dividir igual."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 5 + 11 + 13 = 29, ímpar. E 3 + 7 + 9 = 19, ímpar também.",
+                      "Tentativas que falham não provam. Quem decide é a paridade do total: 51 é ímpar.",
+                      "O maior não decide sozinho: 13 + 18 + 21 = 52, que divide em 26 e 26."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Uma peça cobre sempre duas casas vizinhas de cores opostas. Que desequilíbrio de cores impede cobrir a malha?",
+              "percursoRealizador": "3-23"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada peça cobre duas casas, então o total coberto é sempre par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": [
+                  "Ponha alguns dominós. Depois conte as casas do tabuleiro: cada dominó cobre duas."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 7,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 7×7 com dominós, sem sobrar casa?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala de plantão pede duplas fixas. A equipe tem 15 pessoas e ninguém pode ficar sem dupla. Dá para montar?",
+                    "metodos": [
+                      "Deixar quem sobrar de folga",
+                      "Montar duplas até não conseguir mais",
+                      "Ver se 15 se divide em grupos de 2 sem sobra"
+                    ],
+                    "pergunta": "Por que dá para confiar na resposta?",
+                    "razoes": [
+                      "Porque 15 é um número grande.",
+                      "Cada dupla usa 2 pessoas: duplas somam sempre um número par, e 15 é ímpar.",
+                      "Porque toda equipe tem alguém sobrando."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "49 é ímpar: de 2 em 2, não fecha. Olhe a casa 49."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 24,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 49 casas é ímpar, e dominós cobrem sempre um número par de casas. Sobra 1.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é se todos ficam em duplas.",
+                      "Tentar ajuda a ver, mas uma tentativa não prova que nenhum arranjo dá.",
+                      "É a mesma matemática da aula: 15 = 7 duplas e 1 pessoa. Ímpar: sempre sobra uma."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "O tamanho não decide: com 16 pessoas saem 8 duplas, sem sobra.",
+                      "Não dá: 49 casas é ímpar, e dominós cobrem sempre um número par de casas. Sobra 1.",
+                      "Não é regra: com 14 pessoas saem 7 duplas e ninguém sobra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-23-conferir",
+      "plannedVideo": "Título: Conferir a solução: o combo de três itens\n\nFala integral e direção visual no roteiro 23-paridade.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Parafusos em saquinhos de dois",
+      "objective": "Escrever um ímpar como 2k + 1 e usar a unidade sozinha para justificar a paridade de uma soma, e provar pela contagem que uma área com número ímpar de casas não pode ser coberta por peças de duas casas, reconhecendo que um total par não garante a cobertura.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O piso que não fecha",
+      "objective": "Escrever um ímpar como 2k + 1 e usar a unidade sozinha para justificar a paridade de uma soma, e provar pela contagem que uma área com número ímpar de casas não pode ser coberta por peças de duas casas, reconhecendo que um total par não garante a cobertura.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escrever um ímpar como 2k + 1 e usar a unidade sozinha para justificar a paridade de uma soma, e provar pela contagem que uma área com número ímpar de casas não pode ser coberta por peças de duas casas, reconhecendo que um total par não garante a cobertura.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: o combo de três itens",
+      "objective": "Escrever um ímpar como 2k + 1 e usar a unidade sozinha para justificar a paridade de uma soma, e provar pela contagem que uma área com número ímpar de casas não pode ser coberta por peças de duas casas, reconhecendo que um total par não garante a cobertura.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-23-ideia-2",
+    "video-23-ideia-3",
+    "video-23-ideia-4",
+    "video-23-ideia-5"
+  ]
+}

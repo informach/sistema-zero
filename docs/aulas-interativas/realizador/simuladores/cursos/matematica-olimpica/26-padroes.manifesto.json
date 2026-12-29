@@ -1,0 +1,395 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-26-padroes",
+  "title": "Do desenho à generalização",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: A cor da pastilha\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-ideia-1",
+      "plannedVideo": "Título: A pasta que fecha o bloco\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nImagine filas com três, cinco e sete lugares. Escrevo a lista também de trás para frente. Cada par soma dez. Três pares dão trinta, mas contei a sala duas vezes. São quinze lugares."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “A última fila e o total” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: blocos inteiros não mudam a cor; só o resto decide.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual símbolo fica na posição 25? Comece tocando no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 25. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 25,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["O bloco", "Pular blocos", "A sobra", "Mesmo símbolo"],
+                  "tema": "#a51957",
+                  "mesmo": {
+                    "de": 26,
+                    "ate": 30
+                  },
+                  "previsao": {
+                    "pergunta": "De 26 a 30, quantas posições têm o mesmo símbolo do 25?",
+                    "opcoes": ["Nenhuma", "Uma", "Duas"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala repete sempre: manhã, tarde, noite. O dia 1 é de manhã. Em quais dias, de 10 a 15, o turno é de manhã?",
+                    "metodos": [
+                      "Ver quais diferem do dia 1 por múltiplo de 3",
+                      "Os dias que terminam em 1: só o 11",
+                      "Conferir a escala do mês passado"
+                    ],
+                    "pergunta": "O que garante que 10 e 13 são de manhã?",
+                    "razoes": [
+                      "Porque 10 e 13 estão perto um do outro.",
+                      "Testei os dias 1, 4 e 7, e deu certo.",
+                      "O turno repete a cada 3 dias: diferença múltipla de 3, mesmo turno."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "estrela",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 27."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "Com sobra zero, o 25 fecharia um bloco. Confira onde param os blocos inteiros."
+                        }
+                      ],
+                      "outro": "Veja onde param os blocos inteiros e conte as posições entre esse ponto e o 25."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo é o 2º do bloco: seria sobra 2. Confira a sobra do registro.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira a sobra do registro.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 25 e 28 têm estrela: a diferença, 3, é um bloco inteiro.",
+                  "mesmo": {
+                    "pedido": "Isso: sobra 1, o 1º do bloco. Agora generalize: de 26 a 30, onde mais há estrela?",
+                    "porques": [
+                      {
+                        "posicao": 26,
+                        "text": "26 − 25 = 1: anda 1 dentro do bloco. É círculo."
+                      },
+                      {
+                        "posicao": 27,
+                        "text": "27 − 25 = 2: anda 2 dentro do bloco. É quadrado."
+                      },
+                      {
+                        "posicao": 29,
+                        "text": "29 − 25 = 4: um bloco e mais 1. É círculo."
+                      },
+                      {
+                        "posicao": 30,
+                        "text": "30 − 25 = 5, que não é múltiplo de 3. O 30 fecha bloco: quadrado."
+                      }
+                    ]
+                  },
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 10 − 1 = 9 e 13 − 1 = 12. Manhã nos dias 10 e 13.",
+                      "O final do número não decide: 11 − 1 = 10, que não é múltiplo de 3. O 11 é tarde.",
+                      "Faz sentido na vida, mas não responde: o mês passado pode ter começado em outro turno."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "11 e 12 estão ainda mais perto, e são tarde e noite.",
+                      "Testar casos ajuda, mas não prova. O que garante é o bloco de 3 que se repete sempre.",
+                      "Isso! 25 e 28 têm estrela: a diferença, 3, é um bloco inteiro."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Como distinguir uma repetição de um crescimento? Crie uma sequência curta e explique como prever a posição 50.",
+              "percursoRealizador": "3-26"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero não é posição zero: é a última do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 39, com o bloco já marcado. Qual símbolo fica nela?",
+                "hints": [
+                  "Pule blocos até o 39. Se não sobrar posição, olhe qual símbolo fecha cada bloco."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 39,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "O 25 tem estrela. O 39 também tem?",
+                    "opcoes": ["Tem estrela", "Não tem"]
+                  },
+                  "situacao": {
+                    "contexto": "Um aplicativo de treino repete 3 exercícios: flexão, agachamento, prancha. Qual é o 45º exercício do mês?",
+                    "metodos": [
+                      "Fazer o que tiver vontade no dia",
+                      "45 é ímpar: cai no 1º, a flexão",
+                      "Dividir 45 por 3 e olhar o resto"
+                    ],
+                    "pergunta": "Por que o resto 0 leva à prancha?",
+                    "razoes": [
+                      "Resto 0 quer dizer que o 45º fecha um bloco: é o último, a prancha.",
+                      "Porque o resto 0 indica o primeiro do bloco.",
+                      "Porque 45 termina em 5."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela abre cada bloco. Confira se depois dos blocos inteiros sobra alguma posição.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo fica no meio do bloco. Onde termina o último bloco inteiro?",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! 39 = 3 × 13 + 0: o 39 fecha o 13º bloco, e o bloco termina no quadrado.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a sequência marca no 45º.",
+                      "Par ou ímpar não decide: o bloco tem 3. 45 ÷ 3 = 15, sem sobra.",
+                      "É a mesma matemática da aula: 45 = 15 blocos de 3, resto 0. É o 3º: prancha."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Quadrado! 39 = 3 × 13 + 0: o 39 fecha o 13º bloco, e o bloco termina no quadrado.",
+                      "Resto 1 é o primeiro: 1º, 4º, 7º. Os que fecham bloco, como 3º, 6º e 45º, têm resto 0.",
+                      "O final não decide: 35 = 11 blocos de 3 + 2, e o 35º é o agachamento."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A última fila e o total",
+              "rever": "Cada extremo aparece duas vezes na soma duplicada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preveja o total para oito filas, começando em quatro lugares e acrescentando dois por fila. Confira com os pares.",
+                "hints": ["Cada extremo aparece duas vezes na soma duplicada."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-26-3",
+                  "band": "realizador",
+                  "title": "A última fila e o total",
+                  "goal": "Preveja o total para oito filas, começando em quatro lugares e acrescentando dois por fila. Confira com os pares.",
+                  "help": "Cada extremo aparece duas vezes na soma duplicada.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que dividir por dois?",
+                      "choices": [
+                        "Só metade das filas tem lugares",
+                        "As duas listas representam as mesmas filas"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Cada extremo aparece duas vezes na soma duplicada.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Preveja o total para oito filas, começando em quatro lugares e acrescentando dois por fila. Confira com os pares. Salve a revisão.",
+                      "tip": "Cada extremo aparece duas vezes na soma duplicada.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que dividir por dois?",
+                      "tip": "Cada extremo aparece duas vezes na soma duplicada.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "fileiras"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-26-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Cada extremo aparece duas vezes na soma duplicada."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["As duas listas representam as mesmas filas"],
+                      "hint": "Cada extremo aparece duas vezes na soma duplicada."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[4,2,4],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[4,2,8],\"texto\":\"\"}"],
+                    ["campo:fim", "As duas listas representam as mesmas filas"]
+                  ],
+                  "explanation": "As duas listas representam as mesmas filas. Cada extremo aparece duas vezes na soma duplicada."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-26-conferir",
+      "plannedVideo": "Título: Conferir a solução: o rodízio que começa no dia cinco\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A cor da pastilha",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A pasta que fecha o bloco",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: o rodízio que começa no dia cinco",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-26-ideia-2",
+    "video-26-ideia-3",
+    "video-26-ideia-4",
+    "video-26-ideia-5"
+  ]
+}

@@ -73,6 +73,11 @@ export type OndeDaQuestao = readonly [tema: string, onde: string, treino: Treino
  * tema, que não se repete na prova. No Canguru, os pontos são do lugar na prova (as 10 primeiras
  * valem 3), não da questão. Se o Visionário mudar um tema, a prova não sai.
  */
+const retomadas: Record<string, Record<number, number>> = {
+  'olimpica-canguru-s': { 8: 65, 13: 41, 28: 57 },
+  'olimpica-obmep-3-fase-1': { 5: 44 },
+  'olimpica-obmep-3-fase-2': { 3: 57 },
+}
 export function naCascaDoRealizador(
   prova: ProvaDoVisionario,
   arquivo: string,
@@ -88,7 +93,11 @@ export function naCascaDoRealizador(
     questoes: onde.map(([tema, texto, treino], i) => {
       const questao = prova.questoes.find((q) => q.tema === tema)
       if (!questao) throw new Error(`${arquivo}, questão ${i + 1}: o Visionário não tem "${tema}"`)
-      const casca = { aula: aulaDoRealizadorPelaDoVisionario(questao.aula), onde: texto, treino }
+      const casca = {
+        aula: retomadas[arquivo]?.[i + 1] ?? aulaDoRealizadorPelaDoVisionario(questao.aula),
+        onde: texto,
+        treino,
+      }
       if (questao.tipo === 'itens') return { ...questao, ...casca }
       const doLugar = prova.questoes[i]
       const pontos = doLugar && doLugar.tipo !== 'itens' ? doLugar.pontos : undefined

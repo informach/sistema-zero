@@ -1,0 +1,555 @@
+{
+  "aula": 7,
+  "titulo": "Ligar tabelas, expressões e gráficos",
+  "manifesto": "cursos/matematica-olimpica/07-funcoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha compara dois aplicativos de transporte. O app A cobra cinco reais de saída e três por quilômetro; o app B, nove de saída e dois por quilômetro. [confident, clear, unhurried voice] Em linguagem de função: A de x é três x mais cinco, e B de x é dois x mais nove. O x é a distância em quilômetros, e a saída é o preço em reais. [curious] Em que distância os dois cobram o mesmo? [short pause] [engaging, energetic, conversational voice] Na tabela da Debinha, a distância entre os preços começa em quatro e cai um a cada quilômetro: quatro, três, dois, um, zero. [confident, clear, unhurried voice] Por que cai um? A cada quilômetro, A sobe três e B sobe dois: B menos A é quatro menos x. A distância entre as duas saídas cai um tanto fixo a cada passo, a diferença das taxas. [pleased, lively voice] Em geral, a x mais b igual a c x mais d dá x igual a d menos b sobre a menos c, se a é diferente de c. Aqui, quatro quilômetros, e os dois cobram dezessete reais. [thoughtful] No quadro de fronteira, a Debinha põe à prova uma frase comum: quem cobra menos na saída cobra menos em qualquer corrida. [confident, clear, unhurried voice] Com um quilômetro, A dá oito reais e B dá onze: confirma. Com dez, A dá trinta e cinco e B, vinte e nove. [pleased, lively voice] A afirmação cai. Quem sobe mais depressa alcança e passa. Ela só vale antes do empate, para x menor que quatro. [upbeat, encouraging voice] Diga ou escreva a partir de quantos quilômetros o app B fica mais barato, e explique pela distância entre os preços. [short pause]",
+      "cena": {
+        "clipe": "video-7-ideia",
+        "aula": 7,
+        "titulo": "Dois aplicativos, um empate",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "celular",
+          "tabela-dos-apps",
+          "notacao-funcoes",
+          "grafico-das-retas",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha compara dois aplicativos de transporte.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Em linguagem de função: A de x é três x mais cinco, e B de x é dois x mais nove.",
+            "plano": "detalhe",
+            "alvo": "notacao-funcoes"
+          },
+          {
+            "ancora": "Diga ou escreva a partir de quantos quilômetros o app B fica mais barato, e explique pela distância entre os preços.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha compara dois aplicativos de transporte.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela à escrivaninha com o celular e o notebook; na tela, os dois apps: A, “R$ 5 + R$ 3 por km”; B, “R$ 9 + R$ 2 por km”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha compara dois aplicativos de transporte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha compara dois aplicativos de transporte.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Em linguagem de função: A de x é três x mais cinco, e B de x é dois x mais nove.",
+            "alvo": "notacao-funcoes",
+            "mecanismo": "aparecer",
+            "detalhe": "A(x) = 3x + 5 e B(x) = 2x + 9; embaixo do x, “km”; embaixo de A(x) e de B(x), “preço em R$”."
+          },
+          {
+            "ancora": "Em que distância os dois cobram o mesmo?",
+            "alvo": "tabela-dos-apps",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Uma tabela deitada de x = 0 a 6, só com a coluna x = 0 preenchida: 5 e 9."
+          },
+          {
+            "ancora": "Em que distância os dois cobram o mesmo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que distância os dois cobram o mesmo?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na tabela da Debinha, a distância entre os preços começa em quatro e cai um a cada quilômetro: quatro, três, dois, um, zero.",
+            "alvo": "tabela-dos-apps",
+            "mecanismo": "contar",
+            "detalhe": "As colunas x = 1, 2, 3 e 4 entram uma a uma; embaixo de cada uma, a diferença B − A: 4, 3, 2, 1, 0; na coluna x = 4, 17 e 17 acendem."
+          },
+          {
+            "ancora": "Por que cai um?",
+            "alvo": "notacao-funcoes",
+            "mecanismo": "aparecer",
+            "detalhe": "B(x) − A(x) = 4 − x; ao lado, “+3” sobre A e “+2” sobre B, com a seta “−1 por km”."
+          },
+          {
+            "ancora": "Em geral, a x mais b igual a c x mais d dá x igual a d menos b sobre a menos c, se a é diferente de c.",
+            "alvo": "grafico-das-retas",
+            "mecanismo": "aparecer",
+            "detalhe": "ax + b = cx + d ⇒ x = (d − b)/(a − c), com “a ≠ c” embaixo; no gráfico, as duas retas se cruzam em (4, 17)."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha põe à prova uma frase comum: quem cobra menos na saída cobra menos em qualquer corrida.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Quem cobra menos na saída cobra menos sempre.”"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha põe à prova uma frase comum: quem cobra menos na saída cobra menos em qualquer corrida.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Com um quilômetro, A dá oito reais e B dá onze: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos: “1 km: A = 8, B = 11” com um visto verde; “10 km: A = 35, B = 29” com um x vermelho."
+          },
+          {
+            "ancora": "A afirmação cai.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “até o empate: x < 4”."
+          },
+          {
+            "ancora": "Diga ou escreva a partir de quantos quilômetros o app B fica mais barato, e explique pela distância entre os preços.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de fronteira e ao gráfico, parados."
+          },
+          {
+            "ancora": "Diga ou escreva a partir de quantos quilômetros o app B fica mais barato, e explique pela distância entre os preços.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a partir de quantos quilômetros o app B fica mais barato, e explique pela distância entre os preços.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação derrubada e a condição “até o empate”, ao lado do gráfico das duas retas, enquanto quem assiste explica falando ou por escrito"
+      },
+      "bloco": "video-7-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia. O canal de um colega tem cento e cinquenta e ganha dois por dia. [engaging, energetic, conversational voice] A Debinha fez a tabela da semana, do dia zero ao dia sete. No dia sete, o Dedé tem cento e cinquenta e cinco inscritos, e o colega, cento e sessenta e quatro. [curious] Não empatou até o dia sete, então nunca vai empatar? [engaging, energetic, conversational voice] Boa pergunta, Zappy. O Dedé resolveu com a equação: cento e vinte mais cinco x igual a cento e cinquenta mais dois x. Tirou dois x e cento e vinte dos dois lados: três x igual a trinta, x igual a dez. [curious] Quem tem razão sobre o empate? [short pause] [pleased, lively voice] A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove. O empate existe, no dia dez, fora da semana. A tabela só mostra o empate que cai dentro dela. A tabela da Debinha mostra os valores e a tendência, dia a dia. A equação do Dedé acha o x em qualquer lugar, mas pede taxas diferentes e um x que faça sentido: dia inteiro e não negativo.\n\n[engaging, energetic, conversational voice] Num plano com taxa de adesão, o preço inicial e o acréscimo por uso cumprem papéis diferentes. Vou comparar dois valores vizinhos de xis e olhar só o que mudou.\n\n[upbeat, encouraging voice] Agora é a sua vez, com duas regras. O plano tem três passos: avançar x, achar o empate e conferir pela regra. [engaging, energetic, conversational voice] Em x igual a zero, f dá um e g dá sete. A regra f é dois x mais um, e a g é x mais sete. [curious] Antes de avançar, aposte: quando as saídas empatarem, elas vão passar de dez? [short pause] [upbeat, encouraging voice] Avance o valor de xis e compare as saídas.",
+      "cena": {
+        "clipe": "video-7-ideia-1",
+        "aula": 7,
+        "titulo": "Onde a tabela termina",
+        "duracaoEstimadaS": 128,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "painel-do-canal",
+          "tabela-da-semana",
+          "equacao-do-dede",
+          "cartao-do-plano",
+          "tabela-do-jogo",
+          "computador-vi-2-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha fez a tabela da semana, do dia zero ao dia sete.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Não empatou até o dia sete, então nunca vai empatar?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "plano": "comparacao",
+            "alvo": "equacao-do-dede"
+          },
+          {
+            "alvo": "computador-vi-2-7-3",
+            "ancora": "Num plano com taxa de adesão, o preço inicial e o acréscimo por uso cumprem papéis diferentes",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez, com duas regras.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Em x igual a zero, f dá um e g dá sete.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé com o notebook aberto no painel do canal; Debinha ao lado. No painel: “Dedé: 120 + 5 por dia” e “Colega: 150 + 2 por dia”. Helena à esquerda."
+          },
+          {
+            "ancora": "O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O canal do Dedé tem cento e vinte inscritos e ganha cinco por dia.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha fez a tabela da semana, do dia zero ao dia sete.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda: a tabela deitada de x = 0 a 7, com as duas linhas; na coluna 7, 155 e 164."
+          },
+          {
+            "ancora": "Não empatou até o dia sete, então nunca vai empatar?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Não empatou até o dia sete, então nunca vai empatar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não empatou até o dia sete, então nunca vai empatar?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não empatou até o dia sete, então nunca vai empatar?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "equacao-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 120 + 5x = 150 + 2x; 3x = 30; x = 10."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Quem tem razão sobre o empate?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas, lado a lado."
+          },
+          {
+            "ancora": "Quem tem razão sobre o empate?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quem tem razão sobre o empate?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quem tem razão sobre o empate?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "trajeto",
+            "detalhe": "Embaixo da tabela, a distância 30, 27, …, 9 e uma seta para a direita até “dia 10”; a tabela ganha uma moldura com o rótulo “a janela da tabela”."
+          },
+          {
+            "ancora": "A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A distância começa em trinta e cai três por dia: no dia sete ainda faltam nove.",
+            "alvo": "zappy",
+            "pose": "alivio"
+          },
+          {
+            "ancora": "A tabela da Debinha mostra os valores e a tendência, dia a dia.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, “Valores e tendência”; embaixo da equação, “Qualquer x, se a ≠ c”; um cartão “x inteiro e ≥ 0”."
+          },
+          {
+            "alvo": "computador-vi-2-7-3",
+            "ancora": "Num plano com taxa de adesão, o preço inicial e o acréscimo por uso cumprem papéis diferentes",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez, com duas regras.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 7; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Avançar x”, “Achar o empate”, “Pela regra”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com duas regras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Em x igual a zero, f dá um e g dá sete.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela deitada só com a coluna x = 0 (f dá 1, g dá 7) e o gráfico vazio, com f(x) = 2x + 1 e g(x) = x + 7 no alto."
+          },
+          {
+            "ancora": "Em x igual a zero, f dá um e g dá sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de avançar, aposte: quando as saídas empatarem, elas vão passar de dez?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma coluna nova."
+          },
+          {
+            "ancora": "Antes de avançar, aposte: quando as saídas empatarem, elas vão passar de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela do jogo só com a coluna x = 0 e o gráfico vazio, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-7-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha e o Dedé juntam dinheiro para a viagem de formatura. O Dedé começou com dois reais e guarda três por semana; a Debinha começou com doze e guarda um por semana. [confident, clear, unhurried voice] Comecei bem na frente do Dedé: aposto que fico na frente sempre. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: as duas poupanças são funções afins de x, o número de semanas. Linha dois: na semana zero e na semana três, ela tem mais que o Dedé. Linha três: a diferença entre as duas é afim, então não troca de sinal entre zero e três. Linha quatro: logo, ela tem mais que ele em qualquer semana. [curious] Que semana derruba a linha quatro? [short pause] [reassuring, encouraging voice] A semana seis, por exemplo: o Dedé tem vinte reais, e a Debinha, dezoito. A linha três está certa, mas fala só do intervalo de zero a três. [thoughtful] A linha quatro levou a conclusão para fora dos pontos testados. A diferença B menos D é dez menos dois x: fica positiva só enquanto x é menor que cinco. [pleased, lively voice] A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco. A conclusão vale no intervalo que a prova cobre. [upbeat, encouraging voice] Complete a prova falando ou por escrito: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso? [short pause]",
+      "cena": {
+        "clipe": "video-7-conferir",
+        "aula": 7,
+        "titulo": "Prova ou contraexemplo: a poupança que sempre ganha",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "planilha-da-poupanca",
+          "prova-em-linhas",
+          "reta-numerica"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu a prova em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso?",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Debinha de uniforme com a planilha no notebook: D(x) = 3x + 2 e B(x) = x + 12; Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha e o Dedé juntam dinheiro para a viagem de formatura.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Comecei bem na frente do Dedé: aposto que fico na frente sempre.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu a prova em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. D(x) = 3x + 2 e B(x) = x + 12 são afins. 2. B(0) > D(0) e B(3) > D(3). 3. B − D é afim: não troca de sinal entre 0 e 3. 4. Logo, B(x) > D(x) para todo x."
+          },
+          {
+            "ancora": "Que semana derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Que semana derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que semana derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que semana derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A semana seis, por exemplo: o Dedé tem vinte reais, e a Debinha, dezoito.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: D(6) = 20 e B(6) = 18; a linha 3 ganha contorno, com o intervalo de 0 a 3 marcado numa reta numérica."
+          },
+          {
+            "ancora": "A linha quatro levou a conclusão para fora dos pontos testados.",
+            "alvo": "reta-numerica",
+            "mecanismo": "contorno",
+            "detalhe": "B(x) − D(x) = 10 − 2x; na reta numérica, o trecho x < 5 aceso e “x = 5: empate”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca a linha 4 e escreve “4. Logo, B(x) > D(x) para 0 ≤ x < 5.”; Dedé confere na planilha."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: ela tem mais que ele enquanto x é menor que cinco.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: a partir de que semana o Dedé passa a ter mais, e como a fórmula da diferença mostra isso?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova da Debinha com a linha quatro reescrita e o intervalo marcado na reta numérica, enquanto quem assiste completa a prova falando ou por escrito"
+      },
+      "bloco": "video-7-conferir"
+    }
+  ]
+}

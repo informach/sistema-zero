@@ -2,7 +2,9 @@
 
 [Fonte curricular](../../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, páginas 62 a 70.
 
-Realizador é uma faixa da plataforma. Adotamos as habilidades do Ensino Médio da BNCC Computação como referência de aprofundamento para adultos e EJA, respeitando o percurso de cada pessoa. Use as observações para distinguir o que o estudante fez sozinho, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Em dupla, alternem quem monta, quem prevê e quem testa.
+Realizador é uma faixa da plataforma. Adotamos as habilidades do Ensino Médio da BNCC Computação como referência de aprofundamento para adultos e EJA, respeitando o percurso de cada pessoa. Use as observações para distinguir o que o estudante fez sozinho, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Na atividade individual, o aluno prevê, monta e testa dentro da plataforma.
+
+**Evidências da versão integrada.** Na aula 8, comparar previsões com o teste fixo. Na 9, conferir a geração de texto e o relato humano na mesma fonte (EM13CO10). Na 10, distinguir o gerador dos comandos gerados. Na 12, resolver o conflito entre escala e reserva com uma revisora simulada (EM13CO17 e EM13CO18). A simulação ensaia a decisão individual, sem comprovar colaboração em equipe real. Nas aulas 14 e 15, conservar crédito e acessibilidade e defender a revisão da fila com dados em duas versões (EM13CO19 a EM13CO22). Conferir os [roteiros integrados](../../simuladores/leitura/computacao.md).
 
 ## EM13CO01 · Aula 3 · O saldo de vagas
 

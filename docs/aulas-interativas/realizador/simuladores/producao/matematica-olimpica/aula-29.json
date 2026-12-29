@@ -1,0 +1,539 @@
+{
+  "aula": 29,
+  "titulo": "Construções, vistas, planificações e volume",
+  "manifesto": "cursos/matematica-olimpica/29-espaco.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura. [confident, clear, unhurried voice] Se faz tempo que você não calcula volume: volume conta os cubinhos que cabem. A caixa tem base de quatro por seis, vinte e quatro por camada, e três camadas: setenta e dois. [curious] A pirâmide de mesma base e mesma altura enche quanto da caixa? [engaging, energetic, conversational voice] O André enche a pirâmide de areia e despeja na caixa: três vezes, e a caixa fica cheia. [confident, clear, unhurried voice] Na notação: o volume do prisma é a área da base vezes a altura, e o da pirâmide é um terço disso. A altura é a distância da ponta até a base, na vertical. [thoughtful] Por que vale: três pirâmides enchem o prisma, então o volume da pirâmide é um terço do prisma de mesma base e mesma altura. Mudou a base ou a altura, muda a conta. No quadro, uma decisão da Débora: um saco de terra enche exatamente uma caixa, e ela quer encher vasos em pirâmide de mesma boca e mesma altura. [engaging, energetic, conversational voice] Três caminhos: um terço da caixa por vaso; metade da caixa, porque a pirâmide é pontuda; ou ver o preço do saco. [curious] Quantos vasos o saco enche, e por quê? [short pause] [pleased, lively voice] Três vasos: cada um é um terço da caixa de mesma base e altura. A metade é palpite pelo formato; o preço responde a outra pergunta. [upbeat, encouraging voice] Identifique o volume de uma pirâmide de base vinte e quatro e altura seis. [short pause] Compare a base e as camadas.",
+      "cena": {
+        "clipe": "video-29-ideia",
+        "aula": 29,
+        "titulo": "A pirâmide cabe três vezes",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "moldes-de-acrilico",
+          "caixa-e-piramide",
+          "notacao-volume-piramide",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula volume: volume conta os cubinhos que cabem.",
+            "plano": "detalhe",
+            "alvo": "caixa-e-piramide"
+          },
+          {
+            "ancora": "Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com os dois moldes transparentes lado a lado, a caixa e a pirâmide, e um saco de areia. Helena à esquerda."
+          },
+          {
+            "ancora": "Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula volume: volume conta os cubinhos que cabem.",
+            "alvo": "caixa-e-piramide",
+            "mecanismo": "contar",
+            "detalhe": "A caixa se enche de cubinhos, camada por camada: 4 · 6 = 24 por camada, 3 camadas, 72."
+          },
+          {
+            "ancora": "A pirâmide de mesma base e mesma altura enche quanto da caixa?",
+            "alvo": "caixa-e-piramide",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os dois moldes parados; a pirâmide vazia ao lado da caixa vazia."
+          },
+          {
+            "ancora": "A pirâmide de mesma base e mesma altura enche quanto da caixa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A pirâmide de mesma base e mesma altura enche quanto da caixa?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O André enche a pirâmide de areia e despeja na caixa: três vezes, e a caixa fica cheia.",
+            "alvo": "caixa-e-piramide",
+            "mecanismo": "mover",
+            "detalhe": "A areia da pirâmide cai na caixa três vezes; cada despejo enche um terço, marcado na parede da caixa."
+          },
+          {
+            "ancora": "O André enche a pirâmide de areia e despeja na caixa: três vezes, e a caixa fica cheia.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O André enche a pirâmide de areia e despeja na caixa: três vezes, e a caixa fica cheia.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na notação: o volume do prisma é a área da base vezes a altura, e o da pirâmide é um terço disso.",
+            "alvo": "notacao-volume-piramide",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: V prisma = Ab · h e V pirâmide = ⅓ · Ab · h; sob Ab, “área da base”; sob h, “altura, na vertical”."
+          },
+          {
+            "ancora": "Por que vale: três pirâmides enchem o prisma, então o volume da pirâmide é um terço do prisma de mesma base e mesma altura.",
+            "alvo": "notacao-volume-piramide",
+            "mecanismo": "contorno",
+            "detalhe": "Os três terços da caixa ganham contorno; a condição: “mesma base e mesma altura”."
+          },
+          {
+            "ancora": "No quadro, uma decisão da Débora: um saco de terra enche exatamente uma caixa, e ela quer encher vasos em pirâmide de mesma boca e mesma altura.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “Um saco enche uma caixa de mesma base e altura. Quantos vasos em pirâmide?”"
+          },
+          {
+            "ancora": "No quadro, uma decisão da Débora: um saco de terra enche exatamente uma caixa, e ela quer encher vasos em pirâmide de mesma boca e mesma altura.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, uma decisão da Débora: um saco de terra enche exatamente uma caixa, e ela quer encher vasos em pirâmide de mesma boca e mesma altura.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: um terço da caixa por vaso; metade da caixa, porque a pirâmide é pontuda; ou ver o preço do saco.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Um terço por vaso”, “Metade, é pontuda”, “Preço do saco”."
+          },
+          {
+            "ancora": "Quantos vasos o saco enche, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Quantos vasos o saco enche, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos vasos o saco enche, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Três vasos: cada um é um terço da caixa de mesma base e altura.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “cada vaso é um terço da caixa: 3 vasos”; o cartão “Metade” ganha “palpite pelo formato”."
+          },
+          {
+            "ancora": "Três vasos: cada um é um terço da caixa de mesma base e altura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Três vasos: cada um é um terço da caixa de mesma base e altura.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com os vasos em pirâmide, os três caminhos e a razão “cada vaso é um terço da caixa”, parado, com os moldes ao lado, enquanto quem assiste calcula o volume de uma pirâmide de base vinte e quatro e altura seis"
+      },
+      "bloco": "video-29-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros. Uma tem base de três por seis, dezoito decímetros quadrados; a outra tem o dobro de base. [engaging, energetic, conversational voice] A Débora monta as camadas da caixa e tira um terço: dezoito vezes quatro, setenta e dois, e um terço dá vinte e quatro. Depois refaz tudo para a outra: trinta e seis vezes quatro, cento e quarenta e quatro, e um terço dá quarenta e oito. O André não refaz: com a mesma altura, o volume acompanha a área da base. Base dobrada, volume dobrado: o dobro de vinte e quatro. [curious] E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária? O volume dobra? [short pause] [reassuring, encouraging voice] Não dobra. Dobrar o lado de um quadrado deixa a área quatro vezes maior, e o volume também. A proporção do André vale para a área da base, com a mesma altura. [pleased, lively voice] Montar e dividir funciona sempre e mostra cada camada. A proporção prevê sem refazer, se a altura não muda e se o que dobra é a área. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: o prisma, encher com a pirâmide e o volume. [engaging, energetic, conversational voice] O prisma tem base vinte e um e altura dois. [curious] Antes de montar, aposte: com base vinte e um e altura dois, o volume da pirâmide passa de dez? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-29-ideia-1",
+        "aula": 29,
+        "titulo": "Montar e dividir ou pensar na base",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "luminarias-em-piramide",
+          "camadas-de-cubinhos",
+          "conta-da-proporcao",
+          "cartao-do-plano",
+          "prisma-e-piramide"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora monta as camadas da caixa e tira um terço: dezoito vezes quatro, setenta e dois, e um terço dá vinte e quatro.",
+            "plano": "comparacao",
+            "alvo": "camadas-de-cubinhos"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O prisma tem base vinte e um e altura dois.",
+            "plano": "conjunto",
+            "alvo": "prisma-e-piramide"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela à mesa com as duas luminárias de vidro em pirâmide, as medidas anotadas; André sentado ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora monta as camadas da caixa e tira um terço: dezoito vezes quatro, setenta e dois, e um terço dá vinte e quatro.",
+            "alvo": "camadas-de-cubinhos",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas da Débora em duas linhas: 18 · 4 = 72 → ⅓ = 24; 36 · 4 = 144 → ⅓ = 48."
+          },
+          {
+            "ancora": "O André não refaz: com a mesma altura, o volume acompanha a área da base.",
+            "alvo": "conta-da-proporcao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: “mesma h: V acompanha Ab”; uma seta “× 2” da base e outra “× 2” do volume."
+          },
+          {
+            "ancora": "E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, uma base quadrada e outra com o lado dobrado, lado a lado."
+          },
+          {
+            "ancora": "E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária? O volume dobra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não dobra.",
+            "alvo": "conta-da-proporcao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A base de lado dobrado se divide em quatro quadrados iguais à primeira; na direita, a etiqueta “× 4 na área, × 4 no volume”."
+          },
+          {
+            "ancora": "Montar e dividir funciona sempre e mostra cada camada.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Prevê sem refazer, com a mesma altura”."
+          },
+          {
+            "ancora": "Montar e dividir funciona sempre e mostra cada camada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Montar e dividir funciona sempre e mostra cada camada.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Montar e dividir funciona sempre e mostra cada camada.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O prisma tem base vinte e um e altura dois.",
+            "alvo": "prisma-e-piramide",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o prisma vazio de base 7 × 3 e altura 2, a pirâmide de areia ao lado e o botão “+1 camada”."
+          },
+          {
+            "ancora": "O prisma tem base vinte e um e altura dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: com base vinte e um e altura dois, o volume da pirâmide passa de dez?",
+            "alvo": "prisma-e-piramide",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma camada é posta."
+          },
+          {
+            "ancora": "Antes de montar, aposte: com base vinte e um e altura dois, o volume da pirâmide passa de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o prisma vazio de base 21 e a pirâmide de areia ao lado, com o botão de camadas e o cartão do plano: a aposta fica com quem assiste"
+      },
+      "bloco": "video-29-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado. Ela quer saber quanto de base glicerinada vai em cada um. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: a base tem seis por seis, trinta e seis centímetros quadrados. Dois: com a régua na face, da beirada até a ponta, cinco centímetros. Três: trinta e seis vezes cinco, dividido por três, sessenta centímetros cúbicos. Quatro: cada sabonete gasta sessenta centímetros cúbicos. [curious] Procure a medida que entrou errada na conta. [short pause] [reassuring, encouraging voice] A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical. A medida da face é maior que a altura. [confident, clear, unhurried voice] No corte da pirâmide aparece um triângulo retângulo: metade do lado, três; a face, cinco; e a altura, quatro, porque três ao quadrado mais quatro ao quadrado dá cinco ao quadrado. Com a altura certa, trinta e seis vezes quatro, dividido por três, dá quarenta e oito. [pleased, lively voice] A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros. [upbeat, encouraging voice] Identifique qual medida da pirâmide entra como altura na conta do volume. [short pause] Confira o argumento, linha por linha.",
+      "cena": {
+        "clipe": "video-29-conferir",
+        "aula": 29,
+        "titulo": "Conferir a solução: a altura do sabonete",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "forma-de-sabonete",
+          "regua",
+          "solucao-em-linhas",
+          "corte-da-piramide"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela à mesa com a forma de sabonete em pirâmide, uma régua e a panela da base glicerinada; André ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Base: 6 · 6 = 36 cm².” 2. “Régua na face até a ponta: 5 cm.” 3. “36 · 5 ÷ 3 = 60 cm³.” 4. “60 cm³ por sabonete.”"
+          },
+          {
+            "ancora": "Procure a medida que entrou errada na conta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas e a forma com a régua encostada na face."
+          },
+          {
+            "ancora": "Procure a medida que entrou errada na conta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a medida que entrou errada na conta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Procure a medida que entrou errada na conta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno; na forma, a régua inclinada na face fica laranja e uma linha vertical da ponta ao centro da base aparece tracejada."
+          },
+          {
+            "ancora": "A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No corte da pirâmide aparece um triângulo retângulo: metade do lado, três; a face, cinco; e a altura, quatro, porque três ao quadrado mais quatro ao quadrado dá cinco ao quadrado.",
+            "alvo": "corte-da-piramide",
+            "mecanismo": "aparecer",
+            "detalhe": "O corte da pirâmide mostra o triângulo retângulo: 3, 4 e 5, com 3² + 4² = 5²; embaixo, 36 · 4 ÷ 3 = 48 cm³."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 2 e escreve “Altura: da ponta ao centro da base, na vertical: 4 cm.”; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha dois reescrita e o corte da pirâmide com o triângulo 3, 4, 5 ao lado, parada, enquanto quem assiste diz qual medida entra como altura"
+      },
+      "bloco": "video-29-conferir"
+    }
+  ]
+}

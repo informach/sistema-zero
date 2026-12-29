@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-caminhos.roteiro.md). As 
 
 ## Clipe video-10-ideia · Rotas de bicicleta até o cursinho
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “No quadro de decisão, a Débora vai a pé ao banco, quatro quadras para leste e duas para norte, e uma esquina está em obra.” | detalhe | Quadro de decisão. Situação: “4 leste, 2 norte, uma esquina em obra”. Caminhos: “Mapa de somas, 0 na obra”, “Escolher 2 entre 6”, “Medir no celular”. | Helena `apresentar` (atencao); André `repouso` | mapa | pôr a decisão à prova |
 | 7 | “Qual caminho conta as rotas que a Débora pode fazer?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “O mapa de somas com zero na obra: nenhuma rota passa pela esquina fechada.” | detalhe | Em Razão: “a obra vale 0: as rotas por ela não contam”; “Escolher 2 entre 6” com a etiqueta “conta a obra”; “Medir” com “outra pergunta”. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Some as duas entradas e diga em voz alta quantas rotas chegam ao cursinho do André.” | conjunto | Volta ao mapa de somas com as duas primeiras linhas preenchidas e a esquina de chegada vazia, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Some as duas entradas e identifique quantas rotas chegam ao cursinho do André.” | conjunto | Volta ao mapa de somas com as duas primeiras linhas preenchidas e a esquina de chegada vazia, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o mapa de somas com as duas primeiras linhas preenchidas e a esquina de chegada vazia, a regra das entradas e o quadro de decisão com a razão, parados, enquanto quem assiste soma a chegada.
 
@@ -45,7 +45,7 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-10-conferir · Conferir a solução: a rota com menos curvas
 
-Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 5 | “A linha três.” | detalhe | As duas rotas ganham os trechos numerados de 1 a 7; ao lado, “A: 7 quadras” e “B: 7 quadras”; a linha 3 ganha contorno. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “Numa malha, andando só para leste e para norte, todas as rotas curtas têm o mesmo comprimento.” | detalhe | Embaixo, a etiqueta “só leste e norte: mesma distância”; ao lado, um semáforo pequeno com “tempo é outra medida”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “A Débora reescreveu as linhas três e quatro: só para leste e para norte, as duas rotas têm sete quadras; a curva não muda a distância.” | conjunto | Débora risca as linhas 3 e 4 e escreve “Só leste e norte: as duas têm 7 quadras.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mapa | reescrever a linha |
-| 8 | “Diga em voz alta em que caso uma rota com menos curvas fica de fato mais curta.” | medio | A solução reescrita parada, com as duas rotas embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique em que caso uma rota com menos curvas fica de fato mais curta.” | medio | A solução reescrita parada, com as duas rotas embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Menos curvas, menos caminho: vou sempre pela rota de uma curva só.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

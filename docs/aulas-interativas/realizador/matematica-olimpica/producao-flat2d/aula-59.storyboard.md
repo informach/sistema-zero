@@ -1,4 +1,4 @@
-# Aula 59 · Sinais, frações e operações com significado
+# Aula 59 · Dois números pela soma e pela diferença
 
 Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo ao meio e devolvendo o pedaço ao maior, escrever x + y = S e x − y = D, justificar por que o maior é metade da soma mais metade da diferença e dizer quando o menor sairia negativo. · Faça você: Juntos são 35; o maior tem o pedaço 19 a mais. Tire o pedaço: arraste, toque nele ou no botão. Previsão antes de começar: Soma 35 e diferença 19. O menor passa de 10? Depois do acerto, a situação nova. Depois, outro caso: Agora somam 38 e a diferença é 14. Tire o pedaço e descubra o maior. · Plano do jogo: Tirar a diferença · Repartir · Achar o maior · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/59-inteiros-racionais.roteir
 
 ## Clipe video-59-ideia · A tábua cortada em duas
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “No quadro de decisão, as contas da Débora: em dois meses, seiscentos e quarenta reais de mercado, e março com cento e vinte a mais que abril.” | detalhe | Quadro de decisão. Situação: “Março + abril = R$ 640; março tem R$ 120 a mais”. Caminhos: “Tirar, repartir, devolver”, “Metade para cada mês”, “Média do ano passado”. | Helena `apresentar` (atencao); André `repouso` | barras | pôr a decisão à prova |
 | 8 | “Qual caminho usa as duas informações?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “Tirar, repartir e devolver: março fica com trezentos e oitenta, e abril com duzentos e sessenta; a diferença é cento e vinte.” | detalhe | Em Razão: 380 + 260 = 640 e 380 − 260 = 120, com dois vistos; “metade para cada mês” riscado. | só a voz da Helena | caminhos | justificar a decisão |
-| 10 | “Explique em voz alta por que o André tira o pedaço antes de dividir.” | conjunto | Volta à bancada com as barras, as igualdades e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que o André tira o pedaço antes de dividir.” | conjunto | Volta à bancada com as barras, as igualdades e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** as duas barras com o pedaço fora, as duas igualdades com a soma delas e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que o pedaço sai antes de dividir.
 
@@ -27,7 +27,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-59-aplicar · Testar pares ou usar a fórmula
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

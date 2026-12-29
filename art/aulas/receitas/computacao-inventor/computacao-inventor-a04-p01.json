@@ -1,0 +1,286 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-04-1-00",
+      "id": "aurora-04-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Para a equipe dele, de 4 pessoas, deu certo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-01",
+      "id": "aurora-04-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para a equipe dele, de 4 pessoas, deu certo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma ficou olhando os outros comerem.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-02",
+      "id": "aurora-04-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma ficou olhando os outros comerem.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "separar o que muda do que fica igual.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-03",
+      "id": "aurora-04-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma ficou olhando os outros comerem.",
+        "offset": 0.63,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "separar o que muda do que fica igual.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-04",
+      "id": "aurora-04-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "separar o que muda do que fica igual.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-05",
+      "id": "aurora-04-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "esse valor se chama parâmetro,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-06",
+      "id": "aurora-04-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "São 15, cinco vezes três.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-07",
+      "id": "aurora-04-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "São 15, cinco vezes três.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-08",
+      "id": "aurora-04-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com duas pessoas, seriam seis pães.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-1-09",
+      "id": "aurora-04-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com duas pessoas, seriam seis pães.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-04-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "São 15, cinco vezes três.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com duas pessoas, seriam seis pães.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Pão de queijo para a equipe",
+      "ilustracao": "aurora-04-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-08-2-00",
+      "id": "aurora-08-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "o dois, outra cópia do dois e o três.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-2-01",
+      "id": "aurora-08-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o dois, outra cópia do dois e o três.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O um, que nunca chegou.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-2-02",
+      "id": "aurora-08-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chama protocolo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que número o Dedé precisa pedir de novo? Mostre com os dedos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-2-03",
+      "id": "aurora-08-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O um, que nunca chegou.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-2-04",
+      "id": "aurora-08-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma mensagem pode chegar em pedaços",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-2-05",
+      "id": "aurora-08-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma mensagem pode chegar em pedaços",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-08-2-06",
+      "id": "aurora-08-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-08-2-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O um, que nunca chegou.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "e o um ficou pelo caminho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "se chama protocolo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "que número o Dedé precisa pedir de novo? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O cartão repetido",
+      "ilustracao": "aurora-08-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -20,7 +20,7 @@ Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, Débora,
 | 8 | “Três caminhos: somar os dois grupos e tirar quem respondeu; ficar com o menor grupo; ou contar quem não respondeu.” | medio | Na área Caminhos, três cartões: “Somar e tirar os 45”; “Ficar com o menor grupo”; “Contar quem não respondeu”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho acha os que querem os dois, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 10 | “O primeiro: trinta e um mais vinte e quatro dá cinquenta e cinco, dez a mais do que as pessoas, e esses dez foram contados duas vezes.” | medio | Na área Razão: “31 + 24 = 55; 55 − 45 = 10 nos dois”; no segundo cartão, “só se um grupo estiver dentro do outro”; no terceiro, “outra pergunta”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 11 | “Explique em voz alta por que a interseção sai uma vez só.” | conjunto | Volta ao diagrama dos clientes e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 11 | “Explique do seu jeito por que a interseção sai uma vez só.” | conjunto | Volta ao diagrama dos clientes e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Fácil: somo as duas listas e tenho todos os clientes.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

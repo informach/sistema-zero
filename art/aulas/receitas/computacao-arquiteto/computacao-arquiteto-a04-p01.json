@@ -1,0 +1,400 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-04-1-00",
+      "id": "aberta-04-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O atendimento automático do jogo do Dedé",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "primeiro pergunta se o problema é com pagamento.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-01",
+      "id": "aberta-04-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "primeiro pergunta se o problema é com pagamento.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se for pagamento e o jogo também travar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-02",
+      "id": "aberta-04-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "faz outra pergunta: o jogo trava?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se não trava, manda para o fórum.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-03",
+      "id": "aberta-04-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se não trava, manda para o fórum.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a primeira pergunta é a raiz,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-04",
+      "id": "aberta-04-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a primeira pergunta é a raiz,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por isso se chama árvore de decisão.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-05",
+      "id": "aberta-04-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por isso se chama árvore de decisão.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se for pagamento e o jogo também travar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-06",
+      "id": "aberta-04-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Boa, Zappy",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Para onde ele vai?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-07",
+      "id": "aberta-04-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para onde ele vai?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-08",
+      "id": "aberta-04-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para o fórum, depois de duas perguntas.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-09",
+      "id": "aberta-04-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pagamento já leva à equipe.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-10",
+      "id": "aberta-04-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pagamento já leva à equipe.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-1-11",
+      "id": "aberta-04-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-04-1-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "primeiro pergunta se o problema é com pagamento.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se for pagamento e o jogo também travar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "E se for pagamento e o jogo também travar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Boa, Zappy",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-04-1-07",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Para onde ele vai?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para onde ele vai? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E o caso do Zappy: por que ele nunca vê a segunda pergunta? O que isso diz sobre a ordem das perguntas?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Perguntas que abrem ramos",
+      "ilustracao": "aberta-04-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se for pagamento e o jogo também travar?",
+      "tomada": "fala-bda8a3d0f91847b895dc6ba4"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

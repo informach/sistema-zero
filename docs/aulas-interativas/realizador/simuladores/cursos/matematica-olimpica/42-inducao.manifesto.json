@@ -1,0 +1,265 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-42-inducao",
+  "title": "Passar de exemplos para uma prova",
+  "blocks": [
+    {
+      "key": "video-42-ideia",
+      "plannedVideo": "Título: Camadas que fecham quadrados\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-42-ideia-1",
+      "plannedVideo": "Título: Muitos casos ou base e passo\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada camada em L é um ímpar e fecha o quadrado seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o quadrado por camadas. Cada camada é um ímpar: toque nela e no quadrado.",
+                "hints": [
+                  "Comece pela camada menor. Cada camada abraça o quadrado de antes, com o canto."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 1,
+                  "cartoes": [7, 3, 9, 1, 5],
+                  "plano": ["Camada nova em L", "Até o lado 5", "Somar tudo"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Somando os 5 primeiros ímpares, o total passa de 20?",
+                    "opcoes": ["Passa de 20", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Num prédio, quem recebe um aviso sempre repassa ao vizinho do andar de cima. O morador do 1º andar recebeu. O do 12º vai saber?",
+                    "metodos": [
+                      "Base e passo: o 1º recebeu, e cada um repassa",
+                      "Conferir até o 4º andar e concluir",
+                      "Ver se o do 12º está em casa"
+                    ],
+                    "pergunta": "O que garante que o aviso chega ao 12º?",
+                    "razoes": [
+                      "Já chegou a 4 andares sem falhar.",
+                      "Prédios assim têm no máximo 12 andares.",
+                      "Começa no 1º e, de qualquer andar, passa ao de cima: a cadeia não para."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 25,
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 = 5 + 5 só conta dois lados. Conte todos os quadradinhos."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é só a última camada. Some todas, ou conte o quadrado."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "16 é o quadrado 4 × 4: falta a última camada."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 = 5 × 6: confira quantas colunas o quadrado tem."
+                        }
+                      ],
+                      "outro": "Conte os quadradinhos do quadrado pronto, linha por linha."
+                    }
+                  ],
+                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 = 25 = 5².",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: a base (1º andar) e o passo (ao de cima) levam a todos. Chega.",
+                      "Até o 4º são só 4 exemplos. O que garante o 12º é o passo valer em todo andar.",
+                      "Faz sentido no prédio, mas não responde: a pergunta é o que as duas condições garantem."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "4 exemplos não bastam: o que leva ao 12º é repassar de qualquer andar ao de cima.",
+                      "Isso nem está nos dados: com 30 andares, a cadeia também chegaria ao topo.",
+                      "Isso! 1 + 3 + 5 + 7 + 9 = 25 = 5²."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Por que uma borda em L liga dois quadrados consecutivos? Mostre como contar o canto sem repeti-lo.",
+              "percursoRealizador": "3-42"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a base inicia a cadeia e o passo garante que ela continua.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O quadrado antigo tem lado k = 5. Qual camada leva ao lado k + 1?",
+                "hints": ["A camada nova tem dois braços de k e mais o canto. Conte cada parte."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 2,
+                  "k": 5,
+                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 5"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Do 5 × 5 para o 6 × 6, a camada nova tem um número par ou ímpar de quadradinhos?",
+                    "opcoes": ["Par", "Ímpar"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa equipe de 15 pessoas, quem aprende o sistema novo ensina um colega que não sabe. Ninguém aprendeu ainda. Todos vão aprender?",
+                    "metodos": [
+                      "Sim: cada um ensina o próximo",
+                      "Conferir se alguém foi treinado primeiro",
+                      "Esperar o fim do mês"
+                    ],
+                    "pergunta": "Por que a resposta é não?",
+                    "razoes": [
+                      "15 pessoas é gente demais para um treinamento.",
+                      "Se todos vão aprender, então alguém já sabia antes.",
+                      "O passo só leva adiante se a cadeia começar: falta a base, o 1º que aprende."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 36,
+                  "registro": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "25 + 10 esquece o canto da camada nova."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 = 25 + 1 conta só o canto: a camada nova tem também os dois braços."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 = 25 + 5 cobre um braço só: a camada tem dois braços e o canto."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é só a camada nova. Some a parte antiga também."
+                        }
+                      ],
+                      "outro": "Some a parte antiga com a camada nova."
+                    }
+                  ],
+                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 5: 25 + 11 = 36 = 6².",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "O passo existe, mas ninguém aprendeu: sem o 1º caso, a cadeia nem começa.",
+                      "É a mesma ideia da aula: sem a base, o passo não leva a ninguém. Assim, ninguém aprende.",
+                      "Faz sentido no trabalho, mas não responde: a pergunta é o que a regra garante."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "O número não importa: com um 1º treinado, o repasse chegaria aos 15.",
+                      "Isso usa a conclusão como premissa: parte do que se quer provar.",
+                      "k² + 2k + 1 = (k + 1)². Com k = 5: 25 + 11 = 36 = 6²."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-42-conferir",
+      "plannedVideo": "Título: Conferir a solução: a fórmula dos primos\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Camadas que fecham quadrados",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
+      "intent": "explanation",
+      "blockKeys": ["video-42-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-42-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Muitos casos ou base e passo",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
+      "intent": "explanation",
+      "blockKeys": ["video-42-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-42-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a fórmula dos primos",
+      "objective": "Mostrar com camadas em L que a soma dos n primeiros ímpares é n², escrever o passo da indução k² + (2k + 1) = (k + 1)² e explicar por que a base e o passo, juntos, provam para todo n, enquanto exemplos, mesmo muitos, não provam.",
+      "intent": "explanation",
+      "blockKeys": ["video-42-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-42-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-42-ideia-2",
+    "video-42-ideia-3",
+    "video-42-ideia-4",
+    "video-42-ideia-5"
+  ]
+}

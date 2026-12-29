@@ -1,0 +1,337 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-10-2-00",
+      "id": "aberta-10-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha viu um sorteio de fone:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "nome, e-mail e telefone.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-01",
+      "id": "aberta-10-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "nome, e-mail e telefone.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois de muita rolagem,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-02",
+      "id": "aberta-10-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "depois de muita rolagem,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-03",
+      "id": "aberta-10-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "com empresas parceiras para fins de marketing, por prazo indeterminado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por prazo indeterminado",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-10-2-04",
+      "id": "aberta-10-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "por prazo indeterminado",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Três perguntas ajudam a ler um termo:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-05",
+      "id": "aberta-10-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Três perguntas ajudam a ler um termo:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para entregar o prêmio, a loja precisa de um contato?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-06",
+      "id": "aberta-10-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para entregar o prêmio, a loja precisa de um contato?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Precisa.",
+        "offset": 0.24,
+        "vez": 3
+      }
+    },
+    {
+      "arte": "aberta-10-2-07",
+      "id": "aberta-10-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Precisa.",
+        "offset": 0.24,
+        "vez": 3
+      },
+      "ate": {
+        "fala": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-08",
+      "id": "aberta-10-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sem um prazo, você não sabe até quando os dados vão circular.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-09",
+      "id": "aberta-10-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sem um prazo, você não sabe até quando os dados vão circular.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou abrir um gravador fictício com tudo negado",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-10",
+      "id": "aberta-10-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou abrir um gravador fictício com tudo negado",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A gente testa",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-10-2-11",
+      "id": "aberta-10-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A gente testa",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-2-12",
+      "id": "aberta-10-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-10-2-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "depois de muita rolagem,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O que os termos dizem",
+      "ilustracao": "aberta-10-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

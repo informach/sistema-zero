@@ -1,0 +1,546 @@
+{
+  "aula": 8,
+  "titulo": "Ler dados antes de calcular",
+  "manifesto": "cursos/matematica-olimpica/08-tabelas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Débora precisa mandar ao gerente as horas extras de três semanas do escritório. Ela tem um gráfico de barras, sem os números escritos nas barras. [engaging, energetic, conversational voice] Antes de qualquer conta, leia o gráfico: o título, o que cada barra representa, a unidade e a escala. Primeiro leia quanto vale cada linha da escala. [curious] Neste gráfico, quanto vale cada linha da escala? [short pause] [confident, clear, unhurried voice] As marcas vão de dez em dez, com uma linha no meio: cada linha vale cinco horas. Lendo assim, as barras marcam dez, trinta e cinco e vinte horas. Para a semana típica, ponha em ordem: dez, vinte, trinta e cinco. Em ordem, a mediana é a medida do centro: vinte horas. Em símbolos, com x um, x dois e x três em ordem, a mediana é x dois. [thoughtful] Por que serve: a mediana só depende da ordem. Com cem horas na semana mais longa, o centro não muda; a média, que soma tudo, sobe. Com número ímpar de medidas, o centro é uma delas; com par, o meio das duas centrais. [engaging, energetic, conversational voice] No quadro de decisão, aluguéis de quarto perto da faculdade da Débora: setecentos, oitocentos e dois mil reais, uma cobertura. Os caminhos: ordenar e pegar o centro; somar e dividir por três; ou escolher o mais barato. [curious] Qual caminho dá o aluguel típico da região? [short pause] [pleased, lively voice] Ordenar e pegar o centro: oitocentos reais. A média passa de mil, puxada pela cobertura, e não descreve nenhum dos quartos comuns. O mais barato responde outra pergunta: qual alugar. [upbeat, encouraging voice] Identifique a mediana de doze, três e oito minutos. [short pause] A escala vem antes da conta.",
+      "cena": {
+        "clipe": "video-8-ideia",
+        "aula": 8,
+        "titulo": "A escala antes da conta",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "grafico-de-horas",
+          "escala-de-cinco",
+          "notacao-mediana",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora precisa mandar ao gerente as horas extras de três semanas do escritório.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Antes de qualquer conta, leia o gráfico: o título, o que cada barra representa, a unidade e a escala.",
+            "plano": "detalhe",
+            "alvo": "grafico-de-horas"
+          },
+          {
+            "ancora": "Identifique a mediana de doze, três e oito minutos.",
+            "plano": "conjunto",
+            "alvo": "notacao-mediana"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora precisa mandar ao gerente as horas extras de três semanas do escritório.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora diante do monitor com um gráfico de três barras (semanas 1, 2 e 3), sem rótulo nas barras. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora precisa mandar ao gerente as horas extras de três semanas do escritório.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora precisa mandar ao gerente as horas extras de três semanas do escritório.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Antes de qualquer conta, leia o gráfico: o título, o que cada barra representa, a unidade e a escala.",
+            "alvo": "grafico-de-horas",
+            "mecanismo": "aparecer",
+            "detalhe": "O título “Horas extras por semana”, a unidade “horas” e o eixo vertical acendem um de cada vez."
+          },
+          {
+            "ancora": "Antes de qualquer conta, leia o gráfico: o título, o que cada barra representa, a unidade e a escala.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Neste gráfico, quanto vale cada linha da escala?",
+            "alvo": "escala-de-cinco",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O eixo com as marcas 0, 10, 20, 30, 40 e as linhas intermediárias sem número."
+          },
+          {
+            "ancora": "Neste gráfico, quanto vale cada linha da escala?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Neste gráfico, quanto vale cada linha da escala?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As marcas vão de dez em dez, com uma linha no meio: cada linha vale cinco horas.",
+            "alvo": "escala-de-cinco",
+            "mecanismo": "troca-estado",
+            "detalhe": "Cada linha ganha o rótulo “5”; as barras ganham 10, 35 e 20 no topo."
+          },
+          {
+            "ancora": "Para a semana típica, ponha em ordem: dez, vinte, trinta e cinco.",
+            "alvo": "notacao-mediana",
+            "mecanismo": "mover",
+            "detalhe": "As barras se reorganizam da menor para a maior: 10, 20, 35; a do centro ganha contorno. Embaixo: x₁ ≤ x₂ ≤ x₃ → mediana = x₂, com “a do centro” escrito embaixo."
+          },
+          {
+            "ancora": "Por que serve: a mediana só depende da ordem.",
+            "alvo": "notacao-mediana",
+            "mecanismo": "comparar",
+            "detalhe": "A barra maior cresce até 100; a do centro não se mexe; ao lado, a média sobe numa régua."
+          },
+          {
+            "ancora": "No quadro de decisão, aluguéis de quarto perto da faculdade da Débora: setecentos, oitocentos e dois mil reais, uma cobertura.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Aluguéis: R$ 700, R$ 800, R$ 2.000”. Caminhos: “Ordenar e pegar o centro”, “Somar e dividir por 3”, “Escolher o mais barato”."
+          },
+          {
+            "ancora": "No quadro de decisão, aluguéis de quarto perto da faculdade da Débora: setecentos, oitocentos e dois mil reais, uma cobertura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, aluguéis de quarto perto da faculdade da Débora: setecentos, oitocentos e dois mil reais, uma cobertura.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho dá o aluguel típico da região?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho dá o aluguel típico da região?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá o aluguel típico da região?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ordenar e pegar o centro: oitocentos reais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: “o centro não depende do extremo”; a média acima de R$ 1.000 com a etiqueta “puxada pela cobertura”; “mais barato” com “outra pergunta”."
+          },
+          {
+            "ancora": "Identifique a mediana de doze, três e oito minutos.",
+            "alvo": "notacao-mediana",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta ao monitor com o gráfico em ordem, a notação e o quadro, parados."
+          },
+          {
+            "ancora": "Identifique a mediana de doze, três e oito minutos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a mediana de doze, três e oito minutos.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o gráfico das horas em ordem com a do centro marcada, a notação da mediana e o quadro de decisão com a razão, parados, enquanto quem assiste acha a mediana de doze, três e oito minutos"
+      },
+      "bloco": "video-8-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O escritório anotou a espera de três clientes no telefone: oito, catorze e cinquenta minutos. No dia dos cinquenta, o sistema caiu. A Débora e o André querem um número para o relatório. [engaging, energetic, conversational voice] A Débora usa a função média da planilha: soma setenta e dois e divide por três, vinte e quatro minutos. O André põe as esperas em ordem, oito, catorze e cinquenta, e pega a do centro: catorze minutos. [curious] E se, no dia em que o sistema caiu, a espera fosse de cem minutos? O que muda em cada número? [short pause] [pleased, lively voice] A média sobe, porque soma todos os minutos; o centro continua catorze. A média é a certa para o total, por exemplo, quanto tempo de telefone a equipe gastou. A mediana descreve o cliente típico, desde que as medidas estejam em ordem.\n\n[engaging, energetic, conversational voice] Na planilha, vou comparar dois gráficos de colunas com os mesmos tempos de espera. Antes de concluir que o atendimento piorou, confira comigo onde começa o eixo.\n\n[engaging, energetic, conversational voice] O gráfico pode ter o eixo correto e ainda esconder pessoas. Se observo só o começo do dia, quem deixa de aparecer? Vou planejar uma coleta nos dois turnos e registrar o limite da conclusão. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: ler a escala, pôr em ordem e achar o centro. [engaging, energetic, conversational voice] São três barras, A, B e C, num gráfico de escala com linhas de dois em dois. [curious] Antes de ler, aposte: nas barras A, B e C, a mediana é a barra do meio, a B? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-8-ideia-1",
+        "aula": 8,
+        "titulo": "A média da planilha e a medida do centro",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planilha-de-espera",
+          "media-da-planilha",
+          "fila-em-ordem",
+          "cartao-do-plano",
+          "grafico-do-jogo",
+          "computador-rl-2-8-3",
+          "computador-rl-2-8-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O escritório anotou a espera de três clientes no telefone: oito, catorze e cinquenta minutos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora usa a função média da planilha: soma setenta e dois e divide por três, vinte e quatro minutos.",
+            "plano": "comparacao",
+            "alvo": "media-da-planilha"
+          },
+          {
+            "alvo": "computador-rl-2-8-3",
+            "ancora": "Na planilha, vou comparar dois gráficos de colunas com os mesmos tempos de espera",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-2-8-4",
+            "ancora": "O gráfico pode ter o eixo correto e ainda esconder pessoas",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São três barras, A, B e C, num gráfico de escala com linhas de dois em dois.",
+            "plano": "conjunto",
+            "alvo": "grafico-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O escritório anotou a espera de três clientes no telefone: oito, catorze e cinquenta minutos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora sentada com a planilha: 8, 14 e 50 minutos; André ao lado, com o caderno do cursinho. Helena à esquerda."
+          },
+          {
+            "ancora": "O escritório anotou a espera de três clientes no telefone: oito, catorze e cinquenta minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O escritório anotou a espera de três clientes no telefone: oito, catorze e cinquenta minutos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O escritório anotou a espera de três clientes no telefone: oito, catorze e cinquenta minutos.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora usa a função média da planilha: soma setenta e dois e divide por três, vinte e quatro minutos.",
+            "alvo": "media-da-planilha",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a célula com a função média; 8 + 14 + 50 = 72 e 72 ÷ 3 = 24."
+          },
+          {
+            "ancora": "O André põe as esperas em ordem, oito, catorze e cinquenta, e pega a do centro: catorze minutos.",
+            "alvo": "fila-em-ordem",
+            "mecanismo": "mover",
+            "detalhe": "Metade direita, os mesmos dados: a fila 8, 14, 50 da menor para a maior; o 14 ganha contorno."
+          },
+          {
+            "ancora": "E se, no dia em que o sistema caiu, a espera fosse de cem minutos?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 50 troca por 100, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se, no dia em que o sistema caiu, a espera fosse de cem minutos? O que muda em cada número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se, no dia em que o sistema caiu, a espera fosse de cem minutos?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se, no dia em que o sistema caiu, a espera fosse de cem minutos?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A média sobe, porque soma todos os minutos; o centro continua catorze.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Usa todos os valores: bom para o total”; embaixo da direita, “Não se move com o extremo: o típico”."
+          },
+          {
+            "ancora": "A média sobe, porque soma todos os minutos; o centro continua catorze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A média sobe, porque soma todos os minutos; o centro continua catorze.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A média sobe, porque soma todos os minutos; o centro continua catorze.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-8-3",
+            "ancora": "Na planilha, vou comparar dois gráficos de colunas com os mesmos tempos de espera",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-2-8-4",
+            "ancora": "O gráfico pode ter o eixo correto e ainda esconder pessoas",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Relatório dos turnos. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a escala”, “Pôr em ordem”, “Achar o centro”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São três barras, A, B e C, num gráfico de escala com linhas de dois em dois.",
+            "alvo": "grafico-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as barras A, B e C fora de ordem; a barra A com “?” no lugar do rótulo."
+          },
+          {
+            "ancora": "São três barras, A, B e C, num gráfico de escala com linhas de dois em dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de ler, aposte: nas barras A, B e C, a mediana é a barra do meio, a B?",
+            "alvo": "grafico-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma barra entra na fila."
+          },
+          {
+            "ancora": "Antes de ler, aposte: nas barras A, B e C, a mediana é a barra do meio, a B?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o gráfico do jogo com as barras A, B e C fora de ordem e a barra A sem rótulo, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-8-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: o gráfico mostra as vendas de janeiro e de março. Dois: a barra de março tem o dobro da altura da de janeiro. Três: então as vendas de março são o dobro. Quatro: o relatório diz que as vendas dobraram. [curious] Olhe o eixo do gráfico e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três. O eixo começa em quatrocentos, e não no zero. Janeiro marca quinhentos e março, seiscentos: a barra de janeiro tem cem acima do começo do eixo, e a de março, duzentos. A altura dobrou; as vendas cresceram cem, um quinto. A linha três usou, sem dizer, que a escala começa no zero. [confident, clear, unhurried voice] Comparar alturas só vale como comparar valores quando o eixo começa no zero. Com o eixo cortado, leia os valores no eixo e faça a conta com eles. [pleased, lively voice] A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram. [upbeat, encouraging voice] Identifique o que você confere no eixo antes de comparar duas barras. [short pause] Que detalhe decidiu o caso?",
+      "cena": {
+        "clipe": "video-8-conferir",
+        "aula": 8,
+        "titulo": "Conferir a solução: as vendas que dobraram",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "grafico-de-vendas",
+          "eixo-que-comeca-em-400",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora diante do monitor com um gráfico de duas barras, janeiro e março; André ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Um cliente do escritório mandou o gráfico das vendas de janeiro e de março, e a Débora escreve o relatório.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Vendas de janeiro e março.” 2. “Barra de março: o dobro da altura.” 3. “Logo, vendas em dobro.” 4. “Relatório: as vendas dobraram.”"
+          },
+          {
+            "ancora": "Olhe o eixo do gráfico e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O gráfico e as quatro linhas parados; o eixo vertical à vista."
+          },
+          {
+            "ancora": "Olhe o eixo do gráfico e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Olhe o eixo do gráfico e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Olhe o eixo do gráfico e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O eixo ganha contorno no 400; as barras ganham 500 e 600; ao lado, “altura: 100 → 200” e “vendas: 500 → 600”; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Comparar alturas só vale como comparar valores quando o eixo começa no zero.",
+            "alvo": "eixo-que-comeca-em-400",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, a etiqueta “altura = valor só com o eixo no zero”."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 3 e escreve “Eixo: 500 → 600; cresceu 100, um quinto.”; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A solução reescrita parada, com o gráfico embaixo."
+          },
+          {
+            "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha três reescrita e o gráfico com o eixo a partir de quatrocentos, parado, enquanto quem assiste diz o que conferir no eixo antes de comparar barras"
+      },
+      "bloco": "video-8-conferir"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-formas-e-posicoes.roteiro
 
 ## Clipe video-3-ideia · O que a vista de cima esconde
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “Os caminhos: contar os sacos que aparecem de cima; multiplicar a camada de cima pelo número de camadas; ou pesar o palete na balança.” | medio | Na área Caminhos, três cartões: “Contar o que aparece de cima”, “Camada × camadas”, “Pesar o palete”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho conta todos os sacos?” | medio | Os três cartões parados. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 10 | “Camada vezes camadas: cinco vezes seis, trinta sacos.” | medio | O cartão do meio ganha um visto; na área Razão: “De cima só aparece a camada de cima; as outras ficam embaixo.” | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |
-| 11 | “Diga em voz alta o que a vista de cima e a de frente mostrariam de três pilhas com uma, três e seis latas.” | medio | Volta ao quadro de decisão completo, parado, com as duas vistas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique o que a vista de cima e a de frente mostrariam de três pilhas com uma, três e seis latas.” | medio | Volta ao quadro de decisão completo, parado, com as duas vistas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o palete, os três caminhos e a razão, parados, enquanto quem assiste diz o que cada vista mostraria de três pilhas.
 
@@ -48,7 +48,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-3-conferir · Conferir a solução: as caixas do fundo da prateleira
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A linha um usou, sem dizer, que a prateleira tem uma caixa de fundo.” | detalhe | A linha 1 ganha contorno; a prateleira aparece vista de cima, com duas fileiras de três colunas, a de trás tracejada. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 2 a 4 | explicar sem julgar e nomear a condição |
 | 6 | “São duas fileiras de nove: dezoito caixas.” | detalhe | Embaixo: 2 · 9 = 18 e 18 − 15 = 3; o “pedir ao fornecedor” da linha 4 é riscado. | só a voz da Helena | linhas | mostrar o limite da resposta |
 | 7 | “O André reescreveu a linha um: de frente, vejo as alturas; a profundidade eu confiro de lado ou de cima.” | conjunto | André risca a linha 1 e escreve “De frente: alturas. Fundo: conferir de lado.”; Débora confere da escada. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | prateleira | reescrever a linha |
-| 8 | “Diga em voz alta como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.” | medio | A solução reescrita parada, com as duas fileiras embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.” | medio | A solução reescrita parada, com as duas fileiras embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Pela frente já deu para contar tudo; vou pedir mais ao fornecedor.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

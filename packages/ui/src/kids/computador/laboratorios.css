@@ -130,4 +130,36 @@
   .kz-lab article {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .kz-lab .kz-oficina :is(input[type="range"], textarea, select) {
+    width: 100%;
+  }
+  .kz-lab article.kz-recado :is(p, small) {
+    margin: 0;
+  }
+  .kz-lab article.kz-recado {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: var(--fx-raio);
+    border-inline-start: 0.3rem solid var(--sz-action);
+    background: color-mix(in srgb, var(--sz-action) 6%, var(--sz-surface));
+  }
+  .kz-lab .kz-cartaz {
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--sz-action) 18%, var(--sz-surface)),
+      var(--sz-surface)
+    );
+    border: 1px solid var(--sz-line);
+    border-radius: var(--fx-raio);
+    padding: 1.3rem;
+    font-size: 1.2em;
+    font-weight: 750;
+    text-align: center;
+  }
+  .kz-lab article :is(p, code, pre, td, th) {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
 }

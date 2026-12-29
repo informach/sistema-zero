@@ -40,7 +40,7 @@
                   "plano": ["A hipotenusa", "Oposto e hipotenusa", "Simplificar"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "O seno de θ, o ângulo oposto ao 32, fica mais perto de 1/2 ou de 1?",
+                    "pergunta": "Num triângulo retângulo de catetos 32 e 24, o seno do ângulo oposto ao lado de 32 fica mais perto de 1/2 ou de 1?",
                     "opcoes": ["Mais perto de 1/2", "Mais perto de 1"]
                   },
                   "fronteira": {

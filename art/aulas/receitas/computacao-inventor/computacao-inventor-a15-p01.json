@@ -1,0 +1,248 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-15-1-00",
+      "id": "aurora-15-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "o que é o jogo, como se joga, como a partida termina e quem fez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-01",
+      "id": "aurora-15-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que é o jogo, como se joga, como a partida termina e quem fez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na fase um, a Debinha escreveu:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-02",
+      "id": "aurora-15-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Esse texto é a documentação,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na fase um, a Debinha escreveu:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-03",
+      "id": "aurora-15-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na fase um, a Debinha escreveu:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "só com o título, dá para saber como ganhar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-04",
+      "id": "aurora-15-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "só com o título, dá para saber como ganhar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não dá, porque quem diz como ganhar é a meta.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-05",
+      "id": "aurora-15-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não dá, porque quem diz como ganhar é a meta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se a meta mudar de 5 para 8, o que precisa mudar junto na página?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-06",
+      "id": "aurora-15-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se a meta mudar de 5 para 8, o que precisa mudar junto na página?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A instrução precisa acompanhar a meta.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-1-07",
+      "id": "aurora-15-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A instrução precisa acompanhar a meta.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-15-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na fase um, a Debinha escreveu:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "só com o título, dá para saber como ganhar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Esse texto é a documentação,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "só com o título, dá para saber como ganhar?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se a meta mudar de 5 para 8, o que precisa mudar junto na página?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O jogo sem manual",
+      "ilustracao": "aurora-15-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

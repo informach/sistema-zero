@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/36-semelhanca.roteiro.md). A
 
 ## Clipe video-36-ideia · O fator dos lados
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “Três caminhos: comparar as razões dos lados correspondentes; aceitar, porque somar o mesmo número aos dois lados seria ampliar; ou comparar o preço das molduras.” | detalhe | Na área Caminhos, três cartões: “Comparar as razões”, “Somar 10 é ampliar”, “Comparar os preços”. | só a voz da Helena | situação | mostrar os caminhos |
 | 7 | “Qual caminho decide, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “Comparar as razões: vinte e cinco por quinze dá cerca de um vírgula sete, e trinta por vinte, um vírgula cinco.” | detalhe | O cartão “Comparar as razões” ganha contorno; na área Razão: “25/15 ≈ 1,7 e 30/20 = 1,5: razões diferentes, forma diferente”; o “Somar 10” fica riscado. | Helena `apresentar` (satisfeita); André `repouso` | cartões | dar a razão |
-| 9 | “Diga em voz alta as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.” | medio | Volta ao quadro completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.” | medio | Volta ao quadro completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com as duas molduras, os três caminhos e a razão das razões diferentes, parado, enquanto quem assiste diz uma ampliação que mantém a forma.
 
@@ -26,7 +26,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-36-ideia-1 · A área pelo fator ao quadrado
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-36-conferir · Conferir a solução: a pizza uma vez e meia maior
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 5 | “A linha três.” | detalhe | Ao lado da linha 3, as duas pizzas, com a média copiada 2,25 vezes sobre a grande; embaixo, 1,5 × 1,5 = 2,25. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar |
 | 6 | “A grande tem mais que o dobro da área da média.” | detalhe | A linha 3 ganha a etiqueta “área: × 1,5², não × 1,5”. | só a voz da Helena | linhas | nomear a condição e o limite |
 | 7 | “A Débora reescreveu a linha três: a área cresce um vírgula cinco ao quadrado, dois vírgula vinte e cinco vezes; pelo dobro do preço, a grande compensa.” | conjunto | Débora risca a linha 3 e escreve “Área × 1,5² = 2,25: pelo dobro do preço, a grande compensa.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mesa | reescrever com a condição |
-| 8 | “Diga em voz alta quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.” | medio | A solução reescrita parada, com as duas pizzas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.” | medio | A solução reescrita parada, com as duas pizzas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Uma vez e meia maior pelo dobro do preço: vou pedir a média.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

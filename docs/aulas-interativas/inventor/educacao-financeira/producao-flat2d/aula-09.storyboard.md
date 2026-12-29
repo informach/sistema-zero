@@ -26,7 +26,7 @@ Duração estimada: 86 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`, `dede-inventor`; cenário `simulador-contratos`; objetos `meme-bicicleta-alugada`, `seta-emprestimo`, `cartao-contrato`, `legenda-lateral`, `cadeado`, `ponteiro`, `seta-volta`, `contratos-novos`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a09-p02 · Cento e dez por cento de quê?
-Duração estimada: 81 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: anúncio desenhado e a escala de taxas na bancada
+Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: anúncio desenhado e a escala de taxas na bancada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,11 +39,12 @@ Duração estimada: 81 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 7 | “o IPCA, que mede preços, fica separado” | comparação | O cartão IPCA, com uma cesta, fica num canto próprio, fora da escala. | sem gesto novo | escala | separar referências |
 | 8 | “Agora o CDI do período é dez por cento” | comparação | A escala volta com o CDI em 10%; dois cartões de contrato, 90% do CDI e 110% do CDI, ao lado, sem marcador na escala. | Helena sai do quadro | cartão IPCA no canto | nova situação |
 | 9 | “E quanto fica cada um?” | comparação | Os dois cartões e a escala sem marcadores, com o 10% em destaque. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 10 | “Compare as regras dos três contratos.” | médio | Na bancada, mostrar os contratos A, B e C e os três tipos de regra. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz do Dedé:** “Cento e cinquenta por cento, meu dinheiro vai voar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A escala com o CDI em 10%, os cartões de 90% e 110% do CDI e nenhum marcador; o IPCA no canto.
+**Último quadro:** O primeiro pedido da atividade com os contratos A, B e C e os três tipos de regra, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `anuncio-cdi`; objetos `anuncio-cdi`, `meme-dinheiro-dobrando`, `escala-taxas`, `cartao-cdi`, `barra-dinheiro`, `cartao-ipca`, `cartoes-contrato`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `anuncio-cdi`; objetos `primeiro-desafio-09`, `anuncio-cdi`, `meme-dinheiro-dobrando`, `escala-taxas`, `cartao-cdi`, `barra-dinheiro`, `cartao-ipca`, `cartoes-contrato`. O que ainda falta desenhar está no [README](README.md).

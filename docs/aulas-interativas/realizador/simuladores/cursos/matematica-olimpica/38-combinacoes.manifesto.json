@@ -1,0 +1,279 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-38-combinacoes",
+  "title": "Ordem, repetição e restrições",
+  "blocks": [
+    {
+      "key": "video-38-ideia",
+      "plannedVideo": "Título: Uma fila para cada jeito\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-38-ideia-1",
+      "plannedVideo": "Título: Pelo menos um em cada\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada jeito de repartir vira uma fila de objetos e separadores.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte 4 filas diferentes: toque num separador e depois numa posição.",
+                "hints": [
+                  "Monte 4 filas diferentes para ver o padrão. Depois conte sem listar: cada fila escolhe 2 posições."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_separadores",
+                  "momento": 1,
+                  "objetos": 5,
+                  "plano": ["Pôr os separadores", "Listar 4 filas", "Contar sem listar"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "5 objetos iguais em 3 caixas. São mais ou menos jeitos que 3 × 5?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma doação de 4 cestas básicas iguais vai para 3 famílias, e uma pode ficar sem. De quantos jeitos dá para repartir?",
+                    "metodos": [
+                      "3 × 3 × 3 × 3 = 81: cada cesta escolhe",
+                      "Cestas e 2 separadores: 2 lugares em 6",
+                      "Repartir por ordem de chegada"
+                    ],
+                    "pergunta": "Por que os separadores contam certo?",
+                    "razoes": [
+                      "Cada fila de cestas e separadores é um jeito, e cada jeito vira uma só fila.",
+                      "Porque são 4 cestas e 3 famílias: 4 × 3 = 12.",
+                      "Porque nenhuma família pode ficar sem cesta."
+                    ]
+                  },
+                  "listar": 4
+                },
+                "solution": {
+                  "mechanic": "aula_arq_separadores",
+                  "filas": 21,
+                  "registro": [
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "7 × 6 = 42 conta cada fila 2 vezes: os separadores são iguais."
+                        },
+                        {
+                          "valor": 49,
+                          "fala": "7 × 7 deixa os 2 separadores na mesma posição. Não pode."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são as filas da sua lista. A conta é de todas as filas possíveis."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 seria com 6 posições. Conte as posições da fila: objetos e separadores."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 seria com 5 posições, só os objetos. Os separadores também ocupam posição."
+                        }
+                      ],
+                      "outro": "Cada fila é uma escolha de 2 posições para os separadores. Trocar os dois não faz fila nova."
+                    }
+                  ],
+                  "explanation": "Isso! Separadores iguais: 7 × 6 conta cada fila 2 vezes, então são 7 × 6 ÷ 2 = 21 filas.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "As cestas são iguais: trocar 2 delas de família não muda nada. 81 conta isso como diferente.",
+                      "É a mesma matemática da aula: 6 × 5 ÷ 2 = 15 jeitos de repartir.",
+                      "Faz sentido na entrega, mas não responde: a pergunta é quantos jeitos existem."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Separadores iguais: 7 × 6 conta cada fila 2 vezes, então são 7 × 6 ÷ 2 = 21 filas.",
+                      "12 não conta certo: 4, 0, 0 e 0, 4, 0 já são jeitos diferentes, e são 15.",
+                      "Pode ficar: 4, 0, 0 é um jeito, e conta."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Ao distribuir objetos iguais em três caixas identificadas, o que muda se todas precisarem receber pelo menos um?",
+              "percursoRealizador": "3-38"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: se cada caixa precisa de pelo menos um, reserve um por caixa antes de contar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 9 objetos, com pelo menos 1 em cada caixa. Monte uma fila com os 2 separadores.",
+                "hints": [
+                  "Os reservados já estão nas caixas. Conte as filas dos que sobram: 2 posições para os separadores."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_separadores",
+                  "momento": 2,
+                  "objetos": 6,
+                  "plano": ["1 em cada, o resto na fila", "Contar as filas"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Agora pelo menos 1 em cada caixa. Isso dá mais ou menos jeitos que sem a regra?",
+                    "opcoes": ["Mais jeitos", "Menos jeitos"]
+                  },
+                  "situacao": {
+                    "contexto": "Um gestor vai dividir 7 horas extras iguais entre 3 técnicos, e cada um faz pelo menos 1. Quantas divisões existem?",
+                    "metodos": [
+                      "Dar 1 a cada e repartir 4: 2 lugares em 6",
+                      "Repartir as 7 direto: 2 lugares em 9",
+                      "Dar mais a quem tem mais tempo de casa"
+                    ],
+                    "pergunta": "Por que reservar 1 para cada antes de contar?",
+                    "razoes": [
+                      "Porque 7 dividido por 3 não é exato.",
+                      "Porque assim ninguém ganha mais de 3 horas.",
+                      "Depois de dar 1 a cada, toda divisão das 4 que sobram respeita a regra."
+                    ]
+                  },
+                  "reserva": 1
+                },
+                "solution": {
+                  "mechanic": "aula_arq_separadores",
+                  "filas": 28,
+                  "registro": [
+                    {
+                      "certo": 28,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "8 × 7 = 56 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                        },
+                        {
+                          "valor": 55,
+                          "fala": "55 põe os 9 na fila, com caixa vazia. Aqui 3 já estão reservados."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "8 × 8 deixa os 2 separadores na mesma posição. Não pode."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 seria com 7 posições. Sobram 6 objetos, e a fila tem 8 posições."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 seria com 9 posições. Os reservados não entram na fila."
+                        }
+                      ],
+                      "outro": "Conte as posições da fila e escolha 2 para os separadores. Trocar os dois não faz fila nova."
+                    }
+                  ],
+                  "realce": [],
+                  "explanation": "Isso! Com 1 reservado em cada caixa, sobram 6 para a fila: 8 × 7 ÷ 2 = 28 jeitos.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: sobram 4, e 6 × 5 ÷ 2 = 15 divisões.",
+                      "2 lugares em 9 deixa técnico sem hora extra. A regra pede pelo menos 1 para cada.",
+                      "Faz sentido na equipe, mas não responde: a pergunta é quantas divisões existem."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A conta exata não importa: com 9 horas também se reserva 1 para cada.",
+                      "Não limita: um técnico pode ficar com 1 + 4 = 5 horas.",
+                      "Isso! Com 1 reservado em cada caixa, sobram 6 para a fila: 8 × 7 ÷ 2 = 28 jeitos."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-38-conferir",
+      "plannedVideo": "Título: Conferir a solução: os plantões da equipe\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uma fila para cada jeito",
+      "objective": "Representar cada jeito de repartir objetos iguais em caixas com nome como uma fila de objetos e separadores, contar as filas escolhendo as posições dos dois separadores (P × (P − 1) ÷ 2) e, quando cada caixa precisa de pelo menos um, reservar um por caixa antes de contar.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Pelo menos um em cada",
+      "objective": "Representar cada jeito de repartir objetos iguais em caixas com nome como uma fila de objetos e separadores, contar as filas escolhendo as posições dos dois separadores (P × (P − 1) ÷ 2) e, quando cada caixa precisa de pelo menos um, reservar um por caixa antes de contar.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar cada jeito de repartir objetos iguais em caixas com nome como uma fila de objetos e separadores, contar as filas escolhendo as posições dos dois separadores (P × (P − 1) ÷ 2) e, quando cada caixa precisa de pelo menos um, reservar um por caixa antes de contar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: os plantões da equipe",
+      "objective": "Representar cada jeito de repartir objetos iguais em caixas com nome como uma fila de objetos e separadores, contar as filas escolhendo as posições dos dois separadores (P × (P − 1) ÷ 2) e, quando cada caixa precisa de pelo menos um, reservar um por caixa antes de contar.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-38-ideia-2",
+    "video-38-ideia-3",
+    "video-38-ideia-4",
+    "video-38-ideia-5"
+  ]
+}

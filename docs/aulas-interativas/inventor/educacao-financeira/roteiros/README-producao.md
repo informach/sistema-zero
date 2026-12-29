@@ -12,7 +12,7 @@ Cada aula apresenta dois vídeos curtos e termina com a seção obrigatória **F
 
 A conclusão exige os dois vídeos e os dois momentos de prática. O estudante pode rever, pedir dica, ouvir o quadro, tentar novamente e mostrar como pensou sem nota, cronômetro ou operação real. A prontidão é observada nas bibliotecas e na aplicação em outra situação. As durações são estimativas de produção pela extensão do texto, não limites de atenção definidos pela idade.
 
-## Aula 01. O dinheiro e as instituições
+## Aula 01. Dinheiro, reserva e saldo
 
 **Faça você**
 
@@ -20,7 +20,7 @@ Separar preço, custo completo e saldo disponível em uma produção de fanzines
 
 **Roteiro:** [olitef-inventor-fundamentos-a01.roteiro.md](olitef-inventor-fundamentos-a01.roteiro.md).
 
-Para que existe dinheiro? (MA01/MT01); Dinheiro, conta, Pix e instituições (MA01/MT01).
+Para que existe dinheiro? (MA01/MT01); O que já está na conta hoje? (MA01/MT01).
 
 ## Aula 02. Escolhas e organização
 
@@ -70,9 +70,9 @@ Separar dívida e custo do crédito e investigar perda de poder de compra. Obser
 
 **Roteiro:** [olitef-inventor-fundamentos-a06.roteiro.md](olitef-inventor-fundamentos-a06.roteiro.md).
 
-Uma parcela faz parte de um compromisso (MA01/MT04); O mesmo dinheiro compra a mesma coisa? (MA01/MT03).
+O que a prestação paga? (MA01/MT04); O mesmo dinheiro compra a mesma coisa? (MA01/MT03).
 
-## Aula 07. Entender a economia
+## Aula 07. Notícias da economia
 
 **Faça você**
 
@@ -90,7 +90,7 @@ Isolar o rendimento de uma carteira e escolher liquidez de acordo com um prazo. 
 
 **Roteiro:** [olitef-inventor-fundamentos-a08.roteiro.md](olitef-inventor-fundamentos-a08.roteiro.md).
 
-Guardar, investir e ter um objetivo (MA02/MT01); Risco, retorno, prazo e liquidez (MA02/MT02).
+De onde veio o aumento? (MA02/MT01); Três riscos, três perguntas (MA02/MT02).
 
 ## Aula 09. Conhecer a renda fixa
 
@@ -100,7 +100,7 @@ Identificar regras de renda fixa e interpretar uma porcentagem de uma referênci
 
 **Roteiro:** [olitef-inventor-fundamentos-a09.roteiro.md](olitef-inventor-fundamentos-a09.roteiro.md).
 
-O que fica combinado na renda fixa? (MA02/MT01); CDI, IPCA e comparações de rendimento (MA02/MT01).
+O que fica combinado na renda fixa? (MA02/MT01); Cento e dez por cento de quê? (MA02/MT01).
 
 ## Aula 10. Poupança e títulos públicos
 
@@ -110,9 +110,9 @@ Investigar a data de aniversário da poupança e o fluxo de títulos públicos. 
 
 **Roteiro:** [olitef-inventor-fundamentos-a10.roteiro.md](olitef-inventor-fundamentos-a10.roteiro.md).
 
-Poupar é uma ação; poupança é um produto (MA02/MT02); Os títulos do Tesouro e seus objetivos (MA02/MT02).
+Poupar é uma ação; poupança é um produto (MA02/MT02); Emprestar ao governo (MA02/MT02).
 
-## Aula 11. Emissores e proteções
+## Aula 11. Quem deve e quem protege
 
 **Faça você**
 
@@ -122,7 +122,7 @@ Localizar o emissor e somar valores elegíveis por conglomerado financeiro. Dife
 
 Quem recebe o empréstimo? (MA02/MT02); Proteção tem cobertura e limite (MA02/MT02).
 
-## Aula 12. Participação e mercado
+## Aula 12. Ser sócio e a bolsa
 
 **Faça você**
 
@@ -130,9 +130,9 @@ Reconstruir o retorno bruto de uma ação e distinguir instrumentos do mercado. 
 
 **Roteiro:** [olitef-inventor-fundamentos-a12.roteiro.md](olitef-inventor-fundamentos-a12.roteiro.md).
 
-Emprestar e ser sócio são papéis diferentes (MA03/MT01); Bolsa, índices e diferentes fundos (MA03/MT02 a 03).
+O resultado de uma ação (MA03/MT01); A bolsa, o placar e os fundos (MA03/MT02 a 03).
 
-## Aula 13. Ler situações e continuar a preparação
+## Aula 13. Ler com calma e conferir
 
 **Faça você**
 

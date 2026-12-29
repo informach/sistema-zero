@@ -1,0 +1,359 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-07-1-00",
+      "id": "pulso-07-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Pedi tudo, vai que um dia precisa.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-01",
+      "id": "pulso-07-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele pede nome completo, turma, celular, perfil na rede social",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quase nenhum desses dados serve.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-02",
+      "id": "pulso-07-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quase nenhum desses dados serve.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada dado pessoal guardado é mais uma coisa para proteger",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-03",
+      "id": "pulso-07-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Cada dado pessoal guardado é mais uma coisa para proteger",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A Lei Geral de Proteção de Dados, a LGPD,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-04",
+      "id": "pulso-07-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Lei Geral de Proteção de Dados, a LGPD,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que campo é necessário?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-05",
+      "id": "pulso-07-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "que campo é necessário?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A pergunta do horário.",
+        "offset": 0.24,
+        "vez": 2
+      }
+    },
+    {
+      "arte": "pulso-07-1-06",
+      "id": "pulso-07-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A pergunta do horário.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Terminada a votação, por quanto tempo faz sentido guardar as respostas?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-07",
+      "id": "pulso-07-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Terminada a votação, por quanto tempo faz sentido guardar as respostas?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-07-1-08",
+      "id": "pulso-07-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Pedi tudo, vai que um dia precisa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ele pede nome completo, turma, celular, perfil na rede social",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-07-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "quase nenhum desses dados serve.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada dado pessoal guardado é mais uma coisa para proteger",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-07-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A pergunta do horário.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Terminada a votação, por quanto tempo faz sentido guardar as respostas?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Ele pede nome completo, turma, celular, perfil na rede social",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Cada dado pessoal guardado é mais uma coisa para proteger",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Pedi tudo, vai que um dia precisa.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "que campo é necessário?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Terminada a votação, por quanto tempo faz sentido guardar as respostas? E quem pode abrir a planilha enquanto isso?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Só o que a finalidade pede",
+      "ilustracao": "pulso-07-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Pedi tudo, vai que um dia precisa.",
+      "tomada": "fala-ebe0a7f5da66680840a85520"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}
