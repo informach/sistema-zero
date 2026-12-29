@@ -1,0 +1,133 @@
+@layer components {
+  .kz-lab,
+  .kz-historico {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: var(--fx-vao);
+    color: var(--sz-ink);
+    overflow-wrap: anywhere;
+  }
+  .kz-lab svg:not(.lucide) {
+    max-width: 100%;
+    margin: auto;
+    width: 100%;
+    max-height: 23rem;
+  }
+  .kz-lab svg text {
+    fill: currentColor;
+    font: 600 11px var(--font-sans, system-ui);
+  }
+  .kz-lab .kz-plano text {
+    font-size: 0.72px;
+    paint-order: stroke;
+    stroke: var(--sz-surface);
+    stroke-width: 0.13;
+  }
+  .kz-lab .kz-plano {
+    overflow: hidden;
+    background: var(--sz-card);
+    border-radius: var(--fx-raio);
+  }
+  .kz-vertice {
+    cursor: grab;
+    touch-action: none;
+  }
+  .kz-vertice:active {
+    cursor: grabbing;
+  }
+  .kz-traco {
+    stroke: var(--sz-action);
+    stroke-width: 0.11;
+    fill: color-mix(in srgb, var(--sz-action) 12%, transparent);
+  }
+  .kz-aux {
+    stroke: currentColor;
+    stroke-dasharray: 0.25 0.14;
+    fill: none;
+  }
+  .kz-lab label,
+  .kz-historico label {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .kz-lab .kz-oficina .kz-par,
+  .kz-lab .kz-oficina .kz-folha {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .kz-lab .kz-par label,
+  .kz-folha table {
+    min-width: 0;
+    flex: 1;
+  }
+  .kz-lab legend svg {
+    display: inline;
+    vertical-align: middle;
+  }
+  .kz-item-atual {
+    outline: 2px solid var(--sz-action);
+    border-radius: 4px;
+  }
+  .kz-lab table {
+    border-collapse: collapse;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+  }
+  .kz-lab td,
+  .kz-lab th {
+    border: 1px solid var(--sz-line);
+    padding: 0.18rem;
+  }
+  .kz-folha [data-amostra="true"] th,
+  .kz-lab output {
+    background: color-mix(in srgb, var(--sz-action) 10%, var(--sz-surface));
+  }
+  .kz-lab output {
+    padding: 0.65rem;
+    border-radius: var(--fx-raio);
+    font-weight: 650;
+  }
+  .kz-lab :is(input, select, meter),
+  .kz-historico :is(select, textarea) {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--sz-action);
+  }
+  .kz-lab :is(input:not([type="range"]), select),
+  .kz-historico :is(select, textarea) {
+    border: 1px solid var(--sz-line);
+    border-radius: calc(var(--fx-raio) * 0.55);
+    color: var(--sz-ink);
+    background: var(--sz-surface);
+    padding: 0.42rem;
+  }
+  .kz-historico {
+    display: block;
+    grid-column: 1 / -1;
+    margin-block: 0.65rem;
+  }
+  .kz-historico summary {
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.65rem;
+  }
+  .kz-historico > fieldset {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    min-width: 0;
+  }
+  .kz-historico textarea {
+    resize: vertical;
+  }
+  .kz-lab .kz-oficina fieldset,
+  .kz-historico fieldset,
+  .kz-lab article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

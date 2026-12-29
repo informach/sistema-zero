@@ -11,3 +11,5 @@
 [confident, clear, unhurried voice] Para comparar com outro título, os dois precisam estar na mesma unidade: taxa ao ano, no mesmo período. Um título que paga cinco e meio por cento prefixados fica nos cinco e meio, aconteça o que acontecer. O do anúncio, com o CDI em cinco, chega a seis. Essa conta proporcional é uma estimativa para comparar, sem custos nem impostos; o contrato real faz a conta com mais detalhe. E repare numa coisa: só um dos dois números depende do CDI.
 
 [curious] Agora dois contratos para o mesmo período: A paga noventa por cento do CDI, e B, dez por cento prefixados. Use um CDI de doze por cento. Antes de calcular, um palpite: qual dos dois rende mais nessa estimativa?
+
+[upbeat, encouraging voice] Comece identificando a regra de cada contrato. Depois, aplique a referência do cenário e compare as taxas para o mesmo período.

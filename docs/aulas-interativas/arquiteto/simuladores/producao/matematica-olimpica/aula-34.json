@@ -1,0 +1,323 @@
+{
+  "aula": 34,
+  "titulo": "Semanas, meses e intervalos de tempo",
+  "manifesto": "cursos/matematica-olimpica/34-calendario.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha vai fazer uma live no canal dela. Começa às dezoito e trinta e cinco e dura setenta e cinco minutos. O plano da internet de casa muda de preço às dezenove horas. [engaging, energetic, conversational voice] Ela quer saber quantos minutos da live passam das dezenove horas, e escreveu em linhas: até as dezenove faltam trinta e cinco minutos; depois, setenta e cinco menos trinta e cinco, quarenta. [curious] Uma hora tem sessenta minutos. Qual linha não passa nesse critério? [short pause] [reassuring, encouraging voice] A linha dois. Trinta e cinco é o minuto que o relógio marca, não o que falta. Das dezoito e trinta e cinco às dezenove faltam sessenta menos trinta e cinco: vinte e cinco minutos. [confident, clear, unhurried voice] A hora cheia divide o intervalo em dois pedaços, antes dela e depois dela. A duração é o pedaço antes do marco mais o pedaço depois: setenta e cinco é vinte e cinco mais cinquenta. Então cinquenta minutos passam das dezenove horas. [thoughtful] O mesmo vale para o calendário, só que a troca é o fim do mês: trinta ou trinta e um dias, e vinte e oito ou vinte e nove em fevereiro. [upbeat, encouraging voice] Explique em voz alta, para a Debinha, por que o pedaço antes das dezenove horas não é trinta e cinco. [short pause] De dezoito e trinta e cinco até dezenove faltam vinte e cinco minutos.",
+      "cena": {
+        "clipe": "video-34-ideia",
+        "aula": 34,
+        "titulo": "O minuto do relógio não é o que falta",
+        "duracaoEstimadaS": 97,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": [
+          "notebook",
+          "relogio-de-parede",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "linha-do-tempo",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha vai fazer uma live no canal dela.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela quer saber quantos minutos da live passam das dezenove horas, e escreveu em linhas: até as dezenove faltam trinta e cinco minutos; depois, setenta e cinco menos trinta e cinco, quarenta.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que o pedaço antes das dezenove horas não é trinta e cinco.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha vai fazer uma live no canal dela.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; no notebook, a tela da live marcada para 18h35, duração 75 min; um aviso do plano de internet: “depois das 19h, outra tarifa”. Dedé ao lado; Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha vai fazer uma live no canal dela.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha vai fazer uma live no canal dela.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha vai fazer uma live no canal dela.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela quer saber quantos minutos da live passam das dezenove horas, e escreveu em linhas: até as dezenove faltam trinta e cinco minutos; depois, setenta e cinco menos trinta e cinco, quarenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de investigação, área Hipótese: a solução da Debinha em linhas numeradas: 1. Começa 18h35 e dura 75 min. 2. Até as 19h faltam 35 min. 3. Depois das 19h: 75 − 35 = 40 min."
+          },
+          {
+            "ancora": "Ela quer saber quantos minutos da live passam das dezenove horas, e escreveu em linhas: até as dezenove faltam trinta e cinco minutos; depois, setenta e cinco menos trinta e cinco, quarenta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Uma hora tem sessenta minutos.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o relógio de parede marca 18h35."
+          },
+          {
+            "ancora": "Uma hora tem sessenta minutos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Uma hora tem sessenta minutos.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Uma hora tem sessenta minutos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "trajeto",
+            "detalhe": "O ponteiro dos minutos anda de 35 até 60 com um arco laranja; o arco é marcado 25 min; a linha 2 fica riscada."
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A hora cheia divide o intervalo em dois pedaços, antes dela e depois dela.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Área Teste: uma linha do tempo de 18h35 a 19h50, cortada por uma linha vermelha às 19h; embaixo, duração = antes do marco + depois do marco; 75 = 25 + 50."
+          },
+          {
+            "ancora": "A hora cheia divide o intervalo em dois pedaços, antes dela e depois dela.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O mesmo vale para o calendário, só que a troca é o fim do mês: trinta ou trinta e um dias, e vinte e oito ou vinte e nove em fevereiro.",
+            "alvo": "limite",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado, uma tira de calendário cortada entre 30 de abril e 1º de maio, com a etiqueta “troca do mês”."
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que o pedaço antes das dezenove horas não é trinta e cinco.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que o pedaço antes das dezenove horas não é trinta e cinco.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que o pedaço antes das dezenove horas não é trinta e cinco.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que o pedaço antes das dezenove horas não é trinta e cinco.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a linha do tempo cortada na hora cheia e a soma dos pedaços, parados, enquanto quem assiste explica de onde vem o sessenta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na garagem, o ensaio da banda começa às dezesseis e cinquenta e dura noventa e cinco minutos. O vizinho pediu silêncio depois das dezessete horas, e eles querem saber quanto do ensaio passa disso. [engaging, energetic, conversational voice] A Debinha achou primeiro a hora do fim: uma hora depois são dezessete e cinquenta, mais trinta e cinco minutos, dezoito e vinte e cinco. Das dezessete às dezoito e vinte e cinco, oitenta e cinco minutos. [confident, clear, unhurried voice] O Dedé contou o pedaço até o marco, dez minutos, e tirou da duração: noventa e cinco menos dez, oitenta e cinco. [curious] Os dois chegaram a oitenta e cinco. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A Debinha descobre a hora do fim, mas passa duas vezes pela troca de sessenta. O Dedé usa a troca uma vez só, e o jeito dele serve para qualquer marco, até a virada do mês: conte o pedaço até o marco e tire esse pedaço da duração inteira.\n\n[engaging, energetic, conversational voice] Uma viagem começa às vinte e duas e quarenta e cinco. Depois de meia hora, ainda é o mesmo dia. Se o início mudar, em que ponto o calendário vira?\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: primeiro, até as catorze horas; depois, o que passa das catorze horas. [engaging, energetic, conversational voice] O treino começa às treze e quarenta e dura cento e quarenta minutos, em pedaços iguais. [curious] Faça a sua aposta: o treino passa das catorze horas por mais, por menos ou por exatamente duas horas? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "video-34-aplicar",
+        "aula": 34,
+        "titulo": "O fim do ensaio ou o marco",
+        "duracaoEstimadaS": 116,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "garagem-da-banda",
+        "objetos": [
+          "relogio-de-parede",
+          "linha-do-tempo",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-aq-2-34-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na garagem, o ensaio da banda começa às dezesseis e cinquenta e dura noventa e cinco minutos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha achou primeiro a hora do fim: uma hora depois são dezessete e cinquenta, mais trinta e cinco minutos, dezoito e vinte e cinco.",
+            "plano": "comparacao",
+            "alvo": "estrategia-da-debinha"
+          },
+          {
+            "ancora": "Uma viagem começa às vinte e duas e quarenta e cinco",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-34-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O treino começa às treze e quarenta e dura cento e quarenta minutos, em pedaços iguais.",
+            "plano": "conjunto",
+            "alvo": "linha-do-jogo"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na garagem, o ensaio da banda começa às dezesseis e cinquenta e dura noventa e cinco minutos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Garagem da banda; o relógio de parede marca 16h50; no quadro branco, “ensaio: 95 min”. Dedé na bateria, Debinha ao teclado; Helena à esquerda."
+          },
+          {
+            "ancora": "Na garagem, o ensaio da banda começa às dezesseis e cinquenta e dura noventa e cinco minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na garagem, o ensaio da banda começa às dezesseis e cinquenta e dura noventa e cinco minutos.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na garagem, o ensaio da banda começa às dezesseis e cinquenta e dura noventa e cinco minutos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha achou primeiro a hora do fim: uma hora depois são dezessete e cinquenta, mais trinta e cinco minutos, dezoito e vinte e cinco.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: 16h50 + 1h = 17h50; 17h50 + 35 min = 18h25; uma chave de 17h a 18h25 marcada 85 min."
+          },
+          {
+            "ancora": "O Dedé contou o pedaço até o marco, dez minutos, e tirou da duração: noventa e cinco menos dez, oitenta e cinco.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, mesma altura: a linha do tempo de 16h50 com a linha vermelha às 17h; o pedaço amarelo de 10 min; 95 − 10 = 85."
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha descobre a hora do fim, mas passa duas vezes pela troca de sessenta.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Debinha, o rótulo “Mostra a hora do fim”; embaixo do Dedé, “Serve para qualquer marco”; a linha do tempo do Dedé ganha contorno."
+          },
+          {
+            "ancora": "Uma viagem começa às vinte e duas e quarenta e cinco",
+            "alvo": "computador-aq-2-34-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Um intervalo, duas datas. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Saia às 23h45 e viaje quinze minutos. Use Testar. Saia às 23h45 e viaje quarenta e cinco minutos. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 34; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 14h”, “O que passa das 14h”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O treino começa às treze e quarenta e dura cento e quarenta minutos, em pedaços iguais.",
+            "alvo": "linha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a linha do tempo do treino a partir de 13h40, com os pedaços iguais ainda apagados e a linha das 14h marcada."
+          },
+          {
+            "ancora": "O treino começa às treze e quarenta e dura cento e quarenta minutos, em pedaços iguais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: o treino passa das catorze horas por mais, por menos ou por exatamente duas horas?",
+            "alvo": "linha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum pedaço acende."
+          },
+          {
+            "ancora": "Faça a sua aposta: o treino passa das catorze horas por mais, por menos ou por exatamente duas horas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

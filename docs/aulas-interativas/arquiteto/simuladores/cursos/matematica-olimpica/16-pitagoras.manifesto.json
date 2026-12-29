@@ -1,0 +1,485 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-16-pitagoras",
+  "title": "Distâncias com triângulos retângulos",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: O varal de luzes\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-ideia-1",
+      "plannedVideo": "Título: Desenhar e medir ou tirar os quadrados\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou abrir o ângulo em A e traçar a bissetriz. Ela divide o ângulo em dois de mesma medida. Será que também divide o lado oposto ao meio?\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPosso calcular o centro de uma diagonal pela média das coordenadas. Vou verificar a outra sem supor que os comprimentos sejam iguais."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a hipotenusa é o lado de frente para o ângulo reto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um retângulo tem lado 8 e diagonal 17. Qual é o outro lado? Toque primeiro na hipotenusa.",
+                "hints": [
+                  "A hipotenusa fica de frente para o ângulo reto. Ache o canto reto primeiro."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 1,
+                  "lado": 8,
+                  "diagonal": 17,
+                  "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "O outro lado vai dar mais ou menos que 17 − 8 = 9?",
+                    "opcoes": ["Mais que 9", "Exatamente 9", "Menos que 9"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para lado 8 e diagonal 17",
+                    "linhas": [
+                      "A diagonal 17 é a hipotenusa; 8 é um cateto.",
+                      "Outro lado = 17 − 8 = 9.",
+                      "Confiro: 9 é menor que 17, faz sentido.",
+                      "Resposta: 9."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Outro lado = 17 + 8 = 25.",
+                      "Outro lado = (17 − 8) × 2 = 18.",
+                      "Tirar os quadrados: 289 − 64 = 225, e 15 × 15 = 225."
+                    ]
+                  },
+                  "semAntecipar": true,
+                  "apoio": {
+                    "estrategias": [
+                      "Em uma caixa de lados 3, 4 e 8, desenhe primeiro a diagonal do fundo. Para andar na superfície, abra duas faces num retângulo. Compare diferentes planificações."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 15,
+                  "registro": [
+                    {
+                      "certo": 225,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "Isso tira os lados. Aqui são os quadrados, não os lados."
+                        },
+                        {
+                          "valor": 353,
+                          "fala": "Você somou. A hipotenusa tem o quadrado maior: tire o quadrado do lado."
+                        }
+                      ],
+                      "outro": "Confira a subtração: o quadrado da diagonal menos o quadrado do lado."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 = 17 − 8 tira os lados. 9 × 9 = 81, não 225."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! O outro lado é 15: 15 × 15 = 225 = 289 − 64.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: a diagonal fica de frente para o ângulo reto.",
+                      "",
+                      "Essa conferência vem do erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "O outro lado é cateto: é menor que a hipotenusa 17.",
+                      "18 passa da hipotenusa 17. Um cateto é sempre menor.",
+                      "Isso! O outro lado é 15: 15 × 15 = 225 = 289 − 64."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para achar um cateto, tire os quadrados, e não os lados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora lado 20 e diagonal 29. Toque na hipotenusa.",
+                "hints": ["Tire os quadrados, não os lados."],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 2,
+                  "lado": 20,
+                  "diagonal": 29,
+                  "plano": ["Achar a hipotenusa", "O outro lado"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Lado 20 e diagonal 29. O outro lado vai ser maior ou menor que 20?",
+                    "opcoes": ["Maior que 20", "Igual a 20", "Menor que 20"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para lado 20 e diagonal 29",
+                    "linhas": [
+                      "O lado 20 e a diagonal 29 formam um triângulo retângulo.",
+                      "20 × 20 = 400 e 29 × 29 = 841.",
+                      "Os quadrados dos catetos somam: 400 + 841 = 1241.",
+                      "Resposta: o outro lado passa de 35."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "A conta: 400 + 841 não dá 1241.",
+                      "29 é a hipotenusa, não cateto: 841 − 400 = 441 = 21 × 21.",
+                      "Devia somar os lados: 20 + 29 = 49."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 21,
+                  "registro": [
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "29 − 20 = 9 tira os lados. 9 × 9 = 81, e o quadrado do outro lado é 841 − 400."
+                        },
+                        {
+                          "valor": 49,
+                          "fala": "29 + 20 soma os lados. Um cateto é menor que a hipotenusa 29."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "35 × 35 = 1225, perto de 841 + 400. A diagonal é a hipotenusa: tire, não some."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "O outro lado é 21: 841 − 400 = 441 = 21 × 21.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: o canto do retângulo é reto.",
+                      "Esta está certa: são os quadrados dos dois lados dados.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "400 + 841 = 1241 está certo. O erro é usar a soma aqui.",
+                      "O outro lado é 21: 841 − 400 = 441 = 21 × 21.",
+                      "Pitágoras usa os quadrados. E 49 passa da diagonal 29."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A direção do meio",
+              "rever": "Compare o ângulo inteiro com a medida de cada metade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre duas aberturas diferentes movendo C. Observe onde a linha auxiliar encontra o lado oposto.",
+                "hints": ["Compare o ângulo inteiro com a medida de cada metade."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-16-3",
+                  "band": "arquiteto",
+                  "title": "A direção do meio",
+                  "goal": "Registre duas aberturas diferentes movendo C. Observe onde a linha auxiliar encontra o lado oposto.",
+                  "help": "Compare o ângulo inteiro com a medida de cada metade.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que a bissetriz garante?",
+                      "choices": ["Segmentos opostos de mesma medida", "Ângulos iguais"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Geometria",
+                      "say": "Registre duas aberturas diferentes movendo C. Observe onde a linha auxiliar encontra o lado oposto.",
+                      "tip": "Compare o ângulo inteiro com a medida de cada metade.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Geometria",
+                      "say": "Registre duas aberturas diferentes movendo C. Observe onde a linha auxiliar encontra o lado oposto.",
+                      "tip": "Compare o ângulo inteiro com a medida de cada metade.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Compare o ângulo inteiro com a medida de cada metade.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Compare o ângulo inteiro com a medida de cada metade.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "bissetriz"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-16-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Compare o ângulo inteiro com a medida de cada metade."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Ângulos iguais"],
+                      "hint": "Compare o ângulo inteiro com a medida de cada metade."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[8,9]],5,\"bissetriz\"]"],
+                    ["investigar", "[[[5,4],[11,4],[8,7]],5,\"bissetriz\"]"],
+                    ["revisarLab", "V1 → V2 · Ângulos iguais"],
+                    ["campo:fim", "Ângulos iguais"]
+                  ],
+                  "explanation": "Ângulos iguais. Compare o ângulo inteiro com a medida de cada metade."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O encontro das diagonais",
+              "rever": "A média dos extremos de AC coincide com a média dos extremos de BD.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre o encontro das diagonais. Mova um vértice e registre de novo. Compare os pontos médios.",
+                "hints": ["A média dos extremos de AC coincide com a média dos extremos de BD."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-16-4",
+                  "band": "arquiteto",
+                  "title": "O encontro das diagonais",
+                  "goal": "Registre o encontro das diagonais. Mova um vértice e registre de novo. Compare os pontos médios.",
+                  "help": "A média dos extremos de AC coincide com a média dos extremos de BD.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que as diagonais compartilham?",
+                      "choices": ["O mesmo ponto médio", "Sempre o mesmo comprimento"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Geometria",
+                      "say": "Registre o encontro das diagonais. Mova um vértice e registre de novo. Compare os pontos médios.",
+                      "tip": "A média dos extremos de AC coincide com a média dos extremos de BD.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Geometria",
+                      "say": "Registre o encontro das diagonais. Mova um vértice e registre de novo. Compare os pontos médios.",
+                      "tip": "A média dos extremos de AC coincide com a média dos extremos de BD.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "A média dos extremos de AC coincide com a média dos extremos de BD.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "A média dos extremos de AC coincide com a média dos extremos de BD.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "diagonal"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-16-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "A média dos extremos de AC coincide com a média dos extremos de BD."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O mesmo ponto médio"],
+                      "hint": "A média dos extremos de AC coincide com a média dos extremos de BD."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[8,9]],5,\"diagonal\"]"],
+                    ["investigar", "[[[5,4],[11,4],[8,7]],5,\"diagonal\"]"],
+                    ["revisarLab", "V1 → V2 · O mesmo ponto médio"],
+                    ["campo:fim", "O mesmo ponto médio"]
+                  ],
+                  "explanation": "O mesmo ponto médio. A média dos extremos de AC coincide com a média dos extremos de BD."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Revisão com critério: o maior lado da tirolesa\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O varal de luzes",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Desenhar e medir ou tirar os quadrados",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: o maior lado da tirolesa",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-16-ideia-2",
+    "video-16-ideia-3",
+    "video-16-ideia-4",
+    "video-16-ideia-5"
+  ]
+}

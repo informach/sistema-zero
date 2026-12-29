@@ -12,8 +12,8 @@ import { ActivityInteractionDefinitionSchema } from '../../../packages/core/src/
 import { ActivityManifestSchema } from '../../../packages/core/src/activity-manifests'
 import { publicFaiscaGameActivity } from '../../../packages/core/src/learning/faisca-game-activity'
 import { isFaiscaGameActivityCompleta } from '../../../packages/core/src/learning/faisca-game-server'
-import { AULAS } from '../../aulas-interativas/construtor/simuladores/missoes/aulas'
-import { AULAS_DA_FAIXA, FAIXAS, RAIZ } from './bibliotecas'
+import { FAIXAS_COM_AULAS } from './aulas'
+import { AULAS_DA_FAIXA, FAIXAS } from './bibliotecas'
 import { missoesDa } from './gerar'
 import { contasDe, type Faixa, type Missao, reais } from './missao'
 import { fatos, passosDaMissao, reproduzir } from './nucleo'
@@ -164,12 +164,14 @@ for (const faixa of pedidas.length ? pedidas : FAIXAS) {
   })
 }
 
-/* ── as aulas do Construtor ── */
-if (!pedidas.length || pedidas.includes('construtor')) {
-  const pasta = resolve(AULAS_DA_FAIXA('construtor'), 'simuladores/cursos')
+/* ── as aulas com missões ── */
+for (const faixa of ['construtor', 'inventor', 'arquiteto'] as const) {
+  if (pedidas.length && !pedidas.includes(faixa)) continue
+  const { missoes: lista, prefixo, totais } = FAIXAS_COM_AULAS[faixa]
+  const pasta = resolve(AULAS_DA_FAIXA(faixa), 'simuladores/cursos')
   let aulas = 0
   let missoes = 0
-  for (const [k, [curso, delas]] of Object.entries(AULAS).entries()) {
+  for (const [k, [curso, delas]] of Object.entries(lista).entries()) {
     for (const f of existsSync(resolve(pasta, curso)) ? readdirSync(resolve(pasta, curso)) : []) {
       const { content } = lerJson(resolve(pasta, curso, f)).blocks.find(
         (b: { key: string }) => b.key === 'faca-voce',
@@ -179,7 +181,7 @@ if (!pedidas.length || pedidas.includes('construtor')) {
         if ('solution' in m.interaction) diz(f, 'a resposta vai para a tela')
       for (const m of content.activity.momentos) {
         const id: string = m.interaction.config.id ?? ''
-        if (!id.startsWith('ct-')) continue
+        if (!id.startsWith(`${prefixo}-`)) continue
         const missao = delas[id.split('-').slice(2).join('-')]
         if (!missao) diz(id, 'não está em aulas.ts')
         else rodada(m.interaction, missao, k)
@@ -188,7 +190,15 @@ if (!pedidas.length || pedidas.includes('construtor')) {
       aulas++
     }
   }
-  if (aulas !== 16 || missoes !== 19) diz('aulas', `${aulas} aulas e ${missoes} missões`)
+  const total = Object.values(lista).reduce((s, a) => s + Object.keys(a).length, 0)
+  const cobertas =
+    faixa === 'arquiteto'
+      ? Object.values(totais).reduce<number>((a, b) => a + b, 0)
+      : Object.values(lista).reduce(
+          (s, a) => s + new Set(Object.keys(a).map((k) => k.split('-')[0])).size,
+          0,
+        )
+  if (aulas !== cobertas || missoes !== total) diz('aulas', `${aulas} aulas e ${missoes} missões`)
   rodadas += missoes
 }
 if (problemas.length) {

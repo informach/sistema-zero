@@ -1,0 +1,243 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-15",
+  "title": "Uma página para a turma",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O jogo sem manual\n\nCriar, documentar e preparar uma página jogável para um público autorizado.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Antes de mostrar para a escola\n\nCriar, documentar e preparar uma página jogável para um público autorizado.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a15-p02\n\nAntes do Faça você, mostre Texto no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nMinha página mostra a meta da corrida. Se eu mudar a meta, preciso mudar a instrução também. Testo como leitora e verifico a autorização da arte e os créditos antes de publicar."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma página de jogo diz o que é, como se joga, como termina e quem fez, e muda junto quando a regra muda, como o manual do Pega-Pipoca da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie uma página de jogo com título, meta e tema.",
+                "hints": [
+                  "O título dá uma identidade à página.",
+                  "Quem abrir a página sem você do lado vai saber como ganhar?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "pagina",
+                  "historia": "No intervalo, um colega abriu o Pega-Pipoca no tablet da sala e ficou parado, sem saber o que fazer nem como ganhar. O jogo estava pronto, mas faltava conversar com quem joga. Uma página de jogo responde a poucas perguntas: o que é o jogo, como se joga, como a partida termina e quem fez. Esse texto é a documentação, e vale tanto quanto a programação, porque deixa outra pessoa jogar sem você do lado. Na fase um, a Debinha escreveu: Pega-Pipoca, pegue as pipocas com o pote, milho queimado não vale ponto, faça 5 pontos para vencer. Responda com o polegar: só com o título, dá para saber como ganhar? Não dá, porque quem diz como ganhar é a meta. E se a meta mudar de 5 para 8, o que precisa mudar junto na página? A instrução precisa acompanhar a meta. Confira a sua página com esse olhar.",
+                  "titulo": "O jogo sem manual",
+                  "quadro": "Escolha sua versão. O manual deve acompanhar a regra do jogo.",
+                  "grupos": [
+                    {
+                      "nome": "Título",
+                      "opcoes": ["Salto lunar", "Rota das estrelas"]
+                    },
+                    {
+                      "nome": "Meta",
+                      "opcoes": ["2 pontos", "3 pontos"]
+                    },
+                    {
+                      "nome": "Tema",
+                      "opcoes": ["Aurora", "Pôr do sol"]
+                    }
+                  ],
+                  "exemplo": [1, 1, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "pagina",
+                  "planos": [
+                    [0, 0, 0],
+                    [0, 0, 1],
+                    [0, 1, 0],
+                    [0, 1, 1],
+                    [1, 0, 0],
+                    [1, 0, 1],
+                    [1, 1, 0],
+                    [1, 1, 1]
+                  ],
+                  "ajuste": "Escolha um título para seu jogo.",
+                  "tente": "Complete as decisões para montar o manual.",
+                  "explanation": "Página pronta para teste. Confira as instruções com alguém antes de publicar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de publicar, confira a autorização de cada imagem de pessoa, dê crédito a todos que ajudaram, inclusive a base pronta e as ferramentas, e escolha quem vai ver, como na página do Pega-Pipoca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Prepare o mural da turma com autorização e créditos.",
+                "hints": [
+                  "De quem é cada imagem da capa, e quem já disse que pode usar?",
+                  "Quem ajudou a fazer o jogo além de você? E quem combinou de ver o mural?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "publicar",
+                  "historia": "A dupla quer mostrar o Pega-Pipoca numa página do mural da escola. “Antes de publicar, vou ler tudo como se fosse de fora.” Na capa, o Dedé pôs uma foto de um colega rindo no intervalo, sem perguntar se ele deixava. Nos créditos estava só feito pelo Dedé, mas a Debinha programou o placar, a base do jogo veio pronta, e uma ferramenta de inteligência artificial deu a ideia do milho queimado. E a página ia ficar aberta para qualquer pessoa da internet. Aponte o que não pode entrar na página sem pedir antes. A foto do colega: imagem de uma pessoa só entra com a autorização dela. E por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta? Assim dá para distinguir o que a dupla criou, o que adaptou e de onde veio a ideia.",
+                  "titulo": "Antes de mostrar para a escola",
+                  "quadro": "A foto mostra um colega, que ainda não foi consultado. O desenho foi feito pela turma para o mural.",
+                  "grupos": [
+                    {
+                      "nome": "Capa",
+                      "opcoes": ["Foto do colega", "Desenho da turma"]
+                    },
+                    {
+                      "nome": "Créditos",
+                      "opcoes": ["Equipe e base do sistema", "Só minha autoria"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Internet aberta", "Turma autorizada"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "publicar",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Quem aparece na foto ainda não autorizou. A capa pode ser essa?",
+                  "tente": "A capa está liberada. Agora: quem contribuiu aparece nos créditos? E quem vai ver o mural?",
+                  "explanation": "Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Manual da corrida",
+              "rever": "O leitor precisa descobrir o que pegar e a quantidade. Veja se a frase combina com a meta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escreva como ganhar a corrida, incluindo quantas estrelas pegar. Use só dados do jogo. Teste o rascunho e publique no mural simulado.",
+                "hints": [
+                  "O leitor precisa descobrir o que pegar e a quantidade. Veja se a frase combina com a meta."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-15-3",
+                  "band": "inventor",
+                  "title": "Manual da corrida",
+                  "goal": "Escreva como ganhar a corrida, incluindo quantas estrelas pegar. Use só dados do jogo. Teste o rascunho e publique no mural simulado.",
+                  "help": "O leitor precisa descobrir o que pegar e a quantidade. Veja se a frase combina com a meta.",
+                  "apps": ["Texto"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Experimentar como leitor",
+                      "app": "Texto",
+                      "say": "Confira a meta e escreva uma instrução sua. Escolha a arte e os créditos. Com o destino Rascunho, use Testar a página.",
+                      "tip": "Use estrelas na sua frase e indique a meta escolhida.",
+                      "done": [
+                        {
+                          "key": "previa"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Publicar a versão",
+                      "app": "Texto",
+                      "say": "Confira se pode usar a capa e reconheça a autoria. Troque o destino para Mural fictício da turma e publique.",
+                      "tip": "Se mudar algo na página, teste o rascunho outra vez.",
+                      "done": [
+                        {
+                          "key": "publicado",
+                          "is": "sim"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "mural"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-15-3",
+                  "rules": [
+                    {
+                      "key": "publicado",
+                      "accept": ["sim"],
+                      "hint": "Volte à prévia e publique o manual com a arte autorizada e os créditos."
+                    }
+                  ],
+                  "example": [
+                    ["ensaiar", "3,1,1,0|Pegue três estrelas para vencer."],
+                    ["ensaiar", "3,1,1,1|Pegue três estrelas para vencer."]
+                  ],
+                  "explanation": "O manual testado acompanha a regra da corrida e reconhece a autoria. Nada foi publicado fora da simulação."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O jogo sem manual",
+      "objective": "Criar, documentar e preparar uma página jogável para um público autorizado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Antes de mostrar para a escola",
+      "objective": "Criar, documentar e preparar uma página jogável para um público autorizado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar, documentar e preparar uma página jogável para um público autorizado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

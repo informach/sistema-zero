@@ -118,6 +118,7 @@ function momentoInicial(
  */
 export function FaiscaGameMomentos({
   rotulo,
+  cabecalho,
   activity,
   answers,
   result,
@@ -126,7 +127,10 @@ export function FaiscaGameMomentos({
   onAnswers,
   onCheck,
 }: {
+  /** Com o computador num dos momentos: o selo que vai na barra do cartão. */
   rotulo?: ReactNode
+  /** O selo e o título, para o momento que não é no computador. */
+  cabecalho?: ReactNode
   activity: PublicFaiscaGameActivity
   answers: LearningAnswers
   result: LearningResult | null
@@ -204,11 +208,11 @@ export function FaiscaGameMomentos({
   const momentoFeito = (i: number) =>
     i < index || (i === index && passou) || Boolean(result?.passed)
 
-  // No computador, o que vem depois mora no pé da aula, no lugar do Conferir.
+  // No computador, o que vem depois mora na mesma fileira, no lugar do Conferir.
   const config = momento.interaction.config
   const noComputador = config.mechanic === 'simulador'
   const programa = noComputador ? praticaDireta(config) : null
-  // A Dica pode estar no rodapé da aula, fora do cartão. Só devolva o teclado a esta rodada.
+  // Depois da Dica e do Rever, devolva o teclado a esta rodada.
   const retomarTeclado =
     programa === 'Digitação'
       ? () => {
@@ -347,7 +351,7 @@ export function FaiscaGameMomentos({
               : {
                   acao: (
                     <Botao
-                      papel="terminar"
+                      papel="seguir"
                       icone={ArrowRight}
                       iconeNoFim
                       onClick={() => irPara(index + 1)}
@@ -432,6 +436,11 @@ export function FaiscaGameMomentos({
     >
       {conteudo}
     </MolduraDaMissao>
+  ) : cabecalho ? (
+    <div className="space-y-5">
+      {cabecalho}
+      {conteudo}
+    </div>
   ) : (
     conteudo
   )

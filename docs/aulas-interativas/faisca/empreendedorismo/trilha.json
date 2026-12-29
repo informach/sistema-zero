@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "faisca",
+  "area": "empreendedorismo",
+  "nome": "Empreendedorismo",
+  "objetivo": "Monte a cesta com as frutas que o Zappy pediu. Conte três frutas e confira o que o cliente pediu. Descubra qual fruta aparece duas vezes e complete a cesta. Atenda três clientes e confira cada cesta antes de entregar.",
+  "metas": [
+    "Reconhecer o pedido. Separar duas frutas iguais. Montar um par diferente.",
+    "Contar os lugares da cesta. Identificar a fruta repetida. Entregar três tipos de fruta.",
+    "Corrigir uma escolha. Comparar a cesta e o pedido. Conferir antes da entrega.",
+    "Atenda três clientes e confira cada cesta antes de entregar."
+  ],
+  "cursos": [
+    {
+      "slug": "empreendedorismo-faisca",
+      "titulo": "Empreendedorismo · Faísca",
+      "bncc": ["EF01MA03"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "empreendedorismo-faisca-basico",
+    "empreendedorismo-faisca-intermediario",
+    "empreendedorismo-faisca-avancado",
+    "empreendedorismo-faisca-desafio-final"
+  ]
+}

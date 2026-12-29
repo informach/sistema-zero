@@ -1,0 +1,499 @@
+{
+  "aula": 12,
+  "titulo": "Razões, proporcionalidade e situações que não são proporcionais",
+  "manifesto": "cursos/matematica-olimpica/12-proporcao.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na viagem de formatura do nono ano, a turma vai fazer uma trilha. No mapa do parque, a escala é um para quatro mil, e a trilha até a cachoeira mede cinco centímetros. [thoughtful] A Debinha fez a conta em três linhas. [curious] Vinte quilômetros a pé num passeio da escola, sério? Qual linha merece desconfiança? [short pause] [confident, clear, unhurried voice] Escala é uma razão: um para quatro mil quer dizer que um centímetro no mapa vale quatro mil centímetros de verdade, na mesma unidade. [reassuring, encouraging voice] Então o vinte mil da linha dois está em centímetros, e a linha três esqueceu a unidade. Como cem centímetros fazem um metro, divida por cem: são duzentos metros. [confident, clear, unhurried voice] Com letras: d é igual a c vezes n. O c são os centímetros medidos no mapa, o n é o número da escala, e o d é a distância real, também em centímetros. [thoughtful] Um limite: a distância é proporcional ao segmento, mas o tempo de caminhada pode não ser. Duzentos metros planos em três minutos não garantem trinta minutos para dois quilômetros com subida. [upbeat, encouraging voice] Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade. [short pause] Um centímetro no mapa vale quatro mil centímetros no terreno.",
+      "cena": {
+        "clipe": "video-12-ideia",
+        "aula": 12,
+        "titulo": "A escala é uma razão",
+        "duracaoEstimadaS": 90,
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "centro-de-visitantes-do-parque",
+        "objetos": ["mapa-da-trilha", "regua", "solucao-em-linhas", "equacao", "perfil-da-trilha"],
+        "planos": [
+          {
+            "ancora": "Na viagem de formatura do nono ano, a turma vai fazer uma trilha.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha fez a conta em três linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Um limite: a distância é proporcional ao segmento, mas o tempo de caminhada pode não ser.",
+            "plano": "medio",
+            "alvo": "perfil-da-trilha"
+          },
+          {
+            "ancora": "Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.",
+            "plano": "conjunto",
+            "alvo": "formula"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem de formatura do nono ano, a turma vai fazer uma trilha.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Centro de visitantes; Debinha e Dedé de mochila diante do painel com o mapa; no canto, “Escala 1 : 4000”; a trilha até a cachoeira em vermelho, com a régua encostada. Helena à esquerda."
+          },
+          {
+            "ancora": "Na viagem de formatura do nono ano, a turma vai fazer uma trilha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem de formatura do nono ano, a turma vai fazer uma trilha.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na viagem de formatura do nono ano, a turma vai fazer uma trilha.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha fez a conta em três linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha em linhas numeradas: 1. “Escala 1 : 4000; trilha de 5 cm.” 2. “5 × 4000 = 20 000.” 3. “Resposta: 20 000 m, ou 20 km.”"
+          },
+          {
+            "ancora": "Vinte quilômetros a pé num passeio da escola, sério?",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Vinte quilômetros a pé num passeio da escola, sério?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vinte quilômetros a pé num passeio da escola, sério?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha merece desconfiança?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Qual linha merece desconfiança?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha merece desconfiança?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual linha merece desconfiança?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Escala é uma razão: um para quatro mil quer dizer que um centímetro no mapa vale quatro mil centímetros de verdade, na mesma unidade.",
+            "alvo": "escala",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do mapa, “1 : 4000” e a leitura “1 cm no mapa → 4000 cm de verdade”; a palavra “cm” acende dos dois lados."
+          },
+          {
+            "ancora": "Então o vinte mil da linha dois está em centímetros, e a linha três esqueceu a unidade.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Na linha 2 aparece “cm” depois de 20 000; a linha 3 ganha contorno e vira “20 000 cm ÷ 100 = 200 m”."
+          },
+          {
+            "ancora": "Com letras: d é igual a c vezes n.",
+            "alvo": "formula",
+            "mecanismo": "aparecer",
+            "detalhe": "d = c × n; embaixo de c, “cm medidos no mapa”; embaixo de n, “número da escala”; embaixo de d, “distância real, em cm”."
+          },
+          {
+            "ancora": "Um limite: a distância é proporcional ao segmento, mas o tempo de caminhada pode não ser.",
+            "alvo": "perfil-da-trilha",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado, o perfil da trilha com um trecho plano e uma subida íngreme; “200 m: 3 min” e “2 km: 30 min?” com um ponto de interrogação."
+          },
+          {
+            "ancora": "Um limite: a distância é proporcional ao segmento, mas o tempo de caminhada pode não ser.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.",
+            "alvo": "formula",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida e a fórmula paradas."
+          },
+          {
+            "ancora": "Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta o que o um e o quatro mil da escala querem dizer, com a unidade.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução em linhas corrigida e a fórmula com o significado de cada letra, paradas, enquanto quem assiste explica a escala com a unidade"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] De volta à sala, a Debinha comparou dois mapas da viagem. No mapa grande, escala um para dois mil, a lanchonete fica a seis centímetros do portão. No folheto, escala um para seis mil, o mirante fica a três centímetros. [engaging, energetic, conversational voice] O Dedé foi direto: a escala do folheto é o triplo, então o mirante fica três vezes mais longe que a lanchonete. A Debinha usou d igual a c vezes n nos dois mapas: seis vezes dois mil dá doze mil centímetros, cento e vinte metros; três vezes seis mil dá dezoito mil centímetros, cento e oitenta metros. [curious] O mirante não ficou três vezes mais longe. Onde o atalho do Dedé falhou? [short pause] [pleased, lively voice] O atalho só vale se o segmento for o mesmo. Aqui o n triplicou, mas o c caiu pela metade, e a distância ficou só uma vez e meia maior. A fórmula da Debinha mostra as duas grandezas e serve em qualquer caso.\n\n[engaging, energetic, conversational voice] Num mapa com dois quadrados por dois, cada quadrado de um metro de lado representa um metro quadrado. Vou trocar só a escala, mantendo o desenho. Agora vamos testar uma segunda ideia. Com equipes iguais e trabalho divisível, duplico as equipes e comparo o tempo. Vou conferir se o produto continua igual.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: medir no mapa, lembrar que cada centímetro vale dois mil e quinhentos e passar a metros. [engaging, energetic, conversational voice] A escala é um para dois mil e quinhentos, e a régua ainda está guardada. [curious] Antes de medir, aposte: três centímetros nessa escala dão mais ou menos que cem metros na rua? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-12-ideia-1",
+        "aula": 12,
+        "titulo": "O atalho e a fórmula",
+        "duracaoEstimadaS": 125,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "mapa-grande",
+          "folheto",
+          "equacao",
+          "cartao-do-plano",
+          "mapa-do-jogo",
+          "regua",
+          "computador-aq-2-12-3",
+          "computador-aq-2-12-4"
+        ],
+        "planos": [
+          {
+            "ancora": "De volta à sala, a Debinha comparou dois mapas da viagem.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi direto: a escala do folheto é o triplo, então o mirante fica três vezes mais longe que a lanchonete.",
+            "plano": "comparacao",
+            "alvo": "atalho-do-dede"
+          },
+          {
+            "ancora": "Num mapa com dois quadrados por dois, cada quadrado de um metro de lado representa um metro quadrado",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-12-3"
+          },
+          {
+            "ancora": "Com equipes iguais e trabalho divisível, duplico as equipes e comparo o tempo",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-12-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A escala é um para dois mil e quinhentos, e a régua ainda está guardada.",
+            "plano": "conjunto",
+            "alvo": "mapa-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "De volta à sala, a Debinha comparou dois mapas da viagem.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; na carteira, o mapa grande com “1 : 2000” e a lanchonete a 6 cm do portão; ao lado, o folheto com “1 : 6000” e o mirante a 3 cm. Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "De volta à sala, a Debinha comparou dois mapas da viagem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "De volta à sala, a Debinha comparou dois mapas da viagem.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "De volta à sala, a Debinha comparou dois mapas da viagem.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé foi direto: a escala do folheto é o triplo, então o mirante fica três vezes mais longe que a lanchonete.",
+            "alvo": "atalho-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o atalho do Dedé: “escala × 3 → distância × 3”."
+          },
+          {
+            "ancora": "A Debinha usou d igual a c vezes n nos dois mapas: seis vezes dois mil dá doze mil centímetros, cento e vinte metros; três vezes seis mil dá dezoito mil centímetros, cento e oitenta metros.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 6 × 2000 = 12 000 cm = 120 m e 3 × 6000 = 18 000 cm = 180 m."
+          },
+          {
+            "ancora": "O mirante não ficou três vezes mais longe.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O mirante não ficou três vezes mais longe.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O mirante não ficou três vezes mais longe.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O atalho só vale se o segmento for o mesmo.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "No atalho, “só com o mesmo c” aparece embaixo; nas contas, o c e o n ganham cores diferentes; 180 ÷ 120 = 1,5."
+          },
+          {
+            "ancora": "Num mapa com dois quadrados por dois, cada quadrado de um metro de lado representa um metro quadrado",
+            "alvo": "computador-aq-2-12-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Se o lado dobra, a área dobra?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Use largura 3, altura 5 e um metro por quadrado. Use Testar. Mantenha largura e altura e use dois metros por quadrado. Use Testar. Indicar o treino de digitação como opcional. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Com equipes iguais e trabalho divisível, duplico as equipes e comparo o tempo",
+            "alvo": "computador-aq-2-12-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Mais equipes, menos horas?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Mantenha o trabalho total. Registre duas quantidades diferentes de equipes e compare as horas. Mantenha o trabalho total. Registre duas quantidades diferentes de equipes e compare as horas. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2500”, “Passar a metros”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A escala é um para dois mil e quinhentos, e a régua ainda está guardada.",
+            "alvo": "mapa-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o mapa com o segmento, a escala “1 : 2500” no canto e a régua fora do segmento."
+          },
+          {
+            "ancora": "A escala é um para dois mil e quinhentos, e a régua ainda está guardada.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de medir, aposte: três centímetros nessa escala dão mais ou menos que cem metros na rua?",
+            "alvo": "mapa-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma medida no mapa."
+          },
+          {
+            "ancora": "Antes de medir, aposte: três centímetros nessa escala dão mais ou menos que cem metros na rua?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos. Na planta, o corredor das salas mede doze centímetros. [engaging, energetic, conversational voice] Ele escreveu a solução em quatro linhas. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. Um metro tem cem centímetros, e não mil. Dividir por mil deu um número dez vezes menor que o certo. [thoughtful] Dá para desconfiar até antes da conta: um corredor de seis metros com oito salas não cabe. O critério é conferir a unidade e o tamanho do resultado. [pleased, lively voice] O Dedé corrigiu: seis mil dividido por cem dá sessenta metros. E conferiu de volta: sessenta metros são seis mil centímetros, e seis mil dividido por quinhentos dá os doze centímetros da planta. [upbeat, encouraging voice] Refaça em voz alta a conferência de ida e volta, com os números do Dedé. [short pause] Doze centímetros vezes quinhentos dão sessenta metros. Na volta, doze centímetros.",
+      "cena": {
+        "clipe": "video-12-conferir",
+        "aula": 12,
+        "titulo": "Revisão com critério: a unidade da planta",
+        "duracaoEstimadaS": 68,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": ["planta-da-escola", "regua", "solucao-em-linhas", "seta-de-ida-e-volta"],
+        "planos": [
+          {
+            "ancora": "Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a solução em quatro linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé corrigiu: seis mil dividido por cem dá sessenta metros.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência de ida e volta, com os números do Dedé.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; a planta da escola em papel grande com “Escala 1 : 500” e o corredor medido pela régua: 12 cm. Dedé e Debinha debruçados. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a solução em quatro linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em linhas numeradas: 1. “1 : 500: 1 cm vale 500 cm.” 2. “12 × 500 = 6000 cm.” 3. “1 m tem 1000 cm: 6000 ÷ 1000 = 6 m.” 4. “Resposta: o corredor tem 6 m.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O “1000” da linha 3 ganha contorno; ao lado, uma régua de 1 m com as marcas de 10 em 10 até 100 cm."
+          },
+          {
+            "ancora": "Dá para desconfiar até antes da conta: um corredor de seis metros com oito salas não cabe.",
+            "alvo": "corredor",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da planta, um corredor de 6 m desenhado com oito portas espremidas e sobrepostas."
+          },
+          {
+            "ancora": "O Dedé corrigiu: seis mil dividido por cem dá sessenta metros.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O Dedé troca a linha 3 por “1 m tem 100 cm: 6000 ÷ 100 = 60 m”; uma seta de volta vai de 60 m a 6000 cm e a 12 cm."
+          },
+          {
+            "ancora": "O Dedé corrigiu: seis mil dividido por cem dá sessenta metros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu: seis mil dividido por cem dá sessenta metros.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu: seis mil dividido por cem dá sessenta metros.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência de ida e volta, com os números do Dedé.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida parada, com a seta de ida e volta."
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência de ida e volta, com os números do Dedé.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência de ida e volta, com os números do Dedé.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência de ida e volta, com os números do Dedé.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução corrigida do Dedé com a conferência de ida e volta, parada, enquanto quem assiste a refaz em voz alta"
+      }
+    }
+  ]
+}

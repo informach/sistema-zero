@@ -1,12 +1,18 @@
 /** As regras e o exemplo de uma missão do computador, em frases para a equipe. */
 import {
   type Command,
+  decisao,
+  eixos,
   executar,
   iniciar,
+  lerRede,
   type Machine,
   painelDe,
   type RegraDaMissao,
+  rotulosFluxo,
   type SimConfig,
+  testar,
+  usaNumero,
 } from '@sistemazero/core/activity-games/simulador'
 
 const CRIADO: Record<string, string> = {
@@ -95,6 +101,17 @@ function nomes(c: SimConfig, s: Machine | null) {
 }
 
 /** O que a regra pede, dito como um fato: "Há uma cópia de Mapa de hoje em Este PC". */
+function parametros(c: SimConfig, dado: string) {
+  const [valores = '', texto] = dado.split('|')
+  const nums = valores.split(',').map(Number)
+  return (
+    (typeof c.workshop === 'string'
+      ? eixos(c.workshop)
+          .map(([nome, op], i) => `${nome} em ${op[nums[i] ?? 0]}`)
+          .join(', ')
+      : '') + (texto ? ` · ${texto}` : '')
+  )
+}
 export function regraEmPalavras(c: SimConfig, regra: RegraDaMissao, s: Machine | null): string {
   const n = nomes(c, s)
   const [tipo = '', a = '', b = ''] = regra.key.split(':')
@@ -257,6 +274,32 @@ export function regraEmPalavras(c: SimConfig, regra: RegraDaMissao, s: Machine |
       return `Quem recebe é ${n.contato(v)}`
     case 'pix':
       return `Pagou ${reais(v)} no Pix`
+    case 'ensaio':
+      return `Testou ${parametros(c, a)}`
+    case 'resultado':
+      return `Entrada ${c.flow?.entradas[Number(a)]} devolve ${v}`
+    case 'comparou':
+      return 'Registrou duas versões que atendem às condições do desafio'
+    case 'explicou':
+      return 'Salvou a explicação da revisão'
+    case 'estrutura':
+      return c.flow?.exige
+        ? `Executou o bloco ${rotulosFluxo[c.flow.exige]}`
+        : 'Executou a estrutura pedida'
+    case 'lista':
+      return `Lista ${Number(a) + 1} produz [${v}]`
+    case 'estado':
+      return `Estado final na entrada ${Number(a) + 1} igual a ${v}`
+    case 'oficina':
+      return 'Cumpriu o pedido da Oficina de Ideias'
+    case 'caminhos':
+      return 'Usou uma decisão no fluxo'
+    case 'privado':
+      return 'Testou o gravador com acesso mínimo e encerrou o uso'
+    case 'publicado':
+      return 'Testou e publicou a página no mural simulado'
+    case 'revisao':
+      return `Reabriu a cópia de ${n.arquivo(a)} com o nome ${v}`
     case 'digitou':
       return 'Completou a rodada de digitação'
     default:
@@ -285,6 +328,30 @@ function acao(c: SimConfig, s: Machine, [chave, v]: Command): string {
   switch (tipo) {
     case 'campo':
       return `Responder “${v}”`
+    case 'prever':
+      return 'Registrar uma hipótese inicial sem nota'
+    case 'investigar':
+      return `Registrar versão · ${c.lab ? (testar(c.lab, v) ?? 'Confira os dados') : c.title}`
+    case 'revisarLab':
+      return `Explicar a mudança · ${v}`
+    case 'oficina':
+      return `Testar o pedido ${c.title} e concluir após conferir o prazo e o custo`
+    case 'ensaiar':
+      return `Testar ${parametros(c, v)}`
+    case 'fluxo':
+      return (
+        'Ligar os blocos · ' +
+        lerRede(v)
+          ?.map(([op, num, a, b], i) => {
+            const bloco = `${i + 1}. ${rotulosFluxo[op]}${usaNumero(op) ? ` ${num}` : ''}`
+            if (op === 'voltar' || op === 'somarRetorno') return bloco
+            if (op === 'chamar') return `${bloco} → chamada ${a}, retorno ${b || 'fim'}`
+            return `${bloco} → ${decisao(op) ? `sim ${a || 'fim'}, não ${b || 'fim'}` : a || 'fim'}`
+          })
+          .join(' / ')
+      )
+    case 'rodar':
+      return `Executar com entrada ${c.flow?.entradas[Number(v)]}`
     case 'copiar':
       return `Copiar ${varios()}`
     case 'recortar':

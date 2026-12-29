@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-visionario-desafio-final",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-visionario-desafio-final",
+    "title": "Empreendedorismo · Visionário · Desafio final",
+    "description": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O circuito sustentável",
+      "invitation": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+      "label": "Oficina de Ideias · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "vs.oficina.10",
+      "contentVersion": 2,
+      "content": {
+        "title": "O circuito sustentável",
+        "description": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Desafio final",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · O circuito sustentável",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-vs-s18-1",
+                      "band": "visionario",
+                      "title": "O circuito sustentável",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "O circuito sustentável",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 18
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-vs-s18-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "60,5,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs.oficina.10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "vs.oficina.10:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · O circuito sustentável",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-vs-s18-2",
+                      "band": "visionario",
+                      "title": "O circuito sustentável",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "O circuito sustentável",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 18
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-vs-s18-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "90,5,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs.oficina.10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "vs.oficina.10:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · O circuito sustentável",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-vs-s18-3",
+                      "band": "visionario",
+                      "title": "O circuito sustentável",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "O circuito sustentável",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 18
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-vs-s18-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "110,5,1"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs.oficina.10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "vs.oficina.10:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "O circuito sustentável",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Substitua descartáveis em três eventos e mantenha a operação viável.",
+              "objective": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+              "prerequisites": ["Ter praticado o nível Avançado."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "vs.oficina.10",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-visionario"],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

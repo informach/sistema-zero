@@ -1,0 +1,467 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-12-medidas",
+  "title": "Área e perímetro são perguntas diferentes",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: Menos palco, mais fita\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-ideia-1",
+      "plannedVideo": "Título: Dividir ou completar\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nTrace uma diagonal no retângulo. Se eu girar um dos triângulos meia volta, ele cobre o outro.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNeste quadro as barras têm comprimento fixo. Empurro o topo e depois travo a diagonal para criar dois triângulos."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a área é a área toda menos o pedaço que saiu. Área e contorno são perguntas diferentes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro.",
+                "hints": ["Conte uma linha: 8. Quantas linhas de 8 há?"],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 1,
+                  "colunas": 8,
+                  "linhas": 7,
+                  "pedaco": {
+                    "x": 5,
+                    "y": 0,
+                    "w": 3,
+                    "h": 3
+                  },
+                  "contas": ["total", "sobra"],
+                  "registro": [2, 2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "previsao": {
+                    "pergunta": "Tirar o pedaço do canto diminui a área. E o contorno?",
+                    "opcoes": ["Diminui também", "Pode ficar igual"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que a área diminuiu e o contorno não?",
+                    "itens": [
+                      "Porque área e contorno são a mesma coisa.",
+                      "Tirar o canto tira quadradinhos, mas a borda só muda de lugar.",
+                      "Porque 56 − 9 = 47 vale para os dois."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 56,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "7 mais 8 não conta os quadradinhos. São 7 linhas de 8."
+                        }
+                      ],
+                      "outro": "Conte: são 7 linhas, cada uma com 8 quadradinhos."
+                    },
+                    {
+                      "certo": 47,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "56 era antes de tirar."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é o contorno. A área conta os quadradinhos."
+                        }
+                      ],
+                      "outro": "Confira: a área toda menos os quadradinhos do pedaço."
+                    }
+                  ],
+                  "proximos": ["Isso, 56! Agora tire o pedaço: arraste para fora ou toque nele."],
+                  "diminui": "Tirar diminui. O pedaço saiu do retângulo.",
+                  "explanation": "Isso! A área toda é 56. Tirando 9, sobram 47 quadradinhos.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Área conta quadradinhos; contorno mede a borda.",
+                      "Isso! A área toda é 56. Tirando 9, sobram 47 quadradinhos.",
+                      "47 é a área. O contorno continuou 30."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire o pedaço do canto. Quantos quadradinhos sobram?",
+                "hints": ["Primeiro a área toda, depois tire o pedaço."],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 2,
+                  "colunas": 10,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 4,
+                    "h": 2
+                  },
+                  "contas": ["sobra"],
+                  "registro": [2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "previsao": {
+                    "pergunta": "10 por 6 menos 4 por 2: a área fica acima de 50?",
+                    "opcoes": ["Acima", "Abaixo"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 52?",
+                    "itens": [
+                      "60 quadradinhos menos os 8 do pedaço.",
+                      "10 + 6 + 10 + 6 = 32.",
+                      "Porque 4 × 13 = 52."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 52,
+                      "erros": [
+                        {
+                          "valor": 60,
+                          "fala": "60 era antes de tirar."
+                        },
+                        {
+                          "valor": 32,
+                          "fala": "32 é o contorno. A área conta os quadradinhos."
+                        },
+                        {
+                          "valor": 68,
+                          "fala": "Tirar diminui."
+                        }
+                      ],
+                      "outro": "Confira: a área toda, 6 linhas de 10, menos o pedaço."
+                    }
+                  ],
+                  "diminui": "Tirar diminui.",
+                  "explanation": "Isso! 60 menos 8: sobram 52 quadradinhos.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 60 menos 8: sobram 52 quadradinhos.",
+                      "32 é o contorno. A área conta os quadradinhos.",
+                      "Conta que bate por acaso não prova. 60 − 8 = 52 explica."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Metade da placa",
+              "rever": "As metades têm a mesma base e altura do retângulo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corte na diagonal a placa de seis por quatro. Compare os testes antes de concluir.",
+                "hints": ["As metades têm a mesma base e altura do retângulo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-12-3",
+                  "band": "inventor",
+                  "title": "Metade da placa",
+                  "goal": "Corte na diagonal a placa de seis por quatro. Compare os testes antes de concluir.",
+                  "help": "As metades têm a mesma base e altura do retângulo.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que dividimos a área do retângulo por dois?",
+                      "choices": [
+                        "A diagonal divide todos os lados ao meio",
+                        "A diagonal forma duas peças de mesma área"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Corte na diagonal a placa de seis por quatro. Use Testar.",
+                      "tip": "As metades têm a mesma base e altura do retângulo.",
+                      "done": [
+                        {
+                          "key": "ensaio:6,4,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Conserve só um triângulo da mesma placa. Use Testar.",
+                      "tip": "As metades têm a mesma base e altura do retângulo.",
+                      "done": [
+                        {
+                          "key": "ensaio:6,4,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "As metades têm a mesma base e altura do retângulo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "recorte"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-12-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:6,4,1",
+                      "accept": ["sim"],
+                      "hint": "Corte na diagonal a placa de seis por quatro."
+                    },
+                    {
+                      "key": "ensaio:6,4,2",
+                      "accept": ["sim"],
+                      "hint": "Conserve só um triângulo da mesma placa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A diagonal forma duas peças de mesma área"],
+                      "hint": "As metades têm a mesma base e altura do retângulo."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "6,4,1"],
+                    ["ensaiar", "6,4,2"],
+                    ["campo:fim", "A diagonal forma duas peças de mesma área"]
+                  ],
+                  "explanation": "Base vezes altura dá a área do retângulo. O triângulo ocupa metade."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "A moldura articulada",
+              "rever": "Ao travar, tente o mesmo deslocamento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use lado articulado de quatro e topo sem deslocamento, com a diagonal solta. Compare os testes antes de concluir.",
+                "hints": ["Ao travar, tente o mesmo deslocamento."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-12-4",
+                  "band": "inventor",
+                  "title": "A moldura articulada",
+                  "goal": "Use lado articulado de quatro e topo sem deslocamento, com a diagonal solta. Compare os testes antes de concluir.",
+                  "help": "Ao travar, tente o mesmo deslocamento.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O quadrado também é retângulo?",
+                      "choices": ["Sim, tem quatro ângulos retos", "Não, seus lados são iguais"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Use lado articulado de quatro e topo sem deslocamento, com a diagonal solta. Use Testar.",
+                      "tip": "Ao travar, tente o mesmo deslocamento.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mova o topo duas unidades. Use Testar.",
+                      "tip": "Ao travar, tente o mesmo deslocamento.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,0,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Mantenha os valores e trave a diagonal. Use Testar.",
+                      "tip": "Ao travar, tente o mesmo deslocamento.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,1,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Ao travar, tente o mesmo deslocamento.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "quadro"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-12-4",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0,4",
+                      "accept": ["sim"],
+                      "hint": "Use lado articulado de quatro e topo sem deslocamento, com a diagonal solta."
+                    },
+                    {
+                      "key": "ensaio:2,0,4",
+                      "accept": ["sim"],
+                      "hint": "Mova o topo duas unidades."
+                    },
+                    {
+                      "key": "ensaio:2,1,4",
+                      "accept": ["sim"],
+                      "hint": "Mantenha os valores e trave a diagonal."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Sim, tem quatro ângulos retos"],
+                      "hint": "Ao travar, tente o mesmo deslocamento."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0,4"],
+                    ["ensaiar", "2,0,4"],
+                    ["ensaiar", "2,1,4"],
+                    ["campo:fim", "Sim, tem quatro ângulos retos"]
+                  ],
+                  "explanation": "O quadrado reúne propriedades de mais de uma família. A diagonal impede a deformação."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: a borda que muda de lugar\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Menos palco, mais fita",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Dividir ou completar",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: a borda que muda de lugar",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
+}

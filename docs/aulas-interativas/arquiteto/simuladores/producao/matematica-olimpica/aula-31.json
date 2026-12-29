@@ -1,0 +1,389 @@
+{
+  "aula": 31,
+  "titulo": "Lados, cantos e decomposições de polígonos",
+  "manifesto": "cursos/matematica-olimpica/31-poligonos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na robótica, o Dedé e a Debinha programam um robô que desenha polígonos, e o programa precisa saber quanto somam os ângulos de dentro. [engaging, energetic, conversational voice] A hipótese do Dedé: ligar cada canto ao centro, contar os triângulos e somar cento e oitenta para cada um. Ele escreveu a solução em linhas para o quadrado. [curious] Um quadrado tem quatro ângulos retos. Qual linha não passa nesse teste? [short pause] [reassuring, encouraging voice] Quatro ângulos retos somam trezentos e sessenta. A linha três soma também os ângulos em volta do centro, que não são ângulos do quadrado: sobrou uma volta inteira. [engaging, energetic, conversational voice] A Debinha propôs outro corte, ligando um canto só aos cantos que não são vizinhos. De um canto, as diagonais cortam o polígono em triângulos que não se sobrepõem. [thoughtful] Agora todo ângulo de triângulo é um pedaço de um ângulo do polígono. Em geral, a soma é n menos dois, vezes cento e oitenta graus: n é o número de lados, n menos dois conta os triângulos, porque os dois lados do canto amarelo não ganham triângulo próprio, e cento e oitenta é a soma de cada triângulo. [curious] E se um canto do polígono apontar para dentro? [thoughtful] Boa pergunta, Zappy! Aí uma diagonal pode sair da figura: o corte por um canto vale para polígonos convexos. E dividir a soma pelo número de lados só dá cada ângulo quando todos são iguais. [upbeat, encouraging voice] Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos. [short pause] Duas diagonais do mesmo vértice formam três triângulos.",
+      "cena": {
+        "clipe": "video-31-ideia",
+        "aula": 31,
+        "titulo": "Triângulos que não se sobrepõem",
+        "duracaoEstimadaS": 109,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "robo-de-desenho",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "poligono",
+          "diagonal",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha programam um robô que desenha polígonos, e o programa precisa saber quanto somam os ângulos de dentro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas para o quadrado.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "E se um canto do polígono apontar para dentro?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "limite"
+          },
+          {
+            "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha programam um robô que desenha polígonos, e o programa precisa saber quanto somam os ângulos de dentro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório de ideias; o robô de desenho sobre uma folha grande com um pentágono traçado; Dedé ao notebook, Debinha ao lado da folha. Helena à esquerda."
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha programam um robô que desenha polígonos, e o programa precisa saber quanto somam os ângulos de dentro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha programam um robô que desenha polígonos, e o programa precisa saber quanto somam os ângulos de dentro.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha programam um robô que desenha polígonos, e o programa precisa saber quanto somam os ângulos de dentro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas para o quadrado.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de investigação; na área Hipótese, um quadrado com quatro triângulos até o centro. Ao lado, a solução do Dedé em linhas numeradas: 1. Quadrado: 4 lados. 2. Do centro saem 4 triângulos. 3. 4 × 180 = 720. 4. O quadrado soma 720°."
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas para o quadrado.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Um quadrado tem quatro ângulos retos.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; ao lado das linhas, o quadrado com os quatro cantos marcados com o símbolo de ângulo reto."
+          },
+          {
+            "ancora": "Um quadrado tem quatro ângulos retos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Um quadrado tem quatro ângulos retos.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Um quadrado tem quatro ângulos retos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quatro ângulos retos somam trezentos e sessenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Na linha 3, os quatro ângulos do centro ganham contorno laranja e se juntam num círculo marcado 360°; a linha 3 fica riscada."
+          },
+          {
+            "ancora": "Quatro ângulos retos somam trezentos e sessenta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha propôs outro corte, ligando um canto só aos cantos que não são vizinhos.",
+            "alvo": "teste",
+            "mecanismo": "trajeto",
+            "detalhe": "Área Teste: um hexágono com o canto de cima amarelo; três diagonais saem dele, uma de cada vez, e quatro triângulos se pintam, numerados."
+          },
+          {
+            "ancora": "A Debinha propôs outro corte, ligando um canto só aos cantos que não são vizinhos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora todo ângulo de triângulo é um pedaço de um ângulo do polígono.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do hexágono: (n − 2) × 180°; sob cada símbolo, a legenda: n = lados; n − 2 = triângulos; 180° = soma de um triângulo. No hexágono: (6 − 2) × 180° = 720°."
+          },
+          {
+            "ancora": "E se um canto do polígono apontar para dentro?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se um canto do polígono apontar para dentro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se um canto do polígono apontar para dentro?",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "E se um canto do polígono apontar para dentro?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "limite",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado, um polígono com um canto para dentro e uma diagonal tracejada que sai dele, em vermelho; embaixo, “÷ n só se for regular”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado, com um pentágono vazio e o canto amarelo ao lado."
+          },
+          {
+            "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com o hexágono cortado em quatro triângulos e a fórmula com a legenda, parados, enquanto quem assiste explica com o pentágono"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O robô já sabe o hexágono, com setecentos e vinte graus. Agora ele vai desenhar um heptágono, de sete lados. [engaging, energetic, conversational voice] O Dedé traçou as diagonais do heptágono e contou de novo: cinco triângulos, novecentos graus. [confident, clear, unhurried voice] Não vou traçar tudo de novo: eu parto do hexágono. [engaging, energetic, conversational voice] Um lado a mais é um triângulo a mais, e cada triângulo soma cento e oitenta graus. [curious] Os dois chegaram a novecentos. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] O desenho do Dedé mostra os triângulos de verdade, mas pede tudo de novo a cada polígono. A ideia da Debinha mostra o que muda de um polígono para outro, e serve também para lados a menos: cada lado a menos é um triângulo a menos. É o que n menos dois, vezes cento e oitenta, já diz.\n\n[engaging, energetic, conversational voice] Vou prolongar duas paralelas e passar uma transversal. Se deslizo um cruzamento até o outro, os ângulos correspondentes se sobrepõem. Agora vamos testar uma segunda ideia. Um ângulo tem vértice no centro. O outro tem vértice sobre a circunferência. Vou marcar os mesmos extremos do arco e comparar os dois.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, as diagonais de um canto; depois, contar os triângulos; e, por fim, cento e oitenta para cada um. [engaging, energetic, conversational voice] O polígono tem catorze lados, e o canto amarelo está no alto. [curious] Antes de traçar, faça a sua aposta: a soma dos ângulos do polígono de catorze lados passa de dois mil graus? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-31-aplicar",
+        "aula": 31,
+        "titulo": "Um lado a mais",
+        "duracaoEstimadaS": 118,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "poligono",
+          "diagonal",
+          "tabela-de-casos",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-aq-2-31-3",
+          "computador-aq-2-31-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O robô já sabe o hexágono, com setecentos e vinte graus.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé traçou as diagonais do heptágono e contou de novo: cinco triângulos, novecentos graus.",
+            "plano": "comparacao",
+            "alvo": "estrategia-do-dede"
+          },
+          {
+            "ancora": "Vou prolongar duas paralelas e passar uma transversal",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-31-3"
+          },
+          {
+            "ancora": "Um ângulo tem vértice no centro",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-31-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O polígono tem catorze lados, e o canto amarelo está no alto.",
+            "plano": "conjunto",
+            "alvo": "poligono-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O robô já sabe o hexágono, com setecentos e vinte graus.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório; na folha, o hexágono pronto com 720° escrito; ao lado, um heptágono ainda sem diagonais. Dedé e Debinha à bancada; Helena à esquerda."
+          },
+          {
+            "ancora": "O robô já sabe o hexágono, com setecentos e vinte graus.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O robô já sabe o hexágono, com setecentos e vinte graus.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O robô já sabe o hexágono, com setecentos e vinte graus.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé traçou as diagonais do heptágono e contou de novo: cinco triângulos, novecentos graus.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "trajeto",
+            "detalhe": "Metade esquerda: o heptágono com 4 diagonais e 5 triângulos numerados; embaixo, 5 × 180 = 900°."
+          },
+          {
+            "ancora": "Não vou traçar tudo de novo: eu parto do hexágono.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Não vou traçar tudo de novo: eu parto do hexágono.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Um lado a mais é um triângulo a mais, e cada triângulo soma cento e oitenta graus.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, mesma altura: o hexágono e um triângulo novo encostado num lado, que vira heptágono; embaixo, 720 + 180 = 900°."
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O desenho do Dedé mostra os triângulos de verdade, mas pede tudo de novo a cada polígono.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do Dedé, o rótulo “Mostra os triângulos”; embaixo da Debinha, “Mostra a mudança”; uma tabela pequena: 5 lados 540°, 6 lados 720°, 7 lados 900°, com setas +180 entre as linhas."
+          },
+          {
+            "ancora": "Vou prolongar duas paralelas e passar uma transversal",
+            "alvo": "computador-aq-2-31-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar Ângulos no cruzamento. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre duas inclinações de AC movendo C. Compare os ângulos correspondentes e os suplementares. Registre duas inclinações de AC movendo C. Compare os ângulos correspondentes e os suplementares. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Um ângulo tem vértice no centro",
+            "alvo": "computador-aq-2-31-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar Do arco ao ângulo inscrito. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Arraste C para orientar o raio AD. Registre dois arcos menores distintos. Compare o ângulo central com o inscrito. Arraste C para orientar o raio AD. Registre dois arcos menores distintos. Compare o ângulo central com o inscrito. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O polígono tem catorze lados, e o canto amarelo está no alto.",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o polígono de 14 lados com os cantos marcados e o canto de cima amarelo; nenhuma diagonal."
+          },
+          {
+            "ancora": "O polígono tem catorze lados, e o canto amarelo está no alto.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de traçar, faça a sua aposta: a soma dos ângulos do polígono de catorze lados passa de dois mil graus?",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma diagonal aparece."
+          },
+          {
+            "ancora": "Antes de traçar, faça a sua aposta: a soma dos ângulos do polígono de catorze lados passa de dois mil graus?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

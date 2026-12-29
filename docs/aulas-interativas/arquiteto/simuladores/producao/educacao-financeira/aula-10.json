@@ -1,0 +1,341 @@
+{
+  "aula": 10,
+  "titulo": "Poupança e títulos públicos",
+  "manifesto": "cursos/educacao-financeira/aula-10.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Poupar é uma ação: separar parte do dinheiro hoje para usar depois, e dá para fazer isso num cofrinho, numa conta ou num envelope. Poupança é outra coisa: é um produto do banco, com uma regra própria de rendimento. A avó de Dedé gosta da poupança, e ele resolveu entender como ela funciona.\n\n[confident, clear, unhurried voice] Cada depósito na poupança tem uma data de aniversário: o mesmo dia do mês em que o dinheiro entrou. Isso vale para o exemplo do dia quinze. Para depósitos dos dias vinte e nove, trinta ou trinta e um, a contagem começa no primeiro dia do mês seguinte. Os valores e as taxas aqui são hipóteses de estudo. Se a avó depositou trezentos reais em quinze de agosto, o aniversário desse depósito é quinze de setembro, e é nessa data que o rendimento do ciclo é creditado. Nesta aula, a regra da poupança fica simples: uma parte chamada TR vale zero, e o adicional é de meio por cento ao mês. Meio por cento de trezentos é metade de um por cento: um real e cinquenta, que aparecem no extrato em quinze de setembro. E, quando quiser, a avó pode pedir o dinheiro de volta, em qualquer dia.\n\n[curious] Agora um depósito único de oitocentos reais, feito em dez de abril, com a mesma regra: TR igual a zero e meio por cento ao mês. O aniversário é dez de maio. Antes de calcular, um palpite: quanto rende o ciclo completo?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a10-p01",
+        "aula": 10,
+        "duracaoEstimadaS": 110,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "sala-avo",
+        "objetos": [
+          "cofrinho",
+          "envelope",
+          "caderneta",
+          "figurante-avo",
+          "calendario-dois-meses",
+          "bolo-aniversario",
+          "cartao-tr-zero",
+          "barra-centesimos",
+          "calendario-abril-maio"
+        ],
+        "planos": [
+          {
+            "ancora": "Poupar é uma ação",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "A avó de Dedé gosta da poupança",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Cada depósito na poupança tem uma data de aniversário",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "uma parte chamada TR vale zero",
+            "plano": "detalhe",
+            "alvo": "cartões"
+          },
+          {
+            "ancora": "Meio por cento de trezentos é metade de um por cento",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "a avó pode pedir o dinheiro de volta, em qualquer dia",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Poupar é uma ação",
+            "alvo": "caderneta",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Três jeitos de poupar lado a lado: cofrinho, envelope e uma conta desenhada; depois, uma caderneta com o rótulo poupança, separada deles."
+          },
+          {
+            "ancora": "Poupar é uma ação",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A avó de Dedé gosta da poupança",
+            "alvo": "figurante-avo",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da avó: ela, figurante, mostra a caderneta a Dedé, que se inclina para ver."
+          },
+          {
+            "ancora": "Cada depósito na poupança tem uma data de aniversário",
+            "alvo": "bolo-aniversario",
+            "mecanismo": "aparecer",
+            "detalhe": "Um calendário de agosto e setembro; o dia 15 de agosto ganha uma moeda e o dia 15 de setembro, um bolinho de aniversário."
+          },
+          {
+            "ancora": "Cada depósito na poupança tem uma data de aniversário",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "uma parte chamada TR vale zero",
+            "alvo": "cartao-tr-zero",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões: TR = 0 e adicional 0,5% ao mês, presos à caderneta."
+          },
+          {
+            "ancora": "uma parte chamada TR vale zero",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Meio por cento de trezentos é metade de um por cento",
+            "alvo": "barra-centesimos",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma barra de 300 em cem segmentos; metade de um segmento acende com 1,50 e desliza até o bolinho de 15 de setembro."
+          },
+          {
+            "ancora": "Meio por cento de trezentos é metade de um por cento",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "a avó pode pedir o dinheiro de volta, em qualquer dia",
+            "alvo": "caderneta",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma porta aberta desenhada ao lado do calendário, sem cadeado."
+          },
+          {
+            "ancora": "a avó pode pedir o dinheiro de volta, em qualquer dia",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora um depósito único de oitocentos reais, feito em dez de abril",
+            "alvo": "calendario-abril-maio",
+            "mecanismo": "aparecer",
+            "detalhe": "Um calendário novo de abril e maio: 800 no dia 10 de abril e um bolinho em 10 de maio, com o lugar do rendimento vazio."
+          },
+          {
+            "ancora": "quanto rende o ciclo completo?",
+            "alvo": "calendario-abril-maio",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário de abril e maio parado, o lugar do rendimento vazio pulsando no bolinho. Pausa de 4 s."
+          },
+          {
+            "ancora": "quanto rende o ciclo completo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O calendário de abril e maio com o depósito de 800 e o bolinho de 10 de maio, com o lugar do rendimento vazio."
+      }
+    },
+    {
+      "voz": "[curious] Quando o governo precisa de dinheiro para pagar escolas, postos de saúde e estradas, ele também pega emprestado, e uma das formas é vender títulos públicos. Quem compra um título está emprestando ao governo, que promete devolver com rendimento, segundo uma regra combinada. O banco ou a corretora só fazem a ponte. E quem precisa vender um título antes do vencimento recebe o preço do dia, que pode ser menor que o esperado.\n\n[engaging, energetic, conversational voice] Alguns títulos foram pensados para um objetivo, como o Educa mais, para pagar estudos, e o Renda mais, para a aposentadoria. Eles não pagam tudo de uma vez: depois de um tempo guardando, pagam uma quantia todo mês, por alguns anos, e cada pagamento devolve um pedaço do dinheiro e um pedaço do rendimento. Não é renda para sempre. E aqui mora uma pegadinha. Imagine um plano que paga cinquenta reais por mês durante três anos e outro que paga duzentos por mês durante um ano. O primeiro tem trinta e seis pagamentos, e o segundo, só doze. Trinta e seis pagamentos ganham de doze, óbvio! Calma, Zappy: mais pagamentos querem dizer mais dinheiro? Não: três anos de cinquenta somam mil e oitocentos, e um ano de duzentos soma dois mil e quatrocentos. Duração e valor de cada parcela são perguntas diferentes.\n\n[engaging, energetic, conversational voice] Nesta simulação, o saldo inicial é de duzentos reais e usamos uma taxa fictícia de um por cento no aniversário. Vou olhar o saque total na véspera. Em que dia aparece o crédito?\n\n[curious] Agora um modelo com os dois títulos, começando no mesmo mês: o Educa mais paga por cinco anos, e o Renda mais, por vinte anos, cada parcela valendo duzentos reais em poder de compra constante. Antes de contar, um palpite: quantas parcelas a mais tem o Renda mais?\n\n[upbeat, encouraging voice] Primeiro, verifique o saldo no aniversário do depósito. Depois, alinhe os dois calendários e conte por quantos meses cada um paga. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a10-p02",
+        "aula": 10,
+        "duracaoEstimadaS": 150,
+        "elenco": ["helena", "zappy"],
+        "cenario": "rua-governo",
+        "objetos": [
+          "predio-governo",
+          "escola",
+          "posto-saude",
+          "estrada",
+          "seta-emprestimo",
+          "seta-volta",
+          "banco-ponte",
+          "etiqueta-preco-dia",
+          "linhas-pagamentos",
+          "cartoes-educa-renda",
+          "computador-aq-1-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Quando o governo precisa de dinheiro para pagar escolas, postos de saúde e estradas",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Quem compra um título está emprestando ao governo",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "recebe o preço do dia, que pode ser menor que o esperado",
+            "plano": "detalhe",
+            "alvo": "etiqueta"
+          },
+          {
+            "ancora": "como o Educa mais, para pagar estudos, e o Renda mais, para a aposentadoria",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "cada pagamento devolve um pedaço do dinheiro e um pedaço do rendimento",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Imagine um plano que paga cinquenta reais por mês durante três anos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Nesta simulação, o saldo inicial é de duzentos reais e usamos uma taxa fictícia de um por cento no aniversário",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-10-3"
+          },
+          {
+            "ancora": "Agora um modelo com os dois títulos, começando no mesmo mês",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Quando o governo precisa de dinheiro para pagar escolas, postos de saúde e estradas",
+            "alvo": "predio-governo",
+            "mecanismo": "aparecer",
+            "detalhe": "Rua com a escola, o posto de saúde, uma estrada e um prédio de colunas sem bandeira, brasão nem texto."
+          },
+          {
+            "ancora": "Quando o governo precisa de dinheiro para pagar escolas, postos de saúde e estradas",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Quem compra um título está emprestando ao governo",
+            "alvo": "seta-emprestimo",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de dinheiro vai de uma pessoa ao prédio do governo e uma seta pontilhada de volta, com o rótulo rendimento; o banco aparece pequeno no meio, como ponte."
+          },
+          {
+            "ancora": "Quem compra um título está emprestando ao governo",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "recebe o preço do dia, que pode ser menor que o esperado",
+            "alvo": "etiqueta-preco-dia",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma etiqueta preço do dia oscila e para abaixo de uma marca tracejada."
+          },
+          {
+            "ancora": "recebe o preço do dia, que pode ser menor que o esperado",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "como o Educa mais, para pagar estudos, e o Renda mais, para a aposentadoria",
+            "alvo": "cartoes-educa-renda",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões: Educa mais, com um capelo, e Renda mais, com uma poltrona."
+          },
+          {
+            "ancora": "como o Educa mais, para pagar estudos, e o Renda mais, para a aposentadoria",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "cada pagamento devolve um pedaço do dinheiro e um pedaço do rendimento",
+            "alvo": "linhas-pagamentos",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Uma parcela se abre em duas partes coloridas, sem números: devolução e rendimento."
+          },
+          {
+            "ancora": "cada pagamento devolve um pedaço do dinheiro e um pedaço do rendimento",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Imagine um plano que paga cinquenta reais por mês durante três anos",
+            "alvo": "linhas-pagamentos",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas linhas do tempo na mesma escala: uma longa com 36 marquinhas de 50 e uma curta com 12 marquinhas de 200."
+          },
+          {
+            "ancora": "Trinta e seis pagamentos ganham de doze, óbvio!",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa na ponta da linha longa e conta as marquinhas com a asa; as duas linhas continuam sem somas."
+          },
+          {
+            "ancora": "Trinta e seis pagamentos ganham de doze, óbvio!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "mais pagamentos querem dizer mais dinheiro?",
+            "alvo": "linhas-pagamentos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas linhas paradas, sem somas. Pausa de 3 s."
+          },
+          {
+            "ancora": "mais pagamentos querem dizer mais dinheiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "três anos de cinquenta somam mil e oitocentos",
+            "alvo": "linhas-pagamentos",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Ao fim de cada linha aparece a soma: 1.800 na longa e 2.400 na curta, em barras na mesma escala."
+          },
+          {
+            "ancora": "três anos de cinquenta somam mil e oitocentos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nesta simulação, o saldo inicial é de duzentos reais e usamos uma taxa fictícia de um por cento no aniversário",
+            "alvo": "computador-aq-1-10-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Arquiteto. Mostrar Um dia na linha do tempo. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Saque metade na véspera. Use Testar. Refaça o saque de metade no aniversário. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora um modelo com os dois títulos, começando no mesmo mês",
+            "alvo": "cartoes-educa-renda",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas linhas do tempo vazias, Educa mais de 5 anos e Renda mais de 20 anos, começando no mesmo ponto, com o cartão 200 em cada uma; as marquinhas não estão desenhadas."
+          },
+          {
+            "ancora": "quantas parcelas a mais tem o Renda mais?",
+            "alvo": "cartoes-educa-renda",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas linhas vazias pulsando, sem marquinhas. Pausa de 4 s."
+          },
+          {
+            "ancora": "quantas parcelas a mais tem o Renda mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Primeiro, verifique o saldo no aniversário do depósito",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Primeiro, verifique o saldo no aniversário do depósito",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

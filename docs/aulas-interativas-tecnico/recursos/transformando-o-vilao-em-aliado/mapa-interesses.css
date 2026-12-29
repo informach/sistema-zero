@@ -1,0 +1,258 @@
+#area {
+  container-type: inline-size;
+}
+.andamento,
+.cabeca,
+.temas button,
+.vias {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.andamento {
+  font-size: 0.93rem;
+  color: var(--sz-ink-muted);
+  margin-bottom: 16px;
+}
+.andamento span {
+  flex-shrink: 0;
+}
+.andamento progress {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  height: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0;
+  accent-color: var(--sz-action);
+  background: var(--sz-familia-chao);
+}
+.andamento progress::-webkit-progress-bar {
+  background: var(--sz-familia-chao);
+}
+.andamento progress::-webkit-progress-value {
+  background: var(--sz-action);
+  border-radius: 16px;
+}
+#pergunta,
+#tituloMapa,
+#ideia,
+#resultado h3 {
+  font:
+    800 1.34rem / 1.14 "Baloo 2",
+    sans-serif;
+  margin: 0 0 9px;
+  color: var(--sz-familia-marinho);
+}
+.temas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.temas button {
+  border-radius: 18px;
+  padding: 10px;
+  text-align: left;
+  min-width: 0;
+  gap: 9px;
+}
+.temas button span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.selo {
+  flex: none;
+  width: clamp(42px, 11cqi, 60px);
+  aspect-ratio: 1;
+  background: var(--sz-familia-chao);
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+.temas button:nth-child(3n + 2) .selo {
+  background: var(--sz-familia-estrela-suave);
+}
+.temas button:nth-child(3n) .selo {
+  background: var(--sz-estado-ok-suave);
+}
+.temas button[aria-pressed="true"] .selo {
+  background: var(--sz-card);
+}
+.selo svg {
+  width: 85%;
+}
+#pergunta,
+#resultado,
+#novocaso {
+  scroll-margin: 16px;
+}
+#pergunta:focus-visible,
+#resultado:focus-visible,
+#novocaso:focus-visible {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.outro {
+  display: block;
+  font-weight: 800;
+  margin: 14px 0 6px;
+}
+#assunto {
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--sz-card);
+  border: 2px solid var(--sz-familia-linha);
+}
+#assunto:focus {
+  outline: 3px solid var(--sz-action);
+}
+#aviso {
+  margin-top: 8px;
+}
+#area .botoes {
+  margin-top: 17px;
+}
+#area .botoes .acao:first-child:not(:only-child),
+.consulta-extra .acao,
+.voltarMapa .acao {
+  color: var(--sz-familia-marinho);
+  border: 2px solid var(--sz-familia-linha);
+  background: var(--sz-card);
+  box-shadow: none;
+}
+#resultado {
+  border: 2px solid var(--sz-familia-linha);
+  background: var(--sz-card);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 0 0 14px;
+}
+.cabeca {
+  background: var(--sz-familia-chao);
+  padding: 16px;
+}
+.cabeca small {
+  color: var(--sz-ink-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.cabeca i {
+  flex: none;
+  width: min(25%, 76px);
+  background: var(--sz-card);
+  border-radius: 20px;
+  padding: 6px;
+}
+.cabeca i svg {
+  display: block;
+  width: 100%;
+}
+#resultado .cabeca h3 {
+  margin: 3px 0 0;
+  font-size: 1.55rem;
+  overflow-wrap: anywhere;
+}
+#resultado dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 14px;
+  gap: 14px;
+}
+#resultado dt {
+  font-size: 0.9rem;
+  color: var(--sz-ink-muted);
+}
+#resultado dd {
+  font-weight: 800;
+  line-height: 1.24;
+  margin: 3px 0 0;
+}
+.primeiro,
+.longe,
+#resultado #ideia,
+.vias,
+#sugestao {
+  margin: 0 14px 14px;
+}
+.primeiro,
+#sugestao {
+  background: var(--sz-estado-ok-suave);
+  padding: 14px;
+  border-radius: 16px;
+}
+.primeiro p {
+  margin-bottom: 7px;
+}
+#resultado .primeiro h3,
+#resultado #ideia {
+  font-size: 1.16rem;
+}
+#sugestao {
+  background: var(--sz-familia-estrela-suave);
+}
+.vias {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.vias button {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 8px;
+}
+.voltarMapa button,
+.consulta-extra button {
+  width: 100%;
+  white-space: normal;
+}
+.consulta-extra {
+  border-top: 1px solid var(--sz-familia-linha);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+@container (max-width: 25rem) {
+  .temas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .temas button {
+    padding: 7px 10px;
+  }
+  .selo {
+    width: 39px;
+  }
+}
+@container (max-width: 19rem) {
+  #resultado dl {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .andamento {
+    flex-wrap: wrap;
+  }
+  .temas .selo {
+    width: 22%;
+    max-width: 44px;
+  }
+  .cabeca {
+    flex-wrap: wrap;
+  }
+  .pintura {
+    flex-direction: column;
+  }
+  .vias button {
+    flex-basis: 100%;
+  }
+}
+
+.voltarMapa {
+  margin: 12px 0;
+}

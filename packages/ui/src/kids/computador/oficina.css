@@ -1,0 +1,103 @@
+@layer components {
+  .kz-oficina {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    align-items: start;
+    gap: var(--fx-vao);
+    color: var(--sz-ink);
+  }
+  .kz-oficina fieldset,
+  .kz-oficina article,
+  .kz-fluxo {
+    min-width: 0;
+    margin: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-surface);
+    border: 1px solid var(--sz-line);
+    padding: var(--fx-vao);
+  }
+  .kz-oficina fieldset,
+  .kz-oficina article {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .kz-oficina legend,
+  .kz-oficina summary {
+    font-weight: 800;
+    padding-inline: 0.35rem;
+  }
+  .kz-oficina fieldset > div {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .kz-oficina label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 650;
+  }
+  .kz-oficina :is(select, input, textarea) {
+    font: inherit;
+    min-height: var(--fx-toque);
+    min-width: 0;
+    max-width: 100%;
+    color: inherit;
+    background: var(--sz-card);
+    border: 1px solid var(--sz-line);
+    border-radius: calc(var(--fx-raio) * 0.6);
+    padding: 0.4rem 0.6rem;
+  }
+  .kz-oficina select {
+    text-overflow: ellipsis;
+  }
+  .kz-oficina article {
+    overflow-wrap: anywhere;
+  }
+  .kz-oficina details {
+    max-height: 14rem;
+    overflow: auto;
+  }
+  .kz-oficina input[type="number"] {
+    width: 6rem;
+  }
+  .kz-oficina output {
+    padding: 0.7rem;
+    border-radius: calc(var(--fx-raio) * 0.65);
+    background: var(--kz-acao-suave);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .kz-oficina :is(article, .kz-fluxo) > svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 25rem;
+    margin: auto;
+  }
+  .kz-oficina svg text {
+    text-anchor: middle;
+    fill: currentColor;
+    font: bold 13px var(--font-display, sans-serif);
+  }
+  .kz-fluxo {
+    overflow: auto;
+    max-height: 27rem;
+    padding: 0.3rem;
+  }
+  .kz-fluxo [role="button"],
+  .kz-oficina summary {
+    cursor: pointer;
+  }
+  .kz-oficina :focus-visible {
+    outline: 3px solid var(--sz-action);
+    outline-offset: 2px;
+  }
+  .kz-fluxo [role="button"]:hover path {
+    stroke: var(--sz-action);
+    stroke-width: 3;
+  }
+}

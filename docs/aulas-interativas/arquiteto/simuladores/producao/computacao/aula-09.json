@@ -1,0 +1,486 @@
+{
+  "aula": 9,
+  "titulo": "Do arquivo à mensagem",
+  "manifesto": "cursos/computacao/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. [playful] Relaxa, ninguém abre pasta de geografia. [engaging, energetic, conversational voice] Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. [interested, animated voice] Quem achar o pen drive consegue ver as fotos? Responda com o polegar. [short pause] [pleased, lively voice] Consegue: o disfarce não protege nada. [thoughtful] E se o celular criptografado ficar desbloqueado na mesa, o que a criptografia ainda protege? O que falta? [short pause] [pleased, lively voice] Ela protege os dados guardados. Com a tela já aberta, alguém pode ler as fotos. Falta bloquear a tela. [upbeat, encouraging voice] Na Estação Aberta, você vai proteger uma lista num aparelho da feira.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a09-p01",
+        "aula": 9,
+        "titulo": "Guardado no aparelho",
+        "duracaoEstimadaS": 74,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "pen-drive",
+          "pasta-disfarcada",
+          "celular-da-debinha",
+          "dados-embaralhados",
+          "chave-do-sistema",
+          "celular-desbloqueado-na-mesa",
+          "aparelho-da-feira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesma semana,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "No pen drive, as fotos da turma estavam numa pasta com nome de disfarce:",
+            "plano": "detalhe",
+            "alvo": "pasta-disfarcada"
+          },
+          {
+            "ancora": "Relaxa, ninguém abre pasta de geografia.",
+            "plano": "proximo",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "porque o nome não muda o conteúdo.",
+            "plano": "detalhe",
+            "alvo": "pasta-disfarcada"
+          },
+          {
+            "ancora": "com criptografia:",
+            "plano": "detalhe",
+            "alvo": "dados-embaralhados"
+          },
+          {
+            "ancora": "o sistema usa a chave e mostra tudo a quem está usando.",
+            "plano": "detalhe",
+            "alvo": "chave-do-sistema"
+          },
+          {
+            "ancora": "Quem achar o pen drive consegue ver as fotos?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Consegue: o disfarce não protege nada.",
+            "plano": "detalhe",
+            "alvo": "pen-drive"
+          },
+          {
+            "ancora": "E se o celular criptografado ficar desbloqueado na mesa,",
+            "plano": "detalhe",
+            "alvo": "celular-desbloqueado-na-mesa"
+          },
+          {
+            "ancora": "Ela protege os dados guardados.",
+            "plano": "detalhe",
+            "alvo": "celular-desbloqueado-na-mesa"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesma semana,",
+            "alvo": "bancada-tres-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé revira a mochila; a Debinha, ao lado, apalpa os bolsos do cardigã"
+          },
+          {
+            "ancora": "Na mesma semana,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesma semana,",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Na mesma semana,",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "No pen drive, as fotos da turma estavam numa pasta com nome de disfarce:",
+            "alvo": "pasta-disfarcada",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área do objeto, o pen drive com uma pasta de etiqueta comum; dentro, miniaturas de fotos em silhueta, sem rostos"
+          },
+          {
+            "ancora": "No pen drive, as fotos da turma estavam numa pasta com nome de disfarce:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Relaxa, ninguém abre pasta de geografia.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Relaxa, ninguém abre pasta de geografia.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "porque o nome não muda o conteúdo.",
+            "alvo": "pasta-disfarcada",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "A etiqueta da pasta se descola e cai; as fotos continuam lá, iguais"
+          },
+          {
+            "ancora": "porque o nome não muda o conteúdo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "com criptografia:",
+            "alvo": "dados-embaralhados",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "No painel de estado, o celular da Debinha abre como um esquema: os arquivos lá dentro viram blocos de símbolos embaralhados"
+          },
+          {
+            "ancora": "com criptografia:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o sistema usa a chave e mostra tudo a quem está usando.",
+            "alvo": "chave-do-sistema",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Uma chave desenhada gira no celular, e os blocos voltam a ser as fotos em silhueta"
+          },
+          {
+            "ancora": "o sistema usa a chave e mostra tudo a quem está usando.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quem achar o pen drive consegue ver as fotos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quem achar o pen drive consegue ver as fotos?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Consegue: o disfarce não protege nada.",
+            "alvo": "pen-drive",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A pasta do pen drive se abre e mostra as miniaturas em silhueta"
+          },
+          {
+            "ancora": "Consegue: o disfarce não protege nada.",
+            "alvo": "helena",
+            "pose": "joinha-cima",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Consegue: o disfarce não protege nada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Consegue: o disfarce não protege nada.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "E se o celular criptografado ficar desbloqueado na mesa,",
+            "alvo": "celular-desbloqueado-na-mesa",
+            "mecanismo": "aparecer",
+            "detalhe": "O celular da Debinha desbloqueado numa mesa, com a chave já girada e uma mão em silhueta se aproximando, parada no meio do caminho"
+          },
+          {
+            "ancora": "E se o celular criptografado ficar desbloqueado na mesa,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Ela protege os dados guardados.",
+            "alvo": "celular-desbloqueado-na-mesa",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Ela protege os dados guardados. Com a tela já aberta, alguém pode ler as fotos. Falta bloquear a tela"
+          },
+          {
+            "ancora": "Ela protege os dados guardados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "aparelho-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, um aparelho da recepção da feira com uma tela de bloqueio e uma lista fechada"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o celular desbloqueado na mesa com a mão parada e o aparelho da feira ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. Nesse navegador, a conexão segura aparece com um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que protege os dados em trânsito entre o celular e o site. [engaging, energetic, conversational voice] Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. [interested, animated voice] Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. [short pause] [pleased, lively voice] Não consegue. [thoughtful] Se ela mandasse uma foto da turma ao grupo errado, por um aplicativo com cadeado, o cadeado resolveria? [short pause] [pleased, lively voice] Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto. Confira o destinatário primeiro.\n\n[engaging, energetic, conversational voice] Vou separar o arquivo no computador, o envio e o que o destinatário pode fazer com a cópia. Uma proteção não substitui as outras.\n\n[upbeat, encouraging voice] Agora é a sua vez: proteja uma lista no aparelho e, depois, mande um relatório da feira pelo caminho protegido para quem pode recebê-lo. No editor de texto, revise sua proposta e salve o documento.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a09-p02",
+        "aula": 9,
+        "titulo": "Protegido no caminho",
+        "duracaoEstimadaS": 92,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "praca-do-bairro",
+        "objetos": [
+          "celular-da-debinha",
+          "wifi-da-praca",
+          "cadeado-do-endereco",
+          "caminho-embaralhado",
+          "pessoa-na-mesma-rede",
+          "site-do-jogo",
+          "site-falso",
+          "grupo-errado",
+          "relatorio-da-feira",
+          "computador-aq-0-9-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No wi-fi aberto da praça,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Nesse navegador, a conexão segura aparece com um cadeado.",
+            "plano": "detalhe",
+            "alvo": "cadeado-do-endereco"
+          },
+          {
+            "ancora": "um protocolo que protege os dados em trânsito entre o celular e o site.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Do outro lado, o site lê a senha normalmente:",
+            "plano": "superior"
+          },
+          {
+            "ancora": "E um site falso também pode ter cadeado:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Alguém na rede da praça consegue ler a senha nova?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Não consegue.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Se ela mandasse uma foto da turma ao grupo errado,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+            "plano": "detalhe",
+            "alvo": "grupo-errado"
+          },
+          {
+            "ancora": "Vou separar o arquivo no computador, o envio e o que o destinatário pode fazer com a cópia",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-9-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No wi-fi aberto da praça,",
+            "alvo": "wifi-da-praca",
+            "mecanismo": "aparecer",
+            "detalhe": "Praça do bairro com uma placa de wi-fi grátis; a Debinha num banco com o celular, e outras pessoas em silhueta com celulares por perto"
+          },
+          {
+            "ancora": "No wi-fi aberto da praça,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No wi-fi aberto da praça,",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Nesse navegador, a conexão segura aparece com um cadeado.",
+            "alvo": "cadeado-do-endereco",
+            "mecanismo": "aparecer",
+            "detalhe": "Na barra de endereço do celular, um cadeado pequeno ao lado de um endereço genérico"
+          },
+          {
+            "ancora": "Nesse navegador, a conexão segura aparece com um cadeado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "um protocolo que protege os dados em trânsito entre o celular e o site.",
+            "alvo": "caminho-embaralhado",
+            "mecanismo": "trajeto",
+            "detalhe": "A cena vira esquema: do celular ao site, um tubo; a senha entra no tubo como palavra e viaja como blocos de símbolos"
+          },
+          {
+            "ancora": "um protocolo que protege os dados em trânsito entre o celular e o site.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
+            "alvo": "pessoa-na-mesma-rede",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma pessoa em silhueta perto do tubo enxerga só a placa do site no fim dele; os blocos passam sem formar palavra"
+          },
+          {
+            "ancora": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Do outro lado, o site lê a senha normalmente:",
+            "alvo": "site-do-jogo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Na ponta do site, os blocos voltam a ser a senha"
+          },
+          {
+            "ancora": "Do outro lado, o site lê a senha normalmente:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "E um site falso também pode ter cadeado:",
+            "alvo": "site-falso",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: o site do jogo e um site falso parecido, os dois com o mesmo cadeado na barra; nenhum é marcado"
+          },
+          {
+            "ancora": "E um site falso também pode ter cadeado:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Alguém na rede da praça consegue ler a senha nova?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Alguém na rede da praça consegue ler a senha nova?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "pessoa-na-mesma-rede",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A pessoa em silhueta dá de ombros diante dos blocos"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se ela mandasse uma foto da turma ao grupo errado,",
+            "alvo": "grupo-errado",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Um tubo com cadeado ligando o celular a dois grupos de conversa lado a lado, o certo e o errado, com uma foto em silhueta parada na entrada do tubo"
+          },
+          {
+            "ancora": "Se ela mandasse uma foto da turma ao grupo errado,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+            "alvo": "grupo-errado",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto. Confira o destinatário primeiro"
+          },
+          {
+            "ancora": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Vou separar o arquivo no computador, o envio e o que o destinatário pode fazer com a cópia",
+            "alvo": "computador-aq-0-9-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Texto na mesa do Arquiteto. Mostrar Três momentos da proteção. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha quem pode abrir o arquivo local. Como proteger o trajeto? Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "relatorio-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o aparelho da feira com a lista fechada e um relatório da feira num envelope, ainda sem destino"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

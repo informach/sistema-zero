@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-faisca-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-faisca-basico",
+    "title": "Empreendedorismo · Faísca · Básico",
+    "description": "Monte a cesta com as frutas que o Zappy pediu.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A feirinha do Zappy",
+      "invitation": "Monte a cesta com as frutas que o Zappy pediu.",
+      "label": "Oficina de Ideias"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "fa.oficina.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "A feirinha do Zappy",
+        "description": "Monte a cesta com as frutas que o Zappy pediu.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Monte a cesta com as frutas que o Zappy pediu.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Ouça o pedido e conte as frutas na cesta."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Ouça o pedido e conte as frutas na cesta.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Ouça o pedido e conte as frutas na cesta."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · A feirinha do Zappy",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Ouça o pedido e conte as frutas na cesta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-1",
+                      "band": "faisca",
+                      "title": "A feirinha do Zappy",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Ouça o pedido e conte as frutas na cesta.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A feirinha do Zappy",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Ouça o pedido e conte as frutas na cesta.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,maçã"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · A feirinha do Zappy",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Ouça o pedido e conte as frutas na cesta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-2",
+                      "band": "faisca",
+                      "title": "A feirinha do Zappy",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Ouça o pedido e conte as frutas na cesta.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A feirinha do Zappy",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Ouça o pedido e conte as frutas na cesta.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "banana,uva"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · A feirinha do Zappy",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Ouça o pedido e conte as frutas na cesta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-3",
+                      "band": "faisca",
+                      "title": "A feirinha do Zappy",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Ouça o pedido e conte as frutas na cesta.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A feirinha do Zappy",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Ouça o pedido e conte as frutas na cesta.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,banana,uva"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "A feirinha do Zappy",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Monte a cesta com as frutas que o Zappy pediu.",
+              "objective": "Monte a cesta com as frutas que o Zappy pediu.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Ouça o pedido e conte as frutas na cesta."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "fa.oficina.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "fa.oficina.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Um par de frutas",
+        "description": "Separar duas frutas iguais.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Separar duas frutas iguais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Toque uma vez. Toque de novo na mesma fruta."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Toque uma vez. Toque de novo na mesma fruta.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Toque uma vez. Toque de novo na mesma fruta."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Um par de frutas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-s10-1",
+                      "band": "faisca",
+                      "title": "Um par de frutas",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Toque uma vez. Toque de novo na mesma fruta.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Um par de frutas",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Toque uma vez. Toque de novo na mesma fruta.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-s10-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "banana,banana"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Um par de frutas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-s10-2",
+                      "band": "faisca",
+                      "title": "Um par de frutas",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Toque uma vez. Toque de novo na mesma fruta.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Um par de frutas",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Toque uma vez. Toque de novo na mesma fruta.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-s10-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,maçã"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Um par de frutas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-s10-3",
+                      "band": "faisca",
+                      "title": "Um par de frutas",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Toque uma vez. Toque de novo na mesma fruta.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Um par de frutas",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Toque uma vez. Toque de novo na mesma fruta.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-s10-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "uva,uva"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Um par de frutas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Separar duas frutas iguais.",
+              "objective": "Separar duas frutas iguais.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Toque uma vez. Toque de novo na mesma fruta."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "fa.oficina.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "fa.oficina.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Um par diferente",
+        "description": "Montar um par diferente.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Montar um par diferente.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Olhe os dois desenhos. Qual fruta ainda falta?"
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Olhe os dois desenhos. Qual fruta ainda falta?",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Olhe os dois desenhos. Qual fruta ainda falta?"
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Um par diferente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Olhe os dois desenhos. Qual fruta ainda falta?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-s11-1",
+                      "band": "faisca",
+                      "title": "Um par diferente",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Olhe os dois desenhos. Qual fruta ainda falta?",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Um par diferente",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Olhe os dois desenhos. Qual fruta ainda falta?",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-s11-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,uva"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Um par diferente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Olhe os dois desenhos. Qual fruta ainda falta?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-s11-2",
+                      "band": "faisca",
+                      "title": "Um par diferente",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Olhe os dois desenhos. Qual fruta ainda falta?",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Um par diferente",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Olhe os dois desenhos. Qual fruta ainda falta?",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-s11-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "banana,uva"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Um par diferente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "hints": ["Olhe os dois desenhos. Qual fruta ainda falta?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-fa-s11-3",
+                      "band": "faisca",
+                      "title": "Um par diferente",
+                      "goal": "Monte a cesta. Entregue e confira.",
+                      "help": "Olhe os dois desenhos. Qual fruta ainda falta?",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Um par diferente",
+                          "app": "Oficina de Ideias",
+                          "say": "Monte a cesta. Entregue e confira.",
+                          "tip": "Olhe os dois desenhos. Qual fruta ainda falta?",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-fa-s11-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,banana"]],
+                      "explanation": "Você entregou a cesta certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "fa.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.oficina.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Um par diferente",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Montar um par diferente.",
+              "objective": "Montar um par diferente.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Olhe os dois desenhos. Qual fruta ainda falta?"
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "fa.oficina.3",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-arquiteto",
+  "lessonSlug": "educacao-financeira-arquiteto-aula-14",
+  "title": "Ler com calma e conferir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nComparar ofertas pelo total confirmado, com frete e só o desconto oficial, deixar fora a promessa que pede código e não compartilhar código nem senha.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nReescrever a pergunta com a unidade da resposta, separar os dados que ela pede, estimar e conferir o resultado por outro caminho.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p02\n\nAntes do Faça você, mostre Mercado no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa vitrine da loja do bairro, vejo trinta e seis reais. Antes de decidir, abro o carrinho para saber se ainda entra frete. Toda a compra aqui é fictícia."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma compra pela internet tem duas lojas e uma mensagem com desconto suspeito. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque só o que forma o preço confirmado da loja A.",
+                "hints": [
+                  "Quais valores vêm da própria loja A? A mensagem é da loja?",
+                  "Sem o cupom, refaça o total de A e compare com o de B.",
+                  "Considere o que alguém poderia fazer ao receber o código de acesso."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "depois": "Como verificar a oferta com segurança?",
+                  "titulo": "Oferta com condição",
+                  "consulta": "A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Frete", "Mensagem", "Cupom oficial", "Total B", "Preço A"],
+                    "valores": [2400, -4000, -3000, 24900, 25000]
+                  },
+                  "respostas": [
+                    "Enviar o código só uma vez.",
+                    "Consultar o canal oficial sem compartilhar códigos.",
+                    "Abrir o link urgente da mensagem."
+                  ],
+                  "leituras": [
+                    "A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso. Valor inicial, 0 reais. Frete, mais 24 reais. Mensagem, menos 40 reais. Cupom oficial, menos 30 reais. Total B, mais 249 reais. Preço A, mais 250 reais.",
+                    "Opção 1. Enviar o código só uma vez. Opção 2. Consultar o canal oficial sem compartilhar códigos. Opção 3. Abrir o link urgente da mensagem."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual loja sai mais barata, só com dados confirmados?",
+                    "opcoes": ["Loja B", "Loja A", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o cupom oficial expirar e os preços não mudarem?",
+                    "opcoes": ["A economiza R$ 15", "B economiza R$ 5", "B economiza R$ 25"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "inicio": [[0, 2, 4]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Sem o cupom, refaça o total de A e compare com o de B.",
+                  "ajuste": "Confira o quadro. Quais valores vêm da própria loja A? A mensagem é da loja?",
+                  "tente": "Considere o que alguém poderia fazer ao receber o código de acesso.",
+                  "explanation": "Com o cupom, A custa R$ 244. Sem ele, sobe para R$ 274. B permanece em R$ 249. Um código de acesso não deve ser compartilhado para obter desconto."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um empréstimo de quatro meses é pago de uma vez, e a questão pede a taxa total. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque os juros, a base e a taxa total.",
+                "hints": [
+                  "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
+                  "Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?",
+                  "Volte ao caso: a taxa que você achou leva de R$ 750 a R$ 840?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "depois": "Como verificar o resultado sem repetir a divisão?",
+                  "titulo": "Qual taxa foi pedida?",
+                  "consulta": "Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 750", "3%", "12%", "R$ 90"],
+                    "alvos": ["Juros em reais", "Base", "Taxa total"]
+                  },
+                  "respostas": [
+                    "Dividir R$ 90 por R$ 840.",
+                    "Somar quatro vezes 3% de R$ 750 ao principal.",
+                    "Aplicar 12% em cada mês."
+                  ],
+                  "leituras": [
+                    "Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total. Destinos. Juros em reais, Base, Taxa total. Peças. R$ 750, 3%, 12%, R$ 90.",
+                    "Opção 1. Dividir R$ 90 por R$ 840. Opção 2. Somar quatro vezes 3% de R$ 750 ao principal. Opção 3. Aplicar 12% em cada mês."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual taxa corresponde aos quatro meses?",
+                    "opcoes": ["3%", "12%", "10,71%"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a questão pedir a taxa mensal simples?",
+                    "opcoes": ["3%", "12%", "4%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "inicio": [[3, 0, 2]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?",
+                  "ajuste": "Confira o quadro. Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
+                  "tente": "Volte ao caso: a taxa que você achou leva de R$ 750 a R$ 840?",
+                  "explanation": "R$ 90 equivalem a 12% do capital. A 3% simples por mês, cada mês acrescenta R$ 22,50 e os quatro levam a R$ 840. Em juros compostos a relação seria outra."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O custo que aparece depois",
+              "rever": "Compare as duas lojas na mesma etapa, com o custo da entrega visível.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra a vitrine da Superoferta. Compare os testes antes de concluir.",
+                "hints": ["Compare as duas lojas na mesma etapa, com o custo da entrega visível."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-1-14-3",
+                  "band": "arquiteto",
+                  "title": "O custo que aparece depois",
+                  "goal": "Abra a vitrine da Superoferta. Compare os testes antes de concluir.",
+                  "help": "Compare as duas lojas na mesma etapa, com o custo da entrega visível.",
+                  "apps": ["Mercado"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O menor preço de vitrine continua sendo o menor total?",
+                      "choices": ["O frete muda a ordem das lojas", "A ordem continua igual"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Mercado",
+                      "say": "Abra a vitrine da Superoferta. Use Testar.",
+                      "tip": "Compare as duas lojas na mesma etapa, com o custo da entrega visível.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Mercado",
+                      "say": "Confira a Superoferta no carrinho. Use Testar.",
+                      "tip": "Compare as duas lojas na mesma etapa, com o custo da entrega visível.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Mercado",
+                      "say": "Compare com a loja do bairro no carrinho. Use Testar.",
+                      "tip": "Compare as duas lojas na mesma etapa, com o custo da entrega visível.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare as duas lojas na mesma etapa, com o custo da entrega visível.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "anuncio"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-1-14-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Abra a vitrine da Superoferta."
+                    },
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Confira a Superoferta no carrinho."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Compare com a loja do bairro no carrinho."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O frete muda a ordem das lojas"],
+                      "hint": "Compare as duas lojas na mesma etapa, com o custo da entrega visível."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "O frete muda a ordem das lojas"]
+                  ],
+                  "explanation": "O preço de R$ 29 vira R$ 41 com a entrega. A outra loja mantém R$ 36."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Ofertas, pressão e proteção dos dados",
+      "objective": "Comparar ofertas pelo total confirmado, com frete e só o desconto oficial, deixar fora a promessa que pede código e não compartilhar código nem senha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Como pensar e conferir suas respostas",
+      "objective": "Reescrever a pergunta com a unidade da resposta, separar os dados que ela pede, estimar e conferir o resultado por outro caminho.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Testar uma oferta com dados verificáveis e conferir a unidade pedida na questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

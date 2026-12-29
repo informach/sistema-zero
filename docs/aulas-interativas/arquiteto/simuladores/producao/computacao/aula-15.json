@@ -1,0 +1,487 @@
+{
+  "aula": 15,
+  "titulo": "Resgate na Estação",
+  "manifesto": "cursos/computacao/aula-15.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. [playful] E se eu chegar sem o troféu? [interested, animated voice] Guarde esse teste, Zappy. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. [short pause] [pleased, lively voice] Sobra 1: 7, menos 4, menos 2. [thoughtful] O jogo funcionou com o troféu. Por que testar também uma chegada sem ele, e uma carga que acaba no meio do caminho? [short pause] [pleased, lively voice] Vencer uma vez só testa um caminho. Sem troféu, o portão deve ficar fechado. Sem carga, o patinete precisa parar. [upbeat, encouraging voice] Na Estação Aberta, você vai programar a entrega de uma bateria ao palco.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a15-p01",
+        "aula": 15,
+        "titulo": "Mapa, carga e portão",
+        "duracaoEstimadaS": 76,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "tela-do-jogo-do-patinete",
+          "mapa-do-patinete",
+          "barra-de-carga",
+          "rota-direta",
+          "rota-da-tomada",
+          "portao-do-podio",
+          "trofeu",
+          "chegada-sem-trofeu",
+          "mapa-da-estacao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha e o Dedé estão juntando tudo num jogo só:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O mapa é um grafo de lugares.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "o patinete sai da quadra com 7,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "ir direto à secretaria custa 4, e de lá ao pódio, 2.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Também dá para passar pela tomada,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "só abre com o troféu.",
+            "plano": "detalhe",
+            "alvo": "portao-do-podio"
+          },
+          {
+            "ancora": "E se eu chegar sem o troféu?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Pela rota direta, quanto de carga sobra no pódio?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Sobra 1: 7, menos 4, menos 2.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Por que testar também uma chegada sem ele,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Vencer uma vez só testa um caminho.",
+            "plano": "detalhe",
+            "alvo": "chegada-sem-trofeu"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha e o Dedé estão juntando tudo num jogo só:",
+            "alvo": "tela-do-jogo-do-patinete",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: a dupla lado a lado na bancada, com o jogo novo na tela grande"
+          },
+          {
+            "ancora": "A Debinha e o Dedé estão juntando tudo num jogo só:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha e o Dedé estão juntando tudo num jogo só:",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha e o Dedé estão juntando tudo num jogo só:",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O mapa é um grafo de lugares.",
+            "alvo": "mapa-do-patinete",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima do mapa do jogo: quatro pontos com ícone, quadra, tomada, secretaria e pódio, ligados por linhas"
+          },
+          {
+            "ancora": "O mapa é um grafo de lugares.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o patinete sai da quadra com 7,",
+            "alvo": "barra-de-carga",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Ao lado do patinete, uma barra de carga em escala fixa marca 7"
+          },
+          {
+            "ancora": "o patinete sai da quadra com 7,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "ir direto à secretaria custa 4, e de lá ao pódio, 2.",
+            "alvo": "rota-direta",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Os trechos quadra–secretaria e secretaria–pódio ganham contorno, com os custos 4 e 2 escritos ao lado"
+          },
+          {
+            "ancora": "ir direto à secretaria custa 4, e de lá ao pódio, 2.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Também dá para passar pela tomada,",
+            "alvo": "rota-da-tomada",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O caminho quadra–tomada–secretaria ganha contorno, com o custo 2, um mais 3 na tomada e o custo 2"
+          },
+          {
+            "ancora": "Também dá para passar pela tomada,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "só abre com o troféu.",
+            "alvo": "portao-do-podio",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O portão do pódio com um cadeado e o ícone do troféu; um patinete com troféu chega e o portão abre"
+          },
+          {
+            "ancora": "só abre com o troféu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E se eu chegar sem o troféu?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Pela rota direta, quanto de carga sobra no pódio?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Pela rota direta, quanto de carga sobra no pódio?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Sobra 1: 7, menos 4, menos 2.",
+            "alvo": "barra-de-carga",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "O patinete percorre a rota direta; a barra desce de 7 para 3 e de 3 para 1"
+          },
+          {
+            "ancora": "Sobra 1: 7, menos 4, menos 2.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Sobra 1: 7, menos 4, menos 2.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que testar também uma chegada sem ele,",
+            "alvo": "chegada-sem-trofeu",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: um patinete sem troféu parado diante do portão e um patinete com a barra vazia no meio de um trecho; nada se move"
+          },
+          {
+            "ancora": "Por que testar também uma chegada sem ele,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Vencer uma vez só testa um caminho.",
+            "alvo": "chegada-sem-trofeu",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Vencer uma vez só testa um caminho. Sem troféu, o portão deve ficar fechado. Sem carga, o patinete precisa parar"
+          },
+          {
+            "ancora": "Vencer uma vez só testa um caminho.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "mapa-da-estacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, um painel solar, a oficina e o palco, sem rota marcada"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os dois patinetes parados, um sem troféu diante do portão e outro sem carga no meio do trecho, e o mapa da Estação ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. [engaging, energetic, conversational voice] [playful] Calma, Dedé: muda uma coisa só e testa de novo. [engaging, energetic, conversational voice] A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. [interested, animated voice] Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. [short pause] [pleased, lively voice] 3. [thoughtful] Por que mudar uma coisa de cada vez ajuda a saber o que resolveu? [short pause] [pleased, lively voice] Se eu mudar a rota e a carga juntas, não sei o que fez a diferença. Mantendo a rota, consigo testar só o efeito da recarga.\n\n[engaging, energetic, conversational voice] Vou partir do caminho do totem. Uma rota nova tem custo maior. Em vez de começar de novo, vou recuperar meu primeiro plano e mudar a recarga.\n\n[upbeat, encouraging voice] Agora é a sua vez: entregue a bateria ao palco da Estação e, depois, crie uma fase possível que barre entregas sem bateria. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a15-p02",
+        "aula": 15,
+        "titulo": "Uma fase possível",
+        "duracaoEstimadaS": 95,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "mapa-do-patinete",
+          "versao-do-dede",
+          "barra-de-carga",
+          "tomada-que-devolve",
+          "ficha-de-registro",
+          "manual-do-jogo",
+          "mapa-da-estacao",
+          "computador-aq-0-15-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o patinete sai com 3 de carga, e a tomada devolve só 1.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e o patinete parou antes da secretaria em todas as rotas.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "não é difícil, é impossível.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
+            "plano": "detalhe",
+            "alvo": "tomada-que-devolve"
+          },
+          {
+            "ancora": "a previsão, a tentativa que falhou e a mudança que resolveu,",
+            "plano": "detalhe",
+            "alvo": "ficha-de-registro"
+          },
+          {
+            "ancora": "Quanto a tomada precisa devolver para chegar lá com 2?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "3.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Por que mudar uma coisa de cada vez ajuda a saber o que resolveu?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+            "plano": "detalhe",
+            "alvo": "ficha-de-registro"
+          },
+          {
+            "ancora": "Vou partir do caminho do totem",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-15-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
+            "alvo": "versao-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé na bancada, com ar de vilão de desenho, mexendo nos números do jogo; a Debinha ao lado"
+          },
+          {
+            "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "o patinete sai com 3 de carga, e a tomada devolve só 1.",
+            "alvo": "barra-de-carga",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "No mapa do patinete, a barra de carga marca 3, e a etiqueta da tomada muda para mais 1"
+          },
+          {
+            "ancora": "o patinete sai com 3 de carga, e a tomada devolve só 1.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e o patinete parou antes da secretaria em todas as rotas.",
+            "alvo": "mapa-do-patinete",
+            "mecanismo": "trajeto",
+            "detalhe": "O patinete tenta a rota direta e para no meio; tenta a da tomada e para de novo antes da secretaria. O Dedé cai para trás na cadeira"
+          },
+          {
+            "ancora": "e o patinete parou antes da secretaria em todas as rotas.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "não é difícil, é impossível.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do mapa, com as duas rotas paradas"
+          },
+          {
+            "ancora": "não é difícil, é impossível.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
+            "alvo": "tomada-que-devolve",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A Debinha fala; a barra de carga fica travada em 3, com um cadeado pequeno, e a etiqueta da tomada vira um espaço vazio pulsando"
+          },
+          {
+            "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "expressao": "atencao",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "a previsão, a tentativa que falhou e a mudança que resolveu,",
+            "alvo": "ficha-de-registro",
+            "mecanismo": "contar",
+            "detalhe": "Uma ficha de registro com três linhas acende uma a uma: um balão de previsão, um x e uma seta de mudança; ao lado, o manual do jogo"
+          },
+          {
+            "ancora": "a previsão, a tentativa que falhou e a mudança que resolveu,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quanto a tomada precisa devolver para chegar lá com 2?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Quanto a tomada precisa devolver para chegar lá com 2?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "3.",
+            "alvo": "tomada-que-devolve",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A etiqueta da tomada vira mais 3, e o patinete chega à secretaria com a barra em 2"
+          },
+          {
+            "ancora": "3.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "3.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que mudar uma coisa de cada vez ajuda a saber o que resolveu?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+            "alvo": "ficha-de-registro",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Se eu mudar a rota e a carga juntas, não sei o que fez a diferença. Mantendo a rota, consigo testar só o efeito da recarga"
+          },
+          {
+            "ancora": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Vou partir do caminho do totem",
+            "alvo": "computador-aq-0-15-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Revise o plano de resgate. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha energia, recarga e custo de rota até sete. Registre. Aumente o custo e ajuste a recarga ou a energia para ainda conseguir chegar. Escolha energia, recarga e custo de rota até sete. Registre. Aumente o custo e ajuste a recarga ou a energia para ainda conseguir chegar. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "mapa-da-estacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, o painel solar, a oficina, o palco e um portão fechado, sem números"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

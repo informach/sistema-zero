@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-2.md). V
 
 ## Clipe computacao-arquiteto-a02-p01 · O menor de cada vez
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `patio-da-escola`
+Duração estimada: 72 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `patio-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 8 | “A 7.” | superior | O 7 vai para a primeira vaga da fila pronta; depois a pilha fica com 31, 22 e 15, e o 15 vai para a segunda vaga. | Helena `apontar-d`; Debinha `comemorar` | fila pronta | confirmar o aquecimento |
 | 9 | “Não era mais rápido pegar sempre a figurinha de cima?” | próximo | O Zappy fala, pousado na ponta do banco, longe da fila pronta; a pilha que sobrou fica parada. | Zappy `falando`; Dedé `pensar` | pilha e fila pronta | o engano comum |
 | 10 | “Mas por que o método manda olhar a pilha inteira a cada rodada?” | comparação | Lado a lado: a pilha que sobrou, 31 e 22, e a figurinha de cima destacada; nenhuma escolha acontece. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o método |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, a recepção da feira com uma bandeja de crachás virados para baixo. | Helena `apresentar` | bandeja | passar a vez |
+| 11 | “O menor pode estar no fundo.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: O menor pode estar no fundo. Só dá para escolher com segurança depois de comparar todas as que sobraram. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Com essa ideia, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, a recepção da feira com uma bandeja de crachás virados para baixo. | Helena `apresentar` | bandeja | passar a vez |
 
 **Voz do Zappy:** “Não era mais rápido pegar sempre a figurinha de cima?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -30,7 +31,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 
 ## Clipe computacao-arquiteto-a02-p02 · Metade de cada vez
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `patio-da-escola`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `patio-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +45,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 8 | “Qual é o próximo chute?” | detalhe | O trecho de 1 a 49 aceso e o resto esmaecido; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | achar o meio |
 | 9 | “25, o meio de 1 a 49.” | detalhe | A seta cai no 25, no meio do trecho aceso. | Helena `apresentar`; Dedé `comemorar` | faixa | confirmar o aquecimento |
 | 10 | “Por que esse método não serve se os números estiverem fora de ordem?” | comparação | Lado a lado: a faixa em ordem e uma faixa com os mesmos números embaralhados, cada uma com uma seta no meio; nada é descartado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a bandeja de crachás da recepção da feira e uma fila de vagas vazias. | Helena `apresentar` | bandeja | passar a vez |
+| 11 | “Sem ordem, um código menor pode estar à direita.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Sem ordem, um código menor pode estar à direita. Descartar essa metade pode jogar a resposta fora. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a bandeja de crachás da recepção da feira e uma fila de vagas vazias. | Helena `apresentar` | bandeja | passar a vez |
 
 **Voz da Debinha:** “Menor que 50, e duvido que você acerte.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

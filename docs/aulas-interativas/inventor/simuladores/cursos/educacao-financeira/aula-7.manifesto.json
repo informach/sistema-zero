@@ -1,0 +1,401 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-7",
+  "title": "Notícias da economia",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nReconhecer a Selic como taxa básica decidida pelo Copom, ler a unidade e o período de cada indicador e calcular uma mudança em pontos percentuais.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar que o PIB soma os bens e serviços finais produzidos num lugar e num período, sem contar duas vezes nem incluir revendas, e discutir o que esse total não mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p02\n\nAntes do Faça você, mostre Jornal no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma manchete pode prever o futuro. Para conferir uma mudança já ocorrida, procuro a mesma cesta e duas datas.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nDois lugares podem produzir o mesmo valor e distribuir a renda de jeitos diferentes. Para falar de qualidade de vida, ainda preciso investigar o acesso aos serviços e o impacto ambiental."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um boletim traz três números da economia do ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada indicador à taxa ou à mudança que ele mede. Uma peça sobra.",
+                "hints": [
+                  "Para a variação, compare a meta de antes com a de depois. A inflação tem um índice próprio.",
+                  "O Copom decide a meta da Selic. Procure o que o boletim não informa."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "Qual interpretação respeita o que se sabe?",
+                  "titulo": "Três indicadores",
+                  "consulta": "Boletim fictício do ano. A meta da Selic mudou de 9% para 11% ao ano. A taxa DI acumulou 10% e o IPCA, 4%. A taxa DI é uma referência ligada ao CDI.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Variação da meta",
+                      "Referência entre bancos",
+                      "Inflação ao consumidor"
+                    ],
+                    "itens": ["4%", "11%", "2 pontos percentuais", "10%"]
+                  },
+                  "respostas": [
+                    "Cada loja deve aumentar tudo em 2%.",
+                    "Todo empréstimo passou a custar 11%.",
+                    "A meta influencia o crédito, mas a taxa de cada contrato pode variar."
+                  ],
+                  "leituras": [
+                    "Boletim fictício do ano. A meta da Selic mudou de 9% para 11% ao ano. A taxa DI acumulou 10% e o IPCA, 4%. A taxa DI é uma referência ligada ao CDI. Destinos. Variação da meta, Referência entre bancos, Inflação ao consumidor. Peças. 4%, 11%, 2 pontos percentuais, 10%.",
+                    "Opção 1. Cada loja deve aumentar tudo em 2%. Opção 2. Todo empréstimo passou a custar 11%. Opção 3. A meta influencia o crédito, mas a taxa de cada contrato pode variar."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta subiu dois pontos percentuais?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Para a variação, compare a meta de antes com a de depois. A inflação tem um índice próprio.",
+                  "tente": "Teste a explicação. O Copom decide a meta da Selic. Procure o que o boletim não informa.",
+                  "explanation": "A diferença é de dois pontos percentuais. O Copom não determina o preço de cada mercadoria nem a taxa de um contrato individual."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma cidade soma o que produziu no ano. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque apenas o que entra no total da produção nova, sem contar nada duas vezes.",
+                "hints": [
+                  "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
+                  "Volte à pergunta: o que você precisaria saber sobre cada pessoa?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Por que esse total não mostra como cada pessoa vive?",
+                  "titulo": "O que entra no PIB?",
+                  "consulta": "Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Revenda", "Pães", "Farinha incorporada", "Consertos"],
+                    "valores": [8000, 15000, 6000, 9000]
+                  },
+                  "respostas": [
+                    "O total não mostra a distribuição da renda.",
+                    "Toda produção é dividida igualmente.",
+                    "Falta somar a farinha de novo."
+                  ],
+                  "leituras": [
+                    "Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão. Valor inicial, 0 reais. Revenda, mais 80 reais. Pães, mais 150 reais. Farinha incorporada, mais 60 reais. Consertos, mais 90 reais.",
+                    "Opção 1. O total não mostra a distribuição da renda. Opção 2. Toda produção é dividida igualmente. Opção 3. Falta somar a farinha de novo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto a cidade produziu em bens e serviços novos?",
+                    "opcoes": ["R$ 240", "R$ 300", "R$ 320"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
+                  "tente": "Teste a explicação. Volte à pergunta: o que você precisaria saber sobre cada pessoa?",
+                  "explanation": "Pães e serviços somam R$ 240. A farinha já está no pão. Para estudar bem-estar também precisamos conhecer renda, acesso a serviços e outras condições."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O boletim e o palpite",
+              "rever": "Leia as datas, a medida e a fonte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "No jornal, abra o registro de preços de março. Compare os testes antes de concluir.",
+                "hints": ["Leia as datas, a medida e a fonte."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-7-3",
+                  "band": "inventor",
+                  "title": "O boletim e o palpite",
+                  "goal": "No jornal, abra o registro de preços de março. Compare os testes antes de concluir.",
+                  "help": "Leia as datas, a medida e a fonte.",
+                  "apps": ["Jornal"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Os registros sustentam que tudo vai dobrar?",
+                      "choices": [
+                        "Não, só mostram a mudança da cesta observada",
+                        "Sim, qualquer aumento prova isso"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Jornal",
+                      "say": "No jornal, abra o registro de preços de março. Use Testar.",
+                      "tip": "Leia as datas, a medida e a fonte.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Jornal",
+                      "say": "Compare a mesma cesta em abril. Use Testar.",
+                      "tip": "Leia as datas, a medida e a fonte.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Jornal",
+                      "say": "Leia o comentário de abril. Use Testar.",
+                      "tip": "Leia as datas, a medida e a fonte.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Leia as datas, a medida e a fonte.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "jornal"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-7-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "No jornal, abra o registro de preços de março."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Compare a mesma cesta em abril."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Leia o comentário de abril."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, só mostram a mudança da cesta observada"],
+                      "hint": "Leia as datas, a medida e a fonte."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "1,0"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "Não, só mostram a mudança da cesta observada"]
+                  ],
+                  "explanation": "A cesta subiu cinco por cento. Dois registros locais não preveem todos os preços."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Uma média, duas realidades",
+              "rever": "Leia o nome de cada coluna antes dos números.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare duas cidades fictícias na planilha. Cada linha registra a renda de um grupo do mesmo tamanho.",
+                "hints": ["Leia o nome de cada coluna antes dos números."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-7-4",
+                  "band": "inventor",
+                  "title": "Uma média, duas realidades",
+                  "goal": "Compare duas cidades fictícias na planilha. Cada linha registra a renda de um grupo do mesmo tamanho.",
+                  "help": "Leia o nome de cada coluna antes dos números.",
+                  "apps": ["Planilha", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual conclusão o gráfico sustenta?",
+                      "choices": [
+                        "O total é igual, mas Lua tem maior desigualdade",
+                        "As cidades têm o mesmo impacto ambiental"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Fazer o gráfico",
+                      "app": "Planilha",
+                      "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                      "tip": "O botão fica no alto da planilha.",
+                      "done": [
+                        {
+                          "key": "grafico",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Leia a planilha e responda embaixo.",
+                      "tip": "Compare os pares de barras. O gráfico não mede poluição.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "tabela",
+                    "titulo": "Renda por grupo em fichas",
+                    "colunas": ["Grupo", "Renda"],
+                    "linhas": [
+                      {
+                        "nome": "Sol A",
+                        "valores": [30]
+                      },
+                      {
+                        "nome": "Sol B",
+                        "valores": [30]
+                      },
+                      {
+                        "nome": "Lua A",
+                        "valores": [10]
+                      },
+                      {
+                        "nome": "Lua B",
+                        "valores": [50]
+                      }
+                    ],
+                    "coluna": 1,
+                    "comandos": ["grafico"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-7-4",
+                  "rules": [
+                    {
+                      "key": "grafico",
+                      "accept": ["2"],
+                      "hint": "Falta fazer o gráfico de barras."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O total é igual, mas Lua tem maior desigualdade"],
+                      "hint": "Compare os pares de barras. O gráfico não mede poluição."
+                    }
+                  ],
+                  "example": [
+                    ["grafico", "2"],
+                    ["campo:fim", "O total é igual, mas Lua tem maior desigualdade"]
+                  ],
+                  "explanation": "Totais iguais podem esconder diferenças de distribuição. O impacto ambiental exige outra medida."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A taxa de referência e o Copom",
+      "objective": "Reconhecer a Selic como taxa básica decidida pelo Copom, ler a unidade e o período de cada indicador e calcular uma mudança em pontos percentuais.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Produção não conta toda a história",
+      "objective": "Explicar que o PIB soma os bens e serviços finais produzidos num lugar e num período, sem contar duas vezes nem incluir revendas, e discutir o que esse total não mostra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Interpretar indicadores econômicos sem tratar hipótese como fato.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

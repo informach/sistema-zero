@@ -95,7 +95,7 @@ AULAS = {
             L('esse dinheiro não é de Dedé', 'comparação', 'A etiqueta do limite vai para fora da caixa, presa a uma corrente que leva ao prédio do banco, com o rótulo crédito.', 'Helena `apresentar`, expressão `atencao`', 'caixa de 66', 'nomear a ideia', 'etiqueta-limite', 'separar e juntar', pose='apresentar'),
             L('agendada para sexta', 'detalhe', 'O cartão da mensalidade fica preso na folha de sexta de um calendário da semana; a caixa de 66 não se mexe.', 'Helena `pensar`', 'caixa', 'o que ainda não saiu', 'cartao-agendado', 'aparecer', pose='pensar', plano_alvo='calendário'),
             L('Agora uma conta que começa o dia com noventa e cinco reais', 'comparação', 'Um extrato de cinco linhas: 95 no começo, Pix +65, débito −42, limite 80 e transferência de amanhã −30; o saldo fica vazio.', 'Helena sai do quadro; câmera parada', 'extrato', 'nova situação', 'extrato-cinco-linhas', 'aparecer'),
-            ESCUTA('o saldo de hoje passa de cem reais?', 'comparação', 'O extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100.', 4, 'passar a vez', 'extrato-cinco-linhas'),
+            ESCUTA('E o que muda amanhã?', 'comparação', 'O extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100.', 4, 'passar a vez', 'extrato-cinco-linhas'),
         ],
         termina='O extrato de cinco linhas com o saldo vazio e a marca tracejada em 100; o limite e a transferência de amanhã ficam nas suas linhas, sem conta.'),
     }),
@@ -575,3 +575,31 @@ AULAS = {
         termina='O cartão da questão de 750 e 840 com a resposta vazia e a palavra que decide ainda sem contorno.'),
     }),
 }
+
+# Retome os casos na ordem em que aparecem no Faça você.
+PONTES = (
+    'Na atividade, comece pela mostra de fotos. Proteja a reserva antes de escolher os suportes. Depois, volte ao extrato e separe o que já aconteceu do que está agendado.',
+    'Primeiro, decida qual equipe precisa do cabo agora e explique por quê. Depois, feche o caixa do festival separando dinheiro recebido de promessa.',
+    'Comece comparando os dois pedidos de camisetas com a entrega incluída. Depois, teste em que mês o projeto atinge a meta.',
+    'Volte ao fundo de som e confira como a verba foi dividida. Depois, siga as duas etiquetas da câmera, uma de cada vez.',
+    'Comece combinando a taxa e o prazo na mesma unidade. Depois, compare os dois saldos período por período e procure onde eles se separam.',
+    'Primeiro, veja quanto da prestação reduz a dívida. Depois, compare o novo custo da cesta com a verba que a equipe tem.',
+    'Leia primeiro o boletim e confira a unidade de cada número. Depois, investigue a ilha. Cuidado para não contar duas vezes o mesmo valor.',
+    'No extrato do projeto, separe o rendimento das entradas e saídas. Depois, compare as datas de resgate com o dia do pagamento.',
+    'Comece identificando a regra de cada contrato. Depois, aplique a referência do cenário e compare as taxas para o mesmo período.',
+    'Primeiro, verifique o saldo no aniversário do depósito. Depois, alinhe os dois calendários e conte por quantos meses cada um paga.',
+    'Identifique antes quem deve o dinheiro em cada aplicação. Depois, confira quais depósitos entram juntos no cálculo do limite.',
+    'Primeiro, reconstrua o caixa com o que saiu e o que voltou. Depois, compare o peso das duas ações no resultado da carteira.',
+    'Comece comparando o ganho líquido com a mudança no preço da cesta. Depois, leve as duas propostas à mesma data antes de escolher.',
+    'Primeiro, confira quanto cada loja cobra nas condições da oferta. Depois, volte à questão e destaque o período pedido antes de calcular a taxa.',
+)
+
+for numero, volta in enumerate(PONTES, 1):
+    parte = list(AULAS[numero]['clipes'].values())[1]
+    parte['linhas'].append(L(
+        volta.split('.')[0], 'comparação',
+        'Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas.',
+        'Helena indica cada objeto no momento da fala', 'os dois exemplos', 'passar a vez',
+        'ordem-dos-casos', 'aparecer', pose='apontar-d',
+    ))
+    parte['termina'] = 'Os dois casos na ordem da atividade, com o primeiro em destaque.'

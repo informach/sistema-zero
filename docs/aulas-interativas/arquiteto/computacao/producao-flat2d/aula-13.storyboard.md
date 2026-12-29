@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-13.md). 
 
 ## Clipe computacao-arquiteto-a13-p01 · Número ou proporção?
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 72 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 7 | “Em número de pessoas, qual turma tem mais estudantes sem computador?” | comparação | As duas grades de silhuetas lado a lado, sem barras; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | número absoluto |
 | 8 | “O oitavo A, com 10.” | detalhe | As 10 silhuetas destacadas do 8º A ganham contorno. | Helena `apontar-d` | grade de B | confirmar o aquecimento |
 | 9 | “Se a pergunta é onde a falta pesa mais,” | comparação | As duas escalas lado a lado, de pessoas e de proporção, com um cartão de critério em branco entre elas; nada é escolhido. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | critério e exclusão |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, um mapa com dois bairros e um micro-ônibus parado entre eles. | Helena `apresentar` | mapa | passar a vez |
+| 10 | “No B, falta computador para uma parcela maior.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: No B, falta computador para uma parcela maior. Pelo total sozinho, o B ficaria para depois. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Na feira, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, um mapa com dois bairros e um micro-ônibus parado entre eles. | Helena `apresentar` | mapa | passar a vez |
 
 **Termina em:** as duas escalas com o cartão de critério em branco e o mapa dos bairros com o micro-ônibus parado ao fundo; Helena em escuta.
 
@@ -27,7 +28,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 
 ## Clipe computacao-arquiteto-a13-p02 · Quem consegue se inscrever?
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 77 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,7 +41,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 7 | “Quem fica de fora dessa inscrição?” | detalhe | O portão estreito com a casa de wi-fi dentro e a prima fora; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | identificar quem fica de fora |
 | 8 | “Quem não tem conexão nem dados suficientes.” | detalhe | A prima e a família ganham contorno do lado de fora do portão. | Helena `apontar-d` | portão | confirmar o aquecimento |
 | 9 | “Por que só gravar um vídeo parece fácil para quem decide as regras?” | comparação | O portão estreito e as duas barras paradas lado a lado, sem nenhuma outra porta desenhada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | quem decide e quem é afetado |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa dos dois bairros e a página de inscrição da feira, ainda sem formato definido. | Helena `apresentar` | página | passar a vez |
+| 10 | “Quem tem internet rápida pode nem perceber a barreira.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Quem tem internet rápida pode nem perceber a barreira. Pergunte quem consegue enviar o vídeo e ofereça outra forma de inscrição. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa dos dois bairros e a página de inscrição da feira, ainda sem formato definido. | Helena `apresentar` | página | passar a vez |
 
 **Termina em:** o portão estreito diante das duas barras, sem outra porta, e a inscrição da feira sem formato ao fundo; Helena em escuta.
 

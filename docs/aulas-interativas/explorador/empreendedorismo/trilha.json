@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "explorador",
+  "area": "empreendedorismo",
+  "nome": "Empreendedorismo",
+  "objetivo": "Atenda cada pedido pelo valor combinado. Some os preços de três frutas e use o valor combinado. Respeite o gosto de cada pessoa e o limite de moedas. Prepare três cestas com pedidos e orçamentos diferentes.",
+  "metas": [
+    "Ler o preço de uma fruta. Somar dois valores. Atender ao gosto do cliente.",
+    "Somar três preços. Respeitar uma restrição. Incluir o item pedido.",
+    "Distinguir limite de valor exato. Rever o total depois da troca. Conferir pedido, quantidade e preço.",
+    "Prepare três cestas com pedidos e orçamentos diferentes."
+  ],
+  "cursos": [
+    {
+      "slug": "empreendedorismo-explorador",
+      "titulo": "Empreendedorismo · Explorador",
+      "bncc": ["EF02MA20"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "empreendedorismo-explorador-basico",
+    "empreendedorismo-explorador-intermediario",
+    "empreendedorismo-explorador-avancado",
+    "empreendedorismo-explorador-desafio-final"
+  ]
+}

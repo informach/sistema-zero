@@ -195,7 +195,7 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     TEMA_D,
     [
       {
-        pergunta: '5 símbolos e 4 molduras: há mais de 9 pares?',
+        pergunta: 'Com 5 símbolos, 4 molduras e um par proibido, há mais de 9 pares possíveis?',
         opcoes: ['Mais de 9', 'Até 9'],
         certo: 0,
       },
@@ -485,7 +485,7 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     TEMA_F,
     [
       {
-        pergunta: 'Quem usa pelo menos um: dá 26 + 18 = 44?',
+        pergunta: '26 usam A, 18 usam B e 6 usam ambos. Há 44 pessoas diferentes?',
         opcoes: ['Dá 44', 'Dá menos'],
         certo: 1,
       },
@@ -843,14 +843,14 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
         pergunta: 'Por que 6 triângulos?',
         certo: 0,
         cartoes: [
-          ['As diagonais de um canto pulam os 2 vizinhos: 8 − 2 = 6.', ''],
+          ['De um canto, 5 diagonais separam a figura em 5 + 1 triângulos.', ''],
           [
             'Cada lado faz um triângulo.',
-            'Os dois lados do canto ficam no mesmo triângulo: são 6.',
+            'Cada diagonal cria mais uma região. Comece com uma e conte os cinco cortes.',
           ],
           [
-            'Porque 1080 ÷ 180 = 6.',
-            'Isso usa a resposta para achar a resposta. Conte as diagonais.',
+            'Porque cada uma das 5 diagonais forma um único triângulo.',
+            'Antes do primeiro corte já há uma região. Cada corte acrescenta mais uma.',
           ],
         ],
       },
@@ -1101,13 +1101,13 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
         certo: 0,
       },
       {
-        pergunta: 'Por que 120?',
+        pergunta: 'Por que passam 120 minutos das 9h?',
         certo: 0,
         cartoes: [
           ['Dos 150 minutos, 30 ficam antes das 9h: 150 − 30.', ''],
           [
-            'Porque o ensaio acaba às 11h.',
-            '11h é a hora do fim. A pergunta é quantos minutos passam das 9h.',
+            'Porque o ensaio começa às 9h e dura 2 horas.',
+            'O ensaio começa às 8h30. Que parte dos 150 minutos já passou às 9h?',
           ],
           ['Porque 150 − 60 = 90.', 'Antes das 9h faltam 30, não 60.'],
         ],
@@ -1246,7 +1246,8 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Com 20, o menor contorno vai ser o mais parecido com um quadrado?',
+        pergunta:
+          'Com 20 quadradinhos, o retângulo mais parecido com um quadrado tem o menor contorno?',
         opcoes: ['Sim', 'Não'],
         certo: 0,
       },

@@ -157,7 +157,7 @@ const PROTO: Readonly<
   >
 > = {
   '29-1': {
-    prever: 'Para achar a entrada, você desfaz primeiro qual passo?',
+    prever: 'A máquina dobra e depois soma 5. Para achar a entrada, o que você desfaz primeiro?',
     opcoes: ['O × 2', 'O + 5'],
     previsao: 1,
     titulo: 'A solução de um colega para a saída 17',
@@ -217,7 +217,7 @@ const PROTO: Readonly<
     festa: 'Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.',
   },
   '30-1': {
-    prever: 'A soma de cada linha passa de 10?',
+    prever: 'De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?',
     opcoes: ['Passa', 'Não passa'],
     previsao: 0,
     titulo: 'A solução de um colega para 1 a 9',

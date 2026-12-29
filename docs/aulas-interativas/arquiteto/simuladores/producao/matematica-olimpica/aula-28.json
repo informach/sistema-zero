@@ -1,0 +1,327 @@
+{
+  "aula": 28,
+  "titulo": "Duas condições precisam valer ao mesmo tempo",
+  "manifesto": "cursos/matematica-olimpica/28-sistemas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo. O Dedé pagou doze reais por um suco e um pão de queijo. [confident, clear, unhurried voice] Dezenove dividido por três: uns seis reais cada coisa. [curious] Esse chute pode estar certo? [short pause] [confident, clear, unhurried voice] Seis mais seis mais seis dá dezoito, e não dezenove. E dividir por três supõe três preços iguais, mas suco e pão de queijo custam diferente. Em equações: dois esse mais pê é igual a dezenove, e esse mais pê é igual a doze. Esse é o preço do suco, e pê, o do pão de queijo. [interested, animated voice] Repare: a compra da Debinha é a do Dedé com mais um suco. Tirando uma relação da outra, a parte igual some: sobra um suco, de dezenove menos doze, sete reais. [confident, clear, unhurried voice] Daí o pão de queijo custa doze menos sete, cinco reais. Conferindo nas duas: catorze mais cinco dá dezenove, e sete mais cinco dá doze. [upbeat, encouraging voice] Explique em voz alta por que tirar uma compra da outra deixa só um suco. [short pause] Os itens comuns se cancelam. Sobra o suco extra.",
+      "cena": {
+        "clipe": "video-28-ideia",
+        "aula": 28,
+        "titulo": "Suco e pão de queijo",
+        "duracaoEstimadaS": 81,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "cantina-da-escola",
+        "objetos": [
+          "bandeja",
+          "copo-de-suco",
+          "pao-de-queijo",
+          "quadro-de-investigacao",
+          "notacao-algebrica",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+            "plano": "medio",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Esse chute pode estar certo?",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar uma compra da outra deixa só um suco.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cantina; no balcão, a bandeja da Debinha com dois sucos e um pão de queijo e a do Dedé com um suco e um pão de queijo; acima, “R$ 19” e “R$ 12”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, com a bandeja no balcão; na área Hipótese do quadro de investigação: 19 ÷ 3 ≈ 6 por item; nada mais se mexe."
+          },
+          {
+            "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Esse chute pode estar certo?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Esse chute pode estar certo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Seis mais seis mais seis dá dezoito, e não dezenove.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste: 6 + 6 + 6 = 18 ≠ 19, com um x vermelho; o suco e o pão de queijo aparecem em tamanhos diferentes."
+          },
+          {
+            "ancora": "Em equações: dois esse mais pê é igual a dezenove, e esse mais pê é igual a doze.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "As duas compras viram 2s + p = 19 e s + p = 12, com “s: o suco” e “p: o pão de queijo” embaixo das letras."
+          },
+          {
+            "ancora": "Repare: a compra da Debinha é a do Dedé com mais um suco.",
+            "alvo": "notacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A bandeja do Dedé desce sobre a da Debinha; o suco e o pão de queijo iguais se apagam e sobra um suco; embaixo, (2s + p) − (s + p) = s = 7."
+          },
+          {
+            "ancora": "Daí o pão de queijo custa doze menos sete, cinco reais.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Teste: p = 12 − 7 = 5; depois 2 · 7 + 5 = 19 e 7 + 5 = 12, os dois com visto verde."
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar uma compra da outra deixa só um suco.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta às duas bandejas e ao quadro de investigação completo, parados."
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar uma compra da outra deixa só um suco.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar uma compra da outra deixa só um suco.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar uma compra da outra deixa só um suco.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas compras uma embaixo da outra, com a parte igual apagada e o suco que sobrou, e as equações com cada letra nomeada, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio encomendou camisetas e bonés. Duas camisetas e um boné custam cem reais, e uma camiseta e um boné custam sessenta e cinco. [engaging, energetic, conversational voice] A Debinha listou pares que servem na primeira relação: camiseta quarenta e boné vinte, camiseta trinta e cinco e boné trinta, camiseta trinta e boné quarenta. [curious] Os três pares dão cem na primeira. Qual deles serve também na segunda? [short pause] [confident, clear, unhurried voice] Só camiseta trinta e cinco e boné trinta, que somam sessenta e cinco. A primeira relação sozinha tem muitos pares; a segunda escolhe um. [engaging, energetic, conversational voice] O Dedé tirou uma relação da outra: cem menos sessenta e cinco, trinta e cinco reais a camiseta, direto. Um colega escreveu em linhas: um, duas camisetas e um boné custam cem. Dois, testei quarenta e vinte, e deu cem. Três, então o par serve. [curious] Qual linha não passa no critério de conferir o mesmo par nas duas relações? [short pause] [reassuring, encouraging voice] A linha três. Na segunda, quarenta mais vinte dá sessenta, e não sessenta e cinco. A subtração do Dedé chega direto, e vale quando as duas compras têm uma parte igual para sumir. [upbeat, encouraging voice] Agora é a sua vez, com ingressos. O plano tem três passos: tirar a segunda da primeira, achar o inteiro e achar o reduzido. [engaging, energetic, conversational voice] Dois inteiros e um reduzido custam vinte e oito, e um inteiro e um reduzido custam dezessete. [curious] Antes de mexer nas barras, aposte: tirando a segunda barra da primeira, o que sobra? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos.",
+      "cena": {
+        "clipe": "video-28-aplicar",
+        "aula": 28,
+        "titulo": "Uma relação só não decide",
+        "duracaoEstimadaS": 109,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "camiseta-da-turma",
+          "bone",
+          "tabela-de-pares",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "barras-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio encomendou camisetas e bonés.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha listou pares que servem na primeira relação: camiseta quarenta e boné vinte, camiseta trinta e cinco e boné trinta, camiseta trinta e boné quarenta.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Um colega escreveu em linhas: um, duas camisetas e um boné custam cem.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Agora é a sua vez, com ingressos.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Dois inteiros e um reduzido custam vinte e oito, e um inteiro e um reduzido custam dezessete.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio encomendou camisetas e bonés.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; sobre a mesa, uma camiseta e um boné com o logotipo da turma e um cartaz com “2 camisetas + 1 boné = R$ 100” e “1 camiseta + 1 boné = R$ 65”; Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio encomendou camisetas e bonés.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio encomendou camisetas e bonés.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio encomendou camisetas e bonés.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha listou pares que servem na primeira relação: camiseta quarenta e boné vinte, camiseta trinta e cinco e boné trinta, camiseta trinta e boné quarenta.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela da Debinha: (40, 20), (35, 30), (30, 40), cada linha com “= 100” verde."
+          },
+          {
+            "ancora": "Os três pares dão cem na primeira.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a coluna “2ª relação”, vazia, pulsa."
+          },
+          {
+            "ancora": "Os três pares dão cem na primeira.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Só camiseta trinta e cinco e boné trinta, que somam sessenta e cinco.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na coluna da 2ª relação: 60 ✗, 65 ✓, 70 ✗."
+          },
+          {
+            "ancora": "O Dedé tirou uma relação da outra: cem menos sessenta e cinco, trinta e cinco reais a camiseta, direto.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: (2c + b) − (c + b) = c = 100 − 65 = 35."
+          },
+          {
+            "ancora": "Um colega escreveu em linhas: um, duas camisetas e um boné custam cem.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução em três linhas numeradas: “1. 2 camisetas + 1 boné = 100.”, “2. Testei 40 e 20: 40 + 40 + 20 = 100.”, “3. Então o par serve.”"
+          },
+          {
+            "ancora": "Qual linha não passa no critério de conferir o mesmo par nas duas relações?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não passa no critério de conferir o mesmo par nas duas relações?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 fica riscada; ao lado, 40 + 20 = 60 ≠ 65; embaixo das duas metades, “uma parte igual nas duas”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com ingressos.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a 2ª da 1ª”, “Achar o inteiro”, “Achar o reduzido”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com ingressos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dois inteiros e um reduzido custam vinte e oito, e um inteiro e um reduzido custam dezessete.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a 1ª barra (inteiro, inteiro, reduzido) com 28 e a 2ª barra (inteiro, reduzido) com 17, em escala, aparecendo quando faladas."
+          },
+          {
+            "ancora": "Dois inteiros e um reduzido custam vinte e oito, e um inteiro e um reduzido custam dezessete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de mexer nas barras, aposte: tirando a segunda barra da primeira, o que sobra?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As barras continuam inteiras."
+          },
+          {
+            "ancora": "Antes de mexer nas barras, aposte: tirando a segunda barra da primeira, o que sobra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas barras do jogo, vinte e oito e dezessete, inteiras, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

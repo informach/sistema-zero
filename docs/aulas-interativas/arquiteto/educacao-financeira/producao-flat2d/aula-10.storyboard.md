@@ -25,7 +25,7 @@ Duração estimada: 93 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `sala-avo`; objetos `cofrinho`, `envelope`, `caderneta`, `figurante-avo`, `calendario-dois-meses`, `bolo-aniversario`, `cartao-tr-zero`, `barra-centesimos`, `calendario-abril-maio`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a10-p02 · Emprestar ao governo
-Duração estimada: 121 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zappy · Cenário: rua com a escola, o posto de saúde, a estrada e o prédio do governo
+Duração estimada: 130 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zappy · Cenário: rua com a escola, o posto de saúde, a estrada e o prédio do governo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,11 +40,12 @@ Duração estimada: 121 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zapp
 | 9 | “três anos de cinquenta somam mil e oitocentos” | comparação | Ao fim de cada linha aparece a soma: 1.800 na longa e 2.400 na curta, em barras na mesma escala. | Helena `apontar-d`; câmera parada | linhas | conferir |
 | 10 | “Agora um modelo com os dois títulos, começando no mesmo mês” | comparação | Duas linhas do tempo vazias, Educa mais de 5 anos e Renda mais de 20 anos, começando no mesmo ponto, com o cartão 200 em cada uma; as marquinhas não estão desenhadas. | Helena sai do quadro; câmera parada | exemplo pequeno no canto | nova situação |
 | 11 | “quantas parcelas a mais tem o Renda mais?” | comparação | As duas linhas vazias pulsando, sem marquinhas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 12 | “Primeiro, verifique o saldo no aniversário do depósito” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “Trinta e seis pagamentos ganham de doze, óbvio!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As linhas do Educa mais e do Renda mais começando no mesmo mês, com o cartão de 200 e sem marquinhas.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `zappy`; cenário `rua-governo`; objetos `predio-governo`, `escola`, `posto-saude`, `estrada`, `seta-emprestimo`, `seta-volta`, `banco-ponte`, `etiqueta-preco-dia`, `linhas-pagamentos`, `cartoes-educa-renda`. O que ainda falta desenhar está no [README](README.md).

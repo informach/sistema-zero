@@ -1396,7 +1396,7 @@ export function PlayerDoArquiteto({
                   <p className="kz-apoio">
                     {realizador
                       ? RUBRICA_E_SUA
-                      : 'Você confere pela rubrica, e a nota entra no seu resultado.'}
+                      : 'Você confere pela rubrica, e a nota entra no seu resultado. Confira a resposta e se cada passo explica o seguinte. Outro método também vale se o argumento funcionar.'}
                   </p>
                 </NotaDoItemC>
               ) : null

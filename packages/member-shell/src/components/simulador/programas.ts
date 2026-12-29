@@ -4,6 +4,7 @@ import type { ProgramaDoComputador } from '@sistemazero/ui/kids/computador'
 import {
   BookOpen,
   Calculator,
+  DraftingCompass,
   FileText,
   FlaskConical,
   Folder,
@@ -25,6 +26,7 @@ import {
   Trash2,
   TrendingUp,
   Volume2,
+  Workflow,
 } from 'lucide-react'
 
 export const OFICINA = 'Oficina de Ideias'
@@ -35,6 +37,8 @@ const ROSTOS: Record<AppDoComputador, Rosto> = {
   [OFICINA]: [OFICINA, Lightbulb, 'amarelo'],
   Arquivos: ['Arquivos', Folder, 'azul'],
   Navegador: ['Navegador', Globe, 'teal'],
+  Geometria: ['Geometria', DraftingCompass, 'azul'],
+  Fluxograma: ['Fluxograma', Workflow, 'roxo'],
   Digitação: ['Digitação', Keyboard, 'azul'],
   Texto: ['Texto', FileText, 'roxo'],
   Desenho: ['Desenho', PenLine, 'rosa'],
@@ -67,6 +71,8 @@ const ONDE: Record<AppDoComputador, string> = {
   [OFICINA]: 'Abra a Oficina de Ideias.',
   Arquivos: 'Abra Arquivos.',
   Navegador: 'Abra o Navegador.',
+  Geometria: 'Abra Geometria.',
+  Fluxograma: 'Abra o Fluxograma.',
   Digitação: 'Abra a Digitação.',
   Texto: 'Abra o Texto.',
   Desenho: 'Abra o Desenho.',
@@ -122,7 +128,7 @@ export function programasDoMenu(faixa: AgeBand, programas: readonly Programa[]) 
 export function praticaDireta(c: SimConfig) {
   if (c.apps.length !== 1) return null
   if (c.typing && c.apps[0] === 'Digitação') return 'Digitação'
-  if (c.workshop && c.apps[0] === OFICINA) return OFICINA
+  if (typeof c.workshop === 'object' && c.apps[0] === OFICINA) return OFICINA
   return null
 }
 

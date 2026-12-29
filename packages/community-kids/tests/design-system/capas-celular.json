@@ -1,0 +1,35 @@
+{
+  "faisca": {
+    "inicio": 190
+  },
+  "explorador": {
+    "inicio": 200,
+    "aprender": 170,
+    "curso": 170
+  },
+  "construtor": {
+    "inicio": 170,
+    "aprender": 170,
+    "curso": 170
+  },
+  "inventor": {
+    "inicio": 170,
+    "aprender": 170,
+    "curso": 170
+  },
+  "arquiteto": {
+    "inicio": 170,
+    "aprender": 170,
+    "curso": 170
+  },
+  "visionario": {
+    "inicio": 170,
+    "aprender": 170,
+    "curso": 170
+  },
+  "realizador": {
+    "inicio": 170,
+    "aprender": 170,
+    "curso": 170
+  }
+}

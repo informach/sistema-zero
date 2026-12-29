@@ -40,7 +40,7 @@ for n in range(1,9):
     assert edition['clipes']==[c['clipe'] for c in cs]
     assert edition['pausaEntrePartes']['alvoDeEdicaoSegundos']==3
     marks=[m for c in cs for m in c['transicoes']]
-    assert len(marks)==[9,8,8,9,8,8,9,8][n-1] and marks[-1]['funcao']=='Fechamento'
+    assert len(marks)==[10,8,8,9,8,8,9,8][n-1] and marks[-1]['funcao']=='Fechamento'
     assert all(mark['texto'] in story and mark['tipo'] in ('faixa','tela') for mark in marks)
     assert len(cs)==3
     assert any(e.get('pose')=='falando' and e['alvo']=='julio' for c in cs for e in c['eventos'])
@@ -91,8 +91,18 @@ for n in range(1,9):
     assert fala.count('kids')==int(n==7),n
     assert not re.search(r'\b(assine|cadastre|compre|mensalidade|clique aqui|assinante|desconto|cupom)\b',fala),n
     assert 'E se a situação mudar?' in practice['activity']['html']
+    if n==1:
+        assert 'sociedade brasileira de pediatria' not in fala
+        assert 'apostila' not in ' '.join(texts[:2]).lower() and 'lápis' not in fala
+        assert fala.count('apostila')==1
+        assert all('30 min' not in text for text in texts)
+        assert [e['alvo'] for e in cs[0]['eventos'] if e.get('pose')=='falando'][:2]==['dede-inventor','julio']
+        assert lookup[cs[0]['clipe']]['identificacaoVisual']['ancora'].startswith('Oi, eu sou a Helena')
+        assert all(t in texts[2] for t in ['página dois','página três'])
+        assert all(x in practice['activity']['html'] for x in ['Mapa de interesses do meu filho','Ainda vou descobrir','Ver meu mapa','Outro assunto','Antes de ligar'])
+        assert m['title']=='A tela é mesmo a vilã?'
     objetivos=[
-      ['só mais esse','pra depois','sociedade brasileira de pediatria','ferramenta','duas tardes','avó','minha tarde em casa'],
+      ['posso assistir','quando o jantar','oi, eu sou a helena','e tá tudo bem','um dia inteiro','documentário','tablet','lanchonete','avó','mal necessário','cozinha','fogo','ferramenta','gato','interesse já existe','desenvolvimento','assistem','joga','desenho','mapa de interesses','apostila','página três','aliada','toalha molhada'],
       ['toalha','memória de trabalho','controle inibitório','flexibilidade cognitiva','funções executivas','tubarão','uma pista de cada vez'],
       ['corrida gravada','acelerador','montanha','unesco','adolescente','quem decidiu','duas pistas','peça vem marcada','rir do gato'],
       ['avião','motores','meia','quero ouvir','dezessete estudos','até seis anos','pequena vantagem','ainda falta um tempão','sem convite','guia de bolso','parceria paga','assiste comigo'],

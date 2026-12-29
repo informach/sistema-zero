@@ -1,0 +1,299 @@
+{
+  "aula": 9,
+  "titulo": "Conhecer a renda fixa",
+  "manifesto": "cursos/educacao-financeira/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A turma juntou dinheiro para a viagem e pediu a Debinha que comparasse onde deixá-lo até lá. Nas opções do banco aparece muito a expressão renda fixa. Parece que fixo é o valor que você vai receber, mas não é bem isso: em renda fixa, o que fica combinado desde o começo é a regra do rendimento. E saber a regra não garante receber, porque quem pegou o dinheiro, o emissor, também pode ter dificuldade para pagar.\n\n[confident, clear, unhurried voice] Pense em três regras de exemplo. Na primeira, um título paga doze por cento ao ano, e esse número fica travado desde a contratação, como um cadeado: é a regra prefixada. Na segunda, ele paga noventa e cinco por cento do CDI, e o resultado acompanha essa referência, que muda ao longo do tempo, como um ponteiro: é a regra pós-fixada. Na terceira, paga a variação do IPCA mais cinco por cento ao ano, um pedaço travado e um pedaço que acompanha a inflação, cadeado e ponteiro juntos: é a regra híbrida. Nas duas últimas, parte do resultado só se conhece depois.\n\n[curious] Agora três contratos para o mesmo período, sem custos: A paga nove por cento combinados na contratação, B acompanha cem por cento do CDI, e C combina o IPCA com quatro por cento. Antes de classificar, um palpite: em qual deles a taxa já é conhecida desde o início?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a09-p01",
+        "aula": 9,
+        "duracaoEstimadaS": 103,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "simulador-contratos",
+        "objetos": [
+          "notebook",
+          "cartao-renda-fixa",
+          "cartao-emissor",
+          "legenda-lateral",
+          "cadeado",
+          "ponteiro",
+          "contratos-exemplo",
+          "cartoes-contrato"
+        ],
+        "planos": [
+          {
+            "ancora": "A turma juntou dinheiro para a viagem e pediu a Debinha que comparasse",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o que fica combinado desde o começo é a regra do rendimento",
+            "plano": "detalhe",
+            "alvo": "cartão"
+          },
+          {
+            "ancora": "quem pegou o dinheiro, o emissor, também pode ter dificuldade para pagar",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A turma juntou dinheiro para a viagem e pediu a Debinha que comparasse",
+            "alvo": "notebook",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha diante de uma tela desenhada de simulador, sem marca, com cartões de título."
+          },
+          {
+            "ancora": "A turma juntou dinheiro para a viagem e pediu a Debinha que comparasse",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o que fica combinado desde o começo é a regra do rendimento",
+            "alvo": "cartao-renda-fixa",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão renda fixa troca a palavra valor por regra, com um contorno."
+          },
+          {
+            "ancora": "o que fica combinado desde o começo é a regra do rendimento",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "quem pegou o dinheiro, o emissor, também pode ter dificuldade para pagar",
+            "alvo": "cartao-emissor",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta leva o dinheiro do cartão até um prédio com o rótulo emissor; uma nuvenzinha de dúvida aparece sobre ele."
+          },
+          {
+            "ancora": "quem pegou o dinheiro, o emissor, também pode ter dificuldade para pagar",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Pense em três regras de exemplo",
+            "alvo": "legenda-lateral",
+            "mecanismo": "aparecer",
+            "detalhe": "A legenda abre na lateral e fica até o fim: cadeado, ponteiro e cadeado com ponteiro."
+          },
+          {
+            "ancora": "Pense em três regras de exemplo",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "é a regra prefixada",
+            "alvo": "cadeado",
+            "mecanismo": "mover",
+            "detalhe": "Um contrato de exemplo, 12% ao ano, recebe o cadeado da legenda."
+          },
+          {
+            "ancora": "é a regra pós-fixada",
+            "alvo": "ponteiro",
+            "mecanismo": "mover",
+            "detalhe": "Um contrato de exemplo, 95% do CDI, recebe o ponteiro, que oscila."
+          },
+          {
+            "ancora": "é a regra híbrida",
+            "alvo": "contratos-exemplo",
+            "mecanismo": "mover",
+            "detalhe": "Um contrato de exemplo, IPCA mais 5%, recebe cadeado e ponteiro juntos."
+          },
+          {
+            "ancora": "é a regra híbrida",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora três contratos para o mesmo período, sem custos",
+            "alvo": "cartoes-contrato",
+            "mecanismo": "aparecer",
+            "detalhe": "Três cartões novos, A, B e C, com os textos do caso e nenhum símbolo; os contratos de exemplo vão para o canto."
+          },
+          {
+            "ancora": "em qual deles a taxa já é conhecida desde o início?",
+            "alvo": "cartoes-contrato",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os três cartões sem símbolo e a legenda ao lado, parados. Pausa de 4 s."
+          },
+          {
+            "ancora": "em qual deles a taxa já é conhecida desde o início?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os cartões A, B e C sem símbolo, ao lado da legenda com cadeado, ponteiro e os dois juntos."
+      }
+    },
+    {
+      "voz": "[curious] Dedé viu um anúncio piscando: cento e vinte por cento do CDI! Com cento e vinte por cento, vou ficar milionário! Não é isso. O CDI é uma taxa de referência que muda com o tempo, e a porcentagem do anúncio vale sobre essa taxa. Se o CDI do período for cinco por cento ao ano, cento e vinte por cento dele são cinco mais um quinto de cinco: seis por cento ao ano. Ou seja, é uma porcentagem de uma taxa, e não do dinheiro.\n\n[confident, clear, unhurried voice] Para comparar com outro título, os dois precisam estar na mesma unidade: taxa ao ano, no mesmo período. Um título que paga cinco e meio por cento prefixados fica nos cinco e meio, aconteça o que acontecer. O do anúncio, com o CDI em cinco, chega a seis. Essa conta proporcional é uma estimativa para comparar, sem custos nem impostos; o contrato real faz a conta com mais detalhe. E repare numa coisa: só um dos dois números depende do CDI.\n\n[engaging, energetic, conversational voice] Neste cenário fictício, sobre cem reais, uma taxa fixa de cinco por cento deixa cento e cinco. Para comparar com um índice mais um ponto, vou procurar o índice que daria empate.\n\n[curious] Agora dois contratos para o mesmo período: A paga noventa por cento do CDI, e B, dez por cento prefixados. Use um CDI de doze por cento. Antes de calcular, um palpite: qual dos dois rende mais nessa estimativa?\n\n[upbeat, encouraging voice] Comece identificando a regra de cada contrato. Depois, aplique a referência do cenário e compare as taxas para o mesmo período. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a09-p02",
+        "aula": 9,
+        "duracaoEstimadaS": 122,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "anuncio-cdi",
+        "objetos": [
+          "anuncio-cdi",
+          "meme-dinheiro-dobrando",
+          "escala-taxas",
+          "cartao-cdi",
+          "barra-cinco-mais-um-quinto",
+          "cartao-prefixado",
+          "cartao-estimativa",
+          "cartoes-a-b",
+          "computador-aq-1-9-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé viu um anúncio piscando",
+            "plano": "médio"
+          },
+          {
+            "ancora": "a porcentagem do anúncio vale sobre essa taxa",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "cento e vinte por cento dele são cinco mais um quinto de cinco",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "os dois precisam estar na mesma unidade",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Essa conta proporcional é uma estimativa para comparar",
+            "plano": "detalhe",
+            "alvo": "selo"
+          },
+          {
+            "ancora": "Neste cenário fictício, sobre cem reais, uma taxa fixa de cinco por cento deixa cento e cinco",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-9-3"
+          },
+          {
+            "ancora": "Agora dois contratos para o mesmo período",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé viu um anúncio piscando",
+            "alvo": "anuncio-cdi",
+            "mecanismo": "aparecer",
+            "detalhe": "Um anúncio desenhado, com selo de exemplo, pisca 120% do CDI; Dedé arregala os olhos."
+          },
+          {
+            "ancora": "Dedé viu um anúncio piscando",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Com cento e vinte por cento, vou ficar milionário!",
+            "alvo": "meme-dinheiro-dobrando",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala; meme vetorial de 2 a 3 s: um maço de notas incha até o dobro e estoura como bexiga."
+          },
+          {
+            "ancora": "Com cento e vinte por cento, vou ficar milionário!",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "a porcentagem do anúncio vale sobre essa taxa",
+            "alvo": "cartao-cdi",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma escala de taxas ao ano; o cartão CDI aponta uma marca na escala, e a porcentagem do anúncio se prende a essa marca, não ao dinheiro."
+          },
+          {
+            "ancora": "a porcentagem do anúncio vale sobre essa taxa",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "cento e vinte por cento dele são cinco mais um quinto de cinco",
+            "alvo": "barra-cinco-mais-um-quinto",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A barra de 5 na escala ganha um pedaço de um quinto dela mesma, chegando a 6."
+          },
+          {
+            "ancora": "cento e vinte por cento dele são cinco mais um quinto de cinco",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "os dois precisam estar na mesma unidade",
+            "alvo": "cartao-prefixado",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "O cartão de um título de 5,5% prefixados ao lado da barra de 6, os dois em ao ano, alinhados pela base."
+          },
+          {
+            "ancora": "os dois precisam estar na mesma unidade",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Essa conta proporcional é uma estimativa para comparar",
+            "alvo": "cartao-estimativa",
+            "mecanismo": "aparecer",
+            "detalhe": "Um selo estimativa se prende à barra de 6."
+          },
+          {
+            "ancora": "Essa conta proporcional é uma estimativa para comparar",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Neste cenário fictício, sobre cem reais, uma taxa fixa de cinco por cento deixa cento e cinco",
+            "alvo": "computador-aq-1-9-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos na mesa do Arquiteto. Mostrar Onde a ordem se inverte?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Índice de 2% e contrato fixo. Use Testar. Índice de 2% e contrato ligado ao índice. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora dois contratos para o mesmo período",
+            "alvo": "cartoes-a-b",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões novos: A, 90% do CDI, e B, 10% prefixados; ao lado, o cartão CDI 12%. As barras de A e B ficam vazias."
+          },
+          {
+            "ancora": "qual dos dois rende mais nessa estimativa?",
+            "alvo": "cartoes-a-b",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas barras vazias pulsando na escala. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual dos dois rende mais nessa estimativa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Comece identificando a regra de cada contrato",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Comece identificando a regra de cada contrato",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

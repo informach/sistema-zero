@@ -1,0 +1,490 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-15-semelhanca",
+  "title": "Mesma forma, medidas que mudam por fatores",
+  "blocks": [
+    {
+      "key": "video-15-ideia",
+      "plannedVideo": "Título: O lado triplica, e a tinta?\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-15-ideia-1",
+      "plannedVideo": "Título: Recalcular ou usar o fator\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nArrastar uma figura para a direita desloca todos os pontos juntos. No ampliador, vou comparar as distâncias entre os vértices para separar tamanho e posição.\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO quarto vértice acompanha os outros três para manter os lados opostos paralelos. Vou dividir a figura por uma diagonal e observar os triângulos."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a área vai vezes k vezes k, porque cresce nas duas direções.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior.",
+                "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
+                "config": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "momento": 1,
+                  "figura": "retangulo",
+                  "plano": ["Ligar os lados", "Cobrir com cópias", "Área do maior"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "O lado dobra. Quantas cópias do menor cobrem o maior?",
+                    "opcoes": ["2 cópias", "4 cópias", "8 cópias"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para razão 2 e área 6",
+                    "linhas": [
+                      "Os lados do maior são o dobro: 6, 8 e 10.",
+                      "O lado dobrou, então a área também dobra.",
+                      "Área do maior: 6 × 2 = 12.",
+                      "Resposta: 12."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "O lado dobrou: a área fica 2 × 2 = 4 vezes maior.",
+                      "O lado dobrou: a área soma 2, fica 6 + 2.",
+                      "O lado dobrou: a área fica 3 vezes maior, pelos 3 lados."
+                    ]
+                  },
+                  "pedidoCurto": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "areaMaior": 24,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "Conte só as cópias dentro do maior."
+                        }
+                      ],
+                      "outro": "O lado é que dobrou. Conte as cópias que cobrem o maior."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 = 6 × 2 usa o fator do lado. A área segue as cópias que cobrem o maior."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "6 + 4 soma. Cada cópia tem a área inteira do menor."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 = 6 × 6 multiplica a área por ela mesma. Use o número de cópias."
+                        }
+                      ],
+                      "outro": "Cada cópia tem a área do menor. Junte todas as que cobrem o maior."
+                    }
+                  ],
+                  "explanation": "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 3 × 2 = 6, 4 × 2 = 8 e 5 × 2 = 10.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
+                      "Somar não segue a ampliação: cabem 4 cópias de área 6 no maior.",
+                      "Os 3 lados não multiplicam a área. Conte as cópias no maior: são 4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o fator k vezes k vale para qualquer figura semelhante, mesmo sem base nem altura.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior.",
+                "hints": ["O lado dobrou. Quantas cópias do menor cobrem o maior?"],
+                "config": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "momento": 2,
+                  "figura": "isosceles",
+                  "plano": ["Ligar os lados", "Área do maior"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Agora o menor tem área 12. O número de cópias muda?",
+                    "opcoes": ["Continua 4", "Vira 8"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para razão 2 e área 12",
+                    "linhas": [
+                      "A razão dos lados é 2; o menor tem área 12.",
+                      "O perímetro do maior é o dobro do menor.",
+                      "Se o perímetro dobra, a área também dobra.",
+                      "Resposta: 12 × 2 = 24."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Nada: perímetro e área crescem pela mesma razão.",
+                      "Perímetro é medida de lado; a área cresce 2 × 2 = 4 vezes: 48.",
+                      "O perímetro não dobra: ele fica 4 vezes maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "areaMaior": 48,
+                  "registro": [
+                    {
+                      "certo": 48,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 = 12 × 2 usa o fator do lado. Veja quantas cópias cabem no maior."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 = 12 × 3: três cópias ainda não cobrem o maior."
+                        }
+                      ],
+                      "outro": "O lado dobrou. Quantas cópias de área 12 cobrem o maior?"
+                    }
+                  ],
+                  "explanation": "Área 48: o lado dobrou e cabem 4 cópias de área 12.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do enunciado.",
+                      "Esta está certa: cada lado dobra, então a soma dos lados dobra.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Não crescem igual: no maior cabem 4 cópias do menor, não 2.",
+                      "Área 48: o lado dobrou e cabem 4 cópias de área 12.",
+                      "O perímetro dobra mesmo: 10 + 10 + 12 = 2 × (5 + 5 + 6)."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Forma, posição e tamanho",
+              "rever": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Sem primeiro movimento nem deslocamento, use escala 1. Compare os testes antes de concluir.",
+                "hints": [
+                  "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-15-3",
+                  "band": "arquiteto",
+                  "title": "Forma, posição e tamanho",
+                  "goal": "Sem primeiro movimento nem deslocamento, use escala 1. Compare os testes antes de concluir.",
+                  "help": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Em qual etapa a área mudou?",
+                      "choices": ["Também no deslocamento", "Só na ampliação"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Sem primeiro movimento nem deslocamento, use escala 1. Use Testar.",
+                      "tip": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mantenha a posição dos controles e use escala 2. Use Testar.",
+                      "tip": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Mantenha a ampliação e desloque duas unidades à direita. Use Testar.",
+                      "tip": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,2,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "espelho"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-15-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0,1",
+                      "accept": ["sim"],
+                      "hint": "Sem primeiro movimento nem deslocamento, use escala 1."
+                    },
+                    {
+                      "key": "ensaio:0,0,2",
+                      "accept": ["sim"],
+                      "hint": "Mantenha a posição dos controles e use escala 2."
+                    },
+                    {
+                      "key": "ensaio:0,2,2",
+                      "accept": ["sim"],
+                      "hint": "Mantenha a ampliação e desloque duas unidades à direita."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Só na ampliação"],
+                      "hint": "Compare o comprimento dos catetos no plano. Não use a distância até a origem como medida do lado."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0,1"],
+                    ["ensaiar", "0,0,2"],
+                    ["ensaiar", "0,2,2"],
+                    ["campo:fim", "Só na ampliação"]
+                  ],
+                  "explanation": "A ampliação dobrou os catetos e quadruplicou a área. A translação preservou as medidas."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O que resiste ao arraste?",
+              "rever": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre um paralelogramo. Mova C e registre uma segunda figura. Compare os lados opostos.",
+                "hints": [
+                  "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-15-4",
+                  "band": "arquiteto",
+                  "title": "O que resiste ao arraste?",
+                  "goal": "Registre um paralelogramo. Mova C e registre uma segunda figura. Compare os lados opostos.",
+                  "help": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual argumento sustenta a igualdade dos lados opostos?",
+                      "choices": [
+                        "A figura parece um quadrado",
+                        "Os dois triângulos são congruentes"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Geometria",
+                      "say": "Registre um paralelogramo. Mova C e registre uma segunda figura. Compare os lados opostos.",
+                      "tip": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Geometria",
+                      "say": "Registre um paralelogramo. Mova C e registre uma segunda figura. Compare os lados opostos.",
+                      "tip": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "quadrilatero"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-15-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os dois triângulos são congruentes"],
+                      "hint": "A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[8,9]],5,\"quadrilatero\"]"],
+                    ["investigar", "[[[5,4],[11,4],[8,7]],5,\"quadrilatero\"]"],
+                    ["revisarLab", "V1 → V2 · Os dois triângulos são congruentes"],
+                    ["campo:fim", "Os dois triângulos são congruentes"]
+                  ],
+                  "explanation": "Os dois triângulos são congruentes. A diagonal é comum e as paralelas produzem pares de ângulos alternos iguais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-15-conferir",
+      "plannedVideo": "Título: Revisão com critério: a moldura e o vidro\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O lado triplica, e a tinta?",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Recalcular ou usar o fator",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: a moldura e o vidro",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-15-ideia-2",
+    "video-15-ideia-3",
+    "video-15-ideia-4",
+    "video-15-ideia-5"
+  ]
+}

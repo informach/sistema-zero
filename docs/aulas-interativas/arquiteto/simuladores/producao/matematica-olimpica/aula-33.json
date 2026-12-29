@@ -1,0 +1,340 @@
+{
+  "aula": 33,
+  "titulo": "Comprimento, massa e capacidade: a unidade importa",
+  "manifesto": "cursos/matematica-olimpica/33-medidas-unidades.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para o treino, o Dedé enche uma garrafa de dois litros. Ela já tem mil trezentos e cinquenta mililitros de água. [confident, clear, unhurried voice] Moleza: é só fazer mil trezentos e cinquenta menos dois. [engaging, energetic, conversational voice] O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito. Então ainda cabem mil trezentos e quarenta e oito mililitros. [curious] Confira pela ordem de grandeza. Uma garrafa que já passou de um litro ainda recebe mais de um litro? [short pause] [reassuring, encouraging voice] Não cabe: a garrafa ficaria com mais de dois litros. O erro está na linha dois, que tira dois litros de mililitros, como se fossem a mesma coisa. [confident, clear, unhurried voice] A Debinha trocou tudo para mililitros. Um litro são mil mililitros, então dois litros são dois vezes mil. Antes de subtrair, as duas medidas precisam estar na mesma unidade: dois mil menos mil trezentos e cinquenta, seiscentos e cinquenta mililitros. [thoughtful] A ordem de grandeza confere a conta: seiscentos e cinquenta é pouco mais de meio litro, e a garrafa tinha pouco mais de um. E cada grandeza tem a sua troca: comprimento, massa e capacidade não se convertem uma na outra. [upbeat, encouraging voice] Explique em voz alta, para o Dedé, por que a linha dois mistura unidades. [short pause] Converta para a mesma unidade antes de juntar os valores.",
+      "cena": {
+        "clipe": "video-33-ideia",
+        "aula": 33,
+        "titulo": "Dois litros e mil trezentos e cinquenta",
+        "duracaoEstimadaS": 93,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "cozinha-de-casa",
+        "objetos": [
+          "garrafa",
+          "jarra-medidora",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "Para o treino, o Dedé enche uma garrafa de dois litros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Moleza: é só fazer mil trezentos e cinquenta menos dois.",
+            "plano": "medio",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para o treino, o Dedé enche uma garrafa de dois litros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha; na bancada, uma garrafa de 2 L com a marca 1350 mL; ao lado, a jarra medidora. Dedé segura a garrafa, Debinha observa; Helena à esquerda."
+          },
+          {
+            "ancora": "Para o treino, o Dedé enche uma garrafa de dois litros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o treino, o Dedé enche uma garrafa de dois litros.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para o treino, o Dedé enche uma garrafa de dois litros.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Moleza: é só fazer mil trezentos e cinquenta menos dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Moleza: é só fazer mil trezentos e cinquenta menos dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de investigação, área Hipótese: a solução do Dedé em linhas numeradas: 1. A garrafa leva 2 L e já tem 1350 mL. 2. 1350 − 2 = 1348. 3. Cabem mais 1348 mL."
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Confira pela ordem de grandeza.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 3 pulsa."
+          },
+          {
+            "ancora": "Confira pela ordem de grandeza.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Confira pela ordem de grandeza.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Confira pela ordem de grandeza.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não cabe: a garrafa ficaria com mais de dois litros.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A garrafa transborda num desenho riscado; a linha 2 ganha contorno laranja, com “L” e “mL” apontados por setas diferentes."
+          },
+          {
+            "ancora": "Não cabe: a garrafa ficaria com mais de dois litros.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A Debinha trocou tudo para mililitros.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Área Teste: 1 L = 1000 mL; 2 L = 2 × 1000 mL = 2000 mL; 2000 mL − 1350 mL = 650 mL; a unidade escrita depois de cada número."
+          },
+          {
+            "ancora": "A Debinha trocou tudo para mililitros.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A ordem de grandeza confere a conta: seiscentos e cinquenta é pouco mais de meio litro, e a garrafa tinha pouco mais de um.",
+            "alvo": "teste",
+            "mecanismo": "barra",
+            "detalhe": "Uma barra da garrafa: 1350 mL embaixo, 650 mL em cima, juntos chegam a 2000 mL; ao lado, três etiquetas separadas: m, kg, L."
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, por que a linha dois mistura unidades.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a conversão e a garrafa até a marca, parados, enquanto quem assiste diz quanto vale um quilo em gramas e por quê"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para a viagem de formatura, a mochila pode ter até três quilos, e a do Dedé já pesa dois mil quatrocentos e oitenta gramas. [confident, clear, unhurried voice] O Dedé trocou os quilos e armou a subtração: três mil menos dois mil quatrocentos e oitenta, com trocas, dá quinhentos e vinte gramas. [engaging, energetic, conversational voice] A Debinha completou até o limite em saltos redondos: vinte até dois mil e quinhentos, mais quinhentos até três mil. [curious] Os dois acharam o mesmo. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A conta do Dedé é curta, mas pede trocas por cima dos zeros. Os saltos da Debinha mostram a distância até o limite e já são a conferência: dois mil quatrocentos e oitenta mais o que falta tem de dar três mil. Complete até o limite em saltos redondos e confira somando.\n\n[engaging, energetic, conversational voice] Massa e volume são grandezas diferentes. Vou dividir gramas por centímetros cúbicos e comparar duas amostras.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, tudo em gramas; depois, completar até o limite; e, por fim, quanto falta. [engaging, energetic, conversational voice] A caixa aguenta sete quilos e já tem um saco de seis mil duzentos e oitenta gramas. [curious] Faça a sua aposta: ainda cabe mais de meio quilo? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-33-aplicar",
+        "aula": 33,
+        "titulo": "Tirar ou completar",
+        "duracaoEstimadaS": 98,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "mochila",
+          "balanca-de-mala",
+          "conta-armada",
+          "reta-de-saltos",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-aq-2-33-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a viagem de formatura, a mochila pode ter até três quilos, e a do Dedé já pesa dois mil quatrocentos e oitenta gramas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé trocou os quilos e armou a subtração: três mil menos dois mil quatrocentos e oitenta, com trocas, dá quinhentos e vinte gramas.",
+            "plano": "comparacao",
+            "alvo": "estrategia-do-dede"
+          },
+          {
+            "ancora": "Massa e volume são grandezas diferentes",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-33-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A caixa aguenta sete quilos e já tem um saco de seis mil duzentos e oitenta gramas.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a viagem de formatura, a mochila pode ter até três quilos, e a do Dedé já pesa dois mil quatrocentos e oitenta gramas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; a mochila pendurada numa balança de mala que marca 2480 g; na parede, a regra da viagem: até 3 kg. Debinha senta na cama; Helena à esquerda."
+          },
+          {
+            "ancora": "Para a viagem de formatura, a mochila pode ter até três quilos, e a do Dedé já pesa dois mil quatrocentos e oitenta gramas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a viagem de formatura, a mochila pode ter até três quilos, e a do Dedé já pesa dois mil quatrocentos e oitenta gramas.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a viagem de formatura, a mochila pode ter até três quilos, e a do Dedé já pesa dois mil quatrocentos e oitenta gramas.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé trocou os quilos e armou a subtração: três mil menos dois mil quatrocentos e oitenta, com trocas, dá quinhentos e vinte gramas.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: 3 kg = 3000 g; a conta armada 3000 − 2480 com as trocas marcadas; embaixo, 520 g."
+          },
+          {
+            "ancora": "A Debinha completou até o limite em saltos redondos: vinte até dois mil e quinhentos, mais quinhentos até três mil.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Metade direita, mesma altura: uma reta de 2480 a 3000, com um salto pequeno de +20 até 2500 e um salto grande de +500 até 3000; os saltos somam 520 g."
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta do Dedé é curta, mas pede trocas por cima dos zeros.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do Dedé, o rótulo “Curta, com trocas”; embaixo da Debinha, “Mostra a distância e confere”; 2480 + 520 = 3000 acende."
+          },
+          {
+            "ancora": "Massa e volume são grandezas diferentes",
+            "alvo": "computador-aq-2-33-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Densidade em duas escalas. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre uma massa e um volume. Dobre os dois e registre de novo. Escolha valores que caibam nos controles. Registre uma massa e um volume. Dobre os dois e registre de novo. Escolha valores que caibam nos controles. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Indicar o treino de digitação como opcional. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 33; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em gramas”, “Completar até o limite”, “Quanto falta”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A caixa aguenta sete quilos e já tem um saco de seis mil duzentos e oitenta gramas.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a balança com o saco de 6280 g na caixa, o ponteiro na escala e os pesos de 100 g e de 20 g ao lado."
+          },
+          {
+            "ancora": "A caixa aguenta sete quilos e já tem um saco de seis mil duzentos e oitenta gramas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: ainda cabe mais de meio quilo?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum peso entra na caixa."
+          },
+          {
+            "ancora": "Faça a sua aposta: ainda cabe mais de meio quilo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

@@ -162,7 +162,7 @@ test('o porquê: a pergunta dele vai para o balão, com a parte feita marcada', 
   await jogo.fechar()
 })
 
-test('a Digitação retoma o teclado após Rever e Dica, mesmo com a dica no pé da aula', async () => {
+test('a Digitação retoma o teclado após Rever e Dica, e a dica mora no cartão, fora do pé da aula', async () => {
   const aula = JSON.parse(
     readFileSync(
       new URL(
@@ -206,7 +206,7 @@ test('a Digitação retoma o teclado após Rever e Dica, mesmo com a dica no pé
         (b) => (b.getAttribute('aria-label') ?? b.textContent.trim()) === nome,
       )
       if (!botao) throw new Error(`Faltou o botão ${nome}`)
-      if (nome === 'Dica') expect(botao.closest('.sz-lesson-nav-inner')).not.toBeNull()
+      if (nome === 'Dica') expect(botao.closest('.sz-lesson-nav-inner') === null).toBe(true)
       for (let vez = 0; vez < 2; vez++) {
         botao.focus()
         await act(async () => botao.click())

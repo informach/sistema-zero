@@ -1,5 +1,6 @@
 import {
   ACABAMENTOS,
+  ALTURA_DA_ARTE,
   CAPA_CRIAR,
   CORES,
   DESTAQUES,
@@ -78,6 +79,9 @@ export function reguaCss(): string {
           ? [`--kz-altura-criar: ${criar[0] / 16}rem;`, `--kz-arte-criar: ${criar[1] / 16}rem;`]
           : []),
         ...MEDIDAS.map(([nome, m]) => `${m.variavel}: ${valor(nome, m.valores[i] ?? 0)};`),
+        ...Object.entries(ALTURA_DA_ARTE[faixa]).map(
+          ([lugar, altura]) => `--kz-arte-celular-${lugar}: ${altura / 16}rem;`,
+        ),
         ...Object.entries(DESTAQUES[faixa]).flatMap(([lugar, [altura, texto, arte]]) => [
           `--kz-altura-${lugar}: ${altura / 16}rem;`,
           `--kz-colunas-${lugar}: minmax(0, ${texto}fr) minmax(0, ${arte}fr);`,

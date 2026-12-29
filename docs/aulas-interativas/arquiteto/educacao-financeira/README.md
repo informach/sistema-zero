@@ -1,5 +1,7 @@
 # Educação financeira • Arquiteto: Analisando dinheiro e investimentos
 
+[Revisão das 67 aulas](../REVISAO.md) · [Produção com os laboratórios integrados](../simuladores/README.md)
+
 Curso com dois vídeos previstos por aula, uma prática interativa obrigatória e apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 
 - [Abrir o percurso](index.html).

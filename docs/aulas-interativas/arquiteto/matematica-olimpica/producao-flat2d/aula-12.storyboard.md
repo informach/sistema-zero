@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-proporcao.roteiro.md). As
 
 ## Clipe video-12-ideia · A escala é uma razão
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `centro-de-visitantes-do-parque` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `centro-de-visitantes-do-parque` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-12-conferir · Revisão com critério: a unidade da planta
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

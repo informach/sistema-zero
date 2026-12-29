@@ -1,0 +1,333 @@
+{
+  "aula": 38,
+  "titulo": "Dividir em etapas e interpretar o resto",
+  "manifesto": "cursos/matematica-olimpica/38-divisao-euclidiana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis. A Debinha vai montar os kits. [engaging, energetic, conversational voice] Ela escreveu em linhas: trezentos kits usam mil e oitocentos, restam cinquenta; kits de dez em dez não cabem, pula; oito kits usam quarenta e oito, restam dois. Resposta: trinta e oito kits, e sobram dois. [curious] O critério: multiplique de volta. Seis vezes trinta e oito chega perto de mil oitocentos e cinquenta? [short pause] [reassuring, encouraging voice] Dá duzentos e vinte e oito, longe demais. As contas das linhas estão certas, mas a linha quatro juntou trezentos e oito como se fosse trinta e oito. Quando um tamanho de grupo não cabe, a etapa vale zero, e o zero fica no quociente. [confident, clear, unhurried voice] O Dedé escreveu a igualdade: mil oitocentos e cinquenta é seis vezes trezentos e oito, mais dois. Em geral, a é igual a b vezes q, mais r, com r maior ou igual a zero e menor que b. O a é o total de parafusos, o b o tamanho do kit, o q os kits completos e o r o que sobra. [upbeat, encouraging voice] Explique em voz alta por que o zero do quociente não pode sumir. [short pause] O zero guarda a posição. Sem ele, os outros algarismos mudam de valor.",
+      "cena": {
+        "clipe": "video-38-ideia",
+        "aula": 38,
+        "titulo": "O zero do quociente",
+        "duracaoEstimadaS": 92,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "caixa-de-parafusos",
+          "kit-de-robotica",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas: trezentos kits usam mil e oitocentos, restam cinquenta; kits de dez em dez não cabem, pula; oito kits usam quarenta e oito, restam dois.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta por que o zero do quociente não pode sumir.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório de ideias; uma caixa grande com a etiqueta 1850 parafusos e saquinhos de kit com 6 cada. Debinha separa, Dedé anota; Helena à esquerda."
+          },
+          {
+            "ancora": "Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu em linhas: trezentos kits usam mil e oitocentos, restam cinquenta; kits de dez em dez não cabem, pula; oito kits usam quarenta e oito, restam dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de investigação, área Hipótese: a solução da Debinha em linhas numeradas: 1. 300 kits de 6 usam 1800; restam 50. 2. 10 kits usam 60: não cabe; pulo. 3. 8 kits usam 48; restam 2. 4. Resposta: 38 kits, sobram 2."
+          },
+          {
+            "ancora": "Ela escreveu em linhas: trezentos kits usam mil e oitocentos, restam cinquenta; kits de dez em dez não cabem, pula; oito kits usam quarenta e oito, restam dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério: multiplique de volta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; embaixo das linhas, 6 × 38 = ? com um espaço vazio."
+          },
+          {
+            "ancora": "O critério: multiplique de volta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O critério: multiplique de volta.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério: multiplique de volta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dá duzentos e vinte e oito, longe demais.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O espaço vira 228 em laranja; a linha 4 fica riscada; ao lado, três casas: centenas 3, dezenas 0, unidades 8, com o 0 em destaque."
+          },
+          {
+            "ancora": "Dá duzentos e vinte e oito, longe demais.",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "O Dedé escreveu a igualdade: mil oitocentos e cinquenta é seis vezes trezentos e oito, mais dois.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 1850 = 6 × 308 + 2 e, abaixo, a = b × q + r, 0 ≤ r < b; sob cada letra, a legenda: a = parafusos; b = por kit; q = kits completos; r = sobra."
+          },
+          {
+            "ancora": "O Dedé escreveu a igualdade: mil oitocentos e cinquenta é seis vezes trezentos e oito, mais dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Explique em voz alta por que o zero do quociente não pode sumir.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta por que o zero do quociente não pode sumir.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que o zero do quociente não pode sumir.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que o zero do quociente não pode sumir.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com as três etapas e a igualdade com a legenda, parados, enquanto quem assiste explica de onde vem o zero"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado. [engaging, energetic, conversational voice] A Debinha usou a calculadora: trezentos e oito vírgula três, três, três. [confident, clear, unhurried voice] Vírgula três, três, três: então sobram trinta e três parafusos. [engaging, energetic, conversational voice] Depois ela multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois. [confident, clear, unhurried voice] O Dedé tirou grupos em etapas: trezentos kits, nenhum de dez, oito de um. O que fica no estoque é o resto, e ele aparece junto com o quociente. [curious] Os dois acharam o mesmo resto. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A calculadora dá o quociente rápido, mas esconde o resto: depois da vírgula vêm pedaços de kit, não parafusos. As etapas do Dedé mostram o resto e a regra dele: o resto é sempre menor que o divisor; se não for, ainda cabe mais um grupo. E a pergunta decide: kits completos são trezentos e oito; para nenhum parafuso ficar de fora, um kit a mais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, grupos grandes; depois, grupos menores; e, por fim, o que sobra. [engaging, energetic, conversational voice] No estoque há dois mil cento e trinta, e cada grupo tem sete. [curious] Faça a sua aposta: quantos algarismos tem o número de grupos? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+      "cena": {
+        "clipe": "video-38-aplicar",
+        "aula": 38,
+        "titulo": "O que a calculadora esconde",
+        "duracaoEstimadaS": 107,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "calculadora",
+          "caixa-de-parafusos",
+          "etapas-de-grupos",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.",
+            "plano": "comparacao",
+            "alvo": "estrategia-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No estoque há dois mil cento e trinta, e cada grupo tem sete.",
+            "plano": "conjunto",
+            "alvo": "estoque-do-jogo"
+          },
+          {
+            "ancora": "Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+            "plano": "detalhe"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório; a caixa de parafusos no meio da bancada; Debinha com a calculadora, Dedé com o caderno; Helena à esquerda."
+          },
+          {
+            "ancora": "Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: o visor da calculadora com 308,333…."
+          },
+          {
+            "ancora": "Vírgula três, três, três: então sobram trinta e três parafusos.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, com a calculadora na mão; um balão “resto 33?” aparece sobre o visor; nada mais se mexe."
+          },
+          {
+            "ancora": "Vírgula três, três, três: então sobram trinta e três parafusos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vírgula três, três, três: então sobram trinta e três parafusos.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Depois ela multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "O balão “resto 33?” fica riscado; embaixo, 6 × 308 = 1848 e 1850 − 1848 = 2."
+          },
+          {
+            "ancora": "Depois ela multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé tirou grupos em etapas: trezentos kits, nenhum de dez, oito de um.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, mesma altura: o estoque 1850 caindo para 50 depois de 300 kits, a etapa de dez com 0, e para 2 depois de 8 kits; o contador mostra 308."
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A calculadora dá o quociente rápido, mas esconde o resto: depois da vírgula vêm pedaços de kit, não parafusos.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Debinha, o rótulo “Rápida, esconde o resto”; embaixo do Dedé, “Mostra o resto: 0 ≤ r < 6”; dois cartões de pergunta: “kits completos?” → q; “guardar todos?” → q + 1."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 38; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No estoque há dois mil cento e trinta, e cada grupo tem sete.",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o estoque 2130 e os três botões, 100 grupos de 7, 10 grupos de 7 e 1 grupo de 7; o contador de grupos em 0."
+          },
+          {
+            "ancora": "No estoque há dois mil cento e trinta, e cada grupo tem sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: quantos algarismos tem o número de grupos?",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum grupo sai do estoque."
+          },
+          {
+            "ancora": "Faça a sua aposta: quantos algarismos tem o número de grupos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "o estoque de dois mil cento e trinta com os botões de cem, dez e um grupo de sete, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

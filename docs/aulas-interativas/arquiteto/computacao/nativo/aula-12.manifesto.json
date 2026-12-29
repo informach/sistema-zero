@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "boato",
-                  "historia": "No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu. Se o print era falso, por que repassar por garantia piora a situação? E onde a correção precisa aparecer? Guarde essa ideia, porque daqui a pouco é você quem vai corrigir um aviso que está circulando sobre a feira.",
+                  "historia": "No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu.",
                   "titulo": "Antes de repassar",
                   "quadro": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
                   "grupos": [
@@ -82,7 +82,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "credito",
-                  "historia": "O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo. Por que a licença do ilustrador pede o crédito, se o desenho já está liberado? Agora é a sua vez: corrija um boato sobre a feira com uma fonte e, depois, escolha e credite uma imagem para a página pública.",
+                  "historia": "O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo.",
                   "titulo": "Autorização e crédito",
                   "quadro": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. O desenho e o ícone têm uso público autorizado.",
                   "grupos": [

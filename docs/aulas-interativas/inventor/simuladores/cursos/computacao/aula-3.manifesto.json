@@ -1,0 +1,259 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-3",
+  "title": "O erro no contador",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Contar não é somar\n\nConstruir um contador e encontrar um erro na comparação do valor de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Barrada aos 12\n\nConstruir um contador e encontrar um erro na comparação do valor de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a03-p02\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo Fluxograma, o losango faz uma pergunta e os retângulos mudam o valor. Escolho a entrada três e clico em Um passo. A seta do não acendeu! Se a regra pede pelo menos três, o três também precisa entrar. Clico no losango e, no campo Número, troco três por dois. Para pontos inteiros, ser maior que dois é o mesmo que ter pelo menos três. Depois uso Rodar e testo antes, no limite e depois dele."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um contador começa em zero e sobe um cada vez que a regra vale, seja qual for o valor, como a Debinha contando os colegas das embaixadinhas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte as leituras de 4 ou mais.",
+                "hints": [
+                  "Leia a regra escolhida com a leitura 4: ela entra na contagem?",
+                  "A pergunta é quantas leituras foram fortes ou quanto elas somam? Lembre do 27 do Dedé nas embaixadinhas."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "contar",
+                  "historia": "Na quadra, a turma fez um desafio de embaixadinhas, e a Debinha anotou o resultado de três colegas: 8, 15 e 12. Ela quer saber quantos chegaram a 10 ou mais. Ela usa um contador, uma informação guardada que começa em zero. Ela olha um resultado de cada vez: se chegou a 10, o contador sobe um; se não chegou, fica como está. Repare que o contador sobe um por colega, tenha ele feito 12 ou 15. Ele conta quantas vezes a regra valeu, e não quantas embaixadinhas foram. Então, quantos colegas chegaram a 10 ou mais? Mostre com os dedos. Dois: o do 15 e o do 12. Só que o Dedé fez outra conta. “Aposto que dá 27: é só somar 15 com 12.” Esse número responde à pergunta da Debinha? E o que ele mede? É o total de embaixadinhas dos dois. Na antena, conte leituras, sem somar valores.",
+                  "titulo": "Contar não é somar",
+                  "quadro": "A sequência é 2, 6, 4. O contador parte de zero.",
+                  "previsao": {
+                    "nome": "Qual será a contagem final?",
+                    "opcoes": ["1", "2", "10"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Para cada leitura",
+                      "opcoes": ["Se for menor que 4", "Se for pelo menos 4", "Se for maior que 4"]
+                    },
+                    {
+                      "nome": "Atualizar contador",
+                      "opcoes": ["Somar 1", "Somar a leitura", "Zerar"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "contar",
+                  "planos": [[1, 0]],
+                  "ajuste": "Leia a regra escolhida com a leitura 4: ela entra na contagem?",
+                  "tente": "A comparação está certa. Agora o contador: ele conta as leituras ou soma os valores?",
+                  "explanation": "Seis e quatro entraram na contagem. O total foi dois."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Sugestão de uma ferramenta é palpite: reproduza o erro com a mesma entrada, teste o valor do limite e mude uma parte só, como a equipe fez com a idade 12 do cineclube.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Execute a regra sugerida e conserte só o que está errado.",
+                "hints": [
+                  "Execute sem editar e compare com o resultado certo. Que leitura ficou de fora?",
+                  "Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "depurar",
+                  "historia": "A equipe montou o aplicativo do cineclube. O filme de sexta é para 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. A Debinha, com um perfil de teste de 12 anos, tentou entrar e foi barrada. “Máquina que escreve regra não erra, né?” Erra, Zappy. Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. Responda com o polegar: pela regra, 12 é maior que 12? Não é, e por isso a Debinha ficou de fora. Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+                  "titulo": "Barrada aos 12",
+                  "quadro": "Entradas 3, 4, 5. O resultado certo são duas leituras de 4 ou mais.",
+                  "previsao": {
+                    "nome": "Antes de editar, o programa conta 4?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Para cada leitura",
+                      "opcoes": ["Se for menor que 4", "Se for pelo menos 4", "Se for maior que 4"]
+                    },
+                    {
+                      "nome": "Atualizar contador",
+                      "opcoes": ["Somar 1", "Somar a leitura", "Zerar"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "depurar",
+                  "planos": [[1, 0]],
+                  "ajuste": "A comparação deixou de fora um valor que devia entrar ou aceitou o menor.",
+                  "tente": "A comparação está certa. Agora o contador: ele sobe de um em um?",
+                  "explanation": "Com o limite incluído, os valores quatro e cinco contam. Um teste de fronteira revelou o erro."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O limite também conta",
+              "rever": "Confira o caso de cinco. O teste Maior que precisa incluir o primeiro número que vence.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o contador. A partir de cinco pontos devolva 1. Abaixo de cinco devolva 0. O programa inicial erra no limite.",
+                "hints": [
+                  "Confira o caso de cinco. O teste Maior que precisa incluir o primeiro número que vence."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-3-3",
+                  "band": "inventor",
+                  "title": "O limite também conta",
+                  "goal": "Corrija o contador. A partir de cinco pontos devolva 1. Abaixo de cinco devolva 0. O programa inicial erra no limite.",
+                  "help": "Confira o caso de cinco. O teste Maior que precisa incluir o primeiro número que vence.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Corrija o contador. A partir de cinco pontos devolva 1. Abaixo de cinco devolva 0. O programa inicial erra no limite.",
+                      "tip": "Confira o caso de cinco. O teste Maior que precisa incluir o primeiro número que vence.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Confira o caso de cinco. O teste Maior que precisa incluir o primeiro número que vence.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [4, 5, 6],
+                    "inicial": [["maior", 5, 2, 3], ["definir", 1, 0, 0], ["definir", 0, 0, 0]]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-3-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 4, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 5, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 6, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"maior\",4,2,3],[\"definir\",1,0,0],[\"definir\",0,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"]
+                  ],
+                  "explanation": "Os três testes incluem a fronteira onde o programa falhava."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Contar não é somar",
+      "objective": "Construir um contador e encontrar um erro na comparação do valor de fronteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Barrada aos 12",
+      "objective": "Construir um contador e encontrar um erro na comparação do valor de fronteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Construir um contador e encontrar um erro na comparação do valor de fronteira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -23,6 +23,7 @@ type PropsDaJanela = ComponentProps<typeof JanelaDoPrograma>
 
 /** O que cada programa recebe do computador. */
 export interface Tela {
+  historico?: readonly import('@sistemazero/core/activity-games/simulador').Command[]
   perfilLivre?: string
   bloqueada?: boolean
   c: SimConfig
@@ -59,7 +60,19 @@ export const Janela = ({
   ...resto
 }: { tela: Tela } & Pick<PropsDaJanela, 'children'> &
   Partial<Omit<PropsDaJanela, 'programa' | 'children'>>) => (
-  <JanelaDoPrograma programa={tela.programa} {...tela.janela} {...resto} />
+  <JanelaDoPrograma programa={tela.programa} {...tela.janela} {...resto}>
+    {tela.c.treinoLivre && tela.programa.id === tela.c.apps[0] && (
+      <button
+        type="button"
+        disabled={tela.bloqueada}
+        className="kz-resposta-do-pc"
+        onClick={() => tela.abrir('Digitação')}
+      >
+        Treino opcional · {tela.c.treinoLivre}
+      </button>
+    )}
+    {resto.children}
+  </JanelaDoPrograma>
 )
 
 export const semInternet = (s: Machine) => s.values.net === 'off'

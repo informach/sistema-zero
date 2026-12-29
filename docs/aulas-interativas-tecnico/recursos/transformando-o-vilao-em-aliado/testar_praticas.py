@@ -42,7 +42,7 @@ with sync_playwright() as pw:
     bridge=re.search(r'const bridge = `([^`]+)`',component)[1].replace('${config}',json.dumps(dict(protocol=protocol,instance="curso")))
     wrapper=re.search(r'return `(<!doctype html>[^`]+)`',component)[1].replace('${POLICY}',policy).replace('${bridge}',bridge)
     records=[]
-    actions=[[],['cena0','meta1'],['resposta1'],['resposta1'],['resposta1','depois1'],['frear1','resposta1'],['tema0','fazer0','aba1','seta2','ver0'],['carta0','p10','p22','fase1','palpite0','fase2'],['s01','passo1','s11','passo2','s22','passo3','s31','passo4','rever1']]
+    actions=[[],['uso0','passo1','tema1','passo2','mostra1','passo3','papo1','passo4','fora1','passo5'],['resposta1'],['resposta1'],['resposta1','depois1'],['frear1','resposta1'],['tema0','fazer0','aba1','seta2','ver0'],['carta0','p10','p22','fase1','palpite0','fase2'],['s01','passo1','s11','passo2','s22','passo3','s31','passo4','rever1']]
     preview=False
     def act(a):
         for part in a:
@@ -62,11 +62,16 @@ with sync_playwright() as pw:
         for count,part in enumerate(actions[n],1):
             act([part])
             assert not errors,(n,part,errors)
+            if n==1 and count<10:
+                assert not page.evaluate("rec.some(e=>e.event==='participated')")
+                assert not frame.locator('[data-k="variar"]').count()
             page.wait_for_function("count=>rec.filter(e=>e.event==='state').length===count",arg=count)
         msg=page.evaluate("rec.filter(e=>e.event==='participated').at(-1)")
         assert msg['state']==page.evaluate("rec.filter(e=>e.event==='state').at(-1).state")
         records.append(msg)
         if n==1:
+            assert 'Dinossauros' in frame.locator('#tituloMapa').inner_text()
+            assert msg['state']['ed']==4
             # As cinco perguntas são privadas, sem gravar novas escolhas ou nova participação.
             size=page.evaluate("rec.filter(e=>['state','participated'].includes(e.event)).length")
             for seq,resultado in [('01000','Confira antes'),('01011','Confira antes'),('00110','Proteja o horário'),('00100','Dê espaço'),('00001','Escolha uma hora'),('10001','Combinem como terminar'),('00000','Fique perto')]:
@@ -161,7 +166,25 @@ with sync_playwright() as pw:
                 if engine=='chrome' and w in (320,1280):
                     frame.locator('main').screenshot(path=str(qa/f'consulta-{w}.png'))
                 act(['sair0'])
-                assert frame.locator('[data-k="meta"][data-i="1"]').get_attribute('aria-pressed')=='true'
+                assert 'Dinossauros' in frame.locator('#tituloMapa').inner_text()
+                for i,dica in enumerate(['dois dinossauros','em segredo','pegada']):
+                    act([f'via{i}'])
+                    assert dica in frame.locator('#sugestao').inner_text()
+                    check()
+                act(['passo0','passo1','tema7'])
+                frame.locator('#assunto').fill('Trens <b>privado</b>')
+                act(['passo2','passo3','passo4','passo5'])
+                assert frame.locator('#livre').inner_text()=='Trens <b>privado</b>'
+                assert frame.locator('#livre b').count()==0
+                act(['passo0','passo1','tema8','passo2','mostra4','passo3','passo4','passo5'])
+                assert 'respeite' in frame.locator('#resultado').inner_text()
+                assert frame.locator('#livre').count()==0
+                check()
+                if w==320:
+                    frame.locator('main').evaluate("e=>e.ownerDocument.documentElement.style.fontSize='200%'")
+                    estabilizar()
+                    check()
+                    frame.locator('main').evaluate("e=>e.ownerDocument.documentElement.style.fontSize=''")
             if n==2:
                 assert 'Não sei, pai' in frame.locator('#area').inner_text()
                 act(['depois1'])

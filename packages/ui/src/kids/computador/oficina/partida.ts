@@ -23,7 +23,7 @@ export const ajudas: Record<AgeBand, string> = {
   faisca:
     'Observe as frutas que o Zappy pediu. Toque nas frutas para encher a cesta. Para tirar uma fruta, toque nela dentro da cesta. Depois escolha Entregar.',
   explorador:
-    'Cada fruta tem um preço em moedas. Monte a cesta que o cliente quer sem ultrapassar o valor combinado. Toque na cesta para tirar uma fruta.',
+    'Cada fruta tem um preço em moedas. Se o pedido diz “até”, podem sobrar moedas. Se pede o valor exato, use todas. Para tirar uma fruta, toque nela dentro da cesta.',
   construtor:
     'Escolha quantos copos preparar e o preço de cada um. Cada copo preparado tem um custo, mesmo quando sobra. O suco precisa ser fresco a cada dia. Consulte a dica do Zappy para estimar as vendas.',
   inventor:

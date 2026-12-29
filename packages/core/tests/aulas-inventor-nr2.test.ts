@@ -136,7 +136,7 @@ const PASSO: Readonly<
   >
 > = {
   '14-1': {
-    prever: '5 símbolos e 4 molduras: há mais de 9 pares?',
+    prever: 'Com 5 símbolos, 4 molduras e um par proibido, há mais de 9 pares possíveis?',
     previsao: 0,
     porque: 'Por que 5 × 4 − 1?',
     certo: 0,
@@ -193,7 +193,7 @@ const PASSO: Readonly<
     errados: { 1: 'Uma pista só não basta: confira todas.', 2: 'Tamanho do desenho não é valor.' },
   },
   '22-1': {
-    prever: 'Quem usa pelo menos um: dá 26 + 18 = 44?',
+    prever: '26 usam A, 18 usam B e 6 usam ambos. Há 44 pessoas diferentes?',
     previsao: 1,
     porque: 'Por que tirar 6?',
     certo: 1,
@@ -272,8 +272,8 @@ const PASSO: Readonly<
     porque: 'Por que 6 triângulos?',
     certo: 0,
     errados: {
-      1: 'Os dois lados do canto ficam no mesmo triângulo: são 6.',
-      2: 'Isso usa a resposta para achar a resposta. Conte as diagonais.',
+      1: 'Cada diagonal cria mais uma região. Comece com uma e conte os cinco cortes.',
+      2: 'Antes do primeiro corte já há uma região. Cada corte acrescenta mais uma.',
     },
   },
   '26-2': {
@@ -326,10 +326,10 @@ const PASSO: Readonly<
   '31-1': {
     prever: 'O ensaio passa das 9h por mais ou menos de 1 hora?',
     previsao: 0,
-    porque: 'Por que 120?',
+    porque: 'Por que passam 120 minutos das 9h?',
     certo: 0,
     errados: {
-      1: '11h é a hora do fim. A pergunta é quantos minutos passam das 9h.',
+      1: 'O ensaio começa às 8h30. Que parte dos 150 minutos já passou às 9h?',
       2: 'Antes das 9h faltam 30, não 60.',
     },
   },
@@ -354,7 +354,7 @@ const PASSO: Readonly<
     },
   },
   '32-2': {
-    prever: 'Com 20, o menor contorno vai ser o mais parecido com um quadrado?',
+    prever: 'Com 20 quadradinhos, o retângulo mais parecido com um quadrado tem o menor contorno?',
     previsao: 0,
     porque: 'Por que 4\u00a0×\u00a05?',
     certo: 0,

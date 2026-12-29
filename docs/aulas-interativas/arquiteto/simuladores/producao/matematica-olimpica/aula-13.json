@@ -1,0 +1,533 @@
+{
+  "aula": 13,
+  "titulo": "Ligar tabelas, expressões e gráficos",
+  "manifesto": "cursos/matematica-olimpica/13-funcoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé e a Debinha estão escolhendo planos de celular. O do Dedé cobra dez reais fixos e mais dois por giga; o da Debinha, dezesseis fixos e mais um por giga. [confident, clear, unhurried voice] O meu plano começa em dez, então sai sempre mais barato. [curious] E você, o que aposta? [short pause] [confident, clear, unhurried voice] Veja os planos como regras de entrada e saída. A entrada x é o número de gigas, e a saída é o preço: f de x é igual a dois x mais dez, e g de x é igual a x mais dezesseis. Cada entrada dá uma única saída. Na tabela, x anda de um em um. A cada passo, f sobe dois e g sobe um, então a distância entre eles cai um. [pleased, lively voice] Em x igual a seis, os dois planos custam vinte e dois reais, e depois o do Dedé fica mais caro. Um contraexemplo, sete gigas, derruba o sempre. [confident, clear, unhurried voice] A expressão confirma a tabela. Dois x mais dez igual a x mais dezesseis; tire x dos dois lados: x mais dez igual a dezesseis; tire dez: x igual a seis. [interested, animated voice] No gráfico, as retas se cruzam no ponto seis, vinte e dois. A pergunta é com quantos gigas empatam: a resposta é a entrada, e não a saída. [upbeat, encouraging voice] Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento. [short pause] Seis gigas, vinte e dois reais. Os dois planos passam por esse ponto.",
+      "cena": {
+        "clipe": "video-13-ideia",
+        "aula": 13,
+        "titulo": "Dois planos, um empate",
+        "duracaoEstimadaS": 106,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": [
+          "notebook",
+          "cartao-do-plano-de-celular",
+          "quadro-de-investigacao",
+          "tabela-deitada",
+          "grafico",
+          "equacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé e a Debinha estão escolhendo planos de celular.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+            "plano": "detalhe",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Veja os planos como regras de entrada e saída.",
+            "plano": "detalhe",
+            "alvo": "regras"
+          },
+          {
+            "ancora": "Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento.",
+            "plano": "conjunto",
+            "alvo": "grafico"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé e a Debinha estão escolhendo planos de celular.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; no notebook, dois cartões de plano: “R$ 10 + R$ 2 por GB” e “R$ 16 + R$ 1 por GB”. Dedé sentado ao lado com o celular. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé e a Debinha estão escolhendo planos de celular.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé e a Debinha estão escolhendo planos de celular.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé e a Debinha estão escolhendo planos de celular.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, mostrando o celular; o quadro de investigação aparece com “o plano de R$ 10 é sempre mais barato?” na área Hipótese."
+          },
+          {
+            "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Veja os planos como regras de entrada e saída.",
+            "alvo": "regras",
+            "mecanismo": "aparecer",
+            "detalhe": "f(x) = 2x + 10 e g(x) = x + 16; embaixo de x, “gigas: a entrada”; embaixo de f(x), “preço do plano do Dedé: a saída”; embaixo de 2x, “2 reais por giga”."
+          },
+          {
+            "ancora": "Na tabela, x anda de um em um.",
+            "alvo": "tabela-deitada",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma tabela deitada com x de 0 a 8 e as linhas f e g; as colunas acendem uma a uma: 10 e 16, 12 e 17, 14 e 18… e a distância embaixo: 6, 5, 4…"
+          },
+          {
+            "ancora": "Em x igual a seis, os dois planos custam vinte e dois reais, e depois o do Dedé fica mais caro.",
+            "alvo": "tabela-deitada",
+            "mecanismo": "contorno",
+            "detalhe": "A coluna x = 6 ganha contorno: 22 e 22; na coluna x = 7, 24 e 23; a hipótese ganha um risco."
+          },
+          {
+            "ancora": "A expressão confirma a tabela.",
+            "alvo": "equacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "2x + 10 = x + 16; um x some dos dois lados: x + 10 = 16; o 10 some dos dois lados: x = 6."
+          },
+          {
+            "ancora": "No gráfico, as retas se cruzam no ponto seis, vinte e dois.",
+            "alvo": "grafico",
+            "mecanismo": "trajeto",
+            "detalhe": "Um gráfico com eixo x “gigas” e eixo y “reais”; as duas retas se cruzam em (6, 22); o 6 do eixo x acende; o 22 do eixo y fica cinza."
+          },
+          {
+            "ancora": "Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento.",
+            "alvo": "grafico",
+            "mecanismo": "contorno",
+            "detalhe": "O gráfico parado, com o ponto do cruzamento marcado."
+          },
+          {
+            "ancora": "Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o gráfico com as duas retas e o ponto do empate, parado, enquanto quem assiste diz qual número é a entrada e qual é a saída"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na campanha de doações do grêmio, o nono A já tinha doze cestas básicas e junta três por semana. O nono B tinha vinte e junta uma por semana. [thoughtful] Uma colega escreveu em linhas: na semana zero o nono B tem mais; na semana um, ainda tem mais; então sempre terá mais. [curious] Que critério derruba a linha três? [short pause] [engaging, energetic, conversational voice] A Debinha procurou um contraexemplo e continuou a tabela, semana a semana: a diferença caiu de oito para seis, depois quatro, dois, e zerou na semana quatro. O Dedé olhou só a distância: ela começa em oito e cai dois por semana, porque três menos um é dois. Oito dividido por dois: semana quatro. [curious] O que cada jeito mostra que o outro não mostra? [short pause] [pleased, lively voice] A tabela mostra cada semana e derruba o sempre com um contraexemplo. A distância do Dedé vale para quaisquer números e diz quando nunca há empate: se as duas turmas juntassem o mesmo por semana.\n\n[engaging, energetic, conversational voice] Em vez de olhar duas tabelas, posso calcular quanto a primeira expressão ultrapassa a segunda. No encontro das retas, a diferença tem que ser zero.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: avançar x, achar o empate e conferir pela regra. [engaging, energetic, conversational voice] Em x igual a zero, f dá três, e g dá sete. [curious] Antes de avançar, aposte: a saída de f vai alcançar a de g? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. Por fim, monte a regra no fluxograma e confira todas as entradas.",
+      "cena": {
+        "clipe": "video-13-ideia-1",
+        "aula": 13,
+        "titulo": "A tabela ou a distância",
+        "duracaoEstimadaS": 111,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "quadro-branco",
+          "solucao-em-linhas",
+          "tabela-de-semanas",
+          "cartao-do-plano",
+          "tabela-do-jogo",
+          "computador-aq-2-13-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na campanha de doações do grêmio, o nono A já tinha doze cestas básicas e junta três por semana.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Uma colega escreveu em linhas: na semana zero o nono B tem mais; na semana um, ainda tem mais; então sempre terá mais.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Debinha procurou um contraexemplo e continuou a tabela, semana a semana: a diferença caiu de oito para seis, depois quatro, dois, e zerou na semana quatro.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Em vez de olhar duas tabelas, posso calcular quanto a primeira expressão ultrapassa a segunda",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-13-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Em x igual a zero, f dá três, e g dá sete.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na campanha de doações do grêmio, o nono A já tinha doze cestas básicas e junta três por semana.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; no quadro branco, “9º A: 12 + 3 por semana” e “9º B: 20 + 1 por semana”; pilhas de cestas no canto. Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "Na campanha de doações do grêmio, o nono A já tinha doze cestas básicas e junta três por semana.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na campanha de doações do grêmio, o nono A já tinha doze cestas básicas e junta três por semana.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na campanha de doações do grêmio, o nono A já tinha doze cestas básicas e junta três por semana.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Uma colega escreveu em linhas: na semana zero o nono B tem mais; na semana um, ainda tem mais; então sempre terá mais.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma solução em três linhas numeradas: 1. “Semana 0: 12 e 20.” 2. “Semana 1: 15 e 21.” 3. “O 9º B sempre terá mais.”"
+          },
+          {
+            "ancora": "Que critério derruba a linha três?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 3 pulsa."
+          },
+          {
+            "ancora": "Que critério derruba a linha três?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que critério derruba a linha três?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que critério derruba a linha três?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha procurou um contraexemplo e continuou a tabela, semana a semana: a diferença caiu de oito para seis, depois quatro, dois, e zerou na semana quatro.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela da Debinha: semanas 0 a 4, com 12 e 20, 15 e 21, 18 e 22, 21 e 23, 24 e 24; a diferença embaixo: 8, 6, 4, 2, 0."
+          },
+          {
+            "ancora": "O Dedé olhou só a distância: ela começa em oito e cai dois por semana, porque três menos um é dois.",
+            "alvo": "distancia-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: “distância: 20 − 12 = 8”, “cai 3 − 1 = 2 por semana”, “8 ÷ 2 = 4”."
+          },
+          {
+            "ancora": "O que cada jeito mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada jeito mostra que o outro não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que cada jeito mostra que o outro não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A tabela mostra cada semana e derruba o sempre com um contraexemplo.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, “Mostra cada semana”; embaixo da distância, “Vale para quaisquer números”; um cartão “3 = 3 por semana → nunca empata”."
+          },
+          {
+            "ancora": "Em vez de olhar duas tabelas, posso calcular quanto a primeira expressão ultrapassa a segunda",
+            "alvo": "computador-aq-2-13-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar A diferença entre duas retas. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Calcule a primeira expressão menos a segunda. A primeira é 3x + 1 e a segunda é x + 9. Teste entradas antes e depois do encontro. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Avançar x”, “Achar o empate”, “Pela regra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Em x igual a zero, f dá três, e g dá sete.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela deitada só com a coluna x = 0, f = 3 e g = 7, e o gráfico com os dois primeiros pontos."
+          },
+          {
+            "ancora": "Em x igual a zero, f dá três, e g dá sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de avançar, aposte: a saída de f vai alcançar a de g?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma coluna nova."
+          },
+          {
+            "ancora": "Antes de avançar, aposte: a saída de f vai alcançar a de g?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte. O primeiro cobra cinco reais mais três por quilômetro; o segundo, nove reais mais dois por quilômetro. [engaging, energetic, conversational voice] Para saber com quantos quilômetros os dois custam o mesmo, ela escreveu quatro linhas. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha quatro. As três primeiras estão certas. O critério é conferir a unidade de cada número: o x são quilômetros, a entrada; o dezessete são reais, a saída. [confident, clear, unhurried voice] Substituindo dezessete quilômetros nas regras, o primeiro aplicativo cobraria cinquenta e seis reais, e o segundo, quarenta e três: nada de empate. [pleased, lively voice] A Debinha corrigiu: os dois empatam em quatro quilômetros, e nesse ponto cada corrida custa dezessete reais. [upbeat, encouraging voice] Justifique em voz alta qual número responde quando os preços empatam e qual responde quanto custa. [short pause] Quatro quilômetros é quando empatam. Dezessete reais é quanto cada um cobra.",
+      "cena": {
+        "clipe": "video-13-conferir",
+        "aula": 13,
+        "titulo": "Revisão com critério: quilômetros ou reais?",
+        "duracaoEstimadaS": 67,
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "cozinha-de-casa",
+        "objetos": ["celular", "aplicativo-de-transporte", "solucao-em-linhas", "tabela-deitada"],
+        "planos": [
+          {
+            "ancora": "Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Para saber com quantos quilômetros os dois custam o mesmo, ela escreveu quatro linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Debinha corrigiu: os dois empatam em quatro quilômetros, e nesse ponto cada corrida custa dezessete reais.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Justifique em voz alta qual número responde quando os preços empatam e qual responde quanto custa.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha; Debinha com o celular na mão; na tela grande, “App 1: R$ 5 + R$ 3 por km” e “App 2: R$ 9 + R$ 2 por km”; Dedé apoiado na bancada. Helena à esquerda."
+          },
+          {
+            "ancora": "Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para saber com quantos quilômetros os dois custam o mesmo, ela escreveu quatro linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha em linhas numeradas: 1. “f(x) = 3x + 5 e g(x) = 2x + 9.” 2. “Tabela: x = 0, 1, 2, 3, 4.” 3. “Em x = 4, os dois dão 17.” 4. “Resposta: empatam em 17 km.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Na linha 3, o 4 ganha a etiqueta “km, entrada” e o 17, “reais, saída”; a linha 4 ganha contorno."
+          },
+          {
+            "ancora": "Substituindo dezessete quilômetros nas regras, o primeiro aplicativo cobraria cinquenta e seis reais, e o segundo, quarenta e três: nada de empate.",
+            "alvo": "conferencia",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado: f(17) = 3 × 17 + 5 = 56 e g(17) = 2 × 17 + 9 = 43, com um x."
+          },
+          {
+            "ancora": "A Debinha corrigiu: os dois empatam em quatro quilômetros, e nesse ponto cada corrida custa dezessete reais.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A Debinha troca a linha 4 por “Resposta: empatam em 4 km, a R$ 17 cada.”"
+          },
+          {
+            "ancora": "A Debinha corrigiu: os dois empatam em quatro quilômetros, e nesse ponto cada corrida custa dezessete reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha corrigiu: os dois empatam em quatro quilômetros, e nesse ponto cada corrida custa dezessete reais.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha corrigiu: os dois empatam em quatro quilômetros, e nesse ponto cada corrida custa dezessete reais.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Justifique em voz alta qual número responde quando os preços empatam e qual responde quanto custa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida parada, com as etiquetas de unidade."
+          },
+          {
+            "ancora": "Justifique em voz alta qual número responde quando os preços empatam e qual responde quanto custa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Justifique em voz alta qual número responde quando os preços empatam e qual responde quanto custa.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Justifique em voz alta qual número responde quando os preços empatam e qual responde quanto custa.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução corrigida da Debinha, com a unidade de cada número, parada, enquanto quem assiste justifica em voz alta"
+      }
+    }
+  ]
+}

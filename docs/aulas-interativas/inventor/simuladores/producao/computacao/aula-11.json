@@ -1,0 +1,430 @@
+{
+  "aula": 11,
+  "titulo": "Uma equipe, várias ideias",
+  "manifesto": "cursos/computacao/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Na escolha da música do vídeo da feira, a equipe se dividiu. [pleased, lively voice] Eu quero uma música calma, porque o vídeo explica um passo a passo. [engaging, energetic, conversational voice] O Dedé quer uma música rápida, para ninguém dormir. Os dois têm um motivo, e discordar de uma ideia faz parte do trabalho em equipe. [interested, animated voice] O que muda tudo é o jeito de discordar. No grupo, apareceram duas respostas para o Dedé. Uma dizia: que ideia sem noção. A outra: entendi, você quer que o vídeo tenha energia; que tal a gente testar as duas músicas com três colegas? [curious] Aponte a resposta que deixa a conversa continuar. [short pause] [pleased, lively voice] Isso, a segunda: ela repete o motivo do Dedé e propõe um teste. [thoughtful] Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela? [short pause] [upbeat, encouraging voice] Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+      "cena": {
+        "clipe": "computacao-inventor-a11-p01",
+        "aula": 11,
+        "titulo": "Duas músicas para o vídeo",
+        "duracaoEstimadaS": 64,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "musica-calma",
+          "musica-rapida",
+          "grupo-da-equipe",
+          "resposta-que-fecha",
+          "resposta-que-abre",
+          "teste-com-colegas",
+          "comentario-da-nina"
+        ],
+        "planos": [
+          {
+            "ancora": "a equipe se dividiu.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O Dedé quer uma música rápida,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "discordar de uma ideia faz parte do trabalho em equipe.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Uma dizia: que ideia sem noção.",
+            "plano": "detalhe",
+            "alvo": "resposta-que-fecha"
+          },
+          {
+            "ancora": "que tal a gente testar as duas músicas com três colegas?",
+            "plano": "detalhe",
+            "alvo": "resposta-que-abre"
+          },
+          {
+            "ancora": "Aponte a resposta que deixa a conversa continuar.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Isso, a segunda:",
+            "plano": "detalhe",
+            "alvo": "resposta-que-abre"
+          },
+          {
+            "ancora": "Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "a equipe se dividiu.",
+            "alvo": "bancada-tres-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "A dupla na bancada, cada um com um fone de ouvido, olhando o vídeo da feira no computador"
+          },
+          {
+            "ancora": "a equipe se dividiu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "a equipe se dividiu.",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a equipe se dividiu.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+            "alvo": "musica-calma",
+            "mecanismo": "aparecer",
+            "detalhe": "À esquerda, a Debinha com uma onda sonora suave acima dela"
+          },
+          {
+            "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "O Dedé quer uma música rápida,",
+            "alvo": "musica-rapida",
+            "mecanismo": "aparecer",
+            "detalhe": "À direita, o Dedé com uma onda sonora agitada acima dele; as duas ondas ficam com o mesmo tamanho"
+          },
+          {
+            "ancora": "O Dedé quer uma música rápida,",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "discordar de uma ideia faz parte do trabalho em equipe.",
+            "alvo": "musica-rapida",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena entre as duas ondas sonoras, de mãos abertas"
+          },
+          {
+            "ancora": "discordar de uma ideia faz parte do trabalho em equipe.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Uma dizia: que ideia sem noção.",
+            "alvo": "resposta-que-fecha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tela do grupo, um balão cinza com a frase que ideia sem noção; o Dedé, ao lado, cruza os braços"
+          },
+          {
+            "ancora": "Uma dizia: que ideia sem noção.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "que tal a gente testar as duas músicas com três colegas?",
+            "alvo": "resposta-que-abre",
+            "mecanismo": "aparecer",
+            "detalhe": "Abaixo, um segundo balão em duas linhas curtas, entendi, você quer energia e testar as duas com colegas; o Dedé descruza os braços"
+          },
+          {
+            "ancora": "que tal a gente testar as duas músicas com três colegas?",
+            "alvo": "dede-inventor",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Aponte a resposta que deixa a conversa continuar.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Isso, a segunda:",
+            "alvo": "resposta-que-abre",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "No segundo balão, a parte que repete o motivo ganha um contorno, e depois a parte do teste ganha outro"
+          },
+          {
+            "ancora": "Isso, a segunda:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+            "alvo": "comentario-da-nina",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mural da equipe da missão com o comentário de uma colega sobre a rota, ainda sem resposta"
+          },
+          {
+            "ancora": "Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os dois balões lado a lado e o comentário sobre a rota sem resposta ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[reassuring, encouraging voice] Olhe dois casos inventados, lado a lado. No primeiro, duas pessoas discordam sobre a regra de um jogo, cada uma com seu motivo. No segundo, um colega é zoado no grupo da turma todo dia, com apelidos e deboche, e já pediu para pararem, mas continuam. [engaging, energetic, conversational voice] A diferença está em três coisas: no segundo, o ataque é à pessoa, não a uma ideia, se repete e continua depois do pedido para parar. [curious] Se a turma toda ri, não é brincadeira? [reassuring, encouraging voice] Isso pode ser cyberbullying, Zappy, e não vira brincadeira só porque alguém ri. [curious] Aponte o caso que pode ser cyberbullying. [short pause] [confident, clear, unhurried voice] Isso, o segundo. [thoughtful] Quem vê pode ajudar, e ninguém precisa resolver isso sozinho. Se você estivesse no grupo, o que faria para ajudar sem espalhar as mensagens? [short pause] [interested, animated voice] Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.\n\n[engaging, energetic, conversational voice] Uma piada machucou alguém no grupo. Posso acolher em particular e usar o canal de denúncia da plataforma sem espalhar a imagem.\n\n[upbeat, encouraging voice] Agora é a sua vez: responda a uma colega com respeito e, depois, monte uma resposta de proteção. No grupo simulado, proteja quem foi alvo da piada sem espalhar a imagem.",
+      "cena": {
+        "clipe": "computacao-inventor-a11-p02",
+        "aula": 11,
+        "titulo": "Quando não é discordância",
+        "duracaoEstimadaS": 89,
+        "elenco": ["helena", "debinha-inventor", "zappy"],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "caso-um",
+          "caso-dois",
+          "baloes-borrados",
+          "pedido-para-parar",
+          "tres-sinais",
+          "mao-estendida",
+          "caso-inventado-da-base",
+          "computador-iv-0-11-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Olhe dois casos inventados, lado a lado.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "duas pessoas discordam sobre a regra de um jogo,",
+            "plano": "detalhe",
+            "alvo": "caso-um"
+          },
+          {
+            "ancora": "um colega é zoado no grupo da turma todo dia,",
+            "plano": "detalhe",
+            "alvo": "baloes-borrados"
+          },
+          {
+            "ancora": "já pediu para pararem, mas continuam.",
+            "plano": "detalhe",
+            "alvo": "pedido-para-parar"
+          },
+          {
+            "ancora": "A diferença está em três coisas:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Se a turma toda ri, não é brincadeira?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Aponte o caso que pode ser cyberbullying.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Isso, o segundo.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quem vê pode ajudar,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o que faria para ajudar sem espalhar as mensagens?",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Uma piada machucou alguém no grupo",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-11-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Olhe dois casos inventados, lado a lado.",
+            "alvo": "caso-um",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Dois celulares desenhados lado a lado, cada um com uma conversa; os balões são cinza e borrados, sem nenhuma palavra legível"
+          },
+          {
+            "ancora": "Olhe dois casos inventados, lado a lado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "duas pessoas discordam sobre a regra de um jogo,",
+            "alvo": "caso-um",
+            "mecanismo": "aparecer",
+            "detalhe": "No primeiro celular, balões alternados de duas cores, com um ícone de dado e uma lâmpada; a conversa segue"
+          },
+          {
+            "ancora": "duas pessoas discordam sobre a regra de um jogo,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "um colega é zoado no grupo da turma todo dia,",
+            "alvo": "baloes-borrados",
+            "mecanismo": "contar",
+            "detalhe": "No segundo celular, vários balões borrados apontam para o mesmo avatar sem rosto, e um calendário passa por vários dias"
+          },
+          {
+            "ancora": "um colega é zoado no grupo da turma todo dia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "já pediu para pararem, mas continuam.",
+            "alvo": "pedido-para-parar",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Um balão do avatar com a mão espalmada aparece, e os balões borrados continuam chegando depois dele"
+          },
+          {
+            "ancora": "já pediu para pararem, mas continuam.",
+            "alvo": "helena",
+            "pose": "pensar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A diferença está em três coisas:",
+            "alvo": "tres-sinais",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Ao lado do segundo celular, três ícones acendem um a um: alvo na pessoa, setas de repetição e mão espalmada riscada"
+          },
+          {
+            "ancora": "A diferença está em três coisas:",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Se a turma toda ri, não é brincadeira?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Aponte o caso que pode ser cyberbullying.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Isso, o segundo.",
+            "alvo": "caso-dois",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O segundo celular ganha um contorno; o primeiro fica como está"
+          },
+          {
+            "ancora": "Isso, o segundo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quem vê pode ajudar,",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha no corredor, olhando o celular com cuidado, séria; o celular dela mostra só balões borrados"
+          },
+          {
+            "ancora": "Quem vê pode ajudar,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quem vê pode ajudar,",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o que faria para ajudar sem espalhar as mensagens?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "o que faria para ajudar sem espalhar as mensagens?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.",
+            "alvo": "mao-estendida",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A mão oferece apoio. A conversa passa ao canal privado. Indicar o adulto de confiança sem repetir a mensagem ofensiva"
+          },
+          {
+            "ancora": "Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma piada machucou alguém no grupo",
+            "alvo": "computador-iv-0-11-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mensagens na mesa do Inventor. Mostrar Uma resposta sem exposição. Demonstrar com outros dados. Uma piada machucou alguém no grupo. Posso acolher em particular e usar o canal de denúncia da plataforma sem espalhar a imagem. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "caso-inventado-da-base",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mural da equipe com uma conversa inventada coberta por balões borrados, sem nenhuma resposta"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a Debinha parada ao lado do espaço vazio com o ponto de interrogação e, ao fundo, o mural com balões borrados; Helena em escuta"
+      }
+    }
+  ]
+}

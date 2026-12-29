@@ -1,0 +1,344 @@
+{
+  "aula": 22,
+  "titulo": "Conjuntos que se sobrepõem",
+  "manifesto": "cursos/matematica-olimpica/22-conjuntos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas. [thoughtful] O Dedé já começou o relatório. [confident, clear, unhurried voice] Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade. [curious] São mesmo vinte e cinco pessoas diferentes? O que você acha? [short pause] [engaging, energetic, conversational voice] A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez. [confident, clear, unhurried voice] Quem está nos dois grupos fica no meio, dentro dos dois aros. Os seis entram lá, e por isso foram contados no dezessete e também no oito. Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes. [interested, animated voice] Na conta, isso fica dezessete mais oito, menos seis. O menos seis tira a segunda contagem do meio. [upbeat, encouraging voice] Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes. [short pause] Quem está na interseção entrou nas duas contagens.",
+      "cena": {
+        "clipe": "video-22-ideia",
+        "aula": 22,
+        "titulo": "Contado duas vezes",
+        "duracaoEstimadaS": 73,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "patio-do-gremio",
+        "objetos": [
+          "prancheta",
+          "mural-de-pesquisa",
+          "quadro-de-investigacao",
+          "aro-desenhado",
+          "bolinha-de-pessoa",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé já começou o relatório.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.",
+            "plano": "conjunto",
+            "alvo": "aros"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio; mesa do grêmio com a faixa; Dedé e Debinha de uniforme com uma prancheta; no mural, 17 ao lado de uma bola, 8 ao lado de um peão de xadrez e 6 ao lado dos dois juntos, cada um quando é falado. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé já começou o relatório.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé escreve na prancheta; o quadro de investigação aparece ao lado do mural."
+          },
+          {
+            "ancora": "O Dedé já começou o relatório.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé já começou o relatório.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, batendo a caneta na prancheta; na área Hipótese aparece 17 + 8 = 25; nada mais se mexe."
+          },
+          {
+            "ancora": "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "São mesmo vinte e cinco pessoas diferentes? O que você acha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez.",
+            "alvo": "aros",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste, dois aros que se cruzam aparecem, com a bola sobre um e o peão sobre o outro."
+          },
+          {
+            "ancora": "Quem está nos dois grupos fica no meio, dentro dos dois aros.",
+            "alvo": "meio",
+            "mecanismo": "mover",
+            "detalhe": "Seis bolinhas entram na região do meio; depois piscam uma vez dentro do aro do futebol e outra vez dentro do aro do xadrez."
+          },
+          {
+            "ancora": "Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes.",
+            "alvo": "regioes",
+            "mecanismo": "contar",
+            "detalhe": "Onze bolinhas entram na parte só do futebol e duas na parte só do xadrez; as três regiões acendem com 11, 2 e 6; um 19 aparece embaixo."
+          },
+          {
+            "ancora": "Na conta, isso fica dezessete mais oito, menos seis.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo dos aros, 17 + 8 − 6 = 19; o − 6 ganha contorno e uma seta aponta para o meio."
+          },
+          {
+            "ancora": "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.",
+            "alvo": "aros",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao mural com os aros cheios e a conta embaixo, parados."
+          },
+          {
+            "ancora": "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois aros cheios no mural, com 11, 6 e 2 nas regiões e a conta embaixo, enquanto quem assiste faz os aros com as mãos"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas. [engaging, energetic, conversational voice] O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete. A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete. Sete, mais três, mais sete: dezessete também. [curious] Na conta do Dedé, por que tirar o meio uma vez só, e não duas? [short pause] [interested, animated voice] Se o meio foi contado duas vezes, eu tiraria duas vezes! [reassuring, encouraging voice] Boa tentativa, Zappy. A soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só. Tirando duas vezes, os sete colegas das duas oficinas sumiriam da contagem. [pleased, lively voice] A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela. Quando os dois concordam, a resposta fica segura.\n\n[engaging, energetic, conversational voice] Uma pessoa pode frequentar três oficinas. Para contar participantes diferentes, preciso registrar uma vez cada nome, mesmo que apareça em mais de uma lista.\n\n[upbeat, encouraging voice] Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois. [curious] Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um? [short pause] [upbeat, encouraging voice] Coloque primeiro quem pertence aos dois grupos.",
+      "cena": {
+        "clipe": "video-22-aplicar",
+        "aula": 22,
+        "titulo": "Tirar o meio uma vez só",
+        "duracaoEstimadaS": 98,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "sala-de-aula-fundamental",
+        "objetos": [
+          "quadro-branco",
+          "mascara-de-teatro",
+          "nota-musical",
+          "aro-desenhado",
+          "conta-armada",
+          "cartao-do-plano",
+          "aros-do-jogo",
+          "computador-iv-2-22-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete.",
+            "plano": "comparacao",
+            "alvo": "conta-do-dede"
+          },
+          {
+            "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Uma pessoa pode frequentar três oficinas",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-22-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois aros.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.",
+            "plano": "conjunto",
+            "alvo": "aros-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 6º ano; no quadro branco, uma máscara de teatro com 14, uma nota musical com 10 e as duas juntas com 7; Dedé e Debinha de uniforme diante do quadro. Helena à esquerda."
+          },
+          {
+            "ancora": "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro, a conta do Dedé, uma parte de cada vez: 14 + 10 = 24 e 24 − 7 = 17."
+          },
+          {
+            "ancora": "A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete.",
+            "alvo": "aros-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma altura, os aros da Debinha com 7, 7 e 3 nas regiões, acesos um de cada vez."
+          },
+          {
+            "ancora": "Na conta do Dedé, por que tirar o meio uma vez só, e não duas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "contorno",
+            "detalhe": "O meio aparece dentro do 14 e dentro do 10; um dos dois brilhos some; ao lado, a conta 24 − 7 − 7 = 10 aparece riscada, e o meio dos aros fica vazio por um instante."
+          },
+          {
+            "ancora": "A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O 17 acende ao mesmo tempo na conta e nos aros."
+          },
+          {
+            "ancora": "Uma pessoa pode frequentar três oficinas",
+            "alvo": "computador-iv-2-22-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Três oficinas. Demonstrar com outros dados. Uma pessoa pode frequentar três oficinas. Para contar participantes diferentes, preciso registrar uma vez cada nome, mesmo que apareça em mais de uma lista. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois aros.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois aros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: dois aros vazios, A e B, e os números 26, 18 e 6 ao lado, aparecendo quando falados."
+          },
+          {
+            "ancora": "Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um?",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum número entra nos aros."
+          },
+          {
+            "ancora": "Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois aros vazios do jogo, A e B, com 26, 18 e 6 ao lado e o cartão do plano: a pergunta fica com quem assiste"
+      }
+    }
+  ]
+}

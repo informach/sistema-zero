@@ -1,0 +1,487 @@
+{
+  "aula": 14,
+  "titulo": "Tecnologia em debate",
+  "manifesto": "cursos/computacao/aula-14.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. [curious] A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. [interested, animated voice] Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. [short pause] [pleased, lively voice] 100 watts-hora. [thoughtful] Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? [short pause] [pleased, lively voice] O ranking nacional deixa artistas locais de fora. A turma e as bandas podem propor e testar um horário para produções da escola. [upbeat, encouraging voice] Com essa ideia, você vai programar o painel de avisos da feira.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a14-p01",
+        "aula": 14,
+        "titulo": "Energia e voz",
+        "duracaoEstimadaS": 76,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "estudio-da-radio",
+        "objetos": [
+          "computador-da-radio",
+          "playlist-automatica",
+          "potencia-cinquenta",
+          "barra-de-24-horas",
+          "barra-de-2-horas",
+          "bandas-da-escola",
+          "quem-escolhe",
+          "painel-de-avisos"
+        ],
+        "planos": [
+          {
+            "ancora": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o computador gasta 50 watts.",
+            "plano": "detalhe",
+            "alvo": "potencia-cinquenta"
+          },
+          {
+            "ancora": "em 24 horas são 1.200 watts-hora,",
+            "plano": "detalhe",
+            "alvo": "barra-de-24-horas"
+          },
+          {
+            "ancora": "a playlist toca as mais tocadas do país,",
+            "plano": "detalhe",
+            "alvo": "playlist-automatica"
+          },
+          {
+            "ancora": "as bandas da escola, que o grêmio punha no ar, sumiram",
+            "plano": "detalhe",
+            "alvo": "bandas-da-escola"
+          },
+          {
+            "ancora": "Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "quantos watts-hora ele gasta?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "100 watts-hora.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por que uma playlist automática pode calar as bandas da escola",
+            "plano": "detalhe",
+            "alvo": "quem-escolhe"
+          },
+          {
+            "ancora": "O ranking nacional deixa artistas locais de fora.",
+            "plano": "detalhe",
+            "alvo": "quem-escolhe"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática,",
+            "alvo": "playlist-automatica",
+            "mecanismo": "aparecer",
+            "detalhe": "O estúdio da rádio da escola: a mesa de som vazia e um computador com uma playlist rolando sozinha; o Dedé na porta, de braços cruzados"
+          },
+          {
+            "ancora": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática,",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "o computador gasta 50 watts.",
+            "alvo": "potencia-cinquenta",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma etiqueta 50 W presa ao computador, com um raio"
+          },
+          {
+            "ancora": "o computador gasta 50 watts.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "em 24 horas são 1.200 watts-hora,",
+            "alvo": "barra-de-24-horas",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "No painel de estado, uma barra em escala fixa de um dia inteiro se enche de hora em hora até 1.200 Wh; um pequeno trecho do intervalo fica marcado nela"
+          },
+          {
+            "ancora": "em 24 horas são 1.200 watts-hora,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a playlist toca as mais tocadas do país,",
+            "alvo": "playlist-automatica",
+            "mecanismo": "trajeto",
+            "detalhe": "A playlist rola com ícones genéricos de discos de grande sucesso, sem nomes reais"
+          },
+          {
+            "ancora": "a playlist toca as mais tocadas do país,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "as bandas da escola, que o grêmio punha no ar, sumiram",
+            "alvo": "bandas-da-escola",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Três cartazes de bandas da escola, com instrumentos desenhados, saem da lista e ficam do lado de fora, esmaecidos"
+          },
+          {
+            "ancora": "as bandas da escola, que o grêmio punha no ar, sumiram",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo.",
+            "alvo": "quem-escolhe",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado no quadro de hipótese: a barra de energia e os cartazes esmaecidos"
+          },
+          {
+            "ancora": "Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "quantos watts-hora ele gasta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "quantos watts-hora ele gasta?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "100 watts-hora.",
+            "alvo": "barra-de-2-horas",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A segunda barra se enche só até 100 Wh, ao lado da de 1.200"
+          },
+          {
+            "ancora": "100 watts-hora.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que uma playlist automática pode calar as bandas da escola",
+            "alvo": "quem-escolhe",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Os cartazes esmaecidos ao lado de uma mesa de decisão com cadeiras vazias pulsando; ninguém se senta"
+          },
+          {
+            "ancora": "Por que uma playlist automática pode calar as bandas da escola",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "O ranking nacional deixa artistas locais de fora.",
+            "alvo": "quem-escolhe",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: O ranking nacional deixa artistas locais de fora. A turma e as bandas podem propor e testar um horário para produções da escola"
+          },
+          {
+            "ancora": "O ranking nacional deixa artistas locais de fora.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "alvo": "painel-de-avisos",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira, apagado, na entrada da Estação Aberta"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os cartazes esmaecidos ao lado da mesa de decisão com cadeiras vazias e o painel de avisos da feira apagado ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. [engaging, energetic, conversational voice] Só que o sistema cortou as pausas, e não existe botão para contestar a escala. [playful] Meu primo chega em casa moído, e o aplicativo comemora. [engaging, energetic, conversational voice] Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. [interested, animated voice] Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. [short pause] [pleased, lively voice] Não vê. [thoughtful] Que outra medida você poria ao lado do tempo de entrega? E quem participa da revisão? [short pause] [pleased, lively voice] Uma opção é comparar o tempo de entrega com o número de pausas. Quem faz as entregas precisa participar da revisão.\n\n[engaging, energetic, conversational voice] Uma regra para a fila precisa de um teste de fronteira. Se a placa diz acima de dez, dez ainda fica de fora. Vou seguir as setas com Um passo. Agora vamos testar uma segunda ideia. No painel da feira, uma fila menor pode custar mais energia. Vou comparar quem economiza tempo e quem paga pelo equipamento ligado o dia inteiro.\n\n[upbeat, encouraging voice] Agora é a sua vez: programe o painel de avisos da feira e, depois, escolha uma escala de atendentes que reduza a fila sem piorar o turno. No editor de texto, revise sua proposta e salve o documento.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a14-p02",
+        "aula": 14,
+        "titulo": "Mais de uma medida",
+        "duracaoEstimadaS": 108,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "primo-entregador",
+          "sistema-de-escala",
+          "tempo-medio",
+          "pausas-cortadas",
+          "botao-de-contestar",
+          "duas-medidas",
+          "fila-dos-atendentes",
+          "computador-aq-0-14-3",
+          "computador-aq-0-14-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O primo do Dedé faz entregas de bicicleta.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "um sistema que monta a rota e a escala",
+            "plano": "detalhe",
+            "alvo": "sistema-de-escala"
+          },
+          {
+            "ancora": "o tempo médio caiu de 40 para 30 minutos.",
+            "plano": "detalhe",
+            "alvo": "tempo-medio"
+          },
+          {
+            "ancora": "o sistema cortou as pausas,",
+            "plano": "detalhe",
+            "alvo": "pausas-cortadas"
+          },
+          {
+            "ancora": "e não existe botão para contestar a escala.",
+            "plano": "detalhe",
+            "alvo": "botao-de-contestar"
+          },
+          {
+            "ancora": "Meu primo chega em casa moído, e o aplicativo comemora.",
+            "plano": "proximo",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "olha mais de uma medida, inclui quem faz o trabalho",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o aplicativo vê que o primo do Dedé não parou para almoçar?",
+            "plano": "detalhe",
+            "alvo": "tempo-medio"
+          },
+          {
+            "ancora": "Não vê.",
+            "plano": "detalhe",
+            "alvo": "tempo-medio"
+          },
+          {
+            "ancora": "Que outra medida você poria ao lado do tempo de entrega?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+            "plano": "detalhe",
+            "alvo": "duas-medidas"
+          },
+          {
+            "ancora": "Uma regra para a fila precisa de um teste de fronteira",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-14-3"
+          },
+          {
+            "ancora": "No painel da feira, uma fila menor pode custar mais energia",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-14-4"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O primo do Dedé faz entregas de bicicleta.",
+            "alvo": "primo-entregador",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé mostra no celular uma foto do primo em silhueta, de bicicleta e mochila térmica; a cena da foto ocupa a área do objeto"
+          },
+          {
+            "ancora": "O primo do Dedé faz entregas de bicicleta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O primo do Dedé faz entregas de bicicleta.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "um sistema que monta a rota e a escala",
+            "alvo": "sistema-de-escala",
+            "mecanismo": "aparecer",
+            "detalhe": "No painel de estado, uma escala do dia em blocos coloridos com textura, montada sozinha por um ícone de engrenagem"
+          },
+          {
+            "ancora": "um sistema que monta a rota e a escala",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o tempo médio caiu de 40 para 30 minutos.",
+            "alvo": "tempo-medio",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Uma barra de tempo em escala fixa desce de 40 para 30 minutos"
+          },
+          {
+            "ancora": "o tempo médio caiu de 40 para 30 minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o sistema cortou as pausas,",
+            "alvo": "pausas-cortadas",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Os blocos de pausa saem da escala, um a um, e a escala se fecha sem intervalos"
+          },
+          {
+            "ancora": "o sistema cortou as pausas,",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "e não existe botão para contestar a escala.",
+            "alvo": "botao-de-contestar",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Embaixo da escala, um espaço vazio pulsa onde caberia um botão de contestar"
+          },
+          {
+            "ancora": "e não existe botão para contestar a escala.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Meu primo chega em casa moído, e o aplicativo comemora.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "expressao": "duvida",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "olha mais de uma medida, inclui quem faz o trabalho",
+            "alvo": "duas-medidas",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "No quadro de hipótese, duas barras lado a lado: o tempo de entrega e uma barra de pausas, ainda vazia, com um ícone de pessoa ao lado"
+          },
+          {
+            "ancora": "olha mais de uma medida, inclui quem faz o trabalho",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o aplicativo vê que o primo do Dedé não parou para almoçar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o aplicativo vê que o primo do Dedé não parou para almoçar?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não vê.",
+            "alvo": "tempo-medio",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A barra de tempo continua igual; atrás dela, a escala sem pausas fica em sombra"
+          },
+          {
+            "ancora": "Não vê.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não vê.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Que outra medida você poria ao lado do tempo de entrega?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+            "alvo": "duas-medidas",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Uma opção é comparar o tempo de entrega com o número de pausas. Quem faz as entregas precisa participar da revisão"
+          },
+          {
+            "ancora": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Uma regra para a fila precisa de um teste de fronteira",
+            "alvo": "computador-aq-0-14-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar A fila passou do limite?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Exiba a quantidade de pessoas que excede a capacidade de doze. Mostre zero quando todos couberem. Use uma decisão. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Indicar o treino de digitação como opcional. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "No painel da feira, uma fila menor pode custar mais energia",
+            "alvo": "computador-aq-0-14-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Texto na mesa do Arquiteto. Mostrar O custo de reduzir a fila. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Quem se beneficia da mudança? Compare o consumo de energia. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "fila-dos-atendentes",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira e a fila do atendimento com dois atendentes no balcão"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

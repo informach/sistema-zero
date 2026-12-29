@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-equacoes-em.roteiro.md). 
 
 ## Clipe video-10-ideia · Somar as condições
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 2 | “O Dedé arriscou: metade de dezoito é nove, e com mais quatro vieram treze médias.” | detalhe | O quadro de investigação aparece com as três áreas fixas; em Problema, “total 18, diferença 4”; em Hipótese, “18 ÷ 2 + 4 = 13”. | só a voz da Helena | camisetas | registrar a hipótese |
 | 3 | “Como você testaria esse treze?” | conjunto | Nada se mexe; a área Teste, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | pôr a hipótese à prova |
 | 4 | “Volte ao enunciado.” | detalhe | Na área Teste: 13 + 5 = 18 com um visto; 13 − 5 = 8 com um x e “≠ 4”. | só a voz da Helena | hipótese | testar |
-| 5 | “Para não chutar, escreva as duas condições.” | detalhe | Duas equações, uma embaixo da outra: x + y = 18 e x − y = 4; embaixo de x, “camisetas médias”; embaixo de y, “camisetas grandes”. | só a voz da Helena | teste | notação com significado |
+| 5 | “Para testar, veja as duas condições no quadro.” | detalhe | Duas equações, uma embaixo da outra: x + y = 18 e x − y = 4; embaixo de x, “camisetas médias”; embaixo de y, “camisetas grandes”. | só a voz da Helena | teste | notação com significado |
 | 6 | “Agora some as duas equações, lado com lado.” | detalhe | As duas equações se juntam; o +y e o −y se cancelam com um risco; fica 2x = 22, depois x = 11 e y = 7. | só a voz da Helena | teste | resolver pelas equações |
 | 7 | “E a resposta volta ao início: onze mais sete dá dezoito, e onze menos sete dá quatro.” | detalhe | Na área Teste, 11 + 7 = 18 e 11 − 7 = 4, os dois com visto; a área ganha contorno verde. | só a voz da Helena | equações | conferir no problema original |
 | 8 | “E se a nota dissesse cinco médias a mais, e não quatro?” | medio | O Zappy aparece ao lado da Helena, longe do quadro de investigação, e fala. | Zappy `falando`; Helena `escuta` (curiosa) | quadro | propor o caso de fronteira |
@@ -55,7 +55,7 @@ Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 
 ## Clipe video-10-conferir · Revisão com critério: a resposta que não voltou ao enunciado
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

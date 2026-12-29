@@ -68,3 +68,10 @@ test('a conferência diz qual regra o exemplo não cumpre e o que ele deixou', a
   expect(r.regras.slice(1).every((x) => x.certa)).toBe(true)
   expect(conferirMissao({ mechanic: 'simulador' }, null)).toBeNull()
 })
+
+test('Inventor oferece as práticas das 60 aulas e oito programas executáveis', async () => {
+  const missoes = (await carregarMissoes('inventor')).filter((m) => m.nivel === 'aula')
+  expect(new Set(missoes.map((m) => `${m.materia} ${m.parada}`)).size).toBe(60)
+  expect(missoes.filter((m) => m.interaction.config.apps.includes('Fluxograma'))).toHaveLength(8)
+  expect(missoes.every((m) => m.conferencia?.pronta)).toBe(true)
+})

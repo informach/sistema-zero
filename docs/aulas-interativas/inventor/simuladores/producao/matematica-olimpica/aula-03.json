@@ -1,0 +1,463 @@
+{
+  "aula": 3,
+  "titulo": "A porcentagem precisa de uma base",
+  "manifesto": "cursos/matematica-olimpica/03-porcentagem.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O canal de jogos do Dedé tinha quinhentos inscritos. Num mês, ganhou dez por cento; no mês seguinte, perdeu dez por cento. [thoughtful] A hipótese do Dedé: ganhou dez e perdeu dez, então voltou para quinhentos. [curious] E você, o que aposta? [short pause] [confident, clear, unhurried voice] Dez por cento quer dizer dez em cada cem, ou seja, um décimo da base. A barra dos quinhentos inscritos tem dez colunas iguais, de cinquenta cada. Ganhar dez por cento é ganhar uma coluna: cinquenta inscritos. O canal foi para quinhentos e cinquenta. [interested, animated voice] Agora repare: depois do aumento, a base passou a ser o valor novo. A barra de quinhentos e cinquenta também tem dez colunas iguais, só que de cinquenta e cinco. [pleased, lively voice] Perder dez por cento, então, é perder cinquenta e cinco: o canal ficou com quatrocentos e noventa e cinco, um pouco menos do que no começo. [engaging, energetic, conversational voice] A hipótese do Dedé não resistiu ao teste, porque os dois dez por cento eram de bases diferentes. [upbeat, encouraging voice] Aponte na tela qual barra é a base do segundo mês e diga quanto vale uma coluna dela. [short pause] A base é quinhentos e cinquenta. Cada coluna vale cinquenta e cinco.",
+      "cena": {
+        "clipe": "video-3-ideia",
+        "aula": 3,
+        "titulo": "Dez por cento de quê?",
+        "duracaoEstimadaS": 84,
+        "elenco": ["helena", "dede-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "notebook",
+          "grafico-de-inscritos",
+          "barra-de-cem-por-cento",
+          "coluna-de-dez-por-cento",
+          "numeral-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O canal de jogos do Dedé tinha quinhentos inscritos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A hipótese do Dedé: ganhou dez e perdeu dez, então voltou para quinhentos.",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Dez por cento quer dizer dez em cada cem, ou seja, um décimo da base.",
+            "plano": "detalhe",
+            "alvo": "barra-500"
+          },
+          {
+            "ancora": "Agora repare: depois do aumento, a base passou a ser o valor novo.",
+            "plano": "comparacao",
+            "alvo": "barra-nova"
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu ao teste, porque os dois dez por cento eram de bases diferentes.",
+            "plano": "medio",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Aponte na tela qual barra é a base do segundo mês e diga quanto vale uma coluna dela.",
+            "plano": "comparacao",
+            "alvo": "barras"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O canal de jogos do Dedé tinha quinhentos inscritos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, a página do canal com o número 500 e um gráfico que sobe e depois desce. Helena à esquerda."
+          },
+          {
+            "ancora": "O canal de jogos do Dedé tinha quinhentos inscritos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O canal de jogos do Dedé tinha quinhentos inscritos.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A hipótese do Dedé: ganhou dez e perdeu dez, então voltou para quinhentos.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese do quadro de investigação: “voltou a 500?”."
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dez por cento quer dizer dez em cada cem, ou seja, um décimo da base.",
+            "alvo": "barra-500",
+            "mecanismo": "barra",
+            "detalhe": "Uma barra de 500 dividida em 10 colunas de 50; em cima, “100%”; uma coluna ganha o rótulo “10%”."
+          },
+          {
+            "ancora": "Ganhar dez por cento é ganhar uma coluna: cinquenta inscritos.",
+            "alvo": "barra-550",
+            "mecanismo": "copiar",
+            "detalhe": "Uma coluna nova de 50 se encaixa no fim da barra; o total vira 550."
+          },
+          {
+            "ancora": "Agora repare: depois do aumento, a base passou a ser o valor novo.",
+            "alvo": "barra-nova",
+            "mecanismo": "barra",
+            "detalhe": "Embaixo da barra de 550, uma barra do mesmo comprimento dividida em 10 colunas de 55; as duas na mesma escala."
+          },
+          {
+            "ancora": "Perder dez por cento, então, é perder cinquenta e cinco: o canal ficou com quatrocentos e noventa e cinco, um pouco menos do que no começo.",
+            "alvo": "barra-nova",
+            "mecanismo": "troca-estado",
+            "detalhe": "Uma coluna de 55 sai da barra nova; 495 aparece; uma linha tracejada no 500 mostra que a barra ficou um pouco antes dela."
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu ao teste, porque os dois dez por cento eram de bases diferentes.",
+            "alvo": "hipotese",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; o quadro de investigação atrás dela com a hipótese riscada."
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu ao teste, porque os dois dez por cento eram de bases diferentes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu ao teste, porque os dois dez por cento eram de bases diferentes.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Aponte na tela qual barra é a base do segundo mês e diga quanto vale uma coluna dela.",
+            "alvo": "barras",
+            "mecanismo": "contorno",
+            "detalhe": "As duas barras paradas, uma sobre a outra."
+          },
+          {
+            "ancora": "Aponte na tela qual barra é a base do segundo mês e diga quanto vale uma coluna dela.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas barras, a de 500 e a de 550, com uma coluna de cada marcada, enquanto quem assiste aponta a base do segundo mês"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo que a Debinha está fazendo, a força do herói começa em cinquenta. Um poder aumenta a força em dez por cento, e depois um veneno tira vinte por cento. [engaging, energetic, conversational voice] O Dedé foi passo a passo: dez por cento de cinquenta são cinco, e a força foi para cinquenta e cinco; vinte por cento de cinquenta e cinco são onze, e ela caiu para quarenta e quatro. A Debinha usou a barra: uma coluna a mais no aumento e, depois, duas colunas da barra nova a menos. [pleased, lively voice] Os dois chegaram a quarenta e quatro, porque cada passo pega uma porcentagem do que existe naquele momento. [curious] E se a força começasse em cem, o dobro? Dá para saber o fim sem refazer nada? [short pause] [confident, clear, unhurried voice] Dá. Cada coluna dobra junto com a barra, então o fim também dobra: oitenta e oito. O Dedé refez as contas e confirmou.\n\n[engaging, energetic, conversational voice] Dez por cento quer dizer uma parte em dez. Eu escolho a base e posso mudar a taxa sem mudar o inteiro.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: aumentar vinte por cento, fazer a nova base e tirar vinte e cinco por cento. [engaging, energetic, conversational voice] A barra toda é cem por cento, igual a oitocentos. [curious] Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo? [short pause] [upbeat, encouraging voice] Use a barra para conferir as duas mudanças.",
+      "cena": {
+        "clipe": "video-3-ideia-1",
+        "aula": 3,
+        "titulo": "Passo a passo ou pela barra",
+        "duracaoEstimadaS": 103,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "clube-de-programacao",
+        "objetos": [
+          "notebook",
+          "personagem-do-jogo",
+          "barra-de-forca",
+          "coluna-de-dez-por-cento",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "barra-do-jogo",
+          "computador-iv-2-3-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo que a Debinha está fazendo, a força do herói começa em cinquenta.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi passo a passo: dez por cento de cinquenta são cinco, e a força foi para cinquenta e cinco; vinte por cento de cinquenta e cinco são onze, e ela caiu para quarenta e quatro.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "ancora": "Dez por cento quer dizer uma parte em dez",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-3-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A barra toda é cem por cento, igual a oitocentos.",
+            "plano": "conjunto",
+            "alvo": "barra-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo que a Debinha está fazendo, a força do herói começa em cinquenta.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do clube; no notebook da Debinha, um herói com uma barra de força marcada 50, um frasco de poder e um frasco de veneno. Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo que a Debinha está fazendo, a força do herói começa em cinquenta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo que a Debinha está fazendo, a força do herói começa em cinquenta.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo que a Debinha está fazendo, a força do herói começa em cinquenta.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé foi passo a passo: dez por cento de cinquenta são cinco, e a força foi para cinquenta e cinco; vinte por cento de cinquenta e cinco são onze, e ela caiu para quarenta e quatro.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a folha de contas do Dedé, uma linha de cada vez: 50 + 5 = 55 e 55 − 11 = 44."
+          },
+          {
+            "ancora": "A Debinha usou a barra: uma coluna a mais no aumento e, depois, duas colunas da barra nova a menos.",
+            "alvo": "barra-da-debinha",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura, a barra de força da Debinha: ganha uma coluna de 5, vira 55, é redividida em 10 colunas de 5,5 e perde duas."
+          },
+          {
+            "ancora": "Os dois chegaram a quarenta e quatro, porque cada passo pega uma porcentagem do que existe naquele momento.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O 44 acende ao mesmo tempo na folha e na barra."
+          },
+          {
+            "ancora": "E se a força começasse em cem, o dobro? Dá para saber o fim sem refazer nada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dá.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "barra",
+            "detalhe": "A barra da Debinha se estica até o dobro, com as colunas dobrando junto; 88 aparece; na folha do Dedé, 100 + 10 = 110 e 110 − 22 = 88."
+          },
+          {
+            "ancora": "Dez por cento quer dizer uma parte em dez",
+            "alvo": "computador-iv-2-3-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A taxa e a base. Demonstrar com outros dados. Dez por cento quer dizer uma parte em dez. Eu escolho a base e posso mudar a taxa sem mudar o inteiro. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Aumentar 20%”, “Nova base”, “Tirar 25%”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A barra toda é cem por cento, igual a oitocentos.",
+            "alvo": "barra-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a barra inteira, 100% = 800, com as colunas de 10%, sem nenhuma coluna nova."
+          },
+          {
+            "ancora": "A barra toda é cem por cento, igual a oitocentos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo?",
+            "alvo": "barra-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma coluna se mexe."
+          },
+          {
+            "ancora": "Antes de mexer, aposte: depois de aumentar e de tirar, a barra volta a oitocentos, fica acima ou fica abaixo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra do jogo inteira, cem por cento igual a oitocentos, sem nenhuma coluna nova, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa. [interested, animated voice] Dez mais dez: vinte por cento de desconto, vinte reais a menos! [curious] O tênis vai mesmo sair vinte reais mais barato? [short pause] [reassuring, encouraging voice] Não vai. O primeiro desconto é de dez por cento de cem: dez reais, e o tênis vai para noventa. O segundo desconto já é de dez por cento de noventa: nove reais. [confident, clear, unhurried voice] Então o tênis sai por oitenta e um. O desconto total foi de dezenove reais, um pouco menos do que vinte, porque o segundo desconto foi calculado sobre uma base menor. [engaging, energetic, conversational voice] Porcentagens seguidas não se somam, porque cada uma tem a sua base. [upbeat, encouraging voice] Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez? [short pause] Marque a base antes de calcular a porcentagem.",
+      "cena": {
+        "clipe": "video-3-conferir",
+        "aula": 3,
+        "titulo": "Olho no raciocínio: desconto em cima de desconto",
+        "duracaoEstimadaS": 67,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "loja-de-esportes",
+        "objetos": [
+          "tenis-de-corrida",
+          "etiqueta-de-preco",
+          "barra-de-cem-por-cento",
+          "coluna-de-dez-por-cento",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Não vai.",
+            "plano": "detalhe",
+            "alvo": "barra"
+          },
+          {
+            "ancora": "Porcentagens seguidas não se somam, porque cada uma tem a sua base.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de esportes; Debinha segura um tênis com a etiqueta 100 e dois selos de −10%; Dedé olha a vitrine. Helena à esquerda."
+          },
+          {
+            "ancora": "Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, comemorando com o tênis na mão; um balão de pensamento sobre ela com 10% + 10% = 20% e − R$ 20; nada mais se mexe."
+          },
+          {
+            "ancora": "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
+            "alvo": "debinha-inventor",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O tênis vai mesmo sair vinte reais mais barato?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O tênis vai mesmo sair vinte reais mais barato?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O tênis vai mesmo sair vinte reais mais barato?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não vai.",
+            "alvo": "barra",
+            "mecanismo": "barra",
+            "detalhe": "Uma barra de 100 perde uma coluna de 10 e vira 90; a barra de 90 se redivide em 10 colunas de 9 e perde uma."
+          },
+          {
+            "ancora": "Então o tênis sai por oitenta e um.",
+            "alvo": "colunas-tiradas",
+            "mecanismo": "comparar",
+            "detalhe": "O 81 aparece no fim da barra; as duas colunas tiradas, 10 e 9, ficam lado a lado, a de 9 um pouco mais curta."
+          },
+          {
+            "ancora": "Porcentagens seguidas não se somam, porque cada uma tem a sua base.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão da Debinha some; ela faz cara de descoberta; Dedé confere a etiqueta."
+          },
+          {
+            "ancora": "Porcentagens seguidas não se somam, porque cada uma tem a sua base.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Porcentagens seguidas não se somam, porque cada uma tem a sua base.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Porcentagens seguidas não se somam, porque cada uma tem a sua base.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a barra de cem com as duas colunas tiradas, de dez e de nove, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

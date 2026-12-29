@@ -146,9 +146,12 @@ test('a família pausa o mensal com o lembrete escolhido e vê a data do lembret
   if (!open) throw new Error('Missing pause action')
   await act(async () => open.click())
   expect(document.body.textContent).toContain(
-    'acesso da família continua até o fim do período já pago',
+    'O período já pago fica preservado. Confira a validade em Compras.',
   )
-  expect(document.body.textContent).toContain('Nada volta a cobrar sozinho')
+  expect(document.body.textContent).toContain('A pausa interrompe as renovações.')
+  expect(document.body.textContent).toContain(
+    'Para voltar, você precisa confirmar uma nova assinatura.',
+  )
   const sixty = [...document.querySelectorAll<HTMLInputElement>('input[name=pause-days]')].find(
     (input) => input.value === '60',
   )
@@ -167,6 +170,8 @@ test('a família pausa o mensal com o lembrete escolhido e vê a data do lembret
     },
   ])
   expect(host.textContent).toContain('Lembrete por e-mail em 18/02/2027')
+  expect(host.textContent).toContain('Nenhuma reativação automática.')
+  expect(host.textContent).not.toContain('Aguarde a confirmação da operadora')
   expect(buttons().some((b) => b.textContent === 'Pausar')).toBe(false)
 })
 

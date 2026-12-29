@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-faisca",
+  "lessonSlug": "empreendedorismo-faisca-aula-1",
+  "title": "O primeiro cliente",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O primeiro cliente. Reconhecer o pedido. Mostre o bloco Faça você. Ouça o Zappy. Procure a mesma fruta na banca. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Ouça o Zappy. Procure a mesma fruta na banca."
+      }
+    },
+    {
+      "key": "caderno",
+      "content": {
+        "kind": "materials",
+        "title": "Passo a passo do projeto · Empreendedorismo",
+        "bookPreview": false,
+        "items": []
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Entregue a cesta. Conclua a rodada e confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Ouça o Zappy. Procure a mesma fruta na banca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Ouça o Zappy. Procure a mesma fruta na banca."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s1-1",
+                  "band": "faisca",
+                  "title": "O primeiro cliente",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O primeiro cliente",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s1-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Ouça o Zappy. Procure a mesma fruta na banca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Ouça o Zappy. Procure a mesma fruta na banca."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s1-2",
+                  "band": "faisca",
+                  "title": "O primeiro cliente",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O primeiro cliente",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s1-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Ouça o Zappy. Procure a mesma fruta na banca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Ouça o Zappy. Procure a mesma fruta na banca."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s1-3",
+                  "band": "faisca",
+                  "title": "O primeiro cliente",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O primeiro cliente",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s1-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Reconhecer o pedido.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "caderno", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
