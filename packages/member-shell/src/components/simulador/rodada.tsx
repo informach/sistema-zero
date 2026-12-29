@@ -22,6 +22,8 @@ export const RodadaDoPrograma = createContext<
     /** Já valeu: esta vez é para treinar mais e não vai para o registro. */
     repetindo: boolean
     aoTerminar: () => void
+    /** A resposta do Conferir, enquanto nada muda depois dela. */
+    resultado?: 'certa' | 'quase'
   }>
 >({ ajuda: false, repetindo: false, aoTerminar: () => {} })
 

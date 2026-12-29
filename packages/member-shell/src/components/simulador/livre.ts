@@ -7,16 +7,18 @@ import {
   simConfig,
 } from '@sistemazero/core/activity-games/simulador'
 
-/** Ícones da prancha Mesa em propostas/computador-das-atividades-2026-12-28/gen/t1-computador.
- * O menu vem das missões da própria faixa (computador/uso-livre.ts). */
+const PRATICAS: AppDoComputador[] = ['Digitação', 'Oficina de Ideias']
+/** Os ícones da mesa: os da faixa e as duas práticas (prancha PcMesa em
+ * propostas/digitacao-e-oficina-2026-12-29). O menu vem das missões da própria faixa
+ * (computador/uso-livre.ts). */
 export const naMesa: Record<SimConfig['band'], AppDoComputador[]> = {
-  faisca: ['Arquivos', 'Desenho', 'Ajustes'],
-  explorador: ['Arquivos', 'Desenho', 'Navegador'],
-  construtor: ['Arquivos', 'Ajustes', 'Lixeira'],
-  inventor: ['Arquivos', 'Texto', 'Ajustes', 'Lixeira'],
-  arquiteto: ['Arquivos', 'Desenho', 'Mensagens', 'Lixeira'],
-  visionario: ['Arquivos', 'Texto', 'Planilha', 'Lixeira'],
-  realizador: ['Arquivos', 'Texto', 'Mensagens', 'Lixeira'],
+  faisca: ['Arquivos', 'Desenho', 'Ajustes', ...PRATICAS],
+  explorador: ['Arquivos', 'Desenho', 'Navegador', ...PRATICAS],
+  construtor: ['Arquivos', 'Ajustes', 'Lixeira', ...PRATICAS],
+  inventor: ['Arquivos', 'Texto', 'Ajustes', 'Lixeira', ...PRATICAS],
+  arquiteto: ['Arquivos', 'Desenho', 'Mensagens', 'Lixeira', ...PRATICAS],
+  visionario: ['Arquivos', 'Texto', 'Planilha', 'Lixeira', ...PRATICAS],
+  realizador: ['Arquivos', 'Texto', 'Mensagens', 'Lixeira', ...PRATICAS],
 }
 
 export type Paineis = Partial<Record<AppDoComputador, unknown>>

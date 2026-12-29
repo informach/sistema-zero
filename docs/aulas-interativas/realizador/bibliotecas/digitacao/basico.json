@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-rl-b-1-1-1",
                       "band": "realizador",
                       "title": "Posição e conforto",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Relaxe os ombros",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.",
                           "done": [
                             {
@@ -153,7 +153,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "pasta"]],
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-rl-b-1-1-2",
                       "band": "realizador",
                       "title": "Posição e conforto",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Relaxe os ombros",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.",
                           "done": [
                             {
@@ -225,7 +225,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "loja"]],
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-rl-b-1-1-3",
                       "band": "realizador",
                       "title": "Posição e conforto",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Relaxe os ombros",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.",
                           "done": [
                             {
@@ -297,7 +297,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "estoque"]],
@@ -340,7 +340,7 @@
               "objective": "Usar as referências táteis para digitar com as duas mãos.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras."
               ],
               "rubricVersion": 1
@@ -412,7 +412,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -441,7 +441,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -455,7 +455,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
                     ],
@@ -465,7 +465,7 @@
                       "id": "dg-rl-b-1-2-1",
                       "band": "realizador",
                       "title": "Pastas de trabalho",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -478,7 +478,7 @@
                         {
                           "title": "Agrupe as palavras",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                           "done": [
                             {
@@ -500,7 +500,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Recibos"]],
@@ -527,7 +527,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
                     ],
@@ -537,7 +537,7 @@
                       "id": "dg-rl-b-1-2-2",
                       "band": "realizador",
                       "title": "Pastas de trabalho",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -550,7 +550,7 @@
                         {
                           "title": "Agrupe as palavras",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                           "done": [
                             {
@@ -572,7 +572,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Caixa mensal"]],
@@ -599,7 +599,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
                     ],
@@ -609,7 +609,7 @@
                       "id": "dg-rl-b-1-2-3",
                       "band": "realizador",
                       "title": "Pastas de trabalho",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -622,7 +622,7 @@
                         {
                           "title": "Agrupe as palavras",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                           "done": [
                             {
@@ -644,7 +644,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Plano de entrega"]],
@@ -687,7 +687,7 @@
               "objective": "Manter espaços e iniciais em títulos de arquivos.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
               ],
               "rubricVersion": 1
@@ -759,7 +759,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -788,7 +788,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -802,7 +802,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
                     ],
@@ -812,7 +812,7 @@
                       "id": "dg-rl-b-1-3-1",
                       "band": "realizador",
                       "title": "Ficha do pedido",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -825,7 +825,7 @@
                         {
                           "title": "Confira os zeros",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                           "done": [
                             {
@@ -847,7 +847,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "NF 08"]],
@@ -874,7 +874,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
                     ],
@@ -884,7 +884,7 @@
                       "id": "dg-rl-b-1-3-2",
                       "band": "realizador",
                       "title": "Ficha do pedido",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -897,7 +897,7 @@
                         {
                           "title": "Confira os zeros",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                           "done": [
                             {
@@ -919,7 +919,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Reserva B305"]],
@@ -946,7 +946,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
                     ],
@@ -956,7 +956,7 @@
                       "id": "dg-rl-b-1-3-3",
                       "band": "realizador",
                       "title": "Ficha do pedido",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -969,7 +969,7 @@
                         {
                           "title": "Confira os zeros",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                           "done": [
                             {
@@ -991,7 +991,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Ordem OS017"]],
@@ -1034,7 +1034,7 @@
               "objective": "Alternar letras e números em um identificador.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
               ],
               "rubricVersion": 1

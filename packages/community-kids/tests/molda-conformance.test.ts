@@ -52,6 +52,7 @@ describe('a tool `molda` no members (fonte)', () => {
       'lesson-pinta',
       'lesson-molda',
       'lesson-pensa',
+      'sonora',
     ])
     expect(CREATION_ACCESS_REF.molda).toBe('molda')
     expect(Object.keys(emptyCountByTool())).toEqual([...CREATION_TOOLS])
@@ -137,16 +138,20 @@ describe('os espelhos fora do members', () => {
     expect(read('members/src/domain/creations/creation.ts')).toContain(
       "import { CREATION_STORAGE_TOOLS as CREATION_TOOLS } from '@sistemazero/core/creations'",
     )
-    // O Pensa da aula só escreve pelo protocolo canônico; a porta legada deve recusá-lo.
+    // A interface agrupa as ferramentas livres antes dos rascunhos. O banco mantém a
+    // ordem de inclusão, verificada separadamente acima.
+    const naInterface = [
+      ...CREATION_TOOLS.filter((tool) => !tool.startsWith('lesson-')),
+      ...CREATION_TOOLS.filter((tool) => tool.startsWith('lesson-')),
+    ]
+    // O Pensa da aula só escreve pelo protocolo canônico. A porta legada deve recusá-lo.
     expect(toolEnumOf(read('member-shell/src/routes/creations.ts'))).toEqual(
-      CREATION_TOOLS.filter((tool) => tool !== 'lesson-pensa'),
+      naInterface.filter((tool) => tool !== 'lesson-pensa'),
     )
-    expect(unionOf(read('member-shell/src/lib/types.ts'), 'CreationToolView')).toEqual([
-      ...CREATION_TOOLS,
-    ])
-    expect(unionOf(read('member-shell/src/lib/creations-cloud.ts'), 'CreationTool')).toEqual([
-      ...CREATION_TOOLS,
-    ])
+    expect(unionOf(read('member-shell/src/lib/types.ts'), 'CreationToolView')).toEqual(naInterface)
+    expect(unionOf(read('member-shell/src/lib/creations-cloud.ts'), 'CreationTool')).toEqual(
+      naInterface,
+    )
   })
 
   test('o host do Molda liga a fila com a tool certa, o espelho e o selo; rota, proxy e prefixo embarcado', () => {

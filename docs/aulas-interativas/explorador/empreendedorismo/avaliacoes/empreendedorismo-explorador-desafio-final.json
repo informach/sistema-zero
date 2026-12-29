@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Observe as preferências e confira se o valor é exato ou um limite."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-ex-s18-1",
                       "band": "explorador",
                       "title": "A última encomenda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Observe as preferências e confira se o valor é exato ou um limite.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Observe as preferências e confira se o valor é exato ou um limite.",
                           "done": [
                             {
@@ -150,7 +150,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,uva"]],
@@ -177,7 +177,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Observe as preferências e confira se o valor é exato ou um limite."],
                     "config": {
                       "mechanic": "simulador",
@@ -185,7 +185,7 @@
                       "id": "of-ex-s18-2",
                       "band": "explorador",
                       "title": "A última encomenda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Observe as preferências e confira se o valor é exato ou um limite.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -198,7 +198,7 @@
                         {
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Observe as preferências e confira se o valor é exato ou um limite.",
                           "done": [
                             {
@@ -219,7 +219,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana,uva"]],
@@ -246,7 +246,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Observe as preferências e confira se o valor é exato ou um limite."],
                     "config": {
                       "mechanic": "simulador",
@@ -254,7 +254,7 @@
                       "id": "of-ex-s18-3",
                       "band": "explorador",
                       "title": "A última encomenda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Observe as preferências e confira se o valor é exato ou um limite.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -267,7 +267,7 @@
                         {
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Observe as preferências e confira se o valor é exato ou um limite.",
                           "done": [
                             {
@@ -288,7 +288,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,uva"]],

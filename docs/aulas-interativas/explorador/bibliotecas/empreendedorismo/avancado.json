@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Quando o pedido diz “até”, pode sobrar dinheiro."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-ex-s15-1",
                       "band": "explorador",
                       "title": "Cabe no bolso",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Quando o pedido diz “até”, pode sobrar dinheiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "Cabe no bolso",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Quando o pedido diz “até”, pode sobrar dinheiro.",
                           "done": [
                             {
@@ -150,7 +150,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,banana,banana"]],
@@ -177,7 +177,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Quando o pedido diz “até”, pode sobrar dinheiro."],
                     "config": {
                       "mechanic": "simulador",
@@ -185,7 +185,7 @@
                       "id": "of-ex-s15-2",
                       "band": "explorador",
                       "title": "Cabe no bolso",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Quando o pedido diz “até”, pode sobrar dinheiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -198,7 +198,7 @@
                         {
                           "title": "Cabe no bolso",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Quando o pedido diz “até”, pode sobrar dinheiro.",
                           "done": [
                             {
@@ -219,7 +219,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,banana,banana"]],
@@ -246,7 +246,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Quando o pedido diz “até”, pode sobrar dinheiro."],
                     "config": {
                       "mechanic": "simulador",
@@ -254,7 +254,7 @@
                       "id": "of-ex-s15-3",
                       "band": "explorador",
                       "title": "Cabe no bolso",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Quando o pedido diz “até”, pode sobrar dinheiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -267,7 +267,7 @@
                         {
                           "title": "Cabe no bolso",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Quando o pedido diz “até”, pode sobrar dinheiro.",
                           "done": [
                             {
@@ -288,7 +288,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,maçã"]],
@@ -406,7 +406,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -449,7 +449,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Tire o preço da fruta que saiu. Some o da que entrou."],
                     "config": {
                       "mechanic": "simulador",
@@ -457,7 +457,7 @@
                       "id": "of-ex-s16-1",
                       "band": "explorador",
                       "title": "Uma troca justa",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Tire o preço da fruta que saiu. Some o da que entrou.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -470,7 +470,7 @@
                         {
                           "title": "Uma troca justa",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Tire o preço da fruta que saiu. Some o da que entrou.",
                           "done": [
                             {
@@ -491,7 +491,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana,banana"]],
@@ -518,7 +518,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Tire o preço da fruta que saiu. Some o da que entrou."],
                     "config": {
                       "mechanic": "simulador",
@@ -526,7 +526,7 @@
                       "id": "of-ex-s16-2",
                       "band": "explorador",
                       "title": "Uma troca justa",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Tire o preço da fruta que saiu. Some o da que entrou.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -539,7 +539,7 @@
                         {
                           "title": "Uma troca justa",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Tire o preço da fruta que saiu. Some o da que entrou.",
                           "done": [
                             {
@@ -560,7 +560,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,uva"]],
@@ -587,7 +587,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Tire o preço da fruta que saiu. Some o da que entrou."],
                     "config": {
                       "mechanic": "simulador",
@@ -595,7 +595,7 @@
                       "id": "of-ex-s16-3",
                       "band": "explorador",
                       "title": "Uma troca justa",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Tire o preço da fruta que saiu. Some o da que entrou.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -608,7 +608,7 @@
                         {
                           "title": "Uma troca justa",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Tire o preço da fruta que saiu. Some o da que entrou.",
                           "done": [
                             {
@@ -629,7 +629,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,uva,uva"]],
@@ -747,7 +747,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -790,7 +790,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Confira os três pontos antes de entregar a cesta."],
                     "config": {
                       "mechanic": "simulador",
@@ -798,7 +798,7 @@
                       "id": "of-ex-s17-1",
                       "band": "explorador",
                       "title": "A fila da quitanda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira os três pontos antes de entregar a cesta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -811,7 +811,7 @@
                         {
                           "title": "A fila da quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira os três pontos antes de entregar a cesta.",
                           "done": [
                             {
@@ -832,7 +832,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,uva"]],
@@ -859,7 +859,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Confira os três pontos antes de entregar a cesta."],
                     "config": {
                       "mechanic": "simulador",
@@ -867,7 +867,7 @@
                       "id": "of-ex-s17-2",
                       "band": "explorador",
                       "title": "A fila da quitanda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira os três pontos antes de entregar a cesta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -880,7 +880,7 @@
                         {
                           "title": "A fila da quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira os três pontos antes de entregar a cesta.",
                           "done": [
                             {
@@ -901,7 +901,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,banana"]],
@@ -928,7 +928,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Confira os três pontos antes de entregar a cesta."],
                     "config": {
                       "mechanic": "simulador",
@@ -936,7 +936,7 @@
                       "id": "of-ex-s17-3",
                       "band": "explorador",
                       "title": "A fila da quitanda",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira os três pontos antes de entregar a cesta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -949,7 +949,7 @@
                         {
                           "title": "A fila da quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira os três pontos antes de entregar a cesta.",
                           "done": [
                             {
@@ -970,7 +970,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana,uva"]],

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Cotas e descontos. Preservar porcentagens e comparações. Mostre o bloco Faça você. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada. Demonstre “Cota: 10%” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Cotas e descontos. Preservar porcentagens e comparações. Mostre o bloco Faça você. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada. Demonstre “Cota: 10%” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada. Comece com “Cota: 10%”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada. Comece com “Cota: 10%”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-vs-a-6-1",
                   "band": "visionario",
                   "title": "Cotas e descontos",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Cota: 10%"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-vs-a-6-2",
                   "band": "visionario",
                   "title": "Cotas e descontos",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Desconto de 15%"]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-vs-a-6-3",
                   "band": "visionario",
                   "title": "Cotas e descontos",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Vendas > 75%"]],

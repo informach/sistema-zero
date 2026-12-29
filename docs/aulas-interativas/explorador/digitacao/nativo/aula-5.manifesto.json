@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Dois nomes juntos. Manter a ordem das letras em palavras maiores. Mostre o bloco Faça você. Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima. Demonstre “sol forte” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Dois nomes juntos. Manter a ordem das letras em palavras maiores. Mostre o bloco Faça você. Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima. Demonstre “sol forte” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima. Comece com “sol forte”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima. Comece com “sol forte”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-ex-a-5-1",
                   "band": "explorador",
                   "title": "Dois nomes juntos",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Solte após o espaço",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "sol forte"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-ex-a-5-2",
                   "band": "explorador",
                   "title": "Dois nomes juntos",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Solte após o espaço",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "lua cheia"]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-ex-a-5-3",
                   "band": "explorador",
                   "title": "Dois nomes juntos",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Solte após o espaço",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "pipa azul"]],

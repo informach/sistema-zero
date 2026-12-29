@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "startingInstructions": "Monte a cesta e toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Olhe o pedido de cada pessoa. Confira antes de entregar."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-fa-s18-1",
                       "band": "faisca",
                       "title": "A feira do bairro",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "A feira do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
                           "done": [
                             {
@@ -150,11 +150,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -177,7 +177,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Olhe o pedido de cada pessoa. Confira antes de entregar."],
                     "config": {
                       "mechanic": "simulador",
@@ -185,7 +185,7 @@
                       "id": "of-fa-s18-2",
                       "band": "faisca",
                       "title": "A feira do bairro",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -198,7 +198,7 @@
                         {
                           "title": "A feira do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
                           "done": [
                             {
@@ -219,11 +219,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,uva,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -246,7 +246,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Olhe o pedido de cada pessoa. Confira antes de entregar."],
                     "config": {
                       "mechanic": "simulador",
@@ -254,7 +254,7 @@
                       "id": "of-fa-s18-3",
                       "band": "faisca",
                       "title": "A feira do bairro",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -267,7 +267,7 @@
                         {
                           "title": "A feira do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
                           "done": [
                             {
@@ -288,11 +288,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },

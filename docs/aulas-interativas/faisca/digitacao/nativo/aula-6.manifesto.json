@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Três batidas. Seguir uma sequência de três números. Mostre o bloco Faça você. Acompanhe com o dedo. Pare depois do terceiro toque. Demonstre “123” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Três batidas. Seguir uma sequência de três números. Mostre o bloco Faça você. Acompanhe com o dedo. Pare depois do terceiro toque. Demonstre “123” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Toque na tecla igual. Conclua a rodada e confira.",
+        "instructions": "Toque na tecla igual à letra.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
+                "prompt": "Toque na tecla igual à letra.",
                 "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
                 "config": {
                   "mechanic": "simulador",
@@ -42,7 +42,7 @@
                   "id": "dg-fa-a-6-1",
                   "band": "faisca",
                   "title": "Três batidas",
-                  "goal": "Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual à letra.",
                   "help": "Acompanhe com o dedo. Pare depois do terceiro toque.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -55,7 +55,7 @@
                     {
                       "title": "Conte três toques",
                       "app": "Digitação",
-                      "say": "Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual à letra.",
                       "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
                       "done": [
                         {
@@ -77,7 +77,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "123"]],
@@ -92,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
+                "prompt": "Toque na tecla igual à letra.",
                 "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
                 "config": {
                   "mechanic": "simulador",
@@ -100,7 +100,7 @@
                   "id": "dg-fa-a-6-2",
                   "band": "faisca",
                   "title": "Três batidas",
-                  "goal": "Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual à letra.",
                   "help": "Acompanhe com o dedo. Pare depois do terceiro toque.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Conte três toques",
                       "app": "Digitação",
-                      "say": "Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual à letra.",
                       "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
                       "done": [
                         {
@@ -135,7 +135,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "321"]],
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
+                "prompt": "Toque na tecla igual à letra.",
                 "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
                 "config": {
                   "mechanic": "simulador",
@@ -158,7 +158,7 @@
                   "id": "dg-fa-a-6-3",
                   "band": "faisca",
                   "title": "Três batidas",
-                  "goal": "Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual à letra.",
                   "help": "Acompanhe com o dedo. Pare depois do terceiro toque.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,7 +171,7 @@
                     {
                       "title": "Conte três toques",
                       "app": "Digitação",
-                      "say": "Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual à letra.",
                       "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
                       "done": [
                         {
@@ -193,7 +193,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "213"]],
