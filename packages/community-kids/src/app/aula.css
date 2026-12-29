@@ -357,8 +357,10 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   stroke-width: 2.6;
 }
 /* O desenho ocupa 46% da área interna do botão da proposta (1px 6px de respiro). */
-[data-band="explorador"]
-  :is(.sz-lesson-video-slot .kz-aula-reproduzir__icone, .kz-aula-iniciar-video) {
+[data-band="explorador"] .kz-aula-iniciar-video {
+  padding: 1px 6px;
+}
+[data-band="explorador"] .sz-lesson-video-slot .kz-aula-reproduzir__icone {
   padding: calc(var(--kz-lado-reproduzir) * 0.27 + 0.46px)
     calc(var(--kz-lado-reproduzir) * 0.27 + 2.76px);
 }
@@ -2244,6 +2246,10 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   width: 100%;
   height: 100%;
   stroke-width: inherit;
+}
+[data-band="explorador"] .kz-aula-iniciar-video > svg {
+  width: 46%;
+  height: 46%;
 }
 .kz-aula-iniciar-video:is(:hover, :focus-visible) {
   background: var(--sz-action);
