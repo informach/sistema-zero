@@ -279,7 +279,7 @@ describe('o item da lista', () => {
         }),
         'Theo',
       ),
-    ).toBe('Conversa de Theo com a escola. Você acompanha, só a escola e Theo escrevem.')
+    ).toBe('Você pode ler esta conversa. Só Theo e a escola podem responder.')
     expect(rotuloDeNovos(1)).toBe('1 novo')
     expect(rotuloDeNovos(3)).toBe('3 novos')
     expect(rotuloDeNovos(0)).toBeNull()

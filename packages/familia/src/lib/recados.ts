@@ -394,9 +394,10 @@ export function quemDoRecado(
 
 /** O título do item; sem título, o assunto. */
 export function tituloDoRecado(item: RecadoItem): string {
-  if (item.kind === 'adulto') return item.thread.title ?? ROTULO_DO_ASSUNTO[assuntoDoRecado(item)]
+  if (item.kind === 'adulto')
+    return item.thread.title?.trim() || ROTULO_DO_ASSUNTO[assuntoDoRecado(item)]
   if (item.kind === 'crianca')
-    return item.conversa.title ?? ROTULO_DO_ASSUNTO[assuntoDoRecado(item)]
+    return item.conversa.title?.trim() || ROTULO_DO_ASSUNTO[assuntoDoRecado(item)]
   return item.pedido.title
 }
 
@@ -483,15 +484,15 @@ export function quemAtende(item: RecadoItem): 'a equipe' | 'a escola' {
 
 /** "Você acompanha, só a equipe e Theo escrevem." (a conversa da criança é só para ler). */
 export function notaDeQuemEscreve(item: RecadoItem, nome: string): string {
-  return `Conversa de ${nome} com ${quemAtende(item)}. Você acompanha, só ${quemAtende(item)} e ${nome} escrevem.`
+  return `Você pode ler esta conversa. Só ${nome} e ${quemAtende(item)} podem responder.`
 }
 
 /** A frase do pedido que espera: "Theo pediu ajuda na aula 3 de Desafio do Primeiro Jogo." */
 export function fraseDoPedido(item: RecadoItem, nome: string): string {
   if (item.kind === 'guardado')
     return item.pedido.state === 'route_pending'
-      ? `${nome} pediu ajuda, mas o pedido ainda não foi para a equipe: quem atende a ajuda geral desta criança ainda não pode ser escolhido. Ele fica só com a família.`
-      : `${nome} pediu ajuda. O pedido está indo para a equipe, e a conversa aparece aqui assim que ela receber.`
+      ? `${nome} pediu ajuda. O pedido ainda não chegou à equipe porque não foi possível definir quem vai responder. Por enquanto, só a família pode ver o pedido.`
+      : `${nome} pediu ajuda. O envio está em andamento. Quando a equipe receber o pedido, a conversa vai aparecer aqui.`
   const fonte = item.kind === 'adulto' ? item.thread : item.conversa
   const aula = fonte.lessonLabel ?? null
   const curso = fonte.courseTitle ?? null

@@ -116,9 +116,10 @@ describe('cancelar o pedido de uma criança', () => {
     )
     const cartao = within(screen.getByRole('region', { name: 'Preciso de ajuda' }))
     expect(cartao.getByText('Guardado com a família')).toBeTruthy()
-    expect(cartao.getByText(/ainda não foi para a equipe/)).toBeTruthy()
+    expect(cartao.getByText(/ainda não chegou à equipe/)).toBeTruthy()
+    fireEvent.click(cartao.getByRole('button', { name: 'Cancelar o pedido' }))
     await act(async () => {
-      fireEvent.click(cartao.getByRole('button', { name: 'Cancelar o pedido' }))
+      fireEvent.click(cartao.getByRole('button', { name: 'Sim, cancelar pedido' }))
     })
     await screen.findByText('Pedido cancelado.')
     const [post, releitura] = calls
@@ -157,13 +158,14 @@ describe('cancelar o pedido de uma criança', () => {
     // O Theo não tem pedido esperando: o cartão dele é só para ler, sem cancelar.
     const theo = within(screen.getByRole('region', { name: 'Noite no farol, versão 2' }))
     expect(theo.queryByRole('button', { name: 'Cancelar o pedido' }) === null).toBe(true)
-    expect(theo.getByText(/Você acompanha, só a equipe e Theo escrevem/)).toBeTruthy()
+    expect(theo.getByText(/Só Theo e a equipe podem responder/)).toBeTruthy()
     const sofia = within(screen.getByRole('region', { name: 'O contador não para' }))
     expect(sofia.getByText('Pedido de segunda')).toBeTruthy()
     expect(sofia.getByText(/Sofia pediu ajuda na aula 3 de Desafio do Primeiro Jogo/)).toBeTruthy()
-    expect(sofia.getByText('Se já resolveu sem ajuda')).toBeTruthy()
+    expect(sofia.getByText('Ver perfil de Sofia')).toBeTruthy()
+    fireEvent.click(sofia.getByRole('button', { name: 'Cancelar o pedido' }))
     await act(async () => {
-      fireEvent.click(sofia.getByRole('button', { name: 'Cancelar o pedido' }))
+      fireEvent.click(sofia.getByRole('button', { name: 'Sim, cancelar pedido' }))
     })
     await screen.findByText('Pedido cancelado.')
     expect(calls).toHaveLength(1)
@@ -195,8 +197,9 @@ describe('cancelar o pedido de uma criança', () => {
       ),
     )
     const sofia = within(screen.getByRole('region', { name: 'O contador não para' }))
+    fireEvent.click(sofia.getByRole('button', { name: 'Cancelar o pedido' }))
     await act(async () => {
-      fireEvent.click(sofia.getByRole('button', { name: 'Cancelar o pedido' }))
+      fireEvent.click(sofia.getByRole('button', { name: 'Sim, cancelar pedido' }))
     })
     await screen.findByText('O pedido mudou enquanto você olhava. Atualizamos a lista.')
     expect(lerPedido(calls[1]?.url.searchParams.get('cursor'))).toEqual({
@@ -216,8 +219,9 @@ describe('cancelar o pedido de uma criança', () => {
       ),
     )
     const sofia = within(screen.getByRole('region', { name: 'O contador não para' }))
+    fireEvent.click(sofia.getByRole('button', { name: 'Cancelar o pedido' }))
     await act(async () => {
-      fireEvent.click(sofia.getByRole('button', { name: 'Cancelar o pedido' }))
+      fireEvent.click(sofia.getByRole('button', { name: 'Sim, cancelar pedido' }))
     })
     await screen.findByText('Não deu para cancelar agora. Tente de novo.')
     expect(sofia.getByRole('button', { name: 'Cancelar o pedido' })).toBeTruthy()
@@ -254,13 +258,11 @@ describe('a conversa da criança', () => {
     expect(screen.getByRole('heading', { name: 'Noite no farol, versão 2' })).toBeTruthy()
     expect(screen.getByText('Desafio do Primeiro Jogo · aula 4')).toBeTruthy()
     expect(
-      screen.getByText(
-        'Conversa de Theo com a equipe. Você acompanha, só a equipe e Theo escrevem.',
-      ),
+      screen.getByText('Você pode ler esta conversa. Só Theo e a equipe podem responder.'),
     ).toBeTruthy()
     expect(screen.getByText('falado')).toBeTruthy()
     expect(screen.queryByRole('textbox') === null).toBe(true)
-    expect(screen.getByText('Só a família e a equipe veem esta conversa.')).toBeTruthy()
+    expect(screen.getByText('Para conversar com Theo')).toBeTruthy()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Carregar mensagens anteriores' }))
     })
@@ -295,8 +297,9 @@ describe('a conversa da criança', () => {
       ),
     )
     expect(screen.getByText('Aguardando a equipe')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar o pedido' }))
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Cancelar o pedido' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Sim, cancelar pedido' }))
     })
     await screen.findByText('O pedido mudou enquanto você olhava. Atualizamos a lista.')
     await waitFor(() => expect(refreshes).toBe(1))

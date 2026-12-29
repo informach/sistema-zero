@@ -145,7 +145,7 @@ describe('a lista única', () => {
     montar(leituraDosRecados())
     await screen.findByLabelText('Sua resposta')
     fireEvent.click(filtro('De quem', 'Theo'))
-    expect(screen.getByText('Escolha uma conversa para ler')).toBeTruthy()
+    expect(screen.getByText('Ver perfil de Theo')).toBeTruthy()
     expect(screen.queryByLabelText('Sua resposta') === null).toBe(true)
   })
 
@@ -244,21 +244,23 @@ describe('cada fonte falha sozinha', () => {
         falhas: { ...SEM_FALHAS, adulto: true, criancas: [SOFIA] },
       }),
     )
-    expect(screen.getByText('As suas conversas com a equipe não vieram.')).toBeTruthy()
-    expect(screen.getByText('As conversas de Sofia não vieram.')).toBeTruthy()
+    expect(screen.getByText('Não foi possível carregar suas conversas com a equipe.')).toBeTruthy()
+    expect(screen.getByText('Não foi possível carregar as conversas de Sofia.')).toBeTruthy()
     expect(screen.getAllByText('Não deu para ler agora')).toHaveLength(2)
     expect(screen.queryByText(/^\d+ novos?$/) === null).toBe(true)
     const sofia = screen
-      .getByText('As conversas de Sofia não vieram.')
+      .getByText('Não foi possível carregar as conversas de Sofia.')
       .closest('[data-sz-falha]') as HTMLElement
     await act(async () => {
       fireEvent.click(within(sofia).getByRole('button', { name: /Tentar de novo/ }))
     })
     await waitFor(() =>
-      expect(screen.queryByText('As conversas de Sofia não vieram.') === null).toBe(true),
+      expect(screen.queryByText('Não foi possível carregar as conversas de Sofia.') === null).toBe(
+        true,
+      ),
     )
     expect(lerPedido(urls[0]?.searchParams.get('cursor'))).toEqual({ criancas: { [SOFIA]: 0 } })
-    expect(screen.getByText('As suas conversas com a equipe não vieram.')).toBeTruthy()
+    expect(screen.getByText('Não foi possível carregar suas conversas com a equipe.')).toBeTruthy()
   })
 
   test('sem o diretório, as crianças não aparecem e a lista não diz "nenhum recado"', () => {
@@ -270,7 +272,7 @@ describe('cada fonte falha sozinha', () => {
         falhas: { ...SEM_FALHAS, diretorio: true },
       }),
     )
-    expect(screen.getByText(/As crianças da família não vieram/)).toBeTruthy()
+    expect(screen.getByText(/Não foi possível consultar os perfis das crianças/)).toBeTruthy()
     expect(screen.queryByText('Ainda não há recados.') === null).toBe(true)
   })
 })
