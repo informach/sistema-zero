@@ -2,6 +2,7 @@
  * A página solta do computador das atividades, com o CSS de verdade do Kids.
  * `bun playground/computador.mjs [arquivos.json...]`: escreve `.cache/computador/index.html`. Sem
  * arquivos, usa as bibliotecas do Construtor. Aceita também manifesto de aula e de desafio.
+ * `--pratica=<digitacao|empreendedorismo>`: as bibliotecas, as aulas e os desafios da matéria, nas sete faixas.
  *
  * `--aulas=<faixa>=<glob dos manifestos>` (pode repetir) monta, em `.cache/aulas`, uma página por
  * atividade do "Faça você" de qualquer curso: é o que o `palavras.mjs` percorre. Com `--inteiras`, uma
@@ -23,6 +24,23 @@ const saida = resolve(pacote, deAulas.length ? '.cache/aulas' : '.cache/computad
 await mkdir(saida, { recursive: true })
 const pedidos = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const pasta = resolve(pacote, '../../docs/aulas-interativas/construtor/simuladores/bibliotecas')
+const pratica = process.argv.find((a) => a.startsWith('--pratica='))?.slice(10)
+if (pratica !== undefined) {
+  if (!['digitacao', 'empreendedorismo'].includes(pratica)) throw Error('Prática desconhecida')
+  // O Glob do Bun não expande chaves aninhadas. Uma busca vazia não pode cair nas
+  // missões do Construtor e deixar as rodadas das outras faixas sem conferência.
+  const conteudo = resolve(pacote, '../../docs/aulas-interativas')
+  const arquivosDaPratica = [
+    `*/bibliotecas/${pratica}/{basico,intermediario,avancado}.json`,
+    `*/${pratica}/nativo/aula-*.manifesto.json`,
+    `*/${pratica}/avaliacoes/*-desafio-final.json`,
+  ].flatMap((padrao) => {
+    const parte = [...new Glob(padrao).scanSync(conteudo)]
+    if (!parte.length) throw Error(`Nenhum arquivo encontrado para ${padrao}`)
+    return parte
+  })
+  pedidos.push(...arquivosDaPratica.sort().map((a) => resolve(conteudo, a)))
+}
 const arquivos = pedidos.length
   ? pedidos.map((a) => resolve(a))
   : [...new Glob('*.json').scanSync(pasta)].map((a) => resolve(pasta, a))
@@ -103,7 +121,7 @@ if (inteiras)
       sections,
     })
   }
-for (const arquivo of deAulas.length
+for (const arquivo of deAulas.length || pratica
   ? []
   : [...new Glob('*/*.manifesto.json').scanSync(cursos)].sort()) {
   const { title, blocks, sections } = await Bun.file(resolve(cursos, arquivo)).json()
@@ -164,7 +182,10 @@ await Bun.write(
 <meta name="viewport" content="width=device-width" /><title>O computador das atividades</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="kids.css" />
-<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}</style>
+<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}
+.pagina-do-pc{display:flex;width:100%}.pagina-do-pc>main{flex:1;min-width:0}
+.pagina-do-pc>aside{width:var(--fx-menu);flex:none;background:#0f1a33}
+@media (width<64rem){.pagina-do-pc{display:block;padding-block:var(--kids-topo) var(--kids-barra);background:#0f1a33}.pagina-do-pc>aside{display:none}}</style>
 <script>window.process={env:{NODE_ENV:"production"}}</script>
 </head><body><div id="app" style="display:flex;flex-direction:column;min-height:100dvh"></div>
 <script src="missoes.js"></script><script type="module" src="computador-entry.js"></script></body></html>`,

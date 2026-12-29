@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar fornecedores. Comparar custo e prazo. Mostre o bloco Faça você. O papel mais barato pode exigir uma equipe mais rápida. Compare o total. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+      "plannedVideo": "Título: Comparar fornecedores. Comparar custo e prazo. Mostre o bloco Faça você. O papel mais barato pode exigir uma equipe mais rápida. Compare o total. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
     },
     {
       "key": "orientacao",
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": [
                   "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
                 ],
@@ -44,7 +44,7 @@
                   "id": "of-aq-s6-1",
                   "band": "arquiteto",
                   "title": "Comparar fornecedores",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Comparar fornecedores",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                       "done": [
                         {
@@ -78,7 +78,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "0,0"]],
@@ -93,7 +93,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": [
                   "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
                 ],
@@ -103,7 +103,7 @@
                   "id": "of-aq-s6-2",
                   "band": "arquiteto",
                   "title": "Comparar fornecedores",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -116,7 +116,7 @@
                     {
                       "title": "Comparar fornecedores",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                       "done": [
                         {
@@ -137,7 +137,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "1,1"]],
@@ -152,7 +152,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": [
                   "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
                 ],
@@ -162,7 +162,7 @@
                   "id": "of-aq-s6-3",
                   "band": "arquiteto",
                   "title": "Comparar fornecedores",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -175,7 +175,7 @@
                     {
                       "title": "Comparar fornecedores",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                       "done": [
                         {
@@ -196,7 +196,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "1,2"]],

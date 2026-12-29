@@ -281,7 +281,7 @@ export class ReserveCreationUploadService {
     if (this.creations.audience === 'adult') {
       if (!this.adultTools || userId !== accountId)
         throw new AccessDeniedError('Use sua conta adulta.')
-      await this.adultTools.assert(userId, tool, privileged)
+      await this.adultTools.assert(userId, tool === 'sonora' ? 'studio' : tool, privileged)
     }
     try {
       await assertToolOwned(

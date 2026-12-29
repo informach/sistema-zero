@@ -22,7 +22,7 @@ import { PedagogicalVerifiedContentSchema } from '@sistemazero/core/pedagogical-
 import { z } from 'zod'
 import type { CreationSummary } from '../../../domain/creations/creation'
 
-const tool = z.enum(['studio', 'pinta', 'molda'])
+const tool = z.enum(['studio', 'pinta', 'molda', 'sonora'])
 const itemId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/)
 const revision = z.number().int().min(0).max(2_147_483_647)
 const format = z.number().int().min(1).max(65_535)
@@ -103,7 +103,12 @@ export const NativeFreeRemoveBodySchema = envelope(
   }),
 )
 export const NativeFreeNumberedIntentBodySchema = envelope(
-  z.strictObject({ ...selection, tool: z.enum(['pinta', 'molda']), itemId, operationId: z.uuid() }),
+  z.strictObject({
+    ...selection,
+    tool: z.enum(['pinta', 'molda', 'sonora']),
+    itemId,
+    operationId: z.uuid(),
+  }),
 )
 export const NativeFreePaletteHeadBodySchema = envelope(
   z.strictObject({ catalogAudience: selection.catalogAudience }),

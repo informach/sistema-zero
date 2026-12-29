@@ -34,7 +34,7 @@ type Tap = (label: string, nth?: number) => Promise<void>
 /** Monta o jogo num DOM isolado (o estado inteiro: jogada, placa, achados) e joga com toques. */
 async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)

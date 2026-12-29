@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Button, Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { projectUsesPgzero } from '../../core/pgzeroMediaPaths'
+import { normalizeAssetName } from '../../core/projectAssets'
 import { projectUsesRaylib } from '../../core/raylibMediaPaths'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { type StudioSonoraItem, useStudioSonoraLibrary } from '../../studio/sonora-library'
@@ -24,6 +25,7 @@ export function SonoraItems({
   const [refresh, reload] = useState(0)
   const [filter, changeFilter] = useState<'music' | 'sound'>('music')
   const [error, report] = useState('')
+  const [partial, setPartial] = useState(false)
   const [busy, lock] = useState(false)
   const [playing, show] = useState('')
   const preview = useRef<{ url: string; audio: HTMLAudioElement } | null>(null)
@@ -43,11 +45,17 @@ export function SonoraItems({
     const ctl = new AbortController()
     request.current = ctl
     setItems(null)
+    setPartial(false)
     report('')
     lock(false)
     show('')
     library
-      .list()
+      .list({
+        signal: ctl.signal,
+        onIncomplete: () => {
+          if (!ctl.signal.aborted) setPartial(true)
+        },
+      })
       .then((list) => {
         if (!ctl.signal.aborted) setItems(list)
       })
@@ -109,7 +117,14 @@ export function SonoraItems({
       if (!state.project || state.project.id !== project?.id || state.editingAccess !== 'author')
         throw Error('O projeto mudou. Abra os materiais de novo.')
       const assets = state.project.assets ?? []
-      const name = uniqueAssetName(item.name, new Set(assets.map((a) => a.name)))
+      // O título do Sonora aceita 120 caracteres e emojis. No jogo, reservar
+      // espaço para o sufixo de nomes repetidos e manter o nome usado nos blocos.
+      const existing = assets.find(
+        (a) => a.kind === 'audio' && a.source === 'library' && a.libId === item.id,
+      )
+      const base =
+        normalizeAssetName(item.name.slice(0, 40)) ?? (item.role === 'music' ? 'musica' : 'efeito')
+      const name = existing?.name ?? uniqueAssetName(base, new Set(assets.map((a) => a.name)))
       // O Pygame Zero só reproduz WAV em sounds/. A Raylib também aceita WAV em music/.
       const problem = state.addAsset({
         name,
@@ -167,12 +182,19 @@ export function SonoraItems({
         </Button>
       </div>
       <p className="text-sm text-sz-fg-soft">
-        Sons deste perfil neste navegador.{' '}
+        Sons deste perfil.{' '}
         {pgzero ? 'Os sons em WAV ficam na pasta sounds.' : 'O jogo guarda uma cópia de cada som.'}
       </p>
+      {partial && (
+        <p role="status">
+          Mostrando os sons deste aparelho. Use “Atualizar lista” para buscar os demais.
+        </p>
+      )}
       {error ? <p role="alert">{error}</p> : null}
       {!items && !error ? <p role="status">Buscando sons…</p> : null}
-      {visible?.length === 0 ? <p>Crie no Sonora e volte aqui para atualizar a lista.</p> : null}
+      {visible?.length === 0 && !partial ? (
+        <p>Crie no Sonora e volte aqui para atualizar a lista.</p>
+      ) : null}
       {visible?.map((item) => {
         const imported = project.assets?.some((a) => a.libId === item.id && a.kind === 'audio')
         return (

@@ -4,15 +4,20 @@ import type { StudioSonoraItem } from '@sistemazero/studio'
 import { efeitos, wav } from './motor'
 
 export const chaveSonora = (perfil: string, faixa: AgeBand) => `sz-sonora-v1:${perfil}:${faixa}`
-type Musica = Arranjo & { id: string; nome: string; band: AgeBand }
-interface Galeria {
+export type Musica = Arranjo & { id: string; nome: string; band: AgeBand }
+export interface Galeria {
+  // Sem marca = projeto da primeira versão local. Nunca presumir que já subiu.
+  nuvem?: Record<string, { revisao: number; pendente: boolean }>
   lista: Musica[]
   versoes: Record<string, { p: Musica; data: number }[]>
 }
 export function lerGaleria(chave: string, b: AgeBand): Galeria | null {
   const raw = localStorage.getItem(chave)
   if (!raw) return null
-  const db: Galeria = JSON.parse(raw)
+  return validarGaleria(JSON.parse(raw), b)
+}
+
+export function validarGaleria(db: Galeria, b: AgeBand): Galeria {
   function valido(item: Musica) {
     if (
       !item ||
@@ -29,6 +34,8 @@ export function lerGaleria(chave: string, b: AgeBand): Galeria | null {
   if (
     !db.lista?.length ||
     !db.lista.every(valido) ||
+    new Set(db.lista.map((p) => p.id)).size !== db.lista.length ||
+    !db.versoes ||
     !db.lista.every(({ id }) => (db.versoes[id] ?? []).every((v) => v.p?.id === id && valido(v.p)))
   )
     throw Error('Não foi possível abrir as músicas guardadas.')

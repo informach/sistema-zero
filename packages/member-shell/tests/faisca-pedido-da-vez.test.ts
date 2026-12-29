@@ -11,6 +11,7 @@ import { EXPLORADOR_AVANCADO_ACTIVITIES } from '../../core/src/activity-games/ca
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '../../core/src/activity-games/catalog-explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '../../core/src/activity-games/catalog-financas'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '../../core/src/activity-games/catalog-intermediario'
+import { SEM_PEDIDOS } from '../src/components/activity-library/games/explorador/pedido-da-vez'
 import {
   dicasDaParte,
   faltaNoJogo,
@@ -111,9 +112,9 @@ test('o Conferir do Explorador diz o nome do que falta em todas as rodadas', () 
 })
 
 test('a segunda pergunta do Explorador tem dica própria, e as aulas seguem com a lista inteira', () => {
-  const nada = { parte: null, porque: null }
-  const parte = { parte: 'E agora?', porque: null }
-  const porque = { parte: 'E agora?', porque: 'Por quê?' }
+  const nada = SEM_PEDIDOS
+  const parte = { ...nada, parte: 'E agora?' }
+  const porque = { ...parte, porque: 'Por quê?' }
   const placa = config(EXPLORADOR_AVANCADO_ACTIVITIES, 3, 1)
   // Duas dicas e um porquê no fim: a primeira serve até ele.
   expect(dicasDaParte(placa, ['a', 'b'], nada)).toEqual(['a'])

@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare a previsão de procura com o custo de preparar o lote inteiro."
                     ],
@@ -118,7 +118,7 @@
                       "id": "of-vs-1",
                       "band": "visionario",
                       "title": "Copo Circular",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Copo Circular",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
                           "done": [
                             {
@@ -151,7 +151,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "60,5,0"]],
@@ -178,7 +178,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare a previsão de procura com o custo de preparar o lote inteiro."
                     ],
@@ -188,7 +188,7 @@
                       "id": "of-vs-2",
                       "band": "visionario",
                       "title": "Copo Circular",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -201,7 +201,7 @@
                         {
                           "title": "Copo Circular",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
                           "done": [
                             {
@@ -221,7 +221,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "40,5,0"]],
@@ -248,7 +248,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare a previsão de procura com o custo de preparar o lote inteiro."
                     ],
@@ -258,7 +258,7 @@
                       "id": "of-vs-3",
                       "band": "visionario",
                       "title": "Copo Circular",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -271,7 +271,7 @@
                         {
                           "title": "Copo Circular",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
                           "done": [
                             {
@@ -291,7 +291,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "100,5,0"]],
@@ -409,7 +409,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -452,7 +452,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Toque em dois preços no gráfico e compare os volumes previstos."],
                     "config": {
                       "mechanic": "simulador",
@@ -460,7 +460,7 @@
                       "id": "of-vs-s10-1",
                       "band": "visionario",
                       "title": "O gráfico do evento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Toque em dois preços no gráfico e compare os volumes previstos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -473,7 +473,7 @@
                         {
                           "title": "O gráfico do evento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Toque em dois preços no gráfico e compare os volumes previstos.",
                           "done": [
                             {
@@ -494,7 +494,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "50,5,0"]],
@@ -521,7 +521,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Toque em dois preços no gráfico e compare os volumes previstos."],
                     "config": {
                       "mechanic": "simulador",
@@ -529,7 +529,7 @@
                       "id": "of-vs-s10-2",
                       "band": "visionario",
                       "title": "O gráfico do evento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Toque em dois preços no gráfico e compare os volumes previstos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -542,7 +542,7 @@
                         {
                           "title": "O gráfico do evento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Toque em dois preços no gráfico e compare os volumes previstos.",
                           "done": [
                             {
@@ -563,7 +563,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "70,5,0"]],
@@ -590,7 +590,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Toque em dois preços no gráfico e compare os volumes previstos."],
                     "config": {
                       "mechanic": "simulador",
@@ -598,7 +598,7 @@
                       "id": "of-vs-s10-3",
                       "band": "visionario",
                       "title": "O gráfico do evento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Toque em dois preços no gráfico e compare os volumes previstos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -611,7 +611,7 @@
                         {
                           "title": "O gráfico do evento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Toque em dois preços no gráfico e compare os volumes previstos.",
                           "done": [
                             {
@@ -632,7 +632,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "90,5,0"]],
@@ -750,7 +750,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -793,7 +793,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
                     "config": {
                       "mechanic": "simulador",
@@ -801,7 +801,7 @@
                       "id": "of-vs-s11-1",
                       "band": "visionario",
                       "title": "Lote sem ociosidade",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -814,7 +814,7 @@
                         {
                           "title": "Lote sem ociosidade",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
                           "done": [
                             {
@@ -835,7 +835,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "80,5,0"]],
@@ -862,7 +862,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
                     "config": {
                       "mechanic": "simulador",
@@ -870,7 +870,7 @@
                       "id": "of-vs-s11-2",
                       "band": "visionario",
                       "title": "Lote sem ociosidade",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -883,7 +883,7 @@
                         {
                           "title": "Lote sem ociosidade",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
                           "done": [
                             {
@@ -904,7 +904,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "40,5,0"]],
@@ -931,7 +931,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
                     "config": {
                       "mechanic": "simulador",
@@ -939,7 +939,7 @@
                       "id": "of-vs-s11-3",
                       "band": "visionario",
                       "title": "Lote sem ociosidade",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -952,7 +952,7 @@
                         {
                           "title": "Lote sem ociosidade",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
                           "done": [
                             {
@@ -973,7 +973,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "60,5,0"]],

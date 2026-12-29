@@ -15,7 +15,7 @@ import { signCreationDownload } from './creation-download'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
 import type { r2PresignGetUgc } from './r2'
 
-const tool = z.enum(['pinta', 'studio', 'molda']),
+const tool = z.enum(['pinta', 'studio', 'molda', 'sonora']),
   itemId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
   positive = z.number().int().positive(),
   hash = z.string().regex(/^[a-f0-9]{64}$/),

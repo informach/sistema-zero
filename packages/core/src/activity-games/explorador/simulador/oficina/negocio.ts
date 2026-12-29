@@ -55,7 +55,9 @@ export const eventos = [
 ]
 export const pistaDoDia = (dia: number) => (dia < 3 ? pistas[dia]! : barraca(dia))
 export const eventoDaVez = (dia: number) => (dia < 3 ? eventos[dia]! : eventoDoDia(dia))
-export const dinheiro = (n: number) => (n < 0 ? `−R$ ${-n}` : `R$ ${n}`)
+/** "R$ 1.200", "−R$ 40". */
+export const dinheiro = (n: number) =>
+  `${n < 0 ? '−' : ''}R$ ${String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g, '.')}`
 export type Plano = { quantidade: number; preco: number; divulgar: boolean }
 export type Resultado = ReturnType<typeof simular>
 export const soma = (lista: Resultado[], k: 'vendas' | 'receita' | 'lucro' | 'custo') =>

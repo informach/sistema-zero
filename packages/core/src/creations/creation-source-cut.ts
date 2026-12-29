@@ -292,6 +292,7 @@ export const CreationCutObjectReceiptSchema = z.strictObject({
     'studio_parts',
     'studio_sealed',
     'molda',
+    'sonora',
   ]),
   conversionPlanHash: Sha256Schema,
   closureHash: Sha256Schema,

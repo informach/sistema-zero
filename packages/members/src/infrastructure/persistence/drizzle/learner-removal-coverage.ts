@@ -192,6 +192,7 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   ),
   learning_creation_inventory_floors: deleted,
   learning_molda_objects: deleted,
+  learning_sonora_objects: deleted,
   learning_pinta_causal_objects: deleted,
   learning_pinta_causal_units: deleted,
   learning_studio_sealed_heads: deleted,

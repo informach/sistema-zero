@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { InstantSchema, Sha256Schema } from '../contracts'
 import { LearningDeliveryActorSchema, LearningStorageIdentitySchema } from '../learning-identity'
 
-export const FreeToolSchema = z.enum(['studio', 'pinta', 'molda', 'pensa'])
+export const FreeToolSchema = z.enum(['studio', 'pinta', 'molda', 'pensa', 'sonora'])
 export const FreeToolSelectionSchema = z
   .strictObject({
     resource: z.strictObject({ kind: z.literal('free_tool'), tool: FreeToolSchema }).readonly(),

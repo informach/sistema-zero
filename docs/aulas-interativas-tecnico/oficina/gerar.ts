@@ -17,8 +17,8 @@ const chaveRodada = (r: number) => `rodada-${r + 1}`
 const app = 'Oficina de Ideias'
 const instrucao = (f: Faixa) =>
   f === 'faisca'
-    ? 'Monte a cesta. Entregue e confira.'
-    : 'Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.'
+    ? 'Monte a cesta e toque em Conferir.'
+    : 'Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.'
 // O exemplo fica na solução privada da interação. A avaliação aceita qualquer plano viável.
 function* planos(f: Faixa) {
   if (f === 'faisca' || f === 'explorador') {
@@ -38,11 +38,7 @@ function* planos(f: Faixa) {
 }
 function rodadas(f: Faixa, p: Aula, serie: number, naAula = false) {
   const scenario = serie || undefined
-  const fala = naAula
-    ? f === 'faisca'
-      ? 'Entregue a cesta. Conclua a rodada e confira.'
-      : 'Alcance a meta, toque em Concluir rodada e depois em Conferir.'
-    : instrucao(f)
+  const fala = instrucao(f)
   return [0, 1, 2].map((i) => {
     const valor = [...planos(f)].find((v) => resolveuOficina(f, i, v, scenario))
     if (!valor) throw Error(`Sem solução: ${f}/${serie}/${i}`)
@@ -56,10 +52,10 @@ function rodadas(f: Faixa, p: Aula, serie: number, naAula = false) {
         oficina: { round: i + 1, ...(scenario ? { scenario } : {}) },
         passos: [[nome, app, fala, p.dica, 'oficina']],
         faz: [`oficina ${valor}`],
-        confere: [['oficina', 'sim', 'Alcance a meta da rodada e confira.']],
+        confere: [['oficina', 'sim', 'Mude uma escolha e toque em Conferir.']],
         fim:
           f === 'faisca'
-            ? 'Você entregou a cesta certa!'
+            ? 'Você montou a cesta certa!'
             : i === 2
               ? 'Você cumpriu as três metas! Que escolha fez a diferença?'
               : 'Meta atingida! Pense no que funcionou antes de seguir.',
@@ -82,7 +78,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, n: number) {
   const blocks = [
     {
       key: 'video-1',
-      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar.`,
+      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar.`,
     },
     {
       key: 'orientacao',

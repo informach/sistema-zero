@@ -263,6 +263,7 @@ export const ESTADOS = {
   progresso: '#2fbf71',
   estrela: '#ffc02e',
   'estrela-vazia': '#74829b',
+  'conquista-pendente': '#f3f6fb',
   'chave-desligada': '#8592ab',
   veu: '#5d6880',
   'acao-suave': '#eef3ff',

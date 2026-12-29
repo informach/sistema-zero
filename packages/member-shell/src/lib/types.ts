@@ -942,6 +942,7 @@ export type CreationToolView =
   | 'studio'
   | 'pinta'
   | 'molda'
+  | 'sonora'
   | 'lesson-studio'
   | 'lesson-pinta'
   | 'lesson-molda'

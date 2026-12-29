@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "startingInstructions": "Monte a cesta e toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Ouça o pedido e conte as frutas na cesta."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-fa-1",
                       "band": "faisca",
                       "title": "A feirinha do Zappy",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Ouça o pedido e conte as frutas na cesta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "A feirinha do Zappy",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Ouça o pedido e conte as frutas na cesta.",
                           "done": [
                             {
@@ -149,11 +149,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -176,7 +176,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Ouça o pedido e conte as frutas na cesta."],
                     "config": {
                       "mechanic": "simulador",
@@ -184,7 +184,7 @@
                       "id": "of-fa-2",
                       "band": "faisca",
                       "title": "A feirinha do Zappy",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Ouça o pedido e conte as frutas na cesta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -197,7 +197,7 @@
                         {
                           "title": "A feirinha do Zappy",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Ouça o pedido e conte as frutas na cesta.",
                           "done": [
                             {
@@ -217,11 +217,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -244,7 +244,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Ouça o pedido e conte as frutas na cesta."],
                     "config": {
                       "mechanic": "simulador",
@@ -252,7 +252,7 @@
                       "id": "of-fa-3",
                       "band": "faisca",
                       "title": "A feirinha do Zappy",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Ouça o pedido e conte as frutas na cesta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -265,7 +265,7 @@
                         {
                           "title": "A feirinha do Zappy",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Ouça o pedido e conte as frutas na cesta.",
                           "done": [
                             {
@@ -285,11 +285,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -403,7 +403,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "startingInstructions": "Monte a cesta e toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -446,7 +446,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
                     "config": {
                       "mechanic": "simulador",
@@ -454,7 +454,7 @@
                       "id": "of-fa-s10-1",
                       "band": "faisca",
                       "title": "Um par de frutas",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Toque uma vez. Toque de novo na mesma fruta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -467,7 +467,7 @@
                         {
                           "title": "Um par de frutas",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Toque uma vez. Toque de novo na mesma fruta.",
                           "done": [
                             {
@@ -488,11 +488,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,banana"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -515,7 +515,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
                     "config": {
                       "mechanic": "simulador",
@@ -523,7 +523,7 @@
                       "id": "of-fa-s10-2",
                       "band": "faisca",
                       "title": "Um par de frutas",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Toque uma vez. Toque de novo na mesma fruta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -536,7 +536,7 @@
                         {
                           "title": "Um par de frutas",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Toque uma vez. Toque de novo na mesma fruta.",
                           "done": [
                             {
@@ -557,11 +557,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -584,7 +584,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
                     "config": {
                       "mechanic": "simulador",
@@ -592,7 +592,7 @@
                       "id": "of-fa-s10-3",
                       "band": "faisca",
                       "title": "Um par de frutas",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Toque uma vez. Toque de novo na mesma fruta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -605,7 +605,7 @@
                         {
                           "title": "Um par de frutas",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Toque uma vez. Toque de novo na mesma fruta.",
                           "done": [
                             {
@@ -626,11 +626,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "uva,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -744,7 +744,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta. Entregue e confira.",
+        "startingInstructions": "Monte a cesta e toque em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -787,7 +787,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Olhe os dois desenhos. Qual fruta ainda falta?"],
                     "config": {
                       "mechanic": "simulador",
@@ -795,7 +795,7 @@
                       "id": "of-fa-s11-1",
                       "band": "faisca",
                       "title": "Um par diferente",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Olhe os dois desenhos. Qual fruta ainda falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -808,7 +808,7 @@
                         {
                           "title": "Um par diferente",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Olhe os dois desenhos. Qual fruta ainda falta?",
                           "done": [
                             {
@@ -829,11 +829,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -856,7 +856,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Olhe os dois desenhos. Qual fruta ainda falta?"],
                     "config": {
                       "mechanic": "simulador",
@@ -864,7 +864,7 @@
                       "id": "of-fa-s11-2",
                       "band": "faisca",
                       "title": "Um par diferente",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Olhe os dois desenhos. Qual fruta ainda falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -877,7 +877,7 @@
                         {
                           "title": "Um par diferente",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Olhe os dois desenhos. Qual fruta ainda falta?",
                           "done": [
                             {
@@ -898,11 +898,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "banana,uva"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },
@@ -925,7 +925,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta. Entregue e confira.",
+                    "prompt": "Monte a cesta e toque em Conferir.",
                     "hints": ["Olhe os dois desenhos. Qual fruta ainda falta?"],
                     "config": {
                       "mechanic": "simulador",
@@ -933,7 +933,7 @@
                       "id": "of-fa-s11-3",
                       "band": "faisca",
                       "title": "Um par diferente",
-                      "goal": "Monte a cesta. Entregue e confira.",
+                      "goal": "Monte a cesta e toque em Conferir.",
                       "help": "Olhe os dois desenhos. Qual fruta ainda falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -946,7 +946,7 @@
                         {
                           "title": "Um par diferente",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta. Entregue e confira.",
+                          "say": "Monte a cesta e toque em Conferir.",
                           "tip": "Olhe os dois desenhos. Qual fruta ainda falta?",
                           "done": [
                             {
@@ -967,11 +967,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "maçã,banana"]],
-                      "explanation": "Você entregou a cesta certa!"
+                      "explanation": "Você montou a cesta certa!"
                     }
                   }
                 },

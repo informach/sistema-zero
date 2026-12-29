@@ -1,4 +1,5 @@
 import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { PLANO_BARRAS_DIFERENTES, PLANO_BARRAS_IGUAIS } from './plano-barras'
 
 /**
  * Os dois momentos das aulas do Inventor com as mecânicas novas do grupo 1 (I05 restos, I06
@@ -22,7 +23,6 @@ const OK_21 = 'Isso! O maior é 6: 6 + 5 = 11 e 6 − 5 = 1.'
 const FIM_21 = 'O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.'
 
 const PLANO_BARRAS_1 = ['Tirar a diferença', 'Repartir', 'Achar o maior']
-const PLANO_BARRAS_2 = ['Tirar a diferença', 'Achar o maior']
 
 export const N1_AULAS: AulasFaiscaDoGrupo = {
   // I05 · O que sobra (nova)
@@ -462,7 +462,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
         momento: 2,
         soma: 8,
         diferenca: 0,
-        plano: ['Comparar barras', 'Repartir a soma'],
+        plano: PLANO_BARRAS_IGUAIS,
         tema: TEMA_B,
         previsao: {
           pergunta: 'Diferença 0: os dois números são iguais?',
@@ -580,7 +580,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
         momento: 2,
         soma: 14,
         diferenca: 4,
-        plano: PLANO_BARRAS_2,
+        plano: PLANO_BARRAS_DIFERENTES,
         tema: TEMA_F,
         previsao: {
           pergunta: 'Soma 14, diferença 4. O maior passa de 7?',

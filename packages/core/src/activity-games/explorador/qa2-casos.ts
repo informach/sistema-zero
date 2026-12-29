@@ -1,4 +1,5 @@
 import type { CasosDoArquiteto } from './arquiteto-casos'
+import { PLANO_BARRAS_DIFERENTES } from './plano-barras'
 
 /**
  * O caso próprio do Arquiteto nas aulas 5 a 9 (revisão de 22/12/2026; ver `arquiteto-casos.ts`).
@@ -613,7 +614,7 @@ export const CASOS_QA2: CasosDoArquiteto = {
     {
       prompt: 'Agora somam 35 e a diferença é 9. Tire o pedaço e descubra o maior.',
       hints: ['Monte as duas condições: x + y = 35 e x − y = 9. Tire o pedaço e reparta.'],
-      config: { soma: 35, diferenca: 9 },
+      config: { soma: 35, diferenca: 9, plano: PLANO_BARRAS_DIFERENTES },
       solution: {
         maior: 22,
         registro: [

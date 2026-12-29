@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Leituras no painel. Usar dois pontos e porcentagem em um relatório. Mostre o bloco Faça você. Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5. Demonstre “Luz: 60%” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Leituras no painel. Usar dois pontos e porcentagem em um relatório. Mostre o bloco Faça você. Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5. Demonstre “Luz: 60%” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5. Comece com “Luz: 60%”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5. Comece com “Luz: 60%”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-iv-a-7-1",
                   "band": "inventor",
                   "title": "Leituras no painel",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Luz: 60%"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-iv-a-7-2",
                   "band": "inventor",
                   "title": "Leituras no painel",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Solo: 35%"]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-iv-a-7-3",
                   "band": "inventor",
                   "title": "Leituras no painel",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Bateria: 92%"]],

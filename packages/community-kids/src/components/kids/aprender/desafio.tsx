@@ -22,7 +22,7 @@ function Convite({ id, children }: { id: string; children: ReactNode }) {
       aria-labelledby={id}
       className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*0.7)] px-[calc(var(--fx-vao)*0.8)] py-[calc(var(--fx-vao)*0.6)]"
     >
-      <Figura className="shrink-0 max-sm:[--kz-vezes:0.8]">
+      <Figura className="shrink-0 max-sm:[--kz-vezes:0.8] sm:[--kz-vezes:1.05]">
         <Zappy pose="celebrating" />
       </Figura>
       {children}
@@ -73,8 +73,8 @@ export function DesafioDaFaixa({
     const acao = desafio.done >= desafio.total ? 'Rever' : desafio.done ? 'Continuar' : 'Começar'
     return (
       <Convite key={desafio.trackId} id={id}>
-        <div className="flex min-w-0 flex-[1_1_14rem] flex-col items-start gap-1.5">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex min-w-[min(100%,12.5rem)] flex-1 flex-col items-start gap-[0.45em] sm:min-w-[min(100%,18.75rem)]">
+          <div className="flex flex-wrap items-center gap-[0.5em]">
             <Selo icone={Trophy} className="bg-(--kz-noite) text-white">
               Desafio · faixa {nomeDaFaixa}
             </Selo>
@@ -82,7 +82,7 @@ export function DesafioDaFaixa({
               XP em dobro
             </Selo>
           </div>
-          <h2 id={id} className="kz-secao">
+          <h2 id={id} className="kz-secao text-[length:calc(var(--fx-secao)*0.92)]">
             {nome}
           </h2>
           {desafio.proxima ? <p className="kz-apoio">{desafio.proxima}</p> : null}
@@ -92,7 +92,7 @@ export function DesafioDaFaixa({
             rotulo={`Etapas do desafio de ${nome}`}
             conta={etapasLine(desafio.done, desafio.total)}
             cor="amarelo"
-            className="w-full max-w-[23.75rem]"
+            className="kz-progresso-desafio w-full max-w-[23.75rem]"
           />
         </div>
         <Botao

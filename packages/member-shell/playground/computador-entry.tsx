@@ -11,7 +11,7 @@ import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FaiscaGameStage } from '../src/components/activity-library/games/faisca-game-stage'
-import { Botao, Placa, Voltar } from '../src/components/kids'
+import { Botao, BotaoComFigura, Placa, Voltar } from '../src/components/kids'
 import { MeuComputador } from '../src/components/simulador/meu-computador'
 import { type AulaDaAmostra, PaginaDaAula } from './computador-aula'
 
@@ -58,6 +58,18 @@ function Pagina({ missao }: { missao: Missao }) {
   const [result, dar] = useState<ActivityInteractionView>()
   const [dicas, contar] = useState(0)
   const aula = pedido.get('modo') === 'aula'
+  // Cada amostra é uma rodada avulsa. Na aula, quem fornece o comando
+  // do último momento é o contêiner da lição, não a barra da biblioteca.
+  const [reinicios, reiniciar] = useState(0)
+  const limpar = () => {
+    dar(undefined)
+    mudar(createFaiscaGameState(config))
+  }
+  const deNovo = () => {
+    limpar()
+    contar(0)
+    reiniciar((n) => n + 1)
+  }
   // O jogador automático (`computador-jogar.mjs`) lê daqui o computador por dentro.
   const { steps } = state.play as unknown as { steps: [string, string][] }
   Object.assign(window, {
@@ -74,6 +86,7 @@ function Pagina({ missao }: { missao: Missao }) {
   }
   return (
     <FaiscaGameStage
+      key={reinicios}
       stepId="amostra"
       diario="amostra"
       prompt={prompt}
@@ -96,10 +109,18 @@ function Pagina({ missao }: { missao: Missao }) {
         // A resposta do servidor não volta na hora.
         setTimeout(() => conferir(s), 250)
       }}
-      onReset={() => {
-        dar(undefined)
-        mudar(createFaiscaGameState(config))
-      }}
+      onReset={limpar}
+      aoAcertar={
+        aula
+          ? {
+              comandos: (
+                <BotaoComFigura acao="recomecar" emPeNoCelular onClick={deNovo}>
+                  Fazer de novo
+                </BotaoComFigura>
+              ),
+            }
+          : undefined
+      }
       onCheck={() => conferir()}
       naAula={aula}
       tela={
@@ -127,11 +148,27 @@ function Pagina({ missao }: { missao: Missao }) {
     />
   )
 }
+/** O Meu Computador na página do Kids: o menu do lado, ou o alto e a barra no tablet e no celular. */
+function PaginaDoComputador({ faixa }: { faixa: Parameters<typeof MeuComputador>[0]['faixa'] }) {
+  return (
+    <div className="pagina-do-pc" data-band={faixa}>
+      <aside aria-hidden />
+      <main>
+        <MeuComputador
+          faixa={faixa}
+          perfil="amostra"
+          voltar={<Voltar href="#" para="Criar" />}
+          apoios={null}
+        />
+      </main>
+    </div>
+  )
+}
 const raiz = document.getElementById('app')
 if (raiz)
   createRoot(raiz).render(
     pedido.has('livre') && missao ? (
-      <MeuComputador faixa={missao.config.band} perfil="amostra" />
+      <PaginaDoComputador faixa={missao.config.band} />
     ) : amostra ? (
       <PaginaDaAula
         amostra={{ ...amostra, faixa: band }}

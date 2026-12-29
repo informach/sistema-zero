@@ -45,6 +45,7 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
     // O banco de tests/db é compartilhado e o enum pode ter nascido antes do `molda` (0072):
     // o mesmo `ADD VALUE IF NOT EXISTS` da migration, fora de transação (exigência do Postgres).
     await conn.sql.unsafe(`alter type members.creation_tool add value if not exists 'molda'`)
+    await conn.sql.unsafe(`alter type members.creation_tool add value if not exists 'sonora'`)
     // Os rascunhos da fase (0100), pelo mesmo motivo.
     await conn.sql.unsafe(
       `alter type members.creation_tool add value if not exists 'lesson-studio'`,
@@ -201,6 +202,25 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
     limits: LIMITS,
   }
 
+  test('Sonora mantém a revisão da conta diante de um envio atrasado', async () => {
+    const input = {
+      ...base,
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      tool: 'sonora' as const,
+      itemId: 'cancao',
+      kind: 'sonora-faisca',
+      formatVersion: 1,
+      baseRevision: 0,
+    }
+    const ticket = await repo.reserveUpload(input)
+    if (!ticket.ok) throw Error('Reserva recusada')
+    expect(
+      await repo.commit({ ...input, revision: ticket.revision, storageRef: 'som' }),
+    ).toMatchObject({ ok: true })
+    expect(await repo.reserveUpload(input)).toMatchObject({ reason: 'stale-base' })
+    expect((await repo.get(input.userId, 'sonora', input.itemId))?.revision).toBe(ticket.revision)
+  })
   test('backfill escolhe o maior formato histórico confirmado ou pendente e preserva o piso existente', async () => {
     const userId = randomUUID(),
       accountId = randomUUID()

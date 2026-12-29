@@ -476,13 +476,13 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
     case 'sz_g2d_random_between':
       return {
         type: 'g2d:randomBetween',
-        min: exprInput(block, 'MIN', { type: 'num', value: 1 }),
-        max: exprInput(block, 'MAX', { type: 'num', value: 6 }),
+        min: exprInput(block, 'MIN', 1),
+        max: exprInput(block, 'MAX', 6),
       }
     case 'sz_g2d_random_chance':
       return {
         type: 'g2d:randomChance',
-        percent: exprInput(block, 'PERCENT', { type: 'num', value: 30 }),
+        percent: exprInput(block, 'PERCENT', 30),
       }
     case 'sz_g2d_has_health':
       return { type: 'g2d:hasHealth', spriteVar: f(block, 'SPRITE') }
@@ -494,7 +494,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
       return {
         type: 'g2d:cooldownReady',
         spriteVar: f(block, 'SPRITE'),
-        frames: exprInput(block, 'FRAMES', { type: 'num', value: 20 }),
+        frames: exprInput(block, 'FRAMES', 20),
       }
     case 'sz_g2d_is_paused':
       return { type: 'g2d:isPaused' }
@@ -551,7 +551,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
         type: 'g3d:isNear',
         aVar: f(block, 'A'),
         bVar: f(block, 'B'),
-        dist: exprInput(block, 'DIST', { type: 'num', value: 2 }),
+        dist: exprInput(block, 'DIST', 2),
       }
     case 'sz_g3d_race_hit':
       return { type: 'g3d:raceHit', objVar: f(block, 'OBJ'), worldVar: f(block, 'WORLD') }
@@ -586,7 +586,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
         type: 'g3d:aimAhead',
         worldVar: f(block, 'WORLD'),
         objVar: f(block, 'OBJ'),
-        dist: exprInput(block, 'DIST', { type: 'num', value: 100 }),
+        dist: exprInput(block, 'DIST', 100),
       }
     case 'sz_g3d_on_ground':
       return { type: 'g3d:onGround', worldVar: f(block, 'WORLD'), objVar: f(block, 'OBJ') }
@@ -636,14 +636,14 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
     case 'sz_gk_overlap_percent':
       return { type: 'gk:overlapPercent', charVar: f(block, 'WHO'), region: f(block, 'REGION') }
     case 'sz_gk_chance':
-      return { type: 'gk:chance', percent: exprInput(block, 'PCT', { type: 'num', value: 50 }) }
+      return { type: 'gk:chance', percent: exprInput(block, 'PCT', 50) }
     case 'sz_gk_distance_between':
       return { type: 'gk:distanceBetween', a: f(block, 'A'), b: f(block, 'B') }
     case 'sz_gk_point_in':
       return {
         type: 'gk:pointIn',
-        x: exprInput(block, 'X', { type: 'num', value: 0 }),
-        y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+        x: exprInput(block, 'X', 0),
+        y: exprInput(block, 'Y', 0),
         charVar: f(block, 'WHO'),
       }
     case 'sz_gk_opacity_of':
@@ -660,14 +660,14 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
       return {
         type: 'gk:cooldownReady',
         charVar: f(block, 'WHO'),
-        seconds: exprInput(block, 'SECS', { type: 'num', value: 0.5 }),
+        seconds: exprInput(block, 'SECS', 0.5),
       }
     case 'sz_gk_tile_at':
       return {
         type: 'gk:tileAt',
         map: f(block, 'MAP'),
-        x: exprInput(block, 'X', { type: 'num', value: 0 }),
-        y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+        x: exprInput(block, 'X', 0),
+        y: exprInput(block, 'Y', 0),
       }
     case 'sz_gk_is_dead':
       return { type: 'gk:isDead', charVar: f(block, 'CHAR') }
@@ -697,8 +697,8 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
       return {
         type: 'gk:nearestActive',
         mold: f(block, 'MOLD'),
-        x: exprInput(block, 'X', { type: 'num', value: 0 }),
-        y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+        x: exprInput(block, 'X', 0),
+        y: exprInput(block, 'Y', 0),
       }
     case 'sz_gk_random_active':
       return { type: 'gk:randomActive', mold: f(block, 'MOLD') }
@@ -707,7 +707,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
     case 'sz_gk_path_progress':
       return { type: 'gk:pathProgress', charVar: f(block, 'WHO') }
     case 'sz_gk_roll_dice':
-      return { type: 'gk:rollDice', faces: exprInput(block, 'FACES', { type: 'num', value: 6 }) }
+      return { type: 'gk:rollDice', faces: exprInput(block, 'FACES', 6) }
     case 'sz_gk_current_player':
       return { type: 'gk:currentPlayer' }
     case 'sz_gk_space_of':
@@ -723,14 +723,14 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
         back: exprInput(block, 'BACK', { type: 'str', value: '?' }),
       }
     case 'sz_gk_card_is_up':
-      return { type: 'gk:cardIsUp', card: exprInput(block, 'CARD', { type: 'num', value: 0 }) }
+      return { type: 'gk:cardIsUp', card: exprInput(block, 'CARD', 0) }
     case 'sz_gk_card_face':
-      return { type: 'gk:cardFace', card: exprInput(block, 'CARD', { type: 'num', value: 0 }) }
+      return { type: 'gk:cardFace', card: exprInput(block, 'CARD', 0) }
     case 'sz_gk_card_at':
       return {
         type: 'gk:cardAt',
-        x: exprInput(block, 'X', { type: 'num', value: 0 }),
-        y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+        x: exprInput(block, 'X', 0),
+        y: exprInput(block, 'Y', 0),
         pileVar: f(block, 'PILE'),
       }
     case 'sz_gk_cards_energy':
@@ -775,7 +775,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
     case 'sz_gk_mouse_down':
       return { type: 'gk:mouseDown' }
     case 'sz_gk_rpg_cell':
-      return { type: 'gk:rpgCell', n: exprInput(block, 'N', { type: 'num', value: 3 }) }
+      return { type: 'gk:rpgCell', n: exprInput(block, 'N', 3) }
     case 'sz_gk_rpg_has_flag':
       return { type: 'gk:rpgHasFlag', flag: f(block, 'FLAG') }
     case 'sz_gk_rpg_has_item':
@@ -798,21 +798,21 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
       return {
         type: 'gk:boardGet',
         name: f(block, 'NAME'),
-        col: exprInput(block, 'COL', { type: 'num', value: 0 }),
-        row: exprInput(block, 'ROW', { type: 'num', value: 0 }),
+        col: exprInput(block, 'COL', 0),
+        row: exprInput(block, 'ROW', 0),
       }
     case 'sz_gk_board_count':
       return {
         type: 'gk:boardCount',
         name: f(block, 'NAME'),
-        value: exprInput(block, 'VALUE', { type: 'num', value: 1 }),
+        value: exprInput(block, 'VALUE', 1),
       }
     case 'sz_gk_board_in':
       return {
         type: 'gk:boardIn',
         name: f(block, 'NAME'),
-        col: exprInput(block, 'COL', { type: 'num', value: 0 }),
-        row: exprInput(block, 'ROW', { type: 'num', value: 0 }),
+        col: exprInput(block, 'COL', 0),
+        row: exprInput(block, 'ROW', 0),
       }
     case 'sz_g3k_world_size':
       return { type: 'g3k:worldSize' }
@@ -856,8 +856,8 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
     case 'sz_w3d_ground_height':
       return {
         type: 'w3d:groundHeight',
-        x: exprInput(block, 'X', { type: 'num', value: 0 }),
-        z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+        x: exprInput(block, 'X', 0),
+        z: exprInput(block, 'Z', 0),
       }
     case 'sz_w3d_car_speed':
       return { type: 'w3d:carSpeed' }
@@ -875,7 +875,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
       return {
         type: 'w3d:inventoryHas',
         item: f(block, 'ITEM') || 'item',
-        n: exprInput(block, 'N', { type: 'num', value: 1 }),
+        n: exprInput(block, 'N', 1),
       }
     case 'sz_w3d_key_down':
       return { type: 'w3d:keyDown', key: f(block, 'KEY') || 'KeyE' }
@@ -908,7 +908,7 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
         type: 'g3k:touches',
         aVar: f(block, 'A'),
         bVar: f(block, 'B'),
-        dist: exprInput(block, 'DIST', { type: 'num', value: 1.5 }),
+        dist: exprInput(block, 'DIST', 1.5),
       }
     case 'sz_g3k_health_of':
       return { type: 'g3k:healthOf', charVar: f(block, 'CHAR') }
@@ -960,7 +960,7 @@ function getArgs(block: Blockly.Block): JSExpr[] {
 function getArrayItems(block: Blockly.Block): JSExpr[] {
   const out: JSExpr[] = []
   for (let i = 0; block.getInput(`ITEM${i}`); i += 1) {
-    out.push(exprInput(block, `ITEM${i}`, { type: 'num', value: 0 }))
+    out.push(exprInput(block, `ITEM${i}`, 0))
   }
   return out
 }
@@ -971,7 +971,7 @@ function getObjectEntries(block: Blockly.Block): Array<{ key: string; value: JSE
   for (let i = 0; block.getInput(`ITEM${i}`); i += 1) {
     out.push({
       key: f(block, `KEY${i}`),
-      value: exprInput(block, `ITEM${i}`, { type: 'num', value: 0 }),
+      value: exprInput(block, `ITEM${i}`, 0),
     })
   }
   return out
@@ -980,9 +980,13 @@ function getObjectEntries(block: Blockly.Block): Array<{ key: string; value: JSE
 /**
  * Lê uma "tomada de valor" (`input_value`): devolve a expressão do bloco
  * encaixado (ou seu shadow) ou o `fallback` se o slot estiver vazio.
+ * Um padrão numérico só vira nó do IR quando a tomada precisa dele.
  */
-function exprInput(block: Blockly.Block, name: string, fallback: JSExpr): JSExpr {
-  return blockToExpr(block.getInputTargetBlock(name)) ?? fallback
+function exprInput(block: Blockly.Block, name: string, fallback: JSExpr | number): JSExpr {
+  return (
+    blockToExpr(block.getInputTargetBlock(name)) ??
+    (typeof fallback === 'number' ? { type: 'num', value: fallback } : fallback)
+  )
 }
 
 interface ClassMembers {
@@ -1288,7 +1292,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'binop',
             op: '+',
             left: { type: 'memberGet', object: rot(), name: axis },
-            right: exprInput(block, 'DELTA', { type: 'num', value: 0.01 }),
+            right: exprInput(block, 'DELTA', 0.01),
           },
         },
       }
@@ -1301,11 +1305,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'memberCall',
           object: { type: 'var', name: f(block, 'OBJ') },
           method: 'lookAt',
-          args: [
-            exprInput(block, 'X', { type: 'num', value: 0 }),
-            exprInput(block, 'Y', { type: 'num', value: 0 }),
-            exprInput(block, 'Z', { type: 'num', value: 0 }),
-          ],
+          args: [exprInput(block, 'X', 0), exprInput(block, 'Y', 0), exprInput(block, 'Z', 0)],
         },
       }
     case 'sz_t3d_set_visible':
@@ -1343,10 +1343,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
               type: 'newExpr',
               className: 'GridHelper',
               namespace: 'THREE',
-              args: [
-                exprInput(block, 'SIZE', { type: 'num', value: 10 }),
-                exprInput(block, 'DIV', { type: 'num', value: 10 }),
-              ],
+              args: [exprInput(block, 'SIZE', 10), exprInput(block, 'DIV', 10)],
             },
           ],
         },
@@ -1364,7 +1361,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
               type: 'newExpr',
               className: 'AxesHelper',
               namespace: 'THREE',
-              args: [exprInput(block, 'SIZE', { type: 'num', value: 5 })],
+              args: [exprInput(block, 'SIZE', 5)],
             },
           ],
         },
@@ -1425,8 +1422,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             namespace: 'THREE',
             args: [
               exprInput(block, 'COLOR', { type: 'color', value: '#aabbcc' }),
-              exprInput(block, 'NEAR', { type: 'num', value: 10 }),
-              exprInput(block, 'FAR', { type: 'num', value: 100 }),
+              exprInput(block, 'NEAR', 10),
+              exprInput(block, 'FAR', 100),
             ],
           },
         },
@@ -1438,7 +1435,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'lerpPosition',
           object: f(block, 'OBJ'),
           target: exprInput(block, 'TARGET', { type: 'var', name: 'alvo' }),
-          alpha: exprInput(block, 'ALPHA', { type: 'num', value: 0.1 }),
+          alpha: exprInput(block, 'ALPHA', 0.1),
           dt: exprInput(block, 'DT', { type: 'num', value: 1 / 60 }),
         },
       }
@@ -1451,7 +1448,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           object: { type: 'var', name: f(block, 'MESH') },
           method: 'setMatrixAt',
           args: [
-            exprInput(block, 'I', { type: 'num', value: 0 }),
+            exprInput(block, 'I', 0),
             {
               type: 'memberGet',
               object: { type: 'var', name: f(block, 'DUMMY') },
@@ -1494,7 +1491,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'memberSet',
           object: { type: 'var', name: f(block, 'OBJ') },
           name: 'intensity',
-          value: exprInput(block, 'N', { type: 'num', value: 1 }),
+          value: exprInput(block, 'N', 1),
         },
       }
     case 'sz_t3d_renderer_size':
@@ -1505,10 +1502,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'memberCall',
           object: { type: 'var', name: f(block, 'R') },
           method: 'setSize',
-          args: [
-            exprInput(block, 'W', { type: 'num', value: 800 }),
-            exprInput(block, 'H', { type: 'num', value: 600 }),
-          ],
+          args: [exprInput(block, 'W', 800), exprInput(block, 'H', 600)],
         },
       }
     case 'sz_t3d_enable_shadows':
@@ -1643,9 +1637,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'threeCameraSetup',
           camera: f(block, 'CAMERA') || 'camera',
           canvas: f(block, 'CANVAS') || 'jogo',
-          fov: exprInput(block, 'FOV', { type: 'num', value: 60 }),
-          near: exprInput(block, 'NEAR', { type: 'num', value: 0.1 }),
-          far: exprInput(block, 'FAR', { type: 'num', value: 1000 }),
+          fov: exprInput(block, 'FOV', 60),
+          near: exprInput(block, 'NEAR', 0.1),
+          far: exprInput(block, 'FAR', 1000),
         },
       }
     case 'sz_t3d_light_create':
@@ -1657,7 +1651,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           scene: f(block, 'SCENE') || 'cena',
           kind: fieldChoice(f(block, 'KIND'), ['ambient', 'directional'] as const, 'ambient'),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#ffffff' }),
-          intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 1 }),
+          intensity: exprInput(block, 'INTENSITY', 1),
         },
       }
     case 'sz_t3d_renderer_config': {
@@ -1712,9 +1706,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           renderer: f(block, 'R'),
           scene: f(block, 'SCENE'),
           camera: f(block, 'CAMERA'),
-          strength: exprInput(block, 'STRENGTH', { type: 'num', value: 1.5 }),
-          radius: exprInput(block, 'RADIUS', { type: 'num', value: 0.4 }),
-          threshold: exprInput(block, 'THRESHOLD', { type: 'num', value: 0.85 }),
+          strength: exprInput(block, 'STRENGTH', 1.5),
+          radius: exprInput(block, 'RADIUS', 0.4),
+          threshold: exprInput(block, 'THRESHOLD', 0.85),
         },
       }
     case 'sz_t3d_render_effects':
@@ -1737,9 +1731,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'particlesSetup',
           particles: f(block, 'PARTICLES') || 'particulas',
           scene: f(block, 'SCENE'),
-          count: exprInput(block, 'COUNT', { type: 'num', value: 500 }),
-          size: exprInput(block, 'SIZE', { type: 'num', value: 0.1 }),
-          spread: exprInput(block, 'SPREAD', { type: 'num', value: 20 }),
+          count: exprInput(block, 'COUNT', 500),
+          size: exprInput(block, 'SIZE', 0.1),
+          spread: exprInput(block, 'SPREAD', 20),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#ffffff' }),
         },
       }
@@ -1751,7 +1745,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'waterSetup',
           water: f(block, 'WATER') || 'agua',
           scene: f(block, 'SCENE'),
-          size: exprInput(block, 'SIZE', { type: 'num', value: 2000 }),
+          size: exprInput(block, 'SIZE', 2000),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#0a3d5c' }),
         },
       }
@@ -1772,9 +1766,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'grassSetup',
           grass: f(block, 'GRASS') || 'grama',
           scene: f(block, 'SCENE'),
-          count: exprInput(block, 'COUNT', { type: 'num', value: 5000 }),
-          size: exprInput(block, 'SIZE', { type: 'num', value: 1 }),
-          spread: exprInput(block, 'SPREAD', { type: 'num', value: 50 }),
+          count: exprInput(block, 'COUNT', 5000),
+          size: exprInput(block, 'SIZE', 1),
+          spread: exprInput(block, 'SPREAD', 50),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#4a7c2a' }),
         },
       }
@@ -1797,7 +1791,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           sign: f(block, 'SIGN') || 'placa',
           scene: f(block, 'SCENE'),
           text: f(block, 'TEXT') || 'Oi!',
-          size: exprInput(block, 'SIZE', { type: 'num', value: 4 }),
+          size: exprInput(block, 'SIZE', 4),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#ffffff' }),
         },
       }
@@ -1813,9 +1807,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             ['box', 'sphere', 'cylinder', 'cone', 'capsule'] as const,
             'box',
           ),
-          width: exprInput(block, 'W', { type: 'num', value: 1 }),
-          height: exprInput(block, 'H', { type: 'num', value: 1 }),
-          depth: exprInput(block, 'D', { type: 'num', value: 1 }),
+          width: exprInput(block, 'W', 1),
+          height: exprInput(block, 'H', 1),
+          depth: exprInput(block, 'D', 1),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#38bdf8' }),
         },
       }
@@ -1827,10 +1821,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           terrain: f(block, 'TERRAIN') || 'terreno',
           scene: f(block, 'SCENE'),
           heightFunction: f(block, 'HEIGHT_FN') || 'alturaChao',
-          size: exprInput(block, 'SIZE', { type: 'num', value: 160 }),
-          segments: exprInput(block, 'SEGMENTS', { type: 'num', value: 48 }),
-          hills: exprInput(block, 'HILLS', { type: 'num', value: 4 }),
-          smooth: exprInput(block, 'SMOOTH', { type: 'num', value: 18 }),
+          size: exprInput(block, 'SIZE', 160),
+          segments: exprInput(block, 'SEGMENTS', 48),
+          hills: exprInput(block, 'HILLS', 4),
+          smooth: exprInput(block, 'SMOOTH', 18),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#65a30d' }),
         },
       }
@@ -1842,12 +1836,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'roadSetup',
           road: f(block, 'ROAD') || 'estrada',
           scene: f(block, 'SCENE'),
-          x1: exprInput(block, 'X1', { type: 'num', value: -20 }),
-          z1: exprInput(block, 'Z1', { type: 'num', value: 0 }),
-          x2: exprInput(block, 'X2', { type: 'num', value: 20 }),
-          z2: exprInput(block, 'Z2', { type: 'num', value: 0 }),
-          width: exprInput(block, 'WIDTH', { type: 'num', value: 6 }),
-          segments: exprInput(block, 'SEGMENTS', { type: 'num', value: 24 }),
+          x1: exprInput(block, 'X1', -20),
+          z1: exprInput(block, 'Z1', 0),
+          x2: exprInput(block, 'X2', 20),
+          z2: exprInput(block, 'Z2', 0),
+          width: exprInput(block, 'WIDTH', 6),
+          segments: exprInput(block, 'SEGMENTS', 24),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#334155' }),
           ...(heightFunction ? { heightFunction } : {}),
         },
@@ -1861,11 +1855,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'buildingSetup',
           building: f(block, 'BUILDING') || 'predio',
           scene: f(block, 'SCENE'),
-          x: exprInput(block, 'X', { type: 'num', value: 0 }),
-          z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-          width: exprInput(block, 'W', { type: 'num', value: 8 }),
-          height: exprInput(block, 'H', { type: 'num', value: 10 }),
-          depth: exprInput(block, 'D', { type: 'num', value: 8 }),
+          x: exprInput(block, 'X', 0),
+          z: exprInput(block, 'Z', 0),
+          width: exprInput(block, 'W', 8),
+          height: exprInput(block, 'H', 10),
+          depth: exprInput(block, 'D', 8),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#f59e0b' }),
           roofColor: exprInput(block, 'ROOF', { type: 'color', value: '#b91c1c' }),
           ...(heightFunction ? { heightFunction } : {}),
@@ -1880,13 +1874,13 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           city: f(block, 'CITY') || 'cidade',
           scene: f(block, 'SCENE'),
           heightFunction: f(block, 'HEIGHT_FN') || 'alturaChao',
-          blocksX: exprInput(block, 'BLOCKS_X', { type: 'num', value: 8 }),
-          blocksZ: exprInput(block, 'BLOCKS_Z', { type: 'num', value: 8 }),
-          spacing: exprInput(block, 'SPACING', { type: 'num', value: 14 }),
-          roadWidth: exprInput(block, 'ROAD_WIDTH', { type: 'num', value: 5 }),
-          minHeight: exprInput(block, 'MIN_HEIGHT', { type: 'num', value: 5 }),
-          maxHeight: exprInput(block, 'MAX_HEIGHT', { type: 'num', value: 24 }),
-          seed: exprInput(block, 'SEED', { type: 'num', value: 42 }),
+          blocksX: exprInput(block, 'BLOCKS_X', 8),
+          blocksZ: exprInput(block, 'BLOCKS_Z', 8),
+          spacing: exprInput(block, 'SPACING', 14),
+          roadWidth: exprInput(block, 'ROAD_WIDTH', 5),
+          minHeight: exprInput(block, 'MIN_HEIGHT', 5),
+          maxHeight: exprInput(block, 'MAX_HEIGHT', 24),
+          seed: exprInput(block, 'SEED', 42),
           color: exprInput(block, 'COLOR', { type: 'color', value: '#94a3b8' }),
           roofColor: exprInput(block, 'ROOF', { type: 'color', value: '#334155' }),
         },
@@ -1898,8 +1892,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteSetup',
           world: f(block, 'WORLD') || 'fisica',
           heightFunction: f(block, 'HEIGHT_FN').trim() || undefined,
-          gravity: exprInput(block, 'GRAVITY', { type: 'num', value: -22 }),
-          maxSubSteps: exprInput(block, 'SUBSTEPS', { type: 'num', value: 3 }),
+          gravity: exprInput(block, 'GRAVITY', -22),
+          maxSubSteps: exprInput(block, 'SUBSTEPS', 3),
         },
       }
     case 'sz_t3d_physics_static_box':
@@ -1909,12 +1903,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteStaticBox',
           world: f(block, 'WORLD'),
           id: f(block, 'ID') || 'parede',
-          x: exprInput(block, 'X', { type: 'num', value: 0 }),
-          y: exprInput(block, 'Y', { type: 'num', value: 1 }),
-          z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-          width: exprInput(block, 'W', { type: 'num', value: 2 }),
-          height: exprInput(block, 'H', { type: 'num', value: 2 }),
-          depth: exprInput(block, 'D', { type: 'num', value: 2 }),
+          x: exprInput(block, 'X', 0),
+          y: exprInput(block, 'Y', 1),
+          z: exprInput(block, 'Z', 0),
+          width: exprInput(block, 'W', 2),
+          height: exprInput(block, 'H', 2),
+          depth: exprInput(block, 'D', 2),
         },
       }
     case 'sz_t3d_physics_static_sphere':
@@ -1924,10 +1918,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteStaticSphere',
           world: f(block, 'WORLD'),
           id: f(block, 'ID') || 'rocha',
-          x: exprInput(block, 'X', { type: 'num', value: 0 }),
-          y: exprInput(block, 'Y', { type: 'num', value: 1 }),
-          z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-          radius: exprInput(block, 'RADIUS', { type: 'num', value: 1 }),
+          x: exprInput(block, 'X', 0),
+          y: exprInput(block, 'Y', 1),
+          z: exprInput(block, 'Z', 0),
+          radius: exprInput(block, 'RADIUS', 1),
         },
       }
     case 'sz_t3d_physics_static_object':
@@ -1959,11 +1953,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           object: f(block, 'OBJECT'),
           id: f(block, 'ID') || 'jogador',
           kind: fieldChoice(f(block, 'KIND'), ['character', 'dynamic'] as const, 'character'),
-          width: exprInput(block, 'W', { type: 'num', value: 1 }),
-          height: exprInput(block, 'H', { type: 'num', value: 2 }),
-          depth: exprInput(block, 'D', { type: 'num', value: 1 }),
-          friction: exprInput(block, 'FRICTION', { type: 'num', value: 0.82 }),
-          bounce: exprInput(block, 'BOUNCE', { type: 'num', value: 0 }),
+          width: exprInput(block, 'W', 1),
+          height: exprInput(block, 'H', 2),
+          depth: exprInput(block, 'D', 1),
+          friction: exprInput(block, 'FRICTION', 0.82),
+          bounce: exprInput(block, 'BOUNCE', 0),
         },
       }
     case 'sz_t3d_physics_move':
@@ -1973,9 +1967,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteMove',
           world: f(block, 'WORLD'),
           id: f(block, 'ID') || 'jogador',
-          x: exprInput(block, 'X', { type: 'num', value: 0 }),
-          z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-          speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+          x: exprInput(block, 'X', 0),
+          z: exprInput(block, 'Z', 0),
+          speed: exprInput(block, 'SPEED', 6),
         },
       }
     case 'sz_t3d_physics_jump':
@@ -1985,7 +1979,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteJump',
           world: f(block, 'WORLD'),
           id: f(block, 'ID') || 'jogador',
-          speed: exprInput(block, 'SPEED', { type: 'num', value: 7 }),
+          speed: exprInput(block, 'SPEED', 7),
         },
       }
     case 'sz_t3d_physics_trigger':
@@ -1995,12 +1989,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteTrigger',
           world: f(block, 'WORLD'),
           id: f(block, 'ID') || 'praca',
-          x: exprInput(block, 'X', { type: 'num', value: 0 }),
-          y: exprInput(block, 'Y', { type: 'num', value: 1 }),
-          z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-          width: exprInput(block, 'W', { type: 'num', value: 6 }),
-          height: exprInput(block, 'H', { type: 'num', value: 2 }),
-          depth: exprInput(block, 'D', { type: 'num', value: 6 }),
+          x: exprInput(block, 'X', 0),
+          y: exprInput(block, 'Y', 1),
+          z: exprInput(block, 'Z', 0),
+          width: exprInput(block, 'W', 6),
+          height: exprInput(block, 'H', 2),
+          depth: exprInput(block, 'D', 6),
         },
       }
     case 'sz_t3d_physics_step':
@@ -2027,9 +2021,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type,
           world: f(block, 'WORLD'),
           id: f(block, 'ID') || 'corpo',
-          x: exprInput(block, 'X', { type: 'num', value: 0 }),
-          y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-          z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+          x: exprInput(block, 'X', 0),
+          y: exprInput(block, 'Y', 0),
+          z: exprInput(block, 'Z', 0),
         },
       }
     }
@@ -2074,13 +2068,13 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           type: 'physicsLiteRaycast',
           world: f(block, 'WORLD'),
           result: f(block, 'RESULT') || 'acerto',
-          ox: exprInput(block, 'OX', { type: 'num', value: 0 }),
-          oy: exprInput(block, 'OY', { type: 'num', value: 2 }),
-          oz: exprInput(block, 'OZ', { type: 'num', value: 0 }),
-          dx: exprInput(block, 'DX', { type: 'num', value: 0 }),
-          dy: exprInput(block, 'DY', { type: 'num', value: -1 }),
-          dz: exprInput(block, 'DZ', { type: 'num', value: 0 }),
-          maxDistance: exprInput(block, 'MAX', { type: 'num', value: 100 }),
+          ox: exprInput(block, 'OX', 0),
+          oy: exprInput(block, 'OY', 2),
+          oz: exprInput(block, 'OZ', 0),
+          dx: exprInput(block, 'DX', 0),
+          dy: exprInput(block, 'DY', -1),
+          dz: exprInput(block, 'DZ', 0),
+          maxDistance: exprInput(block, 'MAX', 100),
         },
       }
     case 'sz_t3d_physics_body_state':
@@ -2154,10 +2148,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createSprite',
             varName: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            w: exprInput(block, 'W', { type: 'num', value: 40 }),
-            h: exprInput(block, 'H', { type: 'num', value: 40 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            w: exprInput(block, 'W', 40),
+            h: exprInput(block, 'H', 40),
             color: f(block, 'COLOR'),
           },
         }
@@ -2174,8 +2168,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setPosition',
             spriteVar: f(block, 'SPRITE'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
           },
         }
       case 'sz_g2d_set_velocity':
@@ -2185,8 +2179,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setVelocity',
             spriteVar: f(block, 'SPRITE'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: 0 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', 0),
           },
         }
 
@@ -2219,7 +2213,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g2d:setGravity',
-            value: exprInput(block, 'VALUE', { type: 'num', value: 0.5 }),
+            value: exprInput(block, 'VALUE', 0.5),
           },
         }
       case 'sz_g2d_apply_velocity':
@@ -2257,7 +2251,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:moveToward',
             spriteVar: f(block, 'SPRITE'),
             targetVar: f(block, 'TARGET'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 2 }),
+            speed: exprInput(block, 'SPEED', 2),
           },
         }
       case 'sz_g2d_set_health':
@@ -2267,7 +2261,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setHealth',
             spriteVar: f(block, 'SPRITE'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 3 }),
+            amount: exprInput(block, 'AMOUNT', 3),
           },
         }
       case 'sz_g2d_change_health':
@@ -2277,7 +2271,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:changeHealth',
             spriteVar: f(block, 'SPRITE'),
-            delta: exprInput(block, 'DELTA', { type: 'num', value: -1 }),
+            delta: exprInput(block, 'DELTA', -1),
           },
         }
       case 'sz_g2d_damage_sprite':
@@ -2287,8 +2281,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:damageSprite',
             spriteVar: f(block, 'SPRITE'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 1 }),
-            invincibilityFrames: exprInput(block, 'FRAMES', { type: 'num', value: 45 }),
+            amount: exprInput(block, 'AMOUNT', 1),
+            invincibilityFrames: exprInput(block, 'FRAMES', 45),
           },
         }
       case 'sz_g2d_flip_sprite':
@@ -2313,7 +2307,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setOpacity',
             spriteVar: f(block, 'SPRITE'),
-            percent: exprInput(block, 'PERCENT', { type: 'num', value: 50 }),
+            percent: exprInput(block, 'PERCENT', 50),
           },
         }
       case 'sz_g2d_set_size':
@@ -2323,8 +2317,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setSize',
             spriteVar: f(block, 'SPRITE'),
-            w: exprInput(block, 'W', { type: 'num', value: 40 }),
-            h: exprInput(block, 'H', { type: 'num', value: 40 }),
+            w: exprInput(block, 'W', 40),
+            h: exprInput(block, 'H', 40),
           },
         }
       case 'sz_g2d_scale_sprite':
@@ -2334,7 +2328,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:scaleSprite',
             spriteVar: f(block, 'SPRITE'),
-            factor: exprInput(block, 'FACTOR', { type: 'num', value: 1.5 }),
+            factor: exprInput(block, 'FACTOR', 1.5),
           },
         }
       case 'sz_g2d_wrap_edges':
@@ -2347,7 +2341,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:pruneOld',
             groupVar: f(block, 'GROUP'),
-            seconds: exprInput(block, 'SECONDS', { type: 'num', value: 2 }),
+            seconds: exprInput(block, 'SECONDS', 2),
           },
         }
       case 'sz_g2d_pause':
@@ -2370,7 +2364,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setTile',
             mapVar: f(block, 'MAP'),
-            index: exprInput(block, 'INDEX', { type: 'num', value: 1 }),
+            index: exprInput(block, 'INDEX', 1),
             spriteVar: f(block, 'SPRITE'),
           },
         }
@@ -2403,8 +2397,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g2d:showFps',
-            x: exprInput(block, 'X', { type: 'num', value: 8 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 8),
+            y: exprInput(block, 'Y', 20),
           },
         }
       case 'sz_g2d_on_pointer':
@@ -2474,10 +2468,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createImageSprite',
             varName: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            w: exprInput(block, 'W', { type: 'num', value: 40 }),
-            h: exprInput(block, 'H', { type: 'num', value: 40 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            w: exprInput(block, 'W', 40),
+            h: exprInput(block, 'H', 40),
             image: f(block, 'IMAGE'),
           },
         }
@@ -2505,10 +2499,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:createShapeSprite',
             varName: f(block, 'SPRITE'),
             shapeName: f(block, 'SHAPE'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            w: exprInput(block, 'W', { type: 'num', value: 32 }),
-            h: exprInput(block, 'H', { type: 'num', value: 32 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            w: exprInput(block, 'W', 32),
+            h: exprInput(block, 'H', 32),
           },
         }
       case 'sz_g2d_set_shape':
@@ -2529,10 +2523,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:paintRect',
             ctxVar: 'ctx',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            w: exprInput(block, 'W', { type: 'num', value: 20 }),
-            h: exprInput(block, 'H', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            w: exprInput(block, 'W', 20),
+            h: exprInput(block, 'H', 20),
             color: f(block, 'COLOR'),
           },
         }
@@ -2543,9 +2537,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:paintCircle',
             ctxVar: 'ctx',
-            x: exprInput(block, 'X', { type: 'num', value: 16 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 16 }),
-            r: exprInput(block, 'R', { type: 'num', value: 10 }),
+            x: exprInput(block, 'X', 16),
+            y: exprInput(block, 'Y', 16),
+            r: exprInput(block, 'R', 10),
             color: f(block, 'COLOR'),
           },
         }
@@ -2556,10 +2550,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:paintEllipse',
             ctxVar: 'ctx',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            w: exprInput(block, 'W', { type: 'num', value: 24 }),
-            h: exprInput(block, 'H', { type: 'num', value: 16 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            w: exprInput(block, 'W', 24),
+            h: exprInput(block, 'H', 16),
             color: f(block, 'COLOR'),
           },
         }
@@ -2570,12 +2564,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:paintTriangle',
             ctxVar: 'ctx',
-            x1: exprInput(block, 'X1', { type: 'num', value: 16 }),
-            y1: exprInput(block, 'Y1', { type: 'num', value: 0 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 0 }),
-            y2: exprInput(block, 'Y2', { type: 'num', value: 28 }),
-            x3: exprInput(block, 'X3', { type: 'num', value: 32 }),
-            y3: exprInput(block, 'Y3', { type: 'num', value: 28 }),
+            x1: exprInput(block, 'X1', 16),
+            y1: exprInput(block, 'Y1', 0),
+            x2: exprInput(block, 'X2', 0),
+            y2: exprInput(block, 'Y2', 28),
+            x3: exprInput(block, 'X3', 32),
+            y3: exprInput(block, 'Y3', 28),
             color: f(block, 'COLOR'),
           },
         }
@@ -2586,12 +2580,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:paintLine',
             ctxVar: 'ctx',
-            x1: exprInput(block, 'X1', { type: 'num', value: 0 }),
-            y1: exprInput(block, 'Y1', { type: 'num', value: 0 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 24 }),
-            y2: exprInput(block, 'Y2', { type: 'num', value: 24 }),
+            x1: exprInput(block, 'X1', 0),
+            y1: exprInput(block, 'Y1', 0),
+            x2: exprInput(block, 'X2', 24),
+            y2: exprInput(block, 'Y2', 24),
             color: f(block, 'COLOR'),
-            width: exprInput(block, 'WIDTH', { type: 'num', value: 2 }),
+            width: exprInput(block, 'WIDTH', 2),
           },
         }
       case 'sz_g2d_load_spritesheet':
@@ -2602,8 +2596,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:loadSpritesheet',
             varName: f(block, 'NAME'),
             image: f(block, 'IMAGE'),
-            frameW: exprInput(block, 'FW', { type: 'num', value: 32 }),
-            frameH: exprInput(block, 'FH', { type: 'num', value: 32 }),
+            frameW: exprInput(block, 'FW', 32),
+            frameH: exprInput(block, 'FH', 32),
           },
         }
       case 'sz_g2d_animate_sprite':
@@ -2614,9 +2608,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:animateSprite',
             spriteVar: f(block, 'SPRITE'),
             sheetVar: f(block, 'SHEET'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 0 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 0),
+            fps: exprInput(block, 'FPS', 8),
           },
         }
       case 'sz_g2d_animate_once':
@@ -2627,9 +2621,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:animateOnce',
             spriteVar: f(block, 'SPRITE'),
             sheetVar: f(block, 'SHEET'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 0 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 0),
+            fps: exprInput(block, 'FPS', 8),
           },
         }
       case 'sz_g2d_set_state_anim':
@@ -2641,9 +2635,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             spriteVar: f(block, 'SPRITE'),
             state: f(block, 'STATE'),
             sheetVar: f(block, 'SHEET'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
+            fps: exprInput(block, 'FPS', 8),
           },
         }
       case 'sz_g2d_auto_animate':
@@ -2666,11 +2660,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             color: f(block, 'COLOR'),
             image: f(block, 'IMAGE'),
             ...(enemyShape ? { shape: enemyShape } : {}),
-            hp: exprInput(block, 'HP', { type: 'num', value: 3 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 2 }),
-            dmg: exprInput(block, 'DMG', { type: 'num', value: 1 }),
-            w: exprInput(block, 'W', { type: 'num', value: 32 }),
-            h: exprInput(block, 'H', { type: 'num', value: 32 }),
+            hp: exprInput(block, 'HP', 3),
+            speed: exprInput(block, 'SPEED', 2),
+            dmg: exprInput(block, 'DMG', 1),
+            w: exprInput(block, 'W', 32),
+            h: exprInput(block, 'H', 32),
           },
         }
       }
@@ -2686,11 +2680,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             color: f(block, 'COLOR'),
             image: f(block, 'IMAGE'),
             ...(smartShape ? { shape: smartShape } : {}),
-            hp: exprInput(block, 'HP', { type: 'num', value: 3 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 2 }),
-            dmg: exprInput(block, 'DMG', { type: 'num', value: 1 }),
-            w: exprInput(block, 'W', { type: 'num', value: 32 }),
-            h: exprInput(block, 'H', { type: 'num', value: 32 }),
+            hp: exprInput(block, 'HP', 3),
+            speed: exprInput(block, 'SPEED', 2),
+            dmg: exprInput(block, 'DMG', 1),
+            w: exprInput(block, 'W', 32),
+            h: exprInput(block, 'H', 32),
           },
         }
       }
@@ -2703,9 +2697,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             typeVar: f(block, 'TYPE'),
             state: f(block, 'STATE'),
             sheetVar: f(block, 'SHEET'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
+            fps: exprInput(block, 'FPS', 8),
           },
         }
       case 'sz_g2d_enemy_type_param':
@@ -2716,7 +2710,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:setEnemyTypeParam',
             typeVar: f(block, 'TYPE'),
             param: f(block, 'PARAM'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 10 }),
+            value: exprInput(block, 'VALUE', 10),
           },
         }
       case 'sz_g2d_enemy_add_behavior':
@@ -2740,8 +2734,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:spawnEnemy',
             typeVar: f(block, 'TYPE'),
             ...(spawnName ? { varName: spawnName } : {}),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       }
@@ -2826,7 +2820,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:stompEnemy',
             spriteVar: f(block, 'SPRITE'),
             typeVar: f(block, 'TYPE'),
-            bounce: exprInput(block, 'BOUNCE', { type: 'num', value: 8 }),
+            bounce: exprInput(block, 'BOUNCE', 8),
           },
         }
       case 'sz_g2d_draw_frame':
@@ -2837,11 +2831,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:drawFrame',
             sheetVar: f(block, 'SHEET'),
             ctxVar: 'ctx',
-            index: exprInput(block, 'INDEX', { type: 'num', value: 0 }),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            w: exprInput(block, 'W', { type: 'num', value: 0 }),
-            h: exprInput(block, 'H', { type: 'num', value: 0 }),
+            index: exprInput(block, 'INDEX', 0),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            w: exprInput(block, 'W', 0),
+            h: exprInput(block, 'H', 0),
           },
         }
       case 'sz_g2d_platformer':
@@ -2852,8 +2846,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:platformer',
             spriteVar: f(block, 'SPRITE'),
             ctxVar: 'ctx',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 4 }),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 11 }),
+            speed: exprInput(block, 'SPEED', 4),
+            jump: exprInput(block, 'JUMP', 11),
           },
         }
       case 'sz_g2d_platformer_terrain':
@@ -2863,8 +2857,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:platformerWithTerrain',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 4 }),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 11 }),
+            speed: exprInput(block, 'SPEED', 4),
+            jump: exprInput(block, 'JUMP', 11),
           },
         }
       case 'sz_g2d_jump_terrain':
@@ -2874,7 +2868,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:jumpWithTerrain',
             spriteVar: f(block, 'SPRITE'),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 14 }),
+            jump: exprInput(block, 'JUMP', 14),
           },
         }
       case 'sz_g2d_top_down':
@@ -2884,7 +2878,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:topDown',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            speed: exprInput(block, 'SPEED', 3),
           },
         }
       case 'sz_g2d_fly_free':
@@ -2894,7 +2888,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:flyFree',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            speed: exprInput(block, 'SPEED', 3),
           },
         }
       case 'sz_g2d_flap':
@@ -2905,7 +2899,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:flap',
             spriteVar: f(block, 'SPRITE'),
             ctxVar: 'ctx',
-            force: exprInput(block, 'FORCE', { type: 'num', value: 8 }),
+            force: exprInput(block, 'FORCE', 8),
           },
         }
       case 'sz_g2d_swim':
@@ -2915,7 +2909,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:swim',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 2 }),
+            speed: exprInput(block, 'SPEED', 2),
           },
         }
       case 'sz_g2d_follow_pointer':
@@ -2925,7 +2919,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:followPointer',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            speed: exprInput(block, 'SPEED', 3),
           },
         }
       case 'sz_g2d_clamp_to_screen':
@@ -2951,7 +2945,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:shake',
             ctxVar: 'ctx',
-            intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 8 }),
+            intensity: exprInput(block, 'INTENSITY', 8),
           },
         }
       case 'sz_g2d_emit_particles':
@@ -2960,10 +2954,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g2d:emitParticles',
-            count: exprInput(block, 'COUNT', { type: 'num', value: 14 }),
+            count: exprInput(block, 'COUNT', 14),
             color: f(block, 'COLOR'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
           },
         }
       case 'sz_g2d_draw_particles':
@@ -2979,7 +2973,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:createTileMap',
             varName: f(block, 'NAME'),
             image: f(block, 'IMAGE'),
-            tile: exprInput(block, 'TILE', { type: 'num', value: 32 }),
+            tile: exprInput(block, 'TILE', 32),
             solid: f(block, 'SOLID'),
             // Omite a chave quando vazio → IR/JS de mapas sem plataforma ficam
             // byte-idênticos aos de antes (retrocompat dos fixtures).
@@ -3011,9 +3005,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:placeTileMap',
             mapVar: f(block, 'MAP'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 32 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            size: exprInput(block, 'SIZE', 32),
           },
         }
       case 'sz_g2d_draw_prepared_tilemap':
@@ -3040,8 +3034,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createWorld',
             varName: f(block, 'NAME'),
-            width: exprInput(block, 'W', { type: 'num', value: 800 }),
-            height: exprInput(block, 'H', { type: 'num', value: 512 }),
+            width: exprInput(block, 'W', 800),
+            height: exprInput(block, 'H', 512),
           },
         }
       case 'sz_g2d_create_world_from_tilemap':
@@ -3052,7 +3046,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:createWorldFromTileMap',
             varName: f(block, 'NAME'),
             mapVar: f(block, 'MAP'),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 32 }),
+            size: exprInput(block, 'SIZE', 32),
           },
         }
       case 'sz_g2d_world_add_tilemap':
@@ -3114,8 +3108,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             worldVar: f(block, 'WORLD'),
             horizontal: (f(block, 'HORIZONTAL') || 'off') as 'off' | 'free' | 'right' | 'left',
             vertical: (f(block, 'VERTICAL') || 'off') as 'off' | 'free' | 'down' | 'up',
-            deadZoneX: exprInput(block, 'DEAD_X', { type: 'num', value: 160 }),
-            deadZoneY: exprInput(block, 'DEAD_Y', { type: 'num', value: 96 }),
+            deadZoneX: exprInput(block, 'DEAD_X', 160),
+            deadZoneY: exprInput(block, 'DEAD_Y', 96),
           },
         }
       case 'sz_g2d_world_collide':
@@ -3152,8 +3146,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:createLevel',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            spawnX: exprInput(block, 'X', { type: 'num', value: 32 }),
-            spawnY: exprInput(block, 'Y', { type: 'num', value: 32 }),
+            spawnX: exprInput(block, 'X', 32),
+            spawnY: exprInput(block, 'Y', 32),
           },
         }
       case 'sz_g2d_enter_level':
@@ -3269,13 +3263,13 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             // Nome vazio NÃO entra na IR: saída byte-idêntica à de projetos que
             // nasceram antes do campo existir.
             ...(f(block, 'NAME').trim() ? { varName: f(block, 'NAME').trim() } : {}),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            w: exprInput(block, 'W', { type: 'num', value: 20 }),
-            h: exprInput(block, 'H', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            w: exprInput(block, 'W', 20),
+            h: exprInput(block, 'H', 20),
             color: f(block, 'COLOR'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: 0 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', 0),
           },
         }
       case 'sz_g2d_spawn_image_in_group':
@@ -3286,13 +3280,13 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:spawnImageInGroup',
             groupVar: f(block, 'GROUP'),
             ...(f(block, 'NAME').trim() ? { varName: f(block, 'NAME').trim() } : {}),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            w: exprInput(block, 'W', { type: 'num', value: 20 }),
-            h: exprInput(block, 'H', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            w: exprInput(block, 'W', 20),
+            h: exprInput(block, 'H', 20),
             image: f(block, 'IMAGE'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: 0 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', 0),
           },
         }
       case 'sz_g2d_update_group':
@@ -3382,7 +3376,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:everyFrames',
             ...periodicKeyFromBlock(block.data),
-            n: exprInput(block, 'N', { type: 'num', value: 30 }),
+            n: exprInput(block, 'N', 30),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -3393,7 +3387,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:everySeconds',
             ...periodicKeyFromBlock(block.data),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 2 }),
+            seconds: exprInput(block, 'SECS', 2),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -3404,7 +3398,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:afterSeconds',
             ...periodicKeyFromBlock(block.data),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 3 }),
+            seconds: exprInput(block, 'SECS', 3),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -3415,7 +3409,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:setHitboxScale',
             spriteVar: f(block, 'SPRITE'),
-            percent: exprInput(block, 'PERCENT', { type: 'num', value: 80 }),
+            percent: exprInput(block, 'PERCENT', 80),
           },
         }
 
@@ -3428,11 +3422,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:drawScore',
             ctxVar: 'ctx',
             label: f(block, 'LABEL'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 0 }),
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 30 }),
+            value: exprInput(block, 'VALUE', 0),
+            x: exprInput(block, 'X', 10),
+            y: exprInput(block, 'Y', 30),
             color: f(block, 'COLOR'),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 24 }),
+            size: exprInput(block, 'SIZE', 24),
           },
         }
 
@@ -3445,9 +3439,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             ctxVar: 'ctx',
             spriteVar: f(block, 'SPRITE'),
             style: (f(block, 'STYLE') || 'hearts') as 'hearts' | 'bar',
-            x: exprInput(block, 'X', { type: 'num', value: 12 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 48 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 22 }),
+            x: exprInput(block, 'X', 12),
+            y: exprInput(block, 'Y', 48),
+            size: exprInput(block, 'SIZE', 22),
             color: f(block, 'COLOR'),
           },
         }
@@ -3458,12 +3452,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:drawBar',
             ctxVar: 'ctx',
-            value: exprInput(block, 'VALUE', { type: 'num', value: 0 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 100 }),
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 10 }),
-            w: exprInput(block, 'W', { type: 'num', value: 120 }),
-            h: exprInput(block, 'H', { type: 'num', value: 14 }),
+            value: exprInput(block, 'VALUE', 0),
+            max: exprInput(block, 'MAX', 100),
+            x: exprInput(block, 'X', 10),
+            y: exprInput(block, 'Y', 10),
+            w: exprInput(block, 'W', 120),
+            h: exprInput(block, 'H', 14),
             color: f(block, 'COLOR'),
           },
         }
@@ -3502,7 +3496,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:starfield',
             ctxVar: 'ctx',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 1 }),
+            speed: exprInput(block, 'SPEED', 1),
           },
         }
       case 'sz_g2d_drag_x':
@@ -3514,7 +3508,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g2d:fitScreen',
-            percent: exprInput(block, 'PERCENT', { type: 'num', value: 100 }),
+            percent: exprInput(block, 'PERCENT', 100),
           },
         }
       case 'sz_g2d_set_backdrop':
@@ -3535,7 +3529,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:stageBorder',
             color: f(block, 'COLOR'),
-            width: exprInput(block, 'WIDTH', { type: 'num', value: 4 }),
+            width: exprInput(block, 'WIDTH', 4),
           },
         }
       case 'sz_g2d_setup_stage':
@@ -3544,8 +3538,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g2d:setupStage',
-            width: exprInput(block, 'W', { type: 'num', value: 800 }),
-            height: exprInput(block, 'H', { type: 'num', value: 480 }),
+            width: exprInput(block, 'W', 800),
+            height: exprInput(block, 'H', 480),
             bg: f(block, 'BG'),
           },
         }
@@ -3567,12 +3561,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:spawnBullet',
             groupVar: f(block, 'GROUP'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            radius: exprInput(block, 'R', { type: 'num', value: 5 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            radius: exprInput(block, 'R', 5),
             color: f(block, 'COLOR'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: -7 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', -7),
           },
         }
       case 'sz_g2d_arrows_x':
@@ -3582,7 +3576,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:arrowsX',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+            speed: exprInput(block, 'SPEED', 6),
           },
         }
       case 'sz_g2d_blink':
@@ -3592,7 +3586,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:blinkSprite',
             spriteVar: f(block, 'SPRITE'),
-            frames: exprInput(block, 'FRAMES', { type: 'num', value: 60 }),
+            frames: exprInput(block, 'FRAMES', 60),
           },
         }
       case 'sz_g2d_create_ship':
@@ -3602,10 +3596,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createShip',
             varName: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 250 }),
-            w: exprInput(block, 'W', { type: 'num', value: 54 }),
-            h: exprInput(block, 'H', { type: 'num', value: 62 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 250),
+            w: exprInput(block, 'W', 54),
+            h: exprInput(block, 'H', 62),
             bodyColor: f(block, 'BODY'),
             wingColor: f(block, 'WINGS'),
           },
@@ -3617,12 +3611,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:spawnAsteroid',
             groupVar: f(block, 'GROUP'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 36 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            size: exprInput(block, 'SIZE', 36),
             color: f(block, 'COLOR'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: 3 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', 3),
           },
         }
       case 'sz_g2d_explode':
@@ -3653,8 +3647,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:steerThrust',
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
-            turn: exprInput(block, 'TURN', { type: 'num', value: 3 }),
+            speed: exprInput(block, 'SPEED', 3),
+            turn: exprInput(block, 'TURN', 3),
           },
         }
       case 'sz_g2d_rotate_sprite':
@@ -3664,7 +3658,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:rotateSprite',
             spriteVar: f(block, 'SPRITE'),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 15 }),
+            deg: exprInput(block, 'DEG', 15),
           },
         }
       case 'sz_g2d_point_sprite':
@@ -3674,7 +3668,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:pointSprite',
             spriteVar: f(block, 'SPRITE'),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_g2d_thrust':
@@ -3684,7 +3678,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:thrust',
             spriteVar: f(block, 'SPRITE'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 0.1 }),
+            force: exprInput(block, 'FORCE', 0.1),
           },
         }
       case 'sz_g2d_apply_friction':
@@ -3694,7 +3688,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:applyFriction',
             spriteVar: f(block, 'SPRITE'),
-            factor: exprInput(block, 'FACTOR', { type: 'num', value: 0.97 }),
+            factor: exprInput(block, 'FACTOR', 0.97),
           },
         }
       case 'sz_g2d_shoot_from':
@@ -3705,7 +3699,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:shootFrom',
             spriteVar: f(block, 'SPRITE'),
             groupVar: f(block, 'GROUP'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+            speed: exprInput(block, 'SPEED', 6),
             color: f(block, 'COLOR'),
           },
         }
@@ -3716,9 +3710,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:spawnAsteroidEdge',
             groupVar: f(block, 'GROUP'),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 40 }),
+            size: exprInput(block, 'SIZE', 40),
             color: f(block, 'COLOR'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 1.5 }),
+            speed: exprInput(block, 'SPEED', 1.5),
           },
         }
 
@@ -3731,7 +3725,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:jumpOnGround',
             spriteVar: f(block, 'SPRITE'),
             ctxVar: 'ctx',
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 14 }),
+            jump: exprInput(block, 'JUMP', 14),
           },
         }
       case 'sz_g2d_stickhero_sprite':
@@ -3741,8 +3735,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createStickHero',
             varName: f(block, 'NAME'),
-            w: exprInput(block, 'W', { type: 'num', value: 18 }),
-            h: exprInput(block, 'H', { type: 'num', value: 36 }),
+            w: exprInput(block, 'W', 18),
+            h: exprInput(block, 'H', 36),
             color: f(block, 'COLOR'),
           },
         }
@@ -3768,7 +3762,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:stickPathGrow',
             pathVar: f(block, 'PATH'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 1 }),
+            speed: exprInput(block, 'SPEED', 1),
           },
         }
       case 'sz_g2d_stickpath_drop':
@@ -3782,7 +3776,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:stickPathWalk',
             spriteVar: f(block, 'SPRITE'),
             pathVar: f(block, 'PATH'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 1 }),
+            speed: exprInput(block, 'SPEED', 1),
           },
         }
       case 'sz_g2d_stickpath_draw':
@@ -3815,10 +3809,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createBalloon',
             varName: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 110 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 195 }),
-            w: exprInput(block, 'W', { type: 'num', value: 70 }),
-            h: exprInput(block, 'H', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 110),
+            y: exprInput(block, 'Y', 195),
+            w: exprInput(block, 'W', 70),
+            h: exprInput(block, 'H', 100),
             color: f(block, 'BODY'),
             basketColor: f(block, 'BASKET'),
           },
@@ -3839,7 +3833,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:balloonFire',
             spriteVar: f(block, 'SPRITE'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 1 }),
+            force: exprInput(block, 'FORCE', 1),
           },
         }
       case 'sz_g2d_balloon_fly':
@@ -3853,7 +3847,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:balloonPathScroll',
             pathVar: f(block, 'PATH'),
             spriteVar: f(block, 'SPRITE'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 1 }),
+            speed: exprInput(block, 'SPEED', 1),
           },
         }
       case 'sz_g2d_balloonpath_on_tree':
@@ -3873,9 +3867,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:createDino',
             varName: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 120 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 150 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 64 }),
+            x: exprInput(block, 'X', 120),
+            y: exprInput(block, 'Y', 150),
+            size: exprInput(block, 'SIZE', 64),
             color: f(block, 'COLOR'),
           },
         }
@@ -3887,7 +3881,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g2d:controlDino',
             spriteVar: f(block, 'SPRITE'),
             ctxVar: 'ctx',
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 15 }),
+            jump: exprInput(block, 'JUMP', 15),
           },
         }
       case 'sz_g2d_spawn_obstacle':
@@ -3899,9 +3893,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             groupVar: f(block, 'GROUP'),
             ctxVar: 'ctx',
             shape: f(block, 'SHAPE') || 'cactus',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 44 }),
-            vx: exprInput(block, 'VX', { type: 'num', value: -6 }),
+            x: exprInput(block, 'X', 0),
+            size: exprInput(block, 'SIZE', 44),
+            vx: exprInput(block, 'VX', -6),
           },
         }
       case 'sz_g2d_spawn_egg':
@@ -3911,9 +3905,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:spawnEgg',
             groupVar: f(block, 'GROUP'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            vx: exprInput(block, 'VX', { type: 'num', value: -6 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            vx: exprInput(block, 'VX', -6),
           },
         }
       case 'sz_g2d_forest':
@@ -3923,7 +3917,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g2d:forest',
             ctxVar: 'ctx',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 4 }),
+            speed: exprInput(block, 'SPEED', 4),
           },
         }
 
@@ -4066,9 +4060,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setCameraPosition',
             worldVar: f(block, 'WORLD'),
-            x: exprInput(block, 'X', { type: 'num', value: 4 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 3 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 6 }),
+            x: exprInput(block, 'X', 4),
+            y: exprInput(block, 'Y', 3),
+            z: exprInput(block, 'Z', 6),
           },
         }
       case 'sz_g3d_create_box':
@@ -4079,7 +4073,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createBox',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 1 }),
+            size: exprInput(block, 'SIZE', 1),
             color: f(block, 'COLOR'),
           },
         }
@@ -4091,7 +4085,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createSphere',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 0.5 }),
+            radius: exprInput(block, 'RADIUS', 0.5),
             color: f(block, 'COLOR'),
           },
         }
@@ -4102,9 +4096,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setPosition',
             objVar: f(block, 'OBJ'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3d_set_rotation':
@@ -4114,9 +4108,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setRotation',
             objVar: f(block, 'OBJ'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3d_animate':
@@ -4137,9 +4131,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createBlock',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            width: exprInput(block, 'W', { type: 'num', value: 10 }),
-            height: exprInput(block, 'H', { type: 'num', value: 0.5 }),
-            depth: exprInput(block, 'D', { type: 'num', value: 50 }),
+            width: exprInput(block, 'W', 10),
+            height: exprInput(block, 'H', 0.5),
+            depth: exprInput(block, 'D', 50),
             color: f(block, 'COLOR'),
           },
         }
@@ -4150,9 +4144,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setVelocity',
             objVar: f(block, 'OBJ'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3d_jump':
@@ -4162,7 +4156,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:jump',
             objVar: f(block, 'OBJ'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 5 }),
+            force: exprInput(block, 'FORCE', 5),
           },
         }
       case 'sz_g3d_apply_gravity':
@@ -4182,7 +4176,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:topDown',
             objVar: f(block, 'OBJ'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            speed: exprInput(block, 'SPEED', 3),
           },
         }
       case 'sz_g3d_walk_area':
@@ -4192,10 +4186,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:walkArea',
             objVar: f(block, 'OBJ'),
-            minX: exprInput(block, 'MINX', { type: 'num', value: -10 }),
-            maxX: exprInput(block, 'MAXX', { type: 'num', value: 10 }),
-            minZ: exprInput(block, 'MINZ', { type: 'num', value: -5 }),
-            maxZ: exprInput(block, 'MAXZ', { type: 'num', value: 5 }),
+            minX: exprInput(block, 'MINX', -10),
+            maxX: exprInput(block, 'MAXX', 10),
+            minZ: exprInput(block, 'MINZ', -5),
+            maxZ: exprInput(block, 'MAXZ', 5),
           },
         }
       case 'sz_g3d_frame_scene':
@@ -4205,9 +4199,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:frameScene',
             worldVar: f(block, 'WORLD'),
-            width: exprInput(block, 'W', { type: 'num', value: 24 }),
-            height: exprInput(block, 'H', { type: 'num', value: 8 }),
-            depth: exprInput(block, 'D', { type: 'num', value: 16 }),
+            width: exprInput(block, 'W', 24),
+            height: exprInput(block, 'H', 8),
+            depth: exprInput(block, 'D', 16),
           },
         }
       case 'sz_g3d_on_touch':
@@ -4239,7 +4233,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:controlWithKeys',
             objVar: f(block, 'OBJ'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            speed: exprInput(block, 'SPEED', 3),
           },
         }
       case 'sz_g3d_set_scale':
@@ -4249,7 +4243,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setScale',
             objVar: f(block, 'OBJ'),
-            factor: exprInput(block, 'FACTOR', { type: 'num', value: 1 }),
+            factor: exprInput(block, 'FACTOR', 1),
           },
         }
       case 'sz_g3d_create_group':
@@ -4263,7 +4257,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:spawnEnemy',
             worldVar: f(block, 'WORLD'),
             groupVar: f(block, 'GROUP'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+            speed: exprInput(block, 'SPEED', 6),
           },
         }
       case 'sz_g3d_update_group':
@@ -4324,7 +4318,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3d:everySeconds',
-            secs: exprInput(block, 'SECS', { type: 'num', value: 2 }),
+            secs: exprInput(block, 'SECS', 2),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -4379,10 +4373,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:addRow',
             worldVar: f(block, 'WORLD'),
-            rowIndex: exprInput(block, 'ROW', { type: 'num', value: 1 }),
+            rowIndex: exprInput(block, 'ROW', 1),
             kind: f(block, 'KIND') || 'car',
             direction: f(block, 'DIR') || 'right',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 150 }),
+            speed: exprInput(block, 'SPEED', 150),
           },
         }
       case 'sz_g3d_generate_rows':
@@ -4392,7 +4386,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:generateRows',
             worldVar: f(block, 'WORLD'),
-            count: exprInput(block, 'COUNT', { type: 'num', value: 20 }),
+            count: exprInput(block, 'COUNT', 20),
           },
         }
       case 'sz_g3d_move_traffic':
@@ -4418,9 +4412,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:moveAcross',
             groupVar: f(block, 'GROUP'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
-            min: exprInput(block, 'MIN', { type: 'num', value: -10 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 10 }),
+            speed: exprInput(block, 'SPEED', 6),
+            min: exprInput(block, 'MIN', -10),
+            max: exprInput(block, 'MAX', 10),
           },
         }
       case 'sz_g3d_grid_position':
@@ -4430,8 +4424,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:gridPosition',
             objVar: f(block, 'OBJ'),
-            row: exprInput(block, 'ROW', { type: 'num', value: 0 }),
-            col: exprInput(block, 'COL', { type: 'num', value: 0 }),
+            row: exprInput(block, 'ROW', 0),
+            col: exprInput(block, 'COL', 0),
           },
         }
       case 'sz_g3d_move_in_circle':
@@ -4441,8 +4435,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:moveInCircle',
             objVar: f(block, 'OBJ'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 7 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 60 }),
+            radius: exprInput(block, 'RADIUS', 7),
+            speed: exprInput(block, 'SPEED', 60),
           },
         }
       case 'sz_g3d_create_race_scene':
@@ -4505,9 +4499,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:slideBetween',
             objVar: f(block, 'OBJ'),
             axis: f(block, 'AXIS') || 'x',
-            min: exprInput(block, 'MIN', { type: 'num', value: -5 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 5 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            min: exprInput(block, 'MIN', -5),
+            max: exprInput(block, 'MAX', 5),
+            speed: exprInput(block, 'SPEED', 3),
           },
         }
       case 'sz_g3d_spin':
@@ -4518,7 +4512,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:spin',
             objVar: f(block, 'OBJ'),
             axis: f(block, 'AXIS') || 'y',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 120 }),
+            speed: exprInput(block, 'SPEED', 120),
           },
         }
       case 'sz_g3d_create_stack_scene':
@@ -4550,9 +4544,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:moveBy',
             objVar: f(block, 'OBJ'),
-            x: exprInput(block, 'X', { type: 'num', value: 1 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 1),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3d_rotate_by':
@@ -4563,7 +4557,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:rotateBy',
             objVar: f(block, 'OBJ'),
             axis: f(block, 'AXIS') || 'y',
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 90 }),
+            amount: exprInput(block, 'AMOUNT', 90),
           },
         }
       case 'sz_g3d_move_towards':
@@ -4573,10 +4567,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:moveTowards',
             objVar: f(block, 'OBJ'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            factor: exprInput(block, 'FACTOR', { type: 'num', value: 5 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
+            factor: exprInput(block, 'FACTOR', 5),
           },
         }
       case 'sz_g3d_look_at_object':
@@ -4592,9 +4586,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:lookAtPoint',
             objVar: f(block, 'OBJ'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3d_move_forward':
@@ -4604,7 +4598,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:moveForward',
             objVar: f(block, 'OBJ'),
-            dist: exprInput(block, 'DIST', { type: 'num', value: 3 }),
+            dist: exprInput(block, 'DIST', 3),
           },
         }
       case 'sz_g3d_face_velocity':
@@ -4617,7 +4611,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:body',
             objVar: f(block, 'OBJ'),
-            gravity: exprInput(block, 'GRAVITY', { type: 'num', value: 36 }),
+            gravity: exprInput(block, 'GRAVITY', 36),
           },
         }
       case 'sz_g3d_step_body':
@@ -4637,8 +4631,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:platformerControls',
             objVar: f(block, 'OBJ'),
             worldVar: f(block, 'WORLD'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 5 }),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 11 }),
+            speed: exprInput(block, 'SPEED', 5),
+            jump: exprInput(block, 'JUMP', 11),
           },
         }
       case 'sz_g3d_fps_controls':
@@ -4649,7 +4643,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:fpsControls',
             objVar: f(block, 'OBJ'),
             worldVar: f(block, 'WORLD'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 5 }),
+            speed: exprInput(block, 'SPEED', 5),
           },
         }
       case 'sz_g3d_resolve_collision':
@@ -4671,7 +4665,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setFOV',
             worldVar: f(block, 'WORLD'),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 60 }),
+            deg: exprInput(block, 'DEG', 60),
           },
         }
       case 'sz_g3d_create_cylinder':
@@ -4682,8 +4676,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createCylinder',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 0.5 }),
-            height: exprInput(block, 'HEIGHT', { type: 'num', value: 1 }),
+            radius: exprInput(block, 'RADIUS', 0.5),
+            height: exprInput(block, 'HEIGHT', 1),
             color: f(block, 'COLOR'),
           },
         }
@@ -4695,8 +4689,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createCone',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 0.5 }),
-            height: exprInput(block, 'HEIGHT', { type: 'num', value: 1 }),
+            radius: exprInput(block, 'RADIUS', 0.5),
+            height: exprInput(block, 'HEIGHT', 1),
             color: f(block, 'COLOR'),
           },
         }
@@ -4708,8 +4702,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createPlane',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            width: exprInput(block, 'W', { type: 'num', value: 10 }),
-            depth: exprInput(block, 'D', { type: 'num', value: 10 }),
+            width: exprInput(block, 'W', 10),
+            depth: exprInput(block, 'D', 10),
             color: f(block, 'COLOR'),
           },
         }
@@ -4721,8 +4715,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:createTorus',
             varName: f(block, 'NAME'),
             worldVar: f(block, 'WORLD'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 0.5 }),
-            tube: exprInput(block, 'TUBE', { type: 'num', value: 0.2 }),
+            radius: exprInput(block, 'RADIUS', 0.5),
+            tube: exprInput(block, 'TUBE', 0.2),
             color: f(block, 'COLOR'),
           },
         }
@@ -4749,7 +4743,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3d:setOpacity',
             objVar: f(block, 'OBJ'),
-            opacity: exprInput(block, 'OPACITY', { type: 'num', value: 1 }),
+            opacity: exprInput(block, 'OPACITY', 1),
           },
         }
       case 'sz_g3d_set_material':
@@ -4792,7 +4786,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:addAmbientLight',
             worldVar: f(block, 'WORLD'),
             color: f(block, 'COLOR'),
-            intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 0.6 }),
+            intensity: exprInput(block, 'INTENSITY', 0.6),
           },
         }
       case 'sz_g3d_add_sun_light':
@@ -4803,7 +4797,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:addSunLight',
             worldVar: f(block, 'WORLD'),
             color: f(block, 'COLOR'),
-            intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 0.9 }),
+            intensity: exprInput(block, 'INTENSITY', 0.9),
           },
         }
       case 'sz_g3d_add_point_light':
@@ -4814,10 +4808,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:addPointLight',
             worldVar: f(block, 'WORLD'),
             color: f(block, 'COLOR'),
-            intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 1 }),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 2 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            intensity: exprInput(block, 'INTENSITY', 1),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 2),
+            z: exprInput(block, 'Z', 0),
             ...(f(block, 'SHADOW') === 'com-sombra' ? { shadow: true as const } : {}),
           },
         }
@@ -4829,8 +4823,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:setFog',
             worldVar: f(block, 'WORLD'),
             color: f(block, 'COLOR'),
-            near: exprInput(block, 'NEAR', { type: 'num', value: 1 }),
-            far: exprInput(block, 'FAR', { type: 'num', value: 30 }),
+            near: exprInput(block, 'NEAR', 1),
+            far: exprInput(block, 'FAR', 30),
           },
         }
       case 'sz_g3d_set_sky':
@@ -4862,9 +4856,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:spawnCopy',
             groupVar: f(block, 'GROUP'),
             originalVar: f(block, 'ORIGINAL'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3d_prune_area':
@@ -4875,8 +4869,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3d:pruneArea',
             groupVar: f(block, 'GROUP'),
             axis: f(block, 'AXIS') || 'y',
-            min: exprInput(block, 'MIN', { type: 'num', value: -20 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 20 }),
+            min: exprInput(block, 'MIN', -20),
+            max: exprInput(block, 'MAX', 20),
           },
         }
       case 'sz_g3d_play_note':
@@ -4885,8 +4879,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3d:playNote',
-            freq: exprInput(block, 'FREQ', { type: 'num', value: 440 }),
-            ms: exprInput(block, 'MS', { type: 'num', value: 200 }),
+            freq: exprInput(block, 'FREQ', 440),
+            ms: exprInput(block, 'MS', 200),
           },
         }
       case 'sz_g3d_play_effect':
@@ -4923,7 +4917,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3d:setVolume',
-            level: exprInput(block, 'LEVEL', { type: 'num', value: 8 }),
+            level: exprInput(block, 'LEVEL', 8),
           },
         }
       default:
@@ -4949,8 +4943,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:setup',
-            w: exprInput(block, 'W', { type: 'num', value: 1280 }),
-            h: exprInput(block, 'H', { type: 'num', value: 720 }),
+            w: exprInput(block, 'W', 1280),
+            h: exprInput(block, 'H', 720),
             bg: f(block, 'BG') || '#1a1a2e',
             accent: f(block, 'ACCENT') || '#4a9eff',
           },
@@ -4981,7 +4975,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:stageBorder',
             color: f(block, 'COLOR'),
-            width: exprInput(block, 'WIDTH', { type: 'num', value: 4 }),
+            width: exprInput(block, 'WIDTH', 4),
           },
         }
       case 'sz_gk_set_backdrop':
@@ -5136,8 +5130,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:setSheet',
             charVar: f(block, 'CHAR'),
             image: f(block, 'IMAGE'),
-            fw: exprInput(block, 'FW', { type: 'num', value: 32 }),
-            fh: exprInput(block, 'FH', { type: 'num', value: 32 }),
+            fw: exprInput(block, 'FW', 32),
+            fh: exprInput(block, 'FH', 32),
           },
         }
       case 'sz_gk_play_anim':
@@ -5147,9 +5141,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:playAnim',
             charVar: f(block, 'CHAR'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
+            fps: exprInput(block, 'FPS', 8),
           },
         }
       case 'sz_gk_camera_follow':
@@ -5159,8 +5153,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:cameraFollow',
             charVar: f(block, 'CHAR'),
-            w: exprInput(block, 'W', { type: 'num', value: 1920 }),
-            h: exprInput(block, 'H', { type: 'num', value: 1080 }),
+            w: exprInput(block, 'W', 1920),
+            h: exprInput(block, 'H', 1080),
           },
         }
       case 'sz_gk_camera_follow_map':
@@ -5180,7 +5174,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:launchTowards',
             charVar: f(block, 'WHO'),
             targetVar: f(block, 'TARGET'),
-            speed: exprInput(block, 'V', { type: 'num', value: 400 }),
+            speed: exprInput(block, 'V', 400),
           },
         }
       case 'sz_gk_move_by_velocity':
@@ -5196,7 +5190,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setAngle',
             charVar: f(block, 'WHO'),
-            degrees: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            degrees: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_gk_draw_bar':
@@ -5205,12 +5199,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:drawBar',
-            current: exprInput(block, 'CUR', { type: 'num', value: 50 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 100 }),
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 20 }),
-            w: exprInput(block, 'W', { type: 'num', value: 200 }),
-            h: exprInput(block, 'H', { type: 'num', value: 16 }),
+            current: exprInput(block, 'CUR', 50),
+            max: exprInput(block, 'MAX', 100),
+            x: exprInput(block, 'X', 20),
+            y: exprInput(block, 'Y', 20),
+            w: exprInput(block, 'W', 200),
+            h: exprInput(block, 'H', 16),
             color: f(block, 'COLOR') || '#4a9eff',
           },
         }
@@ -5221,7 +5215,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgMoveGrid',
             charVar: f(block, 'CHAR'),
-            cell: exprInput(block, 'CELL', { type: 'num', value: 64 }),
+            cell: exprInput(block, 'CELL', 64),
             dtVar: f(block, 'DT'),
           },
         }
@@ -5231,8 +5225,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgBlockCell',
-            cx: exprInput(block, 'CX', { type: 'num', value: 0 }),
-            cy: exprInput(block, 'CY', { type: 'num', value: 0 }),
+            cx: exprInput(block, 'CX', 0),
+            cy: exprInput(block, 'CY', 0),
           },
         }
       case 'sz_gk_rpg_create_npc':
@@ -5242,8 +5236,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgCreateNpc',
             name: f(block, 'NAME'),
-            cx: exprInput(block, 'CX', { type: 'num', value: 3 }),
-            cy: exprInput(block, 'CY', { type: 'num', value: 3 }),
+            cx: exprInput(block, 'CX', 3),
+            cy: exprInput(block, 'CY', 3),
             image: f(block, 'IMAGE'),
             look: f(block, 'LOOK'),
           },
@@ -5289,8 +5283,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgDrawInventory',
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 20),
+            y: exprInput(block, 'Y', 20),
           },
         }
       case 'sz_gk_rpg_go_map':
@@ -5307,8 +5301,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:rpgCreateMap',
             ...(f(block, 'BOUNDS') === 'unbounded' ? { bounds: 'unbounded' as const } : {}),
             map: f(block, 'MAP'),
-            cols: exprInput(block, 'COLS', { type: 'num', value: 15 }),
-            rows: exprInput(block, 'ROWS', { type: 'num', value: 10 }),
+            cols: exprInput(block, 'COLS', 15),
+            rows: exprInput(block, 'ROWS', 10),
             ctxName: f(block, 'PARAM') || 'ctx',
             body: getStatementChildren(block, 'BODY', seen),
           },
@@ -5329,8 +5323,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgCreateDoor',
-            cx: exprInput(block, 'CX', { type: 'num', value: 5 }),
-            cy: exprInput(block, 'CY', { type: 'num', value: 5 }),
+            cx: exprInput(block, 'CX', 5),
+            cy: exprInput(block, 'CY', 5),
             map: f(block, 'MAP'),
           },
         }
@@ -5351,9 +5345,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgBattleStats',
-            hp: exprInput(block, 'HP', { type: 'num', value: 30 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 7 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 0 }),
+            hp: exprInput(block, 'HP', 30),
+            str: exprInput(block, 'STR', 7),
+            def: exprInput(block, 'DEF', 0),
           },
         }
       case 'sz_gk_rpg_battle_start':
@@ -5363,9 +5357,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgBattleStart',
             name: f(block, 'NAME'),
-            hp: exprInput(block, 'HP', { type: 'num', value: 20 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 5 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 0 }),
+            hp: exprInput(block, 'HP', 20),
+            str: exprInput(block, 'STR', 5),
+            def: exprInput(block, 'DEF', 0),
             // 🖼️ imagem OPCIONAL: só entra na IR quando preenchida (jogo antigo sem
             // imagem round-trippa byte-idêntico).
             ...(f(block, 'IMAGE') ? { image: f(block, 'IMAGE') } : {}),
@@ -5378,8 +5372,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgSetSpecial',
             name: f(block, 'NAME'),
-            dmg: exprInput(block, 'DMG', { type: 'num', value: 12 }),
-            cost: exprInput(block, 'COST', { type: 'num', value: 4 }),
+            dmg: exprInput(block, 'DMG', 12),
+            cost: exprInput(block, 'COST', 4),
           },
         }
       case 'sz_gk_rpg_give_potion':
@@ -5389,7 +5383,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgGivePotion',
             name: f(block, 'NAME'),
-            heal: exprInput(block, 'HEAL', { type: 'num', value: 20 }),
+            heal: exprInput(block, 'HEAL', 20),
           },
         }
       case 'sz_gk_rpg_heal_hero':
@@ -5401,7 +5395,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgBattleReward',
-            xp: exprInput(block, 'XP', { type: 'num', value: 20 }),
+            xp: exprInput(block, 'XP', 20),
           },
         }
       case 'sz_gk_rpg_inflict':
@@ -5412,7 +5406,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:rpgInflict',
             who: f(block, 'WHO'),
             status: f(block, 'STATUS') || 'veneno', // R25: veneno|regenera|atrapalha
-            turns: exprInput(block, 'TURNS', { type: 'num', value: 3 }),
+            turns: exprInput(block, 'TURNS', 3),
           },
         }
       case 'sz_gk_rpg_add_ally':
@@ -5422,9 +5416,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgAddAlly',
             name: f(block, 'NAME'),
-            hp: exprInput(block, 'HP', { type: 'num', value: 24 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 6 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 1 }),
+            hp: exprInput(block, 'HP', 24),
+            str: exprInput(block, 'STR', 6),
+            def: exprInput(block, 'DEF', 1),
             color: f(block, 'COLOR') || '#4ade80',
             ...(f(block, 'IMAGE') ? { image: f(block, 'IMAGE') } : {}),
           },
@@ -5436,9 +5430,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgAddFoe',
             name: f(block, 'NAME'),
-            hp: exprInput(block, 'HP', { type: 'num', value: 20 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 5 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 0 }),
+            hp: exprInput(block, 'HP', 20),
+            str: exprInput(block, 'STR', 5),
+            def: exprInput(block, 'DEF', 0),
             color: f(block, 'COLOR') || '#e05a5a',
             ...(f(block, 'IMAGE') ? { image: f(block, 'IMAGE') } : {}),
           },
@@ -5451,8 +5445,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:rpgTeachMove',
             who: f(block, 'WHO'),
             move: f(block, 'MOVE'),
-            dmg: exprInput(block, 'DMG', { type: 'num', value: 12 }),
-            cost: exprInput(block, 'COST', { type: 'num', value: 3 }),
+            dmg: exprInput(block, 'DMG', 12),
+            cost: exprInput(block, 'COST', 3),
           },
         }
       case 'sz_gk_rpg_teach_heal':
@@ -5463,8 +5457,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:rpgTeachHeal',
             who: f(block, 'WHO'),
             move: f(block, 'MOVE'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 12 }),
-            cost: exprInput(block, 'COST', { type: 'num', value: 3 }),
+            amount: exprInput(block, 'AMOUNT', 12),
+            cost: exprInput(block, 'COST', 3),
           },
         }
       case 'sz_gk_rpg_add_boss':
@@ -5474,9 +5468,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgAddBoss',
             name: f(block, 'NAME'),
-            hp: exprInput(block, 'HP', { type: 'num', value: 120 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 9 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 2 }),
+            hp: exprInput(block, 'HP', 120),
+            str: exprInput(block, 'STR', 9),
+            def: exprInput(block, 'DEF', 2),
             ...(f(block, 'IMAGE') ? { image: f(block, 'IMAGE') } : {}),
           },
         }
@@ -5487,9 +5481,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgDefineBattler',
             name: f(block, 'NAME'),
-            hp: exprInput(block, 'HP', { type: 'num', value: 120 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 9 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 2 }),
+            hp: exprInput(block, 'HP', 120),
+            str: exprInput(block, 'STR', 9),
+            def: exprInput(block, 'DEF', 2),
             image: f(block, 'IMAGE'),
             color: f(block, 'COLOR') || '#e05a5a',
             boss: f(block, 'BOSS') === 'TRUE',
@@ -5524,7 +5518,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgFoeHitAll',
             name: f(block, 'NAME'),
-            dmg: exprInput(block, 'DMG', { type: 'num', value: 15 }),
+            dmg: exprInput(block, 'DMG', 15),
           },
         }
       case 'sz_gk_rpg_on_battle_end':
@@ -5541,8 +5535,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:setWalkSheet',
             charVar: f(block, 'CHAR'),
             image: f(block, 'IMAGE'),
-            fw: exprInput(block, 'FW', { type: 'num', value: 16 }),
-            fh: exprInput(block, 'FH', { type: 'num', value: 16 }),
+            fw: exprInput(block, 'FW', 16),
+            fh: exprInput(block, 'FH', 16),
           },
         }
       case 'sz_gk_rpg_cutscene':
@@ -5557,7 +5551,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgWait',
-            seconds: exprInput(block, 'SECONDS', { type: 'num', value: 1 }),
+            seconds: exprInput(block, 'SECONDS', 1),
           },
         }
       case 'sz_gk_rpg_face':
@@ -5573,8 +5567,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:rpgNpcWalkTo',
             npc: f(block, 'NPC'),
-            cx: exprInput(block, 'CX', { type: 'num', value: 0 }),
-            cy: exprInput(block, 'CY', { type: 'num', value: 0 }),
+            cx: exprInput(block, 'CX', 0),
+            cy: exprInput(block, 'CY', 0),
           },
         }
       case 'sz_gk_rpg_npc_wander':
@@ -5586,8 +5580,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:rpgOnStep',
-            cx: exprInput(block, 'CX', { type: 'num', value: 0 }),
-            cy: exprInput(block, 'CY', { type: 'num', value: 0 }),
+            cx: exprInput(block, 'CX', 0),
+            cy: exprInput(block, 'CY', 0),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -5644,8 +5638,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:cameraShake',
-            intensity: exprInput(block, 'INT', { type: 'num', value: 8 }),
-            seconds: exprInput(block, 'SEC', { type: 'num', value: 0.3 }),
+            intensity: exprInput(block, 'INT', 8),
+            seconds: exprInput(block, 'SEC', 0.3),
           },
         }
       case 'sz_gk_apply_gravity':
@@ -5655,7 +5649,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:applyGravity',
             charVar: f(block, 'WHO'),
-            g: exprInput(block, 'G', { type: 'num', value: 2160 }),
+            g: exprInput(block, 'G', 2160),
             dtVar: f(block, 'DT'),
           },
         }
@@ -5666,7 +5660,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:jump',
             charVar: f(block, 'WHO'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 660 }),
+            force: exprInput(block, 'FORCE', 660),
           },
         }
       case 'sz_gk_set_velocity':
@@ -5676,8 +5670,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setVelocity',
             charVar: f(block, 'WHO'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: 0 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', 0),
           },
         }
       case 'sz_gk_set_terminal_velocity':
@@ -5687,7 +5681,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setTerminalVelocity',
             charVar: f(block, 'WHO'),
-            max: exprInput(block, 'MAX', { type: 'num', value: 900 }),
+            max: exprInput(block, 'MAX', 900),
           },
         }
       case 'sz_gk_bounce_on_edges':
@@ -5710,9 +5704,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:boardCreate',
             name: f(block, 'NAME'),
-            cols: exprInput(block, 'COLS', { type: 'num', value: 10 }),
-            rows: exprInput(block, 'ROWS', { type: 'num', value: 10 }),
-            empty: exprInput(block, 'EMPTY', { type: 'num', value: 0 }),
+            cols: exprInput(block, 'COLS', 10),
+            rows: exprInput(block, 'ROWS', 10),
+            empty: exprInput(block, 'EMPTY', 0),
           },
         }
       case 'sz_gk_board_set':
@@ -5722,16 +5716,16 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:boardSet',
             name: f(block, 'NAME'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 1 }),
-            col: exprInput(block, 'COL', { type: 'num', value: 0 }),
-            row: exprInput(block, 'ROW', { type: 'num', value: 0 }),
+            value: exprInput(block, 'VALUE', 1),
+            col: exprInput(block, 'COL', 0),
+            row: exprInput(block, 'ROW', 0),
           },
         }
       case 'sz_gk_players_setup':
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:playersSetup', n: exprInput(block, 'N', { type: 'num', value: 2 }) },
+          value: { type: 'gk:playersSetup', n: exprInput(block, 'N', 2) },
         }
       case 'sz_gk_next_player':
         seen.add('game-2d-advanced')
@@ -5749,7 +5743,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:moveAlongTrack',
             who: f(block, 'WHO'),
-            spaces: exprInput(block, 'SPACES', { type: 'num', value: 1 }),
+            spaces: exprInput(block, 'SPACES', 1),
             path: f(block, 'PATH'),
           },
         }
@@ -5779,7 +5773,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:cardFlip', card: exprInput(block, 'CARD', { type: 'num', value: 0 }) },
+          value: { type: 'gk:cardFlip', card: exprInput(block, 'CARD', 0) },
         }
       case 'sz_gk_hand_draw':
         seen.add('game-2d-advanced')
@@ -5788,8 +5782,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:handDraw',
             pileVar: f(block, 'PILE'),
-            x: exprInput(block, 'X', { type: 'num', value: 60 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 420 }),
+            x: exprInput(block, 'X', 60),
+            y: exprInput(block, 'Y', 420),
             fan: f(block, 'FAN') === 'TRUE',
           },
         }
@@ -5799,8 +5793,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:cardsStart',
-            heroHp: exprInput(block, 'HERO_HP', { type: 'num', value: 30 }),
-            enemyHp: exprInput(block, 'ENEMY_HP', { type: 'num', value: 40 }),
+            heroHp: exprInput(block, 'HERO_HP', 30),
+            enemyHp: exprInput(block, 'ENEMY_HP', 40),
           },
         }
       case 'sz_gk_cards_energy_per_turn':
@@ -5809,14 +5803,14 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:cardsEnergyPerTurn',
-            n: exprInput(block, 'N', { type: 'num', value: 3 }),
+            n: exprInput(block, 'N', 3),
           },
         }
       case 'sz_gk_cards_spend':
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:cardsSpend', n: exprInput(block, 'N', { type: 'num', value: 1 }) },
+          value: { type: 'gk:cardsSpend', n: exprInput(block, 'N', 1) },
         }
       case 'sz_gk_cards_on_turn':
         seen.add('game-2d-advanced')
@@ -5834,19 +5828,19 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:cardsHurtEnemy', n: exprInput(block, 'N', { type: 'num', value: 6 }) },
+          value: { type: 'gk:cardsHurtEnemy', n: exprInput(block, 'N', 6) },
         }
       case 'sz_gk_cards_hurt_me':
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:cardsHurtMe', n: exprInput(block, 'N', { type: 'num', value: 6 }) },
+          value: { type: 'gk:cardsHurtMe', n: exprInput(block, 'N', 6) },
         }
       case 'sz_gk_cards_gain_block':
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:cardsGainBlock', n: exprInput(block, 'N', { type: 'num', value: 5 }) },
+          value: { type: 'gk:cardsGainBlock', n: exprInput(block, 'N', 5) },
         }
       case 'sz_gk_cards_enemy_intent':
         seen.add('game-2d-advanced')
@@ -5855,7 +5849,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:cardsEnemyIntent',
             action: f(block, 'ACTION'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 6 }),
+            value: exprInput(block, 'VALUE', 6),
           },
         }
       case 'sz_gk_cards_on_enemy_turn':
@@ -5898,7 +5892,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:everySeconds',
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 1 }),
+            seconds: exprInput(block, 'SECS', 1),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -5906,7 +5900,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:setTileSize', px: exprInput(block, 'PX', { type: 'num', value: 64 }) },
+          value: { type: 'gk:setTileSize', px: exprInput(block, 'PX', 64) },
         }
       case 'sz_gk_set_tile_at':
         seen.add('game-2d-advanced')
@@ -5915,9 +5909,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setTileAt',
             map: f(block, 'MAP'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            index: exprInput(block, 'INDEX', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            index: exprInput(block, 'INDEX', 0),
           },
         }
       case 'sz_gk_break_tile_at':
@@ -5934,7 +5928,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:setProperty',
             charVar: f(block, 'WHO'),
             prop: f(block, 'PROP'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 0 }),
+            value: exprInput(block, 'VALUE', 0),
           },
         }
       case 'sz_gk_set_facing':
@@ -5951,8 +5945,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:platformerHero',
             charVar: f(block, 'WHO'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 240 }),
-            force: exprInput(block, 'JUMP', { type: 'num', value: 660 }),
+            speed: exprInput(block, 'SPEED', 240),
+            force: exprInput(block, 'JUMP', 660),
             dtVar: f(block, 'DT'),
           },
         }
@@ -5962,10 +5956,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:setJumpFeel',
-            coyote: exprInput(block, 'COYOTE', { type: 'num', value: 0.1 }),
-            buffer: exprInput(block, 'BUFFER', { type: 'num', value: 0.1 }),
-            hold: exprInput(block, 'HOLD', { type: 'num', value: 0.3 }),
-            gravity: exprInput(block, 'GRAVITY', { type: 'num', value: 2160 }),
+            coyote: exprInput(block, 'COYOTE', 0.1),
+            buffer: exprInput(block, 'BUFFER', 0.1),
+            hold: exprInput(block, 'HOLD', 0.3),
+            gravity: exprInput(block, 'GRAVITY', 2160),
           },
         }
       case 'sz_gk_plat_double_jump':
@@ -5975,8 +5969,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:doubleJump',
             charVar: f(block, 'WHO'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 600 }),
-            times: exprInput(block, 'TIMES', { type: 'num', value: 1 }),
+            force: exprInput(block, 'FORCE', 600),
+            times: exprInput(block, 'TIMES', 1),
           },
         }
       case 'sz_gk_plat_wall_slide':
@@ -5986,7 +5980,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:wallSlide',
             charVar: f(block, 'WHO'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 90 }),
+            speed: exprInput(block, 'SPEED', 90),
           },
         }
       case 'sz_gk_plat_wall_jump':
@@ -5996,8 +5990,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:wallJump',
             charVar: f(block, 'WHO'),
-            forceX: exprInput(block, 'FX', { type: 'num', value: 300 }),
-            forceY: exprInput(block, 'FY', { type: 'num', value: 660 }),
+            forceX: exprInput(block, 'FX', 300),
+            forceY: exprInput(block, 'FY', 660),
           },
         }
       case 'sz_gk_plat_ladder':
@@ -6008,8 +6002,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:climbLadder',
             charVar: f(block, 'WHO'),
             map: f(block, 'MAP'),
-            tile: exprInput(block, 'TILE', { type: 'num', value: 2 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 160 }),
+            tile: exprInput(block, 'TILE', 2),
+            speed: exprInput(block, 'SPEED', 160),
           },
         }
       case 'sz_gk_plat_one_way':
@@ -6033,11 +6027,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:movingPlatform',
             charVar: f(block, 'WHO'),
-            x1: exprInput(block, 'X1', { type: 'num', value: 100 }),
-            y1: exprInput(block, 'Y1', { type: 'num', value: 300 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 400 }),
-            y2: exprInput(block, 'Y2', { type: 'num', value: 300 }),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 2 }),
+            x1: exprInput(block, 'X1', 100),
+            y1: exprInput(block, 'Y1', 300),
+            x2: exprInput(block, 'X2', 400),
+            y2: exprInput(block, 'Y2', 300),
+            seconds: exprInput(block, 'SECS', 2),
             dtVar: f(block, 'DT'),
           },
         }
@@ -6055,7 +6049,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:stompKill',
             charVar: f(block, 'WHO'),
             mold: f(block, 'MOLD'),
-            bounce: exprInput(block, 'BOUNCE', { type: 'num', value: 400 }),
+            bounce: exprInput(block, 'BOUNCE', 400),
           },
         }
       case 'sz_gk_plat_patrol_wall':
@@ -6065,7 +6059,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:patrolTurnAtWall',
             charVar: f(block, 'WHO'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 60 }),
+            speed: exprInput(block, 'SPEED', 60),
           },
         }
       case 'sz_gk_plat_checkpoint':
@@ -6074,8 +6068,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:setCheckpoint',
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_plat_respawn':
@@ -6089,9 +6083,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:platStateFrames',
             charVar: f(block, 'WHO'),
             state: f(block, 'STATE'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
+            fps: exprInput(block, 'FPS', 8),
           },
         }
       case 'sz_gk_plat_anim':
@@ -6106,10 +6100,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:pkmCreature',
             name: f(block, 'NAME'),
             creatureType: f(block, 'TYPE'),
-            hp: exprInput(block, 'HP', { type: 'num', value: 30 }),
-            str: exprInput(block, 'STR', { type: 'num', value: 8 }),
-            def: exprInput(block, 'DEF', { type: 'num', value: 4 }),
-            spd: exprInput(block, 'SPD', { type: 'num', value: 5 }),
+            hp: exprInput(block, 'HP', 30),
+            str: exprInput(block, 'STR', 8),
+            def: exprInput(block, 'DEF', 4),
+            spd: exprInput(block, 'SPD', 5),
             image: f(block, 'IMAGE'),
             look: f(block, 'LOOK'),
           },
@@ -6123,8 +6117,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             move: f(block, 'MOVE'),
             creature: f(block, 'CREATURE'),
             moveType: f(block, 'TYPE'),
-            dmg: exprInput(block, 'DMG', { type: 'num', value: 20 }),
-            acc: exprInput(block, 'ACC', { type: 'num', value: 100 }),
+            dmg: exprInput(block, 'DMG', 20),
+            acc: exprInput(block, 'ACC', 100),
             fx: f(block, 'FX'),
             color: f(block, 'COLOR'),
           },
@@ -6137,7 +6131,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:pkmTypeChart',
             atk: f(block, 'A'),
             def: f(block, 'B'),
-            mult: exprInput(block, 'MULT', { type: 'num', value: 2 }),
+            mult: exprInput(block, 'MULT', 2),
           },
         }
       case 'sz_gk_pkm_evolve':
@@ -6148,7 +6142,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:pkmEvolve',
             from: f(block, 'FROM'),
             to: f(block, 'TO'),
-            level: exprInput(block, 'LEVEL', { type: 'num', value: 8 }),
+            level: exprInput(block, 'LEVEL', 8),
           },
         }
       case 'sz_gk_pkm_catch_difficulty':
@@ -6168,7 +6162,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:pkmGive',
             creature: f(block, 'CREATURE'),
-            level: exprInput(block, 'LEVEL', { type: 'num', value: 5 }),
+            level: exprInput(block, 'LEVEL', 5),
           },
         }
       case 'sz_gk_pkm_give_ball':
@@ -6177,8 +6171,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:pkmGiveBall',
-            count: exprInput(block, 'COUNT', { type: 'num', value: 5 }),
-            power: exprInput(block, 'POWER', { type: 'num', value: 60 }),
+            count: exprInput(block, 'COUNT', 5),
+            power: exprInput(block, 'POWER', 60),
           },
         }
       case 'sz_gk_pkm_heal_team':
@@ -6190,8 +6184,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:pkmDrawTeam',
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 10 }),
+            x: exprInput(block, 'X', 10),
+            y: exprInput(block, 'Y', 10),
           },
         }
       case 'sz_gk_pkm_grass_cells':
@@ -6200,10 +6194,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:pkmGrassCells',
-            x1: exprInput(block, 'X1', { type: 'num', value: 5 }),
-            y1: exprInput(block, 'Y1', { type: 'num', value: 6 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 13 }),
-            y2: exprInput(block, 'Y2', { type: 'num', value: 10 }),
+            x1: exprInput(block, 'X1', 5),
+            y1: exprInput(block, 'Y1', 6),
+            x2: exprInput(block, 'X2', 13),
+            y2: exprInput(block, 'Y2', 10),
           },
         }
       case 'sz_gk_pkm_grass_tiles':
@@ -6212,7 +6206,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:pkmGrassTiles',
-            index: exprInput(block, 'INDEX', { type: 'num', value: 3 }),
+            index: exprInput(block, 'INDEX', 3),
             map: f(block, 'MAP'),
           },
         }
@@ -6223,8 +6217,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:pkmWild',
             creature: f(block, 'CREATURE'),
-            min: exprInput(block, 'MIN', { type: 'num', value: 3 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 6 }),
+            min: exprInput(block, 'MIN', 3),
+            max: exprInput(block, 'MAX', 6),
           },
         }
       case 'sz_gk_pkm_encounter_rate':
@@ -6233,7 +6227,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:pkmEncounterRate',
-            percent: exprInput(block, 'PCT', { type: 'num', value: 20 }),
+            percent: exprInput(block, 'PCT', 20),
           },
         }
       case 'sz_gk_pkm_battle_wild':
@@ -6243,7 +6237,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:pkmBattleWild',
             creature: f(block, 'CREATURE'),
-            level: exprInput(block, 'LEVEL', { type: 'num', value: 5 }),
+            level: exprInput(block, 'LEVEL', 5),
           },
         }
       case 'sz_gk_pkm_battle_trainer':
@@ -6263,7 +6257,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:pkmTrainerCreature',
             creature: f(block, 'CREATURE'),
-            level: exprInput(block, 'LEVEL', { type: 'num', value: 5 }),
+            level: exprInput(block, 'LEVEL', 5),
           },
         }
       // 🧭 R15 — primitivos gerais
@@ -6274,10 +6268,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:defineRegion',
             name: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            w: exprInput(block, 'W', { type: 'num', value: 200 }),
-            h: exprInput(block, 'H', { type: 'num', value: 200 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            w: exprInput(block, 'W', 200),
+            h: exprInput(block, 'H', 200),
           },
         }
       case 'sz_gk_launch_to_point':
@@ -6287,9 +6281,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:launchToPoint',
             charVar: f(block, 'WHO'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 400 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            speed: exprInput(block, 'SPEED', 400),
           },
         }
       case 'sz_gk_set_velocity_angle':
@@ -6299,8 +6293,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setVelocityAngle',
             charVar: f(block, 'WHO'),
-            degrees: exprInput(block, 'DEG', { type: 'num', value: 0 }),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 200 }),
+            degrees: exprInput(block, 'DEG', 0),
+            force: exprInput(block, 'FORCE', 200),
           },
         }
       // R21 — primitivos gerais
@@ -6311,10 +6305,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:floatText',
             text: exprInput(block, 'TEXT', { type: 'str', value: '+100' }),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
             color: f(block, 'COLOR') || '#ffffff',
-            size: exprInput(block, 'SIZE', { type: 'num', value: 24 }),
+            size: exprInput(block, 'SIZE', 24),
           },
         }
       case 'sz_gk_trail_on':
@@ -6325,9 +6319,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:trailOn',
             charVar: f(block, 'WHO'),
             color: f(block, 'COLOR') || '#ffffff',
-            size: exprInput(block, 'SIZE', { type: 'num', value: 3 }),
-            rate: exprInput(block, 'RATE', { type: 'num', value: 30 }),
-            life: exprInput(block, 'LIFE', { type: 'num', value: 0.4 }),
+            size: exprInput(block, 'SIZE', 3),
+            rate: exprInput(block, 'RATE', 30),
+            life: exprInput(block, 'LIFE', 0.4),
           },
         }
       case 'sz_gk_trail_off':
@@ -6339,10 +6333,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:shockwave',
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 200 }),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 0.4 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            radius: exprInput(block, 'RADIUS', 200),
+            seconds: exprInput(block, 'SECS', 0.4),
             color: f(block, 'COLOR') || '#ffffff',
           },
         }
@@ -6353,8 +6347,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:scrollImage',
             image: f(block, 'IMAGE'),
-            vx: exprInput(block, 'VX', { type: 'num', value: 0 }),
-            vy: exprInput(block, 'VY', { type: 'num', value: 20 }),
+            vx: exprInput(block, 'VX', 0),
+            vy: exprInput(block, 'VY', 20),
           },
         }
       case 'sz_gk_lean_on_move':
@@ -6364,7 +6358,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:leanOnMove',
             charVar: f(block, 'WHO'),
-            degrees: exprInput(block, 'DEG', { type: 'num', value: 10 }),
+            degrees: exprInput(block, 'DEG', 10),
           },
         }
       case 'sz_gk_fan_shot':
@@ -6375,10 +6369,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:fanShot',
             charVar: f(block, 'WHO'),
             mold: f(block, 'MOLD'),
-            count: exprInput(block, 'COUNT', { type: 'num', value: 3 }),
-            arc: exprInput(block, 'ARC', { type: 'num', value: 30 }),
-            degrees: exprInput(block, 'DEG', { type: 'num', value: -90 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 600 }),
+            count: exprInput(block, 'COUNT', 3),
+            arc: exprInput(block, 'ARC', 30),
+            degrees: exprInput(block, 'DEG', -90),
+            speed: exprInput(block, 'SPEED', 600),
           },
         }
       // 🚀 R22 — Kit Nave
@@ -6389,8 +6383,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:naveShip',
             charVar: f(block, 'WHO'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 420 }),
-            lean: exprInput(block, 'LEAN', { type: 'num', value: 10 }),
+            speed: exprInput(block, 'SPEED', 420),
+            lean: exprInput(block, 'LEAN', 10),
             dtVar: f(block, 'DT') || 'dt',
           },
         }
@@ -6402,7 +6396,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:navePowerup',
             charVar: f(block, 'WHO'),
             power: f(block, 'POWER') || 'metralhadora',
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 5 }),
+            seconds: exprInput(block, 'SECS', 5),
           },
         }
       case 'sz_gk_nave_wave':
@@ -6412,12 +6406,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:naveWave',
             mold: f(block, 'MOLD'),
-            cols: exprInput(block, 'COLS', { type: 'num', value: 8 }),
-            rows: exprInput(block, 'ROWS', { type: 'num', value: 3 }),
-            gap: exprInput(block, 'GAP', { type: 'num', value: 60 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 150 }),
-            drop: exprInput(block, 'DROP', { type: 'num', value: 30 }),
-            accel: exprInput(block, 'ACCEL', { type: 'num', value: 15 }),
+            cols: exprInput(block, 'COLS', 8),
+            rows: exprInput(block, 'ROWS', 3),
+            gap: exprInput(block, 'GAP', 60),
+            speed: exprInput(block, 'SPEED', 150),
+            drop: exprInput(block, 'DROP', 30),
+            accel: exprInput(block, 'ACCEL', 15),
           },
         }
       case 'sz_gk_nave_wave_shooter':
@@ -6427,9 +6421,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:naveWaveShooter',
             mold: f(block, 'MOLD'),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 1.5 }),
+            seconds: exprInput(block, 'SECS', 1.5),
             bullet: f(block, 'BULLET'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 300 }),
+            speed: exprInput(block, 'SPEED', 300),
           },
         }
       case 'sz_gk_nave_invasion_line':
@@ -6438,7 +6432,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:naveInvasionLine',
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+            y: exprInput(block, 'Y', 0),
           },
         }
       case 'sz_gk_nave_starfield':
@@ -6447,8 +6441,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:naveStarfield',
-            count: exprInput(block, 'COUNT', { type: 'num', value: 100 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 20 }),
+            count: exprInput(block, 'COUNT', 100),
+            speed: exprInput(block, 'SPEED', 20),
           },
         }
       case 'sz_gk_nave_bomb':
@@ -6458,7 +6452,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:naveBomb',
             mold: f(block, 'MOLD'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 200 }),
+            radius: exprInput(block, 'RADIUS', 200),
             target: f(block, 'TARGET'),
           },
         }
@@ -6479,8 +6473,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:pathPoint',
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_follow_path':
@@ -6491,7 +6485,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:followPath',
             charVar: f(block, 'WHO'),
             path: f(block, 'PATH'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 120 }),
+            speed: exprInput(block, 'SPEED', 120),
             dtVar: f(block, 'DT') || 'dt',
           },
         }
@@ -6502,8 +6496,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:parallaxLayer',
             image: f(block, 'IMAGE'),
-            fx: exprInput(block, 'FX', { type: 'num', value: 0.3 }),
-            fy: exprInput(block, 'FY', { type: 'num', value: 1 }),
+            fx: exprInput(block, 'FX', 0.3),
+            fy: exprInput(block, 'FY', 1),
           },
         }
       case 'sz_gk_sheet_burst':
@@ -6513,11 +6507,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:sheetBurst',
             image: f(block, 'IMAGE'),
-            frames: exprInput(block, 'FRAMES', { type: 'num', value: 4 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 12 }),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 64 }),
+            frames: exprInput(block, 'FRAMES', 4),
+            fps: exprInput(block, 'FPS', 12),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            size: exprInput(block, 'SIZE', 64),
           },
         }
       // 🏰 R26 — Kit Defesa de Torre
@@ -6528,10 +6522,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:tdWave',
             path: f(block, 'PATH'),
-            count: exprInput(block, 'COUNT', { type: 'num', value: 3 }),
+            count: exprInput(block, 'COUNT', 3),
             mold: f(block, 'MOLD'),
-            gap: exprInput(block, 'GAP', { type: 'num', value: 150 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 90 }),
+            gap: exprInput(block, 'GAP', 150),
+            speed: exprInput(block, 'SPEED', 90),
           },
         }
       case 'sz_gk_td_slot':
@@ -6540,9 +6534,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:tdSlot',
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 64 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            size: exprInput(block, 'SIZE', 64),
           },
         }
       case 'sz_gk_td_draw_slots':
@@ -6554,7 +6548,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:tdOnBuy',
-            cost: exprInput(block, 'COST', { type: 'num', value: 50 }),
+            cost: exprInput(block, 'COST', 50),
             xName: f(block, 'PX') || 'lugarX',
             yName: f(block, 'PY') || 'lugarY',
             body: getStatementChildren(block, 'BODY', seen),
@@ -6566,8 +6560,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:tdFreeSlot',
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_td_draw_range':
@@ -6577,20 +6571,20 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:tdDrawRange',
             charVar: f(block, 'WHO'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 220 }),
+            radius: exprInput(block, 'RADIUS', 220),
           },
         }
       case 'sz_gk_td_set_coins':
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:tdSetCoins', n: exprInput(block, 'N', { type: 'num', value: 100 }) },
+          value: { type: 'gk:tdSetCoins', n: exprInput(block, 'N', 100) },
         }
       case 'sz_gk_td_add_coins':
         seen.add('game-2d-advanced')
         return {
           kind: 'js',
-          value: { type: 'gk:tdAddCoins', n: exprInput(block, 'N', { type: 'num', value: 25 }) },
+          value: { type: 'gk:tdAddCoins', n: exprInput(block, 'N', 25) },
         }
       case 'sz_gk_set_opacity':
         seen.add('game-2d-advanced')
@@ -6599,7 +6593,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setOpacity',
             charVar: f(block, 'WHO'),
-            percent: exprInput(block, 'PCT', { type: 'num', value: 100 }),
+            percent: exprInput(block, 'PCT', 100),
           },
         }
       case 'sz_gk_fade_to':
@@ -6609,8 +6603,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:fadeTo',
             charVar: f(block, 'WHO'),
-            percent: exprInput(block, 'PCT', { type: 'num', value: 0 }),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 0.5 }),
+            percent: exprInput(block, 'PCT', 0),
+            seconds: exprInput(block, 'SECS', 0.5),
           },
         }
       case 'sz_gk_tween_property':
@@ -6621,8 +6615,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:tweenProperty',
             charVar: f(block, 'WHO'),
             prop: f(block, 'PROP'),
-            to: exprInput(block, 'TO', { type: 'num', value: 100 }),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 0.5 }),
+            to: exprInput(block, 'TO', 100),
+            seconds: exprInput(block, 'SECS', 0.5),
           },
         }
       case 'sz_gk_luta_match':
@@ -6633,8 +6627,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:lutaMatch',
             p1Var: f(block, 'P1'),
             p2Var: f(block, 'P2'),
-            rounds: exprInput(block, 'ROUNDS', { type: 'num', value: 3 }),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 60 }),
+            rounds: exprInput(block, 'ROUNDS', 3),
+            seconds: exprInput(block, 'SECS', 60),
           },
         }
       case 'sz_gk_luta_draw_hud':
@@ -6670,8 +6664,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             name: f(block, 'NAME'),
             charVar: f(block, 'WHO'),
             speed: f(block, 'SPEED'),
-            damage: exprInput(block, 'DMG', { type: 'num', value: 10 }),
-            range: exprInput(block, 'RANGE', { type: 'num', value: 50 }),
+            damage: exprInput(block, 'DMG', 10),
+            range: exprInput(block, 'RANGE', 50),
             pierce: f(block, 'PIERCE') === 'TRUE',
             special: f(block, 'SPECIAL') === 'TRUE',
           },
@@ -6684,8 +6678,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:lutaMoveAnim',
             name: f(block, 'NAME'),
             charVar: f(block, 'WHO'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
           },
         }
       case 'sz_gk_luta_attack':
@@ -6701,8 +6695,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setSwingWindow',
             charVar: f(block, 'WHO'),
-            start: exprInput(block, 'START', { type: 'num', value: 0 }),
-            active: exprInput(block, 'ACTIVE', { type: 'num', value: 0 }),
+            start: exprInput(block, 'START', 0),
+            active: exprInput(block, 'ACTIVE', 0),
           },
         }
       case 'sz_gk_play_anim_once':
@@ -6712,9 +6706,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:playAnimOnce',
             charVar: f(block, 'WHO'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 10 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
+            fps: exprInput(block, 'FPS', 10),
           },
         }
       case 'sz_gk_set_entity_state':
@@ -6725,7 +6719,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:setEntityState',
             charVar: f(block, 'WHO'),
             state: f(block, 'STATE'),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 0.3 }),
+            seconds: exprInput(block, 'SECS', 0.3),
           },
         }
       case 'sz_gk_state_anim':
@@ -6736,9 +6730,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:stateAnim',
             charVar: f(block, 'WHO'),
             state: f(block, 'STATE'),
-            from: exprInput(block, 'FROM', { type: 'num', value: 0 }),
-            to: exprInput(block, 'TO', { type: 'num', value: 3 }),
-            fps: exprInput(block, 'FPS', { type: 'num', value: 8 }),
+            from: exprInput(block, 'FROM', 0),
+            to: exprInput(block, 'TO', 3),
+            fps: exprInput(block, 'FPS', 8),
             once: f(block, 'ONCE') === 'TRUE',
           },
         }
@@ -6763,8 +6757,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:thrust',
             charVar: f(block, 'WHO'),
-            degrees: exprInput(block, 'DEG', { type: 'num', value: 0 }),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 6000 }),
+            degrees: exprInput(block, 'DEG', 0),
+            force: exprInput(block, 'FORCE', 6000),
           },
         }
       case 'sz_gk_apply_friction':
@@ -6774,7 +6768,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:applyFriction',
             charVar: f(block, 'WHO'),
-            factor: exprInput(block, 'FACTOR', { type: 'num', value: 0.9 }),
+            factor: exprInput(block, 'FACTOR', 0.9),
             dtVar: f(block, 'DT'),
           },
         }
@@ -6784,7 +6778,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:waitThen',
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 1 }),
+            seconds: exprInput(block, 'SECS', 1),
             body: getStatementChildren(block, 'DO', seen),
           },
         }
@@ -6795,10 +6789,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setHitbox',
             charVar: f(block, 'WHO'),
-            ox: exprInput(block, 'OX', { type: 'num', value: 0 }),
-            oy: exprInput(block, 'OY', { type: 'num', value: 0 }),
-            w: exprInput(block, 'W', { type: 'num', value: 0 }),
-            h: exprInput(block, 'H', { type: 'num', value: 0 }),
+            ox: exprInput(block, 'OX', 0),
+            oy: exprInput(block, 'OY', 0),
+            w: exprInput(block, 'W', 0),
+            h: exprInput(block, 'H', 0),
           },
         }
       case 'sz_gk_set_hitbox_shape':
@@ -6809,7 +6803,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:setHitboxShape',
             charVar: f(block, 'WHO'),
             shape: f(block, 'SHAPE') === 'retangulo' ? 'retangulo' : 'circulo',
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 0 }),
+            radius: exprInput(block, 'RADIUS', 0),
           },
         }
       case 'sz_gk_fade_screen':
@@ -6819,7 +6813,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:fadeScreen',
             color: f(block, 'COLOR'),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 0.4 }),
+            seconds: exprInput(block, 'SECS', 0.4),
             toDark: f(block, 'DIR') === 'escurecer',
           },
         }
@@ -6830,7 +6824,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:flashScreen',
             color: f(block, 'COLOR'),
-            times: exprInput(block, 'TIMES', { type: 'num', value: 3 }),
+            times: exprInput(block, 'TIMES', 3),
           },
         }
       case 'sz_gk_save_value':
@@ -6840,7 +6834,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:saveValue',
             name: f(block, 'NAME'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 0 }),
+            value: exprInput(block, 'VALUE', 0),
           },
         }
       case 'sz_gk_play_music':
@@ -6856,7 +6850,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setVolume',
             sound: f(block, 'SOUND'),
-            level: exprInput(block, 'LEVEL', { type: 'num', value: 1 }),
+            level: exprInput(block, 'LEVEL', 1),
           },
         }
       case 'sz_gk_create_empty_tilemap':
@@ -6866,9 +6860,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:createEmptyTilemap',
             name: f(block, 'NAME'),
-            cols: exprInput(block, 'COLS', { type: 'num', value: 20 }),
-            rows: exprInput(block, 'ROWS', { type: 'num', value: 15 }),
-            fill: exprInput(block, 'FILL', { type: 'num', value: -1 }),
+            cols: exprInput(block, 'COLS', 20),
+            rows: exprInput(block, 'ROWS', 15),
+            fill: exprInput(block, 'FILL', -1),
             asset: f(block, 'ASSET'),
           },
         }
@@ -6893,9 +6887,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:tweenTo',
             charVar: f(block, 'WHO'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            seconds: exprInput(block, 'SECS', { type: 'num', value: 0.5 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            seconds: exprInput(block, 'SECS', 0.5),
           },
         }
       case 'sz_gk_attack_facing':
@@ -6905,8 +6899,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:attackFacing',
             charVar: f(block, 'WHO'),
-            range: exprInput(block, 'RANGE', { type: 'num', value: 40 }),
-            duration: exprInput(block, 'DUR', { type: 'num', value: 0.3 }),
+            range: exprInput(block, 'RANGE', 40),
+            duration: exprInput(block, 'DUR', 0.3),
           },
         }
       case 'sz_gk_patrol_around':
@@ -6916,9 +6910,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:patrolAround',
             charVar: f(block, 'WHO'),
-            ox: exprInput(block, 'OX', { type: 'num', value: 400 }),
-            oy: exprInput(block, 'OY', { type: 'num', value: 300 }),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 80 }),
+            ox: exprInput(block, 'OX', 400),
+            oy: exprInput(block, 'OY', 300),
+            radius: exprInput(block, 'RADIUS', 80),
           },
         }
       case 'sz_gk_draw_hearts':
@@ -6927,10 +6921,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:drawHearts',
-            current: exprInput(block, 'CUR', { type: 'num', value: 3 }),
-            max: exprInput(block, 'MAX', { type: 'num', value: 3 }),
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 20 }),
+            current: exprInput(block, 'CUR', 3),
+            max: exprInput(block, 'MAX', 3),
+            x: exprInput(block, 'X', 20),
+            y: exprInput(block, 'Y', 20),
           },
         }
       case 'sz_gk_draw_background':
@@ -6951,9 +6945,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:createCharacter',
             varName: f(block, 'NAME'),
             image: f(block, 'IMAGE'),
-            w: exprInput(block, 'W', { type: 'num', value: 64 }),
-            h: exprInput(block, 'H', { type: 'num', value: 64 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 300 }),
+            w: exprInput(block, 'W', 64),
+            h: exprInput(block, 'H', 64),
+            speed: exprInput(block, 'SPEED', 300),
             color: f(block, 'COLOR') || '#4a9eff',
           },
         }
@@ -6980,8 +6974,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:placeCharacter',
             charVar: f(block, 'CHAR'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_reset_character':
@@ -6994,7 +6988,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:setSpeedMultiplier',
             charVar: f(block, 'CHAR'),
-            factor: exprInput(block, 'FACTOR', { type: 'num', value: 2 }),
+            factor: exprInput(block, 'FACTOR', 2),
           },
         }
       case 'sz_gk_set_pause_key':
@@ -7021,11 +7015,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:defineMold',
             name: f(block, 'NAME'),
-            w: exprInput(block, 'W', { type: 'num', value: 40 }),
-            h: exprInput(block, 'H', { type: 'num', value: 40 }),
-            health: exprInput(block, 'HEALTH', { type: 'num', value: 20 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 120 }),
-            damage: exprInput(block, 'DAMAGE', { type: 'num', value: 10 }),
+            w: exprInput(block, 'W', 40),
+            h: exprInput(block, 'H', 40),
+            health: exprInput(block, 'HEALTH', 20),
+            speed: exprInput(block, 'SPEED', 120),
+            damage: exprInput(block, 'DAMAGE', 10),
             color: f(block, 'COLOR') || '#e94f4f',
             image: f(block, 'IMAGE'),
             look: f(block, 'LOOK'),
@@ -7040,8 +7034,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:spawnFromMold',
             mold: f(block, 'MOLD'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_start_spawner':
@@ -7051,7 +7045,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:startSpawner',
             mold: f(block, 'MOLD'),
-            seconds: exprInput(block, 'SEC', { type: 'num', value: 1.5 }),
+            seconds: exprInput(block, 'SEC', 1.5),
           },
         }
       case 'sz_gk_stop_spawner':
@@ -7065,8 +7059,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:spawnNamed',
             varName: f(block, 'NAME'),
             mold: f(block, 'MOLD'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_for_each_active':
@@ -7087,7 +7081,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:cullOffscreen',
             mold: f(block, 'MOLD'),
-            margin: exprInput(block, 'MARGIN', { type: 'num', value: 120 }),
+            margin: exprInput(block, 'MARGIN', 120),
           },
         }
       case 'sz_gk_recycle':
@@ -7104,8 +7098,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:defineLook',
             name: f(block, 'NAME'),
             ctxName: f(block, 'CTX') || 'ctx',
-            baseW: exprInput(block, 'W', { type: 'num', value: 40 }),
-            baseH: exprInput(block, 'H', { type: 'num', value: 40 }),
+            baseW: exprInput(block, 'W', 40),
+            baseH: exprInput(block, 'H', 40),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -7116,10 +7110,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:drawLook',
             look: f(block, 'LOOK'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
-            w: exprInput(block, 'W', { type: 'num', value: 40 }),
-            h: exprInput(block, 'H', { type: 'num', value: 40 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
+            w: exprInput(block, 'W', 40),
+            h: exprInput(block, 'H', 40),
           },
         }
       case 'sz_gk_seek':
@@ -7152,8 +7146,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:hurt',
             charVar: f(block, 'WHO'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 10 }),
-            iframes: exprInput(block, 'IFRAMES', { type: 'num', value: 1 }),
+            amount: exprInput(block, 'AMOUNT', 10),
+            iframes: exprInput(block, 'IFRAMES', 1),
           },
         }
       case 'sz_gk_knockback':
@@ -7164,7 +7158,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'gk:knockback',
             charVar: f(block, 'WHO'),
             fromVar: f(block, 'FROM'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 400 }),
+            force: exprInput(block, 'FORCE', 400),
           },
         }
       case 'sz_gk_draw_health_bar':
@@ -7174,7 +7168,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:drawHealthBar',
             charVar: f(block, 'WHO'),
-            max: exprInput(block, 'MAX', { type: 'num', value: 100 }),
+            max: exprInput(block, 'MAX', 100),
           },
         }
       case 'sz_gk_set_mission':
@@ -7183,8 +7177,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:setMission',
-            seconds: exprInput(block, 'SEC', { type: 'num', value: 30 }),
-            killCount: exprInput(block, 'KILLS', { type: 'num', value: 10 }),
+            seconds: exprInput(block, 'SEC', 30),
+            killCount: exprInput(block, 'KILLS', 10),
           },
         }
       case 'sz_gk_mission_kill':
@@ -7196,8 +7190,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:drawTimer',
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 40 }),
+            x: exprInput(block, 'X', 20),
+            y: exprInput(block, 'Y', 40),
           },
         }
       case 'sz_gk_define_effect':
@@ -7207,12 +7201,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:defineEffect',
             name: f(block, 'NAME'),
-            count: exprInput(block, 'COUNT', { type: 'num', value: 16 }),
+            count: exprInput(block, 'COUNT', 16),
             color: f(block, 'COLOR') || '#ffd166',
-            size: exprInput(block, 'SIZE', { type: 'num', value: 4 }),
-            life: exprInput(block, 'LIFE', { type: 'num', value: 0.6 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 200 }),
-            gravity: exprInput(block, 'GRAVITY', { type: 'num', value: 300 }),
+            size: exprInput(block, 'SIZE', 4),
+            life: exprInput(block, 'LIFE', 0.6),
+            speed: exprInput(block, 'SPEED', 200),
+            gravity: exprInput(block, 'GRAVITY', 300),
           },
         }
       case 'sz_gk_burst':
@@ -7222,8 +7216,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'gk:burst',
             effect: f(block, 'EFFECT'),
-            x: exprInput(block, 'X', { type: 'num', value: 100 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 100 }),
+            x: exprInput(block, 'X', 100),
+            y: exprInput(block, 'Y', 100),
           },
         }
       case 'sz_gk_draw_effects':
@@ -7247,8 +7241,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'gk:playTone',
-            freq: exprInput(block, 'FREQ', { type: 'num', value: 440 }),
-            ms: exprInput(block, 'MS', { type: 'num', value: 200 }),
+            freq: exprInput(block, 'FREQ', 440),
+            ms: exprInput(block, 'MS', 200),
           },
         }
       default:
@@ -7279,9 +7273,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:setup',
-            w: exprInput(block, 'W', { type: 'num', value: 1280 }),
-            h: exprInput(block, 'H', { type: 'num', value: 720 }),
-            world: exprInput(block, 'SIZE', { type: 'num', value: 80 }),
+            w: exprInput(block, 'W', 1280),
+            h: exprInput(block, 'H', 720),
+            world: exprInput(block, 'SIZE', 80),
             sky: f(block, 'SKY') || '#0b1026',
             ground: f(block, 'GROUND') || '#14532d',
           },
@@ -7294,7 +7288,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:setEffects',
             shadows: f(block, 'SHADOWS') === 'TRUE',
             bloom: f(block, 'BLOOM') === 'TRUE',
-            strength: exprInput(block, 'STRENGTH', { type: 'num', value: 1.2 }),
+            strength: exprInput(block, 'STRENGTH', 1.2),
             vignette: f(block, 'VIGNETTE') === 'TRUE',
           },
         }
@@ -7304,7 +7298,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:scatterDecor',
-            count: exprInput(block, 'COUNT', { type: 'num', value: 16 }),
+            count: exprInput(block, 'COUNT', 16),
           },
         }
       case 'sz_g3k_start':
@@ -7317,8 +7311,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:defineMold',
             name: f(block, 'NAME'),
-            health: exprInput(block, 'HEALTH', { type: 'num', value: 30 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
+            health: exprInput(block, 'HEALTH', 30),
+            speed: exprInput(block, 'SPEED', 3),
             body: getStatementChildren(block, 'BODY', seen),
           },
         }
@@ -7333,12 +7327,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             color: f(block, 'COLOR') || '#22d3ee',
             texture: f(block, 'TEXTURE') || '',
             model: f(block, 'MODEL') || '',
-            w: exprInput(block, 'W', { type: 'num', value: 1 }),
-            h: exprInput(block, 'H', { type: 'num', value: 1 }),
-            d: exprInput(block, 'D', { type: 'num', value: 1 }),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0.5 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            w: exprInput(block, 'W', 1),
+            h: exprInput(block, 'H', 1),
+            d: exprInput(block, 'D', 1),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0.5),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_spawn':
@@ -7348,9 +7342,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:spawn',
             mold: f(block, 'MOLD'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_spawn_named':
@@ -7361,9 +7355,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:spawnNamed',
             varName: f(block, 'NAME'),
             mold: f(block, 'MOLD'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_spawn_from':
@@ -7379,9 +7373,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:spawnRing',
             mold: f(block, 'MOLD'),
-            count: exprInput(block, 'COUNT', { type: 'num', value: 8 }),
+            count: exprInput(block, 'COUNT', 8),
             fromVar: f(block, 'FROM') || 'ela',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+            speed: exprInput(block, 'SPEED', 6),
           },
         }
       case 'sz_g3k_start_spawner':
@@ -7391,7 +7385,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:startSpawner',
             mold: f(block, 'MOLD'),
-            seconds: exprInput(block, 'SEC', { type: 'num', value: 2 }),
+            seconds: exprInput(block, 'SEC', 2),
             where: f(block, 'WHERE') || 'edge',
           },
         }
@@ -7422,7 +7416,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:cullFar',
             mold: f(block, 'MOLD'),
-            dist: exprInput(block, 'DIST', { type: 'num', value: 60 }),
+            dist: exprInput(block, 'DIST', 60),
           },
         }
       case 'sz_g3k_on_update':
@@ -7442,7 +7436,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:moveWithKeys',
             charVar: f(block, 'CHAR'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 8 }),
+            speed: exprInput(block, 'SPEED', 8),
           },
         }
       case 'sz_g3k_set_pause_key':
@@ -7455,8 +7449,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:cameraFollow',
             charVar: f(block, 'CHAR'),
-            dist: exprInput(block, 'DIST', { type: 'num', value: 8 }),
-            height: exprInput(block, 'HEIGHT', { type: 'num', value: 4 }),
+            dist: exprInput(block, 'DIST', 8),
+            height: exprInput(block, 'HEIGHT', 4),
           },
         }
       case 'sz_g3k_camera_orbit':
@@ -7465,7 +7459,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraOrbit',
-            dist: exprInput(block, 'DIST', { type: 'num', value: 25 }),
+            dist: exprInput(block, 'DIST', 25),
           },
         }
       case 'sz_g3k_camera_top':
@@ -7474,7 +7468,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraTop',
-            height: exprInput(block, 'HEIGHT', { type: 'num', value: 40 }),
+            height: exprInput(block, 'HEIGHT', 40),
           },
         }
       case 'sz_g3k_camera_angle':
@@ -7483,8 +7477,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraAngle',
-            az: exprInput(block, 'AZ', { type: 'num', value: 40 }),
-            el: exprInput(block, 'EL', { type: 'num', value: 28 }),
+            az: exprInput(block, 'AZ', 40),
+            el: exprInput(block, 'EL', 28),
           },
         }
       case 'sz_g3k_camera_distance':
@@ -7493,7 +7487,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraDistance',
-            dist: exprInput(block, 'DIST', { type: 'num', value: 25 }),
+            dist: exprInput(block, 'DIST', 25),
           },
         }
       case 'sz_g3k_camera_lens':
@@ -7502,7 +7496,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraLens',
-            fov: exprInput(block, 'FOV', { type: 'num', value: 60 }),
+            fov: exprInput(block, 'FOV', 60),
           },
         }
       case 'sz_g3k_camera_look_at':
@@ -7514,9 +7508,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraLookAtPoint',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_camera_smooth':
@@ -7525,7 +7519,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:cameraSmooth',
-            lambda: exprInput(block, 'LAMBDA', { type: 'num', value: 3 }),
+            lambda: exprInput(block, 'LAMBDA', 3),
           },
         }
       case 'sz_g3k_place':
@@ -7535,9 +7529,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:place',
             charVar: f(block, 'CHAR'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_set_yaw':
@@ -7547,7 +7541,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:setYaw',
             charVar: f(block, 'CHAR'),
-            degrees: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            degrees: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_g3k_set_velocity':
@@ -7557,9 +7551,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:setVelocity',
             charVar: f(block, 'CHAR'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_set_drag':
@@ -7569,7 +7563,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:setDrag',
             charVar: f(block, 'CHAR'),
-            drag: exprInput(block, 'DRAG', { type: 'num', value: 3 }),
+            drag: exprInput(block, 'DRAG', 3),
           },
         }
       case 'sz_g3k_set_entity_value':
@@ -7580,7 +7574,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:setEntityValue',
             charVar: f(block, 'CHAR'),
             key: f(block, 'KEY'),
-            value: exprInput(block, 'VALUE', { type: 'num', value: 0 }),
+            value: exprInput(block, 'VALUE', 0),
           },
         }
       case 'sz_g3k_look_at':
@@ -7596,7 +7590,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:moveForward',
             charVar: f(block, 'WHO'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+            speed: exprInput(block, 'SPEED', 6),
           },
         }
       case 'sz_g3k_fall':
@@ -7606,7 +7600,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:fall',
             charVar: f(block, 'CHAR'),
-            g: exprInput(block, 'G', { type: 'num', value: 20 }),
+            g: exprInput(block, 'G', 20),
           },
         }
       case 'sz_g3k_jump':
@@ -7616,7 +7610,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:jump',
             charVar: f(block, 'CHAR'),
-            force: exprInput(block, 'FORCE', { type: 'num', value: 9 }),
+            force: exprInput(block, 'FORCE', 9),
           },
         }
       case 'sz_g3k_make_solid':
@@ -7629,8 +7623,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:platformerKeys',
             charVar: f(block, 'CHAR'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 8 }),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 9 }),
+            speed: exprInput(block, 'SPEED', 8),
+            jump: exprInput(block, 'JUMP', 9),
           },
         }
       case 'sz_g3k_set_collider':
@@ -7681,7 +7675,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:say',
             charVar: f(block, 'CHAR'),
             text: exprInput(block, 'TEXT', { type: 'str', value: 'Olá!' }),
-            seconds: exprInput(block, 'SECONDS', { type: 'num', value: 2 }),
+            seconds: exprInput(block, 'SECONDS', 2),
           },
         }
       case 'sz_g3k_hide_say':
@@ -7713,7 +7707,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:setSeed',
-            seed: exprInput(block, 'SEED', { type: 'num', value: 42 }),
+            seed: exprInput(block, 'SEED', 42),
           },
         }
       case 'sz_g3k_make_trigger':
@@ -7738,7 +7732,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:setBounce',
             mold: f(block, 'MOLD'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 0.5 }),
+            amount: exprInput(block, 'AMOUNT', 0.5),
           },
         }
       case 'sz_g3k_set_friction':
@@ -7748,7 +7742,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:setFriction',
             mold: f(block, 'MOLD'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 0.5 }),
+            amount: exprInput(block, 'AMOUNT', 0.5),
           },
         }
       case 'sz_g3k_add_light':
@@ -7758,10 +7752,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:addLight',
             color: f(block, 'COLOR') || '#fff1b8',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 6 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 1 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 6),
+            z: exprInput(block, 'Z', 0),
+            intensity: exprInput(block, 'INTENSITY', 1),
           },
         }
       case 'sz_g3k_set_ambient':
@@ -7770,7 +7764,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:setAmbient',
-            intensity: exprInput(block, 'INTENSITY', { type: 'num', value: 0.4 }),
+            intensity: exprInput(block, 'INTENSITY', 0.4),
           },
         }
       case 'sz_g3k_set_fog':
@@ -7780,8 +7774,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:setFog',
             color: f(block, 'COLOR') || '#9ca3af',
-            near: exprInput(block, 'NEAR', { type: 'num', value: 8 }),
-            far: exprInput(block, 'FAR', { type: 'num', value: 60 }),
+            near: exprInput(block, 'NEAR', 8),
+            far: exprInput(block, 'FAR', 60),
           },
         }
       case 'sz_g3k_set_sky':
@@ -7813,7 +7807,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:moveFps',
             charVar: f(block, 'CHAR'),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 6 }),
+            speed: exprInput(block, 'SPEED', 6),
           },
         }
       case 'sz_g3k_on_enter_entity_state':
@@ -7871,7 +7865,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:stateTimer',
             mold: f(block, 'MOLD'),
             state: f(block, 'STATE') || 'recarregar',
-            sec: exprInput(block, 'SEC', { type: 'num', value: 1.5 }),
+            sec: exprInput(block, 'SEC', 1.5),
             next: f(block, 'NEXT') || 'parado',
           },
         }
@@ -7888,8 +7882,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:seekPoint',
             charVar: f(block, 'WHO'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_aim_at':
@@ -7900,7 +7894,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:aimAt',
             charVar: f(block, 'WHO'),
             targetVar: f(block, 'TARGET'),
-            smooth: exprInput(block, 'SMOOTH', { type: 'num', value: 5 }),
+            smooth: exprInput(block, 'SMOOTH', 5),
           },
         }
       case 'sz_g3k_face_velocity':
@@ -7914,7 +7908,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             type: 'g3k:forEachNear',
             charVar: f(block, 'CHAR'),
             mold: f(block, 'MOLD'),
-            radius: exprInput(block, 'RADIUS', { type: 'num', value: 10 }),
+            radius: exprInput(block, 'RADIUS', 10),
             itemName: f(block, 'ITEM') || 'vizinho',
             body: getStatementChildren(block, 'BODY', seen),
           },
@@ -7937,7 +7931,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:hurt',
             charVar: f(block, 'WHO'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 10 }),
+            amount: exprInput(block, 'AMOUNT', 10),
           },
         }
       case 'sz_g3k_heal':
@@ -7947,7 +7941,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:heal',
             charVar: f(block, 'WHO'),
-            amount: exprInput(block, 'AMOUNT', { type: 'num', value: 20 }),
+            amount: exprInput(block, 'AMOUNT', 20),
           },
         }
       case 'sz_g3k_on_entity_death':
@@ -7979,14 +7973,14 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:defineEffect',
             name: f(block, 'NAME'),
-            count: exprInput(block, 'COUNT', { type: 'num', value: 24 }),
+            count: exprInput(block, 'COUNT', 24),
             colorFrom: f(block, 'C1') || '#fb923c',
             colorTo: f(block, 'C2') || '#451a03',
-            spread: exprInput(block, 'SPREAD', { type: 'num', value: 6 }),
-            sizeFrom: exprInput(block, 'S1', { type: 'num', value: 0.5 }),
-            sizeTo: exprInput(block, 'S2', { type: 'num', value: 0 }),
-            life: exprInput(block, 'LIFE', { type: 'num', value: 0.8 }),
-            gravity: exprInput(block, 'GRAVITY', { type: 'num', value: -9 }),
+            spread: exprInput(block, 'SPREAD', 6),
+            sizeFrom: exprInput(block, 'S1', 0.5),
+            sizeTo: exprInput(block, 'S2', 0),
+            life: exprInput(block, 'LIFE', 0.8),
+            gravity: exprInput(block, 'GRAVITY', -9),
           },
         }
       case 'sz_g3k_burst_at':
@@ -7996,9 +7990,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:burstAt',
             effect: f(block, 'EFFECT'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 1 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 1),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_burst_on':
@@ -8016,12 +8010,12 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
             name: f(block, 'NAME'),
             colorFrom: f(block, 'C1') || '#fde047',
             colorTo: f(block, 'C2') || '#7f1d1d',
-            sizeFrom: exprInput(block, 'S1', { type: 'num', value: 0.5 }),
-            sizeTo: exprInput(block, 'S2', { type: 'num', value: 0 }),
-            rate: exprInput(block, 'RATE', { type: 'num', value: 30 }),
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 3 }),
-            cone: exprInput(block, 'CONE', { type: 'num', value: 20 }),
-            gravity: exprInput(block, 'GRAVITY', { type: 'num', value: 2 }),
+            sizeFrom: exprInput(block, 'S1', 0.5),
+            sizeTo: exprInput(block, 'S2', 0),
+            rate: exprInput(block, 'RATE', 30),
+            speed: exprInput(block, 'SPEED', 3),
+            cone: exprInput(block, 'CONE', 20),
+            gravity: exprInput(block, 'GRAVITY', 2),
             glow: f(block, 'GLOW') === 'TRUE',
             curve: f(block, 'CURVE') || 'suave',
           },
@@ -8033,9 +8027,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:startEmitter',
             effect: f(block, 'EFFECT'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 1 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 1),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_g3k_emitter_on':
@@ -8054,11 +8048,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'g3k:addAttractor',
             effect: f(block, 'EFFECT'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 3 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            intensity: exprInput(block, 'INT', { type: 'num', value: 20 }),
-            radius: exprInput(block, 'RAD', { type: 'num', value: 5 }),
+            x: exprInput(block, 'X', 0),
+            y: exprInput(block, 'Y', 3),
+            z: exprInput(block, 'Z', 0),
+            intensity: exprInput(block, 'INT', 20),
+            radius: exprInput(block, 'RAD', 5),
           },
         }
       case 'sz_g3k_create_screen':
@@ -8136,8 +8130,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'g3k:playTone',
-            freq: exprInput(block, 'FREQ', { type: 'num', value: 440 }),
-            ms: exprInput(block, 'MS', { type: 'num', value: 200 }),
+            freq: exprInput(block, 'FREQ', 440),
+            ms: exprInput(block, 'MS', 200),
           },
         }
       default:
@@ -8164,7 +8158,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:setup',
             style: f(block, 'STYLE') || 'floresta',
-            world: exprInput(block, 'WORLD', { type: 'num', value: 160 }),
+            world: exprInput(block, 'WORLD', 160),
           },
         }
       case 'sz_w3d_terrain':
@@ -8173,8 +8167,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:terrain',
-            h: exprInput(block, 'H', { type: 'num', value: 4 }),
-            s: exprInput(block, 'S', { type: 'num', value: 5 }),
+            h: exprInput(block, 'H', 4),
+            s: exprInput(block, 'S', 5),
           },
         }
       case 'sz_w3d_flatten':
@@ -8183,9 +8177,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:flatten',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            r: exprInput(block, 'R', { type: 'num', value: 15 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            r: exprInput(block, 'R', 15),
           },
         }
       case 'sz_w3d_path':
@@ -8194,11 +8188,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:path',
-            x1: exprInput(block, 'X1', { type: 'num', value: 0 }),
-            z1: exprInput(block, 'Z1', { type: 'num', value: 0 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 0 }),
-            z2: exprInput(block, 'Z2', { type: 'num', value: 30 }),
-            w: exprInput(block, 'W', { type: 'num', value: 6 }),
+            x1: exprInput(block, 'X1', 0),
+            z1: exprInput(block, 'Z1', 0),
+            x2: exprInput(block, 'X2', 0),
+            z2: exprInput(block, 'Z2', 30),
+            w: exprInput(block, 'W', 6),
           },
         }
       case 'sz_w3d_water':
@@ -8207,7 +8201,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:water',
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+            y: exprInput(block, 'Y', 0),
             color: f(block, 'COLOR') || '#2b6cb0',
           },
         }
@@ -8233,9 +8227,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:carStats',
-            speed: exprInput(block, 'SPEED', { type: 'num', value: 24 }),
-            turn: exprInput(block, 'TURN', { type: 'num', value: 110 }),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 7 }),
+            speed: exprInput(block, 'SPEED', 24),
+            turn: exprInput(block, 'TURN', 110),
+            jump: exprInput(block, 'JUMP', 7),
           },
         }
       case 'sz_w3d_car_place':
@@ -8244,9 +8238,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:carPlace',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_w3d_car_boost':
@@ -8255,7 +8249,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:carBoost',
-            force: exprInput(block, 'FORCE', { type: 'num', value: 1 }),
+            force: exprInput(block, 'FORCE', 1),
           },
         }
       case 'sz_w3d_engine_sound':
@@ -8286,7 +8280,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:say',
             text: exprInput(block, 'TEXT', { type: 'str', value: 'Oi!' }),
-            secs: exprInput(block, 'SECS', { type: 'num', value: 2 }),
+            secs: exprInput(block, 'SECS', 2),
           },
         }
       case 'sz_w3d_point':
@@ -8296,8 +8290,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:point',
             name: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 10 }),
+            x: exprInput(block, 'X', 10),
+            z: exprInput(block, 'Z', 10),
           },
         }
       case 'sz_w3d_on_point':
@@ -8317,9 +8311,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:zone',
             name: f(block, 'NAME'),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 30 }),
-            r: exprInput(block, 'R', { type: 'num', value: 8 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 30),
+            r: exprInput(block, 'R', 8),
           },
         }
       case 'sz_w3d_on_zone':
@@ -8338,8 +8332,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:totemText',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 8 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 8),
             title: f(block, 'TITLE'),
             body: f(block, 'BODY'),
           },
@@ -8350,10 +8344,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:totemImage',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 8 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 8),
             image: f(block, 'IMAGE'),
-            w: exprInput(block, 'W', { type: 'num', value: 3 }),
+            w: exprInput(block, 'W', 3),
           },
         }
       case 'sz_w3d_gallery_create':
@@ -8362,8 +8356,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:galleryCreate',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: -30 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', -30),
             title: f(block, 'TITLE'),
           },
         }
@@ -8383,10 +8377,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:raceCreate',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
-            laps: exprInput(block, 'LAPS', { type: 'num', value: 1 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            deg: exprInput(block, 'DEG', 0),
+            laps: exprInput(block, 'LAPS', 1),
           },
         }
       case 'sz_w3d_race_checkpoint':
@@ -8395,9 +8389,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:raceCheckpoint',
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 20 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 20),
+            z: exprInput(block, 'Z', 20),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_w3d_race_on_start':
@@ -8424,9 +8418,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:bowlingCreate',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 25 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 25),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_w3d_bowling_reset':
@@ -8444,10 +8438,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:stack',
-            n: exprInput(block, 'N', { type: 'num', value: 5 }),
+            n: exprInput(block, 'N', 5),
             thing: f(block, 'THING') || 'caixas',
-            x: exprInput(block, 'X', { type: 'num', value: 15 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 15),
+            z: exprInput(block, 'Z', 0),
           },
         }
       case 'sz_w3d_camera_mode':
@@ -8465,7 +8459,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:scatter',
-            n: exprInput(block, 'N', { type: 'num', value: 300 }),
+            n: exprInput(block, 'N', 300),
             thing: f(block, 'THING') || 'arvores',
           },
         }
@@ -8475,9 +8469,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:scatterModel',
-            n: exprInput(block, 'N', { type: 'num', value: 30 }),
+            n: exprInput(block, 'N', 30),
             model: f(block, 'MODEL'),
-            s: exprInput(block, 'S', { type: 'num', value: 1 }),
+            s: exprInput(block, 'S', 1),
           },
         }
       case 'sz_w3d_place_thing':
@@ -8487,9 +8481,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:placeThing',
             thing: f(block, 'THING') || 'arvores',
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 10 }),
-            s: exprInput(block, 'S', { type: 'num', value: 1 }),
+            x: exprInput(block, 'X', 10),
+            z: exprInput(block, 'Z', 10),
+            s: exprInput(block, 'S', 1),
           },
         }
       case 'sz_w3d_place_model':
@@ -8499,10 +8493,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:placeModel',
             model: f(block, 'MODEL'),
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 10 }),
-            s: exprInput(block, 'S', { type: 'num', value: 3 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 10),
+            z: exprInput(block, 'Z', 10),
+            s: exprInput(block, 'S', 3),
+            deg: exprInput(block, 'DEG', 0),
             ...(f(block, 'CLIP') ? { clip: f(block, 'CLIP') } : {}),
           },
         }
@@ -8512,9 +8506,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:clearArea',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            r: exprInput(block, 'R', { type: 'num', value: 15 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            r: exprInput(block, 'R', 15),
           },
         }
       case 'sz_w3d_on_crash':
@@ -8557,8 +8551,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:whisperCorner',
-            x: exprInput(block, 'X', { type: 'num', value: -10 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 10 }),
+            x: exprInput(block, 'X', -10),
+            z: exprInput(block, 'Z', 10),
           },
         }
       case 'sz_w3d_flame_note':
@@ -8566,25 +8560,25 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:flameNote',
-            x: exprInput(block, 'X', { type: 'num', value: 5 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 12 }),
+            x: exprInput(block, 'X', 5),
+            z: exprInput(block, 'Z', 12),
             text: f(block, 'TEXT') || '...',
           },
         }
       case 'sz_w3d_coins_scatter':
         return {
           kind: 'js',
-          value: { type: 'w3d:coinsScatter', n: exprInput(block, 'N', { type: 'num', value: 20 }) },
+          value: { type: 'w3d:coinsScatter', n: exprInput(block, 'N', 20) },
         }
       case 'sz_w3d_coins_ring':
         return {
           kind: 'js',
           value: {
             type: 'w3d:coinsRing',
-            n: exprInput(block, 'N', { type: 'num', value: 8 }),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 20 }),
-            r: exprInput(block, 'R', { type: 'num', value: 6 }),
+            n: exprInput(block, 'N', 8),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 20),
+            r: exprInput(block, 'R', 6),
           },
         }
       case 'sz_w3d_coins_line':
@@ -8592,11 +8586,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:coinsLine',
-            n: exprInput(block, 'N', { type: 'num', value: 10 }),
-            x1: exprInput(block, 'X1', { type: 'num', value: 0 }),
-            z1: exprInput(block, 'Z1', { type: 'num', value: 10 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 0 }),
-            z2: exprInput(block, 'Z2', { type: 'num', value: 40 }),
+            n: exprInput(block, 'N', 10),
+            x1: exprInput(block, 'X1', 0),
+            z1: exprInput(block, 'Z1', 10),
+            x2: exprInput(block, 'X2', 0),
+            z2: exprInput(block, 'Z2', 40),
           },
         }
       case 'sz_w3d_on_collect':
@@ -8630,8 +8624,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:marker',
             icon: f(block, 'ICON') || 'estrela',
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 20),
+            z: exprInput(block, 'Z', 20),
           },
         }
       case 'sz_w3d_guide_arrow':
@@ -8639,8 +8633,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:guideArrow',
-            x: exprInput(block, 'X', { type: 'num', value: 20 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 20),
+            z: exprInput(block, 'Z', 20),
             on: f(block, 'ON') !== 'desligada',
           },
         }
@@ -8650,8 +8644,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:npc',
             name: f(block, 'NAME') || 'amigo',
-            x: exprInput(block, 'X', { type: 'num', value: 8 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 8 }),
+            x: exprInput(block, 'X', 8),
+            z: exprInput(block, 'Z', 8),
             color: f(block, 'COLOR') || '#f97316',
             hat: f(block, 'HAT') || 'nenhum',
           },
@@ -8662,7 +8656,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:npcWander',
             name: f(block, 'NAME') || 'amigo',
-            r: exprInput(block, 'R', { type: 'num', value: 10 }),
+            r: exprInput(block, 'R', 10),
           },
         }
       case 'sz_w3d_npc_talk':
@@ -8697,8 +8691,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:islands',
-            n: exprInput(block, 'N', { type: 'num', value: 4 }),
-            y: exprInput(block, 'Y', { type: 'num', value: 0 }),
+            n: exprInput(block, 'N', 4),
+            y: exprInput(block, 'Y', 0),
           },
         }
       case 'sz_w3d_boat':
@@ -8708,11 +8702,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:bridge',
-            x1: exprInput(block, 'X1', { type: 'num', value: 0 }),
-            z1: exprInput(block, 'Z1', { type: 'num', value: 20 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 0 }),
-            z2: exprInput(block, 'Z2', { type: 'num', value: 50 }),
-            w: exprInput(block, 'W', { type: 'num', value: 4 }),
+            x1: exprInput(block, 'X1', 0),
+            z1: exprInput(block, 'Z1', 20),
+            x2: exprInput(block, 'X2', 0),
+            z2: exprInput(block, 'Z2', 50),
+            w: exprInput(block, 'W', 4),
           },
         }
       case 'sz_w3d_lighthouse':
@@ -8720,8 +8714,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:lighthouse',
-            x: exprInput(block, 'X', { type: 'num', value: 50 }),
-            z: exprInput(block, 'Z', { type: 'num', value: -40 }),
+            x: exprInput(block, 'X', 50),
+            z: exprInput(block, 'Z', -40),
           },
         }
       case 'sz_w3d_ambience':
@@ -8743,9 +8737,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:personStats',
-            walk: exprInput(block, 'WALK', { type: 'num', value: 4 }),
-            run: exprInput(block, 'RUN', { type: 'num', value: 8 }),
-            jump: exprInput(block, 'JUMP', { type: 'num', value: 7 }),
+            walk: exprInput(block, 'WALK', 4),
+            run: exprInput(block, 'RUN', 8),
+            jump: exprInput(block, 'JUMP', 7),
           },
         }
       case 'sz_w3d_person_place':
@@ -8753,9 +8747,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:personPlace',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_w3d_person_accessory':
@@ -8782,10 +8776,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:waterfall',
-            x: exprInput(block, 'X', { type: 'num', value: 40 }),
-            z: exprInput(block, 'Z', { type: 'num', value: -30 }),
-            h: exprInput(block, 'H', { type: 'num', value: 8 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 40),
+            z: exprInput(block, 'Z', -30),
+            h: exprInput(block, 'H', 8),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_w3d_city':
@@ -8793,8 +8787,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:city',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
             size: f(block, 'SIZE') || 'media',
             mode: f(block, 'MODE') || 'dia',
           },
@@ -8805,9 +8799,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:district',
             kind: f(block, 'KIND') || 'residencial',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 48 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            size: exprInput(block, 'SIZE', 48),
           },
         }
       case 'sz_w3d_road_grid':
@@ -8816,10 +8810,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:roadGrid',
             layout: f(block, 'LAYOUT') || 'grade',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 0 }),
-            size: exprInput(block, 'SIZE', { type: 'num', value: 80 }),
-            width: exprInput(block, 'WIDTH', { type: 'num', value: 6 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 0),
+            size: exprInput(block, 'SIZE', 80),
+            width: exprInput(block, 'WIDTH', 6),
           },
         }
       case 'sz_w3d_house_row':
@@ -8827,11 +8821,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:houseRow',
-            n: exprInput(block, 'N', { type: 'num', value: 8 }),
-            x1: exprInput(block, 'X1', { type: 'num', value: -30 }),
-            z1: exprInput(block, 'Z1', { type: 'num', value: 15 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 30 }),
-            z2: exprInput(block, 'Z2', { type: 'num', value: 15 }),
+            n: exprInput(block, 'N', 8),
+            x1: exprInput(block, 'X1', -30),
+            z1: exprInput(block, 'Z1', 15),
+            x2: exprInput(block, 'X2', 30),
+            z2: exprInput(block, 'Z2', 15),
             style: f(block, 'STYLE') || 'coloridas',
           },
         }
@@ -8846,7 +8840,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:inventoryGive',
             item: f(block, 'ITEM') || 'item',
-            n: exprInput(block, 'N', { type: 'num', value: 1 }),
+            n: exprInput(block, 'N', 1),
           },
         }
       case 'sz_w3d_inventory_remove':
@@ -8855,7 +8849,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:inventoryRemove',
             item: f(block, 'ITEM') || 'item',
-            n: exprInput(block, 'N', { type: 'num', value: 1 }),
+            n: exprInput(block, 'N', 1),
           },
         }
       case 'sz_w3d_traffic':
@@ -8863,7 +8857,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:traffic',
-            n: exprInput(block, 'N', { type: 'num', value: 6 }),
+            n: exprInput(block, 'N', 6),
             sem: f(block, 'SEM') || 'semaforos',
           },
         }
@@ -8872,9 +8866,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:door',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 8 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 8),
+            deg: exprInput(block, 'DEG', 0),
             title: f(block, 'TITLE') || '',
             body: f(block, 'TEXT') || '',
             image: f(block, 'IMAGE') || '',
@@ -8898,10 +8892,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:crops',
-            n: exprInput(block, 'N', { type: 'num', value: 4 }),
+            n: exprInput(block, 'N', 4),
             kind: f(block, 'KIND') || 'milho',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 20 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 20),
           },
         }
       case 'sz_w3d_barn':
@@ -8909,9 +8903,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:barn',
-            x: exprInput(block, 'X', { type: 'num', value: -15 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 15 }),
-            deg: exprInput(block, 'DEG', { type: 'num', value: 0 }),
+            x: exprInput(block, 'X', -15),
+            z: exprInput(block, 'Z', 15),
+            deg: exprInput(block, 'DEG', 0),
           },
         }
       case 'sz_w3d_windmill':
@@ -8919,8 +8913,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:windmill',
-            x: exprInput(block, 'X', { type: 'num', value: 15 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 25 }),
+            x: exprInput(block, 'X', 15),
+            z: exprInput(block, 'Z', 25),
           },
         }
       case 'sz_w3d_fence':
@@ -8928,10 +8922,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:fence',
-            x1: exprInput(block, 'X1', { type: 'num', value: -8 }),
-            z1: exprInput(block, 'Z1', { type: 'num', value: 10 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 8 }),
-            z2: exprInput(block, 'Z2', { type: 'num', value: 10 }),
+            x1: exprInput(block, 'X1', -8),
+            z1: exprInput(block, 'Z1', 10),
+            x2: exprInput(block, 'X2', 8),
+            z2: exprInput(block, 'Z2', 10),
           },
         }
       case 'sz_w3d_animals':
@@ -8939,11 +8933,11 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:animals',
-            n: exprInput(block, 'N', { type: 'num', value: 4 }),
+            n: exprInput(block, 'N', 4),
             kind: f(block, 'KIND') || 'galinhas',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 15 }),
-            r: exprInput(block, 'R', { type: 'num', value: 8 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 15),
+            r: exprInput(block, 'R', 8),
           },
         }
       case 'sz_w3d_crater':
@@ -8951,9 +8945,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:crater',
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 10 }),
-            r: exprInput(block, 'R', { type: 'num', value: 6 }),
+            x: exprInput(block, 'X', 10),
+            z: exprInput(block, 'Z', 10),
+            r: exprInput(block, 'R', 6),
           },
         }
       case 'sz_w3d_flag':
@@ -8961,8 +8955,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:flag',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: -10 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', -10),
             color: f(block, 'COLOR') || '#ef4444',
           },
         }
@@ -8971,8 +8965,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:rocket',
-            x: exprInput(block, 'X', { type: 'num', value: 8 }),
-            z: exprInput(block, 'Z', { type: 'num', value: -10 }),
+            x: exprInput(block, 'X', 8),
+            z: exprInput(block, 'Z', -10),
           },
         }
       case 'sz_w3d_string_lights':
@@ -8980,10 +8974,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:stringLights',
-            x1: exprInput(block, 'X1', { type: 'num', value: -8 }),
-            z1: exprInput(block, 'Z1', { type: 'num', value: 0 }),
-            x2: exprInput(block, 'X2', { type: 'num', value: 8 }),
-            z2: exprInput(block, 'Z2', { type: 'num', value: 0 }),
+            x1: exprInput(block, 'X1', -8),
+            z1: exprInput(block, 'Z1', 0),
+            x2: exprInput(block, 'X2', 8),
+            z2: exprInput(block, 'Z2', 0),
           },
         }
       case 'sz_w3d_lamp':
@@ -8991,8 +8985,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:lamp',
-            x: exprInput(block, 'X', { type: 'num', value: 6 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 6 }),
+            x: exprInput(block, 'X', 6),
+            z: exprInput(block, 'Z', 6),
           },
         }
       case 'sz_w3d_fireflies':
@@ -9005,8 +8999,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:campfire',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 8 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 8),
           },
         }
       case 'sz_w3d_push_place':
@@ -9015,8 +9009,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:pushPlace',
             thing: f(block, 'THING') || 'tijolo',
-            x: exprInput(block, 'X', { type: 'num', value: 10 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 10 }),
+            x: exprInput(block, 'X', 10),
+            z: exprInput(block, 'Z', 10),
           },
         }
       case 'sz_w3d_push_scatter':
@@ -9024,10 +9018,10 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:pushScatter',
-            n: exprInput(block, 'N', { type: 'num', value: 12 }),
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 20 }),
-            r: exprInput(block, 'R', { type: 'num', value: 10 }),
+            n: exprInput(block, 'N', 12),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 20),
+            r: exprInput(block, 'R', 10),
           },
         }
       case 'sz_w3d_letters':
@@ -9036,9 +9030,9 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:letters',
             word: f(block, 'WORD') || 'OI',
-            x: exprInput(block, 'X', { type: 'num', value: 0 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 12 }),
-            s: exprInput(block, 'S', { type: 'num', value: 1 }),
+            x: exprInput(block, 'X', 0),
+            z: exprInput(block, 'Z', 12),
+            s: exprInput(block, 'S', 1),
           },
         }
       case 'sz_w3d_explosive':
@@ -9046,8 +9040,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:explosive',
-            x: exprInput(block, 'X', { type: 'num', value: 15 }),
-            z: exprInput(block, 'Z', { type: 'num', value: 15 }),
+            x: exprInput(block, 'X', 15),
+            z: exprInput(block, 'Z', 15),
           },
         }
       case 'sz_w3d_on_explosion':
@@ -9064,7 +9058,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:tornado',
-            secs: exprInput(block, 'SECS', { type: 'num', value: 15 }),
+            secs: exprInput(block, 'SECS', 15),
           },
         }
       case 'sz_w3d_season':
@@ -9086,7 +9080,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           value: {
             type: 'w3d:effects',
             on: (f(block, 'ON') || 'ligados') !== 'desligados',
-            strength: exprInput(block, 'STRENGTH', { type: 'num', value: 1 }),
+            strength: exprInput(block, 'STRENGTH', 1),
           },
         }
       case 'sz_w3d_daynight':
@@ -9095,7 +9089,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
           kind: 'js',
           value: {
             type: 'w3d:dayNight',
-            minutes: exprInput(block, 'MIN', { type: 'num', value: 4 }),
+            minutes: exprInput(block, 'MIN', 4),
           },
         }
       case 'sz_w3d_set_time':
@@ -9108,7 +9102,7 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
         seen.add('world-3d')
         return {
           kind: 'js',
-          value: { type: 'w3d:wind', force: exprInput(block, 'F', { type: 'num', value: 1 }) },
+          value: { type: 'w3d:wind', force: exprInput(block, 'F', 1) },
         }
       case 'sz_w3d_on_daynight':
         seen.add('world-3d')

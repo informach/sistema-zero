@@ -257,6 +257,40 @@ await runKidsComponentBrowser(
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
             }
+            if (
+              nome === 'Aprender' &&
+              ['construtor', 'inventor', 'arquiteto', 'visionario'].includes(faixa)
+            ) {
+              const desafio = page.locator('section[aria-labelledby^="aprender-desafio-"]').first()
+              const escala = await desafio.evaluate((cartao) => {
+                const estilo = (seletor) => getComputedStyle(cartao.querySelector(seletor))
+                const imagem = cartao.querySelector('.kz-figura').getBoundingClientRect()
+                return {
+                  titulo: Number.parseFloat(estilo('h2').fontSize),
+                  secao: Number.parseFloat(
+                    getComputedStyle(
+                      document.querySelector(
+                        'h2.kz-secao:not([id^="aprender-desafio-"]):not(.kz-destaque__titulo)',
+                      ),
+                    ).fontSize,
+                  ),
+                  conta: estilo('.kz-progresso__conta').fontWeight,
+                  quadrado: imagem.width === imagem.height,
+                  cortado: cartao.scrollWidth > cartao.clientWidth,
+                }
+              })
+              assert.ok(Math.abs(escala.titulo - escala.secao * 0.92) < 0.02)
+              assert.equal(escala.conta, '900')
+              assert.ok(escala.quadrado && !escala.cortado)
+            }
+            if (nome === 'Curso' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
+              const premios = page.locator('[aria-labelledby="curso-premios"]')
+              const [vertical, horizontal] = await premios.evaluate((el) => {
+                const css = getComputedStyle(el)
+                return [Number.parseFloat(css.paddingTop), Number.parseFloat(css.paddingLeft)]
+              })
+              assert.ok(vertical > 0 && Math.abs(vertical - horizontal * 0.75) < 0.01)
+            }
             if (nome === 'Aprender' || nome === 'Curso') {
               const capa = page.locator(
                 '.kz-destaque:is([data-lugar="aprender"], [data-lugar="curso"])',
@@ -323,6 +357,14 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Inicio' && faixa === 'explorador' && largura === 1440) {
+              const capa = page.locator('.kz-destaque[data-lugar="inicio"]')
+              const selo = await capa.locator('.kz-destaque__placas .kz-selo').first().boundingBox()
+              const bola = await capa.locator('.kz-partes__bola').first().boundingBox()
+              assert.equal(Math.round(selo.height), 33)
+              assert.equal(bola.width, 44)
+              assert.equal(bola.height, 44)
+            }
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 390) {
               const ver = page.getByRole('link', { name: /^Ver o curso / }).first()
               const caixa = await ver.boundingBox()
@@ -347,6 +389,25 @@ await runKidsComponentBrowser(
               if (faixa === 'faisca' || faixa === 'explorador') {
                 const ouvir = page.locator('.kz-trilha-alto__nome .kz-ouvir__palavra')
                 assert.ok((await ouvir.boundingBox()).width > 1)
+              }
+            }
+            if (
+              ['Inicio', 'Aprender', 'Curso'].includes(nome) &&
+              ['explorador', 'construtor', 'inventor'].includes(faixa) &&
+              largura >= 640 &&
+              largura < 1024
+            ) {
+              const figura = page.locator('.kz-destaque[data-lugar] .kz-destaque__figura')
+              if (nome !== 'Curso' || (await figura.count())) {
+                const escala = await figura.first().evaluate((el) => {
+                  const regua = document.createElement('span')
+                  regua.style.cssText = 'position:absolute;width:var(--fx-zappy)'
+                  el.append(regua)
+                  const tamanho = regua.getBoundingClientRect().width
+                  regua.remove()
+                  return el.getBoundingClientRect().width / tamanho
+                })
+                assert.ok(Math.abs(escala - (nome === 'Inicio' ? 0.9 : 0.62)) < 0.001)
               }
             }
             if (nome === 'Aprender' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
@@ -387,6 +448,17 @@ await runKidsComponentBrowser(
               assert.equal(Math.round((await caminho.boundingBox()).width), 160)
             }
             if (nome === 'Aprender' && ['arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+              const progresso = page.locator('.kz-destaque .kz-progresso')
+              const conta = await progresso.evaluate((barra) => {
+                const texto = barra.querySelector('.kz-progresso__conta')
+                return {
+                  largura: barra.getBoundingClientRect().width,
+                  fonte: getComputedStyle(texto).fontSize,
+                  corpo: getComputedStyle(barra).fontSize,
+                }
+              })
+              assert.ok(conta.largura <= 420)
+              assert.equal(conta.fonte, conta.corpo)
               const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
               await ajuda.waitFor()
               const caixa = await ajuda.boundingBox()

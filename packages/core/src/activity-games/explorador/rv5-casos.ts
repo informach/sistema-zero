@@ -1,3 +1,4 @@
+import { PLANO_BARRAS_DIFERENTES } from './plano-barras'
 import type { CasosDoRealizador } from './realizador-casos'
 
 /**
@@ -71,7 +72,7 @@ export const CASOS_RV5: CasosDoRealizador = {
       hints: [
         'Tire o pedaço, reparta o que sobra entre as duas barras e devolva o pedaço ao maior.',
       ],
-      config: { soma: 38, diferenca: 12 },
+      config: { soma: 38, diferenca: 12, plano: PLANO_BARRAS_DIFERENTES },
       solution: {
         maior: 25,
         registro: [
