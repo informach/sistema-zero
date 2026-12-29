@@ -309,17 +309,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "debinha-arquiteto"
-          ],
+          "ids": ["debinha-arquiteto"],
           "dx": -718.0,
           "dy": -127.0,
           "escala": 1.0
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -345,10 +341,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-arquiteto"
-          ],
+          "ids": ["helena", "debinha-arquiteto"],
           "ocultar": true,
           "firme": true
         }
@@ -374,10 +367,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-arquiteto"
-          ],
+          "ids": ["helena", "debinha-arquiteto"],
           "ocultar": true,
           "firme": true
         }

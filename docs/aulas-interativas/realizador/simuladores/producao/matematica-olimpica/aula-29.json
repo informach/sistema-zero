@@ -12,10 +12,7 @@
         "aula": 29,
         "titulo": "A pirâmide cabe três vezes",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -196,11 +193,7 @@
         "aula": 29,
         "titulo": "Montar e dividir ou pensar na base",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -372,23 +365,14 @@
         "aula": 29,
         "titulo": "Conferir a solução: a altura do sabonete",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "forma-de-sabonete",
-          "regua",
-          "solucao-em-linhas",
-          "corte-da-piramide"
-        ],
+        "objetos": ["forma-de-sabonete", "regua", "solucao-em-linhas", "corte-da-piramide"],
         "planos": [
           {
             "ancora": "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.",

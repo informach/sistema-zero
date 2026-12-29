@@ -12,12 +12,7 @@
         "aula": 12,
         "titulo": "Revisão em dupla",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "documento-compartilhado",
@@ -265,10 +260,7 @@
         "aula": 12,
         "titulo": "Uma resposta que protege",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "sala-de-aula",
         "objetos": [
           "grupo-da-sala",

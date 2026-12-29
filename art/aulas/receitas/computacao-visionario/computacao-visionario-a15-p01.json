@@ -219,11 +219,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-visionario",
-            "debinha-visionario"
-          ],
+          "ids": ["helena", "dede-visionario", "debinha-visionario"],
           "ocultar": true,
           "firme": true
         }
@@ -249,11 +245,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-visionario",
-            "debinha-visionario"
-          ],
+          "ids": ["helena", "dede-visionario", "debinha-visionario"],
           "ocultar": true,
           "firme": true
         }

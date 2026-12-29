@@ -12,24 +12,14 @@
         "aula": 22,
         "titulo": "O saldo que nunca zera",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "quarto-da-debinha-visionario",
-        "objetos": [
-          "app-de-bicicletas",
-          "historico",
-          "notacao",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["app-de-bicicletas", "historico", "notacao", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "No app de bicicletas da cidade, a Debinha tem quinze créditos.",
@@ -202,11 +192,7 @@
         "aula": 22,
         "titulo": "Tentar ou olhar o total",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -367,22 +353,14 @@
         "aula": 22,
         "titulo": "Prova ou contraexemplo: a arte que muda de formato",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "quarto-do-dede-visionario",
-        "objetos": [
-          "arte-do-pinta",
-          "prova-em-linhas",
-          "notacao"
-        ],
+        "objetos": ["arte-do-pinta", "prova-em-linhas", "notacao"],
         "planos": [
           {
             "ancora": "O Dedé redimensiona uma arte no Pinta: cada passo dobra a largura e corta a altura pela metade, em pixels inteiros.",

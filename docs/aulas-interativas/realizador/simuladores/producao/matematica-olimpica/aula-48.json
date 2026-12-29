@@ -12,10 +12,7 @@
         "aula": 48,
         "titulo": "A matrícula e as duas mensalidades",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -192,11 +189,7 @@
         "aula": 48,
         "titulo": "Dois preços em duas pistas",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",

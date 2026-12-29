@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a09-p01",
         "aula": 9,
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "simulador-renda-fixa",
         "objetos": [
           "cadeado",
@@ -121,11 +118,7 @@
         "clipe": "olitef-realizador-fundamentos-a09-p02",
         "aula": 9,
         "duracaoEstimadaS": 135,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "cenario": "anuncio-cdi",
         "objetos": [
           "anuncio-celular",

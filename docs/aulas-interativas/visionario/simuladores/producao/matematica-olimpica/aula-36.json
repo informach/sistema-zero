@@ -12,11 +12,7 @@
         "aula": 36,
         "titulo": "Número vezes unidade",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -199,11 +195,7 @@
         "aula": 36,
         "titulo": "Tirar ou completar até o limite",
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

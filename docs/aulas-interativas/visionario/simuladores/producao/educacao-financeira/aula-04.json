@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a04-p01",
         "aula": 4,
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "cozinha-dede",
         "objetos": [
           "contracheque",
@@ -139,11 +136,7 @@
         "clipe": "olitef-visionario-fundamentos-a04-p02",
         "aula": 4,
         "duracaoEstimadaS": 124,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "zappy"],
         "cenario": "loja-notebook",
         "objetos": [
           "etiqueta-notebook",

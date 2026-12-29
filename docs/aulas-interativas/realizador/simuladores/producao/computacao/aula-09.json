@@ -12,16 +12,9 @@
         "aula": 9,
         "titulo": "Quem pode confirmar?",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "cozinha-da-debora",
-        "objetos": [
-          "mensagem-do-beneficio",
-          "fontes-oficiais",
-          "anuncio-da-oficina"
-        ],
+        "objetos": ["mensagem-do-beneficio", "fontes-oficiais", "anuncio-da-oficina"],
         "planos": [
           {
             "ancora": "No grupo da família chega uma mensagem em letras grandes:",
@@ -200,11 +193,7 @@
         "aula": 9,
         "titulo": "Um texto bonito e errado",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "cenario": "cozinha-da-debora",
         "objetos": [
           "resumo-e-conta",

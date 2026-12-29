@@ -12,10 +12,7 @@
         "aula": 17,
         "titulo": "A borda que só dobra",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -197,11 +194,7 @@
         "aula": 17,
         "titulo": "Somar pedaços ou tirar o que falta",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -385,22 +378,14 @@
         "aula": 17,
         "titulo": "Conferir a solução: o recorte no meio",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "tampo-de-bancada",
-          "solucao-em-linhas",
-          "perfil-de-aluminio"
-        ],
+        "objetos": ["tampo-de-bancada", "solucao-em-linhas", "perfil-de-aluminio"],
         "planos": [
           {
             "ancora": "Um cliente leva um tampo de bancada de dois metros por sessenta centímetros, com um recorte para a pia no meio da borda da frente: quarenta centímetros de largura e vinte e cinco de fundo.",

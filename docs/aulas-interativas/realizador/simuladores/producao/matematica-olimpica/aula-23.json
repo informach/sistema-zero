@@ -12,10 +12,7 @@
         "aula": 23,
         "titulo": "Parafusos em saquinhos de dois",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -168,11 +165,7 @@
         "aula": 23,
         "titulo": "O piso que não fecha",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -344,19 +337,13 @@
         "aula": 23,
         "titulo": "Conferir a solução: o combo de três itens",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "tabela-de-precos",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["tabela-de-precos", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Na loja, o André monta uma promoção: o cliente leva três itens diferentes da tabela de ferragens.",

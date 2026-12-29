@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a10-p01",
         "aula": 10,
         "duracaoEstimadaS": 124,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "agencia-poupanca",
         "objetos": [
           "cofre-poupar",
@@ -139,10 +136,7 @@
         "clipe": "olitef-visionario-fundamentos-a10-p02",
         "aula": 10,
         "duracaoEstimadaS": 142,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "rua-governo",
         "objetos": [
           "predio-governo",

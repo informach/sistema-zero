@@ -11,11 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a12-p01",
         "aula": 12,
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "sala-aula-simulacao",
         "objetos": [
           "credor-socio",
@@ -155,10 +151,7 @@
         "clipe": "olitef-visionario-fundamentos-a12-p02",
         "aula": 12,
         "duracaoEstimadaS": 129,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "bolsa-placar",
         "objetos": [
           "mercado-bolsa",

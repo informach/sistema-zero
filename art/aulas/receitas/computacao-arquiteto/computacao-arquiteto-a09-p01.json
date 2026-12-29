@@ -262,18 +262,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "dede-arquiteto"
-          ],
+          "ids": ["dede-arquiteto"],
           "dx": -1464.6153846153843,
           "dy": -470.1538461538461,
           "escala": 1.5384615384615383
         },
         {
-          "ids": [
-            "helena",
-            "debinha-arquiteto"
-          ],
+          "ids": ["helena", "debinha-arquiteto"],
           "ocultar": true,
           "firme": true
         }
@@ -299,11 +294,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-arquiteto",
-            "debinha-arquiteto"
-          ],
+          "ids": ["helena", "dede-arquiteto", "debinha-arquiteto"],
           "ocultar": true,
           "firme": true
         }

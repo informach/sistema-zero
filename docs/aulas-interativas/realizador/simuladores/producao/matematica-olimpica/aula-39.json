@@ -12,21 +12,13 @@
         "aula": 39,
         "titulo": "Quando a regra vale para todos",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "nota-fiscal",
-          "pasta-da-auditoria",
-          "notacao-se-entao",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["nota-fiscal", "pasta-da-auditoria", "notacao-se-entao", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "No escritório da Débora, a regra é: toda nota fiscal acima de mil reais vai para a pasta da auditoria.",
@@ -191,11 +183,7 @@
         "aula": 39,
         "titulo": "A volta da regra",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -367,22 +355,14 @@
         "aula": 39,
         "titulo": "Conferir a solução: o crachá da portaria",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "sala-do-cursinho",
-        "objetos": [
-          "portaria-do-cursinho",
-          "solucao-em-linhas",
-          "cracha"
-        ],
+        "objetos": ["portaria-do-cursinho", "solucao-em-linhas", "cracha"],
         "planos": [
           {
             "ancora": "O André ajuda na portaria do cursinho numa noite de simulado.",

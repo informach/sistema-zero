@@ -11,11 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a07-p01",
         "aula": 7,
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "cenario": "sala-noticia",
         "objetos": [
           "celular-noticia",
@@ -147,10 +143,7 @@
         "clipe": "olitef-realizador-fundamentos-a07-p02",
         "aula": 7,
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "mapa-cidade",
         "objetos": [
           "manchete-cidade",

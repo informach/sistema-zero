@@ -12,23 +12,14 @@
         "aula": 31,
         "titulo": "O lanche da festa do grêmio",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "nota-do-lanche",
-          "barras-de-preco",
-          "notacao-sistema",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["nota-do-lanche", "barras-de-preco", "notacao-sistema", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
@@ -190,11 +181,7 @@
         "aula": 31,
         "titulo": "Substituir ou desenhar as retas",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",

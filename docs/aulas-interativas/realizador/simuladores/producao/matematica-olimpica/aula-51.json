@@ -12,20 +12,13 @@
         "aula": 51,
         "titulo": "As entregas de sábado",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "relogio-de-pulso",
-          "linha-do-tempo",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["relogio-de-pulso", "linha-do-tempo", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "No sábado, o André começa as entregas às dez e quarenta e pedala por noventa e cinco minutos.",
@@ -207,11 +200,7 @@
         "aula": 51,
         "titulo": "Quanto da prova passa das nove",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

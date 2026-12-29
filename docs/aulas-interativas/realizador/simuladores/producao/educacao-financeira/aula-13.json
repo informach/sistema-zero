@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a13-p01",
         "aula": 13,
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "restaurante-trabalho",
         "objetos": [
           "extrato-bruto-liquido",
@@ -136,10 +133,7 @@
         "clipe": "olitef-realizador-fundamentos-a13-p02",
         "aula": 13,
         "duracaoEstimadaS": 150,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "estacionamento-moto",
         "objetos": [
           "moto-antiga",

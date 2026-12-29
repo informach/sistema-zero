@@ -12,17 +12,9 @@
         "aula": 14,
         "titulo": "Crédito não é permissão",
         "duracaoEstimadaS": 64,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "salao-da-igreja",
-        "objetos": [
-          "cartaz-do-bazar",
-          "foto-da-busca",
-          "tres-licencas",
-          "aviso-da-oficina"
-        ],
+        "objetos": ["cartaz-do-bazar", "foto-da-busca", "tres-licencas", "aviso-da-oficina"],
         "planos": [
           {
             "ancora": "A Débora organiza um bazar beneficente na igreja",
@@ -184,9 +176,7 @@
         "aula": 14,
         "titulo": "Uma correção que chega a todos",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "grupos-do-bairro",
         "objetos": [
           "folheto-da-vacinacao",

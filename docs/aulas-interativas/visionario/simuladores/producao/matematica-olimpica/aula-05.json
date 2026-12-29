@@ -12,10 +12,7 @@
         "aula": 5,
         "titulo": "Os LEDs que piscam juntos",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario"
@@ -186,11 +183,7 @@
         "aula": 5,
         "titulo": "Listar ou decompor",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -362,22 +355,14 @@
         "aula": 5,
         "titulo": "Prova ou contraexemplo: produto, MDC e MMC com três números",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "simulado-da-olimpiada",
-          "prova-em-linhas",
-          "decomposicao-em-primos"
-        ],
+        "objetos": ["simulado-da-olimpiada", "prova-em-linhas", "decomposicao-em-primos"],
         "planos": [
           {
             "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",

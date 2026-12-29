@@ -12,10 +12,7 @@
         "aula": 56,
         "titulo": "Parafusos em pacotes de seis",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -179,11 +176,7 @@
         "aula": 56,
         "titulo": "A vírgula da calculadora e o estoque",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

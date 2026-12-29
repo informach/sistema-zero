@@ -12,11 +12,7 @@
         "aula": 66,
         "titulo": "Por que um terço",
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -222,11 +218,7 @@
         "aula": 66,
         "titulo": "Encher e medir ou usar a fórmula",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",

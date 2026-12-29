@@ -12,22 +12,14 @@
         "aula": 63,
         "titulo": "A parte igual some na diferença",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "notas-do-balcao",
-          "formula-com-legenda",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["notas-do-balcao", "formula-com-legenda", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove.",
@@ -209,11 +201,7 @@
         "aula": 63,
         "titulo": "Testar preços ou tirar uma da outra",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

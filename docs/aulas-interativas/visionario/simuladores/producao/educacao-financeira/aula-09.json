@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a09-p01",
         "aula": 9,
         "duracaoEstimadaS": 134,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "simulador-renda-fixa",
         "objetos": [
           "tela-simulador",
@@ -156,11 +153,7 @@
         "clipe": "olitef-visionario-fundamentos-a09-p02",
         "aula": 9,
         "duracaoEstimadaS": 127,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "anuncio-cdi",
         "objetos": [
           "anuncio-celular",

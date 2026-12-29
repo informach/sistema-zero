@@ -12,20 +12,13 @@
         "aula": 24,
         "titulo": "Dois fornecedores, um pátio",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "caminhoes-de-entrega",
-          "decomposicao-em-primos",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["caminhoes-de-entrega", "decomposicao-em-primos", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Na loja, o fornecedor de cimento entrega a cada vinte e um dias, e o de areia a cada trinta e cinco.",
@@ -155,11 +148,7 @@
         "aula": 24,
         "titulo": "Listar ou decompor",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -325,20 +314,13 @@
         "aula": 24,
         "titulo": "Conferir a solução: os dois ônibus",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "app-do-onibus",
-          "trilhas-de-horarios",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["app-do-onibus", "trilhas-de-horarios", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "A Débora vai de ônibus para a faculdade e combinou de encontrar uma colega no ponto.",

@@ -12,22 +12,13 @@
         "aula": 13,
         "titulo": "Sorte não é garantia",
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "caixa-de-tampas",
-          "tampa-de-tinta",
-          "notacao-pior-caso",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["caixa-de-tampas", "tampa-de-tinta", "notacao-pior-caso", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "O André separa tampas de lata de tinta no estoque da loja.",
@@ -252,11 +243,7 @@
         "aula": 13,
         "titulo": "Mais caixas, a mesma meta",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -455,22 +442,14 @@
         "aula": 13,
         "titulo": "Conferir a solução: o parafuso que faltava",
         "duracaoEstimadaS": 84,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "caixa-de-parafusos",
-          "solucao-em-linhas",
-          "colunas-de-tamanhos"
-        ],
+        "objetos": ["caixa-de-parafusos", "solucao-em-linhas", "colunas-de-tamanhos"],
         "planos": [
           {
             "ancora": "Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande.",

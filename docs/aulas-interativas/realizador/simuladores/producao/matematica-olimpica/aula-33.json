@@ -12,21 +12,13 @@
         "aula": 33,
         "titulo": "Somar as duas condições",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "dois-boletos",
-          "sistema-soma-diferenca",
-          "rifa-da-turma",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["dois-boletos", "sistema-soma-diferenca", "rifa-da-turma", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet.",
@@ -180,11 +172,7 @@
         "aula": 33,
         "titulo": "A solução que não serve",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -372,22 +360,14 @@
         "aula": 33,
         "titulo": "Conferir a solução: a lata que não existe",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "nota-de-compra",
-          "solucao-em-linhas",
-          "latas-de-tinta"
-        ],
+        "objetos": ["nota-de-compra", "solucao-em-linhas", "latas-de-tinta"],
         "planos": [
           {
             "ancora": "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.",

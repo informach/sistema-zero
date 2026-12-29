@@ -225,11 +225,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-inventor",
-            "debinha-inventor"
-          ],
+          "ids": ["helena", "dede-inventor", "debinha-inventor"],
           "ocultar": true,
           "firme": true
         }

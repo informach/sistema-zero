@@ -12,11 +12,7 @@
         "aula": 29,
         "titulo": "As rifas da formatura",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -195,23 +191,14 @@
         "aula": 29,
         "titulo": "Direto ao maior",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-gremio-visionario",
-        "objetos": [
-          "modelo-de-barras",
-          "notacao-algebrica",
-          "cartao-do-plano",
-          "barras-do-jogo"
-        ],
+        "objetos": ["modelo-de-barras", "notacao-algebrica", "cartao-do-plano", "barras-do-jogo"],
         "planos": [
           {
             "ancora": "A condição do quadro é a diferença dobrar junto.",

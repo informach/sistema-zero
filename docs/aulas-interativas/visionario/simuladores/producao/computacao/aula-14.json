@@ -12,11 +12,7 @@
         "aula": 14,
         "titulo": "Um plano que cabe no prazo",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "site-do-cursinho",
@@ -254,12 +250,7 @@
         "aula": 14,
         "titulo": "Dois lados, um dado",
         "duracaoEstimadaS": 77,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "cenario": "sala-da-direcao",
         "objetos": [
           "intervalo-escalonado",

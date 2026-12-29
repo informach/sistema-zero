@@ -206,11 +206,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-inventor",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-inventor", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -236,11 +232,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-inventor",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-inventor", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -312,19 +304,6 @@
   },
   "tratamentoVoz": {
     "sha256": "ce0423123c5261a2468214e432f5b2e3c24b19efb81b612764f6c9223908ccc7",
-    "tempos": [
-      [
-        24.27,
-        24.27
-      ],
-      [
-        24.6,
-        24.73
-      ],
-      [
-        25.02,
-        25.02
-      ]
-    ]
+    "tempos": [[24.27, 24.27], [24.6, 24.73], [25.02, 25.02]]
   }
 }

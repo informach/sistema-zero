@@ -12,11 +12,7 @@
         "aula": 39,
         "titulo": "A troca muda a escrita, não o número",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -177,11 +173,7 @@
         "aula": 39,
         "titulo": "Trocar em cadeia ou andar os dois juntos",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

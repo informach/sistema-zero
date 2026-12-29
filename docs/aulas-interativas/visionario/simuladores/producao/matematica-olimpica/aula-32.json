@@ -12,10 +12,7 @@
         "aula": 32,
         "titulo": "A pontuação do jogo do Dedé",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario"
@@ -151,11 +148,7 @@
         "aula": 32,
         "titulo": "Tentar entradas ou desfazer",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

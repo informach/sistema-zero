@@ -12,20 +12,13 @@
         "aula": 65,
         "titulo": "Da reta para uma equação só",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "video-do-drone",
-          "eixos-x-y-z",
-          "formula-com-legenda"
-        ],
+        "objetos": ["video-do-drone", "eixos-x-y-z", "formula-com-legenda"],
         "planos": [
           {
             "ancora": "O André estuda para o Enem com o vídeo de um drone de vistoria: saindo da origem, a cada segundo ele anda dois metros para o leste, um para o norte e dois para cima.",
@@ -154,11 +147,7 @@
         "aula": 65,
         "titulo": "Andar na reta ou substituir",
         "duracaoEstimadaS": 136,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

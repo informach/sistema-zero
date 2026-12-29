@@ -12,10 +12,7 @@
         "aula": 4,
         "titulo": "Quanto dura a reserva?",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "geladeira-solidaria",
         "objetos": [
           "geladeira-do-bairro",
@@ -224,12 +221,7 @@
         "aula": 4,
         "titulo": "O que o teste prova",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "corretor-automatico",

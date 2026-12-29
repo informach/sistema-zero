@@ -12,10 +12,7 @@
         "aula": 2,
         "titulo": "De uma intenção a uma regra",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "portaria-do-predio",
         "objetos": [
           "salao-de-festas",
@@ -179,10 +176,7 @@
         "aula": 2,
         "titulo": "Confirmar só o que existe",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "cozinha-das-marmitas",
         "objetos": [
           "cozinha-das-marmitas",

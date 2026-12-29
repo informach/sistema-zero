@@ -12,11 +12,7 @@
         "aula": 4,
         "titulo": "A escala como razão",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -203,11 +199,7 @@
         "aula": 4,
         "titulo": "Dois mapas, o mesmo segmento",
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -392,22 +384,14 @@
         "aula": 4,
         "titulo": "Prova ou contraexemplo: a corrida que dobra",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "app-de-transporte",
-          "prova-em-linhas",
-          "tabela-preco-distancia"
-        ],
+        "objetos": ["app-de-transporte", "prova-em-linhas", "tabela-preco-distancia"],
         "planos": [
           {
             "ancora": "A Debinha usa o app de transporte para ir ao estágio.",

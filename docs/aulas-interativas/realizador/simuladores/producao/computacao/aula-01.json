@@ -12,10 +12,7 @@
         "aula": 1,
         "titulo": "Link ou cópia?",
         "duracaoEstimadaS": 113,
-        "elenco": [
-          "helena",
-          "zappy"
-        ],
+        "elenco": ["helena", "zappy"],
         "cenario": "entrada-do-estadio",
         "objetos": [
           "telas-do-dia-a-dia",
@@ -324,11 +321,7 @@
         "aula": 1,
         "titulo": "A versão que dá para editar",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "cenario": "cozinha-da-debora",
         "objetos": [
           "curriculo-em-dois-arquivos",

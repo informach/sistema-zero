@@ -12,20 +12,13 @@
         "aula": 26,
         "titulo": "A cor da pastilha",
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "faixa-de-pastilhas",
-          "notacao-n-4q-r",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["faixa-de-pastilhas", "notacao-n-4q-r", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Um cliente quer uma faixa de pastilhas no banheiro, em quatro cores que se repetem: azul, branca, verde e cinza, começando pela azul.",
@@ -179,11 +172,7 @@
         "aula": 26,
         "titulo": "A pasta que fecha o bloco",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -367,21 +356,14 @@
         "aula": 26,
         "titulo": "Conferir a solução: o rodízio que começa no dia cinco",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "quadro-de-avisos-da-loja",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["quadro-de-avisos-da-loja", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês.",

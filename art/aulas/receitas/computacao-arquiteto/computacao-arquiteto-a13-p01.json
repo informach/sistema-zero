@@ -249,11 +249,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-arquiteto",
-            "debinha-arquiteto"
-          ],
+          "ids": ["helena", "dede-arquiteto", "debinha-arquiteto"],
           "ocultar": true,
           "firme": true
         }

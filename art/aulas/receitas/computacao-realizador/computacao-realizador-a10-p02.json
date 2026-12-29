@@ -326,11 +326,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -356,11 +352,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -386,18 +378,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -654,
           "dy": 148,
           "escala": 1
         },
         {
-          "ids": [
-            "helena",
-            "andre"
-          ],
+          "ids": ["helena", "andre"],
           "ocultar": true,
           "firme": true
         }
@@ -423,11 +410,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -452,11 +435,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -481,11 +460,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -510,11 +485,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -538,11 +509,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -567,11 +534,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre",
-            "zappy"
-          ],
+          "ids": ["helena", "andre", "zappy"],
           "ocultar": true,
           "firme": true
         }
