@@ -355,8 +355,13 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
   if (await abrir.isVisible().catch(() => false)) {
     const inicio = performance.now()
     await abrir.click()
-    await equipe.page.waitForTimeout(12_000)
-    tempos.equipe_abrir_projeto_guardado_ms = Math.round(performance.now() - inicio)
+    // O editor abre (a aba "Jogar junto") ou a tela diz que o projeto espera ferramentas.
+    await expect(
+      equipe.page
+        .getByRole('tab', { name: 'Jogar junto' })
+        .or(equipe.page.getByText('Este projeto usa ferramentas que você ainda vai conquistar')),
+    ).toBeVisible({ timeout: 90_000 })
+    tempos.equipe_abrir_projeto_guardado_ate_resposta_ms = Math.round(performance.now() - inicio)
     await foto(equipe.page, '3-equipe-projeto-guardado')
     const aqui = new URL(equipe.page.url())
     projetoId ??= aqui.searchParams.get('projeto')
