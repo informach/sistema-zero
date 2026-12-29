@@ -322,6 +322,56 @@ describe('MP-47 (28/12): o prazo de abrir salas e a origem do direito', () => {
     expect(screen.getByText('Abertas por Ana (2 de 3)')).toBeTruthy()
   })
 
+  test('MP-47 (29/12): com o nome guardado, "pelo convite de Pedro"; sem ele, "por um convite"', () => {
+    const convite = {
+      ...coberto,
+      sources: ['invite' as const],
+      inviterFirstName: 'Pedro',
+    }
+    expect(regras.frasesDoDireito(convite, 'Ana')).toEqual([
+      'Pode abrir salas até 31/03/2027, pelo convite de Pedro.',
+    ])
+    expect(
+      regras.frasesDoDireito({ ...convite, sources: ['family-plan', 'invite'] }, 'Ana'),
+    ).toEqual(['Pode abrir salas até 31/03/2027, pelo plano da família e pelo convite de Pedro.'])
+    expect(
+      regras.frasesDoDireito(
+        { ...acabou, sources: ['invite'], inviterFirstName: 'Pedro' },
+        'Ana',
+        new Date('2027-05-01T12:00:00.000Z'),
+      ),
+    ).toEqual([
+      'Salas encerradas em 10/01. Os jogos ficaram guardados até 10/04.',
+      'O direito vinha pelo convite de Pedro.',
+    ])
+    // A concessão antiga, sem nome: a frase de antes.
+    expect(regras.frasesDoDireito({ ...coberto, sources: ['invite'] }, 'Ana')).toEqual([
+      'Pode abrir salas até 31/03/2027, por um convite.',
+    ])
+    // Nome fora da régua que chegasse por outro caminho não aparece: vira "por um convite".
+    for (const nome of ['', '   ', 'Pe\u0000dro', '\u202ePedro'])
+      expect(regras.frasesDoDireito({ ...convite, inviterFirstName: nome }, 'Ana').join(' ')).toBe(
+        'Pode abrir salas até 31/03/2027, por um convite.',
+      )
+    const frase = regras.frasesDoDireito(convite, 'Ana').join(' ')
+    expect(/\bpais\b/i.test(frase)).toBe(false)
+    expect(frase.includes('—')).toBe(false)
+  })
+
+  test('MP-47 (29/12): o cartão mostra o nome de quem convidou que o serviço mandou', async () => {
+    serve((url) => {
+      if (url.endsWith('/studio-games')) return Response.json(jogos)
+      return Response.json({
+        ...salas,
+        rights: { ...coberto, sources: ['invite'], inviterFirstName: 'Pedro' },
+      })
+    })
+    render(<SalasDeJogo profileId={ANA} name="Ana" />)
+    expect(
+      await screen.findByText('Pode abrir salas até 31/03/2027, pelo convite de Pedro.'),
+    ).toBeTruthy()
+  })
+
   test('com o Members fora (rights null), o cartão segue sem prazo', async () => {
     serve((url) => {
       if (url.endsWith('/studio-games')) return Response.json(jogos)

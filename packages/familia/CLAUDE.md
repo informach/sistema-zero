@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Salas de jogo: "pelo convite de Pedro" (MP-47, 29/12/2026)
+
+`origemDoDireito(sources, inviterFirstName)` (`src/lib/salas-de-jogo.ts`): com o primeiro nome que
+o Members guardou com o presente, o convite vira "pelo convite de Pedro" (a forma com "de" não
+adivinha gênero pelo nome); sem nome, ou fora da régua do Core (`isInviterFirstName`), continua
+"por um convite". Vale no prazo ("Pode abrir salas até 31/03/2027, pelo convite de Pedro.") e
+depois do fim ("O direito vinha pelo convite de Pedro."). Testes: `tests/salas-de-jogo.test.tsx`.
+
 ## Multiplayer: pedidos de outra família, amigos de jogo e convidados (22/12/2026)
 
 Telas aprovadas no canvas "Multiplayer: convites, outra família e convidados". Tudo só com

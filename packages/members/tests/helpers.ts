@@ -76,6 +76,7 @@ import { GetMemberDetailService } from '../src/application/get-member-detail/get
 import { GetMyCourseService } from '../src/application/get-my-course/get-my-course.service'
 import { GrantEntitlementService } from '../src/application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from '../src/application/grant-manual-entitlement/grant-manual-entitlement.service'
+import { InviteGiftInviterService } from '../src/application/grant-manual-entitlement/invite-gift-inviter.service'
 import { HelpService } from '../src/application/help/help.service'
 import { IssueCertificateService } from '../src/application/issue-certificate/issue-certificate.service'
 import { LearnerActivityService } from '../src/application/learning/learner-activity.service'
@@ -199,6 +200,7 @@ import {
   InMemoryVideoPositionRepository,
   silentLogger,
 } from './fakes/in-memory'
+import { InMemoryInviteGiftInviterRepository } from './fakes/invite-gift-inviters-in-memory'
 import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { LearningEventLifecycleFixture } from './fakes/learning-event-lifecycle-fixture'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
@@ -355,6 +357,8 @@ export function buildApp(
     cenariosFaixas?: import('../src/domain/cenarios/cenarios').AberturaDosCenarios['faixas']
   } = {},
 ) {
+  // MP-47 (29/12/2026): os nomes de quem convidou, guardados com a concessão do presente.
+  const inviteGiftInviters = new InMemoryInviteGiftInviterRepository()
   // Cache de posse das criações é por processo: cada app de teste começa limpo.
   resetToolOwnershipCacheForTests()
   const clockRef = { now: opts.now ?? new Date('2026-06-02T12:00:00.000Z') }
@@ -1576,6 +1580,10 @@ export function buildApp(
         clock,
         logger: silentLogger,
       }),
+      inviteGiftInviters: new InviteGiftInviterService({
+        repository: inviteGiftInviters,
+        clock,
+      }),
       revoke,
       refund: refundPayment,
       processed,
@@ -1748,6 +1756,7 @@ export function buildApp(
   )
   quizFixtureCourses.set(app, courses)
   return {
+    inviteGiftInviters,
     kidsTools,
     toolPolicy,
     adultGranted,

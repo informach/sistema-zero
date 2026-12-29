@@ -13,6 +13,7 @@ export {
   proportionalReferralBonusCents,
   readFamilyBonusBasis,
 } from './family-bonus'
+export { INVITER_FIRST_NAME_MAX, inviterFirstNameOf, isInviterFirstName } from './inviter-name'
 export type CampaignStatus = 'draft' | 'active' | 'paused' | 'ended'
 export type CampaignState = CampaignStatus | 'scheduled'
 export type CampaignContext = 'ad' | 'event' | 'other'

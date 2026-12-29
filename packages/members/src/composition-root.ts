@@ -96,6 +96,7 @@ import { GetMemberDetailService } from './application/get-member-detail/get-memb
 import { GetMyCourseService } from './application/get-my-course/get-my-course.service'
 import { GrantEntitlementService } from './application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from './application/grant-manual-entitlement/grant-manual-entitlement.service'
+import { InviteGiftInviterService } from './application/grant-manual-entitlement/invite-gift-inviter.service'
 import { GetGuardianCourseProgressService } from './application/guardians/get-guardian-course-progress.service'
 import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
@@ -315,6 +316,7 @@ import {
   DrizzleHelpTutorialRepository,
 } from './infrastructure/persistence/drizzle/help.repository'
 import { DrizzleInstitutionalFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/institutional-family-admission'
+import { DrizzleInviteGiftInviterRepository } from './infrastructure/persistence/drizzle/invite-gift-inviter.repository'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearnerBandSnapshotRepository } from './infrastructure/persistence/drizzle/learner-band.repository'
 import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
@@ -1791,6 +1793,12 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     logger,
   })
+  // MP-47 (29/12/2026): o primeiro nome de quem convidou, com a concessão do presente.
+  const inviteGiftInviterRepository = new DrizzleInviteGiftInviterRepository(db)
+  const inviteGiftInviters = new InviteGiftInviterService({
+    repository: inviteGiftInviterRepository,
+    clock,
+  })
   const manageEntitlement = new ManageEntitlementService(entitlements, clock)
   // Exclusão de usuário (painel): purga TODOS os dados do aluno em transação.
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)
@@ -2298,7 +2306,12 @@ export async function createApplication(env: Env): Promise<Application> {
       }),
       publicationAuthor: hostedPlay,
       // MP-47/48: o direito de abrir salas resolvido, pelo mesmo token.
-      rights: new HostingRightsService({ hostedPlay, kidsRegistry, clock }),
+      rights: new HostingRightsService({
+        hostedPlay,
+        kidsRegistry,
+        inviters: inviteGiftInviterRepository,
+        clock,
+      }),
     },
     hostedPlay,
     ...(adultRemovalPeer
@@ -2761,6 +2774,7 @@ export async function createApplication(env: Env): Promise<Application> {
       }),
       grant,
       grantManual,
+      inviteGiftInviters,
       revoke,
       refund: refundPayment,
       processed,

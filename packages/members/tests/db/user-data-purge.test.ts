@@ -5,6 +5,7 @@ import { PurgeUserDataService } from '../../src/application/admin/purge-user-dat
 import { InvalidStateTransitionError } from '../../src/domain/shared/errors'
 import { DrizzleCenariosRepository } from '../../src/infrastructure/persistence/drizzle/cenarios.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleInviteGiftInviterRepository } from '../../src/infrastructure/persistence/drizzle/invite-gift-inviter.repository'
 import { DrizzlePensaProjectRepository } from '../../src/infrastructure/persistence/drizzle/pensa-project.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { kidsJourneyTestTarget, OwnedKidsJourneyTestWork } from './kids-journey-database'
@@ -176,6 +177,85 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     expect(job?.prefixes).toEqual([`creations/${accountId}/`, `creations/${profileId}/`])
     expect(new Date(job?.not_before ?? '').toISOString()).toBe(notBefore.toISOString())
     expect(job?.completed_at).toBeNull()
+  })
+
+  test('MP-47 (29/12): o nome de quem convidou sai com quem convidou e com quem recebeu', async () => {
+    const inviters = new DrizzleInviteGiftInviterRepository(conn.db)
+    const pedro = randomUUID()
+    const familia = randomUUID()
+    const outraFamilia = randomUUID()
+    const now = new Date('2026-12-29T12:00:00.000Z')
+    const recebido = `scholarship:${randomUUID()}`
+    const outro = `scholarship:${randomUUID()}`
+    const deOutraPessoa = `scholarship:${randomUUID()}`
+    await inviters.record(
+      { sourceId: recebido, userId: familia, firstName: 'Pedro', inviterAccountId: pedro },
+      now,
+    )
+    await inviters.record(
+      { sourceId: outro, userId: outraFamilia, firstName: 'Pedro', inviterAccountId: pedro },
+      now,
+    )
+    await inviters.record(
+      { sourceId: deOutraPessoa, userId: outraFamilia, firstName: 'Ana', inviterAccountId: null },
+      now,
+    )
+    // Só a conta que recebeu lê o nome; a mesma origem com outra conta não troca a linha.
+    expect([...(await inviters.firstNamesOf(familia, [recebido, outro]))]).toEqual([
+      [recebido, 'Pedro'],
+    ])
+    await inviters.record(
+      { sourceId: recebido, userId: outraFamilia, firstName: 'Rui', inviterAccountId: null },
+      now,
+    )
+    expect((await inviters.firstNamesOf(familia, [recebido])).get(recebido)).toBe('Pedro')
+    // O banco também recusa nome fora da régua e origem que não é de convite.
+    await expect(
+      inviters.record(
+        {
+          sourceId: `scholarship:${randomUUID()}`,
+          userId: familia,
+          firstName: ' Pedro',
+          inviterAccountId: null,
+        },
+        now,
+      ),
+    ).rejects.toThrow()
+    await expect(
+      inviters.record(
+        {
+          sourceId: `manual:${randomUUID()}`,
+          userId: familia,
+          firstName: 'Pedro',
+          inviterAccountId: null,
+        },
+        now,
+      ),
+    ).rejects.toThrow()
+
+    const purge = (accountId: string) =>
+      new DrizzleUserDataPurgeRepository(conn.db).purgeForUser({
+        userIds: [accountId],
+        accountId,
+        cleanup: {
+          id: randomUUID(),
+          prefixes: [`creations/${accountId}/`],
+          notBefore: new Date('2026-12-29T12:15:00.000Z'),
+          createdAt: now,
+        },
+      })
+    // Pedro pede a exclusão da conta: o nome dele sai das duas famílias; o da Ana fica.
+    await purge(pedro)
+    const left = await conn.sql<{ source_id: string }[]>`
+      select source_id from members.invite_gift_inviters
+      where source_id in (${recebido}, ${outro}, ${deOutraPessoa})`
+    expect(left.map((row) => row.source_id)).toEqual([deOutraPessoa])
+    // A família que recebeu o presente pede a exclusão: o nome guardado com ela também sai.
+    await purge(outraFamilia)
+    const [{ count }] = await conn.sql<{ count: number }[]>`
+      select count(*)::int as count from members.invite_gift_inviters
+      where source_id = ${deOutraPessoa}`
+    expect(count).toBe(0)
   })
 
   test('espera reservas em voo no mesmo lock antes de instalar a cerca e apagar o índice', async () => {

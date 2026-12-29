@@ -5,6 +5,7 @@ import { Elysia, t } from 'elysia'
 import type { AwardGamificationService } from '../../../application/gamification/award-gamification.service'
 import type { GrantEntitlementService } from '../../../application/grant-entitlement/grant-entitlement.service'
 import type { GrantManualEntitlementService } from '../../../application/grant-manual-entitlement/grant-manual-entitlement.service'
+import type { InviteGiftInviterService } from '../../../application/grant-manual-entitlement/invite-gift-inviter.service'
 import type { ApplyShowcasePublicationService } from '../../../application/learning/apply-showcase-publication.service'
 import type { RefundPaymentService } from '../../../application/refund-payment/refund-payment.service'
 import type { RevokeEntitlementService } from '../../../application/revoke-entitlement/revoke-entitlement.service'
@@ -70,6 +71,11 @@ export interface WebhooksRoutesDeps {
   grant: GrantEntitlementService
   /** Concessão manual S2S: oferta legada ou curso específico da indicação. */
   grantManual: GrantManualEntitlementService
+  /**
+   * MP-47 (29/12/2026): o primeiro nome de quem convidou, guardado com a concessão do presente do
+   * link de convite (o cartão das salas da criança diz "pelo convite de Pedro").
+   */
+  inviteGiftInviters?: Pick<InviteGiftInviterService, 'record'>
   revoke: RevokeEntitlementService
   /** Decisão 5: estorno total de um pagamento do fluxo antigo (funil → gateway → members). */
   refund?: Pick<RefundPaymentService, 'execute'>
@@ -234,6 +240,13 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
                       sourceId: body.sourceId,
                     },
           )
+          // O nome de quem convidou vai depois da concessão e antes de marcar a entrega: uma falha
+          // aqui devolve 500 sem marcar, e a nova tentativa (idempotente) grava o nome.
+          await deps.inviteGiftInviters?.record({
+            sourceId: body.sourceId,
+            userId: body.userId,
+            inviter: body.inviter ?? null,
+          })
           if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant-manual')
           return { ok: true, granted: result.granted.length }
         } catch (error) {

@@ -196,6 +196,9 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           { policy: 'members-adult-namespace-v7', dispositions: MEMBERS_V7_DISPOSITIONS },
           { policy: 'members-adult-namespace-v8', dispositions: MEMBERS_V7_DISPOSITIONS },
           { policy: 'members-adult-namespace-v9', dispositions: MEMBERS_V7_DISPOSITIONS },
+          // v10 (29/12/2026, MP-47): as mesmas chaves; sai também o nome de quem convidou
+          // guardado com o presente do convite (`invite_gift_inviters`).
+          { policy: 'members-adult-namespace-v10', dispositions: MEMBERS_V7_DISPOSITIONS },
         ]
       : [{ policy: 'hub-adult-namespace-v4', dispositions: HUB_V4_DISPOSITIONS }]),
   ].find((policy) => policy.policy === receipt.policy)
@@ -205,7 +208,8 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
       receipt.policy === 'members-adult-namespace-v6' ||
       receipt.policy === 'members-adult-namespace-v7' ||
       receipt.policy === 'members-adult-namespace-v8' ||
-      receipt.policy === 'members-adult-namespace-v9') &&
+      receipt.policy === 'members-adult-namespace-v9' ||
+      receipt.policy === 'members-adult-namespace-v10') &&
     (!receipt.privateCleanup ||
       receipt.privateCleanup.operationId !== receipt.operationId ||
       receipt.privateCleanup.accountId !== receipt.target.accountId)

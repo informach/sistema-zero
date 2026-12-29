@@ -466,10 +466,23 @@ const GiftAudienceField = t.Optional(t.Union([t.Literal('kids'), t.Literal('adul
 /** Query de `GET /members/webhooks/gift-course/:slug`: `audience` ausente = `kids`. */
 export const GiftCourseQuery = t.Object({ audience: GiftAudienceField })
 
+/**
+ * MP-47 (29/12/2026): quem convidou, no presente do link de convite (`scholarship:`). Só o primeiro
+ * nome (a régua do Core é aplicada de novo aqui) e a conta, quando a pessoa tem uma; a conta nunca
+ * sai do Members (serve para o nome sair na exclusão dela). Ausente: nada é guardado.
+ */
+const InviterField = t.Optional(
+  t.Object({
+    firstName: t.String({ maxLength: 200 }),
+    accountId: t.Optional(UUID),
+  }),
+)
+
 const ManualGrantBase = {
   userId: UUID,
   expiresAt: t.Optional(t.Union([t.String({ maxLength: 40 }), t.Null()])),
   sourceId: t.Optional(t.String({ minLength: 1, maxLength: 120 })),
+  inviter: InviterField,
 }
 
 export const GrantManualWebhookBody = t.Union([

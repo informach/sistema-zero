@@ -256,6 +256,9 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   activity_demo_private_operations: notChild('conta do responsável'),
   activity_demo_private_objects: notChild('conta do responsável'),
   activity_guardian_demos: notChild('conta do responsável'),
+  // MP-47 (29/12/2026): o nome de quem convidou, pela conta que recebeu o presente e pela de quem
+  // convidou (as duas adultas). Sai na purga da conta e na remoção adulta de qualquer uma.
+  invite_gift_inviters: notChild('conta adulta que recebeu o presente e a de quem convidou'),
   // O próximo passo anotado pelo adulto no curso (redesenho do Família, 12/12/2026).
   adult_course_next_steps: notChild('conta adulta'),
   // A ideia para casa do adulto no curso (Mesa da família, lote 4, 16/12/2026).
