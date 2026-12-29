@@ -1929,3 +1929,49 @@
     padding-top: min(1.5rem, var(--fx-vao));
   }
 }
+
+@layer components {
+  /* A retomada mostra os números da aula nas mesmas bolinhas no celular e no computador. */
+  :is([data-band="construtor"], [data-band="inventor"])
+    .kz-destaque[data-lugar="inicio"]
+    .kz-partes {
+    gap: calc(var(--fx-vao) * 0.55);
+    & > ol {
+      gap: 0.375rem;
+    }
+    & li {
+      gap: 0.375rem;
+      line-height: 1.35;
+    }
+    & .kz-partes__bola {
+      width: 2.125rem;
+      height: 2.125rem;
+      font-size: 1.0625rem;
+    }
+    @media (width >= 40rem) {
+      & > ol {
+        gap: 0.625rem;
+      }
+      & li {
+        padding-inline-end: 0.75rem;
+      }
+    }
+  }
+  .kz-destaque[data-lugar="inicio"] {
+    & .kz-nota > .kz-ladrilho {
+      --kz-lado: 1.875rem;
+    }
+    & .kz-destaque__acoes > .kz-recolhivel {
+      min-width: 0;
+      max-width: 100%;
+      &[open] {
+        flex-basis: 100%;
+      }
+      & > summary {
+        gap: 0.375rem;
+        font-size: var(--fx-texto);
+        line-height: 1.35;
+      }
+    }
+  }
+}

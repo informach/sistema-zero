@@ -226,11 +226,23 @@ await runKidsComponentBrowser(
             if (nome === 'ParaFazerFalha') {
               const erro = page.locator('.kz-para-fazer-vazio[role="alert"]')
               await erro.waitFor()
-              if (faixa === 'faisca' && largura >= 1024)
-                assert.ok(
-                  (await erro.boundingBox()).height >= altura - 192,
-                  'falha deve ocupar o espaço da página',
-                )
+            }
+            if (
+              faixa === 'faisca' &&
+              largura >= 1024 &&
+              (nome === 'ParaFazerVazio' || nome === 'ParaFazerFalha')
+            ) {
+              const caixa = await page.locator('.kz-para-fazer-vazio').boundingBox()
+              // ParaFazerVazio reserva 40 px acima, 64 de título, 30 de intervalo e 64 abaixo.
+              // A falha sem pedidos usa o mesmo cartão. Em telas baixas, o conteúdo pode crescer.
+              assert.equal(caixa.y, 134, 'início do cartão de Para fazer')
+              assert.ok(
+                caixa.y + caixa.height >= altura - 64,
+                'a área do cartão deve ser preenchida',
+              )
+              if (largura === 1440 && altura === 900) {
+                assert.deepEqual(caixa, { x: 328, y: 134, width: 1060, height: 702 })
+              }
             }
             if (nome === 'ParaFazerNao' && largura >= 1024 && altura >= 480) {
               const alerta = page.locator('.kz-recado[role="alert"]').first()
