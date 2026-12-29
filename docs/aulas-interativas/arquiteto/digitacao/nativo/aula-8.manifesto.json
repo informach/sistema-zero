@@ -5,6 +5,10 @@
   "title": "Teste de espaço",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Teste de espaço. Preservar operadores compostos em uma condição. Mostre o bloco Pratique. Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço. Demonstre “lado > 3” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                 ],
@@ -90,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                 ],
@@ -150,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                 ],
@@ -211,10 +215,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Preservar operadores compostos em uma condição.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

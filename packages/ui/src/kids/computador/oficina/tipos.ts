@@ -18,7 +18,7 @@ export type Recursos = {
   ativo: boolean
   imagens: Record<'happy' | 'celebrating' | 'thinking' | 'speaking', string>
   ouvir: (texto: string) => ReactNode
-  tarefa?: { round: number; titulo: string; concluir: (valor: string) => void }
+  tarefa?: { naAula?: boolean; round: number; titulo: string; concluir: (valor: string) => void }
 }
 export type Rodada = Recursos & {
   dados: Partida

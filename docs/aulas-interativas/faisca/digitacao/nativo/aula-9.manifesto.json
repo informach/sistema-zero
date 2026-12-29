@@ -5,6 +5,10 @@
   "title": "Dois de cada vez",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois de cada vez. Repetir um par de vogais. Mostre o bloco Pratique. Faça a dupla uma vez. Agora faça de novo. Demonstre “AIAI” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Toque na tecla igual. Volte e confira.",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual. Conclua a rodada e confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -88,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -146,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -205,10 +209,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Repetir um par de vogais.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

@@ -5,6 +5,10 @@
   "title": "Ponto de partida",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Ponto de partida. Retomar a fileira central entre movimentos. Mostre o bloco Pratique. Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas. Demonstre “fio” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -17,7 +21,7 @@
       "content": {
         "kind": "materials",
         "title": "Passo a passo do projeto · Digitação",
-        "bookPreview": true,
+        "bookPreview": false,
         "items": []
       }
     },
@@ -25,8 +29,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -39,7 +43,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
                 ],
@@ -99,7 +103,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
                 ],
@@ -159,7 +163,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
                 ],
@@ -220,10 +224,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Retomar a fileira central entre movimentos.",
       "intent": "application",
-      "blockKeys": ["orientacao", "caderno", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "caderno", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

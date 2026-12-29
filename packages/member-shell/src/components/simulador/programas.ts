@@ -1,4 +1,4 @@
-import type { AppDoComputador } from '@sistemazero/core/activity-games/simulador'
+import type { AppDoComputador, SimConfig } from '@sistemazero/core/activity-games/simulador'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { ProgramaDoComputador } from '@sistemazero/ui/kids/computador'
 import {
@@ -116,6 +116,14 @@ export function programasDoMenu(faixa: AgeBand, programas: readonly Programa[]) 
     if (!menu.some((p) => p.id === app)) menu.push(programaDe(faixa, app))
   }
   return menu
+}
+
+/** Uma missão mista precisa da mesa, mesmo que tenha uma etapa de digitação. */
+export function praticaDireta(c: SimConfig) {
+  if (c.apps.length !== 1) return null
+  if (c.typing && c.apps[0] === 'Digitação') return 'Digitação'
+  if (c.workshop && c.apps[0] === OFICINA) return OFICINA
+  return null
 }
 
 export function pratica(app: AppDoComputador | null) {

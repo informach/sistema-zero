@@ -135,7 +135,9 @@ export function ehPreviaDeLivro(block: SplitBlock): boolean {
     block.content !== null &&
     typeof block.content === 'object' &&
     'bookPreview' in block.content &&
-    block.content.bookPreview === true
+    block.content.bookPreview === true &&
+    // As primeiras edições de Digitação marcaram o download do projeto como livro.
+    !('title' in block.content && block.content.title === 'Passo a passo do projeto · Digitação')
   )
 }
 

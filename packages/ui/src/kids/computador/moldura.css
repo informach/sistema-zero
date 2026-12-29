@@ -168,14 +168,74 @@
   }
 
   /* Dentro da aula: a mesma ordem da tela dos jogos, e os botões no pé da aula. */
-  .kz-missao-na-aula {
+  .kz-missao-na-aula,
+  .kz-missao-na-aula > .sz-faisca-faca,
+  .kz-missao-corpo {
     display: flex;
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.6);
     min-width: 0;
   }
+  .kz-missao-na-aula > .sz-faisca-faca,
+  .kz-missao-corpo {
+    flex: 1 0 auto;
+  }
+  .kz-missao-na-aula {
+    container: pratica / inline-size;
+  }
+  @container pratica (max-width: 36rem) {
+    .kz-missao-na-aula ol[aria-label="Momentos"] > li:not([aria-current]) > span,
+    .kz-missao-na-aula .fg-rever > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-missao-na-aula ol[aria-label="Momentos"] > li,
+    .kz-missao-na-aula .fg-rever {
+      padding-inline: 0.35rem;
+      text-align: center;
+    }
+  }
+  .kz-missao-na-aula > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+  }
+  .kz-missao-na-aula > header > div {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin-inline-end: auto;
+    line-height: 1.15;
+  }
+  .kz-missao-na-aula > header .kz-rotulo {
+    align-self: center;
+    flex: none;
+  }
+  .kz-missao-na-aula[data-cheia] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: auto;
+    padding: calc(var(--fx-vao) * 0.65);
+    background: var(--sz-ground);
+  }
+  .kz-missao-na-aula[data-cheia] > header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: inherit;
+  }
   .kz-missao-na-aula .kz-missao-do-pc {
-    min-height: max(25rem, calc(100dvh - 24rem));
+    min-height: clamp(34rem, 68dvh, 48rem);
+  }
+  .kz-missao-na-aula[data-cheia] .kz-missao-do-pc {
+    min-height: 26rem;
   }
   .kz-pe-da-missao > div {
     display: flex;
@@ -1578,6 +1638,27 @@
 }
 
 @layer components {
+  .kz-pratica-embutida,
+  .kz-pratica-na-aula {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kz-pratica-na-aula {
+    container: kz-janela / inline-size;
+    /* Uma altura definida mantém as medidas em cqh do teclado mesmo no painel dividido. */
+    flex: 1 0 auto;
+    height: clamp(30rem, 62dvh, 45rem);
+    font-size: var(--fx-texto);
+    border-radius: var(--fx-raio-carta);
+    overflow: hidden;
+    background: var(--sz-card);
+    color: var(--sz-ink);
+  }
+  .kz-missao-na-aula[data-cheia] .kz-pratica-na-aula {
+    height: 25rem;
+  }
   .kz-pratica-direta {
     container: kz-janela / inline-size;
     inset: 0;

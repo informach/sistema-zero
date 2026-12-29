@@ -92,10 +92,27 @@ try {
     for (const [j, [nome, ...aulas]] of curso.modulos.entries()) {
       const nivel = ['basico', 'intermediario', 'avancado'][j]
       const biblioteca = libraryLearnerName(`digitacao-${f}-${nivel}`)!
+      for (const [indice, aula] of aulas.entries()) {
+        const numero = j * 3 + indice + 1
+        await pagina.setContent(`<!doctype html><html lang="pt-BR"><style>${fontes}
+          body{margin:0;background:${cor};color:white;font:800 38px Nunito}
+          main{display:grid;align-content:center;gap:26px;height:720px;width:455px;padding-left:60px}
+          h1{font:800 60px/1.03 "Baloo 2";margin:0;text-wrap:balance}
+          img{position:absolute;right:5px;top:108px;width:450px;height:500px;object-fit:contain}
+          strong{display:block;width:fit-content;background:white;color:#1c2453;border-radius:28px;box-shadow:0 10px #dde4ff;padding:10px 28px;font:800 44px "Baloo 2";overflow-wrap:anywhere;max-width:395px}
+          </style><main><div>Digitação · Aula ${numero}</div>
+          <h1>${escapar(aula.titulo)}</h1><strong>${escapar(f === 'faisca' ? aula.treino[0].toUpperCase() : aula.treino[0])}</strong>
+          <img alt="Zappy" src="data:image/webp;base64,${zappy}"></main></html>`)
+        await pagina.evaluate(() => document.fonts.ready)
+        await pagina.screenshot({
+          scale: 'css',
+          path: join(pasta, 'capas-das-aulas', `aula-0${numero}-parte-01.png`),
+        })
+      }
       const dicas = [
-        'Na atividade, ative Dicas para ver a próxima tecla.',
+        'No bloco Pratique, ative Dicas para ver a próxima tecla.',
         'Pause para rever a dica. Se errar, tente outra vez no seu ritmo.',
-        'Quando terminar, toque em Voltar à atividade e depois em Conferir.',
+        'Quando terminar, toque em Concluir rodada e depois em Conferir.',
       ]
       const corpo = aulas
         .map(

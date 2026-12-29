@@ -186,4 +186,4 @@ export function useFocoAoNascer<T extends HTMLElement>() {
 export type TelaDaPratica = Pick<
   Tela,
   'c' | 's' | 'act' | 'faixa' | 'programa' | 'janela' | 'bloqueada' | 'perfilLivre'
-> & { direta?: boolean }
+> & { direta?: boolean | 'aula' }

@@ -7,6 +7,7 @@ import { type DesenhoDaEtapa, mapaDaEtapa } from './etapa-com-mapa'
 export function prepararMapa(desenho: DesenhoDaEtapa, momento: 'janela' | 'abrir' = 'abrir') {
   void lerDesenho(desenho)
   const { faixa, materia } = desenho
+  if (materia === 'digitacao') return
   if (materia === 'computacao') {
     const nivel = nivelDeComputacao(faixa, desenho.nivel)
     // O next/dynamic da página é a única entrada do mapa. Um import paralelo

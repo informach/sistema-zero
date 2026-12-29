@@ -24,7 +24,7 @@ import {
 } from 'lucide-react'
 import { type ComponentProps, useEffect, useRef, useState } from 'react'
 import { Botao } from '../../botao'
-import { PraticaDireta, Programa } from '../programa'
+import { PraticaDireta, PraticaNaAula, Programa } from '../programa'
 import { Fruta, Moeda } from './arte'
 import { ajudas, historico, inicial, type Partida, retomar, titulos } from './partida'
 import { Linha, Modal } from './pecas'
@@ -42,8 +42,11 @@ export function OficinaDoPc({
   direta,
   janela: moldura,
   ...props
-}: Props & { direta?: boolean; janela: Omit<ComponentProps<typeof Programa>, 'children'> }) {
-  const Moldura = direta ? PraticaDireta : Programa
+}: Props & {
+  direta?: boolean | 'aula'
+  janela: Omit<ComponentProps<typeof Programa>, 'children'>
+}) {
+  const Moldura = direta === 'aula' ? PraticaNaAula : direta ? PraticaDireta : Programa
   const { faixa, imagens, ativo, tarefa, storage, som } = props
   const [janela, abrir] = useState<TelaAjuda | null>(null)
   const [ligado, volume] = useState(true)
@@ -361,7 +364,13 @@ export function OficinaDoPc({
                 {janela === 'ajuda' ? (
                   <>
                     <p>{ajudas[faixa]}</p>
-                    {tarefa && <p>Ao atingir a meta, volte à atividade para conferir.</p>}
+                    {tarefa && (
+                      <p>
+                        {tarefa.naAula
+                          ? 'Ao atingir a meta, conclua a rodada e confira.'
+                          : 'Ao atingir a meta, volte à atividade para conferir.'}
+                      </p>
+                    )}
                     {!feira && <small>Você está usando valores e situações de treino.</small>}
                   </>
                 ) : janela === 'historico' ? (

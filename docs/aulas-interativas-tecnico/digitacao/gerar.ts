@@ -57,18 +57,26 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
     n === 1
       ? 'Você pode usar o teclado físico ou o da tela.'
       : 'Ative Dicas para ver a próxima tecla. Pause para rever a orientação.'
-  const titulo = 'Faça você'
+  const titulo = 'Digitação'
+  const orientar =
+    f === 'faisca'
+      ? 'Toque na tecla igual. Conclua a rodada e confira.'
+      : 'Copie o modelo, toque em Concluir rodada e depois em Conferir.'
   const pratica = rodadas(f, p, nivel, `a-${n}`, p.treino)
   const momentos = pratica.map((interaction, i) => ({
     key: chaveRodada(i),
     title: ['Para começar', 'Outra sequência', 'Última rodada'][i],
     rever: p.dica,
-    interaction,
+    interaction: { ...interaction, prompt: orientar },
   }))
   const exemplo =
     f === 'faisca' ? `Vamos começar com ${modelo}.` : `Comece com “${modelo}”. ${ajuda}`
   // A orientação e o caderno apoiam a prática. Só as três rodadas são critérios de conclusão.
   const blocks = [
+    {
+      key: 'video-1',
+      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Pratique. ${p.dica} Demonstre “${modelo}” no teclado e mostre como concluir a rodada e conferir.`,
+    },
     {
       key: 'orientacao',
       content: { kind: 'dialogue', pose: 'speaking', text: `${p.dica} ${exemplo}` },
@@ -80,7 +88,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
             content: {
               kind: 'materials',
               title: 'Passo a passo do projeto · Digitação',
-              bookPreview: true,
+              bookPreview: false,
               items: [],
             },
           },
@@ -91,7 +99,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
       content: {
         kind: 'interactive',
         title: titulo,
-        instructions: instrucao(f),
+        instructions: orientar,
         hints: [],
         required: true,
         activity: { type: 'faisca-game', momentos },

@@ -1126,16 +1126,12 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   padding: 0;
 }
 
-/* A missão do computador: o balão e o computador já são os cartões. "Faça você" e "Atividade
+/* O cartão Pratique identifica o computador. "Faça você" e "Atividade
    obrigatória" ficam para o leitor de tela. */
 .kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-missao-na-aula) {
   max-width: 69rem;
 }
 .kids-aula .sz-lesson-sections .sz-lesson-block:has(.kz-missao-na-aula) {
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-
   & .sz-lesson-requirement,
   & .sz-lesson-activity > div:has(> .sz-lesson-chip) {
     position: absolute;
