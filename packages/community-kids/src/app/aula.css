@@ -1261,37 +1261,10 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   outline: 3px solid var(--sz-ink);
   outline-offset: 4px;
 }
-.kz-material-capa {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  justify-content: center;
-  gap: 4%;
-  aspect-ratio: 2;
-  padding: 5% 6%;
-  border-radius: calc(var(--fx-raio-carta) * 0.7);
-  background: var(--kz-acao-suave);
-  color: var(--sz-action);
-}
-.kz-material-capa > svg {
-  width: 28%;
-  height: 70%;
-}
-.kz-material-capa i {
-  width: 30%;
-  aspect-ratio: 0.9;
-  border: 0.45em solid var(--sz-card);
-  border-radius: calc(var(--fx-raio) * 0.55);
-  background: linear-gradient(
-    to bottom,
-    var(--sz-ground-alt) 63%,
-    var(--sz-card) 63% 70%,
-    var(--sz-card-step) 70% 76%,
-    var(--sz-card) 76% 83%,
-    var(--sz-card-step) 83% 89%,
-    var(--sz-card) 89%
-  );
-  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+.sz-lesson-materials[data-kids] .sz-lesson-material-label {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
 }
 .sz-lesson-materials[data-kids] .sz-lesson-material-label,
 .sz-lesson-materials[data-kids] .sz-lesson-materials-title {

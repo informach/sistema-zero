@@ -87,6 +87,27 @@ describe('o bloco de materiais complementares', () => {
     expect(html).not.toContain('Obrigatório')
   })
 
+  test('no Kids, o PDF e o link têm uma ação compacta sem capa simulada', () => {
+    const html = renderToStaticMarkup(
+      <PecasDoKids>
+        {emTela([
+          {
+            ...arquivo,
+            label: 'Consultar a apostila ilustrada',
+            fileType: 'application/pdf',
+            sizeBytes: 5138022,
+          },
+          { id: 'i2', kind: 'link', label: 'Material do curso', url: 'https://exemplo.com' },
+        ])}
+      </PecasDoKids>,
+    )
+    expect(html).not.toContain('kz-material-capa')
+    expect(html).toContain('Baixar Consultar a apostila ilustrada')
+    expect(html).toContain('PDF · 4,9 MB')
+    expect(html).toContain('>Abrir</span>')
+    expect(html.match(/class="sz-lesson-material-icon"/g)).toHaveLength(2)
+  })
+
   test('a ordem desenhada é a ordem que a autora montou', () => {
     const html = render([
       { id: 'i1', kind: 'text', markdown: 'primeiro' },

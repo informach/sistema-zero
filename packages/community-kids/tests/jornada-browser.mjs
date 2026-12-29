@@ -546,8 +546,20 @@ await runKidsComponentBrowser(
                 assert.equal((await imagem.boundingBox()).height, faixa === 'faisca' ? 280 : 260)
               }
             }
-            if (cena === 'material')
-              await page.getByText('Passo a passo do projeto', { exact: true }).first().waitFor()
+            if (cena === 'material') {
+              const pdf = page.locator('[data-material="file"] .sz-lesson-material-action').first()
+              await pdf.getByText('Consultar a apostila ilustrada', { exact: true }).waitFor()
+              await pdf.getByText('PDF · 4,9 MB', { exact: true }).waitFor()
+              await pdf.getByText('Baixar', { exact: true }).waitFor()
+              const nomeInteiro = await pdf
+                .locator('.sz-lesson-material-label')
+                .evaluate(
+                  (el) =>
+                    el.scrollWidth <= el.clientWidth && getComputedStyle(el).overflow === 'visible',
+                )
+              assert.ok(nomeInteiro, 'O título da apostila deve caber mesmo no celular')
+              assert.equal(await pdf.locator('.kz-material-capa').count(), 0)
+            }
             if (abrir) {
               await page.locator(`[data-tela] [aria-label^="${abrir}"]`).first().click()
               await page.locator('[role="dialog"], dialog[open]').first().waitFor()
