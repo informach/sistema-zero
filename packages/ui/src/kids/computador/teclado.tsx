@@ -129,9 +129,10 @@ export function TecladoDoPc({
               acesa &&
               (deShift ? alvo.shift && dedo === maoDoShift(alvo.dedo) : k === alvo.tecla)
             const cima = deShift ? undefined : symbols[k]
+            const principal = shift && cima ? cima : k
             const nome = deShift
               ? `Shift ${dedo ? 'direito' : 'esquerdo'}`
-              : (NOME[k] ?? `Tecla ${k.toUpperCase()}`)
+              : (NOME[principal] ?? `Tecla ${principal.toUpperCase()}`)
             return (
               <button
                 key={k + dedo}
@@ -164,10 +165,10 @@ export function TecladoDoPc({
                   <>
                     {cima ? (
                       <small className="kz-dig-tecla__cima" aria-hidden>
-                        {cima}
+                        {shift ? k : cima}
                       </small>
                     ) : null}
-                    {k === ' ' ? 'Espaço' : k.toUpperCase()}
+                    {k === ' ' ? 'Espaço' : principal.toUpperCase()}
                     {k === 'f' || k === 'j' ? <i className="kz-dig-tecla__relevo" /> : null}
                   </>
                 )}

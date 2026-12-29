@@ -22,7 +22,7 @@ test('nas sete faixas, a Digitação da aula confere sozinha e deixa fazer de no
       new Response(child.stderr).text(),
     ])
     if (code) throw new Error(`${out}\n${err}`.slice(-16_000))
-    expect(err).toContain('9 pass')
+    expect(err).toContain('10 pass')
   } finally {
     clearTimeout(timer)
   }
