@@ -2048,8 +2048,15 @@
       .kz-jeito__bloco .kz-escolhas {
         gap: 1.125rem;
       }
-      .kz-ferramentas .kz-linha {
+      .kz-ferramentas {
         gap: 1.125rem;
+        padding: 1.375rem 1.25rem;
+        & .kz-linha {
+          gap: 1.125rem;
+        }
+        & .kz-ferramentas__alto h2 {
+          font-size: 1.75rem;
+        }
       }
       .kz-dias-parte {
         gap: 1.25rem;

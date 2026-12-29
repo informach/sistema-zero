@@ -15,6 +15,21 @@ async function conferirMeusBlocos(page) {
   const ouvir = cartao.getByRole('button', { name: 'Ouvir', exact: true })
   if (faixa === 'faisca' || faixa === 'explorador') await ouvir.waitFor()
   else assert.equal(await ouvir.count(), 0)
+  // A lista muda de altura conforme os blocos liberados. A ação acompanha o pé do cartão.
+  if (faixa === 'faisca' && page.viewportSize().width === 390) {
+    const abrir = cartao.getByRole('link', { name: 'Abrir o Estúdio' })
+    const conferirRodape = async () => {
+      const caixa = await cartao.boundingBox()
+      const acao = await abrir.boundingBox()
+      assert.deepEqual([acao.x - caixa.x, caixa.width - acao.width, acao.height], [20, 40, 68])
+      assert.equal(caixa.y + caixa.height - acao.y - acao.height, 22)
+    }
+    await conferirRodape()
+    const primeira = cartao.locator('details > summary').first()
+    await primeira.click()
+    await conferirRodape()
+    await primeira.click()
+  }
   // O modo de apoio também precisa ampliar a área clicável das extensões.
   if (page.viewportSize().width === 390) {
     const altura = await cartao.evaluate(async (el) => {
