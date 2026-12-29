@@ -53,11 +53,13 @@ function quantoAparece(el: HTMLElement): number {
 }
 /** O treino em que a pessoa está; sem nenhum em foco, o último usado ou o que mais aparece. */
 function quemOuve(alvo: Element | null): HTMLElement | null {
-  const vivas = [...rodadas].filter((el) => !el.closest('[inert], [hidden], [aria-hidden="true"]'))
+  const vivas = [...rodadas].filter(
+    (el) => !el.closest('[inert], [hidden], [aria-hidden="true"]') && quantoAparece(el) > 0,
+  )
   const daCasa = alvo && vivas.find((el) => casaDe(el).contains(alvo))
   if (daCasa) return daCasa
   if (vivas.length < 2) return vivas[0] ?? null
-  if (ultimaUsada && vivas.includes(ultimaUsada) && quantoAparece(ultimaUsada)) return ultimaUsada
+  if (ultimaUsada && vivas.includes(ultimaUsada)) return ultimaUsada
   return vivas.reduce((a, b) => (quantoAparece(b) > quantoAparece(a) ? b : a))
 }
 
@@ -167,9 +169,33 @@ export function RodadaDeDigitacao({
 
   useEffect(() => {
     marcarPausa(null)
-    if (nivel !== 2 || fim || !ativo) return
-    const relogio = setTimeout(() => marcarPausa(passo), ESPERA_DA_LUZ_MS)
-    return () => clearTimeout(relogio)
+    const el = raiz.current
+    if (nivel !== 2 || fim || !ativo || !el) return
+    // A leitura do restante da aula não conta como espera por uma pista.
+    let visivel = quantoAparece(el) > 0
+    let relogio: ReturnType<typeof setTimeout> | undefined
+    const contarEspera = () => {
+      clearTimeout(relogio)
+      marcarPausa(null)
+      if (visivel && !document.hidden)
+        relogio = setTimeout(() => marcarPausa(passo), ESPERA_DA_LUZ_MS)
+    }
+    const observador =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(([entrada]) => {
+            if (!entrada || entrada.isIntersecting === visivel) return
+            visivel = entrada.isIntersecting
+            contarEspera()
+          })
+    observador?.observe(el)
+    document.addEventListener('visibilitychange', contarEspera)
+    contarEspera()
+    return () => {
+      clearTimeout(relogio)
+      document.removeEventListener('visibilitychange', contarEspera)
+      observador?.disconnect()
+    }
   }, [nivel, fim, ativo, passo])
   useEffect(() => {
     if (!tocada) return
@@ -274,10 +300,6 @@ export function RodadaDeDigitacao({
     const espacoDoBotao =
       e.key === ' ' && pelasTeclas.current && lugar?.closest('button, a, summary')
     if (espacoDoBotao) return
-    if (fim) {
-      if (e.key === ' ') e.preventDefault()
-      return
-    }
     if (e.key === 'Shift') {
       if (!pequeno) mudar({ shift: true })
       return
@@ -318,7 +340,7 @@ export function RodadaDeDigitacao({
   // biome-ignore lint/correctness/useExhaustiveDependencies: o ouvinte entra uma vez e lê das refs
   useEffect(() => {
     const el = raiz.current
-    if (!ativo || !el) return
+    if (!ativo || fim || !el) return
     rodadas.add(el)
     const desce = (e: KeyboardEvent) => ouvirTecla.current(e)
     const sobe = (e: KeyboardEvent) => {
@@ -337,6 +359,7 @@ export function RodadaDeDigitacao({
     window.addEventListener('pointerdown', peloDedo, true)
     window.addEventListener('blur', saiu)
     return () => {
+      ultimoToque.current = 0
       rodadas.delete(el)
       if (ultimaUsada === el) ultimaUsada = null
       window.removeEventListener('keydown', desce)
@@ -344,7 +367,7 @@ export function RodadaDeDigitacao({
       window.removeEventListener('pointerdown', peloDedo, true)
       window.removeEventListener('blur', saiu)
     }
-  }, [ativo])
+  }, [ativo, fim])
 
   const botaoDosSons = (
     <BotaoDeDesenho
