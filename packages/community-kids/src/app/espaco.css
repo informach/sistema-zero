@@ -1966,3 +1966,28 @@
     padding-block: 0;
   }
 }
+
+.kz-grade .kz-porta__seta > svg {
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+}
+[data-band="faisca"] .kz-grade .kz-porta--mao {
+  & > .kz-porta__arte > .kz-ladrilho > svg {
+    width: 4.625rem;
+    height: 4.625rem;
+  }
+  & > .kz-ladrilho > svg {
+    width: 1.9375rem;
+    height: 1.9375rem;
+  }
+}
+[data-band="faisca"] .kz-jeito__bloco .kz-ladrilho > svg {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+@media (width < 40rem) {
+  [data-band="faisca"] .kz-jeito__bloco .kz-chaves .kz-ladrilho > svg {
+    width: 1.6875rem;
+    height: 1.6875rem;
+  }
+}

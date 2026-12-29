@@ -35,7 +35,7 @@ function ArteDaFerramenta({ id, className }: { id: CreativeToolId; className?: s
         background: 'color-mix(in oklab, var(--kz-cor) 14%, #fff)',
       }}
     >
-      <ToolArt tool={id} className="size-2/3 max-h-18 max-w-18" />
+      <ToolArt tool={id} className="kz-arte-ferramenta" />
     </span>
   )
 }

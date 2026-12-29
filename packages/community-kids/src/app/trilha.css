@@ -983,3 +983,9 @@
     }
   }
 }
+
+/* As abas da trilha usam uma escala própria. O curso mantém a escala das abas comuns. */
+.kz-trilha-troca .kz-abas button > svg {
+  width: 1.2em;
+  height: 1.2em;
+}
