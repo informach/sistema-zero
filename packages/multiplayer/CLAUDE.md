@@ -377,7 +377,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   no disjuntor); o editor repete a MESMA criação. Mundo recusado: `RULES_INVALID` + `hint`; runtime
   fora do ar ou mapa recusado: `OWNERSHIP_UNRESOLVED`. O mapa publicado vai às telas no `engineData` do jogo da sala (e na cópia durável).
   Segredo próprio `MP_WORLD_MAP_SECRET` (+ `MP_WORLD_MAP_RUNTIME_URL`); sem os dois, o Mundo 3D é
-  recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`.
+  recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Desde a MP-44
+  (29/12/2026) o Mundo 3D do Pro também: o documento é a árvore do Pro montada pela execução leve
+  sem DOM (o mesmo `buildWorld3dCaptureDocument`); o que ela não monta (biblioteca além do `three`,
+  região do Pinta, cenário) volta com a dica `pro-host`, sem chamar o runtime.
 - **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
   (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
   idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem

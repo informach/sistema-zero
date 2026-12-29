@@ -364,7 +364,7 @@
     "world-3d": {
       "browser": {
         "competitive-action": {
-          "evidence": "4ac89e2ad593a36b31b4ff6f20319b73da5b262a70f0cf1ad37d3bc4f6a19ca6",
+          "evidence": "0e91b8de0215816576256c6bfadd4ea1047086a5cbb29ab6799f3ea5ce09ba32",
           "artifacts": {
             "geometry:competitive-action": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
             "geometry:cooperative": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
@@ -379,12 +379,12 @@
             "terrain:cooperative": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
             "terrain:hybrid": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
             "terrain:turn-based": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
-            "world-3d-adapter": "fe38566096f4188b57f7144b7df35d1da82ec92413edd56d0499f2572e769e6a",
+            "world-3d-adapter": "e44b0b80e256c74a52347b173b0316a9c14df7030db5af5fd9353c8a3cab6b40",
             "world-3d-runtime": "fa87aeba6f8daf5434789733dc15f36a74fc757b82911b16df2afb0a6a5f7521"
           }
         },
         "cooperative": {
-          "evidence": "39f370607d21432f5c6f8a6e5529b1d320dee861fcf27940e983e326ff9c5109",
+          "evidence": "5847423328e5afec460e6a4bdf8b352595a2e34e8750c998a8a8fc125c11236f",
           "artifacts": {
             "geometry:competitive-action": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
             "geometry:cooperative": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
@@ -399,12 +399,12 @@
             "terrain:cooperative": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
             "terrain:hybrid": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
             "terrain:turn-based": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
-            "world-3d-adapter": "fe38566096f4188b57f7144b7df35d1da82ec92413edd56d0499f2572e769e6a",
+            "world-3d-adapter": "e44b0b80e256c74a52347b173b0316a9c14df7030db5af5fd9353c8a3cab6b40",
             "world-3d-runtime": "fa87aeba6f8daf5434789733dc15f36a74fc757b82911b16df2afb0a6a5f7521"
           }
         },
         "turn-based": {
-          "evidence": "1766946fc025b57cda47bd40b1616f754ab01aec853bfd0eea920882840e0651",
+          "evidence": "66614dca9795aacdd6ded3fb08c40233fd6655d5ab8a25046c6b919c289cbd74",
           "artifacts": {
             "geometry:competitive-action": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
             "geometry:cooperative": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
@@ -419,7 +419,7 @@
             "terrain:cooperative": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
             "terrain:hybrid": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
             "terrain:turn-based": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
-            "world-3d-adapter": "fe38566096f4188b57f7144b7df35d1da82ec92413edd56d0499f2572e769e6a",
+            "world-3d-adapter": "e44b0b80e256c74a52347b173b0316a9c14df7030db5af5fd9353c8a3cab6b40",
             "world-3d-runtime": "fa87aeba6f8daf5434789733dc15f36a74fc757b82911b16df2afb0a6a5f7521"
           }
         }
