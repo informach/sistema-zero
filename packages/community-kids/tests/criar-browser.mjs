@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { conferirTelas } from './fixtures/conferir-telas.mjs'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
@@ -20,9 +21,27 @@ const FAIXAS = [
 ]
 const tocar = (nome) => (p) => p.getByRole('button', { name: nome, exact: true }).first().click()
 
+async function conferirCapa(page) {
+  const { searchParams } = new URL(page.url())
+  const largura = { explorador: 400, construtor: 312, inventor: 280 }[searchParams.get('faixa')]
+  if (!largura) return
+  const arte = page.locator('.kz-continuar-na-cor .kz-destaque__arte')
+  const img = arte.locator('img').first()
+  await img.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const quadro = await arte.boundingBox()
+  const capa = await img.boundingBox()
+  assert.deepEqual(capa, quadro, 'a capa ocupa toda a coluna')
+  if (page.viewportSize().width < 640) {
+    assert.ok(Math.abs(capa.height - capa.width * 0.75) < 1, 'no celular a capa fica em 4 por 3')
+  } else if (page.viewportSize().width >= 834) {
+    assert.equal(capa.width, largura)
+  }
+}
+
 /** [tela, cena, nome da foto, faixas, toques] */
 const TELAS = [
-  ['criar', 'cheia', 'Criar', FAIXAS],
+  ['criar', 'cheia', 'Criar', FAIXAS, conferirCapa],
   ['criar', 'vazia', 'CriarVazio', FAIXAS],
   ['criar', 'fechada', 'CriarFechada', FAIXAS],
   ['criar', 'falha', 'CriarNao', FAIXAS.slice(0, 5)],
@@ -57,6 +76,7 @@ await runKidsComponentBrowser(
               nome: `${nome}-${faixa}`,
               endereco: `faixa=${faixa}&tela=${tela}&cena=${cena}`,
               toques,
+              larguras: toques === conferirCapa ? [1440, 834, 768, 390, 320] : undefined,
             })),
       ),
     }),
