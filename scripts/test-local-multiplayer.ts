@@ -318,15 +318,25 @@ function conferirExemplo(
   plano: PlanoDoExemplo,
   relatorios: readonly { exemplo?: string; final?: DecisaoDaSala; vaga: number }[],
 ) {
-  const finais = relatorios.map((relatorio) => {
+  const decisoes = relatorios.map((relatorio) => {
     if (relatorio.exemplo !== plano.id || !relatorio.final)
       throw new Error(`O computador ${relatorio.vaga} não jogou ${plano.id}: ${relatorio.exemplo}`)
-    const { tick: _tick, ...decisao } = relatorio.final
-    return JSON.stringify(decisao)
+    return relatorio.final
   })
+  // Quem fecha o jogo por último pode já não ver os que saíram: os pontos de cada um se comparam
+  // só entre as vagas que todos os computadores ainda viam no fim.
+  const vistas = decisoes.map((decisao) => Object.keys(decisao.pontos))
+  const emTodos = (vistas[0] ?? []).filter((vaga) => vistas.every((vista) => vista.includes(vaga)))
+  const finais = decisoes.map(({ tick: _tick, pontos, ...decisao }) =>
+    JSON.stringify({
+      ...decisao,
+      pontos: Object.fromEntries(emTodos.map((vaga) => [vaga, pontos[vaga]])),
+    }),
+  )
   if (new Set(finais).size !== 1)
     throw new Error(`Os computadores viram decisões diferentes da sala:\n${finais.join('\n')}`)
-  const fim = relatorios[0]!.final!
+  const fim = decisoes[0]
+  if (!fim) throw new Error(`${plano.id}: nenhum computador relatou a partida`)
   const jogadores = relatorios.length
   const erro = (motivo: string) =>
     new Error(`${plano.id}: ${motivo}. A sala decidiu: ${JSON.stringify(fim)}`)

@@ -528,7 +528,7 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
       await page.waitForTimeout(1500)
       const longe = await mesmaDecisao(page)
       expect(longe.finished, 'o pedido longe da bandeira venceu').toBe(false)
-      await levarAte(page, focar, plano, 1, plano.bandeira!, alcance * 0.6, direita, cima)
+      await levarAte(page, focar, plano, 1, plano.bandeira!, alcance * 0.8, direita, cima)
       await page.keyboard.press(plano.teclas.espaco)
       await esperarSala(
         page,
