@@ -42,6 +42,12 @@ export interface PreviewDocumentRequest {
   /** Host-owned nonce for objective observation; ordinary online/lab previews omit it.
    * Objective-checking entry points validate and supply their required scope. */
   checkScope?: string
+  /**
+   * A FOTO do mundo do Mundo 3D para o laboratório (MP-44): o documento do jogo sem partida, com
+   * os `trustedScripts` da foto. No Clássico nada muda (o documento da prévia, com o `mp` local
+   * no `transformScript`); no Pro, a árvore da foto (`buildProWorldCapture`).
+   */
+  readonly worldCapture?: true
 }
 
 /**

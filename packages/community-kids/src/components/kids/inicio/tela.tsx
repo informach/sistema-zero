@@ -38,7 +38,7 @@ const FRASE: Partial<Record<AgeBand, readonly [voltando: string, chegando: strin
 /** Os três lugares da Faísca, com a figura de cada um. */
 function Portas({ avatar }: { avatar: ReactNode }) {
   return (
-    <nav aria-label="Aonde ir" className="grid gap-(--fx-vao) sm:grid-cols-3">
+    <nav aria-label="Aonde ir" className="kz-portas-inicio grid gap-(--fx-vao) sm:grid-cols-3">
       <PortaQueFala
         lugar="aprender"
         arte={

@@ -138,9 +138,10 @@ export function isCampaignRefusal(
 class CampaignProblem extends CompilerProblem {}
 
 /**
- * O cenário do Molda (lote D; MP-36 e MP-37, 28/12/2026): no Jogo 3D e no Jogo 3D Avançado a
- * colisão do cenário entra no kernel (`moldaScene.ts`); no Mundo 3D o projeto que pede um cenário é
- * recusado com o lugar do bloco e o que trocar. Vai no caminho `$.scene`.
+ * O cenário do Molda (lote D; MP-36, MP-37 e MP-38): no Jogo 3D, no Jogo 3D Avançado e no Mundo 3D
+ * a colisão do cenário entra no kernel (`moldaScene.ts`; no Mundo 3D, como o chão do mapa). O que a
+ * partida não abre (o nome calculado, dois cenários, o cenário ausente ou grande demais) é recusado
+ * com o lugar do bloco no caminho `$.scene`.
  */
 class MoldaSceneProblem extends CompilerProblem {}
 
@@ -416,51 +417,12 @@ export async function compileMultiplayerProject(
     if (checked.value.dimension !== multiplayerEngineDimension(captured.descriptor.engineId))
       throw new CompilerProblem('A dimensão das regras precisa corresponder ao motor do jogo.')
     let compiledRules = checked.value
-    let world3dMap: World3dPublishedMap | undefined
-    if (captured.descriptor.engineId === 'world-3d') {
-      const capture = services.captureWorld3dCollisionMap
-      if (!capture)
-        return {
-          ok: false,
-          diagnostics: [
-            {
-              code: 'RULES_INVALID',
-              path: '$.world',
-              message:
-                'O mapa do Mundo 3D precisa ser conferido pelo ambiente aprovado antes de publicar.',
-            },
-          ],
-        }
-      const photo = await awaitWithSignal(
-        () => capture(structuredClone(project), signal),
-        signal,
-      ).catch((reason: unknown) => {
-        signal.throwIfAborted()
-        throw new MultiplayerWorldCaptureFailure(reason)
-      })
-      signal.throwIfAborted()
-      // Capture the response before asynchronous hashing; readers cannot change it mid-compilation.
-      const frozenPhoto = copyStudioProjectJson(photo)
-      const merged = await withWorld3dMap(compiledRules, frozenPhoto)
-      signal.throwIfAborted()
-      if (!merged.ok)
-        return {
-          ok: false,
-          diagnostics: merged.issues.map((issue) => ({
-            code: issue.code.endsWith('_EXCEEDED') ? 'RULES_BUDGET_EXCEEDED' : 'RULES_INVALID',
-            path: issue.location
-              ? `$.world.cells[${issue.location.cell.row}][${issue.location.cell.column}]`
-              : '$.world',
-            message: `${issue.message} ${issue.suggestion}`,
-          })),
-        }
-      compiledRules = merged.rules
-      world3dMap = merged.map
-    }
+    // O cenário do Molda (MP-36): o chão e as paredes do cenário, lidos da cena do projeto como o
+    // jogo individual os lê. No Mundo 3D (MP-38) eles viram o chão do mapa; nos outros motores,
+    // corpos parados depois das regras. A leitura vem antes da foto do mundo: um cenário ausente ou
+    // grande demais é recusado sem chamar o ambiente aprovado.
+    let sceneRead: Extract<MoldaSceneRead, { ok: true }> | null = null
     if (moldaScene && sceneModule) {
-      // MP-36: o chão e as paredes do cenário do Molda, lidos da cena do projeto como o jogo
-      // individual os lê, viram corpos parados do kernel.
-      const { withMoldaSceneCollision } = sceneModule
       const reader = services.readMoldaSceneCollision
       if (!reader)
         return {
@@ -496,9 +458,80 @@ export async function compileMultiplayerProject(
         }
       })
       signal.throwIfAborted()
-      const merged = read.ok
-        ? await withMoldaSceneCollision(compiledRules, read.collision, read.name)
-        : read
+      if (!read.ok)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code:
+                read.issue.code === 'SCENE_BUDGET_EXCEEDED'
+                  ? 'RULES_BUDGET_EXCEEDED'
+                  : 'RULES_INVALID',
+              path: '$.scene',
+              message: read.issue.message,
+              location: moldaScene.location,
+            },
+          ],
+        }
+      sceneRead = read
+    }
+    let world3dMap: World3dPublishedMap | undefined
+    if (captured.descriptor.engineId === 'world-3d') {
+      const capture = services.captureWorld3dCollisionMap
+      if (!capture)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code: 'RULES_INVALID',
+              path: '$.world',
+              message:
+                'O mapa do Mundo 3D precisa ser conferido pelo ambiente aprovado antes de publicar.',
+            },
+          ],
+        }
+      const photo = await awaitWithSignal(
+        () => capture(structuredClone(project), signal),
+        signal,
+      ).catch((reason: unknown) => {
+        signal.throwIfAborted()
+        throw new MultiplayerWorldCaptureFailure(reason)
+      })
+      signal.throwIfAborted()
+      // Capture the response before asynchronous hashing; readers cannot change it mid-compilation.
+      const frozenPhoto = copyStudioProjectJson(photo)
+      const merged = await withWorld3dMap(
+        compiledRules,
+        frozenPhoto,
+        moldaScene && sceneRead
+          ? {
+              id: moldaScene.value as string,
+              name: sceneRead.name,
+              collision: sceneRead.collision,
+            }
+          : undefined,
+      )
+      signal.throwIfAborted()
+      if (!merged.ok)
+        return {
+          ok: false,
+          diagnostics: merged.issues.map((issue) => ({
+            code: issue.code.endsWith('_EXCEEDED') ? 'RULES_BUDGET_EXCEEDED' : 'RULES_INVALID',
+            path: issue.location
+              ? `$.world.cells[${issue.location.cell.row}][${issue.location.cell.column}]`
+              : '$.world',
+            message: `${issue.message} ${issue.suggestion}`.trim(),
+          })),
+        }
+      compiledRules = merged.rules
+      world3dMap = merged.map
+    } else if (moldaScene && sceneModule && sceneRead) {
+      const { withMoldaSceneCollision } = sceneModule
+      const merged = await withMoldaSceneCollision(
+        compiledRules,
+        sceneRead.collision,
+        sceneRead.name,
+      )
       signal.throwIfAborted()
       if (!merged.ok)
         return {

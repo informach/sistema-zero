@@ -98,14 +98,8 @@ describe('MP-52: o conhecimento do Multiplayer sai das fontes reais', () => {
       expect(labSupport(project('pro')).ok).toBe(false)
       expect(support.classicRoom).toBe(true)
       // MP-50: o Pro JavaScript abre a sala com as cópias do Estúdio (sem a árvore, o labSupport
-      // acima recusa); o Mundo 3D do Pro ainda não (a foto do mundo).
-      expect(support.pro).toBe(
-        language === 'python'
-          ? 'no-room'
-          : engineId === 'world-3d'
-            ? 'code-without-room'
-            : 'code-with-room',
-      )
+      // acima recusa); desde a MP-44, também o Mundo 3D do Pro (a foto da árvore do Pro).
+      expect(support.pro).toBe(language === 'python' ? 'no-room' : 'code-with-room')
       expect(support.webCopy).toBe(language === 'python' ? 'refused' : 'opens-published-game')
     }
     expect(MULTIPLAYER_SCREEN_PHRASES.pythonWebCopy).toBe(PYTHON_MULTIPLAYER_EXPORT_REFUSAL)
@@ -216,7 +210,9 @@ describe('MP-52: a seção de cada motor (revisão de amostra por motor)', () =>
       language: 'javascript',
       capabilities: { kind: 'pro' },
     })
-    expect(world.content).toContain('O Mundo 3D do Pro ainda não abre sala')
+    // MP-44: o Mundo 3D do Pro abre a sala como os outros motores JavaScript.
+    expect(world.content).toContain('As quatro telas e a sala abrem o jogo Pro')
+    expect(world.content).not.toContain('ainda não abre sala')
     const python = getMultiplayerKnowledge({
       engineId: 'python-turtle',
       language: 'python',
