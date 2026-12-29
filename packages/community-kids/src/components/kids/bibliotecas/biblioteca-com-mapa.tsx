@@ -18,6 +18,7 @@ const NO_ENDERECO: Record<Materia, string> = {
   matematica: 'matematica',
   financas: 'educacao-financeira',
   digitacao: 'digitacao',
+  empreendedorismo: 'empreendedorismo',
   computacao: 'computacao',
 }
 
@@ -110,8 +111,8 @@ export function BibliotecaComMapa({
       niveis={niveisDaTrilha ?? vizinhas.niveis}
       final={
         final ??
-        (materia === 'digitacao' && vizinhas.final
-          ? { ...vizinhas.final, nome: MATERIAS.digitacao.final }
+        ((materia === 'digitacao' || materia === 'empreendedorismo') && vizinhas.final
+          ? { ...vizinhas.final, nome: MATERIAS[materia].final }
           : vizinhas.final)
       }
     />

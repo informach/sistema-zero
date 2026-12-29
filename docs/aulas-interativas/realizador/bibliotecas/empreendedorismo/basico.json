@@ -1,0 +1,1037 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-realizador-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-realizador-basico",
+    "title": "Empreendedorismo · Realizador · Básico",
+    "description": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Proposta de serviço",
+      "invitation": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+      "label": "Oficina de Ideias"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "rl.oficina.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Proposta de serviço",
+        "description": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Proposta de serviço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-1",
+                      "band": "realizador",
+                      "title": "Proposta de serviço",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Proposta de serviço",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Proposta de serviço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-2",
+                      "band": "realizador",
+                      "title": "Proposta de serviço",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Proposta de serviço",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "2,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Proposta de serviço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-3",
+                      "band": "realizador",
+                      "title": "Proposta de serviço",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Proposta de serviço",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "2,1"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Proposta de serviço",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+              "objective": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "rl.oficina.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-realizador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "rl.oficina.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Preço negociado",
+        "description": "Comparar preços e custos.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Comparar preços e custos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some os gastos iniciais aos da entrega antes de propor um valor."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Some os gastos iniciais aos da entrega antes de propor um valor.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Some os gastos iniciais aos da entrega antes de propor um valor."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Preço negociado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-s10-1",
+                      "band": "realizador",
+                      "title": "Preço negociado",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Preço negociado",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-s10-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Preço negociado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-s10-2",
+                      "band": "realizador",
+                      "title": "Preço negociado",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Preço negociado",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-s10-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Preço negociado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-s10-3",
+                      "band": "realizador",
+                      "title": "Preço negociado",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Preço negociado",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-s10-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "2,0"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Preço negociado",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Comparar preços e custos.",
+              "objective": "Comparar preços e custos.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Some os gastos iniciais aos da entrega antes de propor um valor."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "rl.oficina.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-realizador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "rl.oficina.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Termos do contrato",
+        "description": "Calcular o adiantamento.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Calcular o adiantamento.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Multiplique o preço pela fração negociada como entrada."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Multiplique o preço pela fração negociada como entrada.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Multiplique o preço pela fração negociada como entrada."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Termos do contrato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Multiplique o preço pela fração negociada como entrada."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-s11-1",
+                      "band": "realizador",
+                      "title": "Termos do contrato",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Multiplique o preço pela fração negociada como entrada.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Termos do contrato",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Multiplique o preço pela fração negociada como entrada.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-s11-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Termos do contrato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Multiplique o preço pela fração negociada como entrada."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-s11-2",
+                      "band": "realizador",
+                      "title": "Termos do contrato",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Multiplique o preço pela fração negociada como entrada.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Termos do contrato",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Multiplique o preço pela fração negociada como entrada.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-s11-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "2,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Termos do contrato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Multiplique o preço pela fração negociada como entrada."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-s11-3",
+                      "band": "realizador",
+                      "title": "Termos do contrato",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Multiplique o preço pela fração negociada como entrada.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Termos do contrato",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Multiplique o preço pela fração negociada como entrada.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-s11-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,0"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Termos do contrato",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Calcular o adiantamento.",
+              "objective": "Calcular o adiantamento.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Multiplique o preço pela fração negociada como entrada."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "rl.oficina.3",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-realizador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

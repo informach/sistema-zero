@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-arquiteto-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-arquiteto-basico",
+    "title": "Empreendedorismo · Arquiteto · Básico",
+    "description": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Fábrica de cadernos",
+      "invitation": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+      "label": "Oficina de Ideias"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "aq.oficina.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Fábrica de cadernos",
+        "description": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some o gasto com material e o custo dos dias de trabalho."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Some o gasto com material e o custo dos dias de trabalho.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Some o gasto com material e o custo dos dias de trabalho."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Fábrica de cadernos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-1",
+                      "band": "arquiteto",
+                      "title": "Fábrica de cadernos",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some o gasto com material e o custo dos dias de trabalho.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Fábrica de cadernos",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some o gasto com material e o custo dos dias de trabalho.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Fábrica de cadernos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-2",
+                      "band": "arquiteto",
+                      "title": "Fábrica de cadernos",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some o gasto com material e o custo dos dias de trabalho.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Fábrica de cadernos",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some o gasto com material e o custo dos dias de trabalho.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Fábrica de cadernos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-3",
+                      "band": "arquiteto",
+                      "title": "Fábrica de cadernos",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some o gasto com material e o custo dos dias de trabalho.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Fábrica de cadernos",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some o gasto com material e o custo dos dias de trabalho.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,2"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Fábrica de cadernos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Escolha material e equipe para entregar no prazo com o lucro pedido.",
+              "objective": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Some o gasto com material e o custo dos dias de trabalho."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "aq.oficina.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-arquiteto"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "aq.oficina.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Equipe da vez",
+        "description": "Calcular a capacidade necessária.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Calcular a capacidade necessária.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare a quantidade que a equipe consegue entregar com o pedido."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Compare a quantidade que a equipe consegue entregar com o pedido.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Compare a quantidade que a equipe consegue entregar com o pedido."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Equipe da vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s10-1",
+                      "band": "arquiteto",
+                      "title": "Equipe da vez",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Equipe da vez",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s10-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Equipe da vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s10-2",
+                      "band": "arquiteto",
+                      "title": "Equipe da vez",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Equipe da vez",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s10-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Equipe da vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s10-3",
+                      "band": "arquiteto",
+                      "title": "Equipe da vez",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Equipe da vez",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s10-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,2"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equipe da vez",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Calcular a capacidade necessária.",
+              "objective": "Calcular a capacidade necessária.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Compare a quantidade que a equipe consegue entregar com o pedido."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "aq.oficina.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-arquiteto"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "aq.oficina.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Preço do papel",
+        "description": "Estimar o custo total do material.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Estimar o custo total do material.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Multiplique o preço de um caderno pelo tamanho da encomenda."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Multiplique o preço de um caderno pelo tamanho da encomenda.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Multiplique o preço de um caderno pelo tamanho da encomenda."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Preço do papel",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s11-1",
+                      "band": "arquiteto",
+                      "title": "Preço do papel",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Preço do papel",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s11-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Preço do papel",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s11-2",
+                      "band": "arquiteto",
+                      "title": "Preço do papel",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Preço do papel",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s11-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Preço do papel",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s11-3",
+                      "band": "arquiteto",
+                      "title": "Preço do papel",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Preço do papel",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 11
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s11-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Preço do papel",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Estimar o custo total do material.",
+              "objective": "Estimar o custo total do material.",
+              "prerequisites": ["Pode começar com as orientações do Zappy."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Multiplique o preço de um caderno pelo tamanho da encomenda."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "aq.oficina.3",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-arquiteto"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

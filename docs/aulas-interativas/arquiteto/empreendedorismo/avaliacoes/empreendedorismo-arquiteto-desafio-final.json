@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-arquiteto-desafio-final",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-arquiteto-desafio-final",
+    "title": "Empreendedorismo · Arquiteto · Desafio final",
+    "description": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A gráfica do bairro",
+      "invitation": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+      "label": "Oficina de Ideias · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "aq.oficina.10",
+      "contentVersion": 2,
+      "content": {
+        "title": "A gráfica do bairro",
+        "description": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare os custos de cada combinação viável dentro do prazo da encomenda."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Desafio final",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · A gráfica do bairro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s18-1",
+                      "band": "arquiteto",
+                      "title": "A gráfica do bairro",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A gráfica do bairro",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 18
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s18-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.10:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · A gráfica do bairro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s18-2",
+                      "band": "arquiteto",
+                      "title": "A gráfica do bairro",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A gráfica do bairro",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 18
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s18-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "0,1"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.10:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · A gráfica do bairro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": [
+                      "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-aq-s18-3",
+                      "band": "arquiteto",
+                      "title": "A gráfica do bairro",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A gráfica do bairro",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 18
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-aq-s18-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "aq.oficina.10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "aq.oficina.10:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "A gráfica do bairro",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+              "objective": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+              "prerequisites": ["Ter praticado o nível Avançado."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "aq.oficina.10",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-arquiteto"],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

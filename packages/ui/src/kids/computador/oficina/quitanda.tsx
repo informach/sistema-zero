@@ -1,9 +1,9 @@
 import {
-  compras,
+  cestaPedida,
+  compraPedida,
   conferirPedido,
   frutas,
   moedas,
-  pedidos,
   totalCesta,
 } from '@sistemazero/core/activity-games/oficina'
 import { HandHeart, Plus, ShoppingBasket, X } from 'lucide-react'
@@ -18,8 +18,8 @@ export function Quitanda({ dados, faixa, atualiza, bip, ouvir, imagens, proximo,
   const [erro, avisar] = useState('')
   const { dia, cesta, etapa } = dados
   const acertou = etapa === 'resultado'
-  const compra = faixa === 'explorador' ? compras[dia] : undefined
-  const pedido = pedidos[dia]!
+  const compra = faixa === 'explorador' ? compraPedida(dia) : undefined
+  const pedido = cestaPedida(dia)
   const quantidade = compra?.quantidade ?? pedido.length
   const pedidoTexto =
     compra?.texto ??
@@ -27,7 +27,8 @@ export function Quitanda({ dados, faixa, atualiza, bip, ouvir, imagens, proximo,
       'Quero duas maçãs!',
       'Uma banana e um cacho de uvas, por favor!',
       'Quero uma fruta de cada tipo!',
-    ][dia]!
+    ][dia] ??
+    'Quero ' + pedido.map((t) => (t === 'uva' ? 'um cacho de uvas' : 'uma ' + t)).join(', ') + '.'
   const fala =
     erro ||
     (acertou
@@ -80,7 +81,7 @@ export function Quitanda({ dados, faixa, atualiza, bip, ouvir, imagens, proximo,
             <button
               type="button"
               key={t}
-              draggable={!acertou && cesta.length < pedido.length}
+              draggable={!acertou && cesta.length < quantidade}
               onDragStart={(e) => {
                 e.dataTransfer.setData('text/plain', t)
                 arrastar(t)

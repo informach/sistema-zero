@@ -188,7 +188,7 @@ export function MapaDasMissoes({
   )
 }
 
-export function MapaDigitacao({
+export function MapaDaPratica({
   items,
   desenho,
   origem,

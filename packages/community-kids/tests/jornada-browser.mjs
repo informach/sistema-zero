@@ -106,6 +106,7 @@ const ROTEIROS = [
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
   ['aula', 'ajuda', 'AulaAjuda'],
+  ['aula', 'ajuda-sem-voz', 'AulaAjudaSemVoz'],
   ['aula', 'video', 'AulaVideo'],
   ['aula', 'antes', 'AulaVideoAntes'],
   ['aula', 'faca', 'AulaFaca'],
@@ -449,10 +450,14 @@ await runKidsComponentBrowser(
                 )
               }
             }
-            if (nome === 'AulaAjuda') {
+            if (nome === 'AulaAjuda' || nome === 'AulaAjudaSemVoz') {
+              const comVoz = nome === 'AulaAjuda'
               await page.locator('.sz-lesson-nav-help').first().click()
               const janela = page.locator('.kz-ajuda--aula')
-              await janela.locator('[data-sz-voice-input]').waitFor()
+              await janela.waitFor()
+              const voz = janela.locator('[data-sz-voice-input]')
+              if (comVoz) await voz.waitFor()
+              else assert.equal(await voz.count(), 0)
               if (faixa === 'faisca' || faixa === 'explorador') {
                 await janela.locator('.kz-escolha').nth(1).click()
               } else {
@@ -461,7 +466,24 @@ await runKidsComponentBrowser(
               }
               await page.evaluate(() => document.fonts.ready)
               await page.waitForTimeout(400)
-              if (largura < 640 && faixa !== 'faisca') {
+              if (largura === 1440 && altura === 900) {
+                const topo = {
+                  faisca: 158,
+                  explorador: 155,
+                  construtor: 252,
+                  inventor: 268,
+                  arquiteto: 282,
+                  visionario: 286,
+                  realizador: 289,
+                }
+                const fechar = await janela.locator('.kz-janela__fechar').boundingBox()
+                assert.equal(
+                  Math.round(fechar.y),
+                  topo[faixa],
+                  'posição de Fechar com ou sem ditado',
+                )
+              }
+              if (comVoz && largura < 640 && faixa !== 'faisca') {
                 const campo = janela.locator('textarea')
                 const medidas = await campo.evaluate((el) => ({
                   altura: el.clientHeight,
