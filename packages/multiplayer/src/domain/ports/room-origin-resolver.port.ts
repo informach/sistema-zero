@@ -69,9 +69,10 @@ export type RoomOriginResolution =
 
 /**
  * O motivo do Mundo 3D recusado para a sala online: a foto do mundo no studio-runtime
- * (`world-pending`, `world`, `page`) ou o mundo grande demais para a partida (`world-budget`, MP-38).
+ * (`world-pending`, `world`, `page`), o mundo grande demais para a partida (`world-budget`, MP-38)
+ * ou o Mundo 3D do Pro que a foto do servidor ainda não monta (`pro-host`, MP-44).
  */
-export type RoomRefusalHint = 'world-pending' | 'world' | 'page' | 'world-budget'
+export type RoomRefusalHint = 'world-pending' | 'world' | 'page' | 'world-budget' | 'pro-host'
 
 /**
  * Fonte confiável da origem do jogo de uma sala. O pedido diz só QUAL origem (o tipo e o id, e no

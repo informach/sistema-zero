@@ -1,0 +1,384 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-24-codigos",
+  "title": "Códigos e números escondidos",
+  "blocks": [
+    {
+      "key": "video-24-ideia",
+      "plannedVideo": "Título: A balança e a equação\n\nFala integral e direção visual no roteiro 24-codigos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-24-aplicar",
+      "plannedVideo": "Título: A pista que tem um símbolo só\n\nFala integral e direção visual no roteiro 24-codigos.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe uma pessoa demorou muito mais, a média pode mudar bastante. Vou comparar a mediana e agrupar os tempos por faixas."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tirar o mesmo dos dois lados mantém a balança reta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire os 4 cubinhos soltos dos dois lados da balança, um de cada vez.",
+                "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 1,
+                  "soltas": 4,
+                  "total": 18,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Tirar o 4", "Repartir", "Conferir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Duas peças e mais 4 somam 18. Cada peça vale mais que 4?",
+                    "opcoes": ["Mais que 4", "Menos que 4"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 2 peças e 4",
+                    "linhas": [
+                      "Duas peças iguais e mais 4 unidades somam 18.",
+                      "Reparto 18 entre as duas peças: 18 ÷ 2 = 9.",
+                      "Confiro: 9 + 9 = 18.",
+                      "Resposta: cada peça vale 9."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Tiro o 4: sobram 14, e cada peça vale 14.",
+                      "Reparto 18 em 3 partes: as 2 peças e o 4.",
+                      "Tiro 4 dos dois lados: sobram 14 para 2 peças, 14 ÷ 2 = 7."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "22 é 18 mais 4. Tirar é menos: conte o que ficou do lado do 18."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Os 4 já saíram. Conte os cubinhos que ficaram do lado do 18."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Os 4 já saíram. Conte os cubinhos que ficaram do lado do 18."
+                        }
+                      ],
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 18."
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 é para as duas peças. Reparta o 14 nas duas."
+                        },
+                        {
+                          "valor": 28,
+                          "fala": "28 é 14 vezes 2. Repartir é dividir: 14 em 2 partes iguais."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "18 ÷ 2 reparte também os 4 cubinhos soltos. Reparta só o que ficou com as peças."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Duas peças de 6 dão 12, não 14."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Duas peças de 8 dão 16, não 14."
+                        }
+                      ],
+                      "outro": "Confira: duas peças iguais que juntas dão 14."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 são só as duas peças. Some também o 4."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "São duas peças, e mais os 4 cubinhos."
+                        }
+                      ],
+                      "outro": "Confira: some as duas peças e os 4 cubinhos."
+                    }
+                  ],
+                  "explanation": "Isso! Cada peça vale 7: 7 + 7 + 4 = 18.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "Esta conferência esqueceu as 4 unidades. O erro começou antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "14 são as duas peças juntas. Falta repartir em 2.",
+                      "O 4 não é uma peça igual às outras: são 4 unidades soltas.",
+                      "Isso! Cada peça vale 7: 7 + 7 + 4 = 18."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: comece pela pista que tem um símbolo só. Confira os valores em todas as pistas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 24."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 2,
+                  "pistas": [24, 31],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Estrela + estrela = 24 e estrela + lua = 31. A lua vale menos que a estrela?",
+                    "opcoes": ["Menos", "Mais"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para a estrela e a lua",
+                    "linhas": [
+                      "Pista 1: estrela + estrela = 24.",
+                      "Pista 2: estrela + lua = 31.",
+                      "Testei estrela 11 e lua 20: 11 + 20 = 31. Serve!",
+                      "Pista 3: 20 + 20 + 11 = 51."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Nada: 11 + 20 = 31 confere a pista 2.",
+                      "Os valores servem em todas as pistas: a pista 1 dá estrela 12, e a lua 19.",
+                      "Deveria testar estrela 20 e lua 11."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 12
+                    },
+                    {
+                      "certo": 19
+                    },
+                    {
+                      "certo": 50,
+                      "erros": [
+                        {
+                          "valor": 31,
+                          "fala": "São três símbolos: duas luas e uma estrela."
+                        },
+                        {
+                          "valor": 43,
+                          "fala": "A pista 3 tem duas luas e uma estrela, não duas estrelas."
+                        }
+                      ],
+                      "outro": "Use os mesmos valores das outras pistas."
+                    }
+                  ],
+                  "explanation": "Estrela 12 e lua 19 em todas as pistas. A pista 3 dá 50.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: é a pista 1.",
+                      "Esta está certa: é a pista 2.",
+                      "",
+                      "A conta está certa, mas usa os valores errados. Procure antes."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Confere uma pista só. Na pista 1, 11 + 11 = 22, e não 24.",
+                      "Estrela 12 e lua 19 em todas as pistas. A pista 3 dá 50.",
+                      "Também não: 20 + 20 = 40 na pista 1. Comece pela pista que só tem estrelas."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um tempo fora da curva",
+              "rever": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre os dados. Altere apenas uma célula da planilha. Selecione o censo e frequência por intervalo. Registre e explique a mudança.",
+                "hints": [
+                  "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-24-3",
+                  "band": "arquiteto",
+                  "title": "Um tempo fora da curva",
+                  "goal": "Registre os dados. Altere apenas uma célula da planilha. Selecione o censo e frequência por intervalo. Registre e explique a mudança.",
+                  "help": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois.",
+                  "apps": ["Planilha"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Para mostrar quantas pessoas caem em cada faixa, o que usar?",
+                      "choices": ["Frequências por intervalo", "Uma linha unindo turnos sem ordem"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Planilha",
+                      "say": "Registre os dados. Altere apenas uma célula da planilha. Selecione o censo e frequência por intervalo. Registre e explique a mudança.",
+                      "tip": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Planilha",
+                      "say": "Registre os dados. Altere apenas uma célula da planilha. Selecione o censo e frequência por intervalo. Registre e explique a mudança.",
+                      "tip": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Planilha",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "dispersao"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-24-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Frequências por intervalo"],
+                      "hint": "A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,0]"],
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,42],0,3,2,0]"],
+                    ["revisarLab", "V1 → V2 · Frequências por intervalo"],
+                    ["campo:fim", "Frequências por intervalo"]
+                  ],
+                  "explanation": "Frequências por intervalo. A frequência conta as pessoas em cada faixa. Compare a amplitude antes e depois."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A balança e a equação",
+      "objective": "Achar o valor escondido tirando o mesmo dos dois lados da balança e repartindo o resto, e descobrir dois símbolos começando pela pista que tem um símbolo só, conferindo os valores em todas as pistas.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A pista que tem um símbolo só",
+      "objective": "Achar o valor escondido tirando o mesmo dos dois lados da balança e repartindo o resto, e descobrir dois símbolos começando pela pista que tem um símbolo só, conferindo os valores em todas as pistas.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o valor escondido tirando o mesmo dos dois lados da balança e repartindo o resto, e descobrir dois símbolos começando pela pista que tem um símbolo só, conferindo os valores em todas as pistas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

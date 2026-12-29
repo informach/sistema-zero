@@ -1,0 +1,470 @@
+{
+  "aula": 15,
+  "titulo": "Garantir exige olhar o pior caso",
+  "manifesto": "cursos/matematica-olimpica/15-gavetas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No acampamento da escola, a lanterna do Dedé apagou. Na sacola, há meias pretas e brancas misturadas, e ele precisa de duas da mesma cor. [curious] Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor? [short pause] Fácil: e se ele tirar a sacola inteira de uma vez? [thoughtful] Garante, Zappy, mas a graça é achar o menor número que dá certeza. Duas podem dar certo, se ele tiver sorte. Mas pode vir uma preta e uma branca. [confident, clear, unhurried voice] Esse é o pior caso: espalhar o máximo sem chegar lá. A terceira meia vai ser preta ou branca, e as duas cores já estão na mão. Três meias garantem um par. [pleased, lively voice] Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma. [curious] E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora? [short pause] [confident, clear, unhurried voice] Duas pretas e duas brancas: quatro meias sem conseguir. A quinta garante. [upbeat, encouraging voice] Mostre nos dedos o pior caso das três meias e, depois, a que garante. [short pause] Com quatro meias ainda pode empatar. A quinta desempata.",
+      "cena": {
+        "clipe": "video-15-ideia",
+        "aula": 15,
+        "titulo": "Meias no escuro",
+        "duracaoEstimadaS": 84,
+        "elenco": ["helena", "dede-inventor", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-acampamento"
+        },
+        "cenario": "acampamento-da-escola",
+        "objetos": [
+          "sacola-de-meias",
+          "meia-preta",
+          "meia-branca",
+          "lanterna",
+          "quadro-de-investigacao",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "No acampamento da escola, a lanterna do Dedé apagou.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Duas podem dar certo, se ele tiver sorte.",
+            "plano": "detalhe",
+            "alvo": "meias"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No acampamento da escola, a lanterna do Dedé apagou.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Barraca à noite; Dedé de jaqueta corta-vento, com a lanterna apagada na mão, diante de uma sacola de meias. Helena à esquerda."
+          },
+          {
+            "ancora": "No acampamento da escola, a lanterna do Dedé apagou.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No acampamento da escola, a lanterna do Dedé apagou.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação pulsa."
+          },
+          {
+            "ancora": "Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Fácil: e se ele tirar a sacola inteira de uma vez?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Fácil: e se ele tirar a sacola inteira de uma vez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Fácil: e se ele tirar a sacola inteira de uma vez?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Duas podem dar certo, se ele tiver sorte.",
+            "alvo": "meias",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas meias saem da sacola: uma preta e uma branca, lado a lado."
+          },
+          {
+            "ancora": "Duas podem dar certo, se ele tiver sorte.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Esse é o pior caso: espalhar o máximo sem chegar lá.",
+            "alvo": "meias",
+            "mecanismo": "troca-estado",
+            "detalhe": "Uma terceira meia sai, ainda cinza; ela se divide em duas possibilidades, preta e branca, e cada uma forma par com a meia igual."
+          },
+          {
+            "ancora": "Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste do quadro, “pior caso + 1”, com o pior caso desenhado como uma meia de cada cor."
+          },
+          {
+            "ancora": "E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Duas pretas e duas brancas: quatro meias sem conseguir.",
+            "alvo": "meias",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Quatro meias em dois montes, 2 pretas e 2 brancas; uma quinta meia pulsa acima delas."
+          },
+          {
+            "ancora": "Mostre nos dedos o pior caso das três meias e, depois, a que garante.",
+            "alvo": "meias",
+            "mecanismo": "contorno",
+            "detalhe": "Os dois montes de 2 e a quinta meia, parados."
+          },
+          {
+            "ancora": "Mostre nos dedos o pior caso das três meias e, depois, a que garante.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as quatro meias do pior caso, duas pretas e duas brancas, e a quinta pulsando, enquanto quem assiste mostra nos dedos a conta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe? [engaging, energetic, conversational voice] O Dedé testou: tirou cartas várias vezes e anotou quando apareceram três iguais. Em todos os testes, seis ou sete cartas bastaram. A Debinha montou o pior caso: duas cartas de cada naipe. São oito cartas, e ainda não há três iguais. [curious] Os testes do Dedé deram certo com menos cartas. Por que eles não bastam para garantir? [short pause] [pleased, lively voice] Porque testes que deram certo mostram que é possível, e não que sempre acontece. Os oito da Debinha provam que oito ainda podem falhar, e a nona carta força um naipe a ter três. [confident, clear, unhurried voice] No pior caso, todos os montes ficam com uma a menos do que o pedido. Depois, mais uma.\n\n[engaging, energetic, conversational voice] Distribuir por igual adia o momento em que uma caixa recebe a peça decisiva. Posso impor também um limite de peças por caixa.\n\n[upbeat, encouraging voice] Agora é a sua vez, com caixas. O plano tem três passos: pior caso, dois em cada; mais uma; e contar. [engaging, energetic, conversational voice] São cinco caixas, e a meta é garantir três peças numa delas. [curious] Antes de pôr, aposte: três peças bastam, ou precisa de mais? [short pause] [upbeat, encouraging voice] Distribua as peças e teste o pior caso.",
+      "cena": {
+        "clipe": "video-15-ideia-1",
+        "aula": 15,
+        "titulo": "Testar ou montar o pior caso",
+        "duracaoEstimadaS": 94,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "baralho",
+          "carta-de-naipe",
+          "monte-de-cartas",
+          "folha-de-testes",
+          "cartao-do-plano",
+          "caixa-do-jogo",
+          "peca-do-jogo",
+          "computador-iv-2-15-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe?",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé testou: tirou cartas várias vezes e anotou quando apareceram três iguais.",
+            "plano": "comparacao",
+            "alvo": "testes-do-dede"
+          },
+          {
+            "ancora": "No pior caso, todos os montes ficam com uma a menos do que o pedido.",
+            "plano": "detalhe",
+            "alvo": "montes-da-debinha"
+          },
+          {
+            "ancora": "Distribuir por igual adia o momento em que uma caixa recebe a peça decisiva",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-15-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com caixas.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São cinco caixas, e a meta é garantir três peças numa delas.",
+            "plano": "conjunto",
+            "alvo": "caixas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe?",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; um baralho na mesa e os quatro naipes desenhados no quadro branco; Dedé e Debinha de uniforme, um de cada lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé testou: tirou cartas várias vezes e anotou quando apareceram três iguais.",
+            "alvo": "testes-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a folha de testes do Dedé: cinco linhas, com 6, 7, 6, 7 e 6 cartas."
+          },
+          {
+            "ancora": "A Debinha montou o pior caso: duas cartas de cada naipe.",
+            "alvo": "montes-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade direita, na mesma altura, quatro montes de 2 cartas, um por naipe; embaixo, 4 × 2 = 8."
+          },
+          {
+            "ancora": "Os testes do Dedé deram certo com menos cartas. Por que eles não bastam para garantir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque testes que deram certo mostram que é possível, e não que sempre acontece.",
+            "alvo": "montes-da-debinha",
+            "mecanismo": "troca-estado",
+            "detalhe": "Uma nona carta cai sobre um dos montes, que vira 3 e acende; as linhas do Dedé ficam com o rótulo “Possível”, e os montes, com “Garantido”."
+          },
+          {
+            "ancora": "No pior caso, todos os montes ficam com uma a menos do que o pedido.",
+            "alvo": "montes-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Os quatro montes de 2 com o rótulo “3 − 1” em cima de cada um; a nona carta ao lado com “+ 1”."
+          },
+          {
+            "ancora": "Distribuir por igual adia o momento em que uma caixa recebe a peça decisiva",
+            "alvo": "computador-iv-2-15-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar O limite das caixas. Demonstrar com outros dados. Distribuir por igual adia o momento em que uma caixa recebe a peça decisiva. Posso impor também um limite de peças por caixa. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com caixas.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 2 em cada”, “Mais uma”, “Contar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com caixas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São cinco caixas, e a meta é garantir três peças numa delas.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as cinco caixas vazias e as peças fora delas."
+          },
+          {
+            "ancora": "São cinco caixas, e a meta é garantir três peças numa delas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pôr, aposte: três peças bastam, ou precisa de mais?",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça entra nas caixas."
+          },
+          {
+            "ancora": "Antes de pôr, aposte: três peças bastam, ou precisa de mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as cinco caixas vazias do jogo e as peças fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas. Para garantir duas da mesma cor, três bolinhas bastam. [confident, clear, unhurried voice] Achei a regra: é sempre o número de cores mais um. [thoughtful] Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas. [curious] Três bolinhas garantem mesmo três da mesma cor? [short pause] [reassuring, encouraging voice] Não garantem: pode vir laranja, branca e laranja, só duas iguais. A regra bateu no primeiro caso porque ele pedia duas; ela não diz o porquê. [confident, clear, unhurried voice] O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir. A quinta garante. [engaging, energetic, conversational voice] Uma conta que deu certo num caso ainda é uma hipótese. A regra segura vem do pior caso. [upbeat, encouraging voice] Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor? [short pause] Garantir é acertar até no pior caso.",
+      "cena": {
+        "clipe": "video-15-conferir",
+        "aula": 15,
+        "titulo": "Olho no raciocínio: uma regra que bateu por acaso",
+        "duracaoEstimadaS": 65,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-esporte",
+          "debinha-inventor": "debinha-inventor-esporte"
+        },
+        "cenario": "mesa-de-pingue-pongue",
+        "objetos": [
+          "saco-de-bolinhas",
+          "bolinha-laranja",
+          "bolinha-branca",
+          "raquete",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Não garantem: pode vir laranja, branca e laranja, só duas iguais.",
+            "plano": "detalhe",
+            "alvo": "bolinhas"
+          },
+          {
+            "ancora": "Uma conta que deu certo num caso ainda é uma hipótese.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio coberto; Debinha e Dedé de roupa de time junto à mesa, com o saco de bolinhas pendurado na rede. Helena à esquerda."
+          },
+          {
+            "ancora": "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Achei a regra: é sempre o número de cores mais um.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, com uma bolinha em cada mão; um balão de pensamento sobre ela com “cores + 1”; nada mais se mexe."
+          },
+          {
+            "ancora": "Achei a regra: é sempre o número de cores mais um.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Achei a regra: é sempre o número de cores mais um.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "No balão, embaixo de “cores + 1”, aparece 2 + 1 = 3."
+          },
+          {
+            "ancora": "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três bolinhas garantem mesmo três da mesma cor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três bolinhas garantem mesmo três da mesma cor?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três bolinhas garantem mesmo três da mesma cor?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não garantem: pode vir laranja, branca e laranja, só duas iguais.",
+            "alvo": "bolinhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Três bolinhas saem do saco: laranja, branca, laranja; as duas laranjas ganham contorno e a contagem para em 2."
+          },
+          {
+            "ancora": "O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir.",
+            "alvo": "montes",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Dois montes, 2 laranjas e 2 brancas; uma quinta bolinha pulsa acima deles."
+          },
+          {
+            "ancora": "Uma conta que deu certo num caso ainda é uma hipótese.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão da Debinha some; ela faz cara de descoberta e risca a regra num papel; Dedé sorri."
+          },
+          {
+            "ancora": "Uma conta que deu certo num caso ainda é uma hipótese.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma conta que deu certo num caso ainda é uma hipótese.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Uma conta que deu certo num caso ainda é uma hipótese.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois montes de duas bolinhas e a quinta pulsando, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

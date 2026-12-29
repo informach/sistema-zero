@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/34-calendario.roteiro.md). A
 
 ## Clipe video-34-ideia · O minuto do relógio não é o que falta
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -542,7 +542,7 @@ const PASSO: Readonly<Record<string, Passo>> = {
     festa: 'Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.',
   },
   '6-1': {
-    prever: 'Os sinais voltam a tocar juntos antes de 1 minuto?',
+    prever: 'Um sinal toca a cada 12 s e o outro a cada 18 s. Coincidem de novo antes de 1 minuto?',
     previsao: 0,
     titulo: 'Uma solução para sinais de 12 e 18 s',
     linhas: [
@@ -777,7 +777,7 @@ const PASSO: Readonly<Record<string, Passo>> = {
       0: 'Só com diferença 0. Com soma 7 e diferença 3, deu 5.',
       2: '7 − 1 = 6, não 0. Teste as duas condições.',
     },
-    festa: 'O maior é 4: com diferença 0, os dois são iguais.',
+    festa: 'Cada barra vale 4. Juntas somam 8 e a diferença é 0.',
   },
   '11-1': {
     prever: 'Aumenta 20% e depois diminui 25%. Volta a 200?',

@@ -297,6 +297,8 @@ export function SubscriptionsSection({
   const comebackId = comebackSubscriptionId(subs)
   const outras = assinaturas.filter((item) => item.id !== destaque.id)
   const ativa = destaque.status === 'ACTIVE' && !destaque.cancelRequestedAt
+  // Depois de confirmar o encerramento, a data do pedido continua no histórico.
+  const aguardandoEncerramento = destaque.status === 'ACTIVE' && !!destaque.cancelRequestedAt
   const encerrada =
     destaque.daFamilia && ['CANCELED', 'EXPIRED'].includes(destaque.status) && !conferindo
   const impedimento = encerrada && familia ? impedimentoParaVoltar(familia.items, agora) : null
@@ -340,7 +342,7 @@ export function SubscriptionsSection({
           <Numero valor={preco} rotulo={periodoDaAssinatura(destaque.intervalMonths)} />
           <Numero
             valor={
-              destaque.cancelRequestedAt && destaque.status === 'ACTIVE'
+              aguardandoEncerramento
                 ? 'Em confirmação'
                 : next
                   ? dayPt.format(next)
@@ -427,7 +429,7 @@ export function SubscriptionsSection({
       {ativa ||
       conferindo ||
       (destaque.pause?.reminder && !encerrada) ||
-      (destaque.cancelRequestedAt && !encerrada) ||
+      aguardandoEncerramento ||
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
           {prazo ? (
@@ -476,15 +478,15 @@ export function SubscriptionsSection({
             </div>
           ) : null}
           <SubscriptionOperationNotice operation={destaque.pendingOperation} />
-          {destaque.cancelRequestedAt && destaque.status === 'ACTIVE' ? (
+          {aguardandoEncerramento ? (
             <p role="status" className="text-muted-foreground">
               Pedido recebido. Aguarde a confirmação da operadora antes de tentar novamente.{' '}
               {destaque.pause?.reminder ? 'O lembrete já foi agendado.' : null}
             </p>
           ) : null}
-          {destaque.pause?.reminder && !encerrada && !destaque.cancelRequestedAt ? (
+          {destaque.pause?.reminder && !encerrada && !aguardandoEncerramento ? (
             <p role="status">
-              Lembrete previsto para {formatDay(destaque.pause.reminder.remindAt)}. Nenhuma
+              Lembrete por e-mail em {formatDay(destaque.pause.reminder.remindAt)}. Nenhuma
               reativação automática.
             </p>
           ) : null}

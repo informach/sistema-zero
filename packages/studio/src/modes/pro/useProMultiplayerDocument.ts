@@ -45,7 +45,12 @@ export function useProMultiplayerDocument(runtime: StudioProRuntimeAdapter | nul
     const lifetime = new AbortController()
     const factory: PreviewDocumentFactory = async (request) => {
       const multiplayer = request.multiplayer
-      if (!multiplayer || lifetime.signal.aborted || multiplayer.signal.aborted)
+      // A foto do mundo do Mundo 3D (MP-44) também sai daqui: a árvore do Pro, sem partida.
+      if (
+        (!multiplayer && !request.worldCapture) ||
+        lifetime.signal.aborted ||
+        multiplayer?.signal.aborted
+      )
         return { unavailable: 'loading' }
       const host = live.current
       if (host.execution.editingAccess === 'observer') return { unavailable: 'loading' }
@@ -81,20 +86,29 @@ export function useProMultiplayerDocument(runtime: StudioProRuntimeAdapter | nul
       })
       const project = prepared.project
       if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
-      const { buildSavedProMultiplayerDocument } = await import(
+      const { buildSavedProMultiplayerDocument, buildSavedProWorldCaptureDocument } = await import(
         '../../official-extensions/multiplayer/editorHost/proDocument'
       )
       // A gravação troca o objeto da store sem mudar o que roda: a partida só fica velha quando as
       // fontes ou o projeto aberto mudam.
       const sources = projectSourceKey(project)
+      const current = () => {
+        const open = store.getState().project
+        return open === project || (open !== null && projectSourceKey(open) === sources)
+      }
+      if (!multiplayer)
+        return buildSavedProWorldCaptureDocument(
+          project,
+          request,
+          lifetime.signal,
+          current,
+          live.current.runtime,
+        )
       return buildSavedProMultiplayerDocument(
         project,
         request,
         lifetime.signal,
-        () => {
-          const open = store.getState().project
-          return open === project || (open !== null && projectSourceKey(open) === sources)
-        },
+        current,
         live.current.runtime,
       )
     }

@@ -1,0 +1,323 @@
+{
+  "aula": 2,
+  "titulo": "Escolhas e organização",
+  "manifesto": "cursos/educacao-financeira/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Sabe quando aparece um anúncio com um relógio correndo e dá aquela vontade de comprar antes de pensar? Debinha passou por isso com o tênis de corrida. O dela rasgou na véspera da prova de atletismo da escola, e no mesmo dia surgiu um anúncio do modelo novo, numa cor que ela adorou, com o aviso: só hoje! Essa cor é perfeita, eu compro hoje mesmo! Ali tinha três coisas misturadas: um tênis para correr amanhã, uma cor preferida e um relógio apressando a decisão.\n\n[engaging, energetic, conversational voice] Separar essas três coisas ajuda a decidir. A necessidade de uso é o que trava o objetivo, e ela depende da situação: o mesmo tênis é urgente para quem vai correr amanhã e não é para quem tem outro inteiro. A preferência é legítima, só que pode esperar e entrar no plano com calma. E o relógio do anúncio é pressão comercial: ele fala do prazo da oferta, mas não prova que o preço é bom nem que a compra é urgente. Querer a cor nova é natural; ela só não precisa ser decidida no ritmo do relógio.\n\n[curious] Agora duas equipes da turma recebem o mesmo anúncio de cabo, com um contador de dois minutos para o fim da oferta. A equipe L perdeu o único cabo e precisa gravar hoje. A equipe M tem um cabo funcionando, mas gostaria de um de outra cor. Antes de classificar qualquer coisa, um palpite: quem depende de conseguir um cabo hoje?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a02-p01",
+        "aula": 2,
+        "duracaoEstimadaS": 110,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "quarto-debinha",
+        "objetos": [
+          "tenis-rasgado",
+          "celular-anuncio",
+          "relogio-anuncio",
+          "tres-colunas",
+          "cartao-necessidade",
+          "cartao-preferencia",
+          "cartao-pressao",
+          "equipes-l-m",
+          "anuncio-cabo",
+          "contador-dois-minutos"
+        ],
+        "planos": [
+          {
+            "ancora": "Sabe quando aparece um anúncio com um relógio correndo",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O dela rasgou na véspera da prova de atletismo da escola",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Essa cor é perfeita, eu compro hoje mesmo!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Ali tinha três coisas misturadas",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Sabe quando aparece um anúncio com um relógio correndo",
+            "alvo": "celular-anuncio",
+            "mecanismo": "aparecer",
+            "detalhe": "Um celular desenhado com um anúncio sem marca e um relógio grande que corre. Helena entra pela direita."
+          },
+          {
+            "ancora": "Sabe quando aparece um anúncio com um relógio correndo",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O dela rasgou na véspera da prova de atletismo da escola",
+            "alvo": "tenis-rasgado",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha segura o tênis rasgado na sola; no celular, o modelo novo numa cor viva com o selo só hoje."
+          },
+          {
+            "ancora": "Essa cor é perfeita, eu compro hoje mesmo!",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, com o tênis rasgado numa mão e o celular do anúncio na outra."
+          },
+          {
+            "ancora": "Essa cor é perfeita, eu compro hoje mesmo!",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "Ali tinha três coisas misturadas",
+            "alvo": "tres-colunas",
+            "mecanismo": "aparecer",
+            "detalhe": "Três colunas vazias aparecem no painel, cada uma com um ícone: tênis, paleta de cor e relógio."
+          },
+          {
+            "ancora": "Ali tinha três coisas misturadas",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "A necessidade de uso é o que trava o objetivo",
+            "alvo": "cartao-necessidade",
+            "mecanismo": "mover",
+            "detalhe": "O tênis rasgado vai para a coluna do tênis, que ganha o cartão necessidade; ao lado, um segundo tênis inteiro, sem prova marcada, fica fora da coluna."
+          },
+          {
+            "ancora": "A necessidade de uso é o que trava o objetivo",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A preferência é legítima",
+            "alvo": "cartao-preferencia",
+            "mecanismo": "mover",
+            "detalhe": "A cor nova vai para a coluna da paleta, com o cartão preferência e uma setinha para um calendário: depois."
+          },
+          {
+            "ancora": "A preferência é legítima",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o relógio do anúncio é pressão comercial",
+            "alvo": "cartao-pressao",
+            "mecanismo": "mover",
+            "detalhe": "O relógio vai para a terceira coluna, com o cartão pressão; os números do relógio continuam correndo, mas a etiqueta do preço não muda."
+          },
+          {
+            "ancora": "o relógio do anúncio é pressão comercial",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora duas equipes da turma recebem o mesmo anúncio de cabo",
+            "alvo": "equipes-l-m",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas mesas lado a lado, L e M, com o mesmo anúncio de cabo e um contador de dois minutos; na mesa L, um conector vazio; na M, um cabo funcionando e um cartão de cor."
+          },
+          {
+            "ancora": "quem depende de conseguir um cabo hoje?",
+            "alvo": "equipes-l-m",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas mesas paradas, o contador congelado e as três colunas vazias no canto. Pausa de 4 s."
+          },
+          {
+            "ancora": "quem depende de conseguir um cabo hoje?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As mesas L e M lado a lado com o mesmo anúncio e o contador parado; as três colunas no canto ficam vazias."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Dedé resolveu descobrir para onde vai o que ele ganha editando vídeos para a padaria do bairro. Ele começou maio com vinte e cinco reais guardados. No mês, entraram sessenta das edições de vídeo e trinta de mesada. Saíram quarenta e cinco em lanches e saídas com os amigos e vinte e seis num fone novo. E a padaria já prometeu mais quarenta para junho.\n\n[confident, clear, unhurried voice] Para entender o mês, ele separa duas contas. A primeira é o resultado de maio: as entradas menos as saídas do mesmo período. Noventa menos setenta e um dá dezenove, e esse é o quanto maio acrescentou. A segunda é o saldo final: o mês não começou do zero, então os vinte e cinco do começo entram agora, e o caixa de Dedé termina com quarenta e quatro. Os quarenta da padaria já são praticamente do Dedé! Calma, Zappy: e os quarenta prometidos? Ficam fora, porque são de junho e ainda não chegaram. Quando as saídas de um mês passam das entradas, o resultado fica negativo, e isso tem nome: déficit.\n\n[engaging, energetic, conversational voice] Tenho setenta reais. Com vinte para lazer, vinte para transporte e vinte de reserva, sobram dez. Se o transporte subir, que escolha ainda posso mudar?\n\n[curious] Agora o caixa do festival da turma. Abril começou com oitenta reais, que vieram de março. No mês, entraram duzentos e sessenta em bilhetes e noventa de apoio, saíram duzentos e dez de locação e cem de transporte, e há uma promessa de cinquenta ainda sem pagamento. Antes de montar o fechamento, um palpite: abril gerou sobra ou falta?\n\n[upbeat, encouraging voice] Primeiro, decida qual equipe precisa do cabo agora e explique por quê. Depois, feche o caixa do festival separando dinheiro recebido de promessa. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a02-p02",
+        "aula": 2,
+        "duracaoEstimadaS": 135,
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
+        "cenario": "escrivaninha-dede",
+        "objetos": [
+          "folha-colunas",
+          "barra-saldo-inicial",
+          "cartoes-entradas",
+          "cartoes-saidas",
+          "barra-resultado",
+          "bilhete-promessa",
+          "folha-festival",
+          "figurante-padeira",
+          "computador-aq-1-2-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé resolveu descobrir para onde vai o que ele ganha",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "entraram sessenta das edições de vídeo e trinta de mesada",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "e os quarenta prometidos?",
+            "plano": "detalhe",
+            "alvo": "bilhete"
+          },
+          {
+            "ancora": "isso tem nome: déficit",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Tenho setenta reais",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-2-3"
+          },
+          {
+            "ancora": "Agora o caixa do festival da turma",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé resolveu descobrir para onde vai o que ele ganha",
+            "alvo": "folha-colunas",
+            "mecanismo": "aparecer",
+            "detalhe": "Escrivaninha de Dedé: uma folha dividida em entradas e saídas e, no alto, o saldo de 25 do começo de maio."
+          },
+          {
+            "ancora": "Dedé resolveu descobrir para onde vai o que ele ganha",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "entraram sessenta das edições de vídeo e trinta de mesada",
+            "alvo": "cartoes-entradas",
+            "mecanismo": "contar",
+            "detalhe": "Cartões 60 e 30 entram na coluna de entradas; cartões 45 e 26 entram na de saídas; um bilhete de 40 com a palavra junho fica preso fora da folha."
+          },
+          {
+            "ancora": "entraram sessenta das edições de vídeo e trinta de mesada",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A primeira é o resultado de maio",
+            "alvo": "barra-resultado",
+            "mecanismo": "separar e juntar",
+            "detalhe": "As duas colunas se encontram numa barra: 90 − 71 = 19, com o rótulo resultado do mês."
+          },
+          {
+            "ancora": "A primeira é o resultado de maio",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "A segunda é o saldo final",
+            "alvo": "barra-saldo-inicial",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O bloco de 25 do começo desliza e se junta à barra de 19, formando 44, com o rótulo saldo final."
+          },
+          {
+            "ancora": "A segunda é o saldo final",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Os quarenta da padaria já são praticamente do Dedé!",
+            "alvo": "bilhete-promessa",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa na beirada do painel e puxa o bilhete de 40 de junho para perto do saldo final."
+          },
+          {
+            "ancora": "Os quarenta da padaria já são praticamente do Dedé!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Os quarenta da padaria já são praticamente do Dedé!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "e os quarenta prometidos?",
+            "alvo": "bilhete-promessa",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O bilhete de 40 de junho parado fora da folha. Pausa de 3 s."
+          },
+          {
+            "ancora": "e os quarenta prometidos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "isso tem nome: déficit",
+            "alvo": "barra-resultado",
+            "mecanismo": "aparecer",
+            "detalhe": "Um cartão déficit aparece ao lado de uma barra de exemplo que desce abaixo de zero, sem números."
+          },
+          {
+            "ancora": "isso tem nome: déficit",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Tenho setenta reais",
+            "alvo": "computador-aq-1-2-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Arquiteto. Mostrar Uma meta com restrições. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Separe R$ 30 para lazer, R$ 30 para transporte e R$ 20 para reserva. Use Testar. Mude só o lazer para R$ 20. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora o caixa do festival da turma",
+            "alvo": "folha-festival",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma folha nova do festival: saldo de 80 vindo de março no alto; entradas 260 e 90; saídas 210 e 100; promessa de 50 num bilhete à parte. O resultado e o saldo final ficam vazios."
+          },
+          {
+            "ancora": "abril gerou sobra ou falta?",
+            "alvo": "folha-festival",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A folha do festival parada, com as duas linhas de conta vazias pulsando. Pausa de 4 s."
+          },
+          {
+            "ancora": "abril gerou sobra ou falta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Primeiro, decida qual equipe precisa do cabo agora e explique por quê",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Primeiro, decida qual equipe precisa do cabo agora e explique por quê",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

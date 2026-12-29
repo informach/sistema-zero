@@ -145,7 +145,7 @@ export function Clube({
       )}
       {channel ? (
         <section aria-label={channel.name} className="flex flex-col gap-[calc(var(--fx-vao)*.6)]">
-          {crianca ? <TituloDaParte ouvir={null}>{channel.name}</TituloDaParte> : null}
+          {crianca ? <TituloDaParte ouvir={[channel.name]}>{channel.name}</TituloDaParte> : null}
           {!crianca && channel.topic ? <p className="kz-apoio m-0">{channel.topic}</p> : null}
           <Conversas
             key={channel.id}
@@ -198,7 +198,7 @@ function Assuntos({ navigation }: DosAssuntos) {
     <Escolhas
       rotulo="Assuntos"
       emLinha
-      className="sm:grid-cols-2"
+      className={channels.length >= 3 ? 'sm:grid-cols-2 min-[88rem]:grid-cols-3' : 'sm:grid-cols-2'}
       opcoes={channels.map((canal, i) => ({
         id: canal.id,
         texto: (

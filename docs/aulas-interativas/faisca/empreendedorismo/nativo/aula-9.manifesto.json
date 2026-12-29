@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-faisca",
+  "lessonSlug": "empreendedorismo-faisca-aula-9",
+  "title": "Hora de entregar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Hora de entregar. Conferir antes da entrega. Mostre o bloco Faça você. Conte as frutas e confira os tipos. Toque em Entregar. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Conte as frutas e confira os tipos. Toque em Entregar."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Entregue a cesta. Conclua a rodada e confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Conte as frutas e confira os tipos. Toque em Entregar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Conte as frutas e confira os tipos. Toque em Entregar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s9-1",
+                  "band": "faisca",
+                  "title": "Hora de entregar",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Conte as frutas e confira os tipos. Toque em Entregar.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Hora de entregar",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Conte as frutas e confira os tipos. Toque em Entregar.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 9
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s9-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana,uva,uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Conte as frutas e confira os tipos. Toque em Entregar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Conte as frutas e confira os tipos. Toque em Entregar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s9-2",
+                  "band": "faisca",
+                  "title": "Hora de entregar",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Conte as frutas e confira os tipos. Toque em Entregar.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Hora de entregar",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Conte as frutas e confira os tipos. Toque em Entregar.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 9
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s9-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,banana,banana"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Conte as frutas e confira os tipos. Toque em Entregar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Conte as frutas e confira os tipos. Toque em Entregar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s9-3",
+                  "band": "faisca",
+                  "title": "Hora de entregar",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Conte as frutas e confira os tipos. Toque em Entregar.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Hora de entregar",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Conte as frutas e confira os tipos. Toque em Entregar.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 9
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s9-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,maçã,banana"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Conferir antes da entrega.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

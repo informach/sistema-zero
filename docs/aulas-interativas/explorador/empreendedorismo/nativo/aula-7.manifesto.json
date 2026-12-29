@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-explorador",
+  "lessonSlug": "empreendedorismo-explorador-aula-7",
+  "title": "Até quanto?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Até quanto?. Distinguir limite de valor exato. Mostre o bloco Faça você. Quando o pedido diz “até”, pode sobrar dinheiro. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Quando o pedido diz “até”, pode sobrar dinheiro."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Quando o pedido diz “até”, pode sobrar dinheiro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ex-s7-1",
+                  "band": "explorador",
+                  "title": "Até quanto?",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Até quanto?",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ex-s7-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,banana,uva"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Quando o pedido diz “até”, pode sobrar dinheiro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ex-s7-2",
+                  "band": "explorador",
+                  "title": "Até quanto?",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Até quanto?",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ex-s7-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana,banana,banana"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Quando o pedido diz “até”, pode sobrar dinheiro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ex-s7-3",
+                  "band": "explorador",
+                  "title": "Até quanto?",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Até quanto?",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Quando o pedido diz “até”, pode sobrar dinheiro.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ex-s7-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,maçã,maçã"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Distinguir limite de valor exato.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "amostra",
-                  "historia": "O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. Quem respondeu à enquete do Dedé? Aponte. Só os doze do time. Que informação você pediria antes de repassar essa frase? E por que uma resposta bem escrita não prova que está certa? Guarde essa ideia, porque daqui a pouco é você quem vai revisar o resumo de uma consulta sobre a feira.",
+                  "historia": "O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. Quem respondeu à enquete do Dedé? Aponte. Só os doze do time.",
                   "titulo": "Quem foi ouvido?",
                   "quadro": "IA • “80% da cidade apoiam a feira.” Registro • 8 de 10 membros do clube votaram a favor.",
                   "grupos": [
@@ -86,7 +86,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "fontes",
-                  "historia": "A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? “Mas mil comentários elogiando não provam nada?” Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. Qual pista mostra que o vídeo é um anúncio? Aponte. A hashtag publi e o link de compra. Patrocínio quer dizer que a promessa é falsa? Que teste mostraria se a bateria dura mesmo três dias? Agora é a sua vez: revise o resumo de uma consulta e, depois, avalie a promessa de um vídeo patrocinado.",
+                  "historia": "A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? “Mas mil comentários elogiando não provam nada?” Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. Qual pista mostra que o vídeo é um anúncio? Aponte. A hashtag publi e o link de compra.",
                   "titulo": "Anúncio ou teste?",
                   "quadro": "Vídeo • “Reduza filas em 50%. Compre hoje.” Patrocínio da fabricante. Não há método informado.",
                   "grupos": [

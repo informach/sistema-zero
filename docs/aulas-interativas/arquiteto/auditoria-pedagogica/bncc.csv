@@ -1,0 +1,72 @@
+﻿Habilidade;Foco;Aulas de referência;Evidência no curso;Análise e intervenção;Referências na biblioteca de Matemática (contagem de etiquetas)
+EF08CO01;Recursão;3;Parcial;Há caso de parada e retorno da soma. Pedir que o aluno altere a regra fora das alternativas e acompanhe a pilha em outra entrada.;
+EF08CO02;Listas;1;Parcial;Filtro e atualização estão claros. O fluxograma recebe um saldo por vez. Incluir autoria de um percurso sobre a coleção inteira.;
+EF08CO03;Algoritmos sobre listas;2;Direta;Ordenação por seleção e busca binária. Exigir um contraexemplo na lista desordenada.;
+EF08CO04;Solução de problema e colaboração;6;Parcial;A divisão de trabalho é simulada. Registrar a divisão proposta e a revisão de uma versão anterior. Interação em equipe permanece opcional.;
+EF08CO05;Paralelismo e concorrência;6;Direta;Os balcões distinguem contagem em paralelo de atualização concorrente. Verificar também onde o estado é compartilhado.;
+EF08CO06;Infraestrutura de internet;7;Direta;Pedido, caminho e falha de comunicação. Mostrar a diferença entre uma fonte antiga e uma entrega incompleta.;
+EF08CO07;Circulação da informação;12;Parcial;Corrige boato e escolhe material. Simular a publicação de uma correção para públicos diferentes e observar seu alcance.;
+EF08CO08;Dados pessoais;10;Direta;Escolhe a origem do percurso e testa permissões do gravador simulado.;
+EF08CO09;Termos de uso;10;Direta;Avalia a cláusula de um serviço. Pedir a indicação do trecho que sustenta a escolha.;
+EF08CO10;Privacidade e segurança;10;Direta;Compara acesso necessário e excesso de coleta. Manter aplicativo e dados fictícios.;
+EF08CO11;Limites e viés de dados;11;Direta;Clube e escola permitem confrontar a conclusão da IA. Solicitar a reescrita da afirmação em uma frase.;
+EF09CO01;Árvores e grafos;4;Parcial;Há totem, grafo e teste de interrupção. Incluir edição de ligação e verificação automática de novos percursos.;
+EF09CO02;Projeto com estruturas e decisões;15;Parcial;O resgate admite várias soluções. Guardar a versão criada, testar uma nova restrição e comparar revisões. Não inferir colaboração real.;
+EF09CO03;Autômatos;5;Parcial;A catraca responde a eventos. Fazer o aluno criar uma transição e testar o cancelamento num diagrama executável.;
+EF09CO04;Riscos digitais;8;Direta;O convite inesperado e os sintomas do computador permitem decidir uma conduta segura. Manter a investigação simulada.;
+EF09CO05;Proteção de dados;9;Parcial;Distingue arquivo guardado, envio e destinatário. Verificar se explica que proteção atua em cada situação.;
+EF09CO06;Problema social e dados locais;13;Parcial;Há decisão por proporção em bairros fictícios. Apresentar dados públicos previamente curados de uma localidade, com fonte e data.;
+EF09CO07;Impactos da tecnologia;14;Parcial;Fila e pausas mostram efeitos no trabalho. Ampliar para distribuição de benefícios e custo ambiental.;
+EF09CO08;Acesso desigual;13;Parcial;As três condições de conexão orientam a inscrição. Incluir comparação entre regiões e efeito sobre oportunidades.;
+EF09CO09;Autoria e licenças;12;Direta;Decidir o que pode ser usado e como creditar. Acrescentar prévia do resultado publicado apenas no ambiente fictício.;
+EF09CO10;Fontes e confiabilidade;11,12;Direta;Distingue promessa, evidência e data. Preservar o navegador com fontes de origens diferentes.;
+EF08MA01;Potências inteiras e notação científica;23;Parcial;Da área ao lado. Acrescentar expoente negativo e ordem de grandeza.;24
+EF08MA02;Radicais e expoentes fracionários;23;Parcial;Ler raiz quadrada não verifica a equivalência com expoente fracionário. Converter nos dois sentidos.;7
+EF08MA03;Contagem por etapas;4,19;Direta;Construir a tabela com uma restrição. Pedir a criação de outra restrição.;27
+EF08MA04;Porcentagem com tecnologia;11;Direta;Confrontar bases na barra e no teste de preço. Pedir uma taxa que desfaça a primeira.;22
+EF08MA05;Dízima periódica e fração geratriz;—;Lacuna no curso;Obter uma fração a partir de uma dízima e conferir a divisão.;11
+EF08MA06;Valor de expressões;9,13;Parcial;Comparar duas regras. Pedir uma expressão própria, com parênteses, para o mesmo custo.;50
+EF08MA07;Equação linear e reta;13,28;Parcial;Ligar pares ordenados à reta e testar um ponto fora dela.;19
+EF08MA08;Sistemas de primeiro grau;9,10,26,28;Direta;Verificar as duas condições na solução. Acrescentar leitura gráfica do encontro.;19
+EF08MA09;Equações do tipo ax² = b;23;Parcial;A raiz como lado dá uma solução positiva. Comparar com a solução algébrica sem restrição de comprimento.;8
+EF08MA10;Sequência não recursiva e algoritmo;3;Direta;Testar a posição usando resto e caso zero. Variar o comprimento do ciclo.;11
+EF08MA11;Sequência recursiva e algoritmo;3;Parcial;O fluxograma atual calcula a posição. Criar o termo seguinte pelo anterior. Articular com Computação 3.;11
+EF08MA12;Variação direta, inversa ou sem proporcionalidade;12,13;Parcial;Classificar também relações inversas e com taxa fixa em tabela e gráfico.;9
+EF08MA13;Proporção direta e inversa;12,15;Parcial;Além de escala, variar equipes e tempo para manter o trabalho constante no modelo.;10
+EF08MA14;Propriedades de quadriláteros;—;Lacuna no curso;Demonstrar com triângulos congruentes a propriedade de uma diagonal.;1
+EF08MA15;Construção geométrica;17,31;Parcial;Escolher giro e contar diagonais não basta. Construir mediatriz, bissetriz, ângulos e polígonos.;4
+EF08MA16;Algoritmo de construção do hexágono;—;Lacuna no curso;Executar uma sequência baseada no ângulo central e no lado. Repetir com outro lado.;0
+EF08MA17;Lugares geométricos;—;Lacuna no curso;Localizar pontos equidistantes de duas bases e das bordas de uma pista.;0
+EF08MA18;Transformações no plano;14,15;Direta;Prever, refletir e deslocar. Comparar o que muda ao inverter a ordem.;5
+EF08MA19;Áreas de figuras;15,35,37;Parcial;Compor e comparar retângulos. Incluir disco e figura composta.;39
+EF08MA20;Capacidade e volume;18,33;Parcial;Há conversões entre litro e mililitro. Levar ao cubo de um decímetro e ao metro cúbico.;16
+EF08MA21;Volume de bloco retangular;18;Direta;Testar o produto da área da base pela altura numa embalagem criada pelo estudante.;23
+EF08MA22;Espaço amostral e chances;4,20;Direta;Explicar a diferença entre retirar com e sem reposição. Conferir a soma das probabilidades.;13
+EF08MA23;Escolha do tipo de gráfico;—;Lacuna no curso;Comparar dois gráficos para a mesma pergunta e justificar qual responde melhor.;3
+EF08MA24;Frequência de variável contínua;—;Lacuna no curso;Agrupar tempos de entrega em classes. Controlar o limite compartilhado entre intervalos.;3
+EF08MA25;Média, mediana, moda e amplitude;25;Parcial;Já compara centro e amplitude. Incluir dados com moda e testar um extremo.;7
+EF08MA26;Pesquisa amostral ou censo;—;Lacuna no curso;Computação 11 toca no tema. Falta escolher como amostrar e justificar a escolha em Matemática.;3
+EF08MA27;Planejar e comunicar pesquisa;—;Lacuna no curso;Selecionar amostra, construir gráfico e apresentar conclusão com dados simulados.;0
+EF09MA01;Comprimento incomensurável;16,23;Parcial;Partir da diagonal de um quadrado unitário e explicar a limitação do valor decimal finito.;2
+EF09MA02;Irracionais e reta real;—;Lacuna no curso;Estimar e localizar raízes não exatas entre dois racionais. Distinguir dízima periódica.;0
+EF09MA03;Reais e potências racionais;23;Parcial;Relacionar raízes e expoentes racionais, com restrições do domínio.;23
+EF09MA04;Problemas com números reais e notação científica;—;Lacuna no curso;Comparar duas ordens de grandeza e conferir a unidade do resultado.;16
+EF09MA05;Percentuais sucessivos;11;Direta;Acompanhar a base que muda e conferir o efeito inverso na ferramenta.;21
+EF09MA06;Funções e representações;13;Direta;Articular taxa, tabela, reta e ponto de encontro. Identificar um exemplo que não seja função.;20
+EF09MA07;Razão entre grandezas distintas;12,13;Parcial;Explorar preço por distância e distinguir taxa de custo total. Transferir para velocidade média.;13
+EF09MA08;Escalas e proporcionalidade;12,15;Direta;Testar ampliação de medidas e áreas. Incluir transferência para proporcionalidade inversa.;23
+EF09MA09;Fatoração e equações do segundo grau;37;Parcial;O recorte numérico prepara distributividade. Levar a produtos notáveis, fatoração e raízes.;23
+EF09MA10;Paralelas e transversal;—;Lacuna no curso;Arrastar uma transversal e justificar relações sem depender da aparência.;13
+EF09MA11;Arcos e ângulos na circunferência;—;Lacuna no curso;Variar o vértice na borda e comparar com o ângulo central do mesmo arco.;7
+EF09MA12;Semelhança de triângulos;15;Parcial;Comparar escalas e testar se os dados garantem semelhança, incluindo um contraexemplo.;16
+EF09MA13;Relações métricas e demonstração;16;Parcial;Os quadrados ilustram a igualdade de áreas. Pedir uma demonstração por semelhança e generalizar.;7
+EF09MA14;Aplicações de Pitágoras;14,16;Direta;Resolver distância e conferir a hipotenusa. Ampliar para secantes de paralelas.;26
+EF09MA15;Algoritmo de construção de polígono regular;17,31;Parcial;Giros são um começo. Programar construção por lado conhecido, com instruções reexecutáveis.;11
+EF09MA16;Distância e ponto médio;14;Parcial;O percurso trabalha distância. Incluir o ponto médio, primeiro visualmente e depois por coordenadas.;18
+EF09MA17;Vistas ortogonais;18;Parcial;A oficina de peças é um bom apoio. Pedir reconstrução de um objeto a partir das vistas.;18
+EF09MA18;Unidades de grande e pequena escala;—;Lacuna no curso;A conversão cotidiana da aula 33 não testa extremos. Usar tamanhos de arquivo em ordens distintas.;8
+EF09MA19;Volumes de prismas e cilindros;18;Parcial;Há prisma e comparação com pirâmide. Incluir cilindro e recipientes de mesma altura.;18
+EF09MA20;Eventos dependentes e independentes;20;Direta;Contrastar o segundo sorteio após uma retirada com o teste que devolve a peça.;8
+EF09MA21;Leitura crítica de gráficos;—;Lacuna no curso;Reconstruir um gráfico com eixo truncado e comparar a afirmação antes e depois.;3
+EF09MA22;Escolha e produção de gráficos;—;Lacuna no curso;Produzir gráficos de uma mesma tabela na planilha e justificar o escolhido.;0
+EF09MA23;Pesquisa, análise e relatório;—;Lacuna no curso;Concluir uma investigação interna com plano de amostragem, medidas, amplitude e gráfico.;0

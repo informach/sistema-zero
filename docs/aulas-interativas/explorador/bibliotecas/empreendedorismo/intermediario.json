@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-explorador-intermediario",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-explorador-intermediario",
+    "title": "Empreendedorismo · Explorador · Intermediário",
+    "description": "Some os preços de três frutas e use o valor combinado.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O preço da cesta",
+      "invitation": "Some os preços de três frutas e use o valor combinado.",
+      "label": "Oficina de Ideias · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "ex.oficina.4",
+      "contentVersion": 2,
+      "content": {
+        "title": "Uma cesta maior",
+        "description": "Somar três preços.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Somar três preços.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some duas frutas primeiro. Reserve moedas para a terceira."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Some duas frutas primeiro. Reserve moedas para a terceira.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Some duas frutas primeiro. Reserve moedas para a terceira."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Uma cesta maior",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s12-1",
+                      "band": "explorador",
+                      "title": "Uma cesta maior",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Uma cesta maior",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 12
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s12-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,maçã,uva"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.4",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.4:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Uma cesta maior",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s12-2",
+                      "band": "explorador",
+                      "title": "Uma cesta maior",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Uma cesta maior",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 12
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s12-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,uva,uva"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.4",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.4:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Uma cesta maior",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s12-3",
+                      "band": "explorador",
+                      "title": "Uma cesta maior",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Uma cesta maior",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 12
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s12-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,maçã,banana"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.4",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.4:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Uma cesta maior",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Somar três preços.",
+              "objective": "Somar três preços.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Some duas frutas primeiro. Reserve moedas para a terceira."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "ex.oficina.4",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-explorador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "ex.oficina.5",
+      "contentVersion": 2,
+      "content": {
+        "title": "Escolhas da família",
+        "description": "Respeitar uma restrição.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Respeitar uma restrição.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Veja o que fica de fora antes de começar a somar."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Veja o que fica de fora antes de começar a somar.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Veja o que fica de fora antes de começar a somar."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Escolhas da família",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Veja o que fica de fora antes de começar a somar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s13-1",
+                      "band": "explorador",
+                      "title": "Escolhas da família",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Veja o que fica de fora antes de começar a somar.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Escolhas da família",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Veja o que fica de fora antes de começar a somar.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 13
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s13-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,maçã,banana"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.5",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.5:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Escolhas da família",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Veja o que fica de fora antes de começar a somar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s13-2",
+                      "band": "explorador",
+                      "title": "Escolhas da família",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Veja o que fica de fora antes de começar a somar.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Escolhas da família",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Veja o que fica de fora antes de começar a somar.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 13
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s13-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,banana,uva"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.5",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.5:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Escolhas da família",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Veja o que fica de fora antes de começar a somar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s13-3",
+                      "band": "explorador",
+                      "title": "Escolhas da família",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Veja o que fica de fora antes de começar a somar.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Escolhas da família",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Veja o que fica de fora antes de começar a somar.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 13
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s13-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "banana,banana,banana"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.5",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.5:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Escolhas da família",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Respeitar uma restrição.",
+              "objective": "Respeitar uma restrição.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Veja o que fica de fora antes de começar a somar."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "ex.oficina.5",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-explorador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "ex.oficina.6",
+      "contentVersion": 2,
+      "content": {
+        "title": "Pedido especial",
+        "description": "Incluir o item pedido.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Incluir o item pedido.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Coloque o item obrigatório e use as moedas restantes."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Coloque o item obrigatório e use as moedas restantes.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Coloque o item obrigatório e use as moedas restantes."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Pedido especial",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s14-1",
+                      "band": "explorador",
+                      "title": "Pedido especial",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Coloque o item obrigatório e use as moedas restantes.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Pedido especial",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 14
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s14-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,banana,uva"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.6",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.6:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Pedido especial",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s14-2",
+                      "band": "explorador",
+                      "title": "Pedido especial",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Coloque o item obrigatório e use as moedas restantes.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Pedido especial",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 14
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s14-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,maçã,uva"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.6",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.6:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Pedido especial",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ex-s14-3",
+                      "band": "explorador",
+                      "title": "Pedido especial",
+                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "help": "Coloque o item obrigatório e use as moedas restantes.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Pedido especial",
+                          "app": "Oficina de Ideias",
+                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 14
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ex-s14-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta da rodada e confira."
+                        }
+                      ],
+                      "example": [["oficina", "maçã,uva,uva"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ex.oficina.6",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.oficina.6:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Pedido especial",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Incluir o item pedido.",
+              "objective": "Incluir o item pedido.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Coloque o item obrigatório e use as moedas restantes."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "ex.oficina.6",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-explorador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-realizador",
+  "lessonSlug": "empreendedorismo-realizador-aula-2",
+  "title": "Quanto cobrar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quanto cobrar. Comparar preços e custos. Mostre o bloco Faça você. Some os gastos iniciais aos da entrega antes de propor um valor. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Some os gastos iniciais aos da entrega antes de propor um valor."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-rl-s2-1",
+                  "band": "realizador",
+                  "title": "Quanto cobrar",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quanto cobrar",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 2
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-rl-s2-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "2,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-rl-s2-2",
+                  "band": "realizador",
+                  "title": "Quanto cobrar",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quanto cobrar",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 2
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-rl-s2-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-rl-s2-3",
+                  "band": "realizador",
+                  "title": "Quanto cobrar",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quanto cobrar",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 2
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-rl-s2-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "1,2"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Comparar preços e custos.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

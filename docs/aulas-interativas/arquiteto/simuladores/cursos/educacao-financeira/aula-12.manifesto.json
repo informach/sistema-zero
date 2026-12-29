@@ -1,0 +1,417 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-arquiteto",
+  "lessonSlug": "educacao-financeira-arquiteto-aula-12",
+  "title": "Participação e mercado",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer a ação como participação sujeita a oscilação e calcular o resultado só com o dinheiro que passou de mão: compra, venda, dividendos e custos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir a bolsa, lugar de negociação, do índice, que resume um grupo de ações, passar cada mudança para reais antes de juntar porcentagens e reconhecer o ETF e o FII como fundos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a12-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNesta tela, a compra custou cinquenta reais. Vou somar o dividendo ao valor de venda antes de descontar o que paguei. Agora vou testar um preço de venda menor.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSimulo uma queda em um ativo e uma alta no outro. Vou manter essas variações e mudar só a divisão do dinheiro. É uma hipótese, não uma previsão."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Alguém comprou e vendeu uma ação, recebeu dividendos e pagou custos. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque só o dinheiro que de fato saiu e voltou.",
+                "hints": [
+                  "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "Só os dividendos mudaram. Refaça o caixa com o valor novo.",
+                  "Para não perder nada, o dividendo precisa cobrir o quê?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "depois": "Qual dividendo cobriria exatamente a perda e os custos?",
+                  "titulo": "Cotação e caixa",
+                  "consulta": "Uma ação foi comprada por R$ 120 e vendida por R$ 114. Pagou R$ 9 de dividendos. A cotação máxima foi R$ 131. Há R$ 2 de custos totais. Ignore impostos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Compra", "Dividendos", "Máxima", "Custos", "Venda"],
+                    "valores": [-12000, 900, 13100, -200, 11400]
+                  },
+                  "respostas": [
+                    "R$ 6 porque só conta o preço.",
+                    "R$ 2 porque só conta a taxa.",
+                    "R$ 8 porque a queda foi de R$ 6 e os custos de R$ 2."
+                  ],
+                  "leituras": [
+                    "Uma ação foi comprada por R$ 120 e vendida por R$ 114. Pagou R$ 9 de dividendos. A cotação máxima foi R$ 131. Há R$ 2 de custos totais. Ignore impostos. Valor inicial, 0 reais. Compra, menos 120 reais. Dividendos, mais 9 reais. Máxima, mais 131 reais. Custos, menos 2 reais. Venda, mais 114 reais.",
+                    "Opção 1. R$ 6 porque só conta o preço. Opção 2. R$ 2 porque só conta a taxa. Opção 3. R$ 8 porque a queda foi de R$ 6 e os custos de R$ 2."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual o resultado depois dos custos?",
+                    "opcoes": ["Perda de R$ 6", "Ganho de R$ 3", "Ganho de R$ 1"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se os dividendos fossem de R$ 5?",
+                    "opcoes": ["Ganho de R$ 1", "Perda de R$ 3", "Perda de R$ 1"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "inicio": [[0, 1, 3, 4]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Só os dividendos mudaram. Refaça o caixa com o valor novo.",
+                  "ajuste": "Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "tente": "Para não perder nada, o dividendo precisa cobrir o quê?",
+                  "explanation": "O primeiro resultado é R$ 1 e o segundo, menos R$ 3. A cotação máxima não é uma entrada no caixa. Dividendos futuros não são garantidos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma carteira com duas ações muda de valor: uma sobe e a outra cai. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue a variação de A, a de B e o total final.",
+                "hints": [
+                  "Use o valor inicial de cada posição como base.",
+                  "Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?",
+                  "As porcentagens mudaram de um cenário para o outro? Então o que mudou?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "O que mudou o sentido da variação?",
+                  "titulo": "Índice em miniatura",
+                  "consulta": "Uma carteira fictícia começa com R$ 300 em A e R$ 100 em B. A sobe 10% e B cai 20%. Sem outras mudanças.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["− R$ 20", "R$ 410", "+ R$ 30", "R$ 390"],
+                    "alvos": ["Variação de A", "Variação de B", "Total final"]
+                  },
+                  "respostas": [
+                    "Os pesos das duas posições.",
+                    "O número de empresas.",
+                    "A troca da bolsa por um fundo."
+                  ],
+                  "leituras": [
+                    "Uma carteira fictícia começa com R$ 300 em A e R$ 100 em B. A sobe 10% e B cai 20%. Sem outras mudanças. Destinos. Variação de A, Variação de B, Total final. Peças. − R$ 20, R$ 410, + R$ 30, R$ 390.",
+                    "Opção 1. Os pesos das duas posições. Opção 2. O número de empresas. Opção 3. A troca da bolsa por um fundo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Como termina a carteira em relação ao valor inicial?",
+                    "opcoes": ["Em alta", "Em queda", "Sem variação"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o capital inicial fosse R$ 200 em cada uma, com as mesmas taxas?",
+                    "opcoes": ["R$ 410", "R$ 400", "R$ 380"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?",
+                  "ajuste": "Confira o quadro. Use o valor inicial de cada posição como base.",
+                  "tente": "As porcentagens mudaram de um cenário para o outro? Então o que mudou?",
+                  "explanation": "A carteira inicial ganhou R$ 10. Com pesos iguais perderia R$ 20. Um índice como o Ibovespa resume uma carteira segundo regras próprias. A B3 é a bolsa."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Receber e ainda perder?",
+              "rever": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha Ação no cenário de baixa. Compare os testes antes de concluir.",
+                "hints": [
+                  "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-1-12-3",
+                  "band": "arquiteto",
+                  "title": "Receber e ainda perder?",
+                  "goal": "Escolha Ação no cenário de baixa. Compare os testes antes de concluir.",
+                  "help": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Receber uma distribuição garante um ganho no total?",
+                      "choices": [
+                        "Qualquer distribuição garante ganho",
+                        "A perda na venda pode superar o valor recebido"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "Escolha Ação no cenário de baixa. Use Testar.",
+                      "tip": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Mantenha a baixa e troque para Cota de FII. Use Testar.",
+                      "tip": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Investimentos",
+                      "say": "Mantenha a cota e simule a alta. Use Testar.",
+                      "tip": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "bolsa"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-1-12-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Escolha Ação no cenário de baixa."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha a baixa e troque para Cota de FII."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Mantenha a cota e simule a alta."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A perda na venda pode superar o valor recebido"],
+                      "hint": "Em cada caso, some o dinheiro recebido e compare com o custo inicial de R$ 50."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["ensaiar", "1,0"],
+                    ["campo:fim", "A perda na venda pode superar o valor recebido"]
+                  ],
+                  "explanation": "Na baixa, a venda perde R$ 5 em relação à compra. Nem o dividendo de R$ 1 nem a distribuição de R$ 2 cobrem essa diferença."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Dois destinos para a mesma quantia",
+              "rever": "Confira o total. Uma carteira dividida também pode perder valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha variações diferentes. Registre tudo em A ou em B. Depois distribua os quatrocentos reais entre os dois, mantendo as variações.",
+                "hints": ["Confira o total. Uma carteira dividida também pode perder valor."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-1-12-4",
+                  "band": "arquiteto",
+                  "title": "Dois destinos para a mesma quantia",
+                  "goal": "Escolha variações diferentes. Registre tudo em A ou em B. Depois distribua os quatrocentos reais entre os dois, mantendo as variações.",
+                  "help": "Confira o total. Uma carteira dividida também pode perder valor.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que a experiência permite concluir?",
+                      "choices": [
+                        "A divisão altera a exposição ao cenário",
+                        "Dividir garante ganho em qualquer cenário"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Escolha variações diferentes. Registre tudo em A ou em B. Depois distribua os quatrocentos reais entre os dois, mantendo as variações.",
+                      "tip": "Confira o total. Uma carteira dividida também pode perder valor.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Escolha variações diferentes. Registre tudo em A ou em B. Depois distribua os quatrocentos reais entre os dois, mantendo as variações.",
+                      "tip": "Confira o total. Uma carteira dividida também pode perder valor.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Confira o total. Uma carteira dividida também pode perder valor.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Confira o total. Uma carteira dividida também pode perder valor.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "carteira"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-1-12-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Confira o total. Uma carteira dividida também pode perder valor."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A divisão altera a exposição ao cenário"],
+                      "hint": "Confira o total. Uma carteira dividida também pode perder valor."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[400,-20,10]"],
+                    ["investigar", "[200,-20,10]"],
+                    ["revisarLab", "V1 → V2 · A divisão altera a exposição ao cenário"],
+                    ["campo:fim", "A divisão altera a exposição ao cenário"]
+                  ],
+                  "explanation": "A divisão altera a exposição ao cenário. Confira o total. Uma carteira dividida também pode perder valor."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Emprestar e ser sócio são papéis diferentes",
+      "objective": "Reconhecer a ação como participação sujeita a oscilação e calcular o resultado só com o dinheiro que passou de mão: compra, venda, dividendos e custos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Bolsa, índices e diferentes fundos",
+      "objective": "Distinguir a bolsa, lugar de negociação, do índice, que resume um grupo de ações, passar cada mudança para reais antes de juntar porcentagens e reconhecer o ETF e o FII como fundos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conferir fluxos de uma ação e interpretar o comportamento de uma carteira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

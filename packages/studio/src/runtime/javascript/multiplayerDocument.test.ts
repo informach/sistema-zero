@@ -151,6 +151,8 @@ async function buildFor(
   engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced' | 'world-3d',
   page?: string,
   change?: (source: ReturnType<typeof familyProject>) => void,
+  /** A foto do mundo do Mundo 3D (padrão: o mundo da família, sem cenário). */
+  worldPhoto?: () => Promise<unknown>,
 ) {
   const source = familyProject('cooperative', engine)
   if (page !== undefined) source.files['index.html'] = page
@@ -195,7 +197,10 @@ async function buildFor(
                   },
                 },
                 ...(engine === 'world-3d'
-                  ? { captureWorld3dCollisionMap: () => photographHeadless(WORLD_FAMILY_SOURCE) }
+                  ? {
+                      captureWorld3dCollisionMap: (worldPhoto ??
+                        (() => photographHeadless(WORLD_FAMILY_SOURCE))) as never,
+                    }
                   : {}),
                 readMoldaSceneCollision,
               },
@@ -336,6 +341,51 @@ SZGameKit3D.loadScene(${JSON.stringify(fonte.assetId)});`
   expect(modules[engine]?.includes('_multiplayerEntityCreated')).toBe(true)
   expect(
     modules[engine]?.includes('Traga um cenário do Molda para este projeto antes de carregar.'),
+  ).toBe(true)
+}, 60000)
+
+test('MP-38: o documento do Mundo 3D com o cenário do Molda leva o módulo das cenas antes do motor completo', async () => {
+  const { criarTransporteDeEnsaio } = await import('../../testing/scene3dTransportFixture')
+  const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+  const { result, prepared } = await buildFor(
+    'world-3d',
+    createBlankProjectSnapshot('id', 'Mundo').files['index.html'],
+    (source) => {
+      source.assets = fonte.assets as never
+      source.files['script.js'] += `
+SZWorld3D.loadScene(${JSON.stringify(fonte.assetId)});`
+    },
+    async () => ({
+      version: 1,
+      worldSize: 64,
+      bounds: { minX: -30.5, maxX: 30.5, minZ: -30.5, maxZ: 30.5 },
+      terrain: { rows: 2, columns: 2, heights: [0, 0, 0, 0], sizeX: 64, sizeZ: 64 },
+      colliders: [],
+      waterLevel: null,
+      scene: 'molda',
+      campfires: [],
+      bridges: [],
+      scenes: [fonte.assetId],
+      originGround: 0,
+    }),
+  )
+  expect(prepared).toBe(1)
+  if (!('document' in result)) throw new Error('The saved document was not built')
+  // O transporte das cenas, o mesmo da prévia individual.
+  expect(result.document.includes('__SZGAME_CENAS_3D')).toBe(true)
+  const modules = [
+    ...result.document.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g),
+  ].map((match) => match[1] ?? '')
+  const scene = modules.findIndex((source) =>
+    /defineProperty\(window,\s*["']SZScene3D["']/.test(source),
+  )
+  const engine = modules.findIndex((source) => source.includes('window.SZWorld3D'))
+  expect(scene).toBeGreaterThanOrEqual(0)
+  expect(engine).toBeGreaterThan(scene)
+  // O motor da partida é a variante com o cenário (o `loadScene` de verdade) e a porta nativa.
+  expect(modules[engine]?.includes('_multiplayerPersonToken')).toBe(true)
+  expect(
+    modules[engine]?.includes('traga um cenário do Molda para este projeto antes de usar o bloco'),
   ).toBe(true)
 }, 60000)
 

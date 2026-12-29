@@ -1,0 +1,389 @@
+{
+  "aula": 13,
+  "titulo": "Ler com calma e conferir",
+  "manifesto": "cursos/educacao-financeira/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Debinha quer um tênis novo e achou o mesmo modelo em duas lojas pela internet. Na loja A, o anúncio mostra cento e quarenta reais, com um relógio piscando: só hoje! Relógio piscando, eu compro agora mesmo! Na loja B, cento e quarenta e quatro, com a entrega incluída. Qual parece mais barata?\n\nAntes de correr, abra o carrinho, porque é ali que aparece o total. Na loja A, o carrinho acrescenta dezoito de frete e tira doze de um desconto oficial da loja. Então monte o total de A juntando o produto e o frete e tirando o desconto uma vez só, e só depois compare com B. Quem decide é a conta, não o relógio do anúncio.\n\nE, de repente, chega uma mensagem: mande o código que chegou no seu celular e ganhe mais vinte reais de desconto! Código e senha não se mandam para ninguém, nem um pedacinho deles, porque eles abrem a sua conta. O certo é parar, fechar a mensagem e chamar um adulto de confiança para conferir no canal oficial da loja. Com os dados confirmados, qual loja sai mais barata?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a13-p01",
+        "aula": 13,
+        "duracaoEstimadaS": 88,
+        "elenco": ["helena", "debinha-inventor"],
+        "cenario": "quarto-loja-online",
+        "objetos": [
+          "notebook",
+          "pagina-loja-a",
+          "relogio-contagem",
+          "pagina-loja-b",
+          "selo-entrega",
+          "carrinho",
+          "linha-frete",
+          "linha-desconto",
+          "quadro-total",
+          "balao-mensagem",
+          "cadeado",
+          "figurante-avo"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha quer um tênis novo",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "com um relógio piscando: só hoje!",
+            "plano": "próximo",
+            "alvo": "tela"
+          },
+          {
+            "ancora": "Relógio piscando, eu compro agora mesmo!",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Na loja B, cento e quarenta e quatro",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "acrescenta dezoito de frete e tira doze de um desconto oficial",
+            "plano": "detalhe",
+            "alvo": "carrinho"
+          },
+          {
+            "ancora": "tirando o desconto uma vez só",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "chega uma mensagem",
+            "plano": "próximo",
+            "alvo": "tela"
+          },
+          {
+            "ancora": "O certo é parar",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "qual loja sai mais barata?",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha quer um tênis novo",
+            "alvo": "notebook",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha: ela diante do notebook desenhado, com o tênis num balão. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha quer um tênis novo",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "com um relógio piscando: só hoje!",
+            "alvo": "relogio-contagem",
+            "mecanismo": "troca de estado",
+            "detalhe": "A página da loja A com o tênis, a etiqueta 140 e um relógio de contagem que pisca, sem marca, link ou botão."
+          },
+          {
+            "ancora": "Relógio piscando, eu compro agora mesmo!",
+            "alvo": "debinha-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, com o dedo já perto do mouse; o relógio continua piscando na tela."
+          },
+          {
+            "ancora": "Relógio piscando, eu compro agora mesmo!",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "Na loja B, cento e quarenta e quatro",
+            "alvo": "pagina-loja-b",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "A página da loja B ao lado, com 144 e o selo de entrega incluída."
+          },
+          {
+            "ancora": "Qual parece mais barata?",
+            "alvo": "pagina-loja-a",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas etiquetas paradas. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual parece mais barata?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "abra o carrinho",
+            "alvo": "carrinho",
+            "mecanismo": "aparecer",
+            "detalhe": "O carrinho de A abre embaixo da página, com as linhas produto, frete, desconto e total."
+          },
+          {
+            "ancora": "abra o carrinho",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "acrescenta dezoito de frete e tira doze de um desconto oficial",
+            "alvo": "linha-desconto",
+            "mecanismo": "aparecer",
+            "detalhe": "As linhas do frete, 18, e do desconto oficial, 12, acendem uma de cada vez; o total fica vazio."
+          },
+          {
+            "ancora": "acrescenta dezoito de frete e tira doze de um desconto oficial",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "tirando o desconto uma vez só",
+            "alvo": "quadro-total",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "O desconto ganha um contorno com o número 1, sinal de que entra uma única vez; o total continua vazio."
+          },
+          {
+            "ancora": "tirando o desconto uma vez só",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "chega uma mensagem",
+            "alvo": "balao-mensagem",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de mensagem desenhado com um cadeado e a palavra código, prometendo mais 20, sem link, botão ou campo de dados."
+          },
+          {
+            "ancora": "Código e senha não se mandam para ninguém",
+            "alvo": "cadeado",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cadeado do balão fica fechado e o balão ganha um contorno de pare."
+          },
+          {
+            "ancora": "Código e senha não se mandam para ninguém",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O certo é parar",
+            "alvo": "figurante-avo",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fecha a mensagem e se vira para a avó, que se aproxima."
+          },
+          {
+            "ancora": "O certo é parar",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "qual loja sai mais barata?",
+            "alvo": "quadro-total",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas lojas de volta, o carrinho de A com frete e desconto e o total vazio. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual loja sai mais barata?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As páginas das duas lojas e o carrinho de A com frete e desconto, sem o total; a mensagem fechada."
+      }
+    },
+    {
+      "voz": "Numa prova, às vezes a gente erra uma conta que sabia fazer só porque respondeu outra pergunta. Olha este caso: o plano de celular de Dedé custa trinta reais por mês, e a questão pergunta quanto ele gasta no ano. Trinta reais, essa foi fácil! Calma, Zappy: qual é a palavra que decide?\n\nÉ ano. Então a resposta não é trinta, que é o valor de um mês, e sim doze vezes trinta, trezentos e sessenta reais por ano. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade da resposta, separar só os dados que ela pede e, no fim, conferir por estimativa se a resposta faz sentido. Palavras como total, por mês e exceto mudam tudo.\n\nVou sair da vitrine e olhar a última tela antes de confirmar. A entrega pode mudar a ordem das ofertas. Aqui toda compra é fictícia. Abro o anúncio no navegador da atividade. Confiro se a loja identifica o vendedor, informa entrega e mostra o custo completo antes de decidir.\n\nAgora uma questão de prova: uma equipe pegou duzentos e quarenta reais emprestados e devolveu duzentos e setenta e seis, três meses depois, sem outras cobranças. A questão pede a taxa total do período. Qual é a palavra que decide, e quais dados você vai usar?\n\nConfira a compra na loja. Depois, descubra a taxa do período inteiro.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a13-p02",
+        "aula": 13,
+        "duracaoEstimadaS": 108,
+        "elenco": ["helena", "dede-inventor", "zappy"],
+        "cenario": "mesa-prova",
+        "objetos": [
+          "primeiro-desafio-13",
+          "balao-pergunta",
+          "celular-plano",
+          "calendario-ano",
+          "icone-olho",
+          "icone-sublinhado",
+          "icone-lupa",
+          "icone-visto",
+          "cartao-questao",
+          "barras-questao",
+          "computador-iv-1-13-3",
+          "computador-iv-1-13-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Numa prova, às vezes a gente erra uma conta",
+            "plano": "médio"
+          },
+          {
+            "ancora": "o plano de celular de Dedé custa trinta reais por mês",
+            "plano": "superior",
+            "alvo": "mesa"
+          },
+          {
+            "ancora": "vale seguir quatro passos",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Vou sair da vitrine e olhar a última tela antes de confirmar",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-13-3"
+          },
+          {
+            "ancora": "Abro o anúncio no navegador da atividade",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-13-4"
+          },
+          {
+            "ancora": "Agora uma questão de prova",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Confira a compra na loja.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Numa prova, às vezes a gente erra uma conta",
+            "alvo": "balao-pergunta",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena em plano médio, com um balão de pergunta ao lado."
+          },
+          {
+            "ancora": "Numa prova, às vezes a gente erra uma conta",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o plano de celular de Dedé custa trinta reais por mês",
+            "alvo": "celular-plano",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé à mesa com o celular; um cartão com 30 por mês e a pergunta quanto no ano?, com as palavras ainda sem destaque."
+          },
+          {
+            "ancora": "Trinta reais, essa foi fácil!",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa na borda da mesa, longe do cartão, e fala; o 30 por mês continua sem destaque."
+          },
+          {
+            "ancora": "Trinta reais, essa foi fácil!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "qual é a palavra que decide?",
+            "alvo": "balao-pergunta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cartão parado, sem palavra sublinhada. Pausa de 3 s."
+          },
+          {
+            "ancora": "qual é a palavra que decide?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "É ano",
+            "alvo": "balao-pergunta",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A palavra ano ganha um sublinhado."
+          },
+          {
+            "ancora": "É ano",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "trezentos e sessenta reais por ano",
+            "alvo": "calendario-ano",
+            "mecanismo": "contar",
+            "detalhe": "Um calendário de doze meses com 30 em cada um e 360 embaixo; o 30 sozinho aparece apagado ao lado, como a resposta de outra pergunta. Câmera parada."
+          },
+          {
+            "ancora": "trezentos e sessenta reais por ano",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "vale seguir quatro passos",
+            "alvo": "icone-lupa",
+            "mecanismo": "aparecer",
+            "detalhe": "Quatro ícones em fila, sem relógio nem nota: um olho lendo, um sublinhado, uma lupa nos dados e um visto de conferir."
+          },
+          {
+            "ancora": "vale seguir quatro passos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Palavras como total, por mês e exceto",
+            "alvo": "icone-sublinhado",
+            "mecanismo": "aparecer",
+            "detalhe": "As três palavras em cartões, cada uma com o seu sublinhado."
+          },
+          {
+            "ancora": "Palavras como total, por mês e exceto",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Vou sair da vitrine e olhar a última tela antes de confirmar",
+            "alvo": "computador-iv-1-13-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado na mesa do Inventor. Mostrar Do anúncio ao carrinho. Demonstrar com outros dados. Vou sair da vitrine e olhar a última tela antes de confirmar. A entrega pode mudar a ordem das ofertas. Aqui toda compra é fictícia. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Abro o anúncio no navegador da atividade",
+            "alvo": "computador-iv-1-13-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Navegador na mesa do Inventor. Mostrar Quem está por trás da oferta?. Demonstrar com outros dados. Abro o anúncio no navegador da atividade. Confiro se a loja identifica o vendedor, informa entrega e mostra o custo completo antes de decidir. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora uma questão de prova",
+            "alvo": "cartao-questao",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Um cartão de questão com duas barras alinhadas, 240 e 276, e a linha do tempo de três meses; nenhuma palavra sublinhada."
+          },
+          {
+            "ancora": "A questão pede a taxa total do período",
+            "alvo": "cartao-questao",
+            "mecanismo": "aparecer",
+            "detalhe": "A frase da pergunta aparece no cartão, ainda sem destaque."
+          },
+          {
+            "ancora": "quais dados você vai usar?",
+            "alvo": "barras-questao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As barras sem nenhuma parte destacada e a pergunta sem sublinhado. Pausa de 4 s."
+          },
+          {
+            "ancora": "quais dados você vai usar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Confira a compra na loja.",
+            "alvo": "primeiro-desafio-13",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar o carrinho da loja A e as etiquetas de preço, desconto e frete. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Confira a compra na loja.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com o carrinho da loja A e as etiquetas de preço, desconto e frete, sem resposta marcada."
+      }
+    }
+  ]
+}

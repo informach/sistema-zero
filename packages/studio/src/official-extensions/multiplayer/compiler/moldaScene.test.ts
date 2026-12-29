@@ -6,8 +6,11 @@
 import { describe, expect, test } from 'bun:test'
 import { validateRules } from '@sistemazero/core/multiplayer'
 import { criarTransporteDeEnsaio } from '../../../testing/scene3dTransportFixture'
+import type { World3dMapPhoto } from '../../world-3d/multiplayerMap'
+import { flatWorld3dMap } from '../__tests__/world3dMap'
 import { game3dRulesScript } from '../adapters/__fixtures__/game3d/rules'
 import { game3dAdvancedProjectScript } from '../adapters/__fixtures__/game3dAdvanced/rules'
+import { world3dProjectScript } from '../adapters/__fixtures__/world3d/rules'
 import { MOLDA_SCENE_PLATE_CELLS, moldaScenePieces, withMoldaSceneCollision } from '../moldaScene'
 import { readMoldaSceneCollision } from '../moldaSceneReader'
 import { compileMultiplayerProject } from './index'
@@ -68,6 +71,25 @@ SZGame3D.runProject(function () {
   var cena = SZGame3D.createScene('palco');
   SZGame3D.loadScene(cena, ${JSON.stringify(id)});${extra}
 });`
+
+/** O Mundo 3D com o cenário: as regras da fixture e o bloco de cenário em "Ao iniciar". */
+const worldWithScene = (id: string) =>
+  `${world3dProjectScript('cooperative', flatWorld3dMap())}
+SZWorld3D.loadScene(${JSON.stringify(id)});`
+
+/** A foto de um mundo que abriu o cenário (sem grade; o chão do motor no centro). */
+function scenePhoto(id: string): World3dMapPhoto {
+  const { field: _field, ...flat } = flatWorld3dMap()
+  return {
+    ...flat,
+    worldSize: 64,
+    bounds: { minX: -30.5, maxX: 30.5, minZ: -30.5, maxZ: 30.5 },
+    terrain: { rows: 2, columns: 2, heights: [0, 0, 0, 0], sizeX: 64, sizeZ: 64 },
+    scene: 'molda',
+    scenes: [id],
+    originGround: 0,
+  }
+}
 
 describe('o cenário do Molda no Jogo 3D (MP-36)', () => {
   test('compila com o chão e as paredes do cenário nas regras, depois das regras da criança', async () => {
@@ -150,16 +172,104 @@ SZGame3D.runProject(function () {
     expect(result.diagnostics[0]?.message).toContain('ambiente aprovado')
   }, 60_000)
 
-  test('o Mundo 3D continua recusado, com o lugar e o que trocar', async () => {
-    const fonte = await criarTransporteDeEnsaio()
+  test('MP-38: o Mundo 3D compila com o chão do cenário no mapa (as mesmas peças do Jogo 3D)', async () => {
+    const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+    let asked = 0
     const result = await compileMultiplayerProject(
-      input('world-3d', withScene(fonte.assetId), fonte.assets),
-      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
+      input('world-3d', worldWithScene(fonte.assetId), fonte.assets),
+      {
+        pythonParser: JS_ONLY_PARSER,
+        readMoldaSceneCollision,
+        async captureWorld3dCollisionMap() {
+          asked++
+          return scenePhoto(fonte.assetId)
+        },
+      },
+    )
+    if (!result.ok) throw new Error(JSON.stringify(result.diagnostics))
+    expect(asked).toBe(1)
+    const map = result.world3dMap
+    if (!map) throw new Error('sem o mapa publicado')
+    expect(map.scene?.id).toBe(fonte.assetId)
+    // O chão do mapa é o do cenário: o `terreno-<hash>` com as malhas e as placas do leitor, sem os
+    // corpos `cenario-molda-` do Jogo 3D e sem as paredes dos limites.
+    expect(result.rules.entities.some((e) => e.id.startsWith('cenario-molda-'))).toBe(false)
+    const terrain = result.rules.entities.find((e) => e.id.startsWith('terreno-'))
+    if (!terrain) throw new Error('sem o terreno do mapa')
+    const read = await readMoldaSceneCollision(
+      fonte.assets,
+      fonte.assetId,
+      new AbortController().signal,
+    )
+    if (!read.ok) throw new Error(read.issue.message)
+    const pieces = moldaScenePieces(read.collision)
+    const meshes = map.assets.filter(
+      (asset) => asset.kind === 'packed-trimesh' && asset.id.startsWith('terreno-'),
+    )
+    expect(meshes.map(({ id: _id, kind: _kind, ...mesh }) => mesh)).toEqual(
+      pieces.meshes.map((mesh) => ({ ...mesh })),
+    )
+    expect(map.assets.some((asset) => asset.kind === 'box')).toBe(false)
+    // A água e a queda do cenário: a regra de tick e os campos no corpo dos jogadores.
+    expect(result.rules.actions.some((action) => action.id === 'agua-resgate')).toBe(true)
+    // A mesma compilação duas vezes dá o mesmo hash.
+    const again = await compileMultiplayerProject(
+      input('world-3d', worldWithScene(fonte.assetId), fonte.assets),
+      {
+        pythonParser: JS_ONLY_PARSER,
+        readMoldaSceneCollision,
+        captureWorld3dCollisionMap: async () => scenePhoto(fonte.assetId),
+      },
+    )
+    if (!again.ok) throw new Error(JSON.stringify(again.diagnostics))
+    expect(again.manifest.rulesHash).toBe(result.manifest.rulesHash)
+  }, 60_000)
+
+  test('MP-38: a foto de um mundo que não abriu o cenário pedido é recusada', async () => {
+    const fonte = await criarTransporteDeEnsaio()
+    const other = await compileMultiplayerProject(
+      input('world-3d', worldWithScene(fonte.assetId), fonte.assets),
+      {
+        pythonParser: JS_ONLY_PARSER,
+        readMoldaSceneCollision,
+        captureWorld3dCollisionMap: async () => ({
+          ...scenePhoto(fonte.assetId),
+          scenes: ['outro'],
+        }),
+      },
+    )
+    if (other.ok) throw new Error('deveria recusar o cenário trocado')
+    expect(other.diagnostics[0]?.message).toContain('cenário diferente')
+    const closed = await compileMultiplayerProject(
+      input('world-3d', worldWithScene(fonte.assetId), fonte.assets),
+      {
+        pythonParser: JS_ONLY_PARSER,
+        readMoldaSceneCollision,
+        captureWorld3dCollisionMap: async () => ({ ...scenePhoto(fonte.assetId), scene: null }),
+      },
+    )
+    if (closed.ok) throw new Error('deveria recusar o mundo sem o cenário')
+    expect(closed.diagnostics[0]?.message).toContain('não abriu o cenário do Molda')
+  }, 60_000)
+
+  test('MP-38: o cenário ausente do Mundo 3D é recusado antes da foto do mundo', async () => {
+    const fonte = await criarTransporteDeEnsaio()
+    let asked = false
+    const result = await compileMultiplayerProject(
+      input('world-3d', worldWithScene('nao-existe'), fonte.assets),
+      {
+        pythonParser: JS_ONLY_PARSER,
+        readMoldaSceneCollision,
+        async captureWorld3dCollisionMap() {
+          asked = true
+          return scenePhoto('nao-existe')
+        },
+      },
     )
     if (result.ok) throw new Error('deveria recusar')
     expect(result.diagnostics[0]?.path).toBe('$.scene')
-    expect(result.diagnostics[0]?.message).toContain('só no Jogo 3D e no Jogo 3D Avançado')
-    expect(result.diagnostics[0]?.message).toContain('o terreno do próprio Mundo 3D')
+    expect(result.diagnostics[0]?.message).toContain('não está neste projeto')
+    expect(asked).toBe(false)
   }, 60_000)
 })
 

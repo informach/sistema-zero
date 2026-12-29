@@ -1,0 +1,363 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-03-porcentagem",
+  "title": "A porcentagem precisa de uma base",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: Dez por cento de quê?\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-ideia-1",
+      "plannedVideo": "Título: Passo a passo ou pela barra\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nDez por cento quer dizer uma parte em dez. Eu escolho a base e posso mudar a taxa sem mudar o inteiro."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: depois do aumento, a base passou a ser o valor novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 800.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 800,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [3, 3, 3, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Aumenta 20% e depois diminui 25%. Volta a 800?",
+                    "opcoes": ["Volta a 800", "Fica acima", "Fica abaixo"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não voltou a 800?",
+                    "itens": [
+                      "Aumentar e diminuir sempre se anulam.",
+                      "Os 25% são do novo valor, 960, que é maior que 800.",
+                      "Porque 20% de 800 é 80."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 160,
+                      "erros": [
+                        {
+                          "valor": 80,
+                          "fala": "80 é 10%, uma coluna só. 20% são duas colunas."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 800. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 960,
+                      "outro": "Confira: o valor de antes mais o aumento."
+                    },
+                    {
+                      "certo": 240,
+                      "erros": [
+                        {
+                          "valor": 200,
+                          "fala": "Os 25% são do novo valor, 960."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta 960 em 4 partes iguais."
+                    },
+                    {
+                      "certo": 720,
+                      "outro": "Confira: o valor novo menos o que saiu."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 800? Use o teclado.",
+                    "Isso: 20% de 800 é 160. Qual é o valor depois do aumento?",
+                    "800 aumentou para 960. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 960. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 960?",
+                    "Isso: um quarto de 960 é 240. Quanto fica depois do desconto?"
+                  ],
+                  "explanation": "Isso! 800 virou 960, e 25% de 960 é 240: sobram 720.",
+                  "previsao": 2,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Se anulassem, voltaria a 800. Deu 720.",
+                      "Isso! 800 virou 960, e 25% de 960 é 240: sobram 720.",
+                      "20% de 800 são 160: duas colunas de 80."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada passo pega uma porcentagem do que existe naquele momento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 600."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 600,
+                  "aumento": 30,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Agora 600 aumenta 30% e perde 25%. Volta a 600?",
+                    "opcoes": ["Volta a 600", "Fica acima", "Fica abaixo"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 585, e não 630?",
+                    "itens": [
+                      "Porque 30% − 25% = 5% de aumento.",
+                      "Os 25% saem de 780, o valor depois do aumento.",
+                      "Porque 25% de 600 é 150."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 585,
+                      "erros": [
+                        {
+                          "valor": 630,
+                          "fala": "Não se subtraem: os 25% são de 780, não de 600."
+                        },
+                        {
+                          "valor": 450,
+                          "fala": "Os 25% são do novo valor, 780, não de 600."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "Aumentar 30% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 780,
+                          "fala": "Esse é depois do aumento. Falta tirar 25%."
+                        }
+                      ],
+                      "outro": "Confira: 30% de 600 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                    "Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 600 virou 780, e um quarto de 780 é 195: dá 585.",
+                  "previsao": 2,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Porcentagens de bases diferentes não se subtraem: 25% de 780 é 195.",
+                      "Isso! 600 virou 780, e um quarto de 780 é 195: dá 585.",
+                      "25% é do novo valor, 780, não de 600."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A taxa e a base",
+              "rever": "Separe a quantidade em dez partes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mostre vinte por cento de quarenta. Compare os testes antes de concluir.",
+                "hints": ["Separe a quantidade em dez partes."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-3-3",
+                  "band": "inventor",
+                  "title": "A taxa e a base",
+                  "goal": "Mostre vinte por cento de quarenta. Compare os testes antes de concluir.",
+                  "help": "Separe a quantidade em dez partes.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que compensou a redução da taxa à metade?",
+                      "choices": ["A base dobrou", "A base também caiu pela metade"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Mostre vinte por cento de quarenta. Use Testar.",
+                      "tip": "Separe a quantidade em dez partes.",
+                      "done": [
+                        {
+                          "key": "ensaio:40,20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Teste dez por cento de oitenta. Use Testar.",
+                      "tip": "Separe a quantidade em dez partes.",
+                      "done": [
+                        {
+                          "key": "ensaio:80,10"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Separe a quantidade em dez partes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "parte"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-3-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:40,20",
+                      "accept": ["sim"],
+                      "hint": "Mostre vinte por cento de quarenta."
+                    },
+                    {
+                      "key": "ensaio:80,10",
+                      "accept": ["sim"],
+                      "hint": "Teste dez por cento de oitenta."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A base dobrou"],
+                      "hint": "Separe a quantidade em dez partes."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "40,20"],
+                    ["ensaiar", "80,10"],
+                    ["campo:fim", "A base dobrou"]
+                  ],
+                  "explanation": "A mesma parte pode representar porcentagens diferentes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: desconto em cima de desconto\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dez por cento de quê?",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Passo a passo ou pela barra",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: desconto em cima de desconto",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-3-ideia-2",
+    "video-3-ideia-3",
+    "video-3-ideia-4",
+    "video-3-ideia-5"
+  ]
+}

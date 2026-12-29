@@ -1,0 +1,576 @@
+{
+  "aula": 10,
+  "titulo": "Equações, restrições e soluções que precisam voltar ao início",
+  "manifesto": "cursos/matematica-olimpica/10-equacoes-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande. A Debinha anotou que vieram quatro médias a mais que grandes. [thoughtful] O Dedé arriscou: metade de dezoito é nove, e com mais quatro vieram treze médias. [curious] Como você testaria esse treze? [short pause] [confident, clear, unhurried voice] Volte ao enunciado. Com treze médias, seriam cinco grandes, porque juntas são dezoito. Mas treze menos cinco dá oito, e não quatro. Para testar, veja as duas condições no quadro. Chame de x as camisetas médias e de y as grandes: x mais y é igual a dezoito, e x menos y é igual a quatro. [interested, animated voice] Agora some as duas equações, lado com lado. O y entra numa e sai na outra, e sobra x mais x igual a vinte e dois. Então x é onze, e y é sete. [pleased, lively voice] E a resposta volta ao início: onze mais sete dá dezoito, e onze menos sete dá quatro. As duas condições batem. [curious] E se a nota dissesse cinco médias a mais, e não quatro? [thoughtful] Boa pergunta, Zappy. Aí x mais x daria vinte e três, e cada tamanho teria camisetas com meio. A conta anda, mas não existe meia camiseta: o problema não teria solução. [upbeat, encouraging voice] Explique em voz alta por que somar as duas equações faz o y sumir. [short pause] Um ípsilon positivo e um negativo se anulam.",
+      "cena": {
+        "clipe": "video-10-ideia",
+        "aula": 10,
+        "titulo": "Somar as condições",
+        "duracaoEstimadaS": 99,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": ["camisetas", "quadro-de-investigacao", "equacao", "numeral-grande"],
+        "planos": [
+          {
+            "ancora": "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé arriscou: metade de dezoito é nove, e com mais quatro vieram treze médias.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Como você testaria esse treze?",
+            "plano": "conjunto",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Volte ao enunciado.",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "E se a nota dissesse cinco médias a mais, e não quatro?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; na mesa, a caixa aberta com camisetas da formatura e duas pilhas, “M” e “G”; na nota, “Total: 18” e “M: 4 a mais que G”. Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé arriscou: metade de dezoito é nove, e com mais quatro vieram treze médias.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece com as três áreas fixas; em Problema, “total 18, diferença 4”; em Hipótese, “18 ÷ 2 + 4 = 13”."
+          },
+          {
+            "ancora": "Como você testaria esse treze?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Como você testaria esse treze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você testaria esse treze?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Como você testaria esse treze?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Volte ao enunciado.",
+            "alvo": "teste",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Teste: 13 + 5 = 18 com um visto; 13 − 5 = 8 com um x e “≠ 4”."
+          },
+          {
+            "ancora": "Para testar, veja as duas condições no quadro.",
+            "alvo": "equacoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas equações, uma embaixo da outra: x + y = 18 e x − y = 4; embaixo de x, “camisetas médias”; embaixo de y, “camisetas grandes”."
+          },
+          {
+            "ancora": "Agora some as duas equações, lado com lado.",
+            "alvo": "equacoes",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As duas equações se juntam; o +y e o −y se cancelam com um risco; fica 2x = 22, depois x = 11 e y = 7."
+          },
+          {
+            "ancora": "E a resposta volta ao início: onze mais sete dá dezoito, e onze menos sete dá quatro.",
+            "alvo": "teste",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Teste, 11 + 7 = 18 e 11 − 7 = 4, os dois com visto; a área ganha contorno verde."
+          },
+          {
+            "ancora": "E se a nota dissesse cinco médias a mais, e não quatro?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se a nota dissesse cinco médias a mais, e não quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado, 2x = 23 e x = 11,5 riscado, com um cartão “camisetas são inteiras”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "O quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com as duas equações somadas e as duas conferências, parado, enquanto quem assiste explica por que o y some"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas. [interested, animated voice] Fiz duas cestas a mais que você, Dedé. [confident, clear, unhurried voice] Com B para as cestas dela e D para as dele: B mais D igual a dez, e B menos D igual a dois. [engaging, energetic, conversational voice] O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis. A Debinha substituiu: da segunda condição, B é D mais dois. Na primeira, D mais dois mais D dá dez, então D é quatro, e B, seis. [curious] Os dois chegaram ao mesmo par. Quando o jeito do Dedé deixa de funcionar? [short pause] [pleased, lively voice] Somar só faz uma letra sumir quando ela aparece com sinais opostos, como o mais D e o menos D. Se a Debinha tivesse acertado o dobro do Dedé, somar não cancelaria nada, e a substituição continuaria valendo. [thoughtful] Nos dois jeitos, falta o último passo. Veja esta solução em linhas. [curious] Que critério pega a falha da linha dois? [short pause] [reassuring, encouraging voice] Substituir nas duas condições. Sete e três somam dez, mas a diferença é quatro, e não dois. Um par que cumpre uma condição só ainda não é solução.\n\n[engaging, energetic, conversational voice] O coeficiente multiplica a entrada. Vou deixar o termo fixo quieto e comparar a saída quando avanço uma unidade.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: testar os pares, voltar ao enunciado e perguntar se só um par serve. [engaging, energetic, conversational voice] Estes pares somam oito, e a linha tracejada marca a diferença seis. [curious] Antes de testar, aposte: quantos pares somam oito e têm diferença seis? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-10-ideia-1",
+        "aula": 10,
+        "titulo": "Somar ou substituir",
+        "duracaoEstimadaS": 123,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-esporte",
+          "debinha-arquiteto": "debinha-arquiteto-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "placar-eletronico",
+          "equacao",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "tabela-do-jogo",
+          "grafico-do-jogo",
+          "computador-aq-2-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Com B para as cestas dela e D para as dele: B mais D igual a dez, e B menos D igual a dois.",
+            "plano": "detalhe",
+            "alvo": "equacoes"
+          },
+          {
+            "ancora": "O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis.",
+            "plano": "comparacao",
+            "alvo": "soma-do-dede"
+          },
+          {
+            "ancora": "Nos dois jeitos, falta o último passo.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O coeficiente multiplica a entrada",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-10-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Estes pares somam oito, e a linha tracejada marca a diferença seis.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; no placar eletrônico, “Juntos: 10” e “Debinha: +2”; os dois de camiseta de time, com a bola. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Fiz duas cestas a mais que você, Dedé.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Fiz duas cestas a mais que você, Dedé.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Fiz duas cestas a mais que você, Dedé.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com B para as cestas dela e D para as dele: B mais D igual a dez, e B menos D igual a dois.",
+            "alvo": "equacoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do placar, B + D = 10 e B − D = 2, com “B: cestas da Debinha” e “D: cestas do Dedé”."
+          },
+          {
+            "ancora": "O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis.",
+            "alvo": "soma-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade esquerda, as contas do Dedé: as duas equações somadas, o +D e o −D riscados, 2B = 12 e B = 6."
+          },
+          {
+            "ancora": "A Debinha substituiu: da segunda condição, B é D mais dois.",
+            "alvo": "substituicao-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: B = D + 2; (D + 2) + D = 10; 2D = 8; D = 4 e B = 6."
+          },
+          {
+            "ancora": "Quando o jeito do Dedé deixa de funcionar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quando o jeito do Dedé deixa de funcionar?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quando o jeito do Dedé deixa de funcionar?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Somar só faz uma letra sumir quando ela aparece com sinais opostos, como o mais D e o menos D.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da soma, “só com sinais opostos”; embaixo da substituição, “vale para outras condições”; um cartão novo: B + D = 12 e B = 2D, a soma riscada e D + 2D = 12 com visto."
+          },
+          {
+            "ancora": "Nos dois jeitos, falta o último passo.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma solução em três linhas numeradas: 1. “Juntos: 10 cestas.” 2. “Testei 7 e 3: 7 + 3 = 10. Serve.” 3. “Resposta: a Debinha fez 7.”"
+          },
+          {
+            "ancora": "Que critério pega a falha da linha dois?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 2 pulsa."
+          },
+          {
+            "ancora": "Que critério pega a falha da linha dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que critério pega a falha da linha dois?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que critério pega a falha da linha dois?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Substituir nas duas condições.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 2: 7 + 3 = 10 com visto e 7 − 3 = 4 com x; a linha 2 ganha contorno."
+          },
+          {
+            "ancora": "O coeficiente multiplica a entrada",
+            "alvo": "computador-aq-2-10-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar A reta e o ponto de partida. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha um coeficiente diferente de zero e um termo fixo. Registre um x e seu vizinho à direita, sem mudar a regra. Escolha um coeficiente diferente de zero e um termo fixo. Registre um x e seu vizinho à direita, sem mudar a regra. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Testar os pares”, “Voltar ao enunciado”, “Só um par?”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Estes pares somam oito, e a linha tracejada marca a diferença seis.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela com os pares 4 e 4, 5 e 3, 6 e 2, 7 e 1, 8 e 0, nenhum testado, e o gráfico vazio com a linha tracejada na diferença 6."
+          },
+          {
+            "ancora": "Estes pares somam oito, e a linha tracejada marca a diferença seis.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de testar, aposte: quantos pares somam oito e têm diferença seis?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum par testado; nenhum ponto no gráfico."
+          },
+          {
+            "ancora": "Antes de testar, aposte: quantos pares somam oito e têm diferença seis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos. As duas custaram vinte e seis reais, e a de sensores custou oito reais a mais. [engaging, energetic, conversational voice] O Dedé escreveu a solução em quatro linhas. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. O critério é voltar ao enunciado: com sensores a dezoito, os cabos custariam oito, e a diferença seria dez, e não oito. A linha dois está certa, mas o dezoito não é o preço dos sensores. Sem os oito a mais, as duas caixas ficam com o mesmo preço: o dezoito são duas caixas de cabos. [confident, clear, unhurried voice] Então os cabos custam nove, e os sensores, nove mais oito, dezessete. [pleased, lively voice] O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito. Agora as duas condições batem. [upbeat, encouraging voice] Refaça em voz alta a conferência que pegou o erro, com os números do Dedé. [short pause] Dezessete e nove somam vinte e seis. A diferença é oito.",
+      "cena": {
+        "clipe": "video-10-conferir",
+        "aula": 10,
+        "titulo": "Revisão com critério: a resposta que não voltou ao enunciado",
+        "duracaoEstimadaS": 75,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": ["caixa-de-pecas", "nota-fiscal", "solucao-em-linhas", "barra-de-preco"],
+        "planos": [
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé escreveu a solução em quatro linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro, com os números do Dedé.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; duas caixas com etiquetas “sensores” e “cabos” e a nota fiscal “Total: R$ 26”. Dedé e Debinha diante das caixas. Helena à esquerda."
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé escreveu a solução em quatro linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em linhas numeradas: 1. “Juntas: R$ 26; sensores: R$ 8 a mais.” 2. “Tiro a diferença: 26 − 8 = 18.” 3. “Então os sensores custam 18.” 4. “Resposta: R$ 18.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3: 18 + 8 = 26 com visto; 18 − 8 = 10 com x; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "A linha dois está certa, mas o dezoito não é o preço dos sensores.",
+            "alvo": "barras",
+            "mecanismo": "barra",
+            "detalhe": "Duas barras, sensores e cabos; o pedaço de 8 da barra dos sensores sai; sobram duas barras iguais que juntas somam 18."
+          },
+          {
+            "ancora": "Então os cabos custam nove, e os sensores, nove mais oito, dezessete.",
+            "alvo": "barras",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Cada barra igual ganha 9; o pedaço de 8 volta para a barra dos sensores: 17."
+          },
+          {
+            "ancora": "O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O Dedé corrige a linha 3 para “Cabos: 18 ÷ 2 = 9; sensores: 9 + 8 = 17” e escreve as duas conferências com visto."
+          },
+          {
+            "ancora": "O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro, com os números do Dedé.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida parada, com as duas conferências."
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro, com os números do Dedé.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro, com os números do Dedé.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro, com os números do Dedé.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução corrigida do Dedé, com as duas conferências, parada, enquanto quem assiste refaz a conferência em voz alta"
+      }
+    }
+  ]
+}

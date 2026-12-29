@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { missoesDoAdmin } from './admin'
-import { aulasDoConstrutor } from './aulas'
+import { aulasDaFaixa } from './aulas'
 import { AULAS_DA_FAIXA, bibliotecasDa, FAIXAS, type Materias, RAIZ } from './bibliotecas'
 import type { Faixa, Parada } from './missao'
 
@@ -68,7 +68,10 @@ if (import.meta.main) {
       salvar(resolve(AULAS_DA_FAIXA(faixa), `simuladores/bibliotecas/${lote.key}.json`), lote)
       if (destino) salvar(resolve(destino, `bibliotecas/${lote.key}.json`), lote)
     }
-    const dasAulas = faixa === 'construtor' ? aulasDoConstrutor(salvar, destino) : []
+    const dasAulas =
+      faixa === 'construtor' || faixa === 'inventor' || faixa === 'arquiteto'
+        ? aulasDaFaixa(faixa, salvar, destino)
+        : []
     missoesDoAdmin(faixa, lotes, dasAulas, salvar)
     console.log(`${faixa}: ${lotes.length} lotes`)
   }

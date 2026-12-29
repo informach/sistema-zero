@@ -2,7 +2,7 @@
 
 import { VIDEO_WATCH_THRESHOLD, type VideoWatchCoverage } from '@sistemazero/core/learning'
 import Player from '@vimeo/player'
-import { Maximize2, Minimize2 } from 'lucide-react'
+import { Maximize2, Minimize2, Play } from 'lucide-react'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { vimeoCoverage } from '../lib/vimeo-coverage'
@@ -10,6 +10,8 @@ import type { LessonVideoControls } from './lesson-player-context'
 import { LessonVideoFloatContext } from './lesson-video-float'
 
 interface VimeoPlayerProps {
+  /** Botão central da aula Kids. A barra do Vimeo continua disponível. */
+  kidsLesson?: boolean
   /** ID numérico já extraído da URL (nunca o `src` cru). */
   vimeoId: string
   /** Hash de privacidade (`h`) dos vídeos NÃO LISTADOS — o SDK exige a URL completa com ele. */
@@ -49,6 +51,7 @@ interface VimeoPlayerProps {
  * em tela cheia — padrão portado do legado comunidade-sistema-zero.
  */
 export function VimeoPlayer({
+  kidsLesson = false,
   vimeoId,
   vimeoHash,
   watermark,
@@ -67,6 +70,7 @@ export function VimeoPlayer({
   const hostRef = useRef<HTMLDivElement>(null)
   // A instância viva do SDK: o efeito da tela cheia precisa falar com ela.
   const playerRef = useRef<Player | null>(null)
+  const [cover, setCover] = useState<Player | null>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [trackingFailed, setTrackingFailed] = useState(false)
 
@@ -131,7 +135,20 @@ export function VimeoPlayer({
     playerRef.current = player
     const audioOwner = Symbol('vimeo')
     const unregisterAudio = registerLessonMedia(audioOwner, () => player.pause())
+    let disposed = false
+    let started = false
+    if (kidsLesson) {
+      void player.ready().then(
+        () => {
+          if (!disposed && !started) setCover(player)
+        },
+        () => {},
+      )
+    }
     player.on('play', () => {
+      if (disposed) return
+      started = true
+      if (kidsLesson) setCover(null)
       void requestLessonMediaFocus(audioOwner)
       callbacksRef.current.onPlayingChange?.(true)
     })
@@ -151,7 +168,6 @@ export function VimeoPlayer({
           .catch(() => {})
       },
     })
-    let disposed = false
     let sampledAt = 0
     let pendingSample = false
     async function sampleCoverage(flush?: number) {
@@ -203,6 +219,7 @@ export function VimeoPlayer({
 
     return () => {
       disposed = true
+      if (kidsLesson) setCover(null)
       unregisterAudio()
       callbacksRef.current.onPlayingChange?.(false)
       callbacksRef.current.onControls?.(null)
@@ -211,7 +228,7 @@ export function VimeoPlayer({
       if (playerRef.current === player) playerRef.current = null
       player.destroy().catch(() => {})
     }
-  }, [vimeoId, vimeoHash, thresholdPercent])
+  }, [kidsLesson, vimeoId, vimeoHash, thresholdPercent])
 
   // Sincroniza o estado do botão com a Fullscreen API (Esc, F11, etc.) e avisa o
   // player que o tamanho mudou.
@@ -263,6 +280,21 @@ export function VimeoPlayer({
     >
       {/* Host do iframe do SDK (o title/allow do iframe vêm do oEmbed). */}
       <div ref={hostRef} className="h-full w-full [&>iframe]:h-full [&>iframe]:w-full" />
+      {kidsLesson && cover && float?.mode !== 'floating' && !trackingFailed && (
+        <button
+          type="button"
+          className="kz-aula-iniciar-video"
+          aria-label="Reproduzir vídeo"
+          onClick={() => {
+            // O foco acompanha a reprodução. Se ela for recusada, o player fica acessível.
+            setCover(null)
+            void cover.play().catch(() => {})
+            hostRef.current?.querySelector('iframe')?.focus({ preventScroll: true })
+          }}
+        >
+          <Play aria-hidden="true" fill="currentColor" />
+        </button>
+      )}
       {trackingFailed && (
         <p
           role="alert"

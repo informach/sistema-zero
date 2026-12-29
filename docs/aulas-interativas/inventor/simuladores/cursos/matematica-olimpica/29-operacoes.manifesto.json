@@ -1,0 +1,337 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-29-operacoes",
+  "title": "Quando a sobra pede outra caixa?",
+  "blocks": [
+    {
+      "key": "video-29-ideia",
+      "plannedVideo": "Título: A sobra também viaja\n\nFala integral e direção visual no roteiro 29-operacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-29-aplicar",
+      "plannedVideo": "Título: De seis em seis ou pela tabuada\n\nFala integral e direção visual no roteiro 29-operacoes.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma seta pode voltar. Para evitar repetir para sempre, preciso mudar o valor e ter uma saída. Confira o caminho com Um passo."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o quociente conta só os grupos cheios, e a sobra também precisa de lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "hints": [
+                  "Toque numa caixa vazia: ela enche com 5. Depois olhe o que ficou no montinho."
+                ],
+                "config": {
+                  "mechanic": "aula_con_guardar",
+                  "momento": 1,
+                  "pecas": 26,
+                  "cabe": 5,
+                  "caixas": 8,
+                  "lacunas": [1, 1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "26 peças em caixas de 5: bastam 5 caixas?",
+                    "opcoes": ["Bastam", "Precisa mais"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 6 caixas?",
+                    "itens": [
+                      "26 ÷ 5 dá 5, então 5 caixas.",
+                      "5 caixas guardam 25; a peça que sobra também precisa de caixa.",
+                      "Porque 26 termina em 6."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_guardar",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Olhe o montinho: ainda tem peça fora das caixas."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 já estão nas caixas. Quantas ficaram fora?"
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são as caixas cheias. Quantas peças ficaram fora?"
+                        }
+                      ],
+                      "outro": "Conte as peças que ficaram no montinho."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "A peça que sobrou também precisa de caixa."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "A 7ª e a 8ª ficaram vazias."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 são as peças, não as caixas."
+                        }
+                      ],
+                      "outro": "Conte as caixas que têm peças."
+                    }
+                  ],
+                  "explanation": "Isso! 5 caixas guardam 25. A peça que sobrou precisa da caixa 6.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "5 caixas deixam 1 peça fora.",
+                      "Isso! 5 caixas guardam 25. A peça que sobrou precisa da caixa 6.",
+                      "O 6 do 26 não conta caixas. Veja a peça que sobrou."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 38 peças e cabem 6 em cada caixa. Guarde todas.",
+                "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
+                "config": {
+                  "mechanic": "aula_con_guardar",
+                  "momento": 2,
+                  "pecas": 38,
+                  "cabe": 6,
+                  "caixas": 9,
+                  "lacunas": [1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "38 em caixas de 6: vai sobrar peça depois das caixas cheias?",
+                    "opcoes": ["Sobra", "Fica certinho"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 7, e não 6?",
+                    "itens": [
+                      "6 caixas guardam 36; as 2 peças que sobram pedem a 7ª.",
+                      "Porque sobram 2 caixas.",
+                      "Porque 38 termina em 8."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_guardar",
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "Sobraram 2 peças fora. Elas também precisam de caixa."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 são as peças que sobram, não as caixas."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "A 8ª e a 9ª ficariam vazias."
+                        },
+                        {
+                          "valor": 38,
+                          "fala": "38 são as peças, não as caixas."
+                        }
+                      ],
+                      "outro": "Conte as caixas cheias. E as peças que sobram?"
+                    }
+                  ],
+                  "explanation": "Isso! 6 caixas guardam 36. As 2 que sobram precisam da caixa 7.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 6 caixas guardam 36. As 2 que sobram precisam da caixa 7.",
+                      "2 são as peças que sobram, não as caixas.",
+                      "O 8 do 38 não conta caixas: veja as peças fora."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Repetir até caber",
+              "rever": "Ligue Sim à subtração e a subtração à pergunta. Ligue Não ao fim.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Enquanto o valor for maior que quatro, tire quatro e volte à pergunta. Caso contrário, termine. O valor final indica a ocupação da última caixa.",
+                "hints": ["Ligue Sim à subtração e a subtração à pergunta. Ligue Não ao fim."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-29-3",
+                  "band": "inventor",
+                  "title": "Repetir até caber",
+                  "goal": "Enquanto o valor for maior que quatro, tire quatro e volte à pergunta. Caso contrário, termine. O valor final indica a ocupação da última caixa.",
+                  "help": "Ligue Sim à subtração e a subtração à pergunta. Ligue Não ao fim.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Enquanto o valor for maior que quatro, tire quatro e volte à pergunta. Caso contrário, termine. O valor final indica a ocupação da última caixa.",
+                      "tip": "Ligue Sim à subtração e a subtração à pergunta. Ligue Não ao fim.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Ligue Sim à subtração e a subtração à pergunta. Ligue Não ao fim.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [4, 5, 12, 15],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-29-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["4"],
+                      "hint": "Com a entrada 4, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 5, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["4"],
+                      "hint": "Com a entrada 12, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["3"],
+                      "hint": "Com a entrada 15, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"maior\",4,2,0],[\"subtrair\",4,1,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"]
+                  ],
+                  "explanation": "Quando a caixa está cheia, restam quatro dentro dela. O teste precisa parar exatamente nesse caso."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A sobra também viaja",
+      "objective": "Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-29-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-29-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "De seis em seis ou pela tabuada",
+      "objective": "Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-29-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-29-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

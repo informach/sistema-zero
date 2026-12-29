@@ -1,0 +1,582 @@
+{
+  "aula": 1,
+  "titulo": "Contar, comparar e transformar quantidades",
+  "manifesto": "cursos/matematica-olimpica/01-contar-e-comparar.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste. [curious] Então o meu trabalho é tentar derrubar cada plano? [pleased, lively voice] É isso, Zappy! Você vai testar hipóteses, dar significado a cada letra e revisar soluções com um critério. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste; depois aposta e testa no Faça você. [curious] Vamos começar? [upbeat, welcoming voice] Na equipe de robótica, o Dedé programa o robô para uma prova: pegar três cartões numerados e montar o maior número possível. [engaging, energetic, conversational voice] O programa precisa de uma regra que valha para quaisquer três cartões. [thoughtful] A hipótese do Dedé: o maior cartão vai na centena, o segundo na dezena e o menor na unidade. [confident, clear, unhurried voice] Ele testou com três, oito e um e chegou a oitocentos e trinta e um. [curious] Um teste que deu certo prova que a regra vale sempre? [short pause] [confident, clear, unhurried voice] Ainda não. Veja o número escrito como cem vezes a mais dez vezes b mais c: o a é o algarismo da centena, o b, o da dezena, e o c, o da unidade. Agora troque a e b de lugar. A diferença entre os dois números é noventa vezes a menos b. Se a é maior que b, pôr a na centena ganha noventa vezes a diferença. [pleased, lively voice] Com a dezena e a unidade, a conta é a mesma, com nove no lugar de noventa. Por isso a regra vale para quaisquer cartões. [thoughtful] E a regra espelhada, para o menor número? Com zero, três e oito, ela põe o zero na centena, e o número fica sem três algarismos. Falta uma condição: a centena não pode ser zero. O menor é trezentos e oito. [upbeat, encouraging voice] Escolha três cartões com um zero e diga em voz alta o maior e o menor número que eles formam. [short pause] Com zero, dois e sete, por exemplo, dá setecentos e vinte ou duzentos e sete.",
+      "cena": {
+        "clipe": "video-1-ideia",
+        "aula": 1,
+        "titulo": "A regra que o robô precisa seguir",
+        "duracaoEstimadaS": 138,
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "abertura-do-curso",
+          "robo-da-equipe",
+          "carta-de-numero",
+          "quadro-de-investigacao",
+          "casa-tracejada",
+          "numeral-grande",
+          "notacao-100a-10b-c"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste.",
+            "plano": "medio",
+            "alvo": "abertura"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "conjunto",
+            "alvo": "abertura",
+            "transicao": "iris"
+          },
+          {
+            "ancora": "O programa precisa de uma regra que valha para quaisquer três cartões.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "E a regra espelhada, para o menor número?",
+            "plano": "medio",
+            "alvo": "contraexemplo"
+          },
+          {
+            "ancora": "Escolha três cartões com um zero e diga em voz alta o maior e o menor número que eles formam.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Fundo claro do curso; Helena de frente, com o título “A arquitetura de uma boa solução” ao lado dela e, embaixo, um robô desenhado em peças encaixadas."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Então o meu trabalho é tentar derrubar cada plano?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então o meu trabalho é tentar derrubar cada plano?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "É isso, Zappy!",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um quadro com uma hipótese e um visto de teste; uma letra com uma etiqueta embaixo; uma solução em linhas com uma lupa sobre uma das linhas."
+          },
+          {
+            "ancora": "É isso, Zappy!",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É isso, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste; depois aposta e testa no Faça você.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste; depois aposta e testa no Faça você.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste; depois aposta e testa no Faça você.",
+            "alvo": "zappy",
+            "pose": "saudacao"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura",
+            "mecanismo": "troca-estado",
+            "detalhe": "A abertura sai da tela; entra o laboratório da equipe de robótica."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na equipe de robótica, o Dedé programa o robô para uma prova: pegar três cartões numerados e montar o maior número possível.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; Dedé sentado diante do notebook, com o robô da equipe ao lado e três cartões virados na mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "Na equipe de robótica, o Dedé programa o robô para uma prova: pegar três cartões numerados e montar o maior número possível.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na equipe de robótica, o Dedé programa o robô para uma prova: pegar três cartões numerados e montar o maior número possível.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O programa precisa de uma regra que valha para quaisquer três cartões.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado da bancada com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, três cartões com um ponto de interrogação em cada."
+          },
+          {
+            "ancora": "A hipótese do Dedé: o maior cartão vai na centena, o segundo na dezena e o menor na unidade.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese, três casas tracejadas com os rótulos “maior”, “segundo” e “menor”."
+          },
+          {
+            "ancora": "Ele testou com três, oito e um e chegou a oitocentos e trinta e um.",
+            "alvo": "teste",
+            "mecanismo": "mover",
+            "detalhe": "Na área Teste, os cartões 3, 8 e 1 entram nas casas na ordem 8, 3 e 1; embaixo, 831 grande."
+          },
+          {
+            "ancora": "Um teste que deu certo prova que a regra vale sempre?",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "O 831 parado; um ponto de interrogação aparece entre a área Hipótese e a área Teste."
+          },
+          {
+            "ancora": "Um teste que deu certo prova que a regra vale sempre?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Um teste que deu certo prova que a regra vale sempre?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Veja o número escrito como cem vezes a mais dez vezes b mais c: o a é o algarismo da centena, o b, o da dezena, e o c, o da unidade.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do 831 aparece 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”."
+          },
+          {
+            "ancora": "Agora troque a e b de lugar.",
+            "alvo": "notacao",
+            "mecanismo": "comparar",
+            "detalhe": "Lado a lado: 100a + 10b e 100b + 10a; embaixo, a subtração das duas dá 90(a − b), com uma seta para cima quando a > b."
+          },
+          {
+            "ancora": "Com a dezena e a unidade, a conta é a mesma, com nove no lugar de noventa.",
+            "alvo": "teste",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado, 10b + c contra 10c + b, com 9(b − c) embaixo; a área Teste ganha um contorno verde."
+          },
+          {
+            "ancora": "E a regra espelhada, para o menor número?",
+            "alvo": "contraexemplo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de frente; ao lado dela, 038 riscado e, embaixo, 308 com o rótulo “a centena não pode ser zero”."
+          },
+          {
+            "ancora": "E a regra espelhada, para o menor número?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "E a regra espelhada, para o menor número?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Escolha três cartões com um zero e diga em voz alta o maior e o menor número que eles formam.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Escolha três cartões com um zero e diga em voz alta o maior e o menor número que eles formam.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Escolha três cartões com um zero e diga em voz alta o maior e o menor número que eles formam.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a hipótese, o teste 831, a notação 100a + 10b + c e o contraexemplo 038, parados, enquanto quem assiste escolhe três cartões com um zero"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino da olimpíada, a professora deu à dupla três cartões: quatro, quatro e um. A pergunta era o maior número de três algarismos. [confident, clear, unhurried voice] Vou listar todas as ordens, assim nenhuma escapa. [engaging, energetic, conversational voice] Na lista dele, só aparecem três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um. A Debinha escreveu cem vezes a mais dez vezes b mais c e foi casa por casa: um quatro na centena, o outro na dezena e o um na unidade. [curious] Por que a lista do Dedé tem só três números, e não seis? [short pause] [pleased, lively voice] Porque trocar os dois quatros de lugar não muda nada. Mas o mesmo algarismo vale cem vezes ele na centena e dez vezes ele na dezena: quatrocentos de um lado, quarenta do outro. [confident, clear, unhurried voice] A Debinha escreveu a solução em três linhas. Confira a linha dois pelo valor da casa: na dezena, o quatro vale quarenta, e o um valeria só dez. [pleased, lively voice] A lista mostra que nenhum candidato ficou de fora, porque olhou todos. A regra da Debinha explica por que o maior vence e vale com cartões repetidos ou não. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: maior na centena, depois a dezena e ler o número. [engaging, energetic, conversational voice] Os cartões são zero, cinco e nove. [curious] Antes de montar, aposte: no maior número, em que casa o zero vai ficar? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+      "cena": {
+        "clipe": "video-1-ideia-1",
+        "aula": 1,
+        "titulo": "Dois cartões iguais",
+        "duracaoEstimadaS": 115,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "carta-de-numero",
+          "lista-de-ordens",
+          "casa-tracejada",
+          "notacao-100a-10b-c",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "casas-e-cartoes"
+        ],
+        "planos": [
+          {
+            "ancora": "No treino da olimpíada, a professora deu à dupla três cartões: quatro, quatro e um.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na lista dele, só aparecem três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um.",
+            "plano": "comparacao",
+            "alvo": "lista-do-dede"
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em três linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A lista mostra que nenhum candidato ficou de fora, porque olhou todos.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os cartões são zero, cinco e nove.",
+            "plano": "conjunto",
+            "alvo": "casas-e-cartoes"
+          },
+          {
+            "ancora": "Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+            "plano": "detalhe"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino da olimpíada, a professora deu à dupla três cartões: quatro, quatro e um.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; Dedé e Debinha de uniforme, sentados lado a lado, com três cartões grandes na carteira: 4, 4 e 1. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino da olimpíada, a professora deu à dupla três cartões: quatro, quatro e um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino da olimpíada, a professora deu à dupla três cartões: quatro, quatro e um.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No treino da olimpíada, a professora deu à dupla três cartões: quatro, quatro e um.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Vou listar todas as ordens, assim nenhuma escapa.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou listar todas as ordens, assim nenhuma escapa.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vou listar todas as ordens, assim nenhuma escapa.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na lista dele, só aparecem três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um.",
+            "alvo": "lista-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro, a lista do Dedé cresce linha a linha: 144, 414 e 441; as ordens repetidas aparecem riscadas ao lado de cada uma."
+          },
+          {
+            "ancora": "A Debinha escreveu cem vezes a mais dez vezes b mais c e foi casa por casa: um quatro na centena, o outro na dezena e o um na unidade.",
+            "alvo": "casas-da-debinha",
+            "mecanismo": "mover",
+            "detalhe": "Na metade direita, na mesma altura, 100a + 10b + c sobre três casas tracejadas; um 4 entra na centena, o outro 4 na dezena e o 1 na unidade."
+          },
+          {
+            "ancora": "Por que a lista do Dedé tem só três números, e não seis?",
+            "alvo": "lista-do-dede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; as ordens riscadas da lista pulsam."
+          },
+          {
+            "ancora": "Por que a lista do Dedé tem só três números, e não seis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por que a lista do Dedé tem só três números, e não seis?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Por que a lista do Dedé tem só três números, e não seis?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Porque trocar os dois quatros de lugar não muda nada.",
+            "alvo": "casas-da-debinha",
+            "mecanismo": "barra",
+            "detalhe": "Sob os dois 4 da Debinha aparecem 400 e 40, em barras na mesma escala; na lista, as ordens repetidas somem."
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em três linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Solução em linhas numeradas: 1. “Um 4 na centena.” 2. “O outro 4 na dezena.” 3. “O 1 na unidade: 441.” A linha 2 ganha contorno, com 40 contra 10 ao lado."
+          },
+          {
+            "ancora": "A lista mostra que nenhum candidato ficou de fora, porque olhou todos.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da lista, o rótulo “Olhou todos”; embaixo das casas, “Explica o porquê”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os cartões são zero, cinco e nove.",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três casas vazias e os cartões 5, 0 e 9 fora delas, aparecendo quando nomeados."
+          },
+          {
+            "ancora": "Os cartões são zero, cinco e nove.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: no maior número, em que casa o zero vai ficar?",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão entra nas casas."
+          },
+          {
+            "ancora": "Antes de montar, aposte: no maior número, em que casa o zero vai ficar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "três casas vazias e os cartões 5, 0 e 9 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai numerar as rifas da festa junina, e o Dedé quer saber o maior número que dá para formar com os cartões seis, zero e dois. [engaging, energetic, conversational voice] Ele escreveu a solução em linhas. Linha um: o seis vai na centena. Linha dois: o zero vai na dezena, porque número redondo é maior. Linha três: o dois fica na unidade. Resposta: seiscentos e dois. [curious] Qual linha tem a falha? [short pause] [reassuring, encouraging voice] A linha dois. Deixar o número com cara de redondo é uma intuição de leitura, mas não decide qual é o maior. O critério é o valor de cada casa: quanto o cartão vale ali. [confident, clear, unhurried voice] Na dezena, o zero vale zero vezes dez, e o dois valeria dois vezes dez, vinte. Então o dois rende mais na dezena. [pleased, lively voice] O Dedé refez a linha dois: o dois vai na dezena, e o zero fica na unidade. O maior é seiscentos e vinte. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que o zero vai para a unidade quando se quer o maior número. [short pause] O zero ocupa a casa de menor valor e deixa as outras duas para os maiores algarismos.",
+      "cena": {
+        "clipe": "video-1-conferir",
+        "aula": 1,
+        "titulo": "Revisão com critério: o zero não guarda a casa",
+        "duracaoEstimadaS": 86,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "rifa",
+          "carta-de-numero",
+          "solucao-em-linhas",
+          "casa-tracejada",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai numerar as rifas da festa junina, e o Dedé quer saber o maior número que dá para formar com os cartões seis, zero e dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé refez a linha dois: o dois vai na dezena, e o zero fica na unidade.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o zero vai para a unidade quando se quer o maior número.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai numerar as rifas da festa junina, e o Dedé quer saber o maior número que dá para formar com os cartões seis, zero e dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; Dedé à mesa com um bloco de rifas e três cartões, 6, 0 e 2; Debinha separando cartazes. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai numerar as rifas da festa junina, e o Dedé quer saber o maior número que dá para formar com os cartões seis, zero e dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai numerar as rifas da festa junina, e o Dedé quer saber o maior número que dá para formar com os cartões seis, zero e dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O grêmio vai numerar as rifas da festa junina, e o Dedé quer saber o maior número que dá para formar com os cartões seis, zero e dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “O 6 na centena.” 2. “O 0 na dezena: número redondo é maior.” 3. “O 2 na unidade.” Resposta: 602."
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno; ao lado, o rótulo “o critério: o valor da casa”."
+          },
+          {
+            "ancora": "Na dezena, o zero vale zero vezes dez, e o dois valeria dois vezes dez, vinte.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "barra",
+            "detalhe": "Embaixo da linha 2, duas barras na mesma escala: 0 × 10 = 0 e 2 × 10 = 20."
+          },
+          {
+            "ancora": "O Dedé refez a linha dois: o dois vai na dezena, e o zero fica na unidade.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 2 e escreve “O 2 na dezena”; a resposta troca 602 por 620; Debinha olha por cima do ombro."
+          },
+          {
+            "ancora": "O Dedé refez a linha dois: o dois vai na dezena, e o zero fica na unidade.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé refez a linha dois: o dois vai na dezena, e o zero fica na unidade.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé refez a linha dois: o dois vai na dezena, e o zero fica na unidade.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o zero vai para a unidade quando se quer o maior número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o zero vai para a unidade quando se quer o maior número.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o zero vai para a unidade quando se quer o maior número.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do Dedé com a linha dois corrigida e o 620 embaixo, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

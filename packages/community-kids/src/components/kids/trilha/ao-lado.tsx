@@ -135,7 +135,13 @@ export function ProximaSugestao({
           : ''}
       </p>
       {href ? (
-        <EtapaQueAbre item={item} href={href} agora botao={{ papel: 'outro', icone: Play }}>
+        <EtapaQueAbre
+          item={item}
+          href={href}
+          agora
+          sugestao
+          botao={{ papel: 'outro', icone: Play }}
+        >
           {itemStatus(item).action}
         </EtapaQueAbre>
       ) : null}

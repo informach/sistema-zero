@@ -1,0 +1,442 @@
+{
+  "aula": 1,
+  "titulo": "Dinheiro, reserva e saldo",
+  "manifesto": "cursos/educacao-financeira/aula-1.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Oi, eu sou a Helena. Neste curso, a gente vai pensar com números em situações que vamos simular juntos. Tem lanche, compra pela internet e até o caixa de um clube. Comigo está o Zappy. Eu dou o palpite, e você confere a conta! Combinado, Zappy! Você vai prever antes de calcular, comparar opções pelo total e explicar por que a conta fecha. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?\n\nO clube de criação da escola resolveu lançar um fanzine, uma revista feita à mão. Na papelaria, Dedé teve uma ideia ousada: pagar o papel com uma ilustração dele. Será que o dono aceitou? Ele achou o desenho bonito, mas explicou que precisava de dinheiro para pagar quem fornece o papel. É para isso que o dinheiro existe: em vez de procurar alguém que queira exatamente o que você tem, todo mundo aceita a mesma medida, o real, e aí dá para comparar e somar qualquer preço.\n\nO caixa do clube tem cento e vinte reais, e vinte e cinco ficam guardados como reserva, para um imprevisto. O papel custa trinta e oito reais e cinquenta centavos, e a tinta, trinta e seis e cinquenta. Então junte primeiro os centavos: cinquenta mais cinquenta formam um real. Depois os reais: trinta e oito mais trinta e seis dão setenta e quatro, e com aquele real, setenta e cinco.\n\nAinda falta a encadernação, e há duas opções: espiral, por dezoito reais, ou grampo, por doze. Guarde o seu palpite antes de fazer a conta: sem mexer na reserva, as duas cabem no caixa, uma de cada vez?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a01-p01",
+        "aula": 1,
+        "duracaoEstimadaS": 125,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+        "cenario": "sala-clube",
+        "objetos": [
+          "paginas-fanzine",
+          "meme-ilustracao-balcao",
+          "etiquetas-reais",
+          "barra-caixa",
+          "cadeado-reserva",
+          "moeda-centavos",
+          "bloco-materiais",
+          "cartao-espiral",
+          "cartao-grampo",
+          "figurante-papeleiro",
+          "figurantes-clube",
+          "abertura-curso",
+          "desenho-prever",
+          "desenho-comparar",
+          "desenho-explicar"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Você vai prever antes de calcular",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O clube de criação da escola resolveu lançar um fanzine",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "pagar o papel com uma ilustração dele",
+            "plano": "médio"
+          },
+          {
+            "ancora": "todo mundo aceita a mesma medida, o real",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Então junte primeiro os centavos",
+            "plano": "detalhe",
+            "alvo": "moedas"
+          },
+          {
+            "ancora": "Depois os reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "alvo": "abertura-curso",
+            "mecanismo": "aparecer",
+            "detalhe": "Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho, o lanche, um carrinho de compras e a caixa do clube."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Eu dou o palpite, e você confere a conta!",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy entra voando e pousa na bancada, longe dos ícones, e fala."
+          },
+          {
+            "ancora": "Eu dou o palpite, e você confere a conta!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Eu dou o palpite, e você confere a conta!",
+            "alvo": "helena",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Você vai prever antes de calcular",
+            "alvo": "desenho-prever",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos entram um por vez, cada um quando é falado: um balão com ponto de interrogação (prever), duas barras lado a lado (comparar) e uma seta que volta com um visto (explicar), sem nenhum caso da atividade."
+          },
+          {
+            "ancora": "Você vai prever antes de calcular",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "alvo": "desenho-comparar",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade."
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura-curso",
+            "mecanismo": "mover",
+            "detalhe": "A abertura sai da tela por fusão; o Zappy voa para fora."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O clube de criação da escola resolveu lançar um fanzine",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do clube: Debinha e Dedé montam páginas do fanzine na bancada; colegas figurantes recortam ao fundo. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "O clube de criação da escola resolveu lançar um fanzine",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "pagar o papel com uma ilustração dele",
+            "alvo": "meme-ilustracao-balcao",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 s: no balcão da papelaria, Dedé estende a ilustração e o dono, figurante, ergue uma sobrancelha."
+          },
+          {
+            "ancora": "pagar o papel com uma ilustração dele",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Será que o dono aceitou?",
+            "alvo": "meme-ilustracao-balcao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O meme parado no balcão. Pausa de 3 s."
+          },
+          {
+            "ancora": "Será que o dono aceitou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "todo mundo aceita a mesma medida, o real",
+            "alvo": "etiquetas-reais",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Etiquetas de papel, tinta, espiral e grampo em reais, lado a lado e do mesmo tamanho."
+          },
+          {
+            "ancora": "todo mundo aceita a mesma medida, o real",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O caixa do clube tem cento e vinte reais",
+            "alvo": "barra-caixa",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Uma barra de 120 em escala fixa, presa ao painel da bancada."
+          },
+          {
+            "ancora": "vinte e cinco ficam guardados como reserva",
+            "alvo": "cadeado-reserva",
+            "mecanismo": "troca de estado",
+            "detalhe": "O trecho de 25 da barra ganha um cadeado e o rótulo reserva."
+          },
+          {
+            "ancora": "Então junte primeiro os centavos",
+            "alvo": "moeda-centavos",
+            "mecanismo": "separar e juntar",
+            "detalhe": "As duas moedas de cinquenta centavos deslizam uma para a outra e viram uma moeda de um real."
+          },
+          {
+            "ancora": "Então junte primeiro os centavos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Depois os reais",
+            "alvo": "bloco-materiais",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "A conta 38 + 36 = 74 e, com o real, 75; um bloco de 75 encaixa na barra ao lado da reserva."
+          },
+          {
+            "ancora": "Depois os reais",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Ainda falta a encadernação",
+            "alvo": "cartao-espiral",
+            "mecanismo": "aparecer",
+            "detalhe": "Os cartões da espiral, 18, e do grampo, 12, ao lado do trecho livre da barra, que fica pontilhado e sem número."
+          },
+          {
+            "ancora": "Ainda falta a encadernação",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "as duas cabem no caixa, uma de cada vez?",
+            "alvo": "barra-caixa",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões fora da barra e o trecho livre pontilhado, sem conta. Pausa de 4 s."
+          },
+          {
+            "ancora": "as duas cabem no caixa, uma de cada vez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra de 120 com a reserva trancada, o bloco de 75 e o trecho livre pontilhado; os cartões da espiral e do grampo ficam fora, sem conta."
+      }
+    },
+    {
+      "voz": "Sabe quando o celular avisa que o Pix caiu e parece que o dinheiro chegou voando? Ele só mudou de conta. Debinha tinha quarenta reais na conta digital dela. A avó mandou um Pix de trinta, e esses trinta saíram da conta da avó e entraram na dela. Depois, Debinha pagou dezoito no débito, na cantina. Quarenta mais trinta dão setenta, e tirando dezoito ficam cinquenta e dois. O celular só leva as ordens; quem anota cada movimento é o banco, e o que ficou na conta é o saldo de hoje.\n\nSó que o aplicativo mostra mais um número: limite, cem reais. Aposto que dá para gastar cento e cinquenta e dois! Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é de Debinha. É um valor que o banco aceita emprestar, e o que for usado vira uma conta para pagar depois. Isso é crédito. E um pagamento agendado para amanhã também não sai do saldo de hoje: ele está no plano, mas o dinheiro ainda não se mexeu.\n\nUma saída agendada aparece no extrato antes de mexer no saldo. Vou avançar o dia mantendo a reserva separada. Na feira, quem oferecia frutas queria um livro, mas quem tinha livro queria tinta. O dinheiro ajudou a separar a venda da compra. No banco fictício, o Pix transfere o valor entre contas. Confira o destinatário e o comprovante.\n\nAgora o extrato do clube: começou o dia com cinquenta, entrou um Pix de noventa, saiu um débito de sessenta e cinco, aparece um limite de cem e tem uma cobrança de vinte marcada para amanhã. Antes de calcular, dá um palpite: o saldo de hoje passa de cem reais?\n\nMonte uma tiragem do fanzine sem tocar na reserva. Depois, confira o saldo do clube.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a01-p02",
+        "aula": 1,
+        "duracaoEstimadaS": 136,
+        "elenco": ["helena", "debinha-inventor"],
+        "cenario": "quarto-debinha",
+        "objetos": [
+          "primeiro-desafio-01",
+          "celular",
+          "caixa-conta",
+          "seta-pix",
+          "notas",
+          "cantina",
+          "predio-banco",
+          "etiqueta-limite",
+          "calendario",
+          "cartao-agendado",
+          "extrato-cinco-linhas",
+          "figurante-avo",
+          "computador-iv-1-1-3",
+          "computador-iv-1-1-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Sabe quando o celular avisa que o Pix caiu",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Debinha tinha quarenta reais na conta digital",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "esses trinta saíram da conta da avó e entraram na dela",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Uma saída agendada aparece no extrato antes de mexer no saldo",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-1-3"
+          },
+          {
+            "ancora": "Na feira, quem oferecia frutas queria um livro, mas quem tinha livro queria tinta",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-1-4"
+          },
+          {
+            "ancora": "Agora o extrato do clube",
+            "plano": "superior",
+            "alvo": "extrato"
+          },
+          {
+            "ancora": "Monte uma tiragem do fanzine sem tocar na reserva.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Sabe quando o celular avisa que o Pix caiu",
+            "alvo": "celular",
+            "mecanismo": "troca de estado",
+            "detalhe": "Um celular desenhado vibra com uma notificação sem marca; notas com asinhas atravessam o quadro por um instante."
+          },
+          {
+            "ancora": "Sabe quando o celular avisa que o Pix caiu",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Debinha tinha quarenta reais na conta digital",
+            "alvo": "caixa-conta",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha: ela no sofá com o celular; ao lado, uma caixa de conta com 40."
+          },
+          {
+            "ancora": "esses trinta saíram da conta da avó e entraram na dela",
+            "alvo": "seta-pix",
+            "mecanismo": "trajeto",
+            "detalhe": "Duas caixas de conta, a da avó e a de Debinha, ligadas por uma seta; três notas de dez percorrem a seta, com origem e chegada à vista."
+          },
+          {
+            "ancora": "Debinha pagou dezoito no débito",
+            "alvo": "notas",
+            "mecanismo": "trajeto",
+            "detalhe": "Dezoito reais saem da caixa de Debinha até o balcão da cantina desenhado."
+          },
+          {
+            "ancora": "tirando dezoito ficam cinquenta e dois",
+            "alvo": "caixa-conta",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A conta 40 + 30 − 18 = 52 ao lado da caixa, e contorno no que ficou."
+          },
+          {
+            "ancora": "tirando dezoito ficam cinquenta e dois",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "quem anota cada movimento é o banco",
+            "alvo": "predio-banco",
+            "mecanismo": "aparecer",
+            "detalhe": "O celular pequeno com uma setinha até o prédio do banco, sem logotipo."
+          },
+          {
+            "ancora": "quem anota cada movimento é o banco",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "limite, cem reais",
+            "alvo": "etiqueta-limite",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma etiqueta tracejada de 100 aparece fora da caixa da conta."
+          },
+          {
+            "ancora": "limite, cem reais",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aposto que dá para gastar cento e cinquenta e dois!",
+            "alvo": "debinha-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, de olho na etiqueta tracejada do limite, que continua fora da caixa da conta."
+          },
+          {
+            "ancora": "Aposto que dá para gastar cento e cinquenta e dois!",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dá para somar esse limite ao saldo?",
+            "alvo": "etiqueta-limite",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta parada fora da caixa. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá para somar esse limite ao saldo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "vira uma conta para pagar depois",
+            "alvo": "calendario",
+            "mecanismo": "trajeto",
+            "detalhe": "A etiqueta ganha uma seta tracejada até um calendário."
+          },
+          {
+            "ancora": "vira uma conta para pagar depois",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "um pagamento agendado para amanhã",
+            "alvo": "cartao-agendado",
+            "mecanismo": "aparecer",
+            "detalhe": "Um cartão com um reloginho fica preso na folha de amanhã do calendário, fora da caixa."
+          },
+          {
+            "ancora": "Uma saída agendada aparece no extrato antes de mexer no saldo",
+            "alvo": "computador-iv-1-1-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Saldo do clube. Demonstrar com outros dados. Uma saída agendada aparece no extrato antes de mexer no saldo. Vou avançar o dia mantendo a reserva separada. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Na feira, quem oferecia frutas queria um livro, mas quem tinha livro queria tinta",
+            "alvo": "computador-iv-1-1-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Feira de trocas do clube. Demonstrar com outros dados. Na feira, quem oferecia frutas queria um livro, mas quem tinha livro queria tinta. O dinheiro ajudou a separar a venda da compra. No banco fictício, o Pix transfere o valor entre contas. Confira o destinatário e o comprovante. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora o extrato do clube",
+            "alvo": "extrato-cinco-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Extrato desenhado com cinco linhas na ordem da fala, cada uma com o seu valor e nenhuma marcada; sem saldo final."
+          },
+          {
+            "ancora": "o saldo de hoje passa de cem reais?",
+            "alvo": "extrato-cinco-linhas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Nenhuma linha marcada e o lugar do saldo vazio. Pausa de 4 s."
+          },
+          {
+            "ancora": "o saldo de hoje passa de cem reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Monte uma tiragem do fanzine sem tocar na reserva.",
+            "alvo": "primeiro-desafio-01",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Monte uma tiragem do fanzine sem tocar na reserva.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis, sem resposta marcada."
+      }
+    }
+  ]
+}

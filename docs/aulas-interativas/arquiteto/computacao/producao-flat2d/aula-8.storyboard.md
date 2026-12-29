@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). V
 
 ## Clipe computacao-arquiteto-a08-p01 · Arquivo sem pedido
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-casa`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 7 | “Abrir o arquivo para ver se ele é seguro é uma boa ideia?” | detalhe | O arquivo fechado com o presente por cima; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | decidir |
 | 8 | “O arquivo fica fechado,” | detalhe | O ícone do arquivo ganha um cadeado e fica de lado; um adulto em silhueta aparece ao lado do Dedé. | Helena `apresentar` e `joinha-baixo` | mensagem | confirmar o aquecimento |
 | 9 | “como o Dedé confirma que foi ele mesmo,” | comparação | A conversa com a mensagem estranha à esquerda; à direita, um espaço vazio pulsando onde ficaria outro jeito de falar com o amigo. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | confirmar por outro canal |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, um cartão de convite da feira com um anexo fechado. | Helena `apresentar` | convite | passar a vez |
+| 10 | “Ele pode confirmar na escola ou por outro contato que já conhecia.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Ele pode confirmar na escola ou por outro contato que já conhecia. Até lá, o arquivo fica fechado. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Com essa ideia, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, um cartão de convite da feira com um anexo fechado. | Helena `apresentar` | convite | passar a vez |
 
 **Voz do Dedé:** “Vou instalar agora, antes que acabe.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -29,7 +30,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a08-p02 · O que você viu
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy · Cenário: `sala-de-casa`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +43,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy
 | 7 | “Qual destas frases é o que ela viu:” | comparação | Dois cartões lado a lado: um com o ícone de olho e a página trocada, outro com o ícone de um vírus desenhado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | observação e palpite |
 | 8 | “A primeira.” | detalhe | O cartão do olho ganha contorno; o do vírus ganha um ponto de interrogação. | Helena `apontar-d` | cartões | confirmar o aquecimento |
 | 9 | “Por que contar o que você viu ajuda mais” | comparação | Os dois cartões lado a lado e o adulto em silhueta segurando uma prancheta vazia; nada se escreve. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o relato |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o convite da feira com anexo e um computador da feira com janelas desenhadas, paradas e ilegíveis. | Helena `apresentar` | computador | passar a vez |
+| 10 | “A mudança da página é uma pista.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: A mudança da página é uma pista. Contar exatamente o que mudou permite investigar outras causas. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o convite da feira com anexo e um computador da feira com janelas desenhadas, paradas e ilegíveis. | Helena `apresentar` | computador | passar a vez |
 
 **Voz do Zappy:** “É vírus, então apaga tudo, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

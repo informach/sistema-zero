@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-pitagoras.roteiro.md). As
 
 ## Clipe video-16-ideia · O varal de luzes
 
-Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-esporte`, Dedé Arquiteto `dede-arquiteto-esporte`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-esporte`, Dedé Arquiteto `dede-arquiteto-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-16-conferir · Revisão com critério: o maior lado da tirolesa
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `trilha-do-parque-estadual` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `trilha-do-parque-estadual` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

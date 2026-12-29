@@ -12,6 +12,9 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 const capas = JSON.parse(
   readFileSync(new URL('./design-system/capas.json', import.meta.url), 'utf8'),
 )
+const arteNoCelular = JSON.parse(
+  readFileSync(new URL('./design-system/capas-celular.json', import.meta.url), 'utf8'),
+)
 const fotos = process.argv.includes('--fotos')
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
 const so = valor('so')?.split(',')
@@ -106,6 +109,7 @@ const ROTEIROS = [
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
   ['aula', 'ajuda', 'AulaAjuda'],
+  ['aula', 'ajuda-sem-voz', 'AulaAjudaSemVoz'],
   ['aula', 'video', 'AulaVideo'],
   ['aula', 'antes', 'AulaVideoAntes'],
   ['aula', 'faca', 'AulaFaca'],
@@ -449,10 +453,14 @@ await runKidsComponentBrowser(
                 )
               }
             }
-            if (nome === 'AulaAjuda') {
+            if (nome === 'AulaAjuda' || nome === 'AulaAjudaSemVoz') {
+              const comVoz = nome === 'AulaAjuda'
               await page.locator('.sz-lesson-nav-help').first().click()
               const janela = page.locator('.kz-ajuda--aula')
-              await janela.locator('[data-sz-voice-input]').waitFor()
+              await janela.waitFor()
+              const voz = janela.locator('[data-sz-voice-input]')
+              if (comVoz) await voz.waitFor()
+              else assert.equal(await voz.count(), 0)
               if (faixa === 'faisca' || faixa === 'explorador') {
                 await janela.locator('.kz-escolha').nth(1).click()
               } else {
@@ -461,7 +469,24 @@ await runKidsComponentBrowser(
               }
               await page.evaluate(() => document.fonts.ready)
               await page.waitForTimeout(400)
-              if (largura < 640 && faixa !== 'faisca') {
+              if (largura === 1440 && altura === 900) {
+                const topo = {
+                  faisca: 158,
+                  explorador: 155,
+                  construtor: 252,
+                  inventor: 268,
+                  arquiteto: 282,
+                  visionario: 286,
+                  realizador: 289,
+                }
+                const fechar = await janela.locator('.kz-janela__fechar').boundingBox()
+                assert.equal(
+                  Math.round(fechar.y),
+                  topo[faixa],
+                  'posição de Fechar com ou sem ditado',
+                )
+              }
+              if (comVoz && largura < 640 && faixa !== 'faisca') {
                 const campo = janela.locator('textarea')
                 const medidas = await campo.evaluate((el) => ({
                   altura: el.clientHeight,
@@ -648,20 +673,47 @@ await runKidsComponentBrowser(
               }),
             )
             assert.deepEqual(fora, [], 'parada fora do caminho')
-            if (largura >= 1024 && cena === 'cheia' && capas[faixa][tela]) {
+            if (
+              cena === 'cheia' &&
+              capas[faixa][tela] &&
+              (largura >= 1024 || arteNoCelular[faixa][tela])
+            ) {
               const [alturaMinima, texto, arte] = capas[faixa][tela]
               const capa = page.locator(`.kz-destaque[data-lugar="${tela}"][data-com-arte]`)
               assert.equal(await capa.count(), 1, 'capa da página')
               const medidas = await capa.evaluate((el) => {
                 const css = getComputedStyle(el)
                 const [a, b] = css.gridTemplateColumns.split(' ').map(Number.parseFloat)
-                return { altura: Number.parseFloat(css.minHeight), texto: a, largura: a + b }
+                const coluna = el.querySelector('.kz-destaque__arte')
+                const imagem = coluna.querySelector('img')
+                const caixa = coluna.getBoundingClientRect()
+                const foto = imagem?.getBoundingClientRect()
+                return {
+                  altura: Number.parseFloat(css.minHeight),
+                  texto: a,
+                  largura: a + b,
+                  arte: caixa.height,
+                  recuo: foto
+                    ? Math.max(
+                        Math.abs(caixa.width - foto.width),
+                        Math.abs(caixa.height - foto.height),
+                      )
+                    : 0,
+                }
               })
-              assert.equal(medidas.altura, alturaMinima, 'altura mínima da capa')
-              assert.ok(
-                Math.abs(medidas.texto - (medidas.largura * texto) / (texto + arte)) < 1,
-                'colunas da capa',
-              )
+              if (largura < 640) {
+                assert.equal(
+                  medidas.arte,
+                  arteNoCelular[faixa][tela],
+                  'altura da ilustração no celular',
+                )
+              } else {
+                const compacto = largura < 1024 && faixa === 'faisca'
+                const fracao = compacto ? 0.56 : texto / (texto + arte)
+                assert.equal(medidas.altura, compacto ? 320 : alturaMinima, 'altura mínima da capa')
+                assert.ok(Math.abs(medidas.texto - medidas.largura * fracao) < 1, 'colunas da capa')
+                if (largura < 1024) assert.ok(medidas.recuo < 1, 'a imagem ocupa a coluna inteira')
+              }
             }
             // O fim do jogo tem fundo escuro e largura limitada. Suas regras não
             // podem atingir o fim da aula e deixar o título branco ou a aula à vista.

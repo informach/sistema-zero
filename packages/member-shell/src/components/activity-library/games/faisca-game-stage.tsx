@@ -144,6 +144,7 @@ export type GameStageProps = Readonly<{
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela da biblioteca no Kids. Sem ela, o jogo está dentro de uma aula. */
   naAula?: boolean
+  aoAlternarDica?: () => void
   /** O computador na aula: o que vem depois de acertar, no pé, onde estava o Conferir. */
   aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode }>
   tela?: TelaDoPlayer
@@ -174,6 +175,7 @@ function GameStage({
   onCheck,
   onDecide,
   naAula = false,
+  aoAlternarDica,
   aoAcertar,
   tela,
 }: GameStageProps) {
@@ -411,6 +413,9 @@ function GameStage({
       onDecide(next)
     else onChange(next)
   }
+  const programa = config.mechanic === 'simulador' ? praticaDireta(config) : null
+  const praticaEmAndamento =
+    programa !== null && state.play.mechanic === 'simulador' && state.play.steps.length === 0
   const temConferir =
     confirmar ||
     delayed ||
@@ -653,7 +658,7 @@ function GameStage({
                   passou={passed || readOnly}
                   quase={quase && !dito}
                   onTentar={largar}
-                  desligado={disabled || toy}
+                  desligado={disabled || toy || praticaEmAndamento}
                   onConferir={temConferir ? conferir : undefined}
                 />
               }
@@ -705,7 +710,6 @@ function GameStage({
     )
   }
   if (config.mechanic === 'simulador') {
-    const programa = praticaDireta(config)
     // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
     const pedido = programa
       ? asked
@@ -741,15 +745,25 @@ function GameStage({
                   emPeNoCelular
                   aria-pressed={tipo === 'dica' && said !== null}
                   disabled={locked}
-                  onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+                  onClick={() => {
+                    aoAlternarDica?.()
+                    if (tipo === 'dica' && said !== null) setSaid(null)
+                    else pedirDica()
+                  }}
                 />
               ) : null}
-              <BotaoComFigura
-                acao="recomecar"
-                emPeNoCelular
-                disabled={locked}
-                onClick={recomecar}
-              />
+              {/* A prática aberta já oferece Recomeçar com confirmação da criança. */}
+              {!praticaEmAndamento && (
+                <BotaoComFigura
+                  acao="recomecar"
+                  emPeNoCelular
+                  disabled={locked}
+                  onClick={recomecar}
+                />
+              )}
+              {desfazer && !programa ? (
+                <BotaoComFigura acao="desfazer" emPeNoCelular {...desfazer} />
+              ) : null}
             </>
           )
         }
@@ -763,13 +777,7 @@ function GameStage({
           ) : (
             <Botao
               papel="terminar"
-              disabled={
-                disabled ||
-                !canCheck ||
-                (programa !== null &&
-                  state.play.mechanic === 'simulador' &&
-                  state.play.steps.length === 0)
-              }
+              disabled={disabled || !canCheck || praticaEmAndamento}
               onClick={conferir}
             >
               Conferir

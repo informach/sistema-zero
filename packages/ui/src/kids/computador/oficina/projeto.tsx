@@ -59,6 +59,7 @@ export function Projeto({
   const relatorio = pronto ? caso.testar(...escolhas) : null
   const aceito = etapa === 'resultado'
   const teste = faixa === 'inventor'
+  const resposta = teste && aceito ? opiniao(dia) : perfil.aceite
   const Icone = perfil.icone
   function escolher(grupo: number, indice: number) {
     if (aceito) return
@@ -108,7 +109,14 @@ export function Projeto({
               <h3>Seu objetivo</h3>
               <p>{caso.meta}</p>
             </div>
-            {teste && ouvir(`${caso.pedido} ${caso.meta}`)}
+            {teste &&
+              ouvir(
+                aceito
+                  ? resposta
+                  : testou && relatorio
+                    ? relatorio.recado
+                    : `${caso.pedido} ${caso.meta}`,
+              )}
           </div>
           {relatorio && (!teste || testou || aceito) && (
             <div className="contas">
@@ -150,7 +158,7 @@ export function Projeto({
           {aceito ? (
             <p className="sucesso">
               <CircleCheck />
-              {teste ? opiniao(dia) : perfil.aceite}
+              {resposta}
             </p>
           ) : testou && relatorio ? (
             <p className="rever">

@@ -1,0 +1,262 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-11",
+  "title": "Uma equipe, várias ideias",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Duas músicas para o vídeo\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando não é discordância\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p02\n\nAntes do Faça você, mostre Mensagens no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma piada machucou alguém no grupo. Posso acolher em particular e usar o canal de denúncia da plataforma sem espalhar a imagem."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Antes de discordar, diga o motivo da outra pessoa e proponha um jeito de comparar, como na escolha das músicas do vídeo da feira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma resposta que acolha a ideia e proponha um teste.",
+                "hints": [
+                  "Que razão Debinha apresentou?",
+                  "Um teste pode comparar propostas sem escolher um lado antes."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "forum",
+                  "historia": "Na escolha da música do vídeo da feira, a equipe se dividiu. “Eu quero uma música calma, porque o vídeo explica um passo a passo.” O Dedé quer uma música rápida, para ninguém dormir. Os dois têm um motivo, e discordar de uma ideia faz parte do trabalho em equipe. O que muda tudo é o jeito de discordar. No grupo, apareceram duas respostas para o Dedé. Uma dizia: que ideia sem noção. A outra: entendi, você quer que o vídeo tenha energia; que tal a gente testar as duas músicas com três colegas? Aponte a resposta que deixa a conversa continuar. Isso, a segunda: ela repete o motivo do Dedé e propõe um teste. Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela? Mostrar que você ouviu abre espaço para comparar as rotas com respeito.",
+                  "titulo": "Duas músicas para o vídeo",
+                  "quadro": "Debinha • “Prefiro o caminho curto para poupar energia.”",
+                  "grupos": [
+                    {
+                      "nome": "Começar com",
+                      "opcoes": [
+                        "Você nunca pensa.",
+                        "Entendi a economia.",
+                        "Só a minha rota serve."
+                      ]
+                    },
+                    {
+                      "nome": "Continuar com",
+                      "opcoes": ["Vamos medir as duas?", "Não vou testar.", "Deixa isso para lá."]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "forum",
+                  "planos": [[1, 0]],
+                  "ajuste": "Retome a preocupação da Debinha sem atacar a pessoa.",
+                  "tente": "O começo acolhe a ideia da Debinha. Agora a continuação: ela propõe um jeito de comparar?",
+                  "explanation": "A resposta reconhece o argumento e convida a equipe a testar as duas opções."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Discordar de uma ideia é diferente de atacar uma pessoa várias vezes, mesmo depois de ela pedir para parar. Quem vê pode ajudar sem espalhar as mensagens e não precisa resolver sozinho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique a situação e monte uma resposta de proteção.",
+                "hints": [
+                  "Considere a repetição e o impacto sobre a pessoa.",
+                  "Como apoiar sem ampliar a exposição?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajuda",
+                  "historia": "Olhe dois casos inventados, lado a lado. No primeiro, duas pessoas discordam sobre a regra de um jogo, cada uma com seu motivo. No segundo, um colega é zoado no grupo da turma todo dia, com apelidos e deboche, e já pediu para pararem, mas continuam. A diferença está em três coisas: no segundo, o ataque é à pessoa, não a uma ideia, se repete e continua depois do pedido para parar. “Se a turma toda ri, não é brincadeira?” Isso pode ser cyberbullying, Zappy, e não vira brincadeira só porque alguém ri. Aponte o caso que pode ser cyberbullying. Isso, o segundo. Quem vê pode ajudar, e ninguém precisa resolver isso sozinho. Se você estivesse no grupo, o que faria para ajudar sem espalhar as mensagens? Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.",
+                  "titulo": "Quando não é discordância",
+                  "quadro": "Exclusão e humilhações repetidas, mesmo depois de um pedido para parar.",
+                  "grupos": [
+                    {
+                      "nome": "O que está ocorrendo?",
+                      "opcoes": ["Discordância técnica", "Possível cyberbullying"]
+                    },
+                    {
+                      "nome": "Para apoiar",
+                      "opcoes": ["Acolher em particular", "Repostar as mensagens"]
+                    },
+                    {
+                      "nome": "Buscar ajuda",
+                      "opcoes": ["Exigir confronto", "Adulto e canal de denúncia"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajuda",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Discordar sobre uma regra não explica os ataques repetidos à pessoa.",
+                  "tente": "Você reconheceu a situação. Agora: o apoio espalha as mensagens? E quem pode ajudar de verdade?",
+                  "explanation": "Você reconheceu o risco e mobilizou ajuda sem espalhar as mensagens. O grupo não precisa resolver isso sozinho."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma resposta sem exposição",
+              "rever": "Pense em quem volta a ver a foto a cada envio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na conversa fictícia, acolha em particular. Simule o efeito de repostar a imagem. Compare os testes antes de concluir.",
+                "hints": ["Pense em quem volta a ver a foto a cada envio."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-11-3",
+                  "band": "inventor",
+                  "title": "Uma resposta sem exposição",
+                  "goal": "Na conversa fictícia, acolha em particular. Simule o efeito de repostar a imagem. Compare os testes antes de concluir.",
+                  "help": "Pense em quem volta a ver a foto a cada envio.",
+                  "apps": ["Mensagens"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que protege a pessoa e permite investigar?",
+                      "choices": [
+                        "Repetir a imagem com um pedido de desculpas",
+                        "Acolher e comunicar à moderação"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Mensagens",
+                      "say": "Na conversa fictícia, acolha em particular. Simule o efeito de repostar a imagem. Use Testar.",
+                      "tip": "Pense em quem volta a ver a foto a cada envio.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Mensagens",
+                      "say": "Mantenha o acolhimento e denuncie sem expor. Use Testar.",
+                      "tip": "Pense em quem volta a ver a foto a cada envio.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Pense em quem volta a ver a foto a cada envio.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "conversa"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-11-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Na conversa fictícia, acolha em particular. Simule o efeito de repostar a imagem."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha o acolhimento e denuncie sem expor."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Acolher e comunicar à moderação"],
+                      "hint": "Pense em quem volta a ver a foto a cada envio."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "1,0"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "Acolher e comunicar à moderação"]
+                  ],
+                  "explanation": "O apoio chega à pessoa e o alerta chega à moderação sem ampliar a exposição."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Duas músicas para o vídeo",
+      "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando não é discordância",
+      "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

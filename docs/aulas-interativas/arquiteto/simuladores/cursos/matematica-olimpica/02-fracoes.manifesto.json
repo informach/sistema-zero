@@ -1,0 +1,350 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-02-fracoes",
+  "title": "Frações com um inteiro de referência",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: Um terço de quê?\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-ideia-1",
+      "plannedVideo": "Título: Se a verba muda\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: depois do primeiro passo, o resto vira o novo inteiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pela metade: corte a barra em 2 partes iguais.",
+                "hints": [
+                  "Corte a barra no meio e use uma metade. Depois, o que restou vira o novo inteiro.",
+                  "O terço do segundo passo é do que restou, não da barra toda."
+                ],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 1,
+                  "pecas": 30,
+                  "tesouras": false,
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Vão sobrar mais ou menos que um quarto da barra?",
+                    "opcoes": ["Mais que um quarto", "Menos que um quarto"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 30 peças",
+                    "linhas": [
+                      "Usa a metade: 30 ÷ 2 = 15. Restam 15.",
+                      "Um terço das 30 peças: 30 ÷ 3 = 10.",
+                      "Sobram 15 − 10 = 5.",
+                      "Resposta: sobram 5 peças."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Um terço de 30 é 10 mesmo: a linha está certa.",
+                      "Somar 1/2 + 1/3 e tirar essa fração das 30.",
+                      "Um terço do que restou: 15 ÷ 3 = 5. Depois sobram 10."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 10,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "outro": "Conte as peças de uma metade."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Esse é o terço da barra toda. O inteiro agora é o que restou da metade."
+                        }
+                      ],
+                      "outro": "Conte as peças da parte que você usou agora."
+                    },
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "Esse é o terço que você usou. Conte as peças que ficaram."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Falta tirar o terço que você usou."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "A metade usada também saiu da barra. Conte só as peças que não estão cinza."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "O terço é do que restou da metade, e a metade usada também saiu da barra."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "usada"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 10,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 5,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 15,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 25,
+                      "marca": "usada"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 20,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 2,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! Metade de 30 é 15. Um terço de 15 é 5. Sobram 10: um terço da barra toda.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: metade de 30 é 15, e as outras 15 ficam.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "A conta está certa, mas o terço é do que restou, e não das 30.",
+                      "Não se somam frações de inteiros diferentes. Cada fração tem o seu inteiro.",
+                      "Isso! Metade de 30 é 15. Um terço de 15 é 5. Sobram 10: um terço da barra toda."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a fração que sobra não depende do tamanho do começo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Outra barra, o mesmo plano. Comece pela metade.",
+                "hints": ["Primeiro a metade. Depois um terço do que restou, não das 36."],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 2,
+                  "pecas": 36,
+                  "tesouras": false,
+                  "lacunas": [2],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Com 36 peças, o que sobra é que fração da barra toda?",
+                    "opcoes": ["Um terço", "Um sexto", "Metade"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 36 peças",
+                    "linhas": [
+                      "Metade de 36 é 18. Restam 18.",
+                      "Um terço do resto: 18 ÷ 3 = 6.",
+                      "Sobram 36 − 6 = 30.",
+                      "Resposta: sobram 30 peças."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Tirou o 6 das 36. Deve tirar do que restou: 18 − 6 = 12.",
+                      "Um terço de 36 é 12: sobram 36 − 12 = 24.",
+                      "Nada: 30 + 6 = 36, a conta fecha."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 12,
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "Esse é o terço que você usou. Conte as peças que ficaram."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Essa é a metade. Falta usar um terço do resto."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "O terço é do resto, as peças que sobraram da metade, e não das 36."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "A metade usada também saiu da barra. Conte só as peças que não estão cinza."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 6,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 18,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 24,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 30,
+                      "marca": "usada"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Sobram 12, um terço das 36! Metade de 36 é 18, um terço de 18 é 6, e 18 − 6 = 12.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: usou 18 e ficaram 18.",
+                      "Esta está certa: o terço é do que restou, 18.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Sobram 12, um terço das 36! Metade de 36 é 18, um terço de 18 é 6, e 18 − 6 = 12.",
+                      "O terço é do resto, 18, e não das 36. E a metade usada também sai.",
+                      "Falta a metade usada: 18 + 6 + 30 = 54, mais que 36."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-2-conferir",
+      "plannedVideo": "Título: Revisão com critério: de qual inteiro é o quinto?\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um terço de quê?",
+      "objective": "Tirar uma fração e depois uma fração do que restou dizendo qual é o inteiro em cada passo, escrever o que sobra como fração da fração e prever que essa fração não muda quando o tamanho do começo muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Se a verba muda",
+      "objective": "Tirar uma fração e depois uma fração do que restou dizendo qual é o inteiro em cada passo, escrever o que sobra como fração da fração e prever que essa fração não muda quando o tamanho do começo muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Tirar uma fração e depois uma fração do que restou dizendo qual é o inteiro em cada passo, escrever o que sobra como fração da fração e prever que essa fração não muda quando o tamanho do começo muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: de qual inteiro é o quinto?",
+      "objective": "Tirar uma fração e depois uma fração do que restou dizendo qual é o inteiro em cada passo, escrever o que sobra como fração da fração e prever que essa fração não muda quando o tamanho do começo muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-2-ideia-2",
+    "video-2-ideia-3",
+    "video-2-ideia-4",
+    "video-2-ideia-5"
+  ]
+}

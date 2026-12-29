@@ -1,0 +1,434 @@
+{
+  "aula": 6,
+  "titulo": "Trabalho em módulos",
+  "manifesto": "cursos/computacao/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Para a feira de ciências, a equipe vai fazer um vídeo curto sobre o veículo lunar. Eles dividiram o trabalho em partes: escrever o roteiro, gravar e editar. Cada parte recebe alguma coisa e entrega outra: o roteiro vira a lista de cenas, a gravação vira os vídeos, e a edição junta tudo. [interested, animated voice] Partes assim, feitas e testadas separadamente, se chamam módulos. [pleased, lively voice] Eu começo pela edição, que é a parte legal. [interested, animated voice] Só que o Dedé abriu o editor antes de gravar e ficou olhando uma tela vazia: o módulo não recebeu nada. [curious] Qual módulo tem que começar primeiro? Aponte. [short pause] [pleased, lively voice] O roteiro, porque ele entrega as cenas para a gravação. [thoughtful] O vídeo ficou pronto, mas sem som. Em qual módulo você procuraria o problema primeiro, e por quê? [short pause] [upbeat, encouraging voice] Confira o som da gravação antes da edição. Cada módulo entrega algo ao próximo.",
+      "cena": {
+        "clipe": "computacao-inventor-a06-p01",
+        "aula": 6,
+        "titulo": "O vídeo da feira",
+        "duracaoEstimadaS": 66,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "modulo-roteiro",
+          "modulo-gravacao",
+          "modulo-edicao",
+          "setas-entre-modulos",
+          "editor-vazio",
+          "video-sem-som",
+          "sensor-garra-deposito"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a feira de ciências,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "escrever o roteiro, gravar e editar.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "o roteiro vira a lista de cenas,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "se chamam módulos.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Eu começo pela edição, que é a parte legal.",
+            "plano": "proximo",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "abriu o editor antes de gravar",
+            "plano": "proximo",
+            "alvo": "editor-vazio"
+          },
+          {
+            "ancora": "Qual módulo tem que começar primeiro? Aponte.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O roteiro, porque ele entrega as cenas para a gravação.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O vídeo ficou pronto, mas sem som.",
+            "plano": "detalhe",
+            "alvo": "video-sem-som"
+          },
+          {
+            "ancora": "Em qual módulo você procuraria o problema primeiro, e por quê?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Confira o som da gravação antes da edição.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a feira de ciências,",
+            "alvo": "bancada-tres-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "A equipe em volta da bancada, com a maquete do Lua 7, um celular num tripé e o computador"
+          },
+          {
+            "ancora": "Para a feira de ciências,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Para a feira de ciências,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Para a feira de ciências,",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "escrever o roteiro, gravar e editar.",
+            "alvo": "modulo-roteiro",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Um bloco grande, vídeo da feira, se separa em três caixas: roteiro, gravação e edição, cada uma com um ícone"
+          },
+          {
+            "ancora": "escrever o roteiro, gravar e editar.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o roteiro vira a lista de cenas,",
+            "alvo": "setas-entre-modulos",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma folha de cenas sai do roteiro e segue até a gravação; depois, um rolo de arquivos sai da gravação e segue até a edição"
+          },
+          {
+            "ancora": "o roteiro vira a lista de cenas,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "se chamam módulos.",
+            "alvo": "modulo-edicao",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "As três caixas ganham contorno uma a uma, com a etiqueta módulo"
+          },
+          {
+            "ancora": "se chamam módulos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Eu começo pela edição, que é a parte legal.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "abriu o editor antes de gravar",
+            "alvo": "editor-vazio",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O Dedé diante do computador com o editor aberto e a linha do tempo vazia; a seta da gravação até a edição aparece tracejada"
+          },
+          {
+            "ancora": "abriu o editor antes de gravar",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Qual módulo tem que começar primeiro? Aponte.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual módulo tem que começar primeiro? Aponte.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O roteiro, porque ele entrega as cenas para a gravação.",
+            "alvo": "setas-entre-modulos",
+            "mecanismo": "mover",
+            "detalhe": "O roteiro vai para o começo do fluxo, e a seta dele para a gravação volta a ficar contínua"
+          },
+          {
+            "ancora": "O roteiro, porque ele entrega as cenas para a gravação.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O vídeo ficou pronto, mas sem som.",
+            "alvo": "video-sem-som",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Na tela, o vídeo tocando com um ícone de alto-falante riscado; a Debinha aproxima o ouvido"
+          },
+          {
+            "ancora": "O vídeo ficou pronto, mas sem som.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Em qual módulo você procuraria o problema primeiro, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Confira o som da gravação antes da edição.",
+            "alvo": "sensor-garra-deposito",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, na prateleira, a maquete do Lua 7 com o sensor, a garra e o depósito separados como peças soltas"
+          },
+          {
+            "ancora": "Confira o som da gravação antes da edição.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o fluxo dos três módulos sem nenhum destaque e a maquete com o sensor, a garra e o depósito soltos; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Cada turma visitante ganha kits do laboratório, e montar um kit é sempre igual: pegar a caixa, pôr o manual, pôr as peças e fechar. A Debinha transformou isso numa rotina, um trecho com nome, montar kits, que recebe um número e repete os passos para cada kit. [engaging, energetic, conversational voice] O sexto ano A pediu 3 kits, e o sexto B pediu 4. [pleased, lively voice] Eu copiava a rotina e trocava o número! [engaging, energetic, conversational voice] Em vez de copiar, Zappy, ela chama a mesma rotina duas vezes, cada vez com o número da turma. [curious] Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos. [short pause] [pleased, lively voice] Duas: uma com 3 e outra com 4. [thoughtful] Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda? [short pause] [interested, animated voice] Com uma rotina só, você corrige uma vez. Com duas cópias, uma pode ficar desatualizada.\n\n[engaging, energetic, conversational voice] Uma rotina recebe um valor e devolve outro. Em Adicionar bloco, escolho Multiplicar por três. Adiciono a operação de somar um e confiro se a seta Seguir leva a ela. Na última, escolho Fim. Agora acompanho com Um passo. Entrou dois, virou seis e saiu sete.\n\n[upbeat, encouraging voice] Agora é a sua vez: ordene os módulos da entrega da amostra e, depois, use a mesma rotina para atender duas bases. No fluxograma, experimente sua rotina com entradas diferentes.",
+      "cena": {
+        "clipe": "computacao-inventor-a06-p02",
+        "aula": 6,
+        "titulo": "Uma rotina, duas turmas",
+        "duracaoEstimadaS": 97,
+        "elenco": ["helena", "debinha-inventor", "zappy"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "kit-do-laboratorio",
+          "passos-do-kit",
+          "rotina-montar-kits",
+          "chamada-sexto-a",
+          "chamada-sexto-b",
+          "rotina-copiada",
+          "bases-sul-e-norte",
+          "computador-iv-0-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Cada turma visitante ganha kits do laboratório,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "pegar a caixa, pôr o manual, pôr as peças e fechar.",
+            "plano": "detalhe",
+            "alvo": "passos-do-kit"
+          },
+          {
+            "ancora": "montar kits,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "O sexto ano A pediu 3 kits, e o sexto B pediu 4.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Eu copiava a rotina e trocava o número!",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "ela chama a mesma rotina duas vezes,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Duas: uma com 3 e outra com 4.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Com uma rotina só, você corrige uma vez. Com duas cópias, uma pode ficar desatualizada.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Uma rotina recebe um valor e devolve outro",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-6-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Cada turma visitante ganha kits do laboratório,",
+            "alvo": "kit-do-laboratorio",
+            "mecanismo": "aparecer",
+            "detalhe": "A bancada com caixas vazias, uma pilha de manuais e potes de peças; a Debinha fecha um kit pronto"
+          },
+          {
+            "ancora": "Cada turma visitante ganha kits do laboratório,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Cada turma visitante ganha kits do laboratório,",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "pegar a caixa, pôr o manual, pôr as peças e fechar.",
+            "alvo": "passos-do-kit",
+            "mecanismo": "contar",
+            "detalhe": "Quatro ícones acendem um a um, na ordem da fala: caixa, manual, peças e tampa"
+          },
+          {
+            "ancora": "pegar a caixa, pôr o manual, pôr as peças e fechar.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "montar kits,",
+            "alvo": "rotina-montar-kits",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Os quatro ícones se juntam dentro de uma caixa com nome, montar kits, e uma entrada vazia para um número"
+          },
+          {
+            "ancora": "montar kits,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O sexto ano A pediu 3 kits, e o sexto B pediu 4.",
+            "alvo": "chamada-sexto-a",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas placas de turma lado a lado, sexto A com 3 e sexto B com 4"
+          },
+          {
+            "ancora": "O sexto ano A pediu 3 kits, e o sexto B pediu 4.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Eu copiava a rotina e trocava o número!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "ela chama a mesma rotina duas vezes,",
+            "alvo": "chamada-sexto-b",
+            "mecanismo": "copiar",
+            "detalhe": "A rotina fica no meio; uma chamada com o 3 sai dela e vira três kits, e outra com o 4 vira quatro kits. A rotina original continua no lugar"
+          },
+          {
+            "ancora": "ela chama a mesma rotina duas vezes,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Duas: uma com 3 e outra com 4.",
+            "alvo": "chamada-sexto-a",
+            "mecanismo": "contar",
+            "detalhe": "As duas chamadas acendem uma depois da outra, ligadas às placas das turmas"
+          },
+          {
+            "ancora": "Duas: uma com 3 e outra com 4.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+            "alvo": "rotina-copiada",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "À esquerda, uma rotina com duas chamadas; à direita, duas cópias da mesma rotina, uma para cada turma. Um manual novo aparece acima das duas, sem entrar em nenhuma"
+          },
+          {
+            "ancora": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Com uma rotina só, você corrige uma vez. Com duas cópias, uma pode ficar desatualizada.",
+            "alvo": "rotina-copiada",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Uma correção chega às duas chamadas. Nas cópias, só a primeira muda. A segunda guarda a instrução antiga"
+          },
+          {
+            "ancora": "Com uma rotina só, você corrige uma vez. Com duas cópias, uma pode ficar desatualizada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma rotina recebe um valor e devolve outro",
+            "alvo": "computador-iv-0-6-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar Uma rotina para a frota. Demonstrar com outros dados. Uma rotina recebe um valor e devolve outro. Em Adicionar bloco, escolho Multiplicar por três. Adiciono a operação de somar um e confiro se a seta Seguir leva a ela. Na última, escolho Fim. Agora acompanho com Um passo. Entrou dois, virou seis e saiu sete. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "bases-sul-e-norte",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, as bases Sul e Norte de um mapa lunar, com amostras empilhadas e nenhuma entrega feita"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas rotinas lado a lado com o manual novo acima e as bases Sul e Norte ao fundo; Helena em escuta"
+      }
+    }
+  ]
+}

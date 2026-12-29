@@ -1723,7 +1723,30 @@
   [data-band="faisca"] .kz-destaque[data-lugar="curso"] .kz-destaque__placas {
     order: -1;
   }
-  @media (width >= 64rem) {
+  @media (width < 40rem) {
+    .kz-destaque[data-lugar="inicio"] .kz-destaque__arte {
+      height: var(--kz-arte-celular-inicio);
+    }
+    [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="aprender"] .kz-destaque__arte {
+      height: var(--kz-arte-celular-aprender);
+    }
+    [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-destaque__arte {
+      height: var(--kz-arte-celular-curso);
+    }
+    [data-band]:not([data-band="faisca"])
+      .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+      .kz-destaque__texto {
+      padding: calc(var(--fx-vao) * 0.9);
+    }
+  }
+  /* A partir do tablet a capa ocupa a coluna inteira. O quadro de 16 por 9
+     continua disponível nos demais destaques. */
+  @media (40rem <= width < 64rem) {
+    [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar] .kz-destaque__arte {
+      container: none;
+    }
+  }
+  @media (width >= 40rem) {
     .kz-destaque[data-lugar="inicio"][data-com-arte] {
       grid-template-columns: var(--kz-colunas-inicio);
       min-height: var(--kz-altura-inicio);
@@ -1743,6 +1766,8 @@
       font-size: calc(var(--fx-secao) * 1.2);
       line-height: 1.12;
     }
+  }
+  @media (width >= 64rem) {
     [data-band="faisca"] .kz-destaque[data-lugar] .kz-destaque__texto {
       padding: 2.5rem 1.25rem 2.75rem 2.75rem;
     }
@@ -2733,19 +2758,22 @@
   .kz-continuar-na-cor .kz-destaque__titulo {
     font-size: calc(var(--fx-titulo) * 0.86);
   }
-  @media (width >= 64rem) {
+  /* A capa de um projeto ocupa o quadro inteiro, inclusive no tablet. */
+  @media (width < 40rem) {
+    .kz-continuar-na-cor .kz-destaque__arte {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (width >= 40rem) {
     .kz-destaque.kz-continuar-na-cor[data-com-arte] {
-      grid-template-columns: minmax(0, 1fr) min(var(--kz-arte-criar, 35%), 44%);
+      grid-template-columns: minmax(0, 1fr) min(var(--kz-arte-criar, 35%), 52%);
       min-height: var(--kz-altura-criar, auto);
     }
     .kz-continuar-na-cor .kz-destaque__arte {
       min-height: 0;
-    }
-  }
-  /* No bloco da cor, o texto fica com mais espaço do que a arte. */
-  @media (width >= 40rem) {
-    .kz-destaque.kz-continuar-na-cor {
-      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      container: none;
     }
   }
   @media (width < 64rem) {
@@ -8983,6 +9011,7 @@
     display: none;
   }
   .kz-recados-acoes .kz-item {
+    border-radius: var(--fx-raio-carta);
     padding: calc(var(--fx-vao) * 0.6);
   }
   .kz-recados-acoes .kz-item > .kz-ladrilho {

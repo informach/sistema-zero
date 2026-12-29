@@ -58,6 +58,7 @@ import { roomOutputDetail } from '../roomOutput'
 export {
   buildWorld3dCaptureDocument,
   World3dCapturePageRefused,
+  World3dCaptureProHosted,
   world3dCaptureProjectHash,
 } from './world3dCaptureDocument'
 
@@ -87,7 +88,11 @@ export class SavedWorldMapUnavailable extends Error {
 }
 
 /** O motivo do mundo recusado, para a tela escolher a frase. */
-export type SavedWorldMapHint = 'world-pending' | 'world' | 'page'
+/**
+ * Por que o mundo não virou mapa: o mundo não ficou pronto, não abriu, o código da página, ou
+ * (MP-44) o Mundo 3D do Pro que a foto do servidor ainda não monta (`pro-host`).
+ */
+export type SavedWorldMapHint = 'world-pending' | 'world' | 'page' | 'pro-host'
 
 /** O mapa de colisões do mundo, montado por um ambiente aprovado (nunca no servidor das partidas). */
 export type SavedWorldMapCapture = (

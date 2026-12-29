@@ -8,13 +8,13 @@ Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta 
 
 ## A ideia do curso
 
-O filho chama pra mostrar um vídeo. A família ri, começa outro e o passeio fica pra depois. O que o pai quer guardar daquela tarde? O que quer mudar? A partir daí, Helena mostra por que os limites continuam importantes e como a mesma tela pode abrir espaço para o filho explicar uma ideia, escolher uma estratégia ou criar alguma coisa. A família experimenta um jeito de participar e decide quando se aproximar, esperar ou intervir.
+Dedé pede pra assistir um pouco enquanto Júlio prepara o jantar. Helena parte de uma situação comum nas famílias e volta à cozinha para perguntar se o fogo é vilão ou aliado. Com o celular, o menino vê um vídeo e chama o pai pra rir. O que chamou a atenção dele? É uma pista que a família pode levar para o restante do curso.
 
-O percurso começa pela preocupação, passa pelos riscos e limites e só então apresenta a tela como ferramenta. A segunda aula mostra como perceber o esforço de pensar. A terceira compara os tipos de uso. Nas demais, cada experiência pode terminar onde fizer sentido para a família. Não é preciso instalar aplicativo, inscrever o filho, publicar um trabalho ou comprar outro curso.
+A primeira aula relaciona o que a criança gosta de fazer com as escolhas de uso da tela. A segunda ajuda a perceber o esforço de pensar. A terceira compara assistir, jogar e criar. Nas demais, cada experiência pode terminar onde fizer sentido para a família. Não é preciso instalar aplicativo, inscrever o filho, publicar um trabalho ou comprar outro curso.
 
 | Aula | O que a família vai praticar | Material |
 | --- | --- | --- |
-| [1. O que está ficando pra depois?](leitura.html#a1) | [Escolher um cuidado e testar as cinco perguntas antes de ligar](index.html#1) | [Páginas 2 e 3](apostila.html#limites) |
+| [1. A tela é mesmo a vilã?](leitura.html#a1) | [Montar um mapa de interesses e escolher uma forma de se aproximar](index.html#1) | [Páginas 2 e 3](apostila.html#limites) |
 | [2. O que é que ele precisa pensar?](leitura.html#a2) | [Ajustar a pista quando a criança responde “não sei”](index.html#2) | [Página 4](apostila.html#a2) |
 | [3. Assistir, jogar ou criar?](leitura.html#a3) | [Experimentar as duas pistas e observar o que o aplicativo deixa a criança decidir](index.html#3) | [Página 5](apostila.html#a3) |
 | [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 6 e 7](apostila.html#a4) |
@@ -27,7 +27,7 @@ O percurso começa pela preocupação, passa pelos riscos e limites e só então
 
 Pense em uma situação em que gostaria de agir diferente. Veja uma cena e experimente uma resposta. Depois da primeira tentativa, abra **E se a situação mudar?** para comparar duas maneiras de lidar com um imprevisto. Escolha a que se encaixa na sua casa ou pense numa terceira saída. Você pode falar, escrever, demonstrar ou só refletir. Se precisar parar, salve a página do ensaio nos favoritos. O endereço guarda a sua posição na leitura das cenas.
 
-Na [primeira prática](index.html#1), escolha uma cena e uma prioridade. O botão **Antes de ligar · Cinco perguntas** abre uma consulta opcional. Ela ajuda a decidir se cabe participar agora, oferecer companhia, conferir o conteúdo ou deixar pra depois. As respostas dessa consulta são temporárias. Os campos da página 3 permitem lembrar a situação na última aula.
+No [Mapa de interesses do meu filho](index.html#1), pense em uma cena, um assunto, o que ele compartilha, do que conversa e o que faz fora da tela. O mapa sugere como observar ou conversar e traz ideias para assistir, jogar e criar. Para outro tema, escolha **Outro assunto**. O texto digitado só aparece nessa visita. Guarde o mapa com uma captura ou use a página 3 da apostila. Nas aulas 4 a 7, experimente trocar o tema dos exemplos pelo da sua família. A aula 8 retoma a cena. Se ainda não sabe o que interessa ao seu filho, escolha **Ainda vou descobrir**. A consulta **Antes de ligar · Cinco perguntas** continua opcional.
 
 A leitura liga cada cena à sua fonte. Você pode consultar [limites e os 5 Cs](pesquisa.html#fonte1), [a pesquisa do MEC](pesquisa.html#fonte2), [o relatório da UNESCO](pesquisa.html#fonte3), [uso acompanhado](pesquisa.html#fonte4), [emoções e jogos](pesquisa.html#fonte5), [Seymour Papert e Idit Harel](pesquisa.html#fonte6) e [aprendizagem de programação](pesquisa.html#fonte7).
 

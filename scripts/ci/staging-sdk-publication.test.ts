@@ -198,3 +198,39 @@ test('an expired pinned SDK artifact is restored from the bytes already publishe
   const tsconfig = JSON.parse(readFileSync('packages/studio-runtime/tsconfig.release.json', 'utf8'))
   expect(tsconfig.include).toContain('scripts/restore-objectives-python-sdk.ts')
 })
+
+test('staging prova os tipos e a suíte do studio-runtime antes do provedor; a produção não muda', () => {
+  const job = workflow('deploy-qualified-runtime').jobs.release! as {
+    steps: Step[]
+    'timeout-minutes'?: string | number
+  }
+  const { steps } = job
+  const types = steps.findIndex(
+    (step) => step.run === 'bun run --cwd packages/studio-runtime typecheck',
+  )
+  const suite = steps.findIndex((step) => step.run === 'bun run --cwd packages/studio-runtime test')
+  const browser = steps.findIndex((step) =>
+    step.run?.includes('playwright-core/cli.js install --with-deps chromium --only-shell'),
+  )
+  const apt = steps.findIndex((step) => step.run?.includes('scripts/ci/configure-ubuntu-apt.mjs'))
+  const install = steps.findIndex((step) => step.run === 'bun install --frozen-lockfile')
+  const gate = steps.findIndex((step) => step.run === 'node scripts/ci/staging-runtime-source.mjs')
+  for (const index of [apt, browser, types, suite]) {
+    expect(index).toBeGreaterThan(install)
+    expect(steps[index]!.if).toBe("github.ref != 'refs/heads/main' && inputs.target == 'staging'")
+  }
+  expect(gate).toBeGreaterThan(0)
+  expect(apt).toBeLessThan(browser)
+  expect(browser).toBeLessThan(suite)
+  // Nada que fala com o provedor vem antes da prova.
+  const provider = steps.findIndex(
+    (step) =>
+      step.id === 'staging_sdk' ||
+      step.run?.includes('wrangler') ||
+      step.run?.includes('.restore-objectives-python-sdk.mjs') ||
+      step.run?.includes('.publish-objectives-python-runtime.mjs') ||
+      step.run?.includes('deploy-qualified-runtime.mjs'),
+  )
+  expect(provider).toBeGreaterThan(suite)
+  expect(String(job['timeout-minutes'])).toBe(`${'${{'} inputs.target == 'staging' && 75 || 35 }}`)
+})

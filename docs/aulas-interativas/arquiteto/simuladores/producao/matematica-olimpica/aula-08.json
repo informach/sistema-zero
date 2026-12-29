@@ -1,0 +1,503 @@
+{
+  "aula": 8,
+  "titulo": "Pares, ímpares e impossibilidades",
+  "manifesto": "cursos/matematica-olimpica/08-paridade.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na gincana do interclasse, cada prova vale um número ímpar de pontos. A equipe do Dedé venceu duas provas, uma de quinze e uma de vinte e um, e somou trinta e seis. [thoughtful] Dois ímpares deram par, mas aposto que foi só coincidência. [curious] O que você aposta: sempre, às vezes ou nunca? [short pause] [confident, clear, unhurried voice] Cada ímpar é pares de bolinhas e uma sozinha. Quinze são sete pares e uma sozinha; vinte e um, dez pares e uma sozinha. Na escrita, quinze é dois vezes sete, mais um. Duas sozinhas formam um par novo. Com letras, para quaisquer dois ímpares: dois a mais um, mais dois b mais um, dá dois a mais dois b mais dois, que é duas vezes a mais b mais um. Tudo em pares: par. [pleased, lively voice] A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso. [upbeat, encouraging voice] Agora responda em voz alta com as letras: um par, dois a, mais um ímpar, dois b mais um, dá par ou ímpar? [short pause] Sobra uma unidade sem par. A soma é ímpar.",
+      "cena": {
+        "clipe": "video-8-ideia",
+        "aula": 8,
+        "titulo": "Duas sozinhas formam um par",
+        "duracaoEstimadaS": 79,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-esporte",
+          "debinha-arquiteto": "debinha-arquiteto-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "placar-eletronico",
+          "bolinhas-em-pares",
+          "quadro-de-investigacao",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na gincana do interclasse, cada prova vale um número ímpar de pontos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+            "plano": "detalhe",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "O que você aposta: sempre, às vezes ou nunca?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Cada ímpar é pares de bolinhas e uma sozinha.",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Agora responda em voz alta com as letras: um par, dois a, mais um ímpar, dois b mais um, dá par ou ímpar?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na gincana do interclasse, cada prova vale um número ímpar de pontos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; no placar eletrônico, “15 + 21 = 36”; Dedé e Debinha de camiseta de time. Helena à esquerda."
+          },
+          {
+            "ancora": "Na gincana do interclasse, cada prova vale um número ímpar de pontos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na gincana do interclasse, cada prova vale um número ímpar de pontos.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na gincana do interclasse, cada prova vale um número ímpar de pontos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, olhando o placar; o quadro de investigação aparece ao lado com as três áreas fixas e, na área Hipótese, “ímpar + ímpar: sempre par?”."
+          },
+          {
+            "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que você aposta: sempre, às vezes ou nunca?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "O que você aposta: sempre, às vezes ou nunca?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que você aposta: sempre, às vezes ou nunca?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que você aposta: sempre, às vezes ou nunca?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cada ímpar é pares de bolinhas e uma sozinha.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na área Teste, 15 bolinhas em 7 pares e 1 sozinha; 21 bolinhas em 10 pares e 1 sozinha; embaixo, 15 = 2 × 7 + 1, com “os pares” sob o 2 × 7 e “a sozinha” sob o + 1."
+          },
+          {
+            "ancora": "Duas sozinhas formam um par novo.",
+            "alvo": "notacao",
+            "mecanismo": "mover",
+            "detalhe": "As duas sozinhas deslizam uma para a outra e ganham um arco de par; embaixo, (2a + 1) + (2b + 1) = 2a + 2b + 2 = 2(a + b + 1), com “a e b: os pares de cada um” sob as letras."
+          },
+          {
+            "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora responda em voz alta com as letras: um par, dois a, mais um ímpar, dois b mais um, dá par ou ímpar?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Agora responda em voz alta com as letras: um par, dois a, mais um ímpar, dois b mais um, dá par ou ímpar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora responda em voz alta com as letras: um par, dois a, mais um ímpar, dois b mais um, dá par ou ímpar?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora responda em voz alta com as letras: um par, dois a, mais um ímpar, dois b mais um, dá par ou ímpar?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com as bolinhas dos dois ímpares juntas e a conta com a e b, parados, enquanto quem assiste responde sobre um par mais um ímpar"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na horta comunitária, um canteiro de cinco por três quadrados vai ganhar placas de grama, e cada placa cobre dois quadrados vizinhos. [engaging, energetic, conversational voice] A Debinha tentou três arrumações, deitando e virando as placas, e em todas sobrou um quadrado. O Dedé nem mexeu nas placas. Ele escreveu em linhas. Um: cada placa cobre dois quadrados. Dois: d placas cobrem dois d quadrados, sempre um número par. Três: o canteiro tem quinze, ímpar, então nenhum d serve. [curious] Confira a linha dois por um critério: ela vale para qualquer número de placas? [short pause] [pleased, lively voice] Vale: dois vezes qualquer inteiro é par. Dominós sempre cobrem um número par de casas. As tentativas da Debinha levantaram a desconfiança; a conta do Dedé prova para toda arrumação. [curious] Então todo canteiro com número par de quadrados dá certo? [thoughtful] Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar. Quando é par, ela sozinha não garante que dá. [upbeat, encouraging voice] Agora é a sua vez, com cartões de números ímpares. O plano tem três passos: juntar dois, juntar o terceiro e concluir. [curious] Antes de juntar, aposte: dá para escolher três números ímpares que somem um número par? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano.",
+      "cena": {
+        "clipe": "video-8-ideia-1",
+        "aula": 8,
+        "titulo": "Tentar arrumações ou contar as casas",
+        "duracaoEstimadaS": 88,
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "horta-comunitaria",
+        "objetos": [
+          "canteiro",
+          "placa-de-grama",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "cartoes-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na horta comunitária, um canteiro de cinco por três quadrados vai ganhar placas de grama, e cada placa cobre dois quadrados vizinhos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha tentou três arrumações, deitando e virando as placas, e em todas sobrou um quadrado.",
+            "plano": "comparacao",
+            "alvo": "tentativas-da-debinha"
+          },
+          {
+            "ancora": "Confira a linha dois por um critério: ela vale para qualquer número de placas?",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Vale: dois vezes qualquer inteiro é par.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Então todo canteiro com número par de quadrados dá certo?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões de números ímpares.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Antes de juntar, aposte: dá para escolher três números ímpares que somem um número par?",
+            "plano": "conjunto",
+            "alvo": "cartoes-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na horta comunitária, um canteiro de cinco por três quadrados vai ganhar placas de grama, e cada placa cobre dois quadrados vizinhos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Horta comunitária; vista de cima de um canteiro de 5 por 3 quadrados e uma pilha de placas de grama de dois quadrados; Debinha e Dedé agachados. Helena à esquerda."
+          },
+          {
+            "ancora": "Na horta comunitária, um canteiro de cinco por três quadrados vai ganhar placas de grama, e cada placa cobre dois quadrados vizinhos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na horta comunitária, um canteiro de cinco por três quadrados vai ganhar placas de grama, e cada placa cobre dois quadrados vizinhos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "Na horta comunitária, um canteiro de cinco por três quadrados vai ganhar placas de grama, e cada placa cobre dois quadrados vizinhos.",
+            "alvo": "dede-arquiteto",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "A Debinha tentou três arrumações, deitando e virando as placas, e em todas sobrou um quadrado.",
+            "alvo": "tentativas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, três tentativas da Debinha lado a lado, vistas de cima, cada uma com um quadrado vazio num lugar diferente."
+          },
+          {
+            "ancora": "O Dedé nem mexeu nas placas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a solução do Dedé em linhas numeradas: “1. Cada placa cobre 2.” “2. d placas cobrem 2d: sempre par.” “3. 15 é ímpar: nenhum d serve.”"
+          },
+          {
+            "ancora": "Confira a linha dois por um critério: ela vale para qualquer número de placas?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno; o resto da cena parado."
+          },
+          {
+            "ancora": "Confira a linha dois por um critério: ela vale para qualquer número de placas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Confira a linha dois por um critério: ela vale para qualquer número de placas?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Confira a linha dois por um critério: ela vale para qualquer número de placas?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vale: dois vezes qualquer inteiro é par.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das tentativas, “Tentou três”; embaixo das linhas, “Vale para todas”."
+          },
+          {
+            "ancora": "Vale: dois vezes qualquer inteiro é par.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vale: dois vezes qualquer inteiro é par.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então todo canteiro com número par de quadrados dá certo?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então todo canteiro com número par de quadrados dá certo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado dela, um canteiro com número par de quadrados e um ponto de interrogação."
+          },
+          {
+            "ancora": "Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões de números ímpares.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Juntar dois”, “Juntar o terceiro”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões de números ímpares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Antes de juntar, aposte: dá para escolher três números ímpares que somem um número par?",
+            "alvo": "cartoes-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: os cartões 7, 9 e 11, cada um com as suas bolinhas, separados; nenhum cartão junto de outro."
+          },
+          {
+            "ancora": "Antes de juntar, aposte: dá para escolher três números ímpares que somem um número par?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os três cartões de números ímpares do jogo, cada um com as suas bolinhas, separados, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: cada ímpar é pares de bolinhas e uma sozinha. Dois: cinco ímpares têm cinco sozinhas. Três: as sozinhas formam pares, então a soma é par. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. As linhas um e dois estão certas, mas cinco sozinhas não formam só pares: formam dois pares, e uma fica de fora. [confident, clear, unhurried voice] O critério que pega a falha é contar as sozinhas e ver se o número delas é par. Cinco é ímpar, então sobra uma: a soma é um par mais um, ímpar. [pleased, lively voice] A Debinha reescreveu a linha três: com um número ímpar de sozinhas, sobra uma, e a soma de cinco ímpares é ímpar. [upbeat, encouraging voice] Agora explique em voz alta, pelo mesmo critério, o que acontece com a soma de seis números ímpares. [short pause] As seis unidades soltas formam três pares. A soma é par.",
+      "cena": {
+        "clipe": "video-8-conferir",
+        "aula": 8,
+        "titulo": "Revisão com critério: conte as sozinhas",
+        "duracaoEstimadaS": 74,
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": ["caderno", "bolinhas-em-pares", "solucao-em-linhas", "numeral-grande"],
+        "planos": [
+          {
+            "ancora": "No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Agora explique em voz alta, pelo mesmo critério, o que acontece com a soma de seis números ímpares.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela à escrivaninha com o caderno aberto; Dedé sentado na cama. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha no caderno, em linhas numeradas: “1. Cada ímpar: pares e 1 sozinha.” “2. 5 ímpares: 5 sozinhas.” “3. As sozinhas formam pares: soma par.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A linha 3 ganha contorno; embaixo, cinco bolinhas sozinhas se juntam em dois arcos de par e uma fica fora, pulsando."
+          },
+          {
+            "ancora": "O critério que pega a falha é contar as sozinhas e ver se o número delas é par.",
+            "alvo": "notacao",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado, “5 sozinhas = 2 × 2 + 1”, com “os pares novos” sob o 2 × 2 e “a que sobra” sob o + 1."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: com um número ímpar de sozinhas, sobra uma, e a soma de cinco ímpares é ímpar.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A linha 3 é reescrita: “3. 5 sozinhas: 2 pares e 1 de fora. Soma ímpar.”"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: com um número ímpar de sozinhas, sobra uma, e a soma de cinco ímpares é ímpar.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: com um número ímpar de sozinhas, sobra uma, e a soma de cinco ímpares é ímpar.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora explique em voz alta, pelo mesmo critério, o que acontece com a soma de seis números ímpares.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora explique em voz alta, pelo mesmo critério, o que acontece com a soma de seis números ímpares.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora explique em voz alta, pelo mesmo critério, o que acontece com a soma de seis números ímpares.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Debinha corrigida, com as cinco sozinhas em dois pares e uma de fora, parada, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

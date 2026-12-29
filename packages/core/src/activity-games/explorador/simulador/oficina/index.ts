@@ -1,5 +1,9 @@
 import type { AgeBand } from '../../../../age-bands/vocabulary'
+import { cestaDoDia, compraDoDia, diaDaOficina } from './cenarios'
 import { type Plano, pedidos, simular } from './negocio'
+
+export { diaDaOficina }
+
 import { desafio } from './projetos'
 
 export * from './negocio'
@@ -12,10 +16,14 @@ export const compras = [
   { texto: 'Duas frutas iguais por 4 moedas.', limite: 4, quantidade: 2 },
   { texto: 'Três frutas por 5 moedas, com uva.', limite: 5, quantidade: 3 },
 ]
+export const cestaPedida = (dia: number) => (dia < 3 ? pedidos[dia]! : cestaDoDia(dia))
+export const compraPedida = (dia: number) => (dia < 3 ? compras[dia]! : compraDoDia(dia))
 export function conferirPedido(quitanda: boolean, dia: number, cesta: string[]) {
   if (quitanda) {
-    const { quantidade, limite } = compras[dia]!
+    const compra = compraPedida(dia)
+    const { quantidade, limite } = compra
     if (cesta.length !== quantidade) return 'Confira quantas frutas faltam.'
+    if (dia >= 3) return compraDoDia(dia).conferir(cesta, totalCesta(cesta))
     if (totalCesta(cesta) > limite)
       return 'Passou do valor! Troque uma fruta por outra mais barata.'
     if (dia === 0 && cesta[0] === cesta[1]) return 'O cliente quer dois tipos de fruta.'
@@ -24,8 +32,9 @@ export function conferirPedido(quitanda: boolean, dia: number, cesta: string[]) 
     if (dia > 0 && totalCesta(cesta) < limite) return 'Ainda faltam moedas para completar o valor.'
     return ''
   }
-  const falta = pedidos[dia]!.find(
-    (t) => cesta.filter((x) => x === t).length < pedidos[dia]!.filter((x) => x === t).length,
+  const pedido = cestaPedida(dia)
+  const falta = pedido.find(
+    (t) => cesta.filter((x) => x === t).length < pedido.filter((x) => x === t).length,
   )
   return falta
     ? `${falta === 'uva' ? 'Falta um cacho de uvas.' : `Falta uma ${falta}.`} Troque uma fruta!`
@@ -47,7 +56,7 @@ export function valido(p: Plano, v: boolean) {
 
 // Uma rodada guiada é independente da partida livre e das economias de rodadas anteriores.
 export function capitalInicial(faixa: AgeBand, dia: number) {
-  return faixa === 'visionario' ? 400 : dia === 2 ? 40 : 20
+  return faixa === 'visionario' ? 400 : dia >= 2 ? 40 : 20
 }
 export function respostaOficina(
   faixa: AgeBand,
@@ -61,13 +70,19 @@ export function respostaOficina(
   return dados.escolhas.join(',')
 }
 /** O registro contém decisões. A máquina refaz o teste, o custo e a meta. */
-export function resolveuOficina(faixa: AgeBand, dia: number, valor: string) {
-  if (![0, 1, 2].includes(dia)) return false
+export function resolveuOficina(faixa: AgeBand, rodada: number, valor: string, scenario?: number) {
+  if (
+    (![0, 1, 2].includes(rodada) &&
+      !(faixa === 'arquiteto' && scenario === undefined && [3, 4].includes(rodada))) ||
+    (scenario !== undefined && (!Number.isInteger(scenario) || scenario < 1 || scenario > 18))
+  )
+    return false
+  const dia = diaDaOficina({ round: rodada + 1, scenario })
   const itens = valor.split(',')
   if (faixa === 'faisca' || faixa === 'explorador') {
     if (
       !itens.every((t) => frutas.includes(t)) ||
-      (faixa === 'faisca' && itens.length !== pedidos[dia]!.length)
+      (faixa === 'faisca' && itens.length !== cestaPedida(dia).length)
     )
       return false
     return !conferirPedido(faixa === 'explorador', dia, itens)

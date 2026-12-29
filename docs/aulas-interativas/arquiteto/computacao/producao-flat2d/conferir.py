@@ -98,7 +98,7 @@ for c in clipes:
     if '—' in c['fala'] or '–' in c['fala']:
         falha(f"{c['id']}: travessão na fala")
     fim = limpa(c['fala'])
-    if c['id'].endswith('-p01') and 'Guarde essa ideia' not in fim:
+    if c['id'].endswith('-p01') and not re.search(r'(?:Na feira|Com essa ideia|Na Estação Aberta), você vai [^.?!]+[.]$', fim):
         falha(f"{c['id']}: o primeiro vídeo precisa terminar guardando a ideia, sem mandar fazer a atividade")
     if c['id'].endswith('-p02') and 'Agora é a sua vez:' not in fim:
         falha(f"{c['id']}: o segundo vídeo precisa terminar no convite para os dois momentos")
@@ -135,18 +135,22 @@ for arquivo, texto in lotes(cenas['clipes']).items():
 
 def historia(cid: str, fala: str) -> str:
     """Na página, as falas do Zappy, do Dedé e da Debinha vão entre aspas, sem a apresentação do curso."""
-    texto = limpa(fala)
+    texto = limpa(fala.rsplit('[thoughtful]', 1)[0])
     for _, f in falas_do_clipe.get(cid, []):
         texto = texto.replace(f, f'“{f}”')
-    return texto.split('Vamos começar? ', 1)[-1]
+    # Na atividade, recupere o caso e a previsão sem antecipar a resposta da discussão.
+    return texto.split('Vamos começar? ', 1)[-1].strip()
 
 
 # Manifestos e Zappy da atividade.
 zappy_esperado = []
 for n in range(1, 16):
     m = json.loads((CURSO / 'nativo' / f'aula-{n}.manifesto.json').read_text(encoding='utf-8'))
-    momentos = m['blocks'][-1]['content']['activity']['momentos']
+    momentos = next(b for b in m['blocks'] if b['key'] == 'faca-voce')['content']['activity']['momentos']
     for j, mo in enumerate(momentos):
+        chave = f'video-{j + 1}'
+        video = next(b for b in m['blocks'] if b['key'] == chave)
+        secao = next(s for s in m['sections'] if chave in s['blockKeys'])
         cid = f'{PREFIXO}-a{n:02d}-p{j + 1:02d}'
         c = por_id.get(cid)
         i = mo['interaction']
@@ -158,9 +162,9 @@ for n in range(1, 16):
         if c:
             if cfg['historia'] != historia(cid, c['fala']):
                 falha(f'{cid}: a história do manifesto difere da fala do vídeo')
-            if cfg['titulo'] != c['titulo'] or m['sections'][j]['title'] != c['titulo']:
+            if cfg['titulo'] != c['titulo'] or secao['title'] != c['titulo']:
                 falha(f'{cid}: título do manifesto difere do roteiro')
-            if f"Título: {c['titulo']}\n" not in m['blocks'][j]['plannedVideo']:
+            if f"Título: {c['titulo']}\n" not in video['plannedVideo']:
                 falha(f'{cid}: plannedVideo com outro título')
             if c['faca'] != i['prompt'] or c['pistas'] != ' '.join(i['hints']):
                 falha(f'{cid}: Faça você ou Pistas do roteiro diferentes do pedido e das pistas da atividade')

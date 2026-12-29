@@ -747,7 +747,8 @@ const trocas = defineExplorador(
       if (quadro.some((n) => n > 19)) return 'Fichas demais numa ordem.'
       return registroPlayIssue(config.lacunas, play.registro)
     },
-    answered: (_config, play) => play.trocas.some((n) => n > 0) || preencheu(play.registro),
+    answered: (_config, play) =>
+      play.direta != null || play.trocas.some((n) => n > 0) || preencheu(play.registro),
     evaluate(config, solution, play) {
       const jogo =
         config.lacunas.length === 5
@@ -996,7 +997,10 @@ const produtos = defineExplorador(
       return registroPlayIssue(config.lacunas, play.registro, false)
     },
     answered: (_config, play) =>
-      play.corteLargura !== null || play.corteAltura !== null || preencheu(play.registro),
+      play.direta != null ||
+      play.corteLargura !== null ||
+      play.corteAltura !== null ||
+      preencheu(play.registro),
     evaluate(config, solution, play) {
       return kAvalia(config, solution, play, avaliaProdutos(config, solution, play))
     },

@@ -9,9 +9,13 @@ describe('as missões que o Admin oferece', () => {
   test.each(TODAS)('%s: três matérias, três níveis, três paradas e três rodadas', (_, missoes) => {
     const daBiblioteca = missoes.filter((m) => m.nivel !== 'aula')
     expect(daBiblioteca).toHaveLength(81)
-    const grupos = Map.groupBy(daBiblioteca, (m) => `${m.materia} ${m.nivel} ${m.parada}`)
+    const grupos = new Map<string, number>()
+    for (const { materia, nivel, parada } of daBiblioteca) {
+      const chave = `${materia} ${nivel} ${parada}`
+      grupos.set(chave, (grupos.get(chave) ?? 0) + 1)
+    }
     expect(grupos.size).toBe(27)
-    expect([...grupos.values()].every((g) => g.length === 3)).toBe(true)
+    expect([...grupos.values()].every((rodadas) => rodadas === 3)).toBe(true)
     expect(new Set(missoes.map((m) => m.id)).size).toBe(missoes.length)
     expect(new Set(missoes.map((m) => m.nome)).size).toBe(missoes.length)
   })
@@ -63,4 +67,11 @@ test('a conferência diz qual regra o exemplo não cumpre e o que ele deixou', a
   expect(r.regras[0]!.noExemplo).toStartWith('No exemplo, ')
   expect(r.regras.slice(1).every((x) => x.certa)).toBe(true)
   expect(conferirMissao({ mechanic: 'simulador' }, null)).toBeNull()
+})
+
+test('Inventor oferece as práticas das 60 aulas e oito programas executáveis', async () => {
+  const missoes = (await carregarMissoes('inventor')).filter((m) => m.nivel === 'aula')
+  expect(new Set(missoes.map((m) => `${m.materia} ${m.parada}`)).size).toBe(60)
+  expect(missoes.filter((m) => m.interaction.config.apps.includes('Fluxograma'))).toHaveLength(8)
+  expect(missoes.every((m) => m.conferencia?.pronta)).toBe(true)
 })

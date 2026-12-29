@@ -26,7 +26,7 @@ Duração estimada: 114 s (pela fala, com 4 s de pausas) · Elenco: Helena, Ded�
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `manchete-copom`; objetos `celular-manchete`, `figurante-tio`, `mostrador-ponteiro`, `mesa-copom`, `cartao-di`, `cartao-ipca`, `escala-taxa`, `boletim-exemplo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a07-p02 · Produção não conta toda a história
-Duração estimada: 100 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: vila de exemplo com o sítio, a queijaria, a sala de violão e a vitrine de usados
+Duração estimada: 111 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: vila de exemplo com o sítio, a queijaria, a sala de violão e a vitrine de usados
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,9 +38,10 @@ Duração estimada: 100 s (pela fala, com 4 s de pausas) · Elenco: Helena, Ded�
 | 6 | “a vila produziu duzentos e dez” | comparação | A caixa da produção mostra 150 + 60 = 210. | sem personagem no quadro; câmera parada | mapa | conferir |
 | 7 | “Agora a ilha da atividade” | comparação | Um painel novo da ilha: frutas 80, sucos 220, consertos 140 e bicicleta usada 120; a caixa da produção fica vazia, e uma fila de casinhas com ponto de interrogação aparece embaixo. | Helena sai do quadro; câmera parada | vila pequena no canto | nova situação |
 | 8 | “o que ele ainda não conta sobre cada pessoa da ilha?” | comparação | A caixa vazia da ilha e as casinhas com ponto de interrogação, paradas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 9 | “Leia primeiro o boletim e confira a unidade de cada número” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O painel da ilha com os quatro cartões, a caixa da produção vazia e as casinhas com ponto de interrogação.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `vila-exemplo`; objetos `painel-feira`, `sitio-leite`, `queijaria`, `sala-violao`, `vitrine-usados`, `barra-leite`, `barra-queijo`, `cartao-pib`, `caixa-producao`, `painel-ilha`. O que ainda falta desenhar está no [README](README.md).

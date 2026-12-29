@@ -12,7 +12,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import { createPortal } from 'react-dom'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import { FACA_VOCE } from '../../lib/passos-da-parte'
 import { AcoesDaAtividade } from '../atividade/acoes'
@@ -98,8 +97,9 @@ export function MolduraDaMissao({
 }
 
 /**
- * A missão do computador dentro da aula: o balão, o computador e, no pé da própria aula, a Dica, o
- * Recomeçar e o Conferir. No ensaio do Admin e no app da família o pé fica embaixo do computador.
+ * A missão do computador dentro da aula: o balão, o computador e, embaixo dele, no próprio cartão, a
+ * Dica, o Recomeçar, o Desfazer e o Conferir. O pé da aula é só da aula: uma parte pode ter mais de uma
+ * atividade, e cada uma recomeça e confere a sua (pedido dela, 29/12/2026).
  */
 export function MissaoNaAula({
   faixa,
@@ -114,37 +114,24 @@ export function MissaoNaAula({
   fala: ComponentProps<typeof Balao>
   /** Dica e Recomeçar; depois de acertar a última, Fazer de novo. */
   comandos: ReactNode
-  /** Conferir; depois de acertar, a próxima missão. Sem ela, o verde é o da aula. */
+  /** Conferir; depois de acertar, a próxima missão. Na última, quem acende é a Próxima parte. */
   acao: ReactNode
   children: ReactNode
 }>) {
-  const kids = usePecasDoKids()
-  const cheia = useContext(DentroDoBloco)
-  const tela = useRef<HTMLDivElement>(null)
-  const [peDaAula, acharPe] = useState<Element | null>(null)
-  useLayoutEffect(() => {
-    if (!kids) return
-    // Duas missões na mesma parte não dividem o pé: a segunda guarda os botões com ela.
-    const pe = tela.current?.closest('.sz-lesson-sections')?.querySelector('.sz-lesson-nav-inner')
-    acharPe(pe && !pe.querySelector('.kz-pe-da-missao') ? pe : null)
-  }, [kids])
-  const destino = cheia ? null : peDaAula
-  const pe =
-    acao || comandos ? (
-      <div className="kz-pe-da-missao" data-solto={destino ? undefined : ''}>
-        {comandos ? <div>{comandos}</div> : null}
-        {acao}
-      </div>
-    ) : null
   const missao = (
-    <div ref={tela} className="kz-missao-corpo">
+    <div className="kz-missao-corpo">
       <Balao largo {...fala} />
       {children}
-      {destino && pe ? createPortal(pe, destino) : pe}
+      {acao || comandos ? (
+        <div className="kz-pe-da-missao">
+          {comandos}
+          {acao}
+        </div>
+      ) : null}
     </div>
   )
   // O ensaio avulso também usa o bloco, sem a linha de momentos do curso.
-  return cheia === null ? (
+  return useContext(DentroDoBloco) === null ? (
     <MolduraDaMissao faixa={faixa} programa={programa}>
       {missao}
     </MolduraDaMissao>

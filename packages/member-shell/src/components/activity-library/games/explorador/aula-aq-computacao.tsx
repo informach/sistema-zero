@@ -143,7 +143,7 @@ export function AulaAqComputacao({
   )
   const status =
     erro >= 0
-      ? 'Revise • ' + c.grupos[erro]!.nome
+      ? `Revise • ${c.grupos[erro]!.nome}`
       : completo
         ? 'Pronto para testar'
         : fila
@@ -194,13 +194,21 @@ export function AulaAqComputacao({
                 <Lightbulb />
                 {play.palpite < 0
                   ? 'Fazer uma previsão • opcional'
-                  : 'Minha previsão • ' + c.previsao.opcoes[play.palpite]}
+                  : `Minha previsão • ${c.previsao.opcoes[play.palpite]}`}
               </summary>
               <p>{c.previsao.nome}</p>
               {fim ? (
                 <p>{conclusoes[c.cena]} A previsão não vale nota.</p>
               ) : (
                 <div>
+                  <button
+                    type="button"
+                    aria-pressed={play.palpite < 0}
+                    disabled={bloqueado || erro >= 0}
+                    onClick={() => onPlay({ ...play, palpite: -1 })}
+                  >
+                    Ainda vou descobrir
+                  </button>
                   {c.previsao.opcoes.map((v, i) => (
                     <button
                       key={v}
@@ -264,7 +272,7 @@ export function AulaAqComputacao({
                         disabled={bloqueado || v < 0}
                         aria-label={
                           c.grupos[i]!.nome +
-                          (v < 0 ? ' vazia' : ' • remover ' + nomeBloco(c, visual, i))
+                          (v < 0 ? ' vazia' : ` • remover ${nomeBloco(c, visual, i)}`)
                         }
                         data-erro={!ocupado && erro === i}
                         data-atual={

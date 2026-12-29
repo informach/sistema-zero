@@ -24,7 +24,7 @@ const jogo = (nome: string, estrelas: number | null = 0, resto = {}): ParadaDoJo
   ...resto,
 })
 const NIVEIS = ['basico', 'intermediario', 'avancado'] as const
-const MATERIAS = ['matematica', 'financas', 'computacao', 'digitacao'] as const
+const MATERIAS = ['matematica', 'financas', 'computacao', 'digitacao', 'empreendedorismo'] as const
 
 describe('os 84 mapas desenhados', () => {
   test('cada jogo aparece uma vez, com ícone, e nenhum número fica de fora', async () => {

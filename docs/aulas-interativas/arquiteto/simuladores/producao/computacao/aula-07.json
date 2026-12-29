@@ -1,0 +1,502 @@
+{
+  "aula": 7,
+  "titulo": "O mapa está no ar?",
+  "manifesto": "cursos/computacao/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé abriu um vídeo no celular. [playful] Então o vídeo está guardado aqui dentro, né? [engaging, energetic, conversational voice] Parece, Zappy, mas ele mora num computador de uma empresa, bem longe, chamado servidor. O pedido sai do celular, passa pelo roteador do wi-fi de casa, que é a rede local, chega ao provedor, a empresa que leva a internet até a casa, e atravessa outras redes até o servidor. [curious] A internet é isso: muitas redes ligadas umas às outras, uma rede de redes. A resposta faz o caminho de volta, nem sempre pelas mesmas ligações. [interested, animated voice] Depois de sair do celular, por onde o pedido passa primeiro? Aponte. [short pause] [pleased, lively voice] Pelo roteador de casa. [thoughtful] Se uma ligação entre duas redes do meio cair, por que às vezes o vídeo continua e às vezes trava? [short pause] [pleased, lively voice] Se houver outro caminho disponível, o vídeo pode continuar por ele. Sem uma rota até o servidor, a transmissão para. [upbeat, encouraging voice] Na feira, você vai seguir o caminho de um pedido até o servidor.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a07-p01",
+        "aula": 7,
+        "titulo": "A viagem do pedido",
+        "duracaoEstimadaS": 73,
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "celular-do-dede",
+          "video-na-tela",
+          "roteador-de-casa",
+          "provedor",
+          "redes-do-meio",
+          "servidor-do-video",
+          "bolinha-do-pedido",
+          "ligacao-caida",
+          "celular-do-visitante"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé abriu um vídeo no celular.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Então o vídeo está guardado aqui dentro, né?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "chamado servidor.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O pedido sai do celular, passa pelo roteador do wi-fi de casa,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "chega ao provedor,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e atravessa outras redes até o servidor.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "uma rede de redes.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "A resposta faz o caminho de volta, nem sempre pelas mesmas ligações.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Depois de sair do celular, por onde o pedido passa primeiro?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Pelo roteador de casa.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Se uma ligação entre duas redes do meio cair,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+            "plano": "detalhe",
+            "alvo": "ligacao-caida"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé abriu um vídeo no celular.",
+            "alvo": "video-na-tela",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de casa: o Dedé deitado no sofá, de moletom, com o celular mostrando um vídeo; o roteador piscando na estante"
+          },
+          {
+            "ancora": "O Dedé abriu um vídeo no celular.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé abriu um vídeo no celular.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Então o vídeo está guardado aqui dentro, né?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "chamado servidor.",
+            "alvo": "servidor-do-video",
+            "mecanismo": "aparecer",
+            "detalhe": "A cena vira um esquema: o celular à esquerda e, na ponta direita, um prédio com fileiras de computadores, o servidor"
+          },
+          {
+            "ancora": "chamado servidor.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O pedido sai do celular, passa pelo roteador do wi-fi de casa,",
+            "alvo": "bolinha-do-pedido",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma bolinha sai do celular e para no roteador, que ganha a etiqueta rede local"
+          },
+          {
+            "ancora": "O pedido sai do celular, passa pelo roteador do wi-fi de casa,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "chega ao provedor,",
+            "alvo": "provedor",
+            "mecanismo": "trajeto",
+            "detalhe": "A bolinha segue do roteador até um prédio com uma antena, o provedor"
+          },
+          {
+            "ancora": "chega ao provedor,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e atravessa outras redes até o servidor.",
+            "alvo": "redes-do-meio",
+            "mecanismo": "trajeto",
+            "detalhe": "Entre o provedor e o servidor, quatro nuvens de rede ligadas por várias linhas; a bolinha passa por duas delas e chega ao servidor"
+          },
+          {
+            "ancora": "e atravessa outras redes até o servidor.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "uma rede de redes.",
+            "alvo": "redes-do-meio",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno envolve todas as nuvens e ligações juntas"
+          },
+          {
+            "ancora": "uma rede de redes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "A resposta faz o caminho de volta, nem sempre pelas mesmas ligações.",
+            "alvo": "bolinha-do-pedido",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma bolinha de outra forma volta do servidor ao celular passando por outras duas nuvens"
+          },
+          {
+            "ancora": "A resposta faz o caminho de volta, nem sempre pelas mesmas ligações.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Depois de sair do celular, por onde o pedido passa primeiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Depois de sair do celular, por onde o pedido passa primeiro?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Pelo roteador de casa.",
+            "alvo": "roteador-de-casa",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O roteador ganha contorno e a primeira ligação acende"
+          },
+          {
+            "ancora": "Pelo roteador de casa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se uma ligação entre duas redes do meio cair,",
+            "alvo": "ligacao-caida",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Uma das linhas entre duas nuvens fica tracejada e cinza; as outras ligações continuam como estão, sem nenhum caminho aceso"
+          },
+          {
+            "ancora": "Se uma ligação entre duas redes do meio cair,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+            "alvo": "ligacao-caida",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Se houver outro caminho disponível, o vídeo pode continuar por ele. Sem uma rota até o servidor, a transmissão para"
+          },
+          {
+            "ancora": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "celular-do-visitante",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a entrada da feira, com o celular de um visitante mostrando um mapa ainda em branco"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o esquema das redes com uma ligação tracejada e o celular de um visitante da feira ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] A Debinha guarda um print com o horário do ônibus, porque print abre até sem internet. [playful] Com o print, eu nunca perco o ônibus. [curious] Só que hoje a empresa mudou o horário, e o print é de ontem. Na saída da escola, o wi-fi caiu. [engaging, energetic, conversational voice] Ela tem duas cópias do horário. A do celular, a cópia local, abre na hora, mas pode estar velha. A do aplicativo da empresa fica em outro servidor, uma réplica atualizada, e só chega pela rede. O caminho do wi-fi caiu; o dos dados móveis, não. [interested, animated voice] O print abre sem internet? Responda com o polegar. [short pause] [pleased, lively voice] Abre, só que com o horário de ontem. [thoughtful] Antes de confiar numa cópia, o que você confere nela? E o que precisa estar funcionando para chegar à de hoje? [short pause] [pleased, lively voice] Confira a fonte e a data. Aqui os dados móveis ainda dão acesso à réplica com o horário de hoje.\n\n[engaging, energetic, conversational voice] Com os pacotes numerados, consigo notar até uma entrega repetida. Vou conferir a posição de cada pedaço antes de anunciar que chegou tudo.\n\n[upbeat, encouraging voice] Agora é a sua vez: monte o caminho do pedido do mapa e, depois, mostre a mudança de hoje mesmo com uma conexão fora do ar. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a07-p02",
+        "aula": 7,
+        "titulo": "Qual cópia abrir?",
+        "duracaoEstimadaS": 89,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "ponto-de-onibus",
+        "objetos": [
+          "celular-da-debinha",
+          "print-do-horario",
+          "app-da-empresa",
+          "servidor-da-empresa",
+          "wifi-da-escola",
+          "dados-moveis",
+          "datas-das-copias",
+          "mapa-da-feira",
+          "computador-aq-0-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha guarda um print com o horário do ônibus,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Com o print, eu nunca perco o ônibus.",
+            "plano": "proximo",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "e o print é de ontem.",
+            "plano": "detalhe",
+            "alvo": "datas-das-copias"
+          },
+          {
+            "ancora": "o wi-fi caiu.",
+            "plano": "detalhe",
+            "alvo": "wifi-da-escola"
+          },
+          {
+            "ancora": "A do celular, a cópia local,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "uma réplica atualizada,",
+            "plano": "detalhe",
+            "alvo": "servidor-da-empresa"
+          },
+          {
+            "ancora": "O caminho do wi-fi caiu; o dos dados móveis, não.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O print abre sem internet?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Abre, só que com o horário de ontem.",
+            "plano": "detalhe",
+            "alvo": "print-do-horario"
+          },
+          {
+            "ancora": "Antes de confiar numa cópia,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Confira a fonte e a data.",
+            "plano": "detalhe",
+            "alvo": "datas-das-copias"
+          },
+          {
+            "ancora": "Com os pacotes numerados, consigo notar até uma entrega repetida",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-7-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha guarda um print com o horário do ônibus,",
+            "alvo": "print-do-horario",
+            "mecanismo": "aparecer",
+            "detalhe": "Ponto de ônibus na frente da escola: a Debinha de mochila, olhando o celular; na tela, o print de uma tabela de horários"
+          },
+          {
+            "ancora": "A Debinha guarda um print com o horário do ônibus,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha guarda um print com o horário do ônibus,",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Com o print, eu nunca perco o ônibus.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "e o print é de ontem.",
+            "alvo": "datas-das-copias",
+            "mecanismo": "aparecer",
+            "detalhe": "No canto do print, uma etiqueta com o calendário de ontem; ao lado, o ônibus passando com outro horário no letreiro"
+          },
+          {
+            "ancora": "e o print é de ontem.",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "o wi-fi caiu.",
+            "alvo": "wifi-da-escola",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O ícone de wi-fi no celular fica cinza e cortado"
+          },
+          {
+            "ancora": "o wi-fi caiu.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A do celular, a cópia local,",
+            "alvo": "print-do-horario",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "A cena vira um esquema lado a lado: à esquerda, o celular com o print guardado e a etiqueta de ontem; à direita, o servidor da empresa com o horário e a etiqueta de hoje"
+          },
+          {
+            "ancora": "A do celular, a cópia local,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "uma réplica atualizada,",
+            "alvo": "servidor-da-empresa",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O servidor da empresa ganha contorno e a etiqueta réplica"
+          },
+          {
+            "ancora": "uma réplica atualizada,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O caminho do wi-fi caiu; o dos dados móveis, não.",
+            "alvo": "dados-moveis",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Entre o celular e o servidor, duas linhas: a do wi-fi tracejada e cinza, a dos dados móveis inteira; nenhum pedido passa por elas"
+          },
+          {
+            "ancora": "O caminho do wi-fi caiu; o dos dados móveis, não.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O print abre sem internet?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O print abre sem internet?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Abre, só que com o horário de ontem.",
+            "alvo": "print-do-horario",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O print abre na tela do celular; a etiqueta de ontem pulsa uma vez"
+          },
+          {
+            "ancora": "Abre, só que com o horário de ontem.",
+            "alvo": "helena",
+            "pose": "joinha-cima",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Abre, só que com o horário de ontem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Antes de confiar numa cópia,",
+            "alvo": "datas-das-copias",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "As duas cópias e as duas linhas paradas, sem nenhuma escolhida"
+          },
+          {
+            "ancora": "Antes de confiar numa cópia,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Confira a fonte e a data.",
+            "alvo": "datas-das-copias",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Confira a fonte e a data. Aqui os dados móveis ainda dão acesso à réplica com o horário de hoje"
+          },
+          {
+            "ancora": "Confira a fonte e a data.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com os pacotes numerados, consigo notar até uma entrega repetida",
+            "alvo": "computador-aq-0-7-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Mensagem recebida por inteiro?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha Falta um pacote e organize por chegada. Use Testar. Mantenha a falha e use Numerar e pedir o que falta. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "mapa-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular, com uma sala marcada e um ponto de interrogação"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

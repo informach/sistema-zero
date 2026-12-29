@@ -1,0 +1,322 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-9",
+  "title": "Do arquivo à mensagem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Guardado no aparelho\n\nDistinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Protegido no caminho\n\nDistinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a09-p02\n\nAntes do Faça você, mostre Texto no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou separar o arquivo no computador, o envio e o que o destinatário pode fazer com a cópia. Uma proteção não substitui as outras."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A criptografia guarda os dados embaralhados no aparelho, e só o sistema, com a chave, os mostra a quem desbloqueia; um nome de disfarce não protege nada, como na pasta do pen drive do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Proteja a lista guardada no aparelho da feira.",
+                "hints": [
+                  "O que muda no conteúdo do arquivo quando ele troca de nome?",
+                  "Depois que o aparelho é desbloqueado, quem precisa mesmo abrir a lista?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arquivo",
+                  "historia": "Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada.",
+                  "titulo": "Guardado no aparelho",
+                  "quadro": "Modelo de aparelho bloqueado. O sistema oferece proteção de disco e perfis de acesso.",
+                  "grupos": [
+                    {
+                      "nome": "No disco",
+                      "opcoes": ["Renomear arquivo", "Criptografia do sistema"]
+                    },
+                    {
+                      "nome": "Permissões",
+                      "opcoes": ["Apenas equipe autorizada", "Todos os perfis"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Procure a opção que protege o conteúdo em repouso.",
+                  "tente": "O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista?",
+                  "explanation": "O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O TLS, o cadeado da conexão, protege os dados no caminho entre o aparelho e o serviço, mas não escolhe quem recebe nem impede o destino de ler, como no site em que a Debinha trocou a senha na praça.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Envie o relatório com segurança.",
+                "hints": [
+                  "No caminho até a escola, quem poderia ler um relatório enviado sem proteção?",
+                  "O cadeado protege o caminho. Quem vai estar do outro lado?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "canal",
+                  "historia": "No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. Nesse navegador, a conexão segura aparece com um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que protege os dados em trânsito entre o celular e o site. Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue.",
+                  "titulo": "Protegido no caminho",
+                  "quadro": "O relatório só pode chegar à equipe da escola. Nenhuma transmissão real será feita.",
+                  "grupos": [
+                    {
+                      "nome": "Trajeto",
+                      "opcoes": ["Conexão sem proteção", "Serviço oficial com TLS"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Mural público", "Equipe autorizada"]
+                    }
+                  ],
+                  "exemplo": [0, 0],
+                  "previsao": {
+                    "nome": "O destinatário autorizado pode ler o relatório?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "canal",
+                  "planos": [[1, 1]],
+                  "ajuste": "Use a conexão protegida oferecida pelo serviço oficial.",
+                  "tente": "O caminho está protegido. Agora o destino: quem vai estar do outro lado?",
+                  "explanation": "O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Três momentos da proteção",
+              "rever": "Frases completas e curtas. Quem lê não estava lá com você.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre como proteger uma ficha fictícia ao guardar, enviar e compartilhar. Salve a ficha no computador simulado.",
+                "hints": ["Frases completas e curtas. Quem lê não estava lá com você."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-9-3",
+                  "band": "arquiteto",
+                  "title": "Três momentos da proteção",
+                  "goal": "Registre como proteger uma ficha fictícia ao guardar, enviar e compartilhar. Salve a ficha no computador simulado.",
+                  "help": "Frases completas e curtas. Quem lê não estava lá com você.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Uma transmissão protegida impede a divulgação pelo destinatário?",
+                      "choices": [
+                        "Sim, protege todas as cópias",
+                        "Não, é preciso limitar o acesso também"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Ao guardar",
+                      "app": "Texto",
+                      "say": "Escolha quem pode abrir o arquivo local.",
+                      "tip": "Pense nas permissões do arquivo.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Ao enviar",
+                      "app": "Texto",
+                      "say": "Como proteger o trajeto?",
+                      "tip": "Proteja a transmissão.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Ao receber",
+                      "app": "Texto",
+                      "say": "Como evitar envio ao público errado?",
+                      "tip": "Confira o destinatário.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "escreveu:2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Proteção é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "escreveu:2"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Separe o transporte da permissão para abrir.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Ficha de revisão · arquivo fictício",
+                    "lines": ["Ao guardar:", "Ao enviar:", "Ao receber:"],
+                    "name": "Proteção",
+                    "sugestoes": [
+                      "Restringir o acesso ao responsável.",
+                      "Usar um canal protegido.",
+                      "Conferir destinatário e acesso."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-9-3",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Ao guardar:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:1",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Ao enviar:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:2",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Ao receber:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, é preciso limitar o acesso também"],
+                      "hint": "Separe o transporte da permissão para abrir."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Ao guardar: Restringir o acesso ao responsável.\nAo enviar: Usar um canal protegido.\nAo receber: Conferir destinatário e acesso."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Proteção|Ao guardar: Restringir o acesso ao responsável.\nAo enviar: Usar um canal protegido.\nAo receber: Conferir destinatário e acesso."
+                    ],
+                    ["campo:fim", "Não, é preciso limitar o acesso também"]
+                  ],
+                  "explanation": "Cada fase tem um risco próprio."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Guardado no aparelho",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Protegido no caminho",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

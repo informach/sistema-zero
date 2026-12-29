@@ -1,0 +1,526 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-11-porcentagem-n2",
+  "title": "Bases diferentes e porcentagens de trás para frente",
+  "blocks": [
+    {
+      "key": "video-11-ideia",
+      "plannedVideo": "Título: Por cento de quê?\n\nFala integral e direção visual no roteiro 11-porcentagem-n2.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-11-ideia-1",
+      "plannedVideo": "Título: Passo a passo ou por fatores\n\nFala integral e direção visual no roteiro 11-porcentagem-n2.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Mercado no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nEm cem reais, dez por cento valem dez. Se a etiqueta muda para cento e dez, a mesma taxa passa a valer onze. Vou separar as etapas.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nCom dois lotes diferentes, vou dividir o custo pela quantidade e também comparar o lucro como parte da receita. O maior lucro pode ter a menor margem."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: em cada passo, pergunte: por cento de quê?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 400. Aumente 30%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 400.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 400,
+                  "aumento": 30,
+                  "desconto": 25,
+                  "lacunas": [3, 3, 3, 3],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Aumenta 30% e depois diminui 25%. Volta a 400?",
+                    "opcoes": ["Volta a 400", "Fica acima", "Fica abaixo"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para 400, +30% e −25%",
+                    "linhas": [
+                      "30% de 400 é 120: 400 + 120 = 520.",
+                      "Tira 25% de 400: 25% de 400 é 100.",
+                      "520 − 100 = 420.",
+                      "Resposta: 420."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Os 25% são do novo valor: 25% de 520 é 130.",
+                      "Juntar as taxas: 30% − 25% = 5% de 400.",
+                      "25% de 520 é 52."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 120,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "40 é 10%, uma coluna só. 30% são três colunas."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é a taxa, não o valor. Quanto valem três colunas de 10%?"
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 400. Quanto valem três?"
+                    },
+                    {
+                      "certo": 520,
+                      "outro": "Confira: 400 mais o aumento que você achou."
+                    },
+                    {
+                      "certo": 130,
+                      "erros": [
+                        {
+                          "valor": 100,
+                          "fala": "Os 25% são do novo valor, 520, não de 400."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta o novo valor em 4 partes iguais."
+                    },
+                    {
+                      "certo": 390,
+                      "outro": "Confira: 520 menos o quarto que saiu."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 400. Aumente 30%: toque nas colunas novas.",
+                    "Três colunas novas: 30%. Quanto é 30% de 400? Use o teclado.",
+                    "Isso: 30% de 400 é 120. Com o aumento, quanto ficou?",
+                    "400 aumentou para 520. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 520. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 520?",
+                    "Isso: um quarto de 520 é 130. Quanto sobrou?"
+                  ],
+                  "explanation": "Isso! 400 virou 520, e 25% de 520 é 130: sobram 390.",
+                  "previsao": 2,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 30% são 3 colunas de 40.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 400 virou 520, e 25% de 520 é 130: sobram 390.",
+                      "Não se juntam taxas: cada uma tem a sua base, 400 e depois 520.",
+                      "52 é 10% de 520. 25% é um quarto: 520 ÷ 4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: as duas mudanças viram um fator só, que vale para qualquer preço do começo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 200 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 200."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 200,
+                  "aumento": 30,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Com 200, a metade de 400, o resultado vai ser a metade do de antes?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 200",
+                    "linhas": [
+                      "Começa com 200; sobe 30% e depois desce 25%.",
+                      "As taxas se juntam: +30% − 25% = +5%.",
+                      "5% de 200 é 10: 200 + 10 = 210.",
+                      "Resposta: 210."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "A conta certa é +30% + 25% = 55%.",
+                      "Juntar está certo, mas 5% de 200 é 20.",
+                      "Não se juntam: os 25% são de 260, o valor depois do aumento."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 195,
+                      "erros": [
+                        {
+                          "valor": 210,
+                          "fala": "Os 25% são do novo valor, não de 200. E as taxas não se juntam."
+                        },
+                        {
+                          "valor": 200,
+                          "fala": "Aumentar 30% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 260,
+                          "fala": "Esse é depois do aumento. Falta tirar 25%."
+                        },
+                        {
+                          "valor": 150,
+                          "fala": "Faltou o aumento: os 25% saem do valor depois dos 30%."
+                        },
+                        {
+                          "valor": 65,
+                          "fala": "Esse é o quarto que sai. O resultado é o que fica."
+                        }
+                      ],
+                      "outro": "Confira: 30% de 200 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 200 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                    "Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 200 virou 260, e um quarto de 260 é 65: dá 195.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados, nessa ordem.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Somar taxas não serve: a 2ª taxa é de outra base.",
+                      "5% de 200 é 10 mesmo. O erro é juntar taxas de bases diferentes.",
+                      "Isso! 200 virou 260, e um quarto de 260 é 65: dá 195."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Taxas em bases diferentes",
+              "rever": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use Só desconto com 20%. Compare os testes antes de concluir.",
+                "hints": ["Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-11-3",
+                  "band": "arquiteto",
+                  "title": "Taxas em bases diferentes",
+                  "goal": "Use Só desconto com 20%. Compare os testes antes de concluir.",
+                  "help": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta.",
+                  "apps": ["Mercado"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a operação dupla termina abaixo do início?",
+                      "choices": [
+                        "A taxa de desconto é maior que a de aumento",
+                        "O desconto usa uma base maior"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Mercado",
+                      "say": "Use Só desconto com 20%. Use Testar.",
+                      "tip": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Mercado",
+                      "say": "Use Só aumento com 20%. Use Testar.",
+                      "tip": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Mercado",
+                      "say": "Escolha Aumento e depois desconto com 20%. Use Testar.",
+                      "tip": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "preco"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-11-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,20",
+                      "accept": ["sim"],
+                      "hint": "Use Só desconto com 20%."
+                    },
+                    {
+                      "key": "ensaio:1,20",
+                      "accept": ["sim"],
+                      "hint": "Use Só aumento com 20%."
+                    },
+                    {
+                      "key": "ensaio:2,20",
+                      "accept": ["sim"],
+                      "hint": "Escolha Aumento e depois desconto com 20%."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O desconto usa uma base maior"],
+                      "hint": "Compare a base do desconto nos dois caminhos. Acompanhe cada etiqueta."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,20"],
+                    ["ensaiar", "1,20"],
+                    ["ensaiar", "2,20"],
+                    ["campo:fim", "O desconto usa uma base maior"]
+                  ],
+                  "explanation": "O aumento é de R$ 20. Sobre R$ 120, o desconto de 20% vale R$ 24."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Qual é a margem da feira?",
+              "rever": "Divida o lucro pela receita do próprio lote antes de comparar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre os dois lotes. Compare o custo por caderno e a margem de cada um.",
+                "hints": ["Divida o lucro pela receita do próprio lote antes de comparar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-11-4",
+                  "band": "arquiteto",
+                  "title": "Qual é a margem da feira?",
+                  "goal": "Registre os dois lotes. Compare o custo por caderno e a margem de cada um.",
+                  "help": "Divida o lucro pela receita do próprio lote antes de comparar.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O maior lucro em reais sempre tem a maior margem?",
+                      "choices": ["Sim, a receita não importa", "Não, a base da comparação muda"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Registre os dois lotes. Compare o custo por caderno e a margem de cada um.",
+                      "tip": "Divida o lucro pela receita do próprio lote antes de comparar.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Registre os dois lotes. Compare o custo por caderno e a margem de cada um.",
+                      "tip": "Divida o lucro pela receita do próprio lote antes de comparar.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Divida o lucro pela receita do próprio lote antes de comparar.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Divida o lucro pela receita do próprio lote antes de comparar.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "encomenda"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-11-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Divida o lucro pela receita do próprio lote antes de comparar."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, a base da comparação muda"],
+                      "hint": "Divida o lucro pela receita do próprio lote antes de comparar."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[48]"],
+                    ["investigar", "[72]"],
+                    ["revisarLab", "V1 → V2 · Não, a base da comparação muda"],
+                    ["campo:fim", "Não, a base da comparação muda"]
+                  ],
+                  "explanation": "Não, a base da comparação muda. Divida o lucro pela receita do próprio lote antes de comparar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Revisão com critério: a base do segundo mês\n\nFala integral e direção visual no roteiro 11-porcentagem-n2.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Por cento de quê?",
+      "objective": "Calcular um aumento seguido de um desconto refazendo a base depois de cada mudança, escrever cada mudança como um fator e usar o fator acumulado para prever o resultado com outro valor inicial e para voltar ao valor de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Passo a passo ou por fatores",
+      "objective": "Calcular um aumento seguido de um desconto refazendo a base depois de cada mudança, escrever cada mudança como um fator e usar o fator acumulado para prever o resultado com outro valor inicial e para voltar ao valor de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular um aumento seguido de um desconto refazendo a base depois de cada mudança, escrever cada mudança como um fator e usar o fator acumulado para prever o resultado com outro valor inicial e para voltar ao valor de antes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: a base do segundo mês",
+      "objective": "Calcular um aumento seguido de um desconto refazendo a base depois de cada mudança, escrever cada mudança como um fator e usar o fator acumulado para prever o resultado com outro valor inicial e para voltar ao valor de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-11-ideia-2",
+    "video-11-ideia-3",
+    "video-11-ideia-4",
+    "video-11-ideia-5"
+  ]
+}

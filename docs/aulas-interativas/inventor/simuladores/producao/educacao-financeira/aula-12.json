@@ -1,0 +1,392 @@
+{
+  "aula": 12,
+  "titulo": "Ser sócio e a bolsa",
+  "manifesto": "cursos/educacao-financeira/aula-12.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Lembra da fatia de pizza? Numa simulação do clube, Dedé comprou uma ação da sorveteria da cidade por quarenta reais. No verão, a sorveteria lucrou e dividiu uma parte com os sócios: Dedé recebeu três reais, e essa parte do lucro se chama dividendo. Num dia de calor, a cotação chegou a quarenta e cinco. Opa, então ele ganhou cinco reais nesse dia! Calma, Zappy, ele não vendeu. Meses depois, vendeu por trinta e oito. Ele perdeu dinheiro?\n\nPara saber, conte só o dinheiro que passou de verdade pela mão dele. Saíram quarenta na compra. Voltaram trinta e oito na venda e três de dividendo, quarenta e um. Então sobrou um real, sem contar taxas e impostos, e esse é o resultado bruto. Os quarenta e cinco daquele dia de calor não entram, porque ele não vendeu: cotação não é dinheiro no bolso. E o dividendo não é garantido; depende de a empresa ter lucro e decidir dividir.\n\nAgora outra ação: comprada por oitenta, vendida por setenta e seis, com um dividendo de seis enquanto a pessoa era sócia, e uma cotação de oitenta e oito num outro dia. Antes da conta, um palpite: o resultado fica positivo, negativo ou zero?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a12-p01",
+        "aula": 12,
+        "duracaoEstimadaS": 94,
+        "elenco": ["helena", "dede-inventor", "zappy"],
+        "cenario": "sorveteria",
+        "objetos": [
+          "meme-pizza",
+          "fachada-quebra-cabeca",
+          "sol",
+          "linha-tempo",
+          "etiqueta-cotacao",
+          "barra-saiu",
+          "barra-voltou",
+          "linha-tempo-nova",
+          "figurantes-fila"
+        ],
+        "planos": [
+          {
+            "ancora": "Lembra da fatia de pizza?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Dedé comprou uma ação da sorveteria da cidade por quarenta reais",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a cotação chegou a quarenta e cinco",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "o dividendo não é garantido",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Agora outra ação",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Lembra da fatia de pizza?",
+            "alvo": "meme-pizza",
+            "mecanismo": "aparecer",
+            "detalhe": "A pizza da aula anterior aparece por um instante no canto."
+          },
+          {
+            "ancora": "Lembra da fatia de pizza?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Dedé comprou uma ação da sorveteria da cidade por quarenta reais",
+            "alvo": "fachada-quebra-cabeca",
+            "mecanismo": "mover",
+            "detalhe": "A fachada da sorveteria vira um quebra-cabeça e um pedaço vai para a mão de Dedé; quarenta reais vão para o balcão. Uma linha do tempo começa embaixo, com a compra."
+          },
+          {
+            "ancora": "essa parte do lucro se chama dividendo",
+            "alvo": "linha-tempo",
+            "mecanismo": "aparecer",
+            "detalhe": "Sol e fila de figurantes na porta; três reais entram na carteira de Dedé e a linha do tempo ganha o dividendo."
+          },
+          {
+            "ancora": "a cotação chegou a quarenta e cinco",
+            "alvo": "etiqueta-cotacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma etiqueta de 45 aparece acima da linha do tempo, num balão de pensamento, sem tocar a carteira."
+          },
+          {
+            "ancora": "Opa, então ele ganhou cinco reais nesse dia!",
+            "alvo": "etiqueta-cotacao",
+            "mecanismo": "troca de estado",
+            "detalhe": "O Zappy pousa na etiqueta de 45 e solta confetes desenhados; a carteira de Dedé continua sem nada novo."
+          },
+          {
+            "ancora": "Opa, então ele ganhou cinco reais nesse dia!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "Opa, então ele ganhou cinco reais nesse dia!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "vendeu por trinta e oito",
+            "alvo": "linha-tempo",
+            "mecanismo": "mover",
+            "detalhe": "A linha do tempo ganha a venda; o pedaço sai da mão de Dedé e trinta e oito reais entram na carteira."
+          },
+          {
+            "ancora": "Ele perdeu dinheiro?",
+            "alvo": "linha-tempo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha do tempo parada com compra, dividendo e venda. Pausa de 3 s."
+          },
+          {
+            "ancora": "Ele perdeu dinheiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "conte só o dinheiro que passou de verdade pela mão dele",
+            "alvo": "barra-voltou",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Duas barras em escala fixa: o que saiu, 40, e o que voltou, 38 mais 3, que se juntam em 41. Câmera parada."
+          },
+          {
+            "ancora": "conte só o dinheiro que passou de verdade pela mão dele",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Então sobrou um real",
+            "alvo": "barra-voltou",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "O pedaço de 1 que passa da barra de 40 ganha contorno."
+          },
+          {
+            "ancora": "Então sobrou um real",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "cotação não é dinheiro no bolso",
+            "alvo": "etiqueta-cotacao",
+            "mecanismo": "troca de estado",
+            "detalhe": "A etiqueta de 45 fica apagada e sai da conta."
+          },
+          {
+            "ancora": "cotação não é dinheiro no bolso",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "o dividendo não é garantido",
+            "alvo": "linha-tempo",
+            "mecanismo": "troca de estado",
+            "detalhe": "O dividendo na linha do tempo ganha um ponto de interrogação para o ano que vem."
+          },
+          {
+            "ancora": "Agora outra ação",
+            "alvo": "linha-tempo-nova",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma linha do tempo nova com compra 80, dividendo 6, venda 76 e uma cotação de 88 num balão, tudo sem barras desenhadas."
+          },
+          {
+            "ancora": "Agora outra ação",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o resultado fica positivo, negativo ou zero?",
+            "alvo": "linha-tempo-nova",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha do tempo nova parada, sem contorno e sem barras. Pausa de 4 s."
+          },
+          {
+            "ancora": "o resultado fica positivo, negativo ou zero?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A linha do tempo nova com compra, dividendo, venda e a cotação num balão, sem barras e sem resultado."
+      }
+    },
+    {
+      "voz": "Onde as pessoas compram e vendem pedaços de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e no Brasil ela se chama B3.\n\nNas notícias aparece também o Ibovespa. Ele não é um lugar: é um índice, um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam fundos, que são como cestas que juntam vários investimentos. O ETF é um fundo que tenta acompanhar um índice. O FII junta imóveis, como prédios e galpões, e o que ele paga e o preço da cota mudam conforme esses imóveis. Nenhum desses nomes é promessa de ganho.\n\nNa conta da simulação, junto o dinheiro da venda e o que recebi enquanto era dono. Depois desconto a compra. Um resultado passado não garante o próximo. No início, compradores e vendedores se encontravam no pregão. Hoje as ordens podem ser eletrônicas. Uma ação representa parte de uma empresa. Um BDR representa um valor mobiliário do exterior e um Fiagro reúne investimentos ligados ao agronegócio.\n\nAgora a manchete do dia diz que o Ibovespa subiu. Só com essa notícia, dá para dizer que todas as ações do grupo subiram?\n\nMarque o que entrou e saiu na negociação. Depois, ligue cada sigla ao que representa.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a12-p02",
+        "aula": 12,
+        "duracaoEstimadaS": 112,
+        "elenco": ["helena"],
+        "cenario": "feira-bolsa",
+        "objetos": [
+          "primeiro-desafio-12",
+          "pedacos-lojas",
+          "feira-pedacos",
+          "painel-ficticio",
+          "cartao-b3",
+          "contorno-tracejado",
+          "cartao-ibovespa",
+          "meme-placar",
+          "jogadores",
+          "cesta-fundo",
+          "cartao-etf",
+          "cartao-fii",
+          "manchete-indice",
+          "cartoes-virados",
+          "computador-iv-1-12-3",
+          "computador-iv-1-12-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Onde as pessoas compram e vendem pedaços de empresas?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Num lugar parecido com uma feira",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Ele não é um lugar",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "como o placar de um time",
+            "plano": "médio"
+          },
+          {
+            "ancora": "não conta o que cada jogador fez",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Nenhum desses nomes é promessa de ganho",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Na conta da simulação, junto o dinheiro da venda e o que recebi enquanto era dono",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-12-3"
+          },
+          {
+            "ancora": "No início, compradores e vendedores se encontravam no pregão",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-12-4"
+          },
+          {
+            "ancora": "a manchete do dia diz que o Ibovespa subiu",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Marque o que entrou e saiu na negociação.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Onde as pessoas compram e vendem pedaços de empresas?",
+            "alvo": "pedacos-lojas",
+            "mecanismo": "aparecer",
+            "detalhe": "Pedaços de várias lojas da cidade flutuam ao lado de Helena."
+          },
+          {
+            "ancora": "Onde as pessoas compram e vendem pedaços de empresas?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Num lugar parecido com uma feira",
+            "alvo": "feira-pedacos",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma feira em que figurantes trocam cartões de pedaços vira um painel de computadores fictício, sem botão de compra nem número real."
+          },
+          {
+            "ancora": "no Brasil ela se chama B3",
+            "alvo": "cartao-b3",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "O cartão B3 aparece sobre o painel, com um contorno tracejado em volta do lugar."
+          },
+          {
+            "ancora": "Ele não é um lugar",
+            "alvo": "cartao-ibovespa",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão Ibovespa aparece do outro lado, fora do contorno."
+          },
+          {
+            "ancora": "Ele não é um lugar",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "como o placar de um time",
+            "alvo": "meme-placar",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 s: um placar de futebol com o time na frente."
+          },
+          {
+            "ancora": "como o placar de um time",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "não conta o que cada jogador fez",
+            "alvo": "jogadores",
+            "mecanismo": "aparecer",
+            "detalhe": "Os jogadores lado a lado, de costas, sem mostrar quem jogou bem."
+          },
+          {
+            "ancora": "não conta o que cada jogador fez",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "como cestas que juntam vários investimentos",
+            "alvo": "cesta-fundo",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Uma cesta recebe vários cartõezinhos de investimento."
+          },
+          {
+            "ancora": "como cestas que juntam vários investimentos",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O ETF é um fundo que tenta acompanhar um índice",
+            "alvo": "cartao-etf",
+            "mecanismo": "trajeto",
+            "detalhe": "O cartão ETF com uma cesta que segue a linha do Ibovespa de perto, sem chegar a coincidir."
+          },
+          {
+            "ancora": "O FII junta imóveis",
+            "alvo": "cartao-fii",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão FII com uma cesta de prédios e galpões; uma etiqueta da cota sobe e desce."
+          },
+          {
+            "ancora": "O FII junta imóveis",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nenhum desses nomes é promessa de ganho",
+            "alvo": "cartao-fii",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Os cartões dos fundos ficam lado a lado, sem seta para cima."
+          },
+          {
+            "ancora": "Nenhum desses nomes é promessa de ganho",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na conta da simulação, junto o dinheiro da venda e o que recebi enquanto era dono",
+            "alvo": "computador-iv-1-12-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos na mesa do Inventor. Mostrar Um pagamento significa lucro?. Demonstrar com outros dados. Na conta da simulação, junto o dinheiro da venda e o que recebi enquanto era dono. Depois desconto a compra. Um resultado passado não garante o próximo. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "No início, compradores e vendedores se encontravam no pregão",
+            "alvo": "computador-iv-1-12-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Inventor. Mostrar Empresa e índice no mesmo período. Demonstrar com outros dados. No início, compradores e vendedores se encontravam no pregão. Hoje as ordens podem ser eletrônicas. Uma ação representa parte de uma empresa. Um BDR representa um valor mobiliário do exterior e um Fiagro reúne investimentos ligados ao agronegócio. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "a manchete do dia diz que o Ibovespa subiu",
+            "alvo": "manchete-indice",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão Ibovespa ganha uma seta para cima."
+          },
+          {
+            "ancora": "dá para dizer que todas as ações do grupo subiram?",
+            "alvo": "cartoes-virados",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As ações do grupo cobertas por cartões virados. Pausa de 4 s."
+          },
+          {
+            "ancora": "dá para dizer que todas as ações do grupo subiram?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Marque o que entrou e saiu na negociação.",
+            "alvo": "primeiro-desafio-12",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar a linha da compra, do dividendo e da venda sem seleção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Marque o que entrou e saiu na negociação.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com a linha da compra, do dividendo e da venda sem seleção, sem resposta marcada."
+      }
+    }
+  ]
+}

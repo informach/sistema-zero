@@ -209,6 +209,12 @@ describe('a página', () => {
     }
   })
 
+  test('o Explorador encontra a pergunta e pode ouvi-la na primeira visita', () => {
+    criar('explorador')
+    expect(screen.getByRole('heading', { name: 'O que você quer fazer?' })).toBeTruthy()
+    expect(falaDoCriar('Frase.', abertas, 'explorador', true)).toContain('O que você quer fazer?')
+  })
+
   test('a leitura que falhou não vira primeira vez', () => {
     for (const props of [
       { criacoes: null, completo: false },

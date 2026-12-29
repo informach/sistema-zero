@@ -69,7 +69,7 @@ const GUIDANCE: Record<
     title: 'Construa a partir do seu objetivo',
     steps: [
       'Escolha o que quer desenvolver e os fundamentos que precisa retomar.',
-      'Planeje uma versão possível com os recursos disponíveis.',
+      'Planeje com os recursos que tem e peça apoio se precisar.',
       'Teste, revise e registre o próximo passo.',
     ],
     visible: 8,

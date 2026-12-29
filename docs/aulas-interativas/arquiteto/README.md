@@ -1,5 +1,7 @@
 # Arquiteto(a) de Mundos
 
+[Laboratórios e validação por aula](simuladores/IMPLEMENTACAO.md) · [Parecer pedagógico, currículo e recursos](auditoria-pedagogica/README.md) · [Revisão das 67 aulas](REVISAO.md) · [Produção com os laboratórios integrados](simuladores/README.md)
+
 [Computação · Estação Aberta](computacao/roteiros/README.md) reúne quinze aulas e trinta práticas de programação, redes e cultura digital para 13 e 14 anos. [Matriz da BNCC](computacao/roteiros/BNCC.md). [Produção dos vídeos em flat 2D](computacao/producao-flat2d/README.md).
 
 [Festival em Código](bibliotecas/computacao/README.md) é a biblioteca básica de Computação. São seis atividades e 18 rodadas para testar hipóteses e explicar decisões.

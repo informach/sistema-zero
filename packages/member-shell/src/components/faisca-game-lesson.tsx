@@ -14,7 +14,7 @@ import {
   type PublicFaiscaGameActivity,
 } from '@sistemazero/core/learning'
 import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
 import { Botao, BotaoComFigura } from './kids'
@@ -118,6 +118,7 @@ function momentoInicial(
  */
 export function FaiscaGameMomentos({
   rotulo,
+  cabecalho,
   activity,
   answers,
   result,
@@ -126,7 +127,10 @@ export function FaiscaGameMomentos({
   onAnswers,
   onCheck,
 }: {
+  /** Com o computador num dos momentos: o selo que vai na barra do cartão. */
   rotulo?: ReactNode
+  /** O selo e o título, para o momento que não é no computador. */
+  cabecalho?: ReactNode
   activity: PublicFaiscaGameActivity
   answers: LearningAnswers
   result: LearningResult | null
@@ -142,6 +146,7 @@ export function FaiscaGameMomentos({
   const [reinicios, reiniciar] = useState(0)
   const [dicas, setDicas] = useState(0)
   const [orientando, setOrientando] = useState(false)
+  const cartao = useRef<HTMLDivElement>(null)
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
   if (!momento) return null
@@ -203,8 +208,19 @@ export function FaiscaGameMomentos({
   const momentoFeito = (i: number) =>
     i < index || (i === index && passou) || Boolean(result?.passed)
 
-  // No computador, o que vem depois mora no pé da aula, no lugar do Conferir.
-  const noComputador = momento.interaction.config.mechanic === 'simulador'
+  // No computador, o que vem depois mora na mesma fileira, no lugar do Conferir.
+  const config = momento.interaction.config
+  const noComputador = config.mechanic === 'simulador'
+  const programa = noComputador ? praticaDireta(config) : null
+  // Depois da Dica e do Rever, devolva o teclado a esta rodada.
+  const retomarTeclado =
+    programa === 'Digitação'
+      ? () => {
+          cartao.current
+            ?.querySelector<HTMLElement>('[data-treino-da-aula]')
+            ?.focus({ preventScroll: true })
+        }
+      : undefined
   const proximo = activity.momentos[index + 1]?.title ?? 'Continuar'
   const falaAoAbrir = reverFalaAoAbrir(
     momento.interaction.config.mechanic,
@@ -219,6 +235,7 @@ export function FaiscaGameMomentos({
   const conteudo = (
     <div
       className={cn('sz-faisca-faca', !noComputador && 'space-y-4')}
+      ref={cartao}
       data-momento={momento.key}
       // A Faísca tem a tela dela; as outras faixas ficam mais enxutas no tablet deitado
       // (`faisca-games.css`).
@@ -271,6 +288,7 @@ export function FaiscaGameMomentos({
             <button
               type="button"
               onClick={() => {
+                retomarTeclado?.()
                 setRevendo((v) => !v)
                 setOrientando(false)
               }}
@@ -318,6 +336,7 @@ export function FaiscaGameMomentos({
       <OficinaDePratica activity={activity} />
       <FaiscaGameStage
         naAula
+        aoAlternarDica={retomarTeclado}
         aoAcertar={
           !noComputador
             ? undefined
@@ -332,7 +351,7 @@ export function FaiscaGameMomentos({
               : {
                   acao: (
                     <Botao
-                      papel="terminar"
+                      papel="seguir"
                       icone={ArrowRight}
                       iconeNoFim
                       onClick={() => irPara(index + 1)}
@@ -408,16 +427,20 @@ export function FaiscaGameMomentos({
       ) : null}
     </div>
   )
-  const config = momento.interaction.config
-  return config.mechanic === 'simulador' ? (
+  return noComputador ? (
     <MolduraDaMissao
       rotulo={rotulo}
-      programa={praticaDireta(config)}
+      programa={programa}
       faixa={config.band}
       concluiu={ultimo && passou}
     >
       {conteudo}
     </MolduraDaMissao>
+  ) : cabecalho ? (
+    <div className="space-y-5">
+      {cabecalho}
+      {conteudo}
+    </div>
   ) : (
     conteudo
   )

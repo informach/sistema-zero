@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import type { ActivityInteractionView } from '@sistemazero/core/activity-attempts'
 import {
@@ -9,7 +10,10 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { EXPLORADOR_I2_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-i2'
 import { EXPLORADOR_V1_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v1'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { publicInteractiveBlock } from '@sistemazero/core/learning'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { FaiscaGameStage } from '../../src/components/activity-library/games/faisca-game-stage'
+import { InteractiveLessonBlock } from '../../src/components/learning-activity'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -156,4 +160,61 @@ test('o porquê: a pergunta dele vai para o balão, com a parte feita marcada', 
   expect(jogo.feita()).toContain('✓')
   expect(jogo.pergunta()).not.toContain('Vale sempre?')
   await jogo.fechar()
+})
+
+test('a Digitação retoma o teclado após Rever e Dica, e a dica mora no cartão, fora do pé da aula', async () => {
+  const aula = JSON.parse(
+    readFileSync(
+      new URL(
+        '../../../../docs/aulas-interativas/construtor/digitacao/nativo/aula-1.manifesto.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  )
+  const conteudo = aula.blocks.find((b: { key: string }) => b.key === 'faca-voce').content
+  const el = document.createElement('div')
+  document.body.append(el)
+  const root = createRoot(el)
+  try {
+    await act(async () =>
+      root.render(
+        <PecasDoKids>
+          <div className="sz-lesson-sections">
+            <InteractiveLessonBlock
+              previewContent={conteudo}
+              block={{
+                id: 'digitar',
+                blockRevision: 'r1',
+                kind: 'interactive',
+                sortOrder: 0,
+                content: publicInteractiveBlock(conteudo),
+              }}
+            />
+            <div className="sz-lesson-nav-inner" />
+          </div>
+        </PecasDoKids>,
+      ),
+    )
+    await act(async () => {
+      await import('../../src/components/simulador')
+    })
+    const treino = el.querySelector('[data-treino-da-aula]')
+    expect(treino).not.toBeNull()
+    for (const nome of ['Rever', 'Dica']) {
+      const botao = [...el.querySelectorAll('button')].find(
+        (b) => (b.getAttribute('aria-label') ?? b.textContent.trim()) === nome,
+      )
+      if (!botao) throw new Error(`Faltou o botão ${nome}`)
+      if (nome === 'Dica') expect(botao.closest('.sz-lesson-nav-inner') === null).toBe(true)
+      for (let vez = 0; vez < 2; vez++) {
+        botao.focus()
+        await act(async () => botao.click())
+        expect(document.activeElement).toBe(treino)
+      }
+    }
+  } finally {
+    await act(async () => root.unmount())
+    el.remove()
+  }
 })

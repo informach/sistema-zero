@@ -27,7 +27,7 @@ Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `zappy`; cenário `bancada-lojas`; objetos `notebook`, `pagina-loja-a`, `pagina-loja-b`, `pacote-doze`, `pacote-oito`, `cartao-preco-unidade`, `quadro-mesma-quantidade`, `letrinha-frete`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a03-p02 · Quanto falta e em quanto tempo?
-Duração estimada: 118 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Arquiteto · Cenário: quarto de Debinha com a barra da meta e a linha do tempo dos meses
+Duração estimada: 127 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Arquiteto · Cenário: quarto de Debinha com a barra da meta e a linha do tempo dos meses
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,11 +41,12 @@ Duração estimada: 118 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 | 8 | “Esperar mais um mês ou reforçar um depósito com dez a mais” | comparação | Dois cartões lado a lado: um sétimo mês na linha e um bloco reforçado; as duas barras chegam à linha da meta. | Helena `apresentar` | barra original | dois ajustes |
 | 9 | “Agora o projeto da turma” | comparação | Uma barra nova da meta de 500, com 145 pintados, e a linha dos meses com blocos de 60 sem encaixar. | Helena sai do quadro; câmera parada | barra de Debinha pequena no canto | nova situação |
 | 10 | “quantos depósitos serão necessários para chegar à meta?” | comparação | A barra de 500 com o trecho que falta pontilhado e os blocos de 60 parados ao lado da linha dos meses. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Comece comparando os dois pedidos de camisetas com a entrega incluída” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz da Debinha:** “Cuidar dos primos à tarde vai pagar esse celular.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A barra da meta de 500 com 145 pintados, o trecho que falta pontilhado e os blocos de 60 fora da linha dos meses.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `linha-meta`; objetos `celular-trincado`, `barra-meta`, `linha-meses`, `blocos-aporte`, `marca-meta`, `bloco-menor`, `cartoes-ajuste`, `barra-meta-turma`. O que ainda falta desenhar está no [README](README.md).

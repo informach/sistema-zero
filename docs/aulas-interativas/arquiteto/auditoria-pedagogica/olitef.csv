@@ -1,0 +1,29 @@
+﻿Aula;Parte;Título;Tema editorial;Referência interna;Ocorrências no histórico N2 (55 itens S07, S11, S17);Foco da aula;O que verificar
+1;1;Para que existe dinheiro?;dinheiro;"S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35";1;Reserva, Pix e saldo;Distinguir saldo, limite e compromisso de amanhã.
+1;2;O que já está na conta hoje?;pagamentos;"S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10";7;Reserva, Pix e saldo;Distinguir saldo, limite e compromisso de amanhã.
+2;1;O que importa nesta escolha?;necessidades;"S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41";4;Escolhas e orçamento;Separar pressão de necessidade e receita recebida de promessa.
+2;2;Entradas, saídas e saldo;orcamento;"S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31";2;Escolhas e orçamento;Separar pressão de necessidade e receita recebida de promessa.
+3;1;Comparar o que realmente se compra;precos;"S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02";1;Custo total e meta;Comparar o mesmo lote e a data em que a meta é alcançada.
+3;2;Quanto falta e em quanto tempo?;metas;"S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08";2;Custo total e meta;Comparar o mesmo lote e a data em que a meta é alcançada.
+4;1;Uma parte de qual total?;porcentagem;"S13 p.31 a 32; guia Construtor/Inventor Matemática";1;Fração e preço sucessivo;Explicar por que a base do desconto mudou.
+4;2;Desconto, aumento e nova base;descontos;"S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática";3;Fração e preço sucessivo;Explicar por que a base do desconto mudou.
+5;1;O valor inicial como referência;juros-simples;"S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40";0;Juros simples e compostos;A oficina atual muda a unidade da taxa simples. Incluir duas curvas com o mesmo capital, taxa e prazo.
+5;2;Quando os juros entram na base;juros-compostos;"S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07";3;Juros simples e compostos;A oficina atual muda a unidade da taxa simples. Incluir duas curvas com o mesmo capital, taxa e prazo.
+6;1;Uma parcela faz parte de um compromisso;credito;"S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06";1;Crédito e inflação;Comparar amortização, saldo devedor e poder de compra.
+6;2;O mesmo dinheiro compra a mesma coisa?;inflacao;"S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08";1;Crédito e inflação;Comparar amortização, saldo devedor e poder de compra.
+7;1;A taxa de referência e o Copom;selic;"S13 p.36; provas2024 N1 Q02 e2025 N2 Q05";1;Indicadores e produção;Distinguir aumento em pontos percentuais, preços e produção sem duplicar valor.
+7;2;Produção não conta toda a história;pib;"S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07";1;Indicadores e produção;Distinguir aumento em pontos percentuais, preços e produção sem duplicar valor.
+8;1;Rendimento ou dinheiro novo?;poupar;"S13 p.21 a 22,39; PDF complementar p.21 a 25";0;Poupança e objetivos;Alinhar o dia da despesa ao primeiro saque possível.
+8;2;Risco, retorno, prazo e liquidez;risco;"S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15";6;Poupança e objetivos;Alinhar o dia da despesa ao primeiro saque possível.
+9;1;O que fica combinado na renda fixa?;renda-fixa;"S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15";3;Contratos e indexadores;Comparar retornos simulados em dois cenários, com as mesmas datas.
+9;2;Por cento de uma taxa;indexadores;"S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira";3;Contratos e indexadores;Comparar retornos simulados em dois cenários, com as mesmas datas.
+10;1;"Poupar é uma ação; poupança é um produto";poupanca;"S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026";0;Poupança e Tesouro;Separar aniversário do depósito do fluxo de pagamentos. Sinalizar as hipóteses do modelo.
+10;2;Emprestar ao governo;titulos-publicos;"S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026";3;Poupança e Tesouro;Separar aniversário do depósito do fluxo de pagamentos. Sinalizar as hipóteses do modelo.
+11;1;Quem recebe o empréstimo?;cdb;"S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18";2;Emissor e proteção;Relacionar produto, emissor, evento e limites. Revalidar regras antes da gravação.
+11;2;Proteção tem cobertura e limite;garantias;"S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026";2;Emissor e proteção;Relacionar produto, emissor, evento e limites. Revalidar regras antes da gravação.
+12;1;Emprestar e ser sócio são papéis diferentes;acoes;"S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20";0;Ações, fundos e carteira;A única aula centrada em renda variável. Acrescentar um cenário de carteira que obrigue a ponderar os valores.
+12;2;Bolsa, índices e diferentes fundos;bolsa;"S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice";5;Ações, fundos e carteira;A única aula centrada em renda variável. Acrescentar um cenário de carteira que obrigue a ponderar os valores.
+13;1;Ganhar reais e ganhar poder de compra;retorno-real;"prova2025 N1 Q17 e N3 Q12,17; elaboração matemática autoral";0;Retorno real e equivalência;Aprofundamento. Oferecer linha do tempo antes da fórmula e uma alternativa ao fluxograma.
+13;2;Comparar valores em datas diferentes;valor-tempo;"S15 matemática financeira; guia Visionário Matemática; aprofundamento autoral";1;Retorno real e equivalência;Aprofundamento. Oferecer linha do tempo antes da fórmula e uma alternativa ao fluxograma.
+14;1;Ofertas, pressão e proteção dos dados;digital;"PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro";2;Ofertas e estratégia de prova;Ler a condição e a unidade pedida. Variar o contexto sem reaproveitar questões reservadas.
+14;2;Como pensar e conferir suas respostas;prova;"S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025";0;Ofertas e estratégia de prova;Ler a condição e a unidade pedida. Variar o contexto sem reaproveitar questões reservadas.

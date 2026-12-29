@@ -1,0 +1,296 @@
+{
+  "aula": 4,
+  "titulo": "Partes e mudanças de preço",
+  "manifesto": "cursos/educacao-financeira/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A feira de ciências da escola recebeu seiscentos e quarenta reais de verba, e a comissão decidiu que três oitavos vão para o som. O resto fica com a iluminação. Três oitavos dá quantos reais, afinal? Calma, Zappy: repare que três oitavos não é um valor em reais: é uma relação, a parte do som em cada oito partes iguais da verba. Para virar reais, a fração precisa de um total.\n\n[confident, clear, unhurried voice] A mesma parte pode aparecer de três jeitos, e vale ver os três num caso pequeno. Quando Dedé divide uma pizza em quatro pedaços iguais com os amigos e fica com um, ele ficou com um quarto, que é uma fração. Em número decimal, um dividido por quatro dá zero vírgula vinte e cinco. E em porcentagem, que é quanto seria em cada cem, isso vira vinte e cinco por cento. Fração, decimal e porcentagem dizem a mesma coisa; o valor em reais é que depende do tamanho do total.\n\n[curious] Volte à feira. Antes de calcular, um palpite: a parte do som, três oitavos da verba, passa de trinta e cinco por cento do total?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a04-p01",
+        "aula": 4,
+        "duracaoEstimadaS": 85,
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
+        "cenario": "feira-ciencias",
+        "objetos": [
+          "faixa-verba",
+          "faixa-oitavos",
+          "cartao-relacao",
+          "meme-pizza-quatro",
+          "cartao-fracao",
+          "cartao-decimal",
+          "cartao-porcento",
+          "marca-trinta-e-cinco"
+        ],
+        "planos": [
+          {
+            "ancora": "A feira de ciências da escola recebeu seiscentos e quarenta reais de verba",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "é uma relação, a parte do som em cada oito partes iguais da verba",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Para virar reais, a fração precisa de um total",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Quando Dedé divide uma pizza em quatro pedaços iguais",
+            "plano": "médio"
+          },
+          {
+            "ancora": "um dividido por quatro dá zero vírgula vinte e cinco",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A feira de ciências da escola recebeu seiscentos e quarenta reais de verba",
+            "alvo": "faixa-verba",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio da feira: uma faixa longa de 640 presa entre dois postes; ao lado, a mesa de som e as luzes."
+          },
+          {
+            "ancora": "A feira de ciências da escola recebeu seiscentos e quarenta reais de verba",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Três oitavos dá quantos reais, afinal?",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa num dos postes, longe da faixa, e fala."
+          },
+          {
+            "ancora": "Três oitavos dá quantos reais, afinal?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "é uma relação, a parte do som em cada oito partes iguais da verba",
+            "alvo": "faixa-oitavos",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A faixa se divide em oito partes iguais, sem números; três delas ganham o ícone do som."
+          },
+          {
+            "ancora": "é uma relação, a parte do som em cada oito partes iguais da verba",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Para virar reais, a fração precisa de um total",
+            "alvo": "cartao-relacao",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão 3/8 ao lado de um cartão total, que pisca uma vez."
+          },
+          {
+            "ancora": "Para virar reais, a fração precisa de um total",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quando Dedé divide uma pizza em quatro pedaços iguais",
+            "alvo": "meme-pizza-quatro",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Meme vetorial de 2 a 3 s: Dedé e dois amigos com uma pizza em quatro pedaços; ele pega o seu e os outros já sumiram."
+          },
+          {
+            "ancora": "um dividido por quatro dá zero vírgula vinte e cinco",
+            "alvo": "cartao-decimal",
+            "mecanismo": "aparecer",
+            "detalhe": "Três cartões entram um de cada vez, na ordem da fala: 1/4, 0,25 e 25%, ligados por sinais de igual."
+          },
+          {
+            "ancora": "um dividido por quatro dá zero vírgula vinte e cinco",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "o valor em reais é que depende do tamanho do total",
+            "alvo": "cartao-porcento",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas pizzas de tamanhos diferentes, cada uma com um quarto destacado do mesmo jeito."
+          },
+          {
+            "ancora": "o valor em reais é que depende do tamanho do total",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "passa de trinta e cinco por cento do total?",
+            "alvo": "faixa-oitavos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A faixa de 640 com os três oitavos do som marcados, sem número, e uma marca tracejada em 35%. Pausa de 4 s."
+          },
+          {
+            "ancora": "passa de trinta e cinco por cento do total?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A faixa de 640 em oito partes, três com o ícone do som, sem valores, e a marca tracejada em 35%."
+      }
+    },
+    {
+      "voz": "[curious] O ingresso da festa de formatura custava cinquenta reais, e a comissão avisou que ia subir vinte por cento. Vinte por cento de cinquenta são dez, e o ingresso foi para sessenta. Semanas depois, para vender o resto, anunciaram vinte por cento de desconto. Subiu vinte, desceu vinte: o preço volta para cinquenta?\n\n[engaging, energetic, conversational voice] Não volta, porque o desconto é calculado sobre o preço que está valendo agora, os sessenta, e não sobre os cinquenta do começo. Vinte por cento de sessenta são doze, e o ingresso fica por quarenta e oito. A porcentagem foi a mesma, mas a base mudou, e por isso o valor em reais também mudou. Ou seja, porcentagens seguidas não se cancelam nem se somam direto. Antes de calcular, vale perguntar sempre: por cento de quê?\n\n[engaging, energetic, conversational voice] No simulador vou aumentar cem reais em dez por cento e dar o mesmo percentual de desconto. Perdi um real. Se eu dobrar a taxa, será que a perda só dobra?\n\n[thoughtful] Agora uma câmera de quatrocentos e oitenta reais ficou vinte e cinco por cento mais cara e, depois, ganhou vinte e cinco por cento de desconto sobre a etiqueta nova. As duas taxas parecem se anular. O preço final fica acima, igual ou abaixo dos quatrocentos e oitenta?\n\n[upbeat, encouraging voice] Volte ao fundo de som e confira como a verba foi dividida. Depois, siga as duas etiquetas da câmera, uma de cada vez. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a04-p02",
+        "aula": 4,
+        "duracaoEstimadaS": 113,
+        "elenco": ["helena"],
+        "cenario": "vitrine-ingresso",
+        "objetos": [
+          "etiqueta-cinquenta",
+          "etiqueta-sessenta",
+          "etiqueta-quarenta-e-oito",
+          "seta-aumento",
+          "seta-desconto",
+          "cartao-base",
+          "cartao-camera",
+          "etiquetas-vazias",
+          "computador-aq-1-4-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O ingresso da festa de formatura custava cinquenta reais",
+            "plano": "médio"
+          },
+          {
+            "ancora": "o ingresso foi para sessenta",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "por cento de quê?",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "No simulador vou aumentar cem reais em dez por cento e dar o mesmo percentual de desconto",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-4-3"
+          },
+          {
+            "ancora": "Agora uma câmera de quatrocentos e oitenta reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O ingresso da festa de formatura custava cinquenta reais",
+            "alvo": "etiqueta-cinquenta",
+            "mecanismo": "aparecer",
+            "detalhe": "No mural da comissão, a etiqueta do ingresso, 50, presa por um alfinete."
+          },
+          {
+            "ancora": "O ingresso da festa de formatura custava cinquenta reais",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o ingresso foi para sessenta",
+            "alvo": "etiqueta-sessenta",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma seta de aumento sai da etiqueta de 50 com o rótulo +20%; a etiqueta troca para 60."
+          },
+          {
+            "ancora": "o ingresso foi para sessenta",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o preço volta para cinquenta?",
+            "alvo": "seta-desconto",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta de 60 e uma seta de desconto −20% ainda sem destino. Pausa de 3 s."
+          },
+          {
+            "ancora": "o preço volta para cinquenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o desconto é calculado sobre o preço que está valendo agora",
+            "alvo": "cartao-base",
+            "mecanismo": "trajeto",
+            "detalhe": "A seta de desconto sai da etiqueta de 60, e não da de 50; o rótulo base se prende à de 60."
+          },
+          {
+            "ancora": "o desconto é calculado sobre o preço que está valendo agora",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o ingresso fica por quarenta e oito",
+            "alvo": "etiqueta-quarenta-e-oito",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "A etiqueta troca para 48, ao lado da etiqueta de 50 do começo, alinhadas."
+          },
+          {
+            "ancora": "o ingresso fica por quarenta e oito",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "por cento de quê?",
+            "alvo": "cartao-base",
+            "mecanismo": "aparecer",
+            "detalhe": "Um cartão grande com a pergunta por cento de quê, ao lado das duas setas."
+          },
+          {
+            "ancora": "por cento de quê?",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No simulador vou aumentar cem reais em dez por cento e dar o mesmo percentual de desconto",
+            "alvo": "computador-aq-1-4-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado na mesa do Arquiteto. Mostrar A perda cresce no mesmo ritmo?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Aplique aumento e depois desconto de 20%. Use Testar. Repita a mesma ordem com 30%. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora uma câmera de quatrocentos e oitenta reais",
+            "alvo": "cartao-camera",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão da câmera com a etiqueta 480, uma seta +25% e uma seta −25%; as etiquetas depois de cada seta ficam vazias."
+          },
+          {
+            "ancora": "O preço final fica acima, igual ou abaixo dos quatrocentos e oitenta?",
+            "alvo": "etiquetas-vazias",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas etiquetas vazias pulsando e uma linha tracejada na altura de 480. Pausa de 4 s."
+          },
+          {
+            "ancora": "O preço final fica acima, igual ou abaixo dos quatrocentos e oitenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Volte ao fundo de som e confira como a verba foi dividida",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Volte ao fundo de som e confira como a verba foi dividida",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

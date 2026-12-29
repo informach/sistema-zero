@@ -1,0 +1,481 @@
+{
+  "aula": 12,
+  "titulo": "Área e perímetro são perguntas diferentes",
+  "manifesto": "cursos/matematica-olimpica/12-medidas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda. [engaging, energetic, conversational voice] Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco. [curious] O palco perdeu placas. A fita da borda também vai diminuir? [confident, clear, unhurried voice] Aposto que sim: menos palco, menos fita. [curious] E você, o que aposta? [short pause] [confident, clear, unhurried voice] A área diminuiu, sim: a área é a área toda menos o pedaço que saiu. Oito vezes seis são quarenta e oito placas, menos quatro do recorte, quarenta e quatro. Agora siga a borda. A frente do palco perdeu dois lados de placa, mas a borda passou a entrar no recorte e ganhou seis: dois de cada lado e dois no fundo. A fita aumentou de vinte e oito para trinta e dois. [pleased, lively voice] A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes. A área conta as placas por dentro, e o contorno mede a borda. [upbeat, encouraging voice] Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos. [short pause] Entraram seis lados de placa onde antes havia dois.",
+      "cena": {
+        "clipe": "video-12-ideia",
+        "aula": 12,
+        "titulo": "Menos palco, mais fita",
+        "duracaoEstimadaS": 87,
+        "elenco": ["helena", "dede-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola"
+        },
+        "cenario": "palco-da-escola",
+        "objetos": [
+          "placa-do-palco",
+          "fita-de-led",
+          "prancheta",
+          "malha-de-placas",
+          "quadro-de-investigacao",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco.",
+            "plano": "superior",
+            "alvo": "recorte"
+          },
+          {
+            "ancora": "Aposto que sim: menos palco, menos fita.",
+            "plano": "conjunto",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "plano": "superior",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.",
+            "plano": "medio",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos.",
+            "plano": "superior",
+            "alvo": "borda"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Auditório da escola; Dedé de uniforme com uma prancheta diante do palco; a fita de LED enrolada no canto. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco.",
+            "alvo": "recorte",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima do chão do palco, em malha de 8 por 6 placas; um recorte de 2 por 2 no meio da frente fica cinza."
+          },
+          {
+            "ancora": "A fita da borda também vai diminuir?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Aposto que sim: menos palco, menos fita.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, com a prancheta na mão; na área Hipótese do quadro de investigação aparece “menos fita?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Aposto que sim: menos palco, menos fita.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Aposto que sim: menos palco, menos fita.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E você, o que aposta?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A área diminuiu, sim: a área é a área toda menos o pedaço que saiu.",
+            "alvo": "notacao",
+            "mecanismo": "contar",
+            "detalhe": "A malha inteira acende linha por linha; embaixo, 8 × 6 − 2 × 2 = 48 − 4 = 44, cada parte com um rótulo: área toda, pedaço, o que sobra."
+          },
+          {
+            "ancora": "Agora siga a borda.",
+            "alvo": "borda",
+            "mecanismo": "trajeto",
+            "detalhe": "A borda do palco se acende devagar; os dois lados que saem ficam tracejados e os seis lados novos do recorte acendem em outra cor; embaixo, 28 → 32."
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.",
+            "alvo": "hipotese",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; atrás dela, o quadro de investigação com “menos fita?” riscado; Dedé coça a cabeça e sorri."
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos.",
+            "alvo": "borda",
+            "mecanismo": "contorno",
+            "detalhe": "A vista de cima do palco parada, com o recorte e a borda acesa."
+          },
+          {
+            "ancora": "Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a vista de cima do palco com o recorte da escada, a área 48 − 4 = 44 e a borda com os lados novos acesos, enquanto quem assiste percorre a borda no ar"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário. [engaging, energetic, conversational voice] O Dedé cortou o L em dois retângulos: um de nove por três, com vinte e sete placas, e outro de cinco por dois, com dez. Somou e chegou a trinta e sete. A Debinha completou o retângulo: nove vezes cinco são quarenta e cinco. Depois tirou o pedaço do armário, quatro vezes dois, oito, e também chegou a trinta e sete. [curious] Os dois chegaram ao mesmo número. Quando vale mais a pena cada estratégia? [short pause] [pleased, lively voice] Completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos. Tirar é mais rápido quando falta um retângulo só, e dividir ajuda quando não há o que completar. Os dois jeitos juntos conferem a conta.\n\n[engaging, energetic, conversational voice] Trace uma diagonal no retângulo. Se eu girar um dos triângulos meia volta, ele cobre o outro. Neste quadro as barras têm comprimento fixo. Empurro o topo e depois travo a diagonal para criar dois triângulos.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a área toda, tirar o pedaço e ver o que sobra. [engaging, energetic, conversational voice] O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto. [curious] Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual? [short pause] [upbeat, encouraging voice] Compare o contorno antes e depois do recorte.",
+      "cena": {
+        "clipe": "video-12-ideia-1",
+        "aula": 12,
+        "titulo": "Dividir ou completar",
+        "duracaoEstimadaS": 111,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "piso-em-L",
+          "armario",
+          "malha-de-placas",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "retangulo-do-jogo",
+          "pedaco-do-jogo",
+          "computador-iv-2-12-3",
+          "computador-iv-2-12-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé cortou o L em dois retângulos: um de nove por três, com vinte e sete placas, e outro de cinco por dois, com dez.",
+            "plano": "comparacao",
+            "alvo": "l-do-dede"
+          },
+          {
+            "ancora": "Trace uma diagonal no retângulo",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-12-3"
+          },
+          {
+            "ancora": "Neste quadro as barras têm comprimento fixo",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-12-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; o chão visto de cima em malha de placas, em forma de L, com o armário no canto; Dedé e Debinha olham a planta. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé cortou o L em dois retângulos: um de nove por três, com vinte e sete placas, e outro de cinco por dois, com dez.",
+            "alvo": "l-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade esquerda, o L do Dedé cortado em dois retângulos coloridos, com 27 e 10, e a soma 37 embaixo."
+          },
+          {
+            "ancora": "A Debinha completou o retângulo: nove vezes cinco são quarenta e cinco.",
+            "alvo": "l-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade direita, na mesma escala, o L da Debinha completado com o canto tracejado; 45 − 8 = 37 embaixo."
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo número. Quando vale mais a pena cada estratégia?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do L do Dedé, o rótulo “Dividir em partes”; embaixo do L da Debinha, “Completar e tirar”; os dois 37 acendem juntos."
+          },
+          {
+            "ancora": "Trace uma diagonal no retângulo",
+            "alvo": "computador-iv-2-12-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Metade da placa. Demonstrar com outros dados. Trace uma diagonal no retângulo. Se eu girar um dos triângulos meia volta, ele cobre o outro. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Neste quadro as barras têm comprimento fixo",
+            "alvo": "computador-iv-2-12-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A moldura articulada. Demonstrar com outros dados. Neste quadro as barras têm comprimento fixo. Empurro o topo e depois travo a diagonal para criar dois triângulos. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo de sete linhas de oito, com o pedaço de três por três marcado no canto, sem nenhum número."
+          },
+          {
+            "ancora": "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual?",
+            "alvo": "pedaco-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada é contado; o pedaço do canto pulsa."
+          },
+          {
+            "ancora": "Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o retângulo de sete linhas de oito do jogo, com o pedaço de três por três marcado no canto e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada. [thoughtful] Ela vai colar a fita em toda a borda e pensou: o retângulo tinha cento e oitenta centímetros de borda, o canto que saiu tinha quarenta de contorno, então ficam cento e quarenta. [curious] Em que ponto o raciocínio da Debinha escorregou? [short pause] [reassuring, encouraging voice] Ela tratou o contorno como se fosse área, tirando o pedaço. Mas, quando um canto sai, dois trechos da borda saem e dois trechos novos, do mesmo tamanho, aparecem dentro do recorte. A borda só muda de lugar. [confident, clear, unhurried voice] Por isso a fita continua com cento e oitenta centímetros. Quem diminuiu foi a área: cem centímetros quadrados a menos. [pleased, lively voice] A área conta o que fica por dentro, e o contorno mede a borda. [upbeat, encouraging voice] Como você explicaria à Debinha por que tirar o canto não encurtou a fita? [short pause] Siga a borda inteira, inclusive a do recorte.",
+      "cena": {
+        "clipe": "video-12-conferir",
+        "aula": 12,
+        "titulo": "Olho no raciocínio: a borda que muda de lugar",
+        "duracaoEstimadaS": 76,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-da-debinha-inventor",
+        "objetos": [
+          "placa-de-cortica",
+          "fita-colorida",
+          "regua-de-escola",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela tratou o contorno como se fosse área, tirando o pedaço.",
+            "plano": "detalhe",
+            "alvo": "borda"
+          },
+          {
+            "ancora": "A área conta o que fica por dentro, e o contorno mede a borda.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela na escrivaninha com a placa de cortiça, o canto recortado e um rolo de fita colorida; Dedé encostado na estante. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela vai colar a fita em toda a borda e pensou: o retângulo tinha cento e oitenta centímetros de borda, o canto que saiu tinha quarenta de contorno, então ficam cento e quarenta.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre a Debinha com 180 − 40 = 140."
+          },
+          {
+            "ancora": "Ela vai colar a fita em toda a borda e pensou: o retângulo tinha cento e oitenta centímetros de borda, o canto que saiu tinha quarenta de contorno, então ficam cento e quarenta.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela vai colar a fita em toda a borda e pensou: o retângulo tinha cento e oitenta centímetros de borda, o canto que saiu tinha quarenta de contorno, então ficam cento e quarenta.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que ponto o raciocínio da Debinha escorregou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que ponto o raciocínio da Debinha escorregou?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que ponto o raciocínio da Debinha escorregou?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela tratou o contorno como se fosse área, tirando o pedaço.",
+            "alvo": "borda",
+            "mecanismo": "mover",
+            "detalhe": "A placa vista de frente; os dois trechos de 10 cm que saem ficam tracejados e os dois trechos de 10 cm do recorte acendem em outra cor, deslizando para o lugar deles."
+          },
+          {
+            "ancora": "Por isso a fita continua com cento e oitenta centímetros.",
+            "alvo": "placa",
+            "mecanismo": "contorno",
+            "detalhe": "A borda inteira acende com 180 cm; o quadrado do canto, cinza, ganha o rótulo 100 cm²."
+          },
+          {
+            "ancora": "A área conta o que fica por dentro, e o contorno mede a borda.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão da Debinha some; ela corta a fita no comprimento certo; Dedé faz sinal de positivo."
+          },
+          {
+            "ancora": "A área conta o que fica por dentro, e o contorno mede a borda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A área conta o que fica por dentro, e o contorno mede a borda.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A área conta o que fica por dentro, e o contorno mede a borda.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que tirar o canto não encurtou a fita?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que tirar o canto não encurtou a fita?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que tirar o canto não encurtou a fita?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a placa de cortiça com o canto recortado e os dois trechos de borda que saíram ao lado dos dois que entraram, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

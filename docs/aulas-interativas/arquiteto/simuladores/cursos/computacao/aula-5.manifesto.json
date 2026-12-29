@@ -1,0 +1,276 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-5",
+  "title": "A catraca por eventos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Estados e eventos\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A seta que faltava\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA mesma tentativa de passar pode ter dois resultados. Vou olhar o estado da catraca antes do evento e o estado logo depois."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Numa máquina de estados, cada situação é um estado e só os eventos com seta mudam o estado; um evento sem seta naquele estado não muda nada, como o pulo do jogador diante do guarda do jogo da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe a catraca para que cada ingresso válido deixe passar uma pessoa só.",
+                "hints": [
+                  "Execute e conte as passagens. Quantas pessoas entraram com um ingresso só?",
+                  "Depois da primeira passagem, em que estado a catraca ficou? É o estado certo para quem chega sem ingresso?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "porta",
+                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta.",
+                  "titulo": "Estados e eventos",
+                  "quadro": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
+                  "grupos": [
+                    {
+                      "nome": "Fechada + ingresso",
+                      "opcoes": ["Manter fechada", "Abrir"]
+                    },
+                    {
+                      "nome": "Aberta + passagem",
+                      "opcoes": ["Fechar", "Manter aberta"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Quantas pessoas passam?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "porta",
+                  "planos": [[1, 0]],
+                  "ajuste": "O ingresso válido deveria mudar o primeiro estado.",
+                  "tente": "O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?",
+                  "explanation": "Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma falha de máquina de estados costuma ser uma transição que falta: reproduza a sequência, veja em que estado o sistema fica e mude só a seta do evento esquecido, como o tempo sem uso no celular do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija a falha sem bloquear o ingresso válido.",
+                "hints": [
+                  "Execute a versão como está, sem mudar nada. Em que evento a catraca deveria ter mudado de estado?",
+                  "Das duas regras, qual foi usada no fim do prazo?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "evento",
+                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe.",
+                  "titulo": "A seta que faltava",
+                  "quadro": "Relato da feira • alguém validou o ingresso e desistiu; depois do prazo, outra pessoa passou sem ingresso.",
+                  "grupos": [
+                    {
+                      "nome": "Fechada + ingresso",
+                      "opcoes": ["Manter fechada", "Abrir"]
+                    },
+                    {
+                      "nome": "Aberta + fim do prazo",
+                      "opcoes": ["Fechar", "Manter aberta"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Na versão inicial, alguém passa após o prazo?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "evento",
+                  "planos": [[1, 0]],
+                  "ajuste": "A regra de entrada estava correta. Preserve a abertura com ingresso.",
+                  "tente": "A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?",
+                  "explanation": "O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um acesso por validação",
+              "rever": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em A, só validar libera B. Em B, validar mantém, passar leva a C e expirar fecha. De C tudo fecha. Registre a expiração e depois uma passagem válida.",
+                "hints": [
+                  "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-5-3",
+                  "band": "arquiteto",
+                  "title": "Um acesso por validação",
+                  "goal": "Em A, só validar libera B. Em B, validar mantém, passar leva a C e expirar fecha. De C tudo fecha. Registre a expiração e depois uma passagem válida.",
+                  "help": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que guardar o estado?",
+                      "choices": [
+                        "Passar sempre libera a catraca",
+                        "O efeito depende do que ocorreu antes"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Em A, só validar libera B. Em B, validar mantém, passar leva a C e expirar fecha. De C tudo fecha. Registre a expiração e depois uma passagem válida.",
+                      "tip": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Em A, só validar libera B. Em B, validar mantém, passar leva a C e expirar fecha. De C tudo fecha. Registre a expiração e depois uma passagem válida.",
+                      "tip": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "treinoLivre": "estado = 1",
+                  "lab": "catraca"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-5-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O efeito depende do que ocorreu antes"],
+                      "hint": "Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[1,0,0,1,2,0,0,0,0,0,0,0],[0,2]]"],
+                    ["investigar", "[[1,0,0,1,2,0,0,0,0,0,0,0],[0,1]]"],
+                    ["revisarLab", "V1 → V2 · O efeito depende do que ocorreu antes"],
+                    ["campo:fim", "O efeito depende do que ocorreu antes"]
+                  ],
+                  "explanation": "O efeito depende do que ocorreu antes. Cada linha é o estado antes da ação. Teste Validar e Expirar. Limpe o caminho e teste Validar e Passar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Estados e eventos",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A seta que faltava",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
