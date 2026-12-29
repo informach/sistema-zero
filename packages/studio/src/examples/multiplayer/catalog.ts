@@ -407,7 +407,8 @@ export function requiredBlocksFor(
     ...(has.request ? ['request_action'] : []),
     // Cada jogador ganha um objeto do motor ligado à partida, e o próprio recebe as setas: só o
     // objeto que o programa liga e pede recebe os controles (no editor, no Pro e no pacote local).
-    'for_each_player',
+    // O Mundo 3D tem uma pessoa a pé só: liga a de quem joga, sem o "para cada jogador".
+    ...(engineId === 'world-3d' ? [] : ['for_each_player']),
     'bind_player',
     'my_player',
     'use_player_controls',

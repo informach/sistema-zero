@@ -367,6 +367,8 @@ export function javascriptProgram(
         'SZGameKit.placeCharacter(chao, 0, SZGameKit.height() - 16);',
         jsCharacterSlots(),
         jsCharacters('SZGameKit.createCharacter({ w: 16, h: 16, color: CORES[jogador - 1] })'),
+        // O jogo começa direto em "jogando": no menu o motor não anda nem roda "a cada quadro".
+        "SZGameKit.setState('jogando');",
         intro,
         events,
         ...(keys ? ['SZGameKit.onUpdate(function (dt) {', keys, '});'] : []),
@@ -456,8 +458,12 @@ export function javascriptProgram(
         // A partida acontece no meio do mundo: a cratera rebaixa o chão e nada nasce ali.
         'SZWorld3D.crater(0, 0, 200, 12);',
         'SZWorld3D.clearArea(0, 0, 58);',
-        jsCharacterSlots(),
-        jsCharacters("SZWorld3D.person(CORES[jogador - 1], 'bone')"),
+        // O Mundo 3D tem UMA pessoa a pé (`person` é sempre a mesma): ela é o personagem de quem
+        // joga nesta tela, e os outros jogadores aparecem pelas réplicas da partida.
+        `const CORES = [${SLOT_COLORS.map((color) => quoteJs(color)).join(', ')}];`,
+        "const eu = SZWorld3D.person(CORES[mp.myPlayer() - 1], 'bone');",
+        'mp.bindPlayer(eu, mp.myPlayer());',
+        'mp.usePlayerControls(eu);',
         `SZWorld3D.hudText('bottom-center', ${quoteJs(scene.help)});`,
         intro,
         events,

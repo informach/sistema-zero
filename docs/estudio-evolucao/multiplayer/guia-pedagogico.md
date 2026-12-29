@@ -24,9 +24,10 @@ Este guia é para a equipe que prepara aulas e jogos com o Multiplayer do Estúd
   partida começa (`sz.bind_player` e `sz.use_player_controls`), com a tartaruga no Turtle, o
   `Actor` no Pygame Zero, o `Sprite` no pygame-ce, o `Vector2` no Raylib 2D e o `Vector3` no
   Raylib 3D. No JavaScript, o bloco "Para cada jogador" faz o mesmo (`mp.bindPlayer` e
-  `mp.usePlayerControls`): o sprite no Jogo 2D, o personagem no Jogo 2D Avançado, a caixa no Jogo
-  3D, um molde por cor que nasce quando o jogo entra em "jogando" no Jogo 3D Avançado (o menu passa
-  direto para o jogo) e a pessoa a pé no Mundo 3D. Sem isso as setas não andam: a tela só manda as
+  `mp.usePlayerControls`): o sprite no Jogo 2D, o personagem no Jogo 2D Avançado (o jogo começa
+  direto em "jogando"), a caixa no Jogo 3D e um molde por cor que nasce quando o jogo entra em
+  "jogando" no Jogo 3D Avançado (o menu passa direto para o jogo). O Mundo 3D tem uma pessoa a pé
+  só: ela vira o personagem de quem joga naquela tela, e os outros aparecem pela partida. Sem isso as setas não andam: a tela só manda as
   setas para o objeto que o programa ligou e pediu (o e2e e a execução nativa da MP-51 acharam isso
   nos 33 exemplos).
 - **O Espaço já é um botão do controle no Jogo 2D e no Python:** com os controles do personagem, o

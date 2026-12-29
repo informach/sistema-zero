@@ -315,8 +315,10 @@ Recibo: `docs/qa/multiplayer/MP-51-E2E-E-NATIVO-20261229.md`. O que não pode re
   jogador quando a partida começa (`pyCharacter` em `programs.ts`); os JavaScript, no "Para cada
   jogador" do começo do programa (`jsCharacters`; no Jogo 3D Avançado, quando o jogo entra em
   "jogando", com um molde por cor, e o menu passa direto para o jogo, porque `spawn` só vale
-  jogando). O `requiredBlocks` exige os quatro blocos nas duas linguagens (`for_each_player`,
-  `bind_player`, `my_player`, `use_player_controls`).
+  jogando; o Jogo 2D Avançado começa em "jogando", senão o motor não anda). O Mundo 3D tem uma
+  pessoa a pé só (`person` é sempre a mesma): o exemplo liga só a de quem joga, e ligar a mesma
+  pessoa a outro jogador falha com "já tem um vínculo". O `requiredBlocks` exige `bind_player`,
+  `my_player` e `use_player_controls` nas duas linguagens, e `for_each_player` fora do Mundo 3D.
 - **O Espaço é botão do controle no Jogo 2D e no Python** (`GAME_2D_BUTTON_KEYS`,
   `LAB_PYTHON_ACTION_KEYS`): com os controles ligados, ele manda a primeira ação sem valores das
   regras. Os exemplos desses motores não pedem marcar nem pegar a bandeira no programa
