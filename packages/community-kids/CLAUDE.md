@@ -5120,11 +5120,12 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
 
 ## As galerias das ferramentas (25/12/2026)
 
-- Estúdio, Pinta, Molda e Pensa usam a mesma `Galeria` de `@sistemazero/ui/kids/galeria`, nas sete faixas. O
+- Estúdio, Pinta, Molda, Pensa e Sonora usam a mesma `Galeria` de `@sistemazero/ui/kids/galeria`, nas sete faixas. O
   que muda por ferramenta e por faixa está em `ui/src/kids/galeria/assunto.ts`; o CSS, em `pecas.css`.
 - `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
   aparelho; a voz do Zappy, só em frases fixas.
-- Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390.
+- Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390. A do Sonora está em
+  `tests/sonora-browser.mjs`, e o editor dele, em "O Sonora" do CLAUDE.md do member-shell.
 
 ## Arquivos públicos dos mapas de Computação (29/12/2026)
 

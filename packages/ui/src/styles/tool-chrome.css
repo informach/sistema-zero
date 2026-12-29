@@ -1239,7 +1239,7 @@
     gap: 0.5rem;
   }
 
-  /* "Ferramentas do Família": o seletor das quatro. */
+  /* "Ferramentas do Família": o seletor. */
   .sz-ed-menu {
     position: absolute;
     left: 0;
@@ -1479,85 +1479,6 @@
     .sz-ed-go {
       flex: 1 1 100%;
     }
-  }
-}
-
-/*
- * As ferramentas dentro da moldura do Família. A faixa marinha já traz a volta e o nome da
- * ferramenta: a plaquinha das galerias vira só o título, e a do Meu Computador sai da vista. O botão
- * principal do Família é azul; o amarelo de seguir é do Kids.
- */
-@layer components {
-  [data-sz-ferramenta] {
-    .kz-botao--seguir {
-      --kz-cor: var(--sz-action);
-      --kz-degrau: var(--sz-action-step);
-      --kz-tinta: #fff;
-    }
-    .kz-galeria__alto .kz-placa {
-      min-height: 0;
-      padding: 0;
-      background: none;
-      box-shadow: none;
-      color: var(--sz-ink);
-    }
-    .kz-galeria__alto :is(.kz-placa > .kz-ladrilho, .kz-placa__lugar) {
-      display: none;
-    }
-    .kz-galeria__alto .kz-placa__texto .kz-nome {
-      font-size: var(--fx-titulo);
-    }
-    /* O computador fica com a página toda. O recado passa por cima dela, sem empurrar a mesa. */
-    .kz-pagina-do-pc {
-      position: relative;
-    }
-    .kz-alto-do-pc {
-      position: absolute;
-      inset: 1.25rem 1.25rem auto;
-      z-index: 6;
-      justify-content: center;
-      pointer-events: none;
-      .kz-placa {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-      .kz-ouvir {
-        pointer-events: auto;
-      }
-    }
-    .kz-alto-do-pc__recado {
-      flex: none;
-      max-width: 100%;
-      > span {
-        display: block;
-        padding: 0.6em 1.1em;
-        border-radius: var(--fx-raio);
-        background: var(--sz-card);
-        box-shadow:
-          0 0 0 var(--fx-contorno) var(--sz-line),
-          0 var(--fx-relevo) 0 var(--sz-card-step);
-      }
-      &:not([data-fica]) > span {
-        animation: sz-recado-sai 6s forwards;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .kz-alto-do-pc__recado:not([data-fica]) > span {
-        animation: none;
-      }
-    }
-  }
-}
-@keyframes sz-recado-sai {
-  90% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 

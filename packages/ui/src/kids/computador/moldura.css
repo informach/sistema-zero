@@ -1841,7 +1841,7 @@
         padding-inline: 0.7em;
       }
       .kz-placa .kz-nome {
-        font-size: 1rem;
+        font-size: min(var(--fx-letra), 1rem);
       }
       /* A frase fica com o Ouvir. O recado, quando vem, ganha a linha de baixo inteira. */
       .kz-placa__lugar {

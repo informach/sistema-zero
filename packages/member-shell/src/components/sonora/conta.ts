@@ -9,6 +9,7 @@ import {
   CLOUD_MESSAGES,
   type CloudCreationSummary,
   type CreationsCloud,
+  messageForError,
 } from '../../lib/creations-cloud'
 import { createStudioGameMarks, SONORA_SONG_MARKS_API } from '../../lib/studio-game-marks'
 import { capaEmDados } from './capa'
@@ -70,6 +71,8 @@ export class ContaSonora {
   private fechada = false
   private lendo: Promise<boolean> | undefined
   private falha = false
+  /** A conta recusou já na leitura: ela não guarda músicas. */
+  private recusada = false
   private readonly enviando = new Set<string>()
   private readonly cancelar: () => void
   constructor(
@@ -140,7 +143,8 @@ export class ContaSonora {
     if (this.fechada) return
     try {
       const s = this.cloud.getState()
-      if (s.deviceOnly || s.lastError === CLOUD_MESSAGES.forbidden) return this.estado('soAqui')
+      if (this.recusada || s.deviceOnly || s.lastError === CLOUD_MESSAGES.forbidden)
+        return this.estado('soAqui')
       if (this.falha || s.migrating || ['offline', 'unsupported', 'error'].includes(s.status))
         return this.estado('aqui')
       if (s.pending || this.lendo) return this.estado('guardando')
@@ -334,11 +338,13 @@ export class ContaSonora {
   atualizar() {
     if (this.lendo) return this.lendo
     this.falha = false
+    this.recusada = false
     this.estado('guardando')
     this.lendo = this.conciliar()
       .then(() => !this.falha && !this.fechada)
-      .catch(() => {
+      .catch((erro) => {
         this.falha = true
+        this.recusada = messageForError(erro) === CLOUD_MESSAGES.forbidden
         return false
       })
       .finally(() => {

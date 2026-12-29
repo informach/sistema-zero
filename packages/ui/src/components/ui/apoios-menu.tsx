@@ -11,7 +11,7 @@ import { type FaixaDosControles, faixaPequena, LinhaInterruptor } from './band-c
 
 /**
  * O menu "Apoios" (proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas", 12/12/2026):
- * o mesmo em todas as páginas e dentro das quatro ferramentas, no canto de cima. Quatro opções, cada
+ * o mesmo em todas as páginas e dentro das ferramentas, no canto de cima. Quatro opções, cada
  * uma com o `Interruptor` da faixa e uma frase do que faz de verdade. A mudança vale NA HORA: não
  * existe mais "Guardar apoios". Quem chama grava (`onMudar`) e devolve se deu certo; enquanto isso
  * o interruptor já mostra a escolha, e volta atrás se a gravação falhar.
@@ -207,7 +207,7 @@ export function ApoiosMenu({
         <p className="sz-apoios__nota">
           {pequena
             ? 'Vale aqui e nas ferramentas. Para os adultos: estas escolhas ficam guardadas neste perfil.'
-            : 'As mudanças valem na hora, na plataforma e nas quatro ferramentas.'}
+            : 'As mudanças valem na hora, na plataforma e nas ferramentas.'}
         </p>
         <p role="status" aria-live="polite" className="sz-apoios__aviso">
           {somenteLeitura ? 'Esta sessão só permite consultar.' : aviso || erro || ''}

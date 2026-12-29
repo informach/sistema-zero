@@ -25,8 +25,8 @@ function servidor() {
     thumb: string | null
     deletedAt?: string
   }
-  /** `recusa`: a conta lê, e não tem licença para guardar. */
-  const casa = { recusa: false }
+  /** `recusa`: a conta lê, e não tem licença para guardar; ou nem a leitura ela aceita. */
+  const casa: { recusa: false | 'guardar' | 'tudo' } = { recusa: false }
   const itens = new Map<string, Item>(),
     objetos = new Map<string, Uint8Array<ArrayBuffer>>(),
     reservas = new Map<string, Item>()
@@ -42,6 +42,7 @@ function servidor() {
     const meio = url.pathname.startsWith('/api/criacoes/livres/sonora')
     const itemId = meio ? id : ferramenta
     const op = meio ? acao : id
+    if (casa.recusa === 'tudo') return resposta({ error: { code: 'FORBIDDEN' } }, 403)
     if (!itemId) return resposta({ items: [...itens.values()], nextCursor: null })
     const item = itens.get(itemId)
     if (init?.method === 'DELETE') {
@@ -187,9 +188,14 @@ async function emCasa(
 }
 
 test('a conta sem licença para guardar diz que a música fica aqui, e ela não se perde', async () => {
-  for (const fonte of ['canonical', 'legacy'] as const)
+  for (const [fonte, recusa] of [
+    ['canonical', 'guardar'],
+    ['legacy', 'guardar'],
+    ['canonical', 'tudo'],
+    ['legacy', 'tudo'],
+  ] as const)
     await emCasa('realizador', 'adult', fonte, async (casa) => {
-      casa.servidor.casa.recusa = true
+      casa.servidor.casa.recusa = recusa
       casa.ligar()
       const sync = casa.abrir(casa.a)
       await sync.atualizar()

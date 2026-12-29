@@ -68,6 +68,11 @@ await runFamiliaComponentBrowser(
         await page.screenshot({ path: join(artifacts, `${ferramenta}-${largura}.png`) })
       }
     }
+    // No Meu Computador a faixa marinha já fala: nada fica solto em cima da mesa.
+    await page.goto(`${origin}/?ferramenta=meu-computador`)
+    await page.getByRole('button', { name: 'Arquivos', exact: true }).first().waitFor()
+    await page.waitForTimeout(500)
+    assert.equal(await page.locator('.kz-alto-do-pc .sz-zappy-ouvir').count(), 0)
     // O seletor tem as seis, cada uma com a sua cor.
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`${origin}/?ferramenta=sonora`)

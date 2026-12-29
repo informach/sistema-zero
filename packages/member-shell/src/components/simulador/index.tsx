@@ -274,10 +274,13 @@ function Mesa({
           frase={convida}
           recado={novidade}
           fica={!!livre.aviso}
+          // Sem a volta, o alto é o da moldura de fora (Família), e não há frase para ouvir.
           ouvir={
-            <ZappyOuvirButton
-              textos={[c.title, convida, novidade].filter((texto): texto is string => !!texto)}
-            />
+            livre.voltar ? (
+              <ZappyOuvirButton
+                textos={[c.title, convida, novidade].filter((texto): texto is string => !!texto)}
+              />
+            ) : undefined
           }
           voltar={livre.voltar}
           apoios={livre.apoios}

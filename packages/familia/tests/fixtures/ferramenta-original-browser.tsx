@@ -30,9 +30,15 @@ if (ferramenta === 'sonora') {
   const lista = ['Festa na lua', 'Banda da praia', 'Ninar do gato', 'Voo do besouro'].map(
     (nome, i) => ({ ...criar('realizador', nome, true), id: `musica-${i}`, som: (3 + i) % 4 }),
   )
+  const nuvem = Object.fromEntries(
+    lista.map(({ id }, i) => [
+      id,
+      { revisao: 0, pendente: true, em: Date.now() - (i + 1) * 86_400_000 },
+    ]),
+  )
   localStorage.setItem(
     chaveSonora(`adult:${CONTA}`, 'realizador'),
-    JSON.stringify({ lista, versoes: {}, nuvem: {} }),
+    JSON.stringify({ lista, versoes: {}, nuvem }),
   )
 }
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
