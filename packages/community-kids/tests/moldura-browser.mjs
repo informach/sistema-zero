@@ -66,6 +66,20 @@ await runKidsComponentBrowser(
             Math.abs(altura - (compacta ? 1.15 : 1.35)) < 0.001,
             `Entrelinha do menu em ${faixa} ${largura}`,
           )
+          const nomes = visivel(
+            page.locator('.kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome'),
+          )
+          const fora = await nomes.evaluateAll(
+            (itens) =>
+              itens.filter((item) => {
+                const estilo = getComputedStyle(item)
+                return (
+                  Math.abs(parseFloat(estilo.lineHeight) / parseFloat(estilo.fontSize) - 1.35) >=
+                  0.001
+                )
+              }).length,
+          )
+          assert.equal(fora, 0, `Altura dos nomes da barra em ${faixa} ${largura}`)
         }
         if (recolhido) {
           await page.getByRole('button', { name: 'Mostrar menu' }).waitFor()
