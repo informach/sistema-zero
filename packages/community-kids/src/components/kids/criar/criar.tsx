@@ -1,13 +1,6 @@
 'use client'
 
-import {
-  Balao,
-  Botao,
-  Linha,
-  Lista,
-  Recado,
-  TituloDaParte,
-} from '@sistemazero/member-shell/components/kids'
+import { Balao, Botao, Linha, Lista, Recado } from '@sistemazero/member-shell/components/kids'
 import { Blocks, Flag, FolderOpen, Plus } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -15,7 +8,6 @@ import type { AcervoItem } from '@/lib/home-data-read'
 import type { nextBandToolsNotice } from '@/lib/next-band-tools'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { useFaixa, useJovem } from '../moldura/faixa'
-import { MedalhaDaFaixa, temMedalha } from '../moldura/medalha-da-faixa'
 import { Continuar } from './continuar'
 import { Escolhas, O_QUE_FAZER } from './escolhas'
 import { abreAqui, type Escolha, FERRAMENTA, motivo } from './ferramentas'
@@ -28,8 +20,9 @@ const PONTE =
 const QUANTAS = ['', 'delas', 'das duas', 'das três', 'das quatro'] as const
 
 /**
- * O que o Ouvir do alto lê: a página inteira até o Explorador e, depois, o título e a frase. Nunca o
- * nome de uma criação, que foi escrito pela criança.
+ * O Ouvir lê a página inteira até o Explorador. Depois, lê o título e a frase, e o Criar
+ * acrescenta o aviso da próxima faixa quando ele aparece na lista das crianças. O nome de uma
+ * criação é escrito pela criança e fica fora da leitura.
  */
 export function falaDoCriar(
   frase: string,
@@ -89,8 +82,11 @@ export function Criar({
   const jovem = useJovem()
   const crianca = faixa === 'faisca' || faixa === 'explorador'
   const ultima = criacoes?.find(abreAqui)
-  const mostrarMedalha = faixa === 'construtor' || faixa === 'inventor'
-  const avisoNaLista = !crianca && !mostrarMedalha ? proximaFaixa : null
+  const avisoNaLista = crianca ? null : proximaFaixa
+  const avisoCurto =
+    avisoNaLista && (faixa === 'construtor' || faixa === 'inventor')
+      ? `${avisoNaLista.titulo}: ${avisoNaLista.frase.replace(/^[AO] /, (artigo) => artigo.toLowerCase())}`
+      : null
   const primeiraVez = criacoes !== null && completo && !criacoes.length
   const primeiraAberta = escolhas.find(({ estado }) => estado === 'abre')
   return (
@@ -98,7 +94,10 @@ export function Criar({
       <AltoDaPagina
         titulo="Criar"
         frase={frase}
-        fala={falaDoCriar(frase, escolhas, faixa, primeiraVez)}
+        fala={[
+          ...falaDoCriar(frase, escolhas, faixa, primeiraVez),
+          ...(avisoCurto ? [avisoCurto] : []),
+        ]}
         numeros={numeros}
       >
         {crianca || !primeiraAberta ? null : (
@@ -129,17 +128,6 @@ export function Criar({
         comZappy={comZappy}
         semTitulo={faixa === 'explorador' && primeiraVez}
       />
-      {mostrarMedalha && proximaFaixa ? (
-        <section className="kz-proxima-faixa">
-          {temMedalha(proximaFaixa.faixa) ? <MedalhaDaFaixa faixa={proximaFaixa.faixa} /> : null}
-          <div className="min-w-0 flex-1">
-            <TituloDaParte ouvir={[`${proximaFaixa.titulo}.`, proximaFaixa.frase]}>
-              {proximaFaixa.titulo}
-            </TituloDaParte>
-            <p>{proximaFaixa.frase}</p>
-          </div>
-        </section>
-      ) : null}
       {comPonte ? (
         <div className="flex flex-wrap items-center gap-(--fx-vao)">
           <Balao pose="happy" largo ouvir={[PONTE]} className="flex-[1_1_22rem]">
@@ -170,7 +158,12 @@ export function Criar({
             />
           )}
           {avisoNaLista ? (
-            <Linha icone={Flag} cor="verde" nome={avisoNaLista.titulo} frase={avisoNaLista.frase} />
+            <Linha
+              icone={Flag}
+              cor="verde"
+              nome={avisoCurto ?? avisoNaLista.titulo}
+              frase={avisoCurto ? undefined : avisoNaLista.frase}
+            />
           ) : null}
         </Lista>
       ) : null}
