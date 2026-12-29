@@ -2,6 +2,7 @@
 
 import type { CommerceAccessSource } from '../commerce'
 import type { CampaignSchedule } from './campaign-schedule'
+import { inviterFirstNameOf } from './inviter-name'
 
 export { type CampaignSchedule, campaignScheduleWindows } from './campaign-schedule'
 export { campaignCouponPromotion } from './coupon-promotion'
@@ -53,10 +54,9 @@ export interface GiftSource {
 }
 /** Nome para o convite público: pessoas usam só o primeiro nome; campanhas mantêm o título. */
 export function publicGiftSourceName(source: Pick<GiftSource, 'kind' | 'name'>): string {
-  const name = source.name.trim()
   return source.kind === 'campaign' || source.kind === 'benefit'
-    ? name
-    : (name.split(/\s+/u)[0] ?? '')
+    ? source.name.trim()
+    : (inviterFirstNameOf(source.name) ?? 'Alguém')
 }
 
 /** Benefício de um curso: disponibilidade sem calendário, prazo do acesso vindo da oferta. */

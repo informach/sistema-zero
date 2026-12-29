@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { publicGiftSourceName } from './index'
 import { INVITER_FIRST_NAME_MAX, inviterFirstNameOf, isInviterFirstName } from './inviter-name'
 
 describe('MP-47: o primeiro nome de quem convidou', () => {
@@ -19,6 +20,28 @@ describe('MP-47: o primeiro nome de quem convidou', () => {
     expect(inviterFirstNameOf('Pe\u200bdro')).toBeNull()
     expect(inviterFirstNameOf('Pedro\u0085')).toBeNull()
     expect(inviterFirstNameOf('\ud800Pedro')).toBeNull()
+  })
+
+  test('contato, link e identificador não são nome, nem cortados no limite', () => {
+    for (const raw of [
+      'ana@example.invalid',
+      `${'a'.repeat(45)}@example.invalid`,
+      'Ａｎａ＠ｅｘａｍｐｌｅ',
+      '+5511999999999',
+      'contato.example',
+      'https://example.invalid',
+      '00000000-0000-4000-8000-0000000000aa',
+      '@perfil',
+      'Ana\tSilva',
+    ]) {
+      expect(inviterFirstNameOf(raw)).toBeNull()
+      expect(isInviterFirstName(raw)).toBe(false)
+      expect(publicGiftSourceName({ kind: 'account', name: raw })).toBe('Alguém')
+    }
+    expect(publicGiftSourceName({ kind: 'campaign', name: 'Turma 2027' })).toBe('Turma 2027')
+    for (const name of ['Ana-Clara', 'D’Ávila', "O'Neil", 'João', '李', 'कीर्ति']) {
+      expect(inviterFirstNameOf(`${name} Silva`)).toBe(name)
+    }
   })
 
   test('o nome longo é cortado sem partir um caractere', () => {

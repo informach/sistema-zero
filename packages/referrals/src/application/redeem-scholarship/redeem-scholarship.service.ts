@@ -650,7 +650,8 @@ export class RedeemScholarshipService {
     source: GiftSource,
   ): Promise<GrantInviter | undefined> {
     if (source.kind !== 'ambassador' && source.kind !== 'account') return undefined
-    const firstName = inviterFirstNameOf(publicGiftSourceName(source))
+    // Um rótulo genérico da página pública nunca vira nome na concessão.
+    const firstName = inviterFirstNameOf(source.name)
     if (!firstName) return undefined
     const code = await this.repo.findCodeById(redemption.codeId)
     let accountId: string | null = null

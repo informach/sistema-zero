@@ -6,7 +6,7 @@
 No presente de um código de PESSOA (embaixador ou conta), os quatro pedidos de concessão ao Members
 (`grantManualOffer`, `grantManualCourse`, `grantMuralTrial`, `grantMuralVisitor`) levam
 `inviter: { firstName, accountId? }`: o primeiro nome do snapshot da origem
-(`publicGiftSourceName` + `inviterFirstNameOf` do Core) e a conta da pessoa quando há uma
+(`inviterFirstNameOf` no nome original, sem gravar o rótulo público “Alguém”) e a conta da pessoa quando há uma
 (`codes.account_user_id` ou `ambassadors.account_user_id`). Nunca sobrenome, e-mail ou id de
 embaixador. Campanha, benefício de curso e nome que não vale (vazio, controle) não levam o campo. O
 Members guarda o nome para o cartão das salas da criança ("pelo convite de Pedro") e apaga quando

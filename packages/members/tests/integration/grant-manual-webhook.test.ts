@@ -297,6 +297,10 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     const { app, courses, inviteGiftInviters } = buildApp()
     seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')
     const cases: [string, Record<string, unknown>][] = [
+      [
+        'contato',
+        { sourceId: 'scholarship:r-contato', inviter: { firstName: 'ana@example.invalid' } },
+      ],
       ['vazio', { sourceId: 'scholarship:r-vazio', inviter: { firstName: '   ' } }],
       ['controle', { sourceId: 'scholarship:r-ctl', inviter: { firstName: 'Pe\u0007dro' } }],
       ['bidi', { sourceId: 'scholarship:r-bidi', inviter: { firstName: '\u202ePedro' } }],

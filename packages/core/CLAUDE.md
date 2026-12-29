@@ -4,7 +4,9 @@
 reexportado com `isInviterFirstName` por `multiplayer/hosting-rights`) é a régua única do primeiro
 nome de quem convidou: a primeira palavra em NFC, nada com caractere de controle, formatação (marcas
 de direção, ZWJ), uso privado ou metade de par, e no máximo `INVITER_FIRST_NAME_MAX` (40) pontos de
-código cortados por grafema (`Intl.Segmenter`). O Referrals aplica ao mandar, o Members ao guardar e
+código cortados por grafema (`Intl.Segmenter`). Aceita letras e acentos de outros alfabetos, hífen
+e apóstrofo. Contatos, links e números não viram nomes, mesmo se o @ vier depois do limite.
+Sem nome válido, a página pública usa “Alguém” e a sala mantém “por um convite”. O Referrals aplica ao mandar, o Members ao guardar e
 ao ler, o Família ao mostrar. `HostingRightsSchema` aceita `inviterFirstName` opcional (só na forma
 da régua e só com a fonte `invite`); `StaffHostingRightsSchema` é o mesmo sem o nome e é o `current`
 do `AdminRoomRightsSchema`; `staffHostingRightsOf` tira o nome. A política da remoção adulta do

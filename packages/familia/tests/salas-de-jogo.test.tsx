@@ -349,7 +349,14 @@ describe('MP-47 (28/12): o prazo de abrir salas e a origem do direito', () => {
       'Pode abrir salas até 31/03/2027, por um convite.',
     ])
     // Nome fora da régua que chegasse por outro caminho não aparece: vira "por um convite".
-    for (const nome of ['', '   ', 'Pe\u0000dro', '\u202ePedro'])
+    for (const nome of [
+      '',
+      '   ',
+      'Pe\u0000dro',
+      '\u202ePedro',
+      'ana@example.invalid',
+      '+5511999999999',
+    ])
       expect(regras.frasesDoDireito({ ...convite, inviterFirstName: nome }, 'Ana').join(' ')).toBe(
         'Pode abrir salas até 31/03/2027, por um convite.',
       )

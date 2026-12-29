@@ -306,6 +306,19 @@ describe('RedeemScholarshipService', () => {
     expect(grant.inviter).toEqual({ firstName: 'Pedro', accountId: ACCOUNT })
   })
 
+  test('MP-47: contato no nome não identifica quem convidou nem impede o presente', async () => {
+    const created = await repo.createAmbassadorWithCode({
+      name: 'contato@example.invalid',
+      email: 'origem@example.invalid',
+      pageToken: 'd'.repeat(43),
+      code: 'contato-a1b2',
+    })
+    if (created.kind !== 'created') throw new Error('seed falhou')
+    expect((await service.execute({ ...input, code: 'contato-a1b2' })).kind).toBe('completed')
+    const grant = gateway.callsOf('grantManualOffer')[0]!.input as GrantManualOfferInput
+    expect('inviter' in grant).toBe(false)
+  })
+
   test('MP-47 (29/12): nome que não vale (caractere de controle) não vai', async () => {
     const created = await repo.createAmbassadorWithCode({
       name: 'Pe\u0007dro',

@@ -15,6 +15,11 @@ export const INVITER_FIRST_NAME_MAX = 40
 /** Controle, formatação (inclui as marcas de direção e o ZWJ), uso privado e metade de par. */
 const FORBIDDEN = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/u
 
+// A primeira palavra também pode ser um contato, inclusive quando o @ está depois
+// do limite de exibição. Não cortar um endereço para fazê-lo parecer um nome.
+const CONTACT = /[\p{N}@＠./:\\]/u
+const PERSONAL_NAME = /^\p{L}[\p{L}\p{M}]*(?:['’‐‑-]\p{L}[\p{L}\p{M}]*)*$/u
+
 let segmenter: Intl.Segmenter | null = null
 function graphemes(text: string): Iterable<string> {
   segmenter ??= new Intl.Segmenter('pt-BR', { granularity: 'grapheme' })
@@ -27,7 +32,8 @@ export function inviterFirstNameOf(raw: unknown): string | null {
   if (raw.length > 4 * 1024) return null
   if (FORBIDDEN.test(raw)) return null
   const first = raw.normalize('NFC').trim().split(/\s+/u)[0] ?? ''
-  if (!first) return null
+  if (!first || CONTACT.test(first)) return null
+  if (first.length <= INVITER_FIRST_NAME_MAX) return PERSONAL_NAME.test(first) ? first : null
   let name = ''
   let points = 0
   for (const grapheme of graphemes(first)) {
@@ -36,7 +42,7 @@ export function inviterFirstNameOf(raw: unknown): string | null {
     name += grapheme
     points += size
   }
-  return name || null
+  return PERSONAL_NAME.test(name) ? name : null
 }
 
 /** O nome já está na forma que se guarda e se mostra (a régua aplicada não o muda). */
