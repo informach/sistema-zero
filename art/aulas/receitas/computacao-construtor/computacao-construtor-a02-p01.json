@@ -194,11 +194,7 @@
       "ate": "a Debinha quer pôr a música dela bem no começo da lista.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }

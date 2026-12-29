@@ -155,11 +155,7 @@
       "ate": "É como pôr livros numa prateleira:",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
