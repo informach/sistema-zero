@@ -266,6 +266,11 @@ await runKidsComponentBrowser(
           const menu = document.querySelector('.kids-menu.kz-menu--barra')
           return (
             menu &&
+            // A barra pode ter a medida certa antes de o main abandonar a altura
+            // mínima do editor. Role apenas com a área real da galeria disponível.
+            getComputedStyle(document.querySelector('main')).minHeight === '0px' &&
+            getComputedStyle(document.querySelector('main > .overflow-hidden')).minHeight ===
+              '0px' &&
             parseFloat(
               getComputedStyle(document.documentElement).getPropertyValue(
                 '--sz-lesson-tabs-height',
