@@ -7,7 +7,7 @@ const deles = Object.fromEntries(DELA.map((t) => [t.arq, t])), S = (f) => V(f, {
 const inteira = (h) => h.replace(/(<rect x="44" y="82" width="250"[\s\S]*?)(<rect x="842" y="24"[\s\S]*?)(<path d="M0 506h1160)/, '<g transform="translate(156 0)">$1</g><g transform="translate(-140 0)">$2</g>$3')
 /** Marca "Meu Computador" no menu aberto, do Construtor em diante. */
 const marca = (h) => h.replace(/<a href="#" aria-current="page"( style="[^"]*")>Minhas criações<\/a>/, '<a href="#"$1>Minhas criações</a>').replace(/<a href="#"( style="[^"]*")>Meu Computador<\/a>/, '<a href="#" aria-current="page"$1>Meu Computador</a>')
-const mesa = (f, w) => { const c = cel(w), h = deles[c ? 'PcMesaC' : 'PcMesa'].html(f, w), topo = `<div style="padding:${c ? '6px 6px 2px' : '4px 0 6px'}">${C8.topG(f, 'computador', w, { t: 'Meu Computador', s: S(f), ok: 0 }).replace(/(<h1 class="d" style=")font-size:[^"]*(">)/, c && f === F ? '$1font-size:22px;line-height:1.15$2' : '$&')}</div>`
+const mesa = (f, w) => { const c = cel(w), h = deles[c ? 'PcMesaC' : 'PcMesa'].html(f, w), topo = `<div style="padding:${c ? '6px 6px 2px' : '4px 0 6px'}">${C8.topG(f, 'computador', w, { t: 'Meu Computador', s: S(f), ok: 0 }).replace(/(<h1 class="d" style=")font-size:[^"]*(">)/, c && f === F ? '$1font-size:20px;line-height:1.1$2' : '$&')}</div>`
   const alvo = /<div class="linha" style="gap:14px">[\s\S]*?<\/p><\/div><\/div>/, x = c ? h.replace(/(<main[^>]*>\s*<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:[^"]*">)/, `$1${topo}`) : h.replace(alvo, topo)
   if (x === h) throw Error('alto do computador não achado em ' + f + ' ' + w); return desde(f, 'construtor') && !c ? inteira(marca(x)) : x }
 pr('PcMesa', 'Meu Computador', 1440, mesa, { nota: {

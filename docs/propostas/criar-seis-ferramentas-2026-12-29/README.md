@@ -5,6 +5,8 @@ Só proposta: nada do app mudou, e nada entra no app antes do sim dela.
 O que ela pediu: a página Criar de cada faixa e da Família com as entradas do Sonora e do Meu Computador, mudando o mínimo
 possível do desenho já aprovado; e as duas ferramentas por dentro, com o que estiver fora do design system ajustado.
 
+**Canvas:** https://claude.ai/artifact/Bsks2o4QY7zXFyV7HRSLh2 (149 pranchas em 9 páginas; as artes enviadas estão em `gen/blobs.json`).
+
 ## Como está organizado
 
 - Página 0: o mapa para a equipe. Páginas 1 a 7: uma por faixa. Página 8: a Família.

@@ -23,7 +23,7 @@ T.SIMBOLOS.computador = '<rect x="6" y="12" width="88" height="60" rx="10" fill=
 /* ── as duas entradas ── */
 C8.K.sonora = { nome: 'Sonora', c: 'rosa', i: 'music', gal: 'Minhas músicas', um: 'música', varios: 'músicas', fem: 1, capa: 'son-ex-larga', nivel: { construtor: 'Melodia e ritmo', inventor: 'Duas partes' },
   its: [['Festa na lua', 'son-capa-1', 'Sintetizador'], ['Chuva na janela', 'son-capa-2', 'Piano'], ['Passo do robô', 'son-capa-3', 'Sintetizador'], ['Ninar do gato', 'son-capa-4', 'Violão'], ['Banda da praia', 'son-capa-5', 'Xilofone'], ['Voo do besouro', 'son-capa-6', 'Xilofone'], ['Corrida no espaço', 'son-capa-7', 'Sintetizador'], ['Canção da manhã', 'son-capa-8', 'Piano']] }
-C8.K.computador = { nome: 'Meu Computador', c: 'verde', i: 'monitor', gal: 'Meu Computador', um: 'arquivo', varios: 'arquivos', fem: 0, nivel: { construtor: 'Treino' } }
+C8.K.computador = { nome: 'Meu Computador', c: 'verde', i: 'monitor', gal: 'Meu Computador', um: 'arquivo', varios: 'arquivos', fem: 0, nivel: { construtor: 'Treino', inventor: 'Treino' } }
 C8.KS.push('sonora', 'computador')
 C8.FERR.sonora = ['son-ex', ['Fazer uma música', 'No Sonora, com cores'], 'Monte músicas e sons para os seus jogos.', 'Melodia, ritmo e baixo em três partes.', 'Crie músicas e efeitos.', ['Partes', 'Baixo'], 'Combine melodia, ritmo e efeitos em duas partes.']
 C8.FERR.computador = ['pc-ex', ['Usar o computador', 'No Meu Computador'], 'Treine arquivos, digitação e programas.', 'Pastas, textos, mensagens e digitação para treinar.', 'Treine programas e digitação.', ['Arquivos', 'Digitação'], 'Organize arquivos, escreva textos e treine a digitação.']
