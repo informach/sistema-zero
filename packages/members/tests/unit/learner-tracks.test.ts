@@ -237,6 +237,29 @@ describe('o que quem aprende vê (T6b)', () => {
     expect(pedidos).toEqual([])
   })
 
+  test('abrir o baú da unidade implícita confere apenas a trilha pedida e nunca a vitrine', async () => {
+    const { service, pedidos } = montar('explorador', {
+      async published(audience, selection) {
+        expect(audience).toBe('kids')
+        expect(selection).toEqual({ band: 'explorador', trackId: 'explorador' })
+        return [trilha('explorador', 'explorador', [item('farol')])]
+      },
+      async allAgesCourses() {
+        throw new Error('vitrine fora da trilha')
+      },
+      async openedTrackChests(_user, _audience, ids) {
+        expect(ids).toEqual(['explorador'])
+        return new Set()
+      },
+    })
+    const result = await service.unitChest(CRIANCA, KIDS, 'EXPLORADOR', 'EXPLORADOR')
+    expect(result.unit.chest.state).toBe('pronto')
+    expect(pedidos).toEqual([])
+    await expect(service.unitChest(CRIANCA, KIDS, 'explorador', 'outra')).rejects.toBeInstanceOf(
+      BandTrackError,
+    )
+  })
+
   test('a trilha de onde vem o desafio abre só com os itens de desafio', async () => {
     const { service } = montar('explorador')
     const track = await service.track(CRIANCA, KIDS, 'construtor')

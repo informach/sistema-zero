@@ -110,7 +110,7 @@ export function trackUnitGroups(
 
 /** O que o baú de uma unidade abre (Marco B, B5). */
 export interface UnitChestPlan {
-  /** Os cursos da unidade (os baús dos módulos deles abrem junto). */
+  /** Cursos a conferir para o pagamento. Um curso inteiramente pago não reabre transação. */
   readonly courseSlugs: readonly string[]
   /** Os baús de módulo ainda fechados e todos (os cursos da unidade). */
   readonly pendingModules: number
@@ -125,16 +125,19 @@ export function unitChestPlan(
   moduleChests: ReadonlyMap<string, { units: number; opened: number }>,
 ): UnitChestPlan {
   const courses = group.items.filter((item) => item.kind === 'course')
+  const courseSlugs = new Set<string>()
   let pendingModules = 0
   let allModules = 0
   for (const course of courses) {
     const modules = moduleChests.get(course.id)
+    // Sem a contagem não temos prova de pagamento. Mantemos a conferência do curso.
+    if (course.slug && (!modules || modules.opened < modules.units)) courseSlugs.add(course.slug)
     if (!modules) continue
     allModules += modules.units
     pendingModules += Math.max(0, modules.units - modules.opened)
   }
   return {
-    courseSlugs: courses.flatMap((course) => (course.slug ? [course.slug] : [])),
+    courseSlugs: [...courseSlugs],
     pendingModules,
     allModules,
     extra: group.chest ?? (courses.length === 0 ? bandTrackChestPrize(band, null) : null),
@@ -473,8 +476,10 @@ export class LearnerTracksService {
     trackId: string,
     unitId: string,
   ): Promise<{ unit: LearnerTrackUnitView; plan: UnitChestPlan }> {
-    const { plans } = await this.read(actor, session)
-    const found = plans.get(`${trackId.toLowerCase()}:${unitId.toLowerCase()}`)
+    // Mesmo recorte da página: só as unidades da trilha pedida, sem vitrine ou outras faixas.
+    const id = trackId.toLowerCase()
+    const { plans } = await this.read(actor, session, id)
+    const found = plans.get(`${id}:${unitId.toLowerCase()}`)
     if (!found) throw notFound()
     return found
   }
