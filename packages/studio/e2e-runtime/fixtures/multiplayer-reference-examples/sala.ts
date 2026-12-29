@@ -214,13 +214,27 @@ export async function esperarSala(
  * quadro diz `hasFocus`). No WebKit, o clique no quadro de outra tela nem sempre leva o foco junto,
  * e a tecla ia para a tela que estava com o foco antes.
  */
-export async function focarTela(quadro: Locator, clicar: () => Promise<void>) {
+export async function focarTela(
+  quadro: Locator,
+  clicar: () => Promise<void>,
+  semClique?: () => Promise<void>,
+) {
+  const temFoco = async () => {
+    const frame = await (await quadro.elementHandle())?.contentFrame()
+    return (await frame?.evaluate(() => document.hasFocus()).catch(() => false)) ?? false
+  }
+  // A tela que já tem o foco não leva outro clique, e o foco sem clique vem primeiro: no Python, o
+  // clique (ou o toque) no jogo também é um controle e leva o personagem na direção dele.
+  if (await temFoco()) return
+  if (semClique) {
+    await semClique().catch(() => {})
+    if (await temFoco()) return
+  }
   await expect
     .poll(
       async () => {
         await clicar()
-        const frame = await (await quadro.elementHandle())?.contentFrame()
-        return (await frame?.evaluate(() => document.hasFocus()).catch(() => false)) ?? false
+        return temFoco()
       },
       { timeout: 20_000, intervals: [200, 400, 800] },
     )
@@ -242,6 +256,9 @@ export async function andarSo(
   seta: 'ArrowRight' | 'ArrowLeft' | 'ArrowUp' | 'ArrowDown' = 'ArrowRight',
 ): Promise<[number, number]> {
   await semFalha(page)
+  // O foco primeiro: o que um clique de foco mexer não conta como andar pela seta.
+  await focar(page, vaga)
+  await page.waitForTimeout(400)
   const antes = await sala(page)
   const inicio = VAGAS.map((dono) => heroi(antes, vaga, dono, plano))
   const andou = (atual: Sala) =>
@@ -252,22 +269,24 @@ export async function andarSo(
     })
   // A tela só manda as setas depois que o programa pede os controles do personagem (no Python,
   // quando a partida começa): uma seta apertada antes disso não conta, e quem joga aperta de novo.
-  // O personagem pode girar antes de seguir a seta (a primeira passada sai torta): vale o lugar
-  // onde ele PAROU depois de soltar a seta, não um instante no meio do caminho.
+  // Um toque curto de cada vez: segurar até ver o personagem andar deixa ele correr longe quando
+  // a página demora a ler a sala (no WebKit, metros), e ele acaba encostando em outro. O personagem
+  // pode girar antes de seguir a seta (a primeira passada sai torta): vale o lugar onde ele PAROU
+  // depois de soltar a seta, não um instante no meio do caminho.
   let depois = antes
-  for (let tentativa = 0; tentativa < 8; tentativa++) {
+  for (let tentativa = 0; tentativa < 12; tentativa++) {
     await focar(page, vaga)
     await page.keyboard.down(seta)
+    await page.waitForTimeout(150)
+    await page.keyboard.up(seta)
     try {
+      // Parado: a posição fica (sem inércia).
       await expect
-        .poll(async () => andou(await sala(page)), { timeout: 4_000, intervals: [150] })
+        .poll(async () => andou(await sala(page)), { timeout: 3_000, intervals: [250] })
         .toBe(true)
     } catch {
       await semFalha(page)
-    } finally {
-      await page.keyboard.up(seta)
     }
-    // Parado: a posição fica (sem inércia).
     await page.waitForTimeout(400)
     depois = await sala(page)
     if (andou(depois)) break
@@ -417,6 +436,15 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
       // Na sua vez, cada um anda só o seu personagem e soma 1.
       if (!jogaram.has(vez)) await andarSo(page, focar, plano, vez, paraFora(vez))
       await focar(page, vez)
+      // Pôr o foco numa tela pode levar segundos (no WebKit): a vez pode ter acabado pelo relógio
+      // nesse meio tempo, e aí a jogada fica para a próxima volta.
+      const agora = estado(await sala(page), 1)
+      if (
+        agora.currentPlayer !== vez ||
+        agora.turnDeadlineTick === null ||
+        agora.turnDeadlineTick - agora.tick < 90
+      )
+        continue
       await page.keyboard.press(plano.teclas.um)
       total += 1
       await esperarSala(

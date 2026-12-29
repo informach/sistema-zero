@@ -131,15 +131,20 @@ async function abrirEditor(page: Page, plano: PlanoDoExemplo, erros: string[]) {
   return jogo
 }
 
-/** A tela Python do jogador recebe o foco: o clique num canto do quadro do jogo dele. */
+/**
+ * A tela Python do jogador recebe o foco: primeiro sem clique (o clique no jogo também leva o
+ * personagem na direção dele); se o navegador não passar o foco assim, o clique num canto.
+ */
 const focar: Focar = async (page, vaga) => {
   const quadro = page.locator(`iframe[title="Tela do Jogador ${vaga}"]`)
-  await focarTela(quadro, () =>
-    page
-      .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
-      .locator('canvas')
-      .first()
-      .click({ position: { x: 5, y: 5 }, timeout: 60_000 }),
+  const canvas = page
+    .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
+    .locator('canvas')
+    .first()
+  await focarTela(
+    quadro,
+    () => canvas.click({ position: { x: 5, y: 5 }, timeout: 60_000 }),
+    () => canvas.focus({ timeout: 60_000 }),
   )
 }
 

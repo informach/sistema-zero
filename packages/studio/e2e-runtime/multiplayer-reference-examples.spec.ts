@@ -46,10 +46,14 @@ async function importar(page: Page, plano: PlanoDoExemplo) {
   await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
 }
 
-/** A tela do jogador recebe o foco do teclado: o clique no quadro do jogo dele. */
+/** A tela do jogador recebe o foco do teclado: sem clique se der; senão, o clique no quadro dele. */
 const focar: Focar = async (page, vaga) => {
   const quadro = page.getByRole('dialog').locator(`iframe[data-player="${vaga}"]`)
-  await focarTela(quadro, () => quadro.click())
+  await focarTela(
+    quadro,
+    () => quadro.click(),
+    () => quadro.contentFrame().locator('canvas').first().focus({ timeout: 10_000 }),
+  )
 }
 
 async function quadro(page: Page, vaga: number): Promise<Frame> {
