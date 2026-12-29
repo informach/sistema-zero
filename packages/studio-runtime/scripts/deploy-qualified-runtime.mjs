@@ -357,6 +357,16 @@ try {
     receipt.workerVersion = await latest(target, identity.name)
     await save()
   }
+  // The control plane may report the new version while edge requests still reach
+  // the deployment without INTERNAL_TOKEN. Do not warm a sandbox or replay a POST.
+  if (isolated) {
+    await new Promise((resolve) => setTimeout(resolve, 95_000))
+    assert.equal(
+      await latest(target, identity.name),
+      receipt.workerVersion,
+      'Qualification changed',
+    )
+  }
   const after = await version(target, receipt.workerVersion, identity?.name)
   assert(canonical(variables(after)) === canonical(expectedVars), 'Runtime variables changed')
   if (isolated) receipt.namespaces = verifyQualificationBindings(after.resources.bindings, config)
