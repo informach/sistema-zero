@@ -125,7 +125,7 @@ jobs:
               duas+=("--aulas=$faixa=docs/aulas-interativas/$faixa/empreendedorismo/nativo/aula-[12].manifesto.json")
             done
             bun playground/computador.mjs --inteiras "${duas[@]}"
-            node playground/praticas-fotos.mjs licao 1366x768,390x844 || ruim=1
+            node playground/praticas-fotos.mjs licao 1440x900,1366x768,390x844 || ruim=1
           fi
           exit $ruim
       - if: always()

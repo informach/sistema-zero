@@ -1811,9 +1811,18 @@
       .kz-cabecalho__titulo {
         flex: none;
       }
-      /* Com um programa aberto, quem fala é a janela dele. */
-      &:has([role="status"]:empty) .kz-cabecalho__titulo > :not(h1) {
-        display: none;
+      /* Com um programa aberto, quem fala é a janela dele: o Ouvir da página sai, e o título continua
+         para o leitor de tela. */
+      &:has([role="status"]:empty) .kz-cabecalho__titulo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        visibility: hidden;
+        > h1 {
+          visibility: visible;
+        }
       }
     }
   }
@@ -1854,6 +1863,12 @@
       }
       .kz-programa__dentro {
         --fx-vao: 0.875rem;
+      }
+      .kz-programa .kz-balao > .kz-figura {
+        --kz-vezes: 0.55;
+      }
+      .kz-programa .kz-balao__caixa {
+        padding-block: 0.35em;
       }
     }
     :root:not([data-sz-large-controls="true"])

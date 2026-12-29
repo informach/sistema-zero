@@ -136,6 +136,18 @@ await emLotes(tarefas, 4, async ({ medida, faixa, m, estado, aula, feitos }) => 
         .map((b) => b.innerText.trim())
     })
     if (escondidos.length) falhas.push(`${nome}: atrás da barra: ${escondidos.join(', ')}`)
+    // Num computador, o que se toca para começar cabe acima da fileira de botões.
+    if (width >= 1280 && estado === 'inicio') {
+      const cobertos = await pg.evaluate(() => {
+        const pe = document.querySelector('.kz-pe-da-missao, .kz-pe-no-programa')
+        if (!pe) return []
+        const fundo = pe.getBoundingClientRect().top
+        return [...document.querySelectorAll('.kz-ofi button')]
+          .filter((b) => b.getBoundingClientRect().bottom > fundo + 1)
+          .map((b) => b.getAttribute('aria-label') ?? b.innerText.trim())
+      })
+      if (cobertos.length) falhas.push(`${nome}: atrás dos botões: ${cobertos.join(', ')}`)
+    }
     const { lado, desce, miolo } = await pg.evaluate(() => ({
       lado: document.documentElement.scrollWidth - innerWidth,
       desce: document.documentElement.scrollHeight - innerHeight,

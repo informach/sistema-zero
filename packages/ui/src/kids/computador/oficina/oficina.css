@@ -55,23 +55,60 @@
   .kz-programa .kz-ofi {
     --ofi-janela: calc(7.5rem + var(--pc-extra, 0rem));
   }
-  /* Em tela baixa o Meu Computador afina a moldura dele: sobra mais para a barraca. */
+  /* Na aula, o alto e o pé dela e o cabeçalho do cartão também ocupam altura. */
+  .kz-missao-na-aula:not([data-cheia]) .kz-ofi {
+    --ofi-janela: 4.5rem;
+    &[data-faixa="faisca"] {
+      --ofi-janela: 9.5rem;
+    }
+    &[data-faixa="explorador"] {
+      --ofi-janela: 7.5rem;
+    }
+    &[data-faixa="construtor"] {
+      --ofi-janela: 2.75rem;
+    }
+    &[data-faixa="visionario"] {
+      --ofi-janela: 7rem;
+    }
+  }
+  /* Em tela baixa, o que é de ler aperta; o que é de tocar continua do mesmo tamanho. */
   @media (height < 56rem) and (width >= 40rem) {
-    .kz-pc-livre:not([data-ampliado]) .kz-ofi {
-      --ofi-janela: 2.5rem;
-      &[data-faixa="faisca"] {
-        --ofi-janela: -2.5rem;
-      }
-      &[data-faixa="explorador"] {
-        --ofi-janela: 0rem;
-      }
-      &[data-faixa="construtor"] {
-        --ofi-janela: -2rem;
-      }
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-pc-livre:not([data-ampliado])) .kz-ofi {
       .kz-ofi-dias > [role="img"] {
         row-gap: 0.25rem;
         > span {
           min-height: 2.25rem;
+        }
+      }
+      .kz-ofi-combinado {
+        i {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+        ul:has(> li:nth-child(4)) {
+          grid-template-rows: auto auto;
+          grid-auto-flow: column;
+          justify-content: start;
+          column-gap: 1.25rem;
+        }
+      }
+    }
+    .kz-missao-na-aula:not([data-cheia]):has(.kz-ofi) .kz-balao > .kz-figura {
+      --kz-vezes: 0.75;
+    }
+    /* O Meu Computador afina a moldura dele: sobra mais para a barraca. */
+    @container kz-janela (width >= 50rem) {
+      .kz-pc-livre:not([data-ampliado]) .kz-ofi {
+        --ofi-janela: 4.5rem;
+        &[data-faixa="faisca"] {
+          --ofi-janela: -2.5rem;
+        }
+        &:is([data-faixa="explorador"], [data-faixa="construtor"]) {
+          --ofi-janela: 0rem;
+        }
+        .kz-ofi-mesa {
+          --ofi-barra: 4.25rem;
+          --ofi-cena-baixa: 12rem;
         }
       }
     }
@@ -575,7 +612,7 @@
   @container kz-ofi (width >= 48rem) {
     .kz-ofi-mesa[data-quadro="limonada"] .kz-ofi-cena {
       height: clamp(
-        13.5rem,
+        var(--ofi-cena-baixa, 13.5rem),
         calc(100dvh - var(--ofi-fora, 28.5rem) - var(--ofi-janela, 0rem)),
         24.5rem
       );
@@ -945,7 +982,18 @@
   }
 
   /* ── As rodadas, no pé da janela ── */
+  /* Na janela do tablet, as estrelas já contam a rodada: o nome dela fica para o leitor de tela. */
+  @container kz-janela (32rem <= width < 43rem) {
+    .kz-ofi-rodadas > span:first-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
   .kz-ofi-rodadas {
+    position: relative;
     display: flex;
     gap: 0.6rem;
     align-items: center;
