@@ -152,6 +152,12 @@ const MEMBERS_V7_DISPOSITIONS = {
   ambiguous_legacy_teacher_threads: 'ambiguous_preserved',
 } as const
 
+// Desde a v10, o recibo deve comprovar que não sobrou nenhum objeto do Sonora.
+const MEMBERS_V10_DISPOSITIONS = {
+  ...MEMBERS_V7_DISPOSITIONS,
+  learning_sonora_objects: 'requires_resolution',
+} as const
+
 /**
  * Hub v4 (decisão da direção, 07/12/2026): o conteúdo do adulto (tópicos, comentários, anexos e
  * reservas) sai ou fica no lugar sem texto e sem autor; as denúncias, os recursos e a moderação
@@ -195,10 +201,18 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           { policy: 'members-adult-namespace-v6', dispositions: MEMBERS_V6_DISPOSITIONS },
           { policy: 'members-adult-namespace-v7', dispositions: MEMBERS_V7_DISPOSITIONS },
           { policy: 'members-adult-namespace-v8', dispositions: MEMBERS_V7_DISPOSITIONS },
-          { policy: 'members-adult-namespace-v9', dispositions: MEMBERS_V7_DISPOSITIONS },
-          // v10 (29/12/2026, MP-47): as mesmas chaves; sai também o nome de quem convidou
-          // guardado com o presente do convite (`invite_gift_inviters`).
-          { policy: 'members-adult-namespace-v10', dispositions: MEMBERS_V7_DISPOSITIONS },
+          {
+            policy: 'members-adult-namespace-v9',
+            // A primeira publicação do Sonora incluiu a contagem ainda na v9.
+            // Aceitar só os dois inventários completos que já foram emitidos.
+            dispositions: Object.hasOwn(receipt.retained, 'learning_sonora_objects')
+              ? MEMBERS_V10_DISPOSITIONS
+              : MEMBERS_V7_DISPOSITIONS,
+          },
+          { policy: 'members-adult-namespace-v10', dispositions: MEMBERS_V10_DISPOSITIONS },
+          // v11 (29/12/2026, MP-47): as chaves da v10; sai também o nome de quem convidou guardado
+          // com o presente do convite (`invite_gift_inviters`).
+          { policy: 'members-adult-namespace-v11', dispositions: MEMBERS_V10_DISPOSITIONS },
         ]
       : [{ policy: 'hub-adult-namespace-v4', dispositions: HUB_V4_DISPOSITIONS }]),
   ].find((policy) => policy.policy === receipt.policy)
@@ -209,7 +223,8 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
       receipt.policy === 'members-adult-namespace-v7' ||
       receipt.policy === 'members-adult-namespace-v8' ||
       receipt.policy === 'members-adult-namespace-v9' ||
-      receipt.policy === 'members-adult-namespace-v10') &&
+      receipt.policy === 'members-adult-namespace-v10' ||
+      receipt.policy === 'members-adult-namespace-v11') &&
     (!receipt.privateCleanup ||
       receipt.privateCleanup.operationId !== receipt.operationId ||
       receipt.privateCleanup.accountId !== receipt.target.accountId)

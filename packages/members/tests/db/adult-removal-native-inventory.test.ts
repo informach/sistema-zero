@@ -19,6 +19,7 @@ import { lockLearningOwner } from '../../src/infrastructure/persistence/drizzle/
 import {
   adultRemovalPeerReceipts,
   learningMoldaObjects,
+  learningSonoraObjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { authorizeStudioTransaction } from '../../src/infrastructure/persistence/drizzle/studio-sealed-write-state'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
@@ -85,7 +86,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     }
     const receipt = await purge(accountId)
     expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
-    expect(receipt.policy).toBe('members-adult-namespace-v10')
+    expect(receipt.policy).toBe('members-adult-namespace-v11')
     expect(receipt.privateCleanup).toMatchObject({
       state: 'confirmed',
       operationId: receipt.operationId,
@@ -268,6 +269,77 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
     expect(
       (await db.select().from(learningMoldaObjects)).map((row) => row.subjectKind).sort(),
+    ).toEqual(['learner_profile', 'learner_profile'])
+  })
+
+  test('fila Sonora distingue conta adulta, perfil de UUID igual e outra criança criada por A', async () => {
+    const accountId = randomUUID(),
+      otherCreator = randomUUID(),
+      otherProfile = randomUUID(),
+      db = database.connection.db,
+      identities = [
+        { kind: 'adult_account' as const, accountId },
+        {
+          kind: 'learner_profile' as const,
+          profileId: accountId,
+          creatorAccountSnapshotId: otherCreator,
+        },
+        {
+          kind: 'learner_profile' as const,
+          profileId: otherProfile,
+          creatorAccountSnapshotId: accountId,
+        },
+      ]
+    for (const identity of identities) {
+      await insertCreationSubjectGenerationFixture(db, {
+        identity,
+        authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+        acceptedAt: new Date(at),
+      })
+      const id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+        origin =
+          identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId
+      await db.insert(learningSonoraObjects).values({
+        id: randomUUID(),
+        subjectKind: identity.kind,
+        userId: id,
+        accountId: origin,
+        audience: identity.kind === 'adult_account' ? 'adult' : 'kids',
+        itemId: 'musica',
+        objectKey: canonicalCreationObjectKey(
+          identity,
+          `creations/${identity.kind === 'adult_account' ? 'adult/' : ''}${id}/sonora/musica/1.json.gz`,
+        ),
+        notBefore: new Date(at),
+      })
+    }
+    const receipt = await purge(accountId)
+    // Política v10: só a fila do adulto sai; o perfil de UUID igual e a criança criada por A ficam.
+    expect(receipt.retained.learning_sonora_objects).toBe(0)
+    const anterior = { ...receipt.retained }
+    delete anterior.learning_sonora_objects
+    const v9 = { ...receipt, policy: 'members-adult-namespace-v9' }
+    expect(qualifyAdultRemovalPeerDestination({ ...v9, retained: anterior })).toEqual({
+      state: 'qualified',
+    })
+    expect(qualifyAdultRemovalPeerDestination(v9)).toEqual({ state: 'qualified' })
+    expect(qualifyAdultRemovalPeerDestination({ ...receipt, retained: anterior })).toEqual({
+      state: 'review_required',
+      reason: 'incomplete_inventory',
+    })
+    for (const r of [v9, receipt]) {
+      expect(
+        qualifyAdultRemovalPeerDestination({
+          ...r,
+          retained: { ...r.retained, learning_sonora_objects: 1 },
+        }),
+      ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+    }
+    // Só o perfil de UUID igual entra na contagem infantil; ser criado por A não é propriedade adulta.
+    expect(receipt.retained.creation_child_operational_records).toBe(2)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+    expect(
+      (await db.select().from(learningSonoraObjects)).map((row) => row.subjectKind).sort(),
     ).toEqual(['learner_profile', 'learner_profile'])
   })
 

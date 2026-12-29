@@ -8,7 +8,7 @@ código cortados por grafema (`Intl.Segmenter`). O Referrals aplica ao mandar, o
 ao ler, o Família ao mostrar. `HostingRightsSchema` aceita `inviterFirstName` opcional (só na forma
 da régua e só com a fonte `invite`); `StaffHostingRightsSchema` é o mesmo sem o nome e é o `current`
 do `AdminRoomRightsSchema`; `staffHostingRightsOf` tira o nome. A política da remoção adulta do
-Members ganhou a v10 (`peer-destination.ts`, as mesmas disposições da v9).
+Members ganhou a v11 (`peer-destination.ts`, as mesmas disposições da v10 do Sonora).
 
 ## Regras do Multiplayer: o corpo de peças `tile-platformer` (26/12/2026)
 

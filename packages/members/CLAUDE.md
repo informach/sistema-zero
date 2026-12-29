@@ -100,7 +100,7 @@ contaram (`SourcedRightsInterval.inviteSourceId`, pela conta que recebeu) e devo
 `inviterFirstName` (com dois convites, o que vai mais longe); os nomes fora do ar = 503, como as
 outras leituras. A exclusão: a purga da conta (`user-data-purge`, por `user_id` OU
 `inviter_account_id`) e a remoção adulta (passo `invite_gift_inviters`, política
-`members-adult-namespace-v10`, as mesmas disposições da v9; a v10 entrou no Core). Na cobertura da
+`members-adult-namespace-v11`, as mesmas disposições da v10 do Sonora; a v11 entrou no Core). Na cobertura da
 exclusão da criança é `not_child`. Concessões anteriores não têm linha ("por um convite").
 Testes: `tests/unit/hosting-rights.test.ts`, `tests/integration/grant-manual-webhook.test.ts` e, no
 Postgres real, `tests/db/user-data-purge.test.ts` e `tests/db/adult-removal-peer.test.ts`.

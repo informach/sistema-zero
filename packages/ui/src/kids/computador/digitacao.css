@@ -412,7 +412,7 @@
     .kz-dig-letra__certa {
       position: absolute;
       top: -0.75rem;
-      right: -0.625rem;
+      right: 0;
       display: grid;
       place-items: center;
       width: 2.125rem;
@@ -639,11 +639,11 @@
       gap: 1rem;
       .kz-dig-frase {
         --dig-quadro: 4.875rem;
-        /* O botão dos sons fica no canto, fora do caminho das letras. */
-        padding-inline: 3.25rem;
+        /* O botão dos sons fica acima da sequência. Até quatro cartões cabem
+           entre as bordas do ateliê, com os três espaços e as marcas de acerto. */
+        padding-block-start: 4.5rem;
         &:has(.kz-dig-letra:nth-child(3)) {
-          --dig-quadro: 4.5rem;
-          padding-inline: 0 3.25rem;
+          --dig-quadro: min(4.5rem, calc((100cqi - 4.5rem) / 4.2));
         }
       }
       .kz-dig-palavra {

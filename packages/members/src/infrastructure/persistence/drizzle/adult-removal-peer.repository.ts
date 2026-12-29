@@ -86,7 +86,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v10'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v11'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -200,7 +200,7 @@ const LESSON_FACTS: {
 // Ordem respeita as FKs: submissões de maestria levam revisões/selos em cascata.
 const DELETE_STEPS: Step[] = [
   { key: 'adult_profiles', table: adultProfiles, where: (a) => eq(adultProfiles.userId, a) },
-  // v10 (29/12/2026, MP-47): o primeiro nome de quem convidou, guardado com o presente do convite,
+  // v11 (29/12/2026, MP-47): o primeiro nome de quem convidou, guardado com o presente do convite,
   // sai com a conta de quem convidou e com a conta que recebeu o presente.
   {
     key: 'invite_gift_inviters',

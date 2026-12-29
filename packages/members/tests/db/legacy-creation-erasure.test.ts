@@ -44,6 +44,7 @@ const CANONICAL = [
   'lesson_creation_intents',
   'numbered_creation_intents',
   'learning_molda_objects',
+  'learning_sonora_objects',
   'learning_pinta_causal_objects',
   'learning_pinta_causal_units',
   'learning_studio_sealed_objects',
@@ -147,6 +148,8 @@ async function seed(
     values (${randomUUID()},${kind},${id},${creator},${audience},'obra-pinta',${`subject-creations/v1/${kind}/creations/${owner}/pinta/obra-pinta/units/${randomUUID()}/1.sealed.gz`},false,${iso})`
     await q`insert into members.learning_molda_objects (id,subject_kind,subject_id,creator_account_snapshot_id,audience,item_id,object_key,not_before)
     values (${randomUUID()},${kind},${id},${creator},${audience},'obra-molda',${`subject-creations/v1/${kind}/creations/${owner}/molda/obra-molda/1.json.gz`},${iso})`
+    await q`insert into members.learning_sonora_objects (id,subject_kind,subject_id,creator_account_snapshot_id,audience,item_id,object_key,not_before)
+    values (${randomUUID()},${kind},${id},${creator},${audience},'obra-sonora',${`subject-creations/v1/${kind}/creations/${owner}/sonora/obra-sonora/1.json.gz`},${iso})`
     const expires = new Date(at.getTime() + 600_000).toISOString()
     await q`insert into members.numbered_creation_intents (subject_kind,subject_id,creator_account_snapshot_id,auth_created_at,operation_id,tool,item_id,revision,request,request_hash,ticket,ticket_hash,accepted_at,expires_at)
     values (${kind},${id},${creator},${BIRTH},${randomUUID()},'molda','obra-molda',1,'{}'::jsonb,${'a'.repeat(64)},'{}'::jsonb,${'b'.repeat(64)},${iso},${expires})`
@@ -522,7 +525,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           await seed(database, 'learner_profile', child, account, false)
           if (mode !== 'legacy') await setSourceMode(database, mode)
           const receipt = await removeAdult(database, account, randomUUID(), moment)
-          expect(receipt.policy).toBe('members-adult-namespace-v10')
+          expect(receipt.policy).toBe('members-adult-namespace-v11')
           // Desde a política v6 (07/12/2026), as criações do adulto saem pelo apagamento de um
           // sujeito, em qualquer modo da fonte, e as contagens retidas delas ficam em zero.
           expect(receipt.deleted.creations).toBe(3)

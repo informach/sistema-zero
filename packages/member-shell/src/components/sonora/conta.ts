@@ -6,7 +6,14 @@ import {
   type ServerCreationSource,
 } from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
-import { chaveSonora, type Galeria, lerGaleria, type Musica, validarGaleria } from './galeria'
+import {
+  chaveSonora,
+  type Galeria,
+  lerGaleria,
+  type Musica,
+  sonsDoPerfil,
+  validarGaleria,
+} from './galeria'
 
 export type EstadoSonora = 'guardado' | 'guardando' | 'aqui'
 type Faixa = AgeBand
@@ -42,7 +49,7 @@ export class ContaSonora {
   private readonly chave: string
   private readonly tipo: string
   private fechada = false
-  private lendo: Promise<void> | undefined
+  private lendo: Promise<boolean> | undefined
   private falha = false
   private readonly enviando = new Set<string>()
   private readonly cancelar: () => void
@@ -83,7 +90,12 @@ export class ContaSonora {
     if (this.fechada) return
     try {
       const s = this.cloud.getState()
-      if (this.falha || ['offline', 'unsupported', 'error'].includes(s.status))
+      if (
+        this.falha ||
+        s.deviceOnly ||
+        s.migrating ||
+        ['offline', 'unsupported', 'error'].includes(s.status)
+      )
         return this.estado('aqui')
       if (s.pending || this.lendo) return this.estado('guardando')
       const db = this.ler()
@@ -191,7 +203,11 @@ export class ContaSonora {
         // id próprio e leva também as versões que estavam neste dispositivo.
         duplicada = copia(db, local)
         db.lista[pos] = duplicada
-      } else if (this.ativo() === id) return
+      } else if (this.ativo() === id) {
+        // Não substituir o trabalho aberto nem afirmar que ele é a última revisão.
+        this.falha = true
+        return
+      }
     }
     if (local && !duplicada) db.lista[pos] = musica
     else db.lista.push(musica)
@@ -206,8 +222,10 @@ export class ContaSonora {
     this.falha = false
     this.estado('guardando')
     this.lendo = this.conciliar()
+      .then(() => !this.falha && !this.fechada)
       .catch(() => {
         this.falha = true
+        return false
       })
       .finally(() => {
         this.lendo = undefined
@@ -215,8 +233,12 @@ export class ContaSonora {
       })
     return this.lendo
   }
+  private emFila(id: string) {
+    const status = this.cloud.getItemState(id).status
+    return status === 'saving' || status === 'offline'
+  }
   private async conciliar() {
-    const itens = await this.cloud.list()
+    const itens = await this.cloud.list({ pageTimeoutMs: 4000 })
     if (this.fechada) return
     const banco = this.ler()
     const pendencias = new Set(banco?.lista.filter((m) => pendente(banco, m)).map((m) => m.id))
@@ -226,14 +248,16 @@ export class ContaSonora {
       const id = item.itemId
       if ((banco?.nuvem?.[id]?.revisao ?? 0) >= item.revision) continue
       pendencias.delete(id)
-      if (this.enviando.has(id) && this.cloud.getState().pending > 0) continue
+      if (this.emFila(id)) continue
       try {
         await this.baixar(id)
       } catch {
         this.falha = true
       }
     }
-    for (const id of pendencias) this.enviar(id)
+    for (const id of pendencias) {
+      if (!this.emFila(id)) this.enviar(id)
+    }
   }
   async concluir() {
     // Uma recusa por base vencida termina o envio antes de baixar a outra revisão.
@@ -244,10 +268,41 @@ export class ContaSonora {
     await this.cloud.flush({ timeoutMs: 8000 })
   }
   fechar() {
+    if (this.fechada) return
     this.fechada = true
     this.cancelar()
+    if (!this.enviando.size && !this.cloud.getState().pending) {
+      this.cloud.dispose()
+      return
+    }
     void this.concluir()
       .catch(() => {})
       .finally(() => this.cloud.dispose())
+  }
+}
+
+// O Estúdio pode abrir antes do Sonora em um aparelho novo. Uma falha na
+// consulta não significa que o perfil ainda não criou músicas.
+export async function listarParaEstudio(faixa: Faixa, conta: Conta, signal?: AbortSignal) {
+  const sync = new ContaSonora(
+    faixa,
+    conta,
+    () => {},
+    () => {},
+    () => undefined,
+  )
+  const encerrar = () => sync.fechar()
+  signal?.addEventListener('abort', encerrar, { once: true })
+  try {
+    signal?.throwIfAborted()
+    const completa = await sync.atualizar()
+    signal?.throwIfAborted()
+    const perfil = conta.audience === 'adult' ? `adult:${conta.viewerId}` : conta.viewerId
+    const itens = sonsDoPerfil(perfil, faixa)
+    if (!completa && !itens.length) throw Error('Galeria indisponível.')
+    return { itens, completa }
+  } finally {
+    signal?.removeEventListener('abort', encerrar)
+    encerrar()
   }
 }
