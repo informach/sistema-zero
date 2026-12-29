@@ -71,6 +71,24 @@ def link(p, texto):
     return f'[{texto}]({p.relative_to(BASE).as_posix()})'
 
 
+def atualizar_resumo(texto):
+    linhas = []
+    totais = [0, 0, 0, 0]
+    for nome, (titulo, _) in CURSOS.items():
+        aulas = [ler(p) for p in (BASE/'simuladores/cursos'/nome).glob('*.manifesto.json')]
+        blocos = [b for aula in aulas for b in aula['blocks']]
+        partes = sum('plannedVideo' in b for b in blocos)
+        extras = sum(len(b['content']['activity']['momentos']) - 2
+                     for b in blocos if b['key'] == 'faca-voce')
+        dados = [len(aulas), partes, 2 * len(aulas), extras]
+        totais = [a + b for a, b in zip(totais, dados)]
+        linhas.append('| ' + titulo + ' | ' + ' | '.join(map(str, dados)) + ' |')
+    linhas.append('| **Total** | ' + ' | '.join(f'**{n}**' for n in totais) + ' |')
+    inicio = texto.index('| Computação |')
+    fim = texto.index('\n\n', inicio)
+    return texto[:inicio] + '\n'.join(linhas) + texto[fim:]
+
+
 def mapa():
     tabela = []
     for nome, (titulo, total) in CURSOS.items():
@@ -163,7 +181,7 @@ if __name__ == '__main__':
     executar(BASE / 'simuladores/compor.py', '--check')
     anterior = REVISAO.read_text(encoding='utf-8')
     exigir(anterior.count(INICIO) == 1, 'Falta o marcador da tabela de revisão')
-    atualizado = anterior.split(INICIO)[0] + INICIO + '\n\n' + mapa()
+    atualizado = atualizar_resumo(anterior.split(INICIO)[0]) + INICIO + '\n\n' + mapa()
     if args.mapa:
         REVISAO.write_text(atualizado, encoding='utf-8', newline='\n')
     exigir(args.mapa or anterior == atualizado, 'Rever a tabela e atualizar com --mapa')

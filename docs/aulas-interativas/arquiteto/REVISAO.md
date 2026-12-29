@@ -8,9 +8,14 @@
 
 | Curso | Aulas | Partes | Casos originais | Novos desafios no computador |
 | --- | ---: | ---: | ---: | ---: |
-| Computação | 15 | 30 | 30 | 7 |
-| Educação Financeira | 14 | 28 | 28 | 14 |
-| Matemática | 38 | 98 | 76 | 16 |
+| Computação | 15 | 30 | 30 | 19 |
+| Educação financeira | 14 | 28 | 28 | 18 |
+| Matemática | 38 | 98 | 76 | 37 |
+| **Total** | **67** | **156** | **134** | **74** |
+
+Para gravar, abra **Vozes e cenas** na linha da aula. Quando há uma missão de computador, a demonstração já entra na segunda parte. O link **Atividade** leva ao manifesto integrado. O roteiro original serve de apoio editorial.
+
+Antes de capturar as telas, confira os controles e o resultado de cada ação no Kids de staging. Abra [Computação](https://community-kids-staging.up.railway.app/cursos/computacao-arquiteto), [Educação Financeira](https://community-kids-staging.up.railway.app/cursos/educacao-financeira-arquiteto) ou [Matemática Olímpica](https://community-kids-staging.up.railway.app/cursos/matematica-olimpica-arquiteto) e escolha a aula pelo título.
 
 ### Computação
 
