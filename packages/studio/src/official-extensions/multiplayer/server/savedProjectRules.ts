@@ -19,12 +19,21 @@
  * `captureWorld3dCollisionMap` (no serviço de salas, o studio-runtime com o mapa assinado e
  * conferido); sem ela, o Mundo 3D é recusado pelo compilador. A porta que não tem o mapa lança
  * `SavedWorldMapUnavailable`, e a falha é fechada: nenhuma regra sai.
+ *
+ * MP-58: a recusa na publicação do jogo que manda demais às telas. As regras compiladas passam pela
+ * projeção de saída da sala com deltas (`projectRoomOutput`, Core): o jogo que projeta passar de
+ * 256 KiB/s (`roomOutputBytesPerSecond`) não abre sala (`reason: 'output'`, que o serviço de salas
+ * devolve como `ROOM_OUTPUT_EXCEEDED`). O laboratório de quatro telas avisa antes, com a mesma conta.
  */
 import type {
   EngineDescriptor,
   MultiplayerManifest,
   RulesArtifact,
 } from '@sistemazero/core/multiplayer'
+import {
+  projectRoomOutput,
+  type RoomOutputProjection,
+} from '@sistemazero/core/multiplayer/output-projection'
 import { ZodError } from 'zod'
 import { ProjectDocumentError } from '../../../core/projectDocumentGuards'
 import { resolveProMultiplayerDescriptor } from '../../../modes/pro/multiplayerDescriptor'
@@ -44,6 +53,7 @@ import {
   labSupport,
 } from '../editorHost/labInputs'
 import { labPythonDescriptor } from '../editorHost/labPython'
+import { roomOutputDetail } from '../roomOutput'
 
 export {
   buildWorld3dCaptureDocument,
@@ -107,6 +117,13 @@ export type SavedProjectRules =
       /** MP-38: o mundo passou do orçamento da partida; a tela mostra a frase com a sugestão. */
       readonly hint?: 'world-budget'
       readonly detail?: string
+    }
+  | {
+      readonly ok: false
+      /** MP-58: a saída projetada da sala (com deltas) passa do teto: a sala não abre. */
+      readonly reason: 'output'
+      readonly projection: RoomOutputProjection
+      readonly detail: string
     }
   | {
       readonly ok: false
@@ -226,6 +243,14 @@ export async function compileSavedMultiplayerProject(
       reason: 'rules',
       ...(isWorldBudgetRefusal(result.diagnostics) ? { hint: 'world-budget' as const } : {}),
       detail: result.diagnostics.map((item) => item.message).join(' '),
+    }
+  const projection = projectRoomOutput(result.rules)
+  if (!projection.fits)
+    return {
+      ok: false,
+      reason: 'output',
+      projection,
+      detail: roomOutputDetail(projection),
     }
   return {
     ok: true,

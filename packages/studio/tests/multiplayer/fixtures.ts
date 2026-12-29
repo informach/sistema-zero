@@ -162,7 +162,12 @@ export function familyProjectScript(
   variant: RulesVariant,
   engine: FamilyEngine = 'game-2d',
 ): string {
-  const checked = validateRules(familyRules(variant, engine))
+  return projectScriptFor(familyRules(variant, engine), engine)
+}
+
+/** O script da coleta da família com outras regras (o mesmo jogo, as regras trocadas). */
+export function projectScriptFor(rules: Json, engine: FamilyEngine = 'game-2d'): string {
+  const checked = validateRules(rules)
   if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
   const { actions, ...configuration } = checked.value
   return [

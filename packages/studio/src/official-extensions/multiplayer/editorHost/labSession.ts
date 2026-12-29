@@ -17,6 +17,7 @@
  * Nada aqui é gravado no projeto. O DOM (quadros e ponte) fica com quem hospeda (`mount`).
  */
 import type { RulesArtifact } from '@sistemazero/core/multiplayer'
+import { projectRoomOutput } from '@sistemazero/core/multiplayer/output-projection'
 import type { ServerPythonParser } from '../../../python/language/serverSyntaxError'
 import type { PythonMultiplayerAdmission } from '../../../runtime/python/multiplayer/admission'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
@@ -31,6 +32,7 @@ import type {
   LocalMultiplayerExecution,
 } from '../bridge/localExecution'
 import { MULTIPLAYER_PREVIEW_LOADING, pageRunsCodeWhileParsing } from '../preview/enginePreludes'
+import { type RoomOutputNotice, roomOutputNotice } from '../roomOutput'
 import { createRoomClock, type RoomClock } from '../simulator/clock'
 import type { LocalRoomClient } from '../simulator/roomClient'
 import type { RoomSnapshot } from '../simulator/roomProtocol'
@@ -71,6 +73,11 @@ export interface LabState {
   readonly phase: LabPhase
   readonly problem: LabProblem | null
   readonly snapshot: RoomSnapshot | null
+  /**
+   * MP-58: o jogo roda aqui, mas a sala online não abriria (a saída projetada passa do teto, a
+   * mesma conta da recusa do servidor). Só aviso: o teste de quatro telas continua.
+   */
+  readonly notice?: RoomOutputNotice | null
 }
 
 export interface LabCompiled {
@@ -282,6 +289,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     )
     signal.throwIfAborted()
     compiled = result
+    set({ notice: roomOutputNotice(projectRoomOutput(result.rules)) })
     const opened = await deps.openRoom({ rules: result.rules, kernel, minimumPlayers: 2 })
     // Encerrada enquanto a sala abria: o teardown não a conhecia, então o Worker é descartado aqui.
     if (signal.aborted) {
@@ -675,7 +683,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       engineId = support.engineId
       lifetime = new AbortController()
       const signal = lifetime.signal
-      set({ phase: 'preparing', problem: null, snapshot: null })
+      set({ phase: 'preparing', problem: null, snapshot: null, notice: null })
       watchProject()
       try {
         kernel ??= await deps.loadKernel(signal)

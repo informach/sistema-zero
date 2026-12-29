@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
-import { familyProject, familyProjectFormat2 } from '../../../../tests/multiplayer/fixtures'
+import {
+  familyProject,
+  familyProjectFormat2,
+  familyRules,
+  projectScriptFor,
+} from '../../../../tests/multiplayer/fixtures'
 import { generateHTML } from '../../../generators/html'
 import {
   pythonDocument,
@@ -22,6 +27,41 @@ import {
 } from './world3dCaptureDocument'
 
 const signal = () => new AbortController().signal
+
+describe('MP-58: a recusa na publicação pela saída da sala', () => {
+  test('o jogo que mandaria às telas mais que o teto (com deltas) não abre sala', async () => {
+    // A coleta da família com 40 bolas se mexendo ao mesmo tempo.
+    const rules = familyRules('cooperative', 'game-2d') as {
+      entities: { id: string; maxInstances: number }[]
+    }
+    const crowded = {
+      ...rules,
+      entities: rules.entities.map((entity) =>
+        entity.id === 'ball' ? { ...entity, maxInstances: 40 } : entity,
+      ),
+    }
+    const raw = familyProject('cooperative', 'game-2d')
+    const result = await compileSavedMultiplayerProject(
+      { ...raw, files: { ...raw.files, 'script.js': projectScriptFor(crowded) } },
+      COMMITTED_KERNEL_HASH,
+      signal(),
+    )
+    if (result.ok || result.reason !== 'output') throw new Error('Esperava a recusa pela saída.')
+    expect(result.projection.fits).toBe(false)
+    expect(result.projection.bytesPerSecond).toBeGreaterThan(result.projection.limitBytesPerSecond)
+    expect(result.projection.definitions[0]?.definitionId).toBe('ball')
+    expect(result.detail).toContain('ball')
+  })
+
+  test('a coleta da família como ela é cabe e abre sala', async () => {
+    const result = await compileSavedMultiplayerProject(
+      familyProject('cooperative', 'game-2d'),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+    )
+    expect(result.ok).toBe(true)
+  })
+})
 
 describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.4)', () => {
   test('o Jogo 2D salvo compila com o mesmo resultado do laboratório e o manifesto do servidor', async () => {
