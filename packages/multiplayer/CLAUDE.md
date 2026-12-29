@@ -171,6 +171,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
   Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
   capacidade usa banco isolado (a contagem é global).
+- ⚠️ **A saída de um jogo pelas regras (MP-58, 29/12/2026).** `projectRoomOutput`
+  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala no ritmo
+  normal (15 Hz, quatro pessoas, todas as instâncias vivas) no mesmo JSON que o `RoomOutputBudget`
+  conta; `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel que ela nunca fica
+  abaixo do retrato real. Com o retrato INTEIRO a cada entrega, quase todos os jogos das fixtures
+  passam de 256 KiB/s (a corrida 2D real já manda 251 KiB/s; a 3D, 326): a recusa na publicação
+  ainda não existe e espera a decisão da dona (`docs/qa/multiplayer/MP-58-RECUSA-E-VOLTA-20261229.md`).
+  Não ligue a recusa sem essa decisão: ela recusaria a família, o Turtle, o Pygame Zero e os 3D.
 - ⚠️ **O certificado de carga tem escopo (MP-60).** `CapacityCertificate.scope` guarda o kernel
   (`COMMITTED_KERNEL_HASH`), os processos por nó (`KERNEL_PROCESSES_PER_NODE`, `process-pool.ts`),
   as réplicas e o `limitOverride` de `.railway/staging-services/multiplayer.json`. Mudou um deles

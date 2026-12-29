@@ -69,3 +69,11 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
 - **Endereço da sala sem rota padrão:** a sonda UDP falha numa rede sem saída; aí vale o endereço privado
   do nome do computador (nunca loopback, link-local ou público). Toda queda aparece no terminal
   ("Jogador N caiu..."), inclusive a da conexão lenta.
+- **A volta rápida depois da queda (MP-58, 29/12/2026, `docs/qa/multiplayer/MP-58-RECUSA-E-VOLTA-20261229.md`).**
+  A rede que some não fecha o TCP: o `cliente.py` lê pelo `_Leitor` (`select` a cada 0,25 s, nada se
+  perde) e, com a rodada correndo (`status` da sala `running`) e estados já chegando nesta conexão,
+  3 s sem nenhum byte (`SILENCIO_MAXIMO`) derrubam a conexão e a volta pela chave começa na hora. No
+  saguão, na pausa ou esperando a próxima rodada a sala fica calada sem ninguém ter caído: o vigia não
+  arma. A volta tenta logo e depois a cada segundo (`TEMPO_DA_TENTATIVA` de 2 s) até o prazo da sala
+  (`reconnectMs`); a janela de 60 s da sala não muda. O ensaio `multiplayer-rede-de-casa` exige a volta
+  em até `VOLTA_MAXIMA_SEGUNDOS` depois que a rede volta.
