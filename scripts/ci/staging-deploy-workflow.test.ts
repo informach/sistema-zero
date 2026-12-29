@@ -243,6 +243,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'studio-e2e-firefox-required': 5,
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
+    'studio-e2e-webkit-required': 5,
     'multiplayer-online-browser': 75,
     'multiplayer-online-modos': 75,
     'multiplayer-python-browser': 90,
@@ -543,7 +544,7 @@ echo POST-institutions
   }
 })
 
-test('Firefox preserva todos os casos em duas partes e o check obrigatório reprova falha, cancelamento ou skip', () => {
+test('Firefox preserva todos os casos em duas partes', () => {
   const matrix = jobs['studio-e2e-firefox']!
   expect(matrix.strategy?.matrix?.shard).toEqual([1, 2])
   expect(matrix['timeout-minutes']).toBe(20)
@@ -555,26 +556,32 @@ test('Firefox preserva todos os casos em duas partes e o check obrigatório repr
     // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
     'bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2',
   ])
-  const gate = jobs['studio-e2e-firefox-required']!
-  expect(gate.name).toBe('studio-e2e-firefox')
-  expect(gate.needs).toEqual(['studio-e2e-firefox'])
-  // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
-  expect(gate.if).toBe('${{ always() }}')
-  const step = gate.steps.find((step) => step.env?.FIREFOX_RESULT)
-  // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
-  expect(step?.env?.FIREFOX_RESULT).toBe('${{ needs.studio-e2e-firefox.result }}')
-  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-firefox')
-  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-firefox-required')
-  if (!step?.run) throw new Error('Agregador Firefox sem comando')
-  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
-  for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
-    const child = spawnSync(shell, ['-c', step.run], {
-      encoding: 'utf8',
-      windowsHide: true,
-      timeout: 5000,
-      env: { ...process.env, FIREFOX_RESULT: result },
-    })
-    expect(child.error).toBeUndefined()
-    expect(child.status).toBe(result === 'success' ? 0 : 1)
-  }
 })
+
+for (const browser of ['firefox', 'webkit']) {
+  test(`O resultado conjunto do ${browser} exige o sucesso da matriz inteira`, () => {
+    const id = `studio-e2e-${browser}`
+    const key = `${browser.toUpperCase()}_RESULT`
+    const gate = jobs[`${id}-required`]!
+    expect(gate.name).toBe(id)
+    expect(gate.needs).toEqual([id])
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+    expect(gate.if).toBe('${{ always() }}')
+    const step = gate.steps.find((step) => step.env?.[key])
+    expect(step?.env?.[key]).toBe(`\${{ needs.${id}.result }}`)
+    expect(jobs['deploy-staging']?.needs).toContain(id)
+    expect(jobs['deploy-staging']?.needs).toContain(`${id}-required`)
+    if (!step?.run) throw new Error(`Agregador ${browser} sem comando`)
+    const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+    for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
+      const child = spawnSync(shell, ['-c', step.run], {
+        encoding: 'utf8',
+        windowsHide: true,
+        timeout: 5000,
+        env: { ...process.env, [key]: result },
+      })
+      expect(child.error).toBeUndefined()
+      expect(child.status).toBe(result === 'success' ? 0 : 1)
+    }
+  })
+}

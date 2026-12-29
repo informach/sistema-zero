@@ -10,6 +10,11 @@ on:
       expected_sha:
         description: 'SHA completo de main com PR/CI/plano aprovados'
         required: true
+      initialize_platform:
+        description: 'Primeira implantação dos serviços novos selecionados (institutions, ai, multiplayer, escola)'
+        type: boolean
+        default: false
+        required: false
       initialize_recorder:
         description: 'Primeira implantação do gravador existente, sem deployment ativo'
         type: boolean
@@ -72,6 +77,8 @@ jobs:
           MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_PRODUCTION_MULTIPLAYER_SERVICE_ID }}
           EXPECTED_SHA: ${{ github.event.inputs.expected_sha }}
           SELECTED_SERVICES: ${{ github.event.inputs.services }}
+          PRODUCTION_PLATFORM_ID: ${{ vars.RAILWAY_PRODUCTION_MULTIPLAYER_SERVICE_ID }}
+          INITIALIZE_PLATFORM: ${{ github.event.inputs.initialize_platform }}
           INITIALIZE_RECORDER: ${{ github.event.inputs.initialize_recorder }}
           INITIALIZE_ARQUIPELAGO: ${{ github.event.inputs.initialize_arquipelago }}
         run: node scripts/ci/production-release.mjs deploy "$EXPECTED_SHA" "$SELECTED_SERVICES" "$RUNNER_TEMP/production-plan/railway-production-plan.json"

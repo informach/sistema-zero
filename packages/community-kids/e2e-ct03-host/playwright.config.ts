@@ -4,6 +4,7 @@ import { defineConfig } from '@playwright/test'
 const port = Number(process.env.CT03_HOST_PORT ?? 5213)
 const output = new URL('../../../.cache/ct03-host/', import.meta.url)
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: '.',
   testMatch: 'host.spec.ts',
   workers: 1,

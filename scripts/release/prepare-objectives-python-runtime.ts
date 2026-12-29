@@ -20,6 +20,7 @@ const releases: Record<
   'staging' | 'production',
   {
     releaseId: string
+    schoolOrigin?: string
     multiplayer?: true
     multiplayerPgzero?: true
     multiplayerPygame?: true
@@ -59,6 +60,15 @@ for (const environment of environments) {
       item.status === 'active' && item.deployment.release.profileId === 'python-browser',
   )
   assert(previous)
+  if (entry.schoolOrigin !== undefined) {
+    assert(['staging', 'production'].includes(environment))
+    assert.equal(
+      entry.schoolOrigin,
+      environment === 'staging'
+        ? 'https://escola-staging.up.railway.app'
+        : 'https://escola-production-05542496.up.railway.app',
+    )
+  }
   const plan = await preparePythonPromotion({
     version: 1,
     environment,
@@ -69,7 +79,9 @@ for (const environment of environments) {
           ? 'sistemazero-studio-artifacts-staging'
           : 'sistemazero-studio-artifacts',
       runtimeOrigin: baseline.previewOrigin,
-      parentOrigins: baseline.worker.parentOrigins,
+      parentOrigins: entry.schoolOrigin
+        ? [...new Set([...baseline.worker.parentOrigins, entry.schoolOrigin])]
+        : baseline.worker.parentOrigins,
     },
     distribution: {
       directory: resolve(`qualified/public/python/${distributionSha256}`),

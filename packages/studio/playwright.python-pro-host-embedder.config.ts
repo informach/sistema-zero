@@ -10,6 +10,7 @@ import { defineConfig, devices } from '@playwright/test'
 const port = process.env.PYTHON_PROBE_PORT ?? '5297'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-pro-host-embedder.spec.ts',
   fullyParallel: false,

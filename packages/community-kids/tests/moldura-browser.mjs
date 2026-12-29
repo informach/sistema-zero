@@ -91,6 +91,11 @@ await runKidsComponentBrowser(
           assert.equal(await page.locator('#kids-app-sidebar').getAttribute('aria-hidden'), 'true')
         }
       }
+      const mostrarMenu = async () => {
+        await page.getByRole('button', { name: 'Mostrar menu' }).click()
+        await navegacao.waitFor()
+        assert.equal(await navegacao.count(), 1, `${faixa}: um menu após abrir pela alça`)
+      }
       const dedo = async (nome) => {
         const pequenos = await visivel(
           page.locator('.kz-menu :is(a, button, summary)'),
@@ -214,11 +219,12 @@ await runKidsComponentBrowser(
       }
       await abrir('/quarto', 1440, 900)
       await foto('recolhido')
-      await page.getByRole('button', { name: 'Mostrar menu' }).click()
+      await mostrarMenu()
       await foto('alca')
 
       // ── Na galeria, só a Faísca começa com o menu recolhido ──
       await abrir('/pinta', 1440, 900)
+      if (faixa === 'faisca') await mostrarMenu()
       await page.getByRole('button', { name: 'Abrir criação' }).click()
       await page.waitForFunction(
         () => document.getElementById('kids-app-sidebar').offsetWidth === 0,

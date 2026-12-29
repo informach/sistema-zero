@@ -9,6 +9,8 @@ test('distinguishes provider access, missing objects and timeout without exposin
     ['Request returned 403', 'permission'],
     ['The specified key does not exist', 'not_found'],
     ['NoSuchKey', 'not_found'],
+    ['[hosted-stage:invalid-project]', 'hosted-invalid-project'],
+    ['[hosted-stage:private-value]', 'unclassified'],
     ['Unrecognized provider response', 'unclassified'],
   ]) {
     const result = classifyOperationalFailure('', `${stderr} ${secret}`)

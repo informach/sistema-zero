@@ -7,6 +7,19 @@ export function classifyOperationalFailure(stdout, stderr, timedOut = false) {
   } catch {
     return 'unclassified'
   }
+  // Return only a fixed stage, even when the child also emitted private data.
+  for (const phase of [
+    'configuration',
+    'deployment',
+    'history',
+    'policy',
+    'fixture',
+    'valid-project',
+    'invalid-project',
+    'cleanup',
+  ]) {
+    if (text.includes(`[hosted-stage:${phase}]`)) return `hosted-${phase}`
+  }
   if (/authentication|unauthorized|invalid.token|\b401\b|\[code: (10000|10001|10003)\]/i.test(text))
     return 'authentication'
   if (/forbidden|permission|\b403\b/i.test(text)) return 'permission'

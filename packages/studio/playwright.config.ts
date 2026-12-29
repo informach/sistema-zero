@@ -16,6 +16,7 @@ const reuseExistingServer = process.env.PW_REUSE_SERVER === '1'
 const outputDir = process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/playwright-results'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   outputDir,
   fullyParallel: true,

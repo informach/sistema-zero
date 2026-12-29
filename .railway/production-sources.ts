@@ -130,6 +130,8 @@ export const PRODUCTION_GITHUB_SOURCES = Object.freeze({
 } satisfies Record<ProductionApplicationName, SourceConfig>)
 
 export function productionSource(name: string): SourceConfig {
+  if (['escola', 'institutions', 'ai', 'multiplayer'].includes(name))
+    return { type: 'github', repo: 'informach/sistema-zero' }
   const known = PRODUCTION_APPLICATION_NAMES.find((candidate) => candidate === name)
   if (!known) throw new Error('Aplicação sem origem de produção homologada')
   return PRODUCTION_GITHUB_SOURCES[known]

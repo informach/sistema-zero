@@ -52,7 +52,6 @@
   transition:
     transform 0.16s,
     background 0.18s;
-  overflow-wrap: break-word;
 }
 .mt-estacao button svg {
   flex: none;
@@ -187,6 +186,7 @@
 }
 .mt-comandos button {
   flex: 1;
+  min-width: min-content;
   max-width: 195px;
   min-height: 55px;
 }
@@ -631,10 +631,6 @@
     flex: 1 1 0;
     min-width: 0;
     padding: 5px 4px;
-  }
-  /* Sem escolhas ao lado (mapa, lista, pixels, peças), o painel tem os controles e fica maior. */
-  .mt-corpo:not(:has(.mt-grupos)) {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   }
   .mt-corpo .mt-sinais {
     grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr));

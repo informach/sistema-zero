@@ -5,6 +5,7 @@ if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(baseURL).hostname))
   throw new Error('Parity E2E requires an isolated local community and synthetic account.')
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   outputDir: './.cache/playwright-results',
   workers: 1,
