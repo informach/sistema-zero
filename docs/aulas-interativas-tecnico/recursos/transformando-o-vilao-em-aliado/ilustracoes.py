@@ -50,6 +50,9 @@ D.update({
 'modelo':'<path fill="#ffce5d" d="M54 6L92 25V63L54 82L16 63V25Z"/><path fill="#6cacf5" d="M54 44L92 25V63L54 82Z"/><path fill="#76dcc2" d="M16 25L54 44L92 25L54 6Z"/>',
 'folha':'<path fill="#fff" d="M22 6H69L86 24V81H22Z"/><path d="M69 6V24H86M33 38H72M33 49H72M33 61H62"/>',
 })
+from abertura import ICONES
+D.update(ICONES)
+
 def icone(nome):
     return f'<svg aria-hidden="true" viewBox="0 0 108 88" class="vinheta"><g stroke="{INK}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">{D[nome]}</g></svg>'
 
@@ -61,7 +64,7 @@ def tira(esq,meio,dir,descricao):
     return f'<div class="tira" role="img" aria-label="{escape(descricao)}">'+('<i>'+icone(esq)+'</i><span>→</span><i>'+icone(meio)+'</i><span>→</span><i>'+icone(dir)+'</i></div>')
 
 TRILHAS=[
- ('filme','relogio','casa','Vídeo, tempo e rotina.'),
+ ('panela','chama','coracao','O jantar, o fogo e o interesse da criança.'),
  ('mochila','meias','chuva','O que lembrar e quando mudar de plano.'),
  ('filme','jogar','desenho','Assistir, jogar e criar.'),
  ('aviao2','aviao','fala','Compare os motores e conte o que viu.'),
