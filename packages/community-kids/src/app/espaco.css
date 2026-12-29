@@ -141,7 +141,8 @@
     .kz-eu__quarto > img {
       width: 100%;
     }
-    .kz-eu .kz-botao--grande {
+    /* Em EspacoNovo a ação principal ainda é Vamos. Em Espaco, é Mudar meu personagem. */
+    .kz-eu .kz-botao--grande.kz-botao--branco {
       min-height: var(--fx-toque);
       padding-inline: calc(var(--fx-toque) * 0.4);
       font-size: var(--fx-letra);

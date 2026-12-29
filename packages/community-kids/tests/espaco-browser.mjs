@@ -55,6 +55,22 @@ async function conferirCartaoDaFaisca(page) {
 
 async function conferirApelido(page) {
   await page.evaluate(() => document.fonts.ready)
+  const { searchParams } = new URL(page.url())
+  const medidas = {
+    explorador: [317, 58, 381, 70],
+    construtor: [286, 52, 335, 62],
+    inventor: [270, 50, 306, 58],
+  }[searchParams.get('faixa')]
+  if (medidas && page.viewportSize().width === 1440) {
+    const mudar = page.getByRole('link', { name: 'Mudar meu personagem' })
+    const { width, height } = await mudar.boundingBox()
+    const inicio = searchParams.get('cena') === 'vazia' ? 0 : 2
+    assert.deepEqual(
+      [Math.round(width), Math.round(height)],
+      medidas.slice(inicio, inicio + 2),
+      'Mudar meu personagem só assume o tamanho principal após a primeira conquista',
+    )
+  }
   const dados = await page.locator('.kz-eu__apelido').evaluate((linha) => {
     const titulo = linha.querySelector('h2').getBoundingClientRect()
     const caixa = linha.getBoundingClientRect()
