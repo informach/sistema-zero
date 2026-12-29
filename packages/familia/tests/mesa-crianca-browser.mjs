@@ -177,8 +177,8 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     const base = `${origin}/minha-familia/crianca/${THEO}`
     let fontes = false
-    for (const largura of [1440, 390]) {
-      await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
+    for (const largura of [1440, 390, 320]) {
+      await page.setViewportSize({ width: largura, height: largura < 768 ? 844 : 1000 })
       const abrir = async (consulta, onde) => {
         guarda = consulta.includes('guarda=1')
         pedidos.length = 0
@@ -196,9 +196,18 @@ await runFamiliaComponentBrowser(
         return abas
       }
       const foto = async (nome, onde) => {
-        if (largura === 390) await semRolagemLateral(page, onde)
+        if (largura < 768) await semRolagemLateral(page, onde)
         await letraMinima(page, onde)
+        const tamanho = page.viewportSize()
+        if (largura < 768 && !(await page.getByRole('dialog').count())) {
+          await page.setViewportSize({
+            width: largura,
+            height: await page.evaluate(() => document.documentElement.scrollHeight),
+          })
+          await page.evaluate(() => window.scrollTo(0, 0))
+        }
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
+        await page.setViewportSize(tamanho)
       }
 
       // Semana.
@@ -210,7 +219,7 @@ await runFamiliaComponentBrowser(
       )
       for (const titulo of ['O que contou nas aulas', 'Praticou nesta semana', 'Para conversar'])
         await page.getByRole('heading', { name: titulo }).waitFor()
-      await page.getByText('Mostra o que Theo fez, e não mede o quanto sabe.').waitFor()
+      await page.getByText(/Veja as habilidades que Theo praticou/).waitFor()
       await page
         .getByText(/54 min de 1 h 30/)
         .first()
@@ -360,7 +369,7 @@ await runFamiliaComponentBrowser(
       const colunas = await faixas.evaluate(
         (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length,
       )
-      assert.equal(colunas, largura === 390 ? 1 : 3, onde)
+      assert.equal(colunas, largura < 768 ? 1 : 3, onde)
       await conferirEspaco(page, /Quer só parar/, onde)
       await foto('perfil-guarda', onde)
     }
@@ -369,7 +378,7 @@ await runFamiliaComponentBrowser(
     // Numa aba à parte: os scripts do canvas não rodam fora dele e não contam como erro da tela.
     const prancha = await page.context().newPage()
     for (const [nome, largura] of PRANCHAS) {
-      await prancha.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
+      await prancha.setViewportSize({ width: largura, height: largura < 768 ? 844 : 1000 })
       await prancha.goto(pathToFileURL(join(TELAS, `${nome}.dc.html`)).href, {
         waitUntil: 'domcontentloaded',
       })

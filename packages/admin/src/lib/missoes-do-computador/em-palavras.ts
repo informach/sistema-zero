@@ -307,6 +307,10 @@ export function regraEmPalavras(c: SimConfig, regra: RegraDaMissao, s: Machine |
       return 'Testou o gravador com acesso mínimo e encerrou o uso'
     case 'publicado':
       return 'Testou e publicou a página no mural simulado'
+    case 'revisou':
+      return 'Registrou a primeira versão e salvou a revisão pedida'
+    case 'copiaLocal':
+      return `Abriu uma cópia de ${n.arquivo(a)} ${n.lugar('pc')} com a internet desligada`
     case 'revisao':
       return `Reabriu a cópia de ${n.arquivo(a)} com o nome ${v}`
     case 'digitou':
@@ -360,6 +364,10 @@ function acao(c: SimConfig, s: Machine, [chave, v]: Command): string {
       return 'Registrar uma hipótese inicial sem nota'
     case 'investigar':
       return `Registrar versão · ${c.lab ? (testar(c.lab, v) ?? 'Confira os dados') : c.title}`
+    case 'documentar':
+      return s.values.referencia
+        ? 'Salvar a segunda versão com as mudanças pedidas'
+        : 'Registrar a primeira versão no caderno'
     case 'revisarLab':
       return `Explicar a mudança · ${v}`
     case 'oficina':

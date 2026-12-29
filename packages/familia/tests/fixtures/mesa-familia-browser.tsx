@@ -49,18 +49,22 @@ function Tela() {
   if (pathname === '/minha-familia/criancas/nova')
     return <FamilyProfileCreationClient parentId={MARIANA} />
   if (pathname === '/minha-familia/fazer-junto')
-    return <FazerJunto kids={KIDS} viewerId={MARIANA} compraPelaConta />
+    return (
+      <FazerJunto
+        kids={variacao === 'uma-crianca' ? KIDS.slice(0, 1) : KIDS}
+        viewerId={MARIANA}
+        compraPelaConta
+      />
+    )
   return <VisaoGeralFamilia visao={visaoDeExemplo(variacao)} />
 }
 
 function Fixture() {
-  const criancas =
-    pathname === '/minha-familia/criancas' && variacao === 'uma-crianca'
-      ? [{ id: THEO, name: 'Theo', band: 'construtor' as const }]
-      : [
-          { id: THEO, name: 'Theo', band: 'construtor' as const },
-          { id: SOFIA, name: 'Sofia', band: 'explorador' as const },
-        ]
+  const criancas = visaoDeExemplo(variacao).criancas.map(({ id, name, band }) => ({
+    id,
+    name,
+    band,
+  }))
   return (
     <AppRouterContext.Provider value={router as never}>
       <PathnameContext.Provider value={pathname}>
@@ -68,7 +72,7 @@ function Fixture() {
           <CommunityFrame
             user={user}
             banner={null}
-            temCrianca
+            temCrianca={criancas.length > 0}
             criancas={criancas}
             nickname="Lua Criadora"
           >

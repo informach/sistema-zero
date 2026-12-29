@@ -19,10 +19,17 @@ export default async function FazerJuntoPage() {
   const directory = await readParentLearnerDirectory().catch(() => null)
   const kids =
     directory?.kind === 'ok'
-      ? directory.value.map((entry) => ({
-          id: parentDirectoryProfileId(entry),
-          name: entry.kind === 'legacy_profile' ? entry.profile.name : entry.profile.label,
-        }))
+      ? directory.value
+          .filter((entry) =>
+            entry.kind === 'legacy_profile'
+              ? entry.profile.admissionState !== 'pending'
+              : entry.profile.admission !== 'pending' &&
+                entry.profile.guardian.permissions.includes('organize_activities'),
+          )
+          .map((entry) => ({
+            id: parentDirectoryProfileId(entry),
+            name: entry.kind === 'legacy_profile' ? entry.profile.name : entry.profile.label,
+          }))
       : null
   return (
     <FazerJunto kids={kids} viewerId={session.id} compraPelaConta={isOwnCheckoutSession(session)} />

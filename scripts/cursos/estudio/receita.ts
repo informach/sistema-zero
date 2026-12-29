@@ -6,14 +6,17 @@ import { EDISVG_APP } from '../lib/edisvg'
 import { composicao, type Shot, tipos } from './camera'
 import { type Entry, clipId as id } from './catalogo'
 import { ehRosto, rostos } from './expressoes'
-import { CURSOS_DA_CENA_VIVA, isSpark, margemDeEdicao } from './faisca'
+import { CURSOS_DA_CENA_VIVA, gestosDoRoteiro, isSpark, margemDeEdicao } from './faisca'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
-import { narrar } from './voz'
 
-const { gestures, focusBox } = await import(
-  pathToFileURL(join(EDISVG_APP, '../../packages/edi-motion/src/acting.ts')).href
-)
+// A conferência editorial das receitas roda também no checkout isolado do Sistema Zero.
+// Sem o motor externo, só os gestos do roteiro local e as poses explícitas são conhecidos.
+// Para a montagem, o motor completo e o alinhador de fala continuam obrigatórios.
+const acting = join(EDISVG_APP, '../../packages/edi-motion/src/acting.ts')
+const motor = existsSync(acting) ? await import(pathToFileURL(acting).href) : null
+const voz = motor ? await import('./voz') : null
+const gestures = motor ? motor.gestures : gestosDoRoteiro
 const time = z.union([
   z.number().nonnegative(),
   z.string().min(1),
@@ -448,10 +451,12 @@ type Hands = {
   shots: Shot[]
 }
 export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
+  if (!motor || !voz) throw new Error('A montagem exige o motor EdiSVG e o alinhador de fala.')
+  const { focusBox } = motor
   const meta = inspect(e, r)
   const stops = e.c.eventos.filter((v: any) => v.pausaS)
   const margin = margemDeEdicao(e)
-  const voice = narrar(
+  const voice = voz.narrar(
     e.take,
     out,
     e.texto,
@@ -464,10 +469,10 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     e.curso === 'olitef-faisca-fundamentos' ||
       e.faixa === 'explorador' ||
       e.faixa === 'construtor' ||
-    e.faixa === 'inventor' ||
-    (e.faixa === 'realizador' && e.papel === 'aluno') ||
-    e.curso === 'computacao-visionario' ||
-    e.curso === 'computacao-arquiteto' ||
+      e.faixa === 'inventor' ||
+      (e.faixa === 'realizador' && e.papel === 'aluno') ||
+      e.curso === 'computacao-visionario' ||
+      e.curso === 'computacao-arquiteto' ||
       CURSOS_DA_CENA_VIVA.includes(e.curso) ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
     r.tratamentoVoz,
