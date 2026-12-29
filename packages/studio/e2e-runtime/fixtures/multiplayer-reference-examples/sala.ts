@@ -327,7 +327,14 @@ export async function levarAte(
 ) {
   const [tx, ty] = plano2d(plano, alvo)
   await focar(page, vaga)
-  for (let passo = 0; passo < 160; passo++) {
+  // O toque se ajusta à tela: com quatro telas Python no WebKit a sala anda devagar e um toque
+  // curto às vezes nem chega; numa tela rápida o mesmo toque passa do ponto. A cada toque o e2e
+  // mede quanto o personagem andou por milissegundo de seta e calcula o próximo para cobrir uma
+  // parte do que falta. O limite é de tempo, não de toques.
+  let ritmo = 0
+  let tempo = 160
+  const limite = Date.now() + 240_000
+  while (Date.now() < limite) {
     await semFalha(page)
     const atual = await sala(page)
     // A rodada acabou (a corrida tem vencedor): a sala não aceita mais o andar, e o que a partida
@@ -341,19 +348,31 @@ export async function levarAte(
     // Uma seta de cada vez, a do eixo que falta mais (duas juntas podem perder uma soltura).
     const lado = dx * direita[0] + dy * direita[1]
     const frente = dx * cima[0] + dy * cima[1]
-    const tecla =
-      Math.abs(lado) >= Math.abs(frente)
-        ? lado > 0
-          ? 'ArrowRight'
-          : 'ArrowLeft'
-        : frente > 0
-          ? 'ArrowUp'
-          : 'ArrowDown'
-    const tempo = distancia > 3 * tolerancia ? 160 : 50
+    const deLado = Math.abs(lado) >= Math.abs(frente)
+    const tecla = deLado
+      ? lado > 0
+        ? 'ArrowRight'
+        : 'ArrowLeft'
+      : frente > 0
+        ? 'ArrowUp'
+        : 'ArrowDown'
+    const falta = Math.abs(deLado ? lado : frente)
+    if (ritmo > 0) tempo = Math.min(400, Math.max(30, (0.6 * falta) / ritmo))
     await page.keyboard.down(tecla)
     await page.waitForTimeout(tempo)
     await page.keyboard.up(tecla)
-    await page.waitForTimeout(160)
+    // Espera o personagem parar (a sala pode mostrar o fim do movimento um pouco depois).
+    let antes = heroi(await sala(page), vaga, vaga, plano)
+    for (let espera = 0; espera < 8; espera++) {
+      await page.waitForTimeout(200)
+      const agora = heroi(await sala(page), vaga, vaga, plano)
+      const parado = Math.hypot(agora[0] - antes[0], agora[1] - antes[1]) < 1e-6
+      antes = agora
+      if (parado) break
+    }
+    const andou = Math.hypot(antes[0] - x, antes[1] - y)
+    if (andou > 1e-6) ritmo = ritmo > 0 ? (ritmo + andou / tempo) / 2 : andou / tempo
+    else tempo = Math.min(400, tempo * 2)
   }
   const [x, y] = heroi(await sala(page), vaga, vaga, plano)
   throw new Error(
@@ -419,8 +438,11 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
     // conta é das jogadas feitas (uma vez que acabou pelo relógio não soma).
     let total = 0
     const jogaram = new Set<number>()
+    // Andar é só na sua vez, e uma vez basta: quem andou e perdeu a vez pelo relógio (as telas
+    // demoram a receber o foco no WebKit) só soma quando a vez voltar.
+    const andaram = new Set<number>()
     let recusou = false
-    for (let jogada = 0; jogaram.size < VAGAS.length && jogada < 12; jogada++) {
+    for (let jogada = 0; jogaram.size < VAGAS.length && jogada < 24; jogada++) {
       const vez = await vezComFolga(page)
       if (!recusou) {
         // Fora da vez: outra pessoa aperta e a sala recusa (nada muda em nenhuma tela).
@@ -434,7 +456,10 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
         recusou = true
       }
       // Na sua vez, cada um anda só o seu personagem e soma 1.
-      if (!jogaram.has(vez)) await andarSo(page, focar, plano, vez, paraFora(vez))
+      if (!andaram.has(vez)) {
+        await andarSo(page, focar, plano, vez, paraFora(vez))
+        andaram.add(vez)
+      }
       await focar(page, vez)
       // Pôr o foco numa tela pode levar segundos (no WebKit): a vez pode ter acabado pelo relógio
       // nesse meio tempo, e aí a jogada fica para a próxima volta.
@@ -445,6 +470,8 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
         agora.turnDeadlineTick - agora.tick < 90
       )
         continue
+      // Quem já jogou joga de novo só longe do alvo (a partida não pode acabar antes dos quatro).
+      if (jogaram.has(vez) && total + 2 >= plano.alvo) continue
       await page.keyboard.press(plano.teclas.um)
       total += 1
       await esperarSala(

@@ -12,7 +12,11 @@
  */
 import { writeFileSync } from 'node:fs'
 import { multiplayerExamples } from '../../packages/studio/src/examples/multiplayer/catalog'
-import { kernelPoint, REACH } from '../../packages/studio/src/examples/multiplayer/rules'
+import {
+  HERO_START,
+  kernelPoint,
+  REACH,
+} from '../../packages/studio/src/examples/multiplayer/rules'
 import type { MultiplayerExample } from '../../packages/studio/src/examples/multiplayer/types'
 
 export type TipoDoPlano =
@@ -48,6 +52,11 @@ export interface PlanoDoExemplo {
     readonly lua: string
     readonly baus: readonly string[]
   }
+  /**
+   * Onde o personagem de cada vaga nasce (pontos do kernel): quem entra atrasado na partida ainda
+   * sabe de onde cada um saiu, mesmo se ele já andou.
+   */
+  readonly inicios: Readonly<Record<string, readonly number[]>>
   readonly itens: readonly (readonly number[])[]
   readonly bandeira: readonly number[] | null
   readonly chegada: readonly number[] | null
@@ -134,6 +143,9 @@ export function planoDoExemplo(example: MultiplayerExample): PlanoDoExemplo {
     dimensao: space.dimension,
     alcance: REACH * space.spread,
     teclas: teclasDo(example),
+    inicios: Object.fromEntries(
+      ([1, 2, 3, 4] as const).map((vaga) => [String(vaga), ponto(HERO_START[vaga])]),
+    ),
     ...dados,
   }
 }

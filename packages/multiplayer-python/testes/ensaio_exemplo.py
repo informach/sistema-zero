@@ -251,7 +251,12 @@ class Jogador:
         herois = self.herois()
         for vaga, posicao in herois.items():
             atual = self.plano_xy(posicao)
-            origem = self.origens.setdefault(vaga, atual)
+            # A origem é onde o personagem nasce (do plano), e não onde este computador o viu
+            # primeiro: quem abre a janela atrasado ainda vê quem andou antes (nos turnos a vez
+            # passa em segundos, e o Jogador 1 anda antes de o mais lento abrir).
+            inicio = self.plano.get('inicios', {}).get(str(vaga))
+            origem = self.origens.setdefault(
+                vaga, atual if inicio is None else self.plano_xy(inicio))
             if abs(atual[0] - origem[0]) + abs(atual[1] - origem[1]) > 0.3:
                 self.movidos.add(vaga)
         publico = self.publico()
