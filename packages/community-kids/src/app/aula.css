@@ -1126,14 +1126,12 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   padding: 0;
 }
 
-/* O cartão já identifica a prática. O título original e "Atividade
-   obrigatória" ficam para o leitor de tela. */
+/* O cartão leva o cabeçalho Faça você na barra. A exigência continua acessível. */
 .kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-missao-na-aula) {
   max-width: 69rem;
 }
 .kids-aula .sz-lesson-sections .sz-lesson-block:has(.kz-missao-na-aula) {
-  & .sz-lesson-requirement,
-  & .sz-lesson-activity > div:has(> .sz-lesson-chip) {
+  & .sz-lesson-requirement {
     position: absolute;
     width: 1px;
     height: 1px;

@@ -21,7 +21,8 @@ import { Balao, RotuloDaAtividade, usePecasDoKids } from '../kids'
 // Fora do bloco a prática é independente. Na aula a mesa tem dois tamanhos.
 export const DentroDoBloco = createContext<boolean | null>(null)
 
-export function BlocoFacaVoce({
+export function MolduraDaMissao({
+  rotulo,
   programa,
   faixa,
   concluiu,
@@ -29,12 +30,13 @@ export function BlocoFacaVoce({
 }: {
   faixa: AgeBand
   programa?: 'Digitação' | 'Oficina de Ideias' | null
+  rotulo?: ReactNode
   concluiu?: boolean
   children: ReactNode
 }) {
   const kids = usePecasDoKids()
   const nome = programa ?? 'Meu Computador'
-  const { icone: Icone, cor, nome: rotulo } = FACA_VOCE
+  const { icone: Icone, cor } = FACA_VOCE
   const [cheia, ampliar] = useState(false)
   useEffect(() => {
     if (concluiu) ampliar(false)
@@ -73,14 +75,15 @@ export function BlocoFacaVoce({
     >
       <header ref={barra}>
         <div>
-          {kids ? (
-            <RotuloDaAtividade icone={Icone} cor={cor}>
-              {rotulo}
-            </RotuloDaAtividade>
-          ) : (
-            <Icone aria-hidden />
-          )}
-          <strong>{nome}</strong>
+          {rotulo ??
+            (kids ? (
+              <RotuloDaAtividade icone={Icone} cor={cor}>
+                {FACA_VOCE.nome}
+              </RotuloDaAtividade>
+            ) : (
+              <Icone aria-hidden />
+            ))}
+          <h3>{nome}</h3>
         </div>
         <AcoesDaAtividade
           cheia={cheia}
@@ -142,9 +145,9 @@ export function MissaoNaAula({
   )
   // O ensaio avulso também usa o bloco, sem a linha de momentos do curso.
   return cheia === null ? (
-    <BlocoFacaVoce faixa={faixa} programa={programa}>
+    <MolduraDaMissao faixa={faixa} programa={programa}>
       {missao}
-    </BlocoFacaVoce>
+    </MolduraDaMissao>
   ) : (
     missao
   )

@@ -213,7 +213,12 @@
     margin-inline-end: auto;
     line-height: 1.15;
   }
-  .kz-missao-na-aula > header .kz-rotulo {
+  .kz-missao-na-aula > header h3 {
+    margin: 0;
+    font: inherit;
+    font-weight: 800;
+  }
+  .kz-missao-na-aula > header :is(.kz-rotulo, .sz-lesson-chip) {
     align-self: center;
     flex: none;
   }
