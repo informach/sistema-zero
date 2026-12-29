@@ -37,12 +37,16 @@ export interface PlanoDoExemplo {
   readonly dimensao: '2d' | '3d'
   /** Distância para encostar (unidades do kernel). */
   readonly alcance: number
-  /** As teclas que o exemplo ensina: o que soma 1, o Espaço e as equipes (Sol e Lua). */
+  /**
+   * As teclas que o exemplo ensina (nomes do Playwright): o que soma 1, o Espaço, as equipes (Sol
+   * e Lua) e, no híbrido, a de cada baú (o número dele, na ordem de `baus`).
+   */
   readonly teclas: {
     readonly um: string
     readonly espaco: string
     readonly sol: string
     readonly lua: string
+    readonly baus: readonly string[]
   }
   readonly itens: readonly (readonly number[])[]
   readonly bandeira: readonly number[] | null
@@ -55,13 +59,20 @@ export interface PlanoDoExemplo {
   readonly equipes: readonly string[]
 }
 
-/** As teclas na tela da criança: no plano, 1 e S/L; nos motores 3D JavaScript, Q e Q/E. */
+/**
+ * As teclas na tela da criança: no plano, 1 e S/L; nos motores 3D JavaScript, Q e Q/E. Os baús do
+ * híbrido são 1, 2 e 3 em todos os motores.
+ */
 function teclasDo(example: MultiplayerExample) {
   const tresD =
     example.project.programmingLanguage === 'javascript' && example.space.dimension === '3d'
+  const baus =
+    example.blueprint.kind === 'hybrid'
+      ? ['1', '2', '3'].slice(0, example.blueprint.theme.chests.length)
+      : []
   return tresD
-    ? { um: 'q', espaco: 'Space', sol: 'q', lua: 'e' }
-    : { um: '1', espaco: 'Space', sol: 's', lua: 'l' }
+    ? { um: 'q', espaco: 'Space', sol: 'q', lua: 'e', baus }
+    : { um: '1', espaco: 'Space', sol: 's', lua: 'l', baus }
 }
 
 export function planoDoExemplo(example: MultiplayerExample): PlanoDoExemplo {

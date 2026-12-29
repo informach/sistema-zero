@@ -80,6 +80,29 @@ const KEYS = {
 
 const AMOUNT_KEYS = [KEYS.one, KEYS.two, KEYS.three] as const
 
+/**
+ * As teclas dos baús do híbrido: o número do baú, também nos motores 3D (o menu comum das teclas 3D
+ * tem 1, 2 e 3). Cada aperto pede UM baú: a sala confere cada pedido com a revisão que a tela viu,
+ * e um segundo pedido no mesmo instante chegaria velho e seria recusado.
+ */
+const CHEST_KEYS = [
+  {
+    flat: '1',
+    codeName: 'Digit1',
+    python: { turtle: '1', pgzero: 'keys.K_1', pygame: 'pygame.K_1', raylib: 'KEY_ONE' },
+  },
+  {
+    flat: '2',
+    codeName: 'Digit2',
+    python: { turtle: '2', pgzero: 'keys.K_2', pygame: 'pygame.K_2', raylib: 'KEY_TWO' },
+  },
+  {
+    flat: '3',
+    codeName: 'Digit3',
+    python: { turtle: '3', pgzero: 'keys.K_3', pygame: 'pygame.K_3', raylib: 'KEY_THREE' },
+  },
+] as const satisfies readonly Press['key'][]
+
 /** A ajuda das teclas que somam: "1 ou 2" no plano, "Q ou E" nos motores 3D. */
 export function amountKeys(maxStep: number, threeD: boolean): Key[] {
   return AMOUNT_KEYS.slice(0, maxStep).map((key, index) => ({
@@ -175,12 +198,12 @@ function plan(blueprint: ExampleBlueprint, scene: ExampleScene): LocalPlan {
       const chests = blueprint.theme.chests.length
       return {
         presses: [
-          {
-            key: KEYS.space,
-            // Pede cada baú pela referência dele; o servidor só abre o que está perto de você.
-            javascript: `for (let bau = 20; bau < ${20 + chests}; bau++) { mp.requestAction('abrir-bau', [bau, 0, 1, 0]); }`,
-            python: `for bau in range(20, ${20 + chests}):\n    sz.request_action("abrir-bau", [bau, 0, 1, 0])`,
-          },
+          // A tecla do baú pede ESTE baú pela referência dele; o servidor só abre o que está perto.
+          ...CHEST_KEYS.slice(0, chests).map((key, index) => ({
+            key,
+            javascript: `mp.requestAction('abrir-bau', [${20 + index}, 0, 1, 0]);`,
+            python: `sz.request_action("abrir-bau", [${20 + index}, 0, 1, 0])`,
+          })),
           {
             key: KEYS.sun,
             javascript: "mp.submitTurn('escolher-equipe', [0]);",

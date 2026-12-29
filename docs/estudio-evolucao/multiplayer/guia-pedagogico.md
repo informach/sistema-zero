@@ -14,7 +14,17 @@ Este guia é para a equipe que prepara aulas e jogos com o Multiplayer do Estúd
 - **Os exemplos não substituem os cursos.** Ilha do Farol, Chave, Jardim e Cadê seguem como estão;
   nenhum exemplo tem o nome de um curso nem troca uma aula.
 - **Arte só do motor:** formas e cores do próprio motor (retângulos, círculos, cubos, o texto da
-  tela). Quem quiser personagens desenhados usa o Pinta (2D) ou o Molda (3D) depois.
+  tela). Quem quiser personagens desenhados usa o Pinta (2D) ou o Molda (3D) depois. O Pygame Zero
+  é a exceção que confirma a regra: o `Actor` só nasce de uma imagem do projeto, então o exemplo usa
+  o desenho `jogador` que a galeria já tem (Bolhas que se Dividem), com um círculo da cor de cada
+  vaga embaixo. "Usar este exemplo" acrescenta esse desenho ao projeto, e a criança troca pelo dela
+  no Pinta.
+- **No Python, cada jogador tem o seu personagem na tela (29/12/2026):** quando a partida começa,
+  o programa cria um objeto do motor para cada jogador (a tartaruga no Turtle, o `Actor` no Pygame
+  Zero, o `Sprite` no pygame-ce, o `Vector2` no Raylib 2D e o `Vector3` no Raylib 3D), liga à
+  partida (`sz.bind_player`) e pede as setas para o seu (`sz.use_player_controls`). Sem isso as setas
+  não andam: no Python, a tela só manda as setas para o objeto que o programa ligou e pediu (o
+  e2e e a execução nativa da MP-51 acharam isso nos 16 exemplos Python).
 - **De 2 a 4 pessoas** em todos os exemplos. O executor joga cada um com quatro pessoas e os de
   turnos e os híbridos também com duas.
 
@@ -57,6 +67,12 @@ Todo exemplo separa duas coisas, e o guia de cada um lista as duas (`sharedState
 As teclas **pedem** jogadas (`mp.submitTurn`, `mp.requestAction`; `sz.submit_turn`,
 `sz.request_action`). A sala pode recusar, e a tela continua igual.
 
+**Um pedido por aperto.** A sala confere cada pedido com o estado que a tela viu (a revisão). Dois
+pedidos da mesma tela no mesmo instante: o primeiro é conferido e o segundo chega velho e é
+recusado. Por isso o híbrido tem uma tecla para cada baú (o número dele), e não um laço que pede
+todos de uma vez: a execução nativa da MP-51 (29/12/2026) mostrou que, com o laço, só o primeiro baú
+abria.
+
 ## Os 33 exemplos
 
 | # | Motor | Modo | Nome | O que acontece | `id` |
@@ -96,9 +112,9 @@ As teclas **pedem** jogadas (`mp.submitTurn`, `mp.requestAction`; `sz.submit_tur
 | 33 | Raylib 3D | Ação | Bandeira na Montanha | Corra até a bandeira e aperte o botão. O primeiro pedido confirmado vence. | `multiplayer:python-raylib-3d:acao` |
 
 Teclas: setas para andar; **1, 2 ou 3** para somar nos turnos do plano (**Q, E ou R** nos motores
-3D, que só têm as teclas do menu comum); **espaço** para pegar a bandeira, marcar a estrela (Turtle)
-ou abrir o baú (híbridos); **S** ou **L** para escolher a equipe no híbrido do plano (**Q** ou **E**
-no 3D).
+3D); **espaço** para pegar a bandeira ou marcar a estrela (Turtle); nos híbridos, **1, 2 ou 3** para
+abrir o baú com esse número (os baús ficam em fila, da esquerda para a direita; o Jogo 3D tem dois,
+1 e 2) e **S** ou **L** para escolher a equipe (**Q** ou **E** no 3D).
 
 ## Como usar com a turma
 

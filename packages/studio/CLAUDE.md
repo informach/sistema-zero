@@ -293,6 +293,35 @@ Recibo: `docs/qa/multiplayer/MP-52-ZAPPY-20261224.md`. O que não pode regredir:
 - Testes: `multiplayer/knowledge.test.ts` e `tests/multiplayer/tutor-safety.test.ts` (o caso do plano,
   19 pedidos hostis e 12 legítimos parecidos).
 
+## MP-51: a tela de cada exemplo e o pacote local (29/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-51-E2E-E-NATIVO-20261229.md`. O que não pode regredir:
+
+- **"O que a sala confirmou"** (`editorHost/LabRoomState.tsx`, no laboratório da equipe): fechado,
+  não desenha nada; aberto, uma linha por tela (passo, vez ou fim, valores, equipes e metas) e o
+  mesmo estado em `data-lab-room-state` (JSON do `RoomSnapshot`: `stats` e o `confirmed.publicState`
+  de cada vista). Os e2e dos exemplos leem esse atributo; não mude a forma sem mudar
+  `e2e-runtime/fixtures/multiplayer-reference-examples/sala.ts`.
+- **e2e da tela de cada exemplo:** `e2e-runtime/multiplayer-reference-examples.spec.ts` (os 17
+  JavaScript no playground, `playwright.multiplayer-reference-examples.config.ts`) e
+  `e2e-runtime/python-multiplayer-reference-examples.spec.ts` (os 16 Python na bancada do "Baixar
+  o código" com `laboratorio: true`, que liga `multiplayerLab` e `showExamples`). O plano de cada
+  exemplo sai do catálogo (`scripts/multiplayer/exemplos-de-referencia.ts`, também usado pelo
+  pacote local). Job `multiplayer-exemplos` (três navegadores em duas partes) e
+  `multiplayer-exemplos-nativo` (os zips Python baixados, nos três sistemas).
+- **Python: o personagem ligado.** Com a execução protegida, a tela só manda as setas para o
+  objeto que o programa liga (`sz.bind_player`) e pede (`sz.use_player_controls`); o pacote local
+  também (`Partida._controles`). Os exemplos Python criam um objeto do motor por jogador quando a
+  partida começa (`pyCharacter` em `programs.ts`) e o `requiredBlocks` exige os quatro blocos
+  (`for_each_player`, `bind_player`, `my_player`, `use_player_controls`). O Pygame Zero usa o
+  desenho `jogador` da galeria (Bolhas que se Dividem), que vai em `project.assets` e que a seção
+  acrescenta ao projeto antes de trocar o `main.py` (`addAsset`).
+- **Um pedido por aperto.** O kernel confere `expectedRevision` e TODO comando processado (aceito
+  ou recusado) sobe a revisão: dois pedidos da mesma tela no mesmo quadro, o segundo é recusado
+  como velho. Os híbridos pediam os três baús num laço e só o primeiro valia (achado da execução
+  nativa); agora cada baú tem a sua tecla (1, 2, 3, também `Digit1..3` no Jogo 3D), com os baús em
+  fila da esquerda para a direita. Não volte a pedir em laço num exemplo.
+
 ## MP-51: os 33 projetos de referência do Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:

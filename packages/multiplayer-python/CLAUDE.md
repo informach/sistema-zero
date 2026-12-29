@@ -62,6 +62,13 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
   rede Docker `--internal`, `scripts/multiplayer/rede-de-casa.ts`) e `multiplayer-raylib-mac`
   (`--gl-por-software-mac`: `testes/mac_gl_por_software.py` tira o `NSOpenGLPFAAccelerated` só no venv do
   ensaio; o runner não tem placa de vídeo).
+- **Exemplos de referência no pacote local (MP-51, 29/12/2026):** `scripts/test-local-multiplayer.ts
+  --baixados <pasta> --exemplos` joga os zips dos exemplos Python que o e2e baixou. O venv do ensaio
+  recebe `testes/ensaio_exemplo.py` por um `.pth` (como o `mac_gl_por_software.py`); ele só age com
+  `SZ_ENSAIO_EXEMPLO` (o plano do exemplo, dado só aos computadores): envolve a `Partida` no ponto
+  seguro, põe a direção das setas no `direcao()` da porta do motor e as teclas do exemplo na
+  biblioteca gráfica (evento `KEYDOWN` do pygame, `is_key_pressed` do pyray, `onkey` da tela do
+  Turtle), e imprime `RELATORIO` com a decisão da sala no fim. Nada disso vai no zip.
 - **`--registro` (escondido, só ensaios):** a sala escreve o `publicHash` do kernel por tick e as
   entradas (vaga e endereço); cada `jogar_em_rede.py` escreve o hash que `registro.hash_publico`
   recalcula do estado público recebido (JSON do kernel: ordem dos campos e números do JavaScript). Mudou o

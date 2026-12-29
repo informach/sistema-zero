@@ -27,7 +27,6 @@ import time
 
 _PLANO = os.environ.get('SZ_ENSAIO_EXEMPLO')
 _LIMITE = 100.0
-_AQUECER = 0.4
 # A equipe de cada vaga no híbrido (0 = a primeira, 1 = a segunda), como no executor do catálogo.
 _ESCOLHA = {1: 0, 2: 1, 3: 1, 4: 0}
 
@@ -46,6 +45,7 @@ class _Teclas:
         self.pendentes = set()
         self.raylib = None
         self.turtle_ouvintes = {}
+        self.fechar_turtle = False
         if motor in ('python-raylib-2d', 'python-raylib-3d'):
             import pyray
             self.raylib = pyray
@@ -83,6 +83,13 @@ class _Teclas:
         return {'1': pygame.K_1, '2': pygame.K_2, '3': pygame.K_3, 'espaco': pygame.K_SPACE,
                 's': pygame.K_s, 'l': pygame.K_l}[nome]
 
+    def depois_do_ponto(self):
+        """Fora do ponto seguro e de qualquer `update()`: a janela do Turtle fecha (como o X)."""
+        if self.fechar_turtle:
+            import turtle
+            self.fechar_turtle = False
+            turtle.Screen().ontimer(turtle.bye, 1)
+
     def novo_quadro(self):
         """Uma tecla do Raylib fica 'apertada agora' durante um quadro do programa."""
         self.pendentes.clear()
@@ -110,8 +117,11 @@ class _Teclas:
 
     def fechar(self, motor_da_partida):
         if self.motor == 'python-turtle':
-            import turtle
-            turtle.Screen().ontimer(motor_da_partida.encerrar, 1)
+            # A partida para de usar a tela (o próximo tique da porta não faz nada). A janela fecha
+            # só depois deste ponto seguro (`depois_do_ponto`): um `ontimer` dispara dentro do
+            # `update()` do Tk, e fechar no meio do desenho das tartarugas derruba o tique.
+            motor_da_partida._ligado = False
+            self.fechar_turtle = True
         elif self.raylib is not None:
             self.fechar_raylib = True
         else:
@@ -132,7 +142,6 @@ class Jogador:
         self.movidos = set()
         self.vezes = set()
         self.aquecido = False
-        self.aquecendo_desde = None
         self.visitados = 0
         self.esperar_ate = 0.0
         self.apertos = []
@@ -232,19 +241,23 @@ class Jogador:
             self.relatar(False)
             return
         eu = self.partida.vaga
-        minha_vez = publico['mode'] != 'turn-based' or publico['currentPlayer'] == eu
+        por_vez = publico['mode'] == 'turn-based'
+        minha_vez = not por_vez or publico['currentPlayer'] == eu
         if not self.aquecido:
+            # Primeiro cada um anda um pouco para fora, para o lado do seu canto (na sua vez, nos
+            # turnos), longe dos itens, da bandeira e da chegada: a seta fica apertada até a sala
+            # mostrar o personagem andando.
             if not minha_vez:
                 return
-            if self.aquecendo_desde is None:
-                self.aquecendo_desde = agora
             if eu in self.movidos:
                 self.direcao = (0, 0)
                 self.aquecido = True
-            elif agora - self.aquecendo_desde < _AQUECER:
-                self.direcao = (1, 0)
-            else:
-                self.direcao = (0, 0)
+            elif eu in self.origens:
+                self.direcao = (1 if self.origens[eu][0] > 0 else -1, 0)
+            return
+        # Fora dos turnos, o jogo do exemplo só começa quando este computador viu todos andarem.
+        if not por_vez and not set(publico['players']) <= self.movidos:
+            self.direcao = (0, 0)
             return
         getattr(self, '_' + self.plano['tipo'])(agora, eu, publico)
 
@@ -314,11 +327,11 @@ class Jogador:
     def _hibrido(self, agora, eu, publico):
         fase = publico['phaseId']
         if fase == 'juntos':
-            # Cada um abre o baú do seu lado: o Espaço pede todos, a sala só abre o que está perto.
+            # Cada um abre um baú: chega perto e aperta o número dele (a referência do baú).
             baus = self.plano['baus']
             if eu - 1 < len(baus):
                 if self.andar_ate(baus[eu - 1], self.plano['alcance'] * 0.6):
-                    self.apertar('espaco', agora, 1.0)
+                    self.apertar(str(eu), agora, 1.0)
             else:
                 self.direcao = (0, 0)
         elif fase == 'vez':
@@ -369,7 +382,11 @@ def _instalar(modulo):
         jogador = getattr(self, '_ensaio_exemplo', None)
         if jogador is not None:
             jogador.passo(agora)
-        return ponto_seguro(self, agora)
+        try:
+            return ponto_seguro(self, agora)
+        finally:
+            if jogador is not None:
+                jogador.teclas.depois_do_ponto()
 
     Partida.__init__ = __init__
     Partida.ponto_seguro = ponto

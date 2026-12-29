@@ -20,6 +20,8 @@ export default defineConfig({
   testDir: './e2e-runtime',
   testMatch: ['multiplayer-reference-examples.spec.ts'],
   outputDir,
+  // Partes por caso, não por arquivo: o job divide os exemplos com `--shard` (um worker só).
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
   workers: 1,

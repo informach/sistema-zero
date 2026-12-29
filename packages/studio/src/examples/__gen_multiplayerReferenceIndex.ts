@@ -141,7 +141,7 @@ export const MULTIPLAYER_REFERENCE_INDEX: readonly MultiplayerReferenceIndexEntr
       'Três partes na mesma sala: a turma abre os baús, cada um escolhe a equipe na vez e as equipes Sol e Lua disputam as estrelas.',
     steps: [
       'Abra a partida com 2, 3 ou 4 pessoas.',
-      'Parte 1, juntos: chegue perto de um baú e aperte a barra de espaço.',
+      'Parte 1, juntos: chegue perto de um baú e aperte o número dele: 1 (esquerda), 2 (meio) ou 3 (direita).',
       'Quando todos os baús abrirem, começa a parte 2.',
       'Parte 2, na sua vez: aperte S para a equipe Sol ou L para a equipe Lua.',
       'Quando todos escolherem, começa a parte 3.',
@@ -448,7 +448,7 @@ export const MULTIPLAYER_REFERENCE_INDEX: readonly MultiplayerReferenceIndexEntr
       'Três partes na mesma sala: a turma abre os baús, cada um escolhe a equipe na vez e as equipes Sol e Lua disputam as estrelas.',
     steps: [
       'Abra a partida com 2, 3 ou 4 pessoas.',
-      'Parte 1, juntos: chegue perto de um baú e aperte a barra de espaço.',
+      'Parte 1, juntos: chegue perto de um baú e aperte o número dele: 1 (esquerda) ou 2 (direita).',
       'Quando todos os baús abrirem, começa a parte 2.',
       'Parte 2, na sua vez: aperte Q para a equipe Sol ou E para a equipe Lua.',
       'Quando todos escolherem, começa a parte 3.',
@@ -1026,7 +1026,7 @@ export const MULTIPLAYER_REFERENCE_INDEX: readonly MultiplayerReferenceIndexEntr
       'Três partes na mesma sala: a turma abre os baús, cada um escolhe a equipe na vez e as equipes Sol e Lua disputam as estrelas.',
     steps: [
       'Abra a partida com 2, 3 ou 4 pessoas.',
-      'Parte 1, juntos: chegue perto de um baú e aperte a barra de espaço.',
+      'Parte 1, juntos: chegue perto de um baú e aperte o número dele: 1 (esquerda), 2 (meio) ou 3 (direita).',
       'Quando todos os baús abrirem, começa a parte 2.',
       'Parte 2, na sua vez: aperte S para a equipe Sol ou L para a equipe Lua.',
       'Quando todos escolherem, começa a parte 3.',

@@ -304,6 +304,12 @@ export const placarDa = (tela: EstadoDaTela, equipe: string) =>
   tela.teams.find((item) => item.teamId === equipe)?.score
 
 /**
+ * A seta para fora, para o lado do canto de cada um (1 e 3 à esquerda, 2 e 4 à direita): andar não
+ * chega perto dos itens, da bandeira nem da chegada, que ficam para o meio.
+ */
+const paraFora = (vaga: number) => (vaga % 2 === 1 ? 'ArrowLeft' : 'ArrowRight')
+
+/**
  * Joga um pedaço do exemplo pelas telas e confere, a cada passo, o que a sala decidiu:
  * - turnos: a vez passa pelos quatro (cada um anda e soma 1 na sua vez; fora da vez, nada muda);
  * - os outros: cada um anda só o seu personagem; depois o Jogador 1 faz o que o exemplo pede
@@ -318,7 +324,7 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
         (atual) => VAGAS.every((vista) => estado(atual, vista).currentPlayer === vaga),
         `a vez não chegou ao Jogador ${vaga}`,
       )
-      await andarSo(page, focar, plano, vaga)
+      await andarSo(page, focar, plano, vaga, paraFora(vaga))
       if (vaga === 1) {
         // Fora da vez: o Jogador 2 aperta e a sala recusa (nada muda em nenhuma tela).
         await focar(page, 2)
@@ -343,8 +349,9 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
   }
   let direita: [number, number] = [1, 0]
   for (const vaga of VAGAS) {
-    const vetor = await andarSo(page, focar, plano, vaga)
-    if (vaga === 1) direita = vetor
+    const vetor = await andarSo(page, focar, plano, vaga, paraFora(vaga))
+    // O Jogador 1 andou para a esquerda: a seta da direita é o contrário.
+    if (vaga === 1) direita = [-vetor[0], -vetor[1]]
   }
   const cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
   const alcance = plano.alcance
@@ -411,9 +418,10 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
       break
     }
     case 'hibrido': {
+      // O baú mais perto, pedido pela tecla dele (o número): uma referência por aperto.
       const bau = maisPerto(await sala(page), plano, 1, plano.baus)
       await levarAte(page, focar, plano, 1, bau, alcance * 0.6, direita, cima)
-      await page.keyboard.press(plano.teclas.espaco)
+      await page.keyboard.press(plano.teclas.baus[plano.baus.indexOf(bau)]!)
       await esperarSala(
         page,
         (atual) => VAGAS.every((vista) => (meta(estado(atual, vista))?.progress ?? 0) >= 1),

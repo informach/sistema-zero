@@ -19,7 +19,8 @@ const janela = process.env.PLAYWRIGHT_WEBGL_WINDOW === '1'
 export default defineConfig({
   testDir: './e2e-runtime',
   testMatch: 'python-multiplayer-reference-examples.spec.ts',
-  fullyParallel: false,
+  // Partes por caso, não por arquivo: o job divide os exemplos com `--shard` (um worker só).
+  fullyParallel: true,
   workers: 1,
   retries: 0,
   timeout: 900_000,

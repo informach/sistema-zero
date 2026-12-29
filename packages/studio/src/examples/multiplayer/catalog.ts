@@ -333,7 +333,7 @@ function texts(definition: MultiplayerExampleDefinition) {
         summary: `Três partes na mesma sala: a turma abre os baús, cada um escolhe a equipe na vez e as equipes ${sun.label} e ${moon.label} disputam as estrelas.`,
         steps: [
           start,
-          'Parte 1, juntos: chegue perto de um baú e aperte a barra de espaço.',
+          `Parte 1, juntos: chegue perto de um baú e aperte o número dele: ${chestNames(blueprint.theme.chests.length)}.`,
           'Quando todos os baús abrirem, começa a parte 2.',
           `Parte 2, na sua vez: aperte ${sunKey} para a equipe ${sun.label} ou ${moonKey} para a equipe ${moon.label}.`,
           'Quando todos escolherem, começa a parte 3.',
@@ -495,8 +495,15 @@ const RACE_HELP = 'Setas: andar. Chegue primeiro!'
 const FLAG_HELP = 'Setas: andar. Espaço perto da bandeira: pegar.'
 const turnHelp = (maxStep: number, threeD: boolean) =>
   `Na sua vez, aperte ${(threeD ? ['Q', 'E', 'R'] : ['1', '2', '3']).slice(0, maxStep).join(' ou ')}.`
-const hybridHelp = (threeD: boolean) =>
-  `Espaço: abrir baú. ${threeD ? 'Q' : 'S'}: equipe Sol. ${threeD ? 'E' : 'L'}: equipe Lua.`
+/** Os baús do híbrido ficam numa fila, da esquerda para a direita: o número diz qual é. */
+const chestNames = (chests: number) => {
+  const names = (chests === 2 ? ['esquerda', 'direita'] : ['esquerda', 'meio', 'direita']).map(
+    (name, index) => `${index + 1} (${name})`,
+  )
+  return `${names.slice(0, -1).join(', ')} ou ${names.at(-1)}`
+}
+const hybridHelp = (threeD: boolean, chests: number) =>
+  `${chests === 2 ? '1 ou 2' : '1, 2 ou 3'}: abrir o baú. ${threeD ? 'Q' : 'S'}: equipe Sol. ${threeD ? 'E' : 'L'}: equipe Lua.`
 
 const TEAMS = [
   { id: 'sol', label: 'Sol' },
@@ -554,7 +561,7 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
     scene: scene(
       'Festival do Pomar',
       'Abram os baús juntos!',
-      hybridHelp(false),
+      hybridHelp(false, 3),
       '#14532d',
       '#166534',
       { done: 'Baús abertos! Na sua vez, escolha a equipe.' },
@@ -563,9 +570,9 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
       kind: 'hybrid',
       theme: {
         chests: [
-          [-2, 0],
-          [2, 0],
-          [0, -2],
+          [-3, 0],
+          [0, 0],
+          [3, 0],
         ],
         stars: [
           [-5, 1],
@@ -679,7 +686,7 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
     scene: scene(
       'Expedição no Parque',
       'Abram os baús juntos!',
-      hybridHelp(true),
+      hybridHelp(true, 2),
       '#bae6fd',
       '#4ade80',
       { done: 'Baús abertos! Na sua vez, escolha a equipe.' },
@@ -895,7 +902,7 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
     scene: scene(
       'Feira da Vila',
       'Abram os baús juntos!',
-      hybridHelp(false),
+      hybridHelp(false, 3),
       '#1f2937',
       '#4b5563',
       {
@@ -906,9 +913,9 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
       kind: 'hybrid',
       theme: {
         chests: [
-          [-2, 0],
-          [2, 0],
-          [0, -2],
+          [-3, 0],
+          [0, 0],
+          [3, 0],
         ],
         stars: [
           [-5, 1],
