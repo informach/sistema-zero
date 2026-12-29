@@ -14,6 +14,20 @@ import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
+/** Só a disponibilidade das ferramentas condiciona o saldo. O avatar, o cadastro e as
+ * indicações podem demorar sem atrasar o início dessa consulta. */
+async function readContaAi(): Promise<ContaDados['ai']> {
+  const progress = await shell.members.getGamificationReadonly().catch(() => null)
+  const tools = progress?.status === 200 ? learnerTools(progress.body) : null
+  if (!tools?.capabilities.includes('ai')) return null
+  const credits = await shell.members.getAiCreditsReadonly().catch(() => null)
+  return {
+    credits: credits?.status === 200 ? (credits.body ?? null) : null,
+    voiceConfigured: isVoiceInputConfigured(),
+    pensaUnlocked: tools.capabilities.includes('pensa'),
+  }
+}
+
 /**
  * A Conta (Mesa da família, lote 6, 16/12/2026): tudo em paralelo e em melhor esforço. Sem
  * cadastro do Auth valem as claims da sessão (sem o telefone); sem sessão, `null` (o layout já
@@ -26,10 +40,10 @@ import { shell } from '@/server/shell-context'
 export async function readConta(): Promise<ContaDados | null> {
   const session = await getSession()
   const contaPropria = isOwnAdultAccountSession(session)
-  const [me, preferences, progress, avatar, ambassador, identity, cookieStore] = await Promise.all([
+  const [me, preferences, ai, avatar, ambassador, identity, cookieStore] = await Promise.all([
     getMeReadonly().catch(() => null),
     shell.members.getAdultProfileReadonly().catch(() => null),
-    shell.members.getGamificationReadonly().catch(() => null),
+    session ? readContaAi() : null,
     getAvatarReadonly().catch(() => null),
     // Indicações (o Embaixador, 20/10/2026): só a conta adulta própria lê. Numa sessão de suporte
     // a resposta traria o `pageUrl`, a capability-URL que troca a chave Pix.
@@ -45,11 +59,6 @@ export async function readConta(): Promise<ContaDados | null> {
         : null
   if (!user) return null
 
-  // As ferramentas da faixa Realizador (Trilhas por faixa, T8).
-  const tools = progress?.status === 200 ? learnerTools(progress.body) : null
-  const aiAvailable = tools?.capabilities.includes('ai') === true
-  // Ler o saldo não consome crédito; só vale a ida quando a parte aparece.
-  const credits = aiAvailable ? await shell.members.getAiCreditsReadonly().catch(() => null) : null
   const indicacoes =
     ambassador?.status === 200 && ambassador.body && typeof ambassador.body.enrolled === 'boolean'
       ? ambassador.body
@@ -76,13 +85,7 @@ export async function readConta(): Promise<ContaDados | null> {
     // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
     paleta: paletteValueOf(cookieStore.get(PALETTE_COOKIE)?.value),
     preferencias: preferences?.status === 200 ? (preferences.body ?? null) : null,
-    ai: aiAvailable
-      ? {
-          credits: credits?.status === 200 ? (credits.body ?? null) : null,
-          voiceConfigured: isVoiceInputConfigured(),
-          pensaUnlocked: tools?.capabilities.includes('pensa') === true,
-        }
-      : null,
+    ai,
     indicacoes,
     cadastroIndisponivel: !(me?.status === 200 && me.body?.user),
     passwordSet: user.passwordSet !== false,
