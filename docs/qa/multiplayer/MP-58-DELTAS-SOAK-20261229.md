@@ -4,7 +4,7 @@ A medida de [`MP-58-RECUSA-E-VOLTA-20261229.md`](MP-58-RECUSA-E-VOLTA-20261229.m
 inteiro a cada entrega, quase todos os jogos de hoje passavam de 256 KiB/s. A decisão (pela recomendação,
 com a aprovação prévia da dona) foi corrigir a CAUSA: o protocolo. Worktree `D:/sz-mp58-deltas-20261229`,
 branch `feat/multiplayer-mp58-deltas-20261229`, a partir da origin/staging `b5c5130e7d` e juntada por merge
-com a `eac7cf703e` e depois com a `25511e5101`.
+com a `eac7cf703e`, a `25511e5101` e a `142d72efb7`.
 
 ## Resultado
 
