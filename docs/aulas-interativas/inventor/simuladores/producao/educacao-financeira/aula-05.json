@@ -11,12 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a05-p01",
         "aula": 5,
         "duracaoEstimadaS": 80,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "cenario": "bancada-juros",
         "objetos": [
           "meme-bicicleta-alugada",
@@ -142,9 +137,7 @@
         "clipe": "olitef-inventor-fundamentos-a05-p02",
         "aula": 5,
         "duracaoEstimadaS": 124,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "quadro-caminhos",
         "objetos": [
           "primeiro-desafio-05",

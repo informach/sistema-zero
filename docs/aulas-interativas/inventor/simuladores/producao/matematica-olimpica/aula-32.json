@@ -12,11 +12,7 @@
         "aula": 32,
         "titulo": "Quando a lista está completa",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -173,11 +169,7 @@
         "aula": 32,
         "titulo": "Dois testes ou a lista toda",
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-horta",

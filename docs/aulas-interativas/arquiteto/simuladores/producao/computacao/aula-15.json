@@ -12,12 +12,7 @@
         "aula": 15,
         "titulo": "Mapa, carga e portão",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -254,11 +249,7 @@
         "aula": 15,
         "titulo": "Uma fase possível",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",

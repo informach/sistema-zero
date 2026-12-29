@@ -12,11 +12,7 @@
         "aula": 11,
         "titulo": "Medir ou provar",
         "duracaoEstimadaS": 82,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -196,11 +192,7 @@
         "aula": 11,
         "titulo": "De um canto só",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -363,11 +355,7 @@
         "aula": 11,
         "titulo": "Olho no raciocínio: a volta do meio",
         "duracaoEstimadaS": 70,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

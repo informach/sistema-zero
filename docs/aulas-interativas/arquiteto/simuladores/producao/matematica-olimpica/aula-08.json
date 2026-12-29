@@ -12,11 +12,7 @@
         "aula": 8,
         "titulo": "Duas sozinhas formam um par",
         "duracaoEstimadaS": 79,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-esporte",
@@ -192,12 +188,7 @@
         "aula": 8,
         "titulo": "Tentar arrumações ou contar as casas",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto",
@@ -387,23 +378,14 @@
         "aula": 8,
         "titulo": "Revisão com critério: conte as sozinhas",
         "duracaoEstimadaS": 74,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto",
           "dede-arquiteto": "dede-arquiteto"
         },
         "cenario": "quarto-da-debinha-arquiteto",
-        "objetos": [
-          "caderno",
-          "bolinhas-em-pares",
-          "solucao-em-linhas",
-          "numeral-grande"
-        ],
+        "objetos": ["caderno", "bolinhas-em-pares", "solucao-em-linhas", "numeral-grande"],
         "planos": [
           {
             "ancora": "No treino da olimpíada, a Debinha quis provar o que acontece com a soma de cinco números ímpares.",

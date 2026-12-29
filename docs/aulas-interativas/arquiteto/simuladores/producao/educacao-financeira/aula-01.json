@@ -11,11 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a01-p01",
         "aula": 1,
         "duracaoEstimadaS": 137,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "zappy"],
         "cenario": "sala-clube-foto",
         "objetos": [
           "fotos-mostra",
@@ -216,10 +212,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a01-p02",
         "aula": 1,
         "duracaoEstimadaS": 150,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "quarto-dede",
         "objetos": [
           "notebook-edicao",

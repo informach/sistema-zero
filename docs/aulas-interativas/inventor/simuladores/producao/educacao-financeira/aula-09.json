@@ -11,11 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a09-p01",
         "aula": 9,
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor", "dede-inventor"],
         "cenario": "simulador-contratos",
         "objetos": [
           "meme-bicicleta-alugada",
@@ -141,10 +137,7 @@
         "clipe": "olitef-inventor-fundamentos-a09-p02",
         "aula": 9,
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "anuncio-cdi",
         "objetos": [
           "primeiro-desafio-09",

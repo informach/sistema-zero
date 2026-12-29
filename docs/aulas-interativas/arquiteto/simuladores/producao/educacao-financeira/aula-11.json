@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a11-p01",
         "aula": 11,
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "sala-avo-app",
         "objetos": [
           "figurante-avo",
@@ -152,10 +149,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a11-p02",
         "aula": 11,
         "duracaoEstimadaS": 142,
-        "elenco": [
-          "helena",
-          "zappy"
-        ],
+        "elenco": ["helena", "zappy"],
         "cenario": "painel-escudo",
         "objetos": [
           "escudo-fgc",

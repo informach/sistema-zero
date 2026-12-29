@@ -12,12 +12,7 @@
         "aula": 18,
         "titulo": "A pirâmide de degraus",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -212,11 +207,7 @@
         "aula": 18,
         "titulo": "Barracas de mesma base",
         "duracaoEstimadaS": 132,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -412,23 +403,14 @@
         "aula": 18,
         "titulo": "Revisão com critério: área ou volume?",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "horta-comunitaria",
-        "objetos": [
-          "composteira-em-piramide",
-          "celular",
-          "caixa-de-camadas",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["composteira-em-piramide", "celular", "caixa-de-camadas", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura.",

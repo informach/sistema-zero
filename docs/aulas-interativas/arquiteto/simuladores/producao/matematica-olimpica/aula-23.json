@@ -12,12 +12,7 @@
         "aula": 23,
         "titulo": "O lado do mapa quadrado",
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -200,11 +195,7 @@
         "aula": 23,
         "titulo": "Perto não é exato",
         "duracaoEstimadaS": 136,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",

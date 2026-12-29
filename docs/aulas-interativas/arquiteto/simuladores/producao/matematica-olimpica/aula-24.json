@@ -12,11 +12,7 @@
         "aula": 24,
         "titulo": "A balança e a equação",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -170,11 +166,7 @@
         "aula": 24,
         "titulo": "A pista que tem um símbolo só",
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

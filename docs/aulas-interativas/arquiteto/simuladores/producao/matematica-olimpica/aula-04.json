@@ -12,11 +12,7 @@
         "aula": 4,
         "titulo": "A camiseta da formatura",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -200,12 +196,7 @@
         "aula": 4,
         "titulo": "Complemento ou casos",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -403,23 +394,14 @@
         "aula": 4,
         "titulo": "Revisão com critério: tirar o proibido, e só ele",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "laboratorio-maker",
-        "objetos": [
-          "escala-do-plantao",
-          "tabela-de-pares",
-          "solucao-em-linhas",
-          "numeral-grande"
-        ],
+        "objetos": ["escala-do-plantao", "tabela-de-pares", "solucao-em-linhas", "numeral-grande"],
         "planos": [
           {
             "ancora": "A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário.",

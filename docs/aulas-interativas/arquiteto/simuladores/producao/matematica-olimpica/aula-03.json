@@ -12,10 +12,7 @@
         "aula": 3,
         "titulo": "Do desenho à regra: n igual a quatro q mais r",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto"
@@ -163,12 +160,7 @@
         "aula": 3,
         "titulo": "Resto zero: o fim do bloco",
         "duracaoEstimadaS": 147,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -395,23 +387,14 @@
         "aula": 3,
         "titulo": "Revisão com critério: onde termina o bloco",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-esporte",
           "debinha-arquiteto": "debinha-arquiteto-esporte"
         },
         "cenario": "quadra-da-escola",
-        "objetos": [
-          "ficha-de-treino",
-          "solucao-em-linhas",
-          "fila-de-exercicios",
-          "numeral-grande"
-        ],
+        "objetos": ["ficha-de-treino", "solucao-em-linhas", "fila-de-exercicios", "numeral-grande"],
         "planos": [
           {
             "ancora": "No treino de vôlei, o Dedé segue uma ficha que repete cinco exercícios, um por dia: corrida, prancha, agachamento, flexão e alongamento.",

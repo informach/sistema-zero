@@ -12,11 +12,7 @@
         "aula": 6,
         "titulo": "O vídeo da feira",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -223,11 +219,7 @@
         "aula": 6,
         "titulo": "Uma rotina, duas turmas",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",

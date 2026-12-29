@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a09-p01",
         "aula": 9,
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "simulador-contratos",
         "objetos": [
           "notebook",
@@ -137,10 +134,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a09-p02",
         "aula": 9,
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "anuncio-cdi",
         "objetos": [
           "anuncio-cdi",

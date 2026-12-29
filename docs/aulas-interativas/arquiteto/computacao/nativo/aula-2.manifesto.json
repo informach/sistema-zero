@@ -44,75 +44,31 @@
                   "grupos": [
                     {
                       "nome": "Posição 1",
-                      "opcoes": [
-                        "24",
-                        "12",
-                        "6",
-                        "39",
-                        "18"
-                      ]
+                      "opcoes": ["24", "12", "6", "39", "18"]
                     },
                     {
                       "nome": "Posição 2",
-                      "opcoes": [
-                        "24",
-                        "12",
-                        "6",
-                        "39",
-                        "18"
-                      ]
+                      "opcoes": ["24", "12", "6", "39", "18"]
                     },
                     {
                       "nome": "Posição 3",
-                      "opcoes": [
-                        "24",
-                        "12",
-                        "6",
-                        "39",
-                        "18"
-                      ]
+                      "opcoes": ["24", "12", "6", "39", "18"]
                     },
                     {
                       "nome": "Posição 4",
-                      "opcoes": [
-                        "24",
-                        "12",
-                        "6",
-                        "39",
-                        "18"
-                      ]
+                      "opcoes": ["24", "12", "6", "39", "18"]
                     },
                     {
                       "nome": "Posição 5",
-                      "opcoes": [
-                        "24",
-                        "12",
-                        "6",
-                        "39",
-                        "18"
-                      ]
+                      "opcoes": ["24", "12", "6", "39", "18"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    2,
-                    1,
-                    3,
-                    4
-                  ]
+                  "exemplo": [0, 2, 1, 3, 4]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "ordenar",
-                  "planos": [
-                    [
-                      2,
-                      1,
-                      4,
-                      0,
-                      3
-                    ]
-                  ],
+                  "planos": [[2, 1, 4, 0, 3]],
                   "ajuste": "Um crachá menor ficou na bandeja. Verifique o primeiro.",
                   "tente": "O primeiro código está certo. Leia a fila da esquerda para a direita: onde um código é maior que o seguinte?",
                   "explanation": "Com os códigos em ordem, uma comparação pode eliminar vários candidatos."
@@ -140,53 +96,27 @@
                   "grupos": [
                     {
                       "nome": "Primeiro meio",
-                      "opcoes": [
-                        "12",
-                        "18",
-                        "24"
-                      ]
+                      "opcoes": ["12", "18", "24"]
                     },
                     {
                       "nome": "Segundo meio",
-                      "opcoes": [
-                        "6",
-                        "12",
-                        "24"
-                      ]
+                      "opcoes": ["6", "12", "24"]
                     },
                     {
                       "nome": "Última consulta",
-                      "opcoes": [
-                        "6",
-                        "12",
-                        "39"
-                      ]
+                      "opcoes": ["6", "12", "39"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1,
-                    2
-                  ],
+                  "exemplo": [0, 1, 2],
                   "previsao": {
                     "nome": "Quantas consultas a regra fará?",
-                    "opcoes": [
-                      "1",
-                      "2",
-                      "3"
-                    ]
+                    "opcoes": ["1", "2", "3"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "busca",
-                  "planos": [
-                    [
-                      1,
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 0, 1]],
                   "ajuste": "A primeira consulta deve dividir a lista em dois trechos iguais.",
                   "tente": "O primeiro meio está certo. Agora: que trecho ainda pode ter o 12? O meio dele é a próxima consulta.",
                   "explanation": "A busca consultou 18, depois 6 e enfim 12. Com a lista em ordem, era seguro descartar um trecho inteiro."
@@ -204,17 +134,13 @@
       "title": "O menor de cada vez",
       "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -222,17 +148,13 @@
       "title": "Metade de cada vez",
       "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -240,17 +162,13 @@
       "title": "Faça você",
       "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

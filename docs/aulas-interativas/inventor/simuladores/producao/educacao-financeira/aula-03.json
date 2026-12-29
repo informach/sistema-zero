@@ -11,12 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a03-p01",
         "aula": 3,
         "duracaoEstimadaS": 80,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "dede-inventor", "zappy"],
         "cenario": "bancada-lojas",
         "objetos": [
           "notebook",
@@ -138,10 +133,7 @@
         "clipe": "olitef-inventor-fundamentos-a03-p02",
         "aula": 3,
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "linha-meta",
         "objetos": [
           "primeiro-desafio-03",

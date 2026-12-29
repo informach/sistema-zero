@@ -11,11 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a12-p01",
         "aula": 12,
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "cenario": "sorveteria",
         "objetos": [
           "meme-pizza",
@@ -187,9 +183,7 @@
         "clipe": "olitef-inventor-fundamentos-a12-p02",
         "aula": 12,
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "feira-bolsa",
         "objetos": [
           "primeiro-desafio-12",

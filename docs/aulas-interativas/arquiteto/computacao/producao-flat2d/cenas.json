@@ -7,11 +7,7 @@
       "aula": 1,
       "titulo": "Uma regra para a lista inteira",
       "duracaoEstimadaS": 108,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "estudio-da-radio",
       "objetos": [
         "playlist-e-mapa",
@@ -330,11 +326,7 @@
       "aula": 1,
       "titulo": "Mexer em um item só",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "quarto-da-debinha",
       "objetos": [
         "tela-do-jogo",
@@ -607,12 +599,7 @@
       "aula": 2,
       "titulo": "O menor de cada vez",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "cenario": "patio-da-escola",
       "objetos": [
         "figurinhas",
@@ -857,11 +844,7 @@
       "aula": 2,
       "titulo": "Metade de cada vez",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "patio-da-escola",
       "objetos": [
         "reta-de-1-a-100",
@@ -1105,10 +1088,7 @@
       "aula": 3,
       "titulo": "A regra que chama a si mesma",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1340,10 +1320,7 @@
       "aula": 3,
       "titulo": "A volta das chamadas",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "fila-do-show",
@@ -1545,11 +1522,7 @@
       "aula": 4,
       "titulo": "Perguntas que abrem ramos",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1787,10 +1760,7 @@
       "aula": 4,
       "titulo": "Pontos e ligações",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -2008,11 +1978,7 @@
       "aula": 5,
       "titulo": "Estados e eventos",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "quarto-da-debinha",
       "objetos": [
         "tela-do-jogo",
@@ -2255,11 +2221,7 @@
       "aula": 5,
       "titulo": "A seta que faltava",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "patio-da-escola",
       "objetos": [
         "celular-do-dede",
@@ -2487,11 +2449,7 @@
       "aula": 6,
       "titulo": "Dividir o trabalho",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2727,11 +2685,7 @@
       "aula": 6,
       "titulo": "A última gravação",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "planilha-do-placar",
@@ -2958,11 +2912,7 @@
       "aula": 7,
       "titulo": "A viagem do pedido",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -3198,10 +3148,7 @@
       "aula": 7,
       "titulo": "Qual cópia abrir?",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "ponto-de-onibus",
       "objetos": [
         "celular-da-debinha",
@@ -3431,10 +3378,7 @@
       "aula": 8,
       "titulo": "Arquivo sem pedido",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -3656,11 +3600,7 @@
       "aula": 8,
       "titulo": "O que você viu",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-arquiteto", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "tablet-da-debinha",
@@ -3874,11 +3814,7 @@
       "aula": 9,
       "titulo": "Guardado no aparelho",
       "duracaoEstimadaS": 74,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -4112,10 +4048,7 @@
       "aula": 9,
       "titulo": "Protegido no caminho",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "praca-do-bairro",
       "objetos": [
         "celular-da-debinha",
@@ -4331,10 +4264,7 @@
       "aula": 10,
       "titulo": "Só o dado necessário",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -4549,10 +4479,7 @@
       "aula": 10,
       "titulo": "O que os termos dizem",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -4756,10 +4683,7 @@
       "aula": 11,
       "titulo": "Quem foi ouvido?",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "quadra-da-escola",
       "objetos": [
         "celular-do-dede",
@@ -4964,11 +4888,7 @@
       "aula": 11,
       "titulo": "Anúncio ou teste?",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-arquiteto", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -5199,10 +5119,7 @@
       "aula": 12,
       "titulo": "Antes de repassar",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "celular-do-dede",
@@ -5392,10 +5309,7 @@
       "aula": 12,
       "titulo": "Autorização e crédito",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "quadra-da-escola",
       "objetos": [
         "cartaz-do-campeonato",
@@ -5621,11 +5535,7 @@
       "aula": 13,
       "titulo": "Número ou proporção?",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5848,10 +5758,7 @@
       "aula": 13,
       "titulo": "Quem consegue se inscrever?",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -6058,10 +5965,7 @@
       "aula": 14,
       "titulo": "Energia e voz",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "estudio-da-radio",
       "objetos": [
         "computador-da-radio",
@@ -6274,10 +6178,7 @@
       "aula": 14,
       "titulo": "Mais de uma medida",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "dede-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -6503,12 +6404,7 @@
       "aula": 15,
       "titulo": "Mapa, carga e portão",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -6742,11 +6638,7 @@
       "aula": 15,
       "titulo": "Uma fase possível",
       "duracaoEstimadaS": 78,
-      "elenco": [
-        "helena",
-        "dede-arquiteto",
-        "debinha-arquiteto"
-      ],
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",

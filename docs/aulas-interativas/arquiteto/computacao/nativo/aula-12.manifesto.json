@@ -44,42 +44,23 @@
                   "grupos": [
                     {
                       "nome": "Referência",
-                      "opcoes": [
-                        "Captura sem data",
-                        "Boletim de hoje"
-                      ]
+                      "opcoes": ["Captura sem data", "Boletim de hoje"]
                     },
                     {
                       "nome": "Mensagem",
-                      "opcoes": [
-                        "Feira mantida, citar escola e hora",
-                        "Repetir o boato"
-                      ]
+                      "opcoes": ["Feira mantida, citar escola e hora", "Repetir o boato"]
                     },
                     {
                       "nome": "Público",
-                      "opcoes": [
-                        "Rede aberta",
-                        "Grupo de inscritos"
-                      ]
+                      "opcoes": ["Rede aberta", "Grupo de inscritos"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1,
-                    0
-                  ]
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "boato",
-                  "planos": [
-                    [
-                      1,
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 0, 1]],
                   "ajuste": "O recorte não permite confirmar a data. Prefira a fonte atual.",
                   "tente": "A fonte está certa. Agora a mensagem e o público: quem recebeu o boato vai ver a correção?",
                   "explanation": "O grupo recebeu uma correção verificável na simulação. A imagem sem contexto deixou de circular por sua decisão."
@@ -107,11 +88,7 @@
                   "grupos": [
                     {
                       "nome": "Imagem",
-                      "opcoes": [
-                        "Foto do visitante",
-                        "Desenho coletivo",
-                        "Ícone licenciado"
-                      ]
+                      "opcoes": ["Foto do visitante", "Desenho coletivo", "Ícone licenciado"]
                     },
                     {
                       "nome": "Crédito",
@@ -122,24 +99,12 @@
                       ]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    2
-                  ]
+                  "exemplo": [0, 2]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "credito",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ],
-                    [
-                      2,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 0], [2, 1]],
                   "ajuste": "A foto está restrita ao uso interno. O pedido é para a página pública.",
                   "tente": "Essa imagem pode ir para a página pública. Agora o crédito: ele é o da imagem que você escolheu?",
                   "explanation": "Imagem e crédito combinam. Na publicação real, mantenha os links para a fonte e para a licença quando exigidos."
@@ -157,17 +122,13 @@
       "title": "Antes de repassar",
       "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -175,17 +136,13 @@
       "title": "Autorização e crédito",
       "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -193,17 +150,13 @@
       "title": "Faça você",
       "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

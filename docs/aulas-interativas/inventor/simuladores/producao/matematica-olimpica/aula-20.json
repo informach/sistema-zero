@@ -12,11 +12,7 @@
         "aula": 20,
         "titulo": "O valor do meio",
         "duracaoEstimadaS": 70,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -155,11 +151,7 @@
         "aula": 20,
         "titulo": "Uma ponta que cresce",
         "duracaoEstimadaS": 113,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

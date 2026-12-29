@@ -12,11 +12,7 @@
         "aula": 5,
         "titulo": "Estados e eventos",
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "quarto-da-debinha",
         "objetos": [
           "tela-do-jogo",
@@ -262,11 +258,7 @@
         "aula": 5,
         "titulo": "A seta que faltava",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "patio-da-escola",
         "objetos": [
           "celular-do-dede",

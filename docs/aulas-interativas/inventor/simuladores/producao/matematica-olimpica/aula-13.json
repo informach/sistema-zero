@@ -12,12 +12,7 @@
         "aula": 13,
         "titulo": "Camadas e uma rampa de areia",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-feira",
@@ -196,11 +191,7 @@
         "aula": 13,
         "titulo": "Medir ou calcular",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -364,11 +355,7 @@
         "aula": 13,
         "titulo": "Olho no raciocínio: faltou a altura",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

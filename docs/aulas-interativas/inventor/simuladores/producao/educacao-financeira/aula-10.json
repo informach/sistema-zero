@@ -11,11 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a10-p01",
         "aula": 10,
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "calendario-poupanca",
         "objetos": [
           "cofrinho",
@@ -163,9 +159,7 @@
         "clipe": "olitef-inventor-fundamentos-a10-p02",
         "aula": 10,
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "rua-governo",
         "objetos": [
           "primeiro-desafio-10",

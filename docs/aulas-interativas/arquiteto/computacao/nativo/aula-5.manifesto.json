@@ -44,41 +44,23 @@
                   "grupos": [
                     {
                       "nome": "Fechada + ingresso",
-                      "opcoes": [
-                        "Manter fechada",
-                        "Abrir"
-                      ]
+                      "opcoes": ["Manter fechada", "Abrir"]
                     },
                     {
                       "nome": "Aberta + passagem",
-                      "opcoes": [
-                        "Fechar",
-                        "Manter aberta"
-                      ]
+                      "opcoes": ["Fechar", "Manter aberta"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1
-                  ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Quantas pessoas passam?",
-                    "opcoes": [
-                      "0",
-                      "1",
-                      "2"
-                    ]
+                    "opcoes": ["0", "1", "2"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "porta",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 0]],
                   "ajuste": "O ingresso válido deveria mudar o primeiro estado.",
                   "tente": "O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?",
                   "explanation": "Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada."
@@ -106,40 +88,23 @@
                   "grupos": [
                     {
                       "nome": "Fechada + ingresso",
-                      "opcoes": [
-                        "Manter fechada",
-                        "Abrir"
-                      ]
+                      "opcoes": ["Manter fechada", "Abrir"]
                     },
                     {
                       "nome": "Aberta + fim do prazo",
-                      "opcoes": [
-                        "Fechar",
-                        "Manter aberta"
-                      ]
+                      "opcoes": ["Fechar", "Manter aberta"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1
-                  ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Na versão inicial, alguém passa após o prazo?",
-                    "opcoes": [
-                      "Sim",
-                      "Não"
-                    ]
+                    "opcoes": ["Sim", "Não"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "evento",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 0]],
                   "ajuste": "A regra de entrada estava correta. Preserve a abertura com ingresso.",
                   "tente": "A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?",
                   "explanation": "O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada."
@@ -157,17 +122,13 @@
       "title": "Estados e eventos",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -175,17 +136,13 @@
       "title": "A seta que faltava",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -193,17 +150,13 @@
       "title": "Faça você",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

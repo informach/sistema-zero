@@ -12,10 +12,7 @@
         "aula": 12,
         "titulo": "O controle que anda sozinho",
         "duracaoEstimadaS": 65,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "sala-de-casa",
         "objetos": [
           "controle-de-videogame",
@@ -252,11 +249,7 @@
         "aula": 12,
         "titulo": "O notebook sem conserto",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "sala-de-casa",
         "objetos": [
           "notebook-antigo",

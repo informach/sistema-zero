@@ -12,10 +12,7 @@
         "aula": 10,
         "titulo": "A mensagem com pressa",
         "duracaoEstimadaS": 64,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "banco-do-corredor",
@@ -203,11 +200,7 @@
         "aula": 10,
         "titulo": "Só o acesso necessário",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",

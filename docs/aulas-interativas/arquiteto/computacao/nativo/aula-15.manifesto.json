@@ -44,55 +44,27 @@
                   "grupos": [
                     {
                       "nome": "Saída",
-                      "opcoes": [
-                        "Oficina",
-                        "Solar"
-                      ]
+                      "opcoes": ["Oficina", "Solar"]
                     },
                     {
                       "nome": "Na Oficina",
-                      "opcoes": [
-                        "Retirar bateria",
-                        "Seguir sem bateria"
-                      ]
+                      "opcoes": ["Retirar bateria", "Seguir sem bateria"]
                     },
                     {
                       "nome": "Portão do Palco",
-                      "opcoes": [
-                        "Abrir sempre",
-                        "Exigir bateria"
-                      ]
+                      "opcoes": ["Abrir sempre", "Exigir bateria"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1,
-                    0
-                  ],
+                  "exemplo": [0, 1, 0],
                   "previsao": {
                     "nome": "Quanto resta pela rota direta?",
-                    "opcoes": [
-                      "0",
-                      "1",
-                      "2"
-                    ]
+                    "opcoes": ["0", "1", "2"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "resgate",
-                  "planos": [
-                    [
-                      0,
-                      0,
-                      1
-                    ],
-                    [
-                      1,
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[0, 0, 1], [1, 0, 1]],
                   "ajuste": "Confira a saída no mapa.",
                   "tente": "A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa quem chega sem ela?",
                   "explanation": "As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva."
@@ -120,69 +92,23 @@
                   "grupos": [
                     {
                       "nome": "Energia inicial",
-                      "opcoes": [
-                        "3",
-                        "4",
-                        "5"
-                      ]
+                      "opcoes": ["3", "4", "5"]
                     },
                     {
                       "nome": "Recarga solar",
-                      "opcoes": [
-                        "0",
-                        "1",
-                        "2"
-                      ]
+                      "opcoes": ["0", "1", "2"]
                     },
                     {
                       "nome": "Portão",
-                      "opcoes": [
-                        "Abrir sempre",
-                        "Exigir bateria"
-                      ]
+                      "opcoes": ["Abrir sempre", "Exigir bateria"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    0,
-                    0
-                  ]
+                  "exemplo": [0, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "projeto",
-                  "planos": [
-                    [
-                      0,
-                      2,
-                      1
-                    ],
-                    [
-                      1,
-                      1,
-                      1
-                    ],
-                    [
-                      1,
-                      2,
-                      1
-                    ],
-                    [
-                      2,
-                      0,
-                      1
-                    ],
-                    [
-                      2,
-                      1,
-                      1
-                    ],
-                    [
-                      2,
-                      2,
-                      1
-                    ]
-                  ],
+                  "planos": [[0, 2, 1], [1, 1, 1], [1, 2, 1], [2, 0, 1], [2, 1, 1], [2, 2, 1]],
                   "ajuste": "Tente uma energia inicial maior ou outra recarga.",
                   "tente": "A energia inicial pode funcionar. Agora some energia e recarga: dá para a rota? E o portão barra quem chega sem bateria?",
                   "explanation": "O teste encontrou uma rota e o portão recusou uma entrega sem bateria. Agora jogue e peça que alguém teste outra estratégia."
@@ -200,17 +126,13 @@
       "title": "Mapa, carga e portão",
       "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -218,17 +140,13 @@
       "title": "Uma fase possível",
       "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -236,17 +154,13 @@
       "title": "Faça você",
       "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

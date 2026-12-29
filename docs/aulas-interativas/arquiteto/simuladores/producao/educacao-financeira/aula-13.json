@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a13-p01",
         "aula": 13,
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "quarto-debinha-fone",
         "objetos": [
           "extrato-bruto-liquido",
@@ -163,11 +160,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a13-p02",
         "aula": 13,
         "duracaoEstimadaS": 131,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "cenario": "padaria",
         "objetos": [
           "figurante-padeira",

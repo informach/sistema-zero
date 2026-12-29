@@ -12,11 +12,7 @@
         "aula": 7,
         "titulo": "Os rádios da gincana",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "patio-da-escola",
         "objetos": [
           "radio-de-mao",
@@ -196,11 +192,7 @@
         "aula": 7,
         "titulo": "Quando uma ligação cai",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "patio-da-escola",
         "objetos": [
           "quadro-branco",

@@ -12,10 +12,7 @@
         "aula": 5,
         "titulo": "O resto é menor que o grupo",
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-inventor": "debinha-inventor-escola"
@@ -146,11 +143,7 @@
         "aula": 5,
         "titulo": "Só o resto importa",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-feira",
@@ -306,11 +299,7 @@
         "aula": 5,
         "titulo": "Olho no raciocínio: o último algarismo",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

@@ -12,23 +12,14 @@
         "aula": 9,
         "titulo": "A barra vira equação",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
           "debinha-arquiteto": "debinha-arquiteto-escola"
         },
         "cenario": "sala-do-gremio",
-        "objetos": [
-          "urna",
-          "barra-de-votos",
-          "quadro-de-investigacao",
-          "numeral-grande"
-        ],
+        "objetos": ["urna", "barra-de-votos", "quadro-de-investigacao", "numeral-grande"],
         "planos": [
           {
             "ancora": "Na eleição do grêmio, as duas chapas somaram cinquenta e dois votos, e a chapa azul teve dez votos a mais que a rosa.",
@@ -183,11 +174,7 @@
         "aula": 9,
         "titulo": "A tabela ou as duas equações",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -371,23 +358,14 @@
         "aula": 9,
         "titulo": "Revisão com critério: as duas barras não são o maior",
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "horta-comunitaria",
-        "objetos": [
-          "cesta-de-alimentos",
-          "barra-de-cestas",
-          "solucao-em-linhas",
-          "numeral-grande"
-        ],
+        "objetos": ["cesta-de-alimentos", "barra-de-cestas", "solucao-em-linhas", "numeral-grande"],
         "planos": [
           {
             "ancora": "No trabalho voluntário, a horta montou quarenta e quatro cestas em duas semanas.",

@@ -12,10 +12,7 @@
         "aula": 5,
         "titulo": "A ficha certa",
         "duracaoEstimadaS": 65,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -220,11 +217,7 @@
         "aula": 5,
         "titulo": "A fonte de cura",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",

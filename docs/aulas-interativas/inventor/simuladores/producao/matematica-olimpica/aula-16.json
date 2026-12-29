@@ -12,11 +12,7 @@
         "aula": 16,
         "titulo": "A urna muda",
         "duracaoEstimadaS": 70,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -168,12 +164,7 @@
         "aula": 16,
         "titulo": "Todos os casos ou uma fração da fração",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -356,11 +347,7 @@
         "aula": 16,
         "titulo": "Olho no raciocínio: metade vezes metade",
         "duracaoEstimadaS": 62,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

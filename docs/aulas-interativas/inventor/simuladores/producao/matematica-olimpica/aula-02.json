@@ -12,10 +12,7 @@
         "aula": 2,
         "titulo": "O que sobrou vira o novo inteiro",
         "duracaoEstimadaS": 82,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-inventor": "debinha-inventor"
@@ -124,11 +121,7 @@
         "aula": 2,
         "titulo": "Se o começo dobra",
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -320,11 +313,7 @@
         "aula": 2,
         "titulo": "Olho no raciocínio: o terço de quê?",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

@@ -12,11 +12,7 @@
         "aula": 6,
         "titulo": "As sobras formam um par",
         "duracaoEstimadaS": 70,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-esporte",
@@ -146,11 +142,7 @@
         "aula": 6,
         "titulo": "Tentar ou contar",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -326,11 +318,7 @@
         "aula": 6,
         "titulo": "Olho no raciocínio: quadrado não é o motivo",
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

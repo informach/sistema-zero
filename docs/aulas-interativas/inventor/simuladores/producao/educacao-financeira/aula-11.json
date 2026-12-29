@@ -11,10 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a11-p01",
         "aula": 11,
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "cenario": "sala-avo-app",
         "objetos": [
           "celular-app",
@@ -171,9 +168,7 @@
         "clipe": "olitef-inventor-fundamentos-a11-p02",
         "aula": 11,
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "painel-escudo",
         "objetos": [
           "primeiro-desafio-11",

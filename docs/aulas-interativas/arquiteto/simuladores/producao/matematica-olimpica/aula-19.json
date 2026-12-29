@@ -12,12 +12,7 @@
         "aula": 19,
         "titulo": "Bolas iguais, turmas com nome",
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -202,11 +197,7 @@
         "aula": 19,
         "titulo": "Listar ou escolher posições",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -364,24 +355,14 @@
         "aula": 19,
         "titulo": "Revisão com critério: o que o problema proíbe",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "laboratorio-maker",
-        "objetos": [
-          "medalha",
-          "mesa-da-equipe",
-          "regulamento",
-          "tablet",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["medalha", "mesa-da-equipe", "regulamento", "tablet", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "No laboratório, o Dedé vai distribuir seis medalhas iguais de participação entre as três equipes de robótica, e o regulamento diz que uma equipe pode ficar sem medalha.",

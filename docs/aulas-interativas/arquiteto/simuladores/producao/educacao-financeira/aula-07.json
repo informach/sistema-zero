@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a07-p01",
         "aula": 7,
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "manchete-copom",
         "objetos": [
           "celular-manchete",
@@ -149,10 +146,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a07-p02",
         "aula": 7,
         "duracaoEstimadaS": 128,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "vila-exemplo",
         "objetos": [
           "painel-feira",

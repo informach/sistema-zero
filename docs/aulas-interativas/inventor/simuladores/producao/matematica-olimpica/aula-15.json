@@ -12,11 +12,7 @@
         "aula": 15,
         "titulo": "Meias no escuro",
         "duracaoEstimadaS": 84,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-acampamento"
@@ -153,11 +149,7 @@
         "aula": 15,
         "titulo": "Testar ou montar o pior caso",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -314,11 +306,7 @@
         "aula": 15,
         "titulo": "Olho no raciocínio: uma regra que bateu por acaso",
         "duracaoEstimadaS": 65,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-esporte",

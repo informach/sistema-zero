@@ -12,11 +12,7 @@
         "aula": 13,
         "titulo": "Dois planos, um empate",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -191,11 +187,7 @@
         "aula": 13,
         "titulo": "A tabela ou a distância",
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -393,23 +385,14 @@
         "aula": 13,
         "titulo": "Revisão com critério: quilômetros ou reais?",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto",
           "dede-arquiteto": "dede-arquiteto"
         },
         "cenario": "cozinha-de-casa",
-        "objetos": [
-          "celular",
-          "aplicativo-de-transporte",
-          "solucao-em-linhas",
-          "tabela-deitada"
-        ],
+        "objetos": ["celular", "aplicativo-de-transporte", "solucao-em-linhas", "tabela-deitada"],
         "planos": [
           {
             "ancora": "Para ir ao treino de robótica, a Debinha comparou dois aplicativos de transporte.",

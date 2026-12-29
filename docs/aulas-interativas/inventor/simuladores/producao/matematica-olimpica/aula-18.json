@@ -12,11 +12,7 @@
         "aula": 18,
         "titulo": "O que nenhuma jogada muda",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -183,11 +179,7 @@
         "aula": 18,
         "titulo": "Tentar muito ou achar o que não muda",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -349,11 +341,7 @@
         "aula": 18,
         "titulo": "Olho no raciocínio: o invariante errado",
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

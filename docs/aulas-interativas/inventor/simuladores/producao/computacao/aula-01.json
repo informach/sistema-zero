@@ -12,11 +12,7 @@
         "aula": 1,
         "titulo": "Que tipo de dado é esse?",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "maquete-lua-7",
@@ -355,10 +351,7 @@
         "aula": 1,
         "titulo": "A pergunta do aplicativo",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "cantina-da-escola",
         "objetos": [
           "balcao-da-cantina",

@@ -12,11 +12,7 @@
         "aula": 4,
         "titulo": "Pão de queijo para a equipe",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -194,11 +190,7 @@
         "aula": 4,
         "titulo": "Quanto sobra no cartão",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "ponto-de-onibus",
         "objetos": [
           "ponto-de-onibus",

@@ -12,10 +12,7 @@
         "aula": 23,
         "titulo": "A troca não muda a quantidade",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -137,11 +134,7 @@
         "aula": 23,
         "titulo": "Conferir somando",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

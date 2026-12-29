@@ -12,11 +12,7 @@
         "aula": 34,
         "titulo": "O minuto do relógio não é o que falta",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -167,11 +163,7 @@
         "aula": 34,
         "titulo": "O fim do ensaio ou o marco",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

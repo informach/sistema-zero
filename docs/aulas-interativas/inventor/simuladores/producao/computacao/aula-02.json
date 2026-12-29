@@ -12,11 +12,7 @@
         "aula": 2,
         "titulo": "O caminho por mensagem",
         "duracaoEstimadaS": 64,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "escada",
@@ -212,11 +208,7 @@
         "aula": 2,
         "titulo": "Carteira por carteira",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "cenario": "sala-de-aula",
         "objetos": [
           "fileira-de-carteiras",

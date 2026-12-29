@@ -12,12 +12,7 @@
         "aula": 25,
         "titulo": "Grupos grandes primeiro",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-oficina",
@@ -206,11 +201,7 @@
         "aula": 25,
         "titulo": "Um resto grande demais",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

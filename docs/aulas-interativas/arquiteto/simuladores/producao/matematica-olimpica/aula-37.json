@@ -12,12 +12,7 @@
         "aula": 37,
         "titulo": "Os dois pedaços que sumiram",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -204,11 +199,7 @@
         "aula": 37,
         "titulo": "A conta armada e as quatro áreas",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",

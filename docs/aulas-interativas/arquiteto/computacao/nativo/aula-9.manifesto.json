@@ -44,33 +44,19 @@
                   "grupos": [
                     {
                       "nome": "No disco",
-                      "opcoes": [
-                        "Renomear arquivo",
-                        "Criptografia do sistema"
-                      ]
+                      "opcoes": ["Renomear arquivo", "Criptografia do sistema"]
                     },
                     {
                       "nome": "Permissões",
-                      "opcoes": [
-                        "Apenas equipe autorizada",
-                        "Todos os perfis"
-                      ]
+                      "opcoes": ["Apenas equipe autorizada", "Todos os perfis"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1
-                  ]
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arquivo",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 0]],
                   "ajuste": "Procure a opção que protege o conteúdo em repouso.",
                   "tente": "O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista?",
                   "explanation": "O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso."
@@ -98,40 +84,23 @@
                   "grupos": [
                     {
                       "nome": "Trajeto",
-                      "opcoes": [
-                        "Conexão sem proteção",
-                        "Serviço oficial com TLS"
-                      ]
+                      "opcoes": ["Conexão sem proteção", "Serviço oficial com TLS"]
                     },
                     {
                       "nome": "Destino",
-                      "opcoes": [
-                        "Mural público",
-                        "Equipe autorizada"
-                      ]
+                      "opcoes": ["Mural público", "Equipe autorizada"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    0
-                  ],
+                  "exemplo": [0, 0],
                   "previsao": {
                     "nome": "O destinatário autorizado pode ler o relatório?",
-                    "opcoes": [
-                      "Sim",
-                      "Não"
-                    ]
+                    "opcoes": ["Sim", "Não"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "canal",
-                  "planos": [
-                    [
-                      1,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 1]],
                   "ajuste": "Use a conexão protegida oferecida pelo serviço oficial.",
                   "tente": "O caminho está protegido. Agora o destino: quem vai estar do outro lado?",
                   "explanation": "O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia."
@@ -149,17 +118,13 @@
       "title": "Guardado no aparelho",
       "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -167,17 +132,13 @@
       "title": "Protegido no caminho",
       "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -185,17 +146,13 @@
       "title": "Faça você",
       "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

@@ -12,10 +12,7 @@
         "aula": 3,
         "titulo": "A regra que chama a si mesma",
         "duracaoEstimadaS": 73,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -250,10 +247,7 @@
         "aula": 3,
         "titulo": "A volta das chamadas",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "fila-do-show",

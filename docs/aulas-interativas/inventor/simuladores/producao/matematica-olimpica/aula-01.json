@@ -12,11 +12,7 @@
         "aula": 1,
         "titulo": "Uma regra para o adversário",
         "duracaoEstimadaS": 126,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -256,11 +252,7 @@
         "aula": 1,
         "titulo": "A tabela e a regra",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -423,11 +415,7 @@
         "aula": 1,
         "titulo": "Olho no raciocínio: setenta e cinco contra oito",
         "duracaoEstimadaS": 80,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-esporte",

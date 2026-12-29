@@ -12,11 +12,7 @@
         "aula": 31,
         "titulo": "O marco corta o intervalo",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -167,11 +163,7 @@
         "aula": 31,
         "titulo": "Pelo fim ou pelo total",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

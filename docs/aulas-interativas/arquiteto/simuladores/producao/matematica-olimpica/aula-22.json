@@ -12,24 +12,14 @@
         "aula": 22,
         "titulo": "Moedas de duas em duas",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "quarto-do-dede-arquiteto",
-        "objetos": [
-          "notebook",
-          "moeda-do-jogo",
-          "historico",
-          "quadro-de-investigacao",
-          "notacao"
-        ],
+        "objetos": ["notebook", "moeda-do-jogo", "historico", "quadro-de-investigacao", "notacao"],
         "planos": [
           {
             "ancora": "No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.",
@@ -179,11 +169,7 @@
         "aula": 22,
         "titulo": "Tentar ou achar o que não muda",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -345,23 +331,14 @@
         "aula": 22,
         "titulo": "Revisão com critério: só jogadas permitidas",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "quarto-da-debinha-arquiteto",
-        "objetos": [
-          "tabuleiro",
-          "peao",
-          "caderno",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["tabuleiro", "peao", "caderno", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás.",

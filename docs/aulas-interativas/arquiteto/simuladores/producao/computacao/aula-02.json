@@ -12,12 +12,7 @@
         "aula": 2,
         "titulo": "O menor de cada vez",
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "cenario": "patio-da-escola",
         "objetos": [
           "figurinhas",
@@ -265,11 +260,7 @@
         "aula": 2,
         "titulo": "Metade de cada vez",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "patio-da-escola",
         "objetos": [
           "reta-de-1-a-100",
