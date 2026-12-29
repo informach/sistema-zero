@@ -39,9 +39,10 @@ completa o que faltava, em cima da de lá.
 1. **A sala usa a resposta do editor para o catálogo** (`multiplayer-hosting.service.ts`). Em vez de
    pular a conferência das extensões para todo `privileged`, a sala recusa `extension_locked` sempre
    que o editor respondeu com os blocos conquistados e o projeto usa uma extensão que eles não
-   liberam. Só `blocks: null`, a prévia que o PRÓPRIO editor deu, abre o catálogo inteiro. É a
-   mesma decisão nas duas pontas por construção: na staging, com as provas do Auth, os dois abrem;
-   fora dela (sem a prévia no editor), os dois seguem a faixa e as conquistas do perfil.
+   liberam. No Kids, só `blocks: null`, a prévia que o PRÓPRIO editor deu, abre o catálogo inteiro.
+   É a mesma decisão nas duas pontas por construção: na staging, com as provas do Auth, os dois
+   abrem; fora dela (sem a prévia no editor), os dois seguem a faixa e as conquistas do perfil. A
+   conta adulta da equipe no Família fica como estava (o papel abre o catálogo da sala).
 2. **O Estúdio do jogo (Arquipélago)** (`api/arquipelago/ferramentas/estudio`) usava as ferramentas
    do perfil no portão: o menu dizia "pronto" (pelas do Estúdio) e a rota respondia "indisponível"
    à equipe sem conquistas. Agora usa as mesmas ferramentas do Estúdio da sessão que o `/estudio`
@@ -72,7 +73,7 @@ completa o que faltava, em cima da de lá.
 | Arquivo | Antes | Depois |
 | --- | --- | --- |
 | `members/tests/unit/kids-team-preview-studio.test.ts` (novo: borda, editor e sala juntos) | base `6e7fd2fa9c`: 2 falhas (editor recusava a prévia; sala abria o que o editor recusava). `origin/staging`: 1 falha (a sala) | 6/6 |
-| `members/tests/unit/multiplayer-hosting.test.ts` | 1 falha (a sala abria extensão não conquistada ao perfil da equipe sem a prévia no editor) | 34/34 |
+| `members/tests/unit/multiplayer-hosting.test.ts` | 1 falha (a sala abria extensão não conquistada ao perfil da equipe sem a prévia no editor) | 35/35 |
 | `community-kids/tests/fixtures/arquipelago-tool-access.ts` (por `arquipelago-tool-access.test.ts`) | 1 falha, também com a rota de `origin/staging` (sem a prévia no Estúdio do jogo) | 4/4 |
 | `member-shell/tests/studio-sealed-writes.test.ts` | 1 falha (suporte de escrita levava `privileged`) | 8/8 |
 
@@ -83,7 +84,16 @@ resposta real do editor para a conta da equipe (`blocks: null`). Vizinhos rodado
 `multiplayer-s2s-contract`, `hosting-rights`, `multiplayer-play-people`, `studio-hosted-play`,
 `learner-tools`, `studio-unlocks` e `studio-preview` (Kids).
 
-## Deploy (não feito aqui)
+## Deploy e produção (não feito aqui)
+
+A staging está indo para a produção. O que esta entrega pede lá: deploy do **members**, do
+**community-kids**, do **familia** e do **escola**; nenhuma variável, nenhuma migration, nenhum
+deploy do Worker (studio-runtime). Em produção a prévia no perfil da equipe continua desligada
+(`72a7e5923a`/`9dc5a280a5` só valem com `RAILWAY_ENVIRONMENT_NAME=staging`), então a única mudança
+visível lá é a sala do Multiplayer recusar ao perfil Kids da equipe o projeto que o editor dele
+também recusa; a criança e a família comuns não veem nada diferente.
+
+Detalhe por serviço:
 
 - **members**: a regra da sala.
 - **community-kids**: o Estúdio do jogo.
@@ -101,8 +111,10 @@ resposta real do editor para a conta da equipe (`blocks: null`). Vizinhos rodado
    `studioGalleryOptions`: duas regras para a mesma prévia seriam o defeito de novo. Consequência: a prévia no perfil da própria
    conta vale **só na staging**; em produção a equipe no Kids segue a faixa do perfil (a decisão de
    10/12), agora com a sala decidindo igual ao editor.
-2. **A sala segue o editor também para a conta adulta da equipe no Família**: ela passa a recusar
-   `extension_locked` ao que o editor dela recusa (antes abria tudo pelo papel).
+2. **A regra nova da sala vale só no Kids.** A conta adulta da equipe no Família continua abrindo o
+   catálogo da sala pelo papel, como antes: com a staging indo para a produção (aviso de 29/12),
+   nada muda para o adulto nem para a equipe fora do Kids. A criança e o adulto comuns não mudam
+   em lugar nenhum (testes negativos em `kids-team-preview-studio` e `multiplayer-hosting`).
 3. **O Estúdio do jogo no Arquipélago** recebe a mesma prévia do `/estudio` (era a mesma divergência
    numa segunda porta).
 4. **A gravação selada perde a prévia em toda sessão de suporte**, no Kids, no Família e no Escola.

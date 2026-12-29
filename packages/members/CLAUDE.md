@@ -8,8 +8,9 @@ equipe (a prévia no perfil da própria conta, só na staging, veio em `72a7e592
 `FreeStudioAccessService` com as provas `activeTeam`/`ownsProfile`/`standing` do Auth). Agora o
 `MultiplayerHostingService` não deduz o catálogo do papel: recusa `extension_locked` sempre que o
 editor (`executeWithWindow`) respondeu com os blocos conquistados (`blocks` não nulo) e o projeto
-usa uma extensão que eles não liberam. Só `blocks: null` (a prévia que o próprio editor deu) abre o
-catálogo inteiro. Vale também para a conta adulta da equipe no Família, que segue o editor dela.
+usa uma extensão que eles não liberam. No Kids, só `blocks: null` (a prévia que o próprio editor
+deu) abre o catálogo inteiro. A conta adulta da equipe no Família segue como antes (o papel abre o
+catálogo da sala); a criança e o adulto comuns não mudam.
 Testes: `tests/unit/kids-team-preview-studio.test.ts` (borda, editor e sala juntos, com e sem a
 confirmação da staging) e `tests/unit/multiplayer-hosting.test.ts`. Recibo:
 `docs/qa/multiplayer/PREVIA-EQUIPE-KIDS-20261229.md`.

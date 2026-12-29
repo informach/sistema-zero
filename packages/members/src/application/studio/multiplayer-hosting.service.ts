@@ -142,13 +142,16 @@ export class MultiplayerHostingService {
     if (rights === 'denied') return deny('editor_rights')
     // Prova da staging (25/12/2026): a criança importou um projeto com uma extensão que ainda vai
     // ganhar; o editor dela não o abria, mas a sala abria. Abrir sala segue a MESMA regra do editor
-    // (os blocos conquistados liberam a extensão). O catálogo inteiro é a resposta do PRÓPRIO
-    // editor (`blocks: null`, a prévia da equipe), nunca o papel deduzido aqui: o aceite de
-    // 29/12/2026 achou a sala abrindo o que o editor recusava ao perfil da equipe.
+    // (os blocos conquistados liberam a extensão). No Kids o catálogo inteiro é a resposta do
+    // PRÓPRIO editor (`blocks: null`, a prévia da equipe), nunca o papel deduzido aqui: o aceite de
+    // 29/12/2026 achou a sala abrindo o que o editor recusava ao perfil da equipe. A conta adulta
+    // da equipe no Família segue como antes (o papel abre o catálogo da sala).
+    const wholeCatalog = subject.audience === 'kids' ? rights.blocks === null : actor.privileged
     if (
       request.purpose === 'host' &&
       request.edge !== null &&
       request.extensions !== undefined &&
+      !wholeCatalog &&
       rights.blocks !== null &&
       extensionsStillToEarn(request.extensions, rights.blocks, request.language).length > 0
     )

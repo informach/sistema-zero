@@ -539,6 +539,34 @@ describe('extensão que a criança ainda vai ganhar (prova da staging de 25/12/2
       await service.decide(ask({ edge: staffProfile, extensions: ['game-2d'] })),
     ).toMatchObject({ allowed: true })
   })
+
+  test('a conta adulta da equipe no Família segue como antes: o papel abre o catálogo da sala', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK] })
+    const adultStaff = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+    expect(
+      await service.decide(
+        ask({
+          author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
+          edge: adultStaff,
+          extensions: multiplayerProject,
+        }),
+      ),
+    ).toMatchObject({ allowed: true })
+    // O adulto comum segue a regra do editor.
+    expect(
+      await service.decide(
+        ask({
+          author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
+          edge: { ...adultStaff, 'x-auth-user-role': 'customer' },
+          extensions: multiplayerProject,
+        }),
+      ),
+    ).toEqual({ allowed: false, reason: 'extension_locked' })
+  })
 })
 
 describe('chaves dos pais e limite do dia (5.2)', () => {
