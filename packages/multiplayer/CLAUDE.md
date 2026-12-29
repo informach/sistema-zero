@@ -561,6 +561,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   o próprio `x-forwarded-for`). O avaliador (`load/report.ts`) calcula os percentis das amostras
   brutas com falha e prazo vencido no denominador. Métricas novas: `mp_kernel_work_ms{dimension}`
   (a CPU por tick) e `mp_event_loop_lag_ms`.
+- ⚠️ **A memória do serviço cresce com o `S3Client` do Bun (MP-58, 29/12/2026).** O soak de 8 h reprova
+  no crescimento da memória (~40 a 50 MiB/h por nó com 4 salas). O heap do JS depois de um coletor
+  completo fica parado, o kernel fica parado, o protocolo 1 cresce igual, e com os checkpoints num
+  diretório (sem o `S3Client` do `R2CheckpointStore`) o crescimento some: é memória nativa do cliente
+  S3 do Bun 1.3.11. Diagnóstico no workflow: cada amostra do soak separa o serviço do kernel; refs com
+  `-protocolo1-`, `-heap-` (heap por nó a cada 10 min) e `-arquivo-` (sem S3). Recibo:
+  `docs/qa/multiplayer/MP-58-DELTAS-SOAK-20261229.md`.
 
 ## Testes
 
