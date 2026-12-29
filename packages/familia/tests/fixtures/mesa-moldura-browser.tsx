@@ -84,7 +84,7 @@ function Fixture() {
               ) : (
                 <>
                   <VagaParaCrianca />
-                  <PorOndeSeguir />
+                  <PorOndeSeguir comunidade={{ state: 'ok', value: null }} />
                 </>
               )}
             </PageBody>

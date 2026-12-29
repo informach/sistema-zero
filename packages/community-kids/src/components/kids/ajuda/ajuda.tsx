@@ -294,7 +294,9 @@ function Encontrados({
       {achados.length ? (
         <Parte id="ajuda-encontrados" titulo="O que encontramos">
           {crianca ? (
-            <Explicacoes itens={achados.filter((item) => !('dica' in item))} />
+            <Explicacoes
+              itens={achados.filter((item): item is HelpTutorialEntry => 'collectionId' in item)}
+            />
           ) : (
             <Lista juntas>
               {achados.map((item) => {

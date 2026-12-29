@@ -474,6 +474,38 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const replay = s.context()
       expect((await repo().unitChest(replay, s.authorized(replay), moduleId))?.xpAwarded).toBe(0)
     })
+    test('baú da trilha: reabrir depois dos módulos não duplica XP ou moedas, mesmo em duas abas', async () => {
+      const s = await chest()
+      await s.complete()
+      const current = s.context()
+      const paid = await repo().courseChest(current, s.authorized(current))
+      expect(paid?.xpAwarded).toBeGreaterThan(0)
+      const again = s.context()
+      expect((await repo().courseChest(again, s.authorized(again)))?.xpAwarded).toBe(0)
+      for (const prize of [
+        { xp: 0, coins: 0 },
+        { xp: 60, coins: 35 },
+      ]) {
+        const unit = randomUUID()
+        const open = () => repo().trackChest(s.context(), unit, prize)
+        const rewards = await Promise.all([open(), open()])
+        expect(rewards.reduce((sum, r) => sum + r.xpAwarded, 0)).toBe(prize.xp)
+        expect(rewards.reduce((sum, r) => sum + r.coinsAwarded, 0)).toBe(prize.coins)
+        expect((await open()).xpAwarded).toBe(0)
+        expect(
+          await db()
+            .select()
+            .from(xpEvents)
+            .where(
+              and(
+                eq(xpEvents.userId, s.profileId),
+                eq(xpEvents.sourceType, 'track_chest'),
+                eq(xpEvents.sourceId, unit),
+              ),
+            ),
+        ).toHaveLength(1)
+      }
+    })
     test('falha no prêmio do baú reverte ledger/carteira; retry não perde nem duplica recompensa', async () => {
       const s = await chest()
       await s.complete()

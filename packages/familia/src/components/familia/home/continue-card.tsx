@@ -2,9 +2,11 @@ import { lessonNumbers } from '@sistemazero/member-shell/lib/course-outline'
 import { Play } from 'lucide-react'
 import Link from 'next/link'
 import { cn } from '@/lib/cn'
+import { entradaCurso } from '@/lib/entrada-curso'
 import { cursoHref } from '@/lib/familia-routes'
 import type { HomeData, NextLesson, StudyCourseDetail, StudyCourseItem } from '@/lib/home-data'
 import { diaDaAnotacao } from '@/lib/inicio'
+import { Prazo } from './curso-familia'
 
 /**
  * "Continue de onde parou" no Início (Mesa da família, lote 2). `coluna` é o cartão ao lado de
@@ -46,7 +48,7 @@ export function ContinueCard({
     Math.min(100, Math.round(totalLessons ? (completedLessons / totalLessons) * 100 : 0)),
   )
   const largo = variante === 'largo'
-  const minutos = variante === 'largo' ? next?.lesson.estimatedMinutes : null
+  const minutos = !next?.lesson.locked ? next?.lesson.estimatedMinutes : null
   const notedLesson =
     course && nextStepNote?.lessonId
       ? (lessonNumbers(course.modules).get(nextStepNote.lessonId) ?? null)
@@ -55,9 +57,16 @@ export function ContinueCard({
   const notedLine = [notedLesson ? `Sua anotação na aula ${notedLesson}` : 'Sua anotação', notedDay]
     .filter(Boolean)
     .join(', ')
-  const aula = next ? `Aula ${next.number} de ${totalLessons}` : null
+  const aula = next && !next.lesson.locked ? `Aula ${next.number} de ${totalLessons}` : null
 
-  const capa = (
+  const entrada = entradaCurso(slug)
+  const capa = entrada ? (
+    <div className="sz-parte-aprender flex min-w-0 flex-col justify-center gap-2 rounded-2xl bg-(--parte-suave) p-4">
+      <img src={entrada.cover} alt="" className="h-28 w-full object-contain" />
+      <span className="sz-kicker text-(--parte)">Curso com a {entrada.name}</span>
+      <h3 className="sz-h3 [overflow-wrap:anywhere]">{title}</h3>
+    </div>
+  ) : (
     <div
       className={cn(
         'sz-capa sz-parte-conta max-md:min-h-[6.1rem] max-md:justify-end max-md:gap-1',
@@ -86,13 +95,22 @@ export function ContinueCard({
       <span className="sz-tag sz-tag-azul mt-1 shrink-0 max-md:hidden">{etiqueta}</span>
     </div>
   )
-  const nota = nextStep ? (
-    <div className="sz-flat flex flex-col gap-1 p-4 max-md:gap-0.5 max-md:p-3">
-      <span className="sz-kicker">Onde você parou</span>
-      <p className={cn(largo && 'text-[1rem]', 'max-md:text-[0.9rem]')}>“{nextStep}”</p>
-      <span className="text-[0.85rem] text-muted-foreground max-md:hidden">{notedLine}</span>
-    </div>
-  ) : null
+  const nota = (
+    <>
+      {next && !next.lesson.locked && next.lesson.title ? (
+        <p className="text-[0.95rem]">
+          <strong>Aula {next.number}</strong> · {next.lesson.title}
+        </p>
+      ) : null}
+      {nextStep ? (
+        <div className="sz-flat flex flex-col gap-1 p-4 max-md:gap-0.5 max-md:p-3">
+          <span className="sz-kicker">{notedLine}</span>
+          <p className={cn(largo && 'text-[1rem]', 'max-md:text-[0.9rem]')}>“{nextStep}”</p>
+        </div>
+      ) : null}
+      <Prazo item={item} />
+    </>
+  )
   const barra = (
     <div className="flex flex-col gap-1.5">
       <div
@@ -102,9 +120,9 @@ export function ContinueCard({
         )}
       >
         <span>
-          {completedLessons} de {totalLessons} aulas
-          <span className="max-md:hidden"> concluídas</span>
-          {minutos ? ` · a próxima tem ${minutos} min` : ''}
+          {completedLessons} de {totalLessons} {totalLessons === 1 ? 'aula' : 'aulas'}
+          <span className="max-md:hidden"> {totalLessons === 1 ? 'concluída' : 'concluídas'}</span>
+          {minutos ? ` · ${minutos} min de aula` : ''}
         </span>
         <span className="shrink-0">{percent}%</span>
       </div>
@@ -123,16 +141,25 @@ export function ContinueCard({
   const botoes = (
     <div className="flex flex-wrap gap-2.5">
       <Link
-        href={cursoHref(slug, next?.lesson.id ?? item.continueLessonId)}
+        href={cursoHref(
+          slug,
+          next?.lesson.locked ? null : (next?.lesson.id ?? item.continueLessonId),
+        )}
         prefetch={false}
         className="sz-btn max-md:w-full"
       >
         <Play className="fill-current" aria-hidden />
-        {next ? `Continuar a aula ${next.number}` : 'Continuar'}
+        {next?.lesson.locked
+          ? 'Ver o curso'
+          : next
+            ? `Continuar a aula ${next.number}`
+            : 'Continuar'}
       </Link>
-      <Link href={cursoHref(slug)} prefetch={false} className="sz-btn-outline max-md:hidden">
-        Ver aulas
-      </Link>
+      {!next?.lesson.locked && (next || item.continueLessonId) ? (
+        <Link href={cursoHref(slug)} prefetch={false} className="sz-btn-outline max-md:w-full">
+          Ver aulas
+        </Link>
+      ) : null}
     </div>
   )
 

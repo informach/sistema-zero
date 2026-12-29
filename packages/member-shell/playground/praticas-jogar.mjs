@@ -133,7 +133,36 @@ async function digitacao(pg, m, erro) {
   await tecla(pg, /^[qáàãâ]$/i.test(letras[0]) ? 'z' : 'q')
   if (!(await chegou(pg, 'quase'))) erro('a tecla trocada não foi avisada')
   if (await feitas()) erro('a tecla trocada andou')
-  for (const letra of letras) await tecla(pg, m.faixa === 'faisca' ? letra.toLowerCase() : letra)
+  for (const [i, letra] of letras.entries()) {
+    // Depois da troca inicial, só o desafio final ainda precisa da Dica.
+    // Acertar apaga a pista anterior, inclusive quando a letra se repete.
+    const guia = await pg.evaluate(() => {
+      const maos = [...document.querySelectorAll('.kz-dig-mao')]
+      const som = document.querySelector('.kz-dig-sons').getBoundingClientRect()
+      const visiveis =
+        maos.length === 2 &&
+        maos.every((mao) => {
+          const r = mao.getBoundingClientRect()
+          return (
+            r.width > 0 &&
+            r.height > 0 &&
+            (r.right <= som.left ||
+              r.left >= som.right ||
+              r.top >= som.bottom ||
+              r.bottom <= som.top)
+          )
+        })
+      const acesas = [...document.querySelectorAll('.kz-dig-tecla[data-da-vez]')]
+      const marcas = [...document.querySelectorAll('.kz-dig-mao [data-dedo-ativo]')]
+      const cores = acesas.map((tecla) => tecla.style.getPropertyValue('--dedo').trim()).sort()
+      const dedos = marcas.map((marca) => marca.getAttribute('fill')).sort()
+      return { visiveis, acendeu: acesas.length > 0, combinam: cores.join() === dedos.join() }
+    })
+    if (!guia.visiveis || !guia.combinam) erro(`mãos ou indicação do dedo na tecla ${letra}`)
+    if (guia.acendeu !== (m.nivel === 1 || (i === 0 && m.nivel !== 4)))
+      erro(`pista fora de hora na posição ${i} do nível ${m.nivel}`)
+    await tecla(pg, m.faixa === 'faisca' ? letra.toLowerCase() : letra)
+  }
   if (!(await chegou(pg, 'certa'))) erro('não passou')
   if ((await feitas()) !== letras.length) erro('faltou letra')
   const { botoes } = await olhar(pg)

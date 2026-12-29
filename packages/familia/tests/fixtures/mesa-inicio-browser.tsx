@@ -294,6 +294,7 @@ const VARIACOES: Record<string, () => HomeData> = {
       title: 'Transformando o vilão em aliado',
       coverImageUrl: null,
       accessReason: 'direct-purchase',
+      access: { accessType: 'course', expiresAt: depois(177, 14) },
       continueLessonId: null,
       progress: { completedLessons: 0, totalLessons: 7 },
     } as const
@@ -302,6 +303,13 @@ const VARIACOES: Record<string, () => HomeData> = {
       temCrianca: false,
       decisions: SEM_DECISAO,
       myCourses: [comprado as never],
+      semPlanoConfirmado: true,
+      community: { state: 'fechado' },
+      rhythm: lido({
+        weekDays: [false, false, false, false, false, false, false],
+        daysThisWeek: 0,
+      }),
+      recados: { threads: lido([]), unread: lido(0) },
       nextCourse: comprado as never,
       next: null,
       catalog: lido([]),
@@ -430,6 +438,106 @@ const VARIACOES: Record<string, () => HomeData> = {
 }
 VARIACOES.celular = VARIACOES.decisoes as () => HomeData
 VARIACOES['celular-em-dia'] = VARIACOES['em-dia'] as () => HomeData
+
+// Cenários da entrada comercial com os dois cursos do Família e dados fictícios.
+function entrada(variante: string): HomeData {
+  const avulso = variante.startsWith('compra')
+  const fim = variante === 'compra-concluida'
+  const nova = variante === 'formacao' || variante === 'projeto' || variante === 'cadastro'
+  const kids = variante === 'acompanhamento' || variante === 'pedidos'
+  const v = {
+    courseId: 'vivi',
+    courseSlug: 'como-ajudar-seu-filho-autista-nas-frustracoes',
+    title: 'Como ajudar seu filho autista a lidar com frustrações e evitar crises',
+    coverImageUrl: null,
+    progress: { completedLessons: fim ? 5 : nova ? 0 : 2, totalLessons: 5 },
+    continueLessonId: fim || nova ? null : 'aula-3',
+    accessReason: avulso ? 'direct-purchase' : 'parents',
+    access: { accessType: 'course', expiresAt: depois(141, 16) },
+  } as HomeData['myCourses'][number]
+  const h = {
+    ...(curso as object),
+    accessReason: avulso ? 'direct-purchase' : 'parents',
+    access: { accessType: 'course', expiresAt: depois(163, 9) },
+    progress: { completedLessons: 0, totalLessons: 7 },
+    continueLessonId: null,
+  } as HomeData['myCourses'][number]
+  const meus = avulso && variante !== 'compra-dupla' ? [v] : [v, h]
+  return base({
+    myCourses: meus,
+    nextCourse: fim ? null : v,
+    next:
+      nova || fim
+        ? null
+        : ({
+            number: 3,
+            lesson: {
+              id: 'aula-3',
+              title: 'Antes da crise: de pais reativos a pais estrategistas',
+              estimatedMinutes: 12,
+              completed: false,
+            },
+          } as never),
+    nextStep:
+      nova || fim
+        ? null
+        : 'Avisar antes de guardar os brinquedos e observar o que ajuda na transição.',
+    nextStepNote: nova || fim ? null : { lessonId: null, updatedAt: antes(1) },
+    semPlanoConfirmado: avulso,
+    catalog: lido(
+      meus.map((c) => ({ ...c, hasAccess: true, lessonsCount: c.progress.totalLessons })) as never,
+    ),
+    savedCourses: lido([]),
+    vagaParaCrianca: !avulso && !kids,
+    boasVindas:
+      kids || avulso
+        ? null
+        : variante === 'cadastro'
+          ? 'me_and_child_now'
+          : variante === 'projeto'
+            ? 'child_later'
+            : 'just_me',
+    propositos:
+      kids || avulso
+        ? undefined
+        : variante === 'cadastro'
+          ? ['acompanhar']
+          : variante === 'projeto'
+            ? ['criar', 'acompanhar']
+            : ['aprender'],
+    temCrianca: kids,
+    children: kids ? [theo(), sofia()] : [],
+    decisions: variante === 'pedidos' ? decisoes : SEM_DECISAO,
+    recados: { threads: lido([]), unread: lido(0) },
+    community: avulso
+      ? { state: 'fechado' }
+      : lido({
+          id: 'telas',
+          slug: 'telas',
+          name: 'Telas e aparelhos',
+          newThreads: 4,
+          more: false,
+          since: antes(7),
+        }),
+    rhythm: lido({
+      weekDays: [false, !nova, false, false, false, false, false],
+      daysThisWeek: nova ? 0 : 1,
+    }),
+  })
+}
+for (const nome of [
+  'compra',
+  'compra-dupla',
+  'compra-concluida',
+  'formacao',
+  'estudar',
+  'projeto',
+  'cadastro',
+  'acompanhamento',
+  'pedidos',
+]) {
+  VARIACOES[nome] = () => entrada(nome)
+}
 
 function Fixture() {
   if (variacao === 'escola')
