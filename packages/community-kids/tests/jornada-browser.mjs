@@ -654,6 +654,28 @@ await runKidsComponentBrowser(
               const voz = janela.locator('[data-sz-voice-input]')
               if (comVoz) await voz.waitFor()
               else assert.equal(await voz.count(), 0)
+              if (faixa === 'faisca' && largura < 368) {
+                const conferirFiguras = async () => {
+                  await page.evaluate(() => document.fonts.ready)
+                  const figuras = janela.locator('.kz-ajuda__figuras .kz-escolha')
+                  assert.equal(await figuras.count(), 3)
+                  for (const figura of await figuras.all()) {
+                    assert.ok(
+                      await figura.evaluate((cartao) => {
+                        const largura =
+                          cartao.clientWidth -
+                          2 * parseFloat(getComputedStyle(cartao).paddingInlineStart)
+                        return Array.from(cartao.children).every(
+                          (filho) => filho.getBoundingClientRect().width <= largura + 1,
+                        )
+                      }),
+                      'A figura e o texto devem caber entre as margens do cartão de ajuda',
+                    )
+                  }
+                }
+                await conferirFiguras()
+                await comApoiosAmpliados(page, conferirFiguras)
+              }
               if (faixa === 'faisca' || faixa === 'explorador') {
                 await janela.locator('.kz-escolha').nth(1).click()
               } else {
