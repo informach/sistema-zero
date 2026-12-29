@@ -53,7 +53,36 @@
   }
   /* No Meu Computador a barra da janela e a dos programas também ocupam altura. */
   .kz-programa .kz-ofi {
-    --ofi-janela: calc(5.75rem + var(--pc-extra, 0rem));
+    --ofi-janela: calc(7.5rem + var(--pc-extra, 0rem));
+  }
+  /* Em tela baixa o Meu Computador afina a moldura dele: sobra mais para a barraca. */
+  @media (height < 56rem) and (width >= 40rem) {
+    .kz-pc-livre:not([data-ampliado]) .kz-ofi {
+      --ofi-janela: 2.5rem;
+      &[data-faixa="faisca"] {
+        --ofi-janela: -2.5rem;
+      }
+      &[data-faixa="explorador"] {
+        --ofi-janela: 0rem;
+      }
+      &[data-faixa="construtor"] {
+        --ofi-janela: -2rem;
+      }
+      .kz-ofi-dias > [role="img"] {
+        row-gap: 0.25rem;
+        > span {
+          min-height: 2.25rem;
+        }
+      }
+    }
+  }
+  /* Os botões ficam à vista também na janela do tablet, enquanto a rodada rola. */
+  @container kz-janela (width >= 32rem) {
+    .kz-programa__dentro:has(.kz-ofi) > .kz-pe-no-programa {
+      position: sticky;
+      z-index: 2;
+      bottom: calc(var(--fx-vao) * -0.55);
+    }
   }
   /* O palco dos jogos não aparece em volta: a rodada já tem os próprios cartões. */
   .kz-palco:has(.kz-ofi) {
@@ -569,12 +598,21 @@
       width: 1.3em;
       height: 1.3em;
     }
-    /* Na barraca estreita, embaixo é o lugar da lousa com o preço. */
+    /* Na barraca estreita, embaixo fica a lousa com o preço e em cima a placa: sobra o canto,
+       que recebe só o desenho do tempo. O nome continua para quem ouve a tela. */
     @container kz-ofi (width < 30rem) {
       top: 0.4rem;
       right: 0.4rem;
       bottom: auto;
-      padding: 0.2em 0.6em;
+      padding: 0.35em;
+      > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
     }
   }
   .kz-ofi-placas {
@@ -736,10 +774,13 @@
       text-align: center;
     }
   }
-  /* Sem largura para a palavra inteira, fica o desenho. */
-  @container kz-ofi (width < 30rem) {
-    .kz-ofi-dias > [role="img"] > span > svg {
-      display: none;
+  /* No celular e nas duas colunas do tablet, a palavra inteira ocupa o dia, sem o desenho. */
+  @container kz-ofi (width < 30rem) or (48rem <= width < 60rem) {
+    .kz-ofi-dias > [role="img"] > span {
+      padding-inline: 0;
+      > svg {
+        display: none;
+      }
     }
   }
   .kz-ofi-dias > [data-apertado] > span:not([data-tipo="producao"]) > span,

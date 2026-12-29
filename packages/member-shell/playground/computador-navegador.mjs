@@ -19,8 +19,10 @@ const TIPOS = {
 
 export async function abrir(raiz = PASTA) {
   const servidor = createServer((q, r) => {
-    const nome = normalize(new URL(q.url, 'http://x').pathname).replace(/^[\\/]+/, '')
-    // As figuras do Zappy vêm do Kids.
+    const { pathname, searchParams } = new URL(q.url, 'http://x')
+    // As figuras do Zappy vêm do Kids, e o `next/image` as pede pelo endereço dele.
+    const pedido = pathname === '/_next/image' ? (searchParams.get('url') ?? '') : pathname
+    const nome = normalize(pedido).replace(/^[\\/]+/, '')
     const arquivo = [raiz, resolve(aqui, '../../community-kids/public')]
       .map((pasta) => join(pasta, nome || 'index.html'))
       .find((a) => existsSync(a))

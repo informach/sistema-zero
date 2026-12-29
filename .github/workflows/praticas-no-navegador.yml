@@ -1,7 +1,8 @@
 # A Digitação e a Oficina de Ideias num navegador de verdade: joga todas as rodadas publicadas das sete
 # faixas (errando, corrigindo e acertando), fotografa a biblioteca, a aula e o Meu Computador e roda os
 # tipos e os testes do que as duas usam. É pesado para uma máquina de trabalho; por isso mora aqui.
-# Uso: empurrar para `ensaio/<nome>` e apagar a branch no fim. Não substitui o ci.yml.
+# Uso: empurrar para `ensaio/<nome>` e apagar a branch no fim. Não substitui o ci.yml. Com `[so-fotos]`
+# na mensagem do commit, só fotografa.
 name: Práticas no navegador
 
 on:
@@ -19,6 +20,7 @@ permissions:
 jobs:
   codigo:
     name: ${{ matrix.tarefa }} ${{ matrix.pacotes }}
+    if: "!contains(github.event.head_commit.message, '[so-fotos]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -55,6 +57,7 @@ jobs:
 
   rodadas:
     name: rodadas ${{ matrix.pratica }}
+    if: "!contains(github.event.head_commit.message, '[so-fotos]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -116,6 +119,14 @@ jobs:
             [ "$lugar" = pedidos ] && medidas=1280x800
             node playground/praticas-fotos.mjs "$lugar" "$medidas" || ruim=1
           done
+          if [ '${{ matrix.nome }}' = atividades ]; then
+            duas=()
+            for faixa in faisca explorador construtor inventor arquiteto visionario realizador; do
+              duas+=("--aulas=$faixa=docs/aulas-interativas/$faixa/empreendedorismo/nativo/aula-[12].manifesto.json")
+            done
+            bun playground/computador.mjs --inteiras "${duas[@]}"
+            node playground/praticas-fotos.mjs licao 1366x768,390x844 || ruim=1
+          fi
           exit $ruim
       - if: always()
         uses: actions/upload-artifact@v4
