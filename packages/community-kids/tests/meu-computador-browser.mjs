@@ -52,6 +52,34 @@ async function abrirDigitacao(page) {
   await conferirAlto(page)
 }
 
+// No celular, conferir só o tamanho da página não detecta uma mão atrás do alto da janela
+// ou uma tecla encoberta pela folha. Verifique o recorte e o ponto de toque.
+async function conferirGuia(page) {
+  const visiveis = await page.locator('.kz-programa__dentro').evaluate((area) => {
+    const janela = area.getBoundingClientRect()
+    const itens = area.querySelectorAll(
+      '.kz-dig-mao, .kz-dig-frase, button[data-da-vez]:not([data-tecla="Shift"])',
+    )
+    return [...itens].filter((item) => {
+      const r = item.getBoundingClientRect()
+      const centro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      return r.top >= janela.top && r.bottom <= janela.bottom && item.contains(centro)
+    }).length
+  })
+  assert.equal(visiveis, 4, 'a janela precisa mostrar as duas mãos, a frase e a tecla')
+}
+
+async function treinarDigitacao(page) {
+  await abrirDigitacao(page)
+  await page.locator('.kz-dig-frase').waitFor()
+  await page.keyboard.press('q')
+  await page.locator('.kz-balao__caixa[data-resposta="quase"]').waitFor()
+  await conferirGuia(page)
+  await page.getByRole('button', { name: 'Dica', exact: true }).click()
+  await page.locator('.kz-balao__caixa[data-resposta="dica"]').waitFor()
+  await conferirGuia(page)
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/meu-computador-browser.tsx',
@@ -75,6 +103,12 @@ await runKidsComponentBrowser(
           endereco: `faixa=${faixa}`,
           toques: abrirDigitacao,
           larguras: [1440, 390],
+        },
+        {
+          nome: `PcTeclado-${faixa}`,
+          endereco: `faixa=${faixa}`,
+          toques: treinarDigitacao,
+          larguras: [390, '360x740', '320x568'],
         },
       ]),
     }),

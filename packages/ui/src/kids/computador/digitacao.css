@@ -935,6 +935,19 @@
       bottom: calc(var(--fx-vao) * -0.55);
     }
   }
+  /* O teclado ocupa várias linhas na janela estreita. A folha fica à vista quando
+     ainda sobra altura para tocar nas teclas abaixo dela. */
+  .kz-dig-folha[data-fixa] {
+    position: sticky;
+    top: 0.25rem;
+    z-index: 3;
+  }
+  @container kz-dig (width < 23rem) {
+    .kz-dig[data-no-programa] .kz-dig-folha .kz-dig-frase {
+      --dig-letra: clamp(1.125rem, 7.5cqi, 1.625rem);
+      gap: 0.125rem 0;
+    }
+  }
   .kz-dig-missoes {
     display: grid;
     flex: 1;
